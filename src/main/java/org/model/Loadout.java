@@ -25,15 +25,17 @@ public class Loadout {
     public Loadout(List<Card> cardSelection) {
         this.hand = new ArrayList<>();
         this.discardPile = new ArrayList<>();
-        this.drawPile = cardSelection;
+        this.drawPile = new ArrayList<>(cardSelection);
         this.shuffleDrawPile();
         this.drawCards(3);
     }
 
     // start methods
     public Card chooseCard(int cardNumber) {
-        // TODO add your code here
-        return null;
+        if(hand.isEmpty() ||cardNumber < 0 || cardNumber >= hand.size()) {
+            return null;
+        }
+        return hand.get(cardNumber);
     }
 
     public Loadout shuffleDrawPile() {
@@ -42,13 +44,23 @@ public class Loadout {
     }
 
     public Loadout drawCards(int howMany) {
-        while (howMany > 0) {
-            Card draw = drawPile.get(drawPile.size() - 1);
-            hand.add(draw);
-            //drawPile.remove(draw);
-            howMany--;
+        if(howMany <= 0)
+            return this;
+        if(drawPile.isEmpty()) {
+            resetPiles();
         }
-        return this;
+
+        Card draw = drawPile.get(drawPile.size() - 1);
+        hand.add(draw);
+        drawPile.remove(draw);
+        howMany--;
+        return drawCards(howMany);
+    }
+
+    private void resetPiles() {
+        drawPile = discardPile;
+        discardPile = new ArrayList<>();
+        shuffleDrawPile();
     }
 
     public Loadout playCard(Card card) {
@@ -59,11 +71,35 @@ public class Loadout {
 
     @Override
     public String toString() {
-        return "Loadout{" +
-                "drawPile=" + drawPile +
-                ", hand=" + hand +
-                ", discardPile=" + discardPile +
+        return "Loadout{" + "\n" +
+                "drawPile = " + drawPile + "\n" +
+                "hand = " + hand + "\n" +
+                "discardPile = " + discardPile + "\n" +
                 '}';
+    }
+
+    public List<Card> getDrawPile() {
+        return drawPile;
+    }
+
+    public List<Card> getDiscardPile() {
+        return discardPile;
+    }
+
+    public List<Card> getHand() {
+        return hand;
+    }
+
+    public void setDrawPile(List<Card> drawPile) {
+        this.drawPile = drawPile;
+    }
+
+    public void setHand(List<Card> hand) {
+        this.hand = hand;
+    }
+
+    public void setDiscardPile(List<Card> discardPile) {
+        this.discardPile = discardPile;
     }
 
 

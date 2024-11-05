@@ -21,5 +21,11 @@ public class HookCard implements Card {
      return null;
   }
 
-  // end methods
+    @Override
+    public String toString() {
+        return "HookCard";
+    }
+
+
+    // end methods
 } // end of HookCard

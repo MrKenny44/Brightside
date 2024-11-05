@@ -21,5 +21,11 @@ public class ForwardCard implements Card {
      return null;
   }
 
-  // end methods
+    @Override
+    public String toString() {
+        return "ForwardCard";
+    }
+
+
+    // end methods
 } // end of ForwardCard

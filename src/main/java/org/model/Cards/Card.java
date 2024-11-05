@@ -18,5 +18,6 @@ public interface Card {
   // start methods
   public Board playOn(Board Board);
 
+
   // end methods
 } // end of Card

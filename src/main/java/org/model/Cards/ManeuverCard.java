@@ -21,5 +21,10 @@ public class ManeuverCard implements Card {
      return null;
   }
 
-  // end methods
+    @Override
+    public String toString() {
+        return "ManeuverCard";
+    }
+
+    // end methods
 } // end of ManeuverCard

@@ -21,5 +21,10 @@ public class BroadsideCard implements Card {
      return null;
   }
 
-  // end methods
+    @Override
+    public String toString() {
+        return "BroadsideCard";
+    }
+
+    // end methods
 } // end of Broadside

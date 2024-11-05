@@ -21,5 +21,10 @@ public class SteerCard implements Card {
      return null;
   }
 
-  // end methods
+    @Override
+    public String toString() {
+        return "SteerCard";
+    }
+
+    // end methods
 } // end of SteerCard

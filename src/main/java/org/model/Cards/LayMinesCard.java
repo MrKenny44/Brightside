@@ -21,5 +21,10 @@ public class LayMinesCard implements Card {
      return null;
   }
 
-  // end methods
+    @Override
+    public String toString() {
+        return "LayMinesCard";
+    }
+
+    // end methods
 } // end of LayMinesCard

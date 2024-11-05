@@ -21,5 +21,10 @@ public class RamCard implements Card {
      return null;
   }
 
-  // end methods
+    @Override
+    public String toString() {
+        return "RamCard";
+    }
+
+    // end methods
 } // end of RamCard
