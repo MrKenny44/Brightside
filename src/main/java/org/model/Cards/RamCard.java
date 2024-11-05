@@ -1,4 +1,7 @@
-package org.model;
+package org.model.Cards;
+
+import org.model.Board;
+
 /**
  *
  * Description
@@ -7,7 +10,7 @@ package org.model;
  * @author 
  */
 
-public class ManeuverCard implements Card {
+public class RamCard implements Card {
   
   // start attributes
   // end attributes
@@ -19,4 +22,4 @@ public class ManeuverCard implements Card {
   }
 
   // end methods
-} // end of ManeuverCard
+} // end of RamCard

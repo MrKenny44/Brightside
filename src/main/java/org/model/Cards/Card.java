@@ -1,4 +1,7 @@
-package org.model;
+package org.model.Cards;
+
+import org.model.Board;
+
 /**
  *
  * Description

@@ -1,4 +1,7 @@
-package org.model;
+package org.model.Cards;
+
+import org.model.Board;
+
 /**
  *
  * Description
@@ -7,7 +10,7 @@ package org.model;
  * @author 
  */
 
-public class RamCard implements Card {
+public class LayMinesCard implements Card {
   
   // start attributes
   // end attributes
@@ -19,4 +22,4 @@ public class RamCard implements Card {
   }
 
   // end methods
-} // end of RamCard
+} // end of LayMinesCard
