@@ -4,6 +4,7 @@ import org.model.Cards.Card;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 /**
  *
@@ -38,7 +39,7 @@ public class Board
         return (HashMap<Coordinate, Entity>) this.boardLayout().clone();
     }
 
-    private Space at(Coordinate coordinate)
+    private Optional<Entity> at(Coordinate coordinate)
     {
         return null;
     }
