@@ -61,7 +61,7 @@ class LoadoutTest {
     }
 
     @Test
-    @DisplayName("Drawing cards should not change hand size")
+    @DisplayName("Drawing cards with negative value should not change hand size")
     void drawCards_with_neg_values_should_not_change_hand_size() {
         loadoutInit.drawCards(-1);
         assertEquals(3, loadoutInit.getHand().size(), "Hand should contain 3 cards");
