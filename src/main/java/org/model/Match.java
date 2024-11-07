@@ -1,5 +1,9 @@
 package org.model;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+
 /**
  *
  * Description
@@ -8,30 +12,26 @@ import java.util.List;
  * @author
  */
 
-public class Match {
+public class Match
+{
 
-  // start attributes
-  private Player currentPlayer;
-  private Board board;
-  private List<Player> players ;
-  // end attributes
+	final private int currentPlayer = 0;
+	final private Board board = new Board();
+	final private List<Player> players
+			= new ArrayList<>(Arrays.asList(new Player()));
 
-  public Match(Board board, List<Player> players) {
-    this.board = board;
-    this.players = players;
-    this.currentPlayer = this.players.get(0);
-  }
+	public Match()
+	{
+	}
 
-  // start methods
+	public HashMap<Coordinate, Entity> boardLayout()
+	{
+		return board.boardLayout();
+	}
 
-  private int afterPlaying() {
-    // TODO add your code here
-    return 0;
-  }
+	public Match afterPlaying(int cardNumberOnHand)
+	{
+		return this;
+	}
 
-  public Player getCurrentPlayer() {
-    return currentPlayer;
-  }
-
-  // end methods
-} // end of Match
+}
