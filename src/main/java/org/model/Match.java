@@ -1,6 +1,7 @@
 package org.model;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -21,6 +22,11 @@ public class Match
 
 	public Match()
 	{
+	}
+
+	public HashMap<Coordinate, Entity> boardLayout()
+	{
+		return board.boardLayout();
 	}
 
 	public Match afterPlaying(int cardNumberOnHand)
