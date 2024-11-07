@@ -13,12 +13,13 @@ import java.util.List;
  * @author 
  */
 
-public class Board {
+public class Board
+{
 
     final int length;
     final int width;
 
-    final HashMap<Coordinate, Space> boardLayout = new HashMap<>();
+    final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
 
 
     private Board(int length, int width)
@@ -32,6 +33,10 @@ public class Board {
         this(10, 5);
     }
 
+    public HashMap<Coordinate, Entity> boardLayout()
+    {
+        return (HashMap<Coordinate, Entity>) this.boardLayout().clone();
+    }
 
     private Space at(Coordinate coordinate)
     {
