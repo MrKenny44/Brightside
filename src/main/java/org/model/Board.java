@@ -2,6 +2,7 @@ package org.model;
 
 import org.model.Cards.Card;
 
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -13,31 +14,42 @@ import java.util.List;
  */
 
 public class Board {
-  
-  // start attributes
-  private Field fields;
-  private Coordinate coordinates;
-  // end attributes
-  
-  // start methods
-  private Field at(Coordinate coordinate) {
-    // TODO add your code here
-     return null;
-  }
 
-  private Board afterPlaying(int playerID, Card Card) {
-    // TODO add your code here
-     return null;
-  }
+    final int length;
+    final int width;
 
-  private Board afterMoving(int playerID, Coordinate coordinate) {
-    // TODO add your code here
-     return null;
-  }
+    final HashMap<Coordinate, Space> boardLayout = new HashMap<>();
 
-  private Board afterLayingMines(int playerID, List<Coordinate> coordinates) {
-    // TODO add your code here
-     return null;
-  }
-  // end methods
-} // end of Board
+
+    private Board(int length, int width)
+    {
+        this.length = length;
+        this.width = width;
+    }
+
+    Board()
+    {
+        this(10, 5);
+    }
+
+
+    private Space at(Coordinate coordinate)
+    {
+        return null;
+    }
+
+    private Board afterPlaying(int playerID, Card Card)
+    {
+        return null;
+    }
+
+    private Board afterMoving(int playerID, Coordinate coordinate)
+    {
+        return null;
+    }
+
+    private Board afterLayingMines(int playerID, List<Coordinate> coordinates)
+    {
+        return null;
+    }
+}
