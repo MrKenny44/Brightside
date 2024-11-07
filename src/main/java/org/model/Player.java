@@ -18,9 +18,8 @@ public class Player {
   private Loadout loadout;
   // end attributes
 
-  public Player(int playerID, Loadout loadout) {
-    this.playerID = playerID;
-    this.loadout = loadout;
+  public Player()
+  {
   }
 
   // start methods
