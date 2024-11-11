@@ -16,7 +16,7 @@ public interface Card {
   // end attributes
   
   // start methods
-  public Board playOn(Board Board);
+  public Board playOn(Board board, int playerID);
 
 
   // end methods
