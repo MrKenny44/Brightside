@@ -7,11 +7,17 @@ package org.model;
  * @author 
  */
 
-public class Mine implements Entity {
-  
-  // start attributes
-  // end attributes
-  
-  // start methods
-  // end methods
-} // end of Mine
+public class Mine implements Entity
+{
+	@Override
+	public boolean isShip()
+	{
+		return false;
+	}
+
+	@Override
+	public boolean isShip(int playerID)
+	{
+		return false;
+	}
+}

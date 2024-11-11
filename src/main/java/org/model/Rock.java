@@ -7,11 +7,16 @@ package org.model;
  * @author 
  */
 
-public class Rock implements Entity {
-  
-  // start attributes
-  // end attributes
-  
-  // start methods
-  // end methods
-} // end of Rock
+public class Rock implements Entity
+{
+	@Override
+	public boolean isShip()
+	{
+		return false;
+	}
+
+	@Override
+	public boolean isShip(int playerID) {
+		return false;
+	}
+}

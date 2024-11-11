@@ -7,11 +7,9 @@ package org.model;
  * @author 
  */
 
-public interface Entity {
-  
-  // start attributes
-  // end attributes
-  
-  // start methods
-  // end methods
-} // end of Entity
+public interface Entity
+{
+	public boolean isShip();
+
+	public boolean isShip(int playerID);
+}

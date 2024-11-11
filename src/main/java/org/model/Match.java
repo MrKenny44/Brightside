@@ -15,9 +15,9 @@ import java.util.List;
 public class Match
 {
 
-	final private int currentPlayer = 0;
-	final private Board board = new Board();
-	final private List<Player> players
+	private int currentPlayer = 0;
+	private Board board = new Board();
+	private List<Player> players
 			= new ArrayList<>(Arrays.asList(new Player()));
 
 	public Match()

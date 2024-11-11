@@ -7,14 +7,4 @@ package org.model;
  * @author 
  */
 
-public class Coordinate {
-  
-  // start attributes
-  public int lane;
-  public int progress;
-  // end attributes
-  
-  // start methods
-
-  // end methods
-} // end of Coordinate
+public record Coordinate (int lane, int progress){}
