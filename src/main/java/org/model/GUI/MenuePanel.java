@@ -4,6 +4,7 @@ import org.model.Setup;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.border.Border;
 
 import java.awt.BorderLayout;
@@ -22,7 +23,7 @@ public class MenuePanel extends JPanel
     public MenuePanel()
     {       
         this.setLayout(new BorderLayout());
-        JPanel inputPanel = new JPanel(new GridLayout(2,0));
+        JPanel inputPanel = new JPanel(new GridLayout(4,0));
         JPanel buttonPanel = new JPanel(new BorderLayout());
 
         inputPanel.setPreferredSize(new Dimension(400,400));
@@ -32,6 +33,9 @@ public class MenuePanel extends JPanel
         playerCountLabel.setFont(font);
         JLabel mapSizeLabel = new JLabel("Kartengröße", JLabel.CENTER);
         mapSizeLabel.setFont(font);
+
+        JTextField playerCountText = new JTextField();
+        JTextField mapSizeText = new JTextField();
 
         JButton start = new JButton("Start");
         start.setPreferredSize(new Dimension(400,200));
@@ -43,7 +47,9 @@ public class MenuePanel extends JPanel
 
 
         inputPanel.add(playerCountLabel);
+        inputPanel.add(playerCountText);
         inputPanel.add(mapSizeLabel);
+        inputPanel.add(mapSizeText);
 
         buttonPanel.add(start, BorderLayout.EAST);
         buttonPanel.add(close, BorderLayout.WEST);
