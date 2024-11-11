@@ -45,7 +45,6 @@ public class MenuePanel extends JPanel
         close.setPreferredSize(new Dimension(400,200));
         close.setFont(font);
 
-
         inputPanel.add(playerCountLabel);
         inputPanel.add(playerCountText);
         inputPanel.add(mapSizeLabel);
@@ -56,6 +55,5 @@ public class MenuePanel extends JPanel
 
         this.add(inputPanel, BorderLayout.CENTER);
         this.add(buttonPanel, BorderLayout.SOUTH);
-
     }
 }
