@@ -15,7 +15,6 @@ class LoadoutTest {
     Loadout loadoutInit;
     List<Card> cards;
 
-
     @BeforeEach
     void setUp() {
 
@@ -43,20 +42,10 @@ class LoadoutTest {
     }
 
     @Test
-    @DisplayName("Hand should contain 3 cards after init")
-    void hand_should_contain_3_cards_after_init() {
+    @DisplayName("Hand should contain 3 cards after init, Drawpile should contain 4 cards")
+    void cards_should_go_to_hand_after_init() {
         assertEquals(3, loadoutInit.getHand().size(), "Hand should contain 3 cards");
-    }
-
-    @Test
-    @DisplayName("Drawpile should contain 4 cards after init")
-    void drawpile_should_contain_4_cards_after_init() {
         assertEquals(4, loadoutInit.getDrawPile().size(), "Drawpile should contain 4 cards");
-    }
-
-    @Test
-    @DisplayName("Discard pile should contain 0 cards after init")
-    void discard_pile_should_contain_0_cards_after_init() {
         assertEquals(0, loadoutInit.getDiscardPile().size(), "Discard Pile should contain 0 cards");
     }
 
@@ -69,36 +58,13 @@ class LoadoutTest {
 
     @Test
     @DisplayName("Drawing cards should increase hand size")
-    void drawCards_should_increase_hand_size() {
-        loadoutInit.drawCards(2);
-        assertEquals(5, loadoutInit.getHand().size(), "Hand should contain 5 cards");
-    }
-
-    @Test
-    @DisplayName("Drawing cards should decrease drawpile size")
-    void drawCards_should_decrease_drawpile_size() {
-        loadoutInit.drawCards(2);
-        assertEquals(2, loadoutInit.getDrawPile().size(), "Drawpile should contain 2 cards");
-    }
-
-    @Test
-    @DisplayName("Drawing cards should not affect Discard Pile")
-    void drawCards_should_not_change_discard_pile_size() {
-        loadoutInit.drawCards(2);
-        assertEquals(0, loadoutInit.getDiscardPile().size(), "Discardpile should be empty");
-    }
-
-    /* lieber so?
-    //TODO: Besprechen
-    @Test
-    @DisplayName("Drawing cards should increase hand size")
     void drawCards_should_increase_hand_size(){
         loadoutInit.drawCards(2);
         assertEquals(5, loadoutInit.getHand().size(), "Hand should contain 5 cards");
         assertEquals(2, loadoutInit.getDrawPile().size(), "Drawpile should contain 2 cards");
         assertEquals(0, loadoutInit.getDiscardPile().size(), "Discardpile should be empty");
     }
-     */
+
 
     @Test
     @DisplayName("When drawpile is empty, discard pile should become the new drawpile")
@@ -107,12 +73,10 @@ class LoadoutTest {
         loadoutInit.setDiscardPile(cards);
         loadoutInit.setHand(new ArrayList<>());
         loadoutInit.drawCards(2);
-        //TODO: Besprechen
-        assertAll("Error generating loadout",
-                () -> assertEquals(5, loadoutInit.getDrawPile().size(), "Draw Pile should contain 5 cards"),
-                () -> assertEquals(0, loadoutInit.getDiscardPile().size(), "Discard Pile should contain 0 cards"),
-                () -> assertEquals(2, loadoutInit.getHand().size(), "Hand should contain 2 cards")
-        );
+        assertEquals(5, loadoutInit.getDrawPile().size(), "Draw Pile should contain 5 cards");
+        assertEquals(0, loadoutInit.getDiscardPile().size(), "Discard Pile should contain 0 cards");
+        assertEquals(2, loadoutInit.getHand().size(), "Hand should contain 2 cards");
+
     }
 
     @Test
@@ -127,5 +91,13 @@ class LoadoutTest {
         assertFalse(loadoutInit.getHand().remove(c), "Hand should not contain specific card");
     }
 
+    @Test
+    @DisplayName("Choosing a card out of bounds of hand size should return null")
+    void choosing_card_out_of_bounds_return_null() {
+        assertNull(loadoutInit.chooseCard(loadoutInit.getHand().size()), "Card should be null");
+        assertNull(loadoutInit.chooseCard(-1), "Card should be null, when negative number");
+        loadoutInit.setHand(new ArrayList<>());
+        assertNull(loadoutInit.chooseCard(1), "Card should be null, when hand is empty");
+    }
 
 }

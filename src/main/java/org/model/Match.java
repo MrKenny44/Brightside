@@ -17,8 +17,7 @@ public class Match
 
 	private int currentPlayer = 0;
 	private Board board = new Board();
-	private List<Player> players
-			= new ArrayList<>(Arrays.asList(new Player()));
+	//private List<Player> players= new ArrayList<>(Arrays.asList(new Player()));
 
 	public Match()
 	{

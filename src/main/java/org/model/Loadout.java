@@ -49,7 +49,6 @@ public class Loadout {
         if(drawPile.isEmpty()) {
             resetPiles();
         }
-
         Card draw = drawPile.get(drawPile.size() - 1);
         hand.add(draw);
         drawPile.remove(draw);

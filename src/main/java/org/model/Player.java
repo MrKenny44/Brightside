@@ -18,8 +18,10 @@ public class Player {
   private Loadout loadout;
   // end attributes
 
-  public Player()
+  public Player(Loadout loadout, int playerID)
   {
+    this.loadout = loadout;
+    this.playerID = playerID;
   }
 
   // start methods
@@ -27,9 +29,9 @@ public class Player {
     return playerID;
   }
 
-  private Card chooseCard(int cardNumber) {
-    // TODO add your code here
-    return null;
+  private Card chooseCard(int cardNumber)
+  {
+    return this.loadout.chooseCard(cardNumber);
   }
 
   public Loadout getLoadout() {
