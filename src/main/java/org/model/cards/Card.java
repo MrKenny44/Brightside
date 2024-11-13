@@ -1,4 +1,4 @@
-package org.model.Cards;
+package org.model.cards;
 
 import org.model.Board;
 

@@ -1,4 +1,4 @@
-package org.model.Cards;
+package org.model.cards;
 
 import org.model.Board;
 
@@ -10,7 +10,7 @@ import org.model.Board;
  * @author 
  */
 
-public class BroadsideCard implements Card {
+public class ManeuverCard implements Card {
   
   // start attributes
   // end attributes
@@ -23,8 +23,8 @@ public class BroadsideCard implements Card {
 
     @Override
     public String toString() {
-        return "BroadsideCard";
+        return "ManeuverCard";
     }
 
     // end methods
-} // end of Broadside
+} // end of ManeuverCard

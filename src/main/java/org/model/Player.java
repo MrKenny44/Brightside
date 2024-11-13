@@ -1,7 +1,6 @@
 package org.model;
 
-import org.model.Cards.Card;
-import org.model.Loadout;
+import org.model.cards.Card;
 
 /**
  *
@@ -18,7 +17,12 @@ public class Player {
   private Loadout loadout;
   // end attributes
 
-  public Player(Loadout loadout, int playerID)
+  public Player(int playerID)
+  {
+    this.playerID = playerID;
+  }
+
+  public Player(int playerID, Loadout loadout)
   {
     this.loadout = loadout;
     this.playerID = playerID;
@@ -36,6 +40,10 @@ public class Player {
 
   public Loadout getLoadout() {
     return loadout;
+  }
+
+  public void setLoadout(Loadout loadout) {
+    this.loadout = loadout;
   }
 
   // end methods

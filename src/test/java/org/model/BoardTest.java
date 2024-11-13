@@ -1,8 +1,9 @@
 package org.model;
 
-import org.model.Cards.*;
+import org.model.cards.*;
 
 import org.junit.jupiter.api.Test;
+import org.model.entities.Ship;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

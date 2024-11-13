@@ -1,6 +1,7 @@
 package org.model;
-import java.util.ArrayList;
-import java.util.Arrays;
+import org.model.cards.Card;
+import org.model.entities.Entity;
+
 import java.util.HashMap;
 import java.util.List;
 
@@ -15,12 +16,17 @@ import java.util.List;
 public class Match
 {
 
-	private int currentPlayer = 0;
-	private Board board = new Board();
-	//private List<Player> players= new ArrayList<>(Arrays.asList(new Player()));
+	private int currentPlayer;
+	private Board board;
+	private List<Player> players;
+	private List<Card> cardSelection;
 
-	public Match()
+	public Match(MatchBuilder matchBuilder)
 	{
+		this.currentPlayer = matchBuilder.currentPlayer;
+		this.board = matchBuilder.board;
+		this.cardSelection = matchBuilder.cardSelection;
+		this.players = matchBuilder.players;
 	}
 
 	public HashMap<Coordinate, Entity> boardLayout()

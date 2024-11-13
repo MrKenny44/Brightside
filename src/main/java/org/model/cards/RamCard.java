@@ -1,4 +1,4 @@
-package org.model.Cards;
+package org.model.cards;
 
 import org.model.Board;
 
@@ -10,7 +10,7 @@ import org.model.Board;
  * @author 
  */
 
-public class ForwardCard implements Card {
+public class RamCard implements Card {
   
   // start attributes
   // end attributes
@@ -23,9 +23,8 @@ public class ForwardCard implements Card {
 
     @Override
     public String toString() {
-        return "ForwardCard";
+        return "RamCard";
     }
 
-
     // end methods
-} // end of ForwardCard
+} // end of RamCard

@@ -1,4 +1,4 @@
-package org.model.Cards;
+package org.model.cards;
 
 import org.model.Board;
 
@@ -10,7 +10,7 @@ import org.model.Board;
  * @author 
  */
 
-public class LayMinesCard implements Card {
+public class SteerCard implements Card {
   
   // start attributes
   // end attributes
@@ -23,8 +23,8 @@ public class LayMinesCard implements Card {
 
     @Override
     public String toString() {
-        return "LayMinesCard";
+        return "SteerCard";
     }
 
     // end methods
-} // end of LayMinesCard
+} // end of SteerCard

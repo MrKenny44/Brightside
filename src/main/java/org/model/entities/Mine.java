@@ -1,4 +1,5 @@
-package org.model;
+package org.model.entities;
+
 /**
  *
  * Description
@@ -7,7 +8,7 @@ package org.model;
  * @author 
  */
 
-public class Rock implements Entity
+public class Mine implements Entity
 {
 	@Override
 	public boolean isShip()
@@ -16,7 +17,8 @@ public class Rock implements Entity
 	}
 
 	@Override
-	public boolean isShip(int playerID) {
+	public boolean isShip(int playerID)
+	{
 		return false;
 	}
 }

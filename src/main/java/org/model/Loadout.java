@@ -1,6 +1,6 @@
 package org.model;
 
-import org.model.Cards.Card;
+import org.model.cards.Card;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -27,7 +27,7 @@ public class Loadout {
         this.discardPile = new ArrayList<>();
         this.drawPile = new ArrayList<>(cardSelection);
         this.shuffleDrawPile();
-        this.drawCards(3);
+        this.drawCards(Math.min(cardSelection.size(), 3));
     }
 
     // start methods
@@ -44,7 +44,7 @@ public class Loadout {
     }
 
     public Loadout drawCards(int howMany) {
-        if(howMany <= 0)
+        if(howMany <= 0 || howMany >= (drawPile.size() + discardPile.size()) )
             return this;
         if(drawPile.isEmpty()) {
             resetPiles();

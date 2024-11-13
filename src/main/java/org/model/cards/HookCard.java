@@ -1,4 +1,4 @@
-package org.model.Cards;
+package org.model.cards;
 
 import org.model.Board;
 
@@ -10,7 +10,7 @@ import org.model.Board;
  * @author 
  */
 
-public class SteerCard implements Card {
+public class HookCard implements Card {
   
   // start attributes
   // end attributes
@@ -23,8 +23,9 @@ public class SteerCard implements Card {
 
     @Override
     public String toString() {
-        return "SteerCard";
+        return "HookCard";
     }
 
+
     // end methods
-} // end of SteerCard
+} // end of HookCard

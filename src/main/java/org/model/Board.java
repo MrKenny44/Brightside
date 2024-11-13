@@ -1,6 +1,8 @@
 package org.model;
 
-import org.model.Cards.Card;
+import org.model.cards.Card;
+import org.model.entities.Entity;
+import org.model.entities.Ship;
 import org.util.T2;
 
 import java.util.HashMap;

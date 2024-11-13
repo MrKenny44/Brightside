@@ -1,4 +1,9 @@
 package org.model;
+
+import org.model.cards.Card;
+
+import java.util.List;
+
 /**
  *
  * Description
@@ -8,6 +13,16 @@ package org.model;
  */
 
 public class Setup {
+
+  Match makeMatch(int boardWith, int boardHeight, int playerCount, List<Card> cardSelection){
+    Match match = new MatchBuilder()
+            .withBoard(boardWith, boardHeight)
+            .withCards(cardSelection)
+            .withPlayers(playerCount)
+            .withCurrentPlayer()
+            .build();
+    return match;
+  }
   
   // start attributes
   private Match match;
