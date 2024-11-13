@@ -44,11 +44,10 @@ public class Loadout {
     }
 
     public Loadout drawCards(int howMany) {
-        if(howMany <= 0 || howMany >= (drawPile.size() + discardPile.size()) )
+        if(howMany <= 0 || (drawPile.isEmpty() && discardPile.isEmpty()))
             return this;
-        if(drawPile.isEmpty()) {
+        if(drawPile.isEmpty())
             resetPiles();
-        }
         Card draw = drawPile.get(drawPile.size() - 1);
         hand.add(draw);
         drawPile.remove(draw);
