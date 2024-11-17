@@ -1,0 +1,29 @@
+package org.model;
+
+public enum Movement
+{
+	FORWARD(0, 1),
+	FORWARD_RIGHT(1, 1),
+	RIGHT(1, 0),
+	BACKWARD_RIGHT(1, -1),
+	BACKWARD(0, -1),
+	BACKWARD_LEFT(-1, -1),
+	LEFT(-1, 0),
+	FORWARD_LEFT(-1, 1);
+
+	public final int laneDelta;
+	public final int progressDelta;
+
+	private Movement(int laneDelta, int progressDelta)
+	{
+		this.laneDelta = laneDelta;
+		this.progressDelta = progressDelta;
+	}
+
+	Coordinate appliedTo(Coordinate coordinate)
+	{
+		var newLane = coordinate.lane() + laneDelta;
+		var newProgress = coordinate.progress() + progressDelta;
+		return new Coordinate(newLane, newProgress);
+	}
+}

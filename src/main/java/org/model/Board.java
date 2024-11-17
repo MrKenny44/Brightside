@@ -5,9 +5,7 @@ import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.util.T2;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  *
@@ -24,28 +22,6 @@ public class Board
 	final int width;
 
 	final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
-
-
-	public class Coord
-	{
-		int lane;
-		int progress;
-
-		private Coord(int lane, int progress)
-		{
-			this.lane = lane;
-			this.progress = progress;
-		}
-	}
-
-	public Optional<Coord> coordinate(int lane, int progress)
-	{
-		if(lane >= 1 && lane <= width && progress >= 1 && progress <= length)
-			{ return Optional.of(new Coord(lane, progress)); }
-		else
-			{ return Optional.empty(); }
-	}
-
 
 	private Board(int length, int width)
 	{
@@ -77,8 +53,23 @@ public class Board
 
 	Board putEntity(Coordinate coord, Entity entity)
 	{
-		this.boardLayout.put(coord, entity);
-		return this;
+		if(entity.isRock() && coord.lane() == 1)
+			{ return this; }
+		else if(this.coordIsInBounds(coord))
+		{
+			this.boardLayout.put(coord, entity);
+			return this;
+		}
+		else
+			{ return this; }
+	}
+
+	private boolean coordIsInBounds(Coordinate coordinate)
+	{
+		return coordinate.lane() >= 1
+				&& coordinate.lane() <= width
+				&& coordinate.progress() >= 1
+				&& coordinate.progress() <= length;
 	}
 
 	Optional<Entity> at(Coordinate coordinate)
@@ -96,15 +87,78 @@ public class Board
 		return card.playOn(this, playerID);
 	}
 
-	private T2<Board, Boolean> afterMoving(int playerID, Coordinate targetCoordinate)
+	public T2<Board, Boolean> afterMoving(int playerID, Movement movement)
 	{
-		//if (shipAt(targetCoordinate).isPresent())
+		var coord_ship = findShip(playerID);
+		var originCoord = coord_ship.e1();
+		var movedShip = coord_ship.e2();
+
+		var failure = new T2<>(this, false);
+
+		var targetCoordinate = movement.appliedTo(originCoord);
+
+
+		if(!this.coordIsInBounds(targetCoordinate))
+			{ return failure; }
+		else if(shipAt(targetCoordinate).isPresent())
+			{ return failure; }
+		else
 		{
-			return new T2<>(this, false);
+			this
+				.clear(originCoord)
+				.putEntity(targetCoordinate, movedShip);
+
+			return new T2<>(this, true);
 		}
-		//else if ()
 
+	}
 
+	public T2<Board, Boolean> afterMoving(int playerID, Movement[] movements)
+	{
+		var coord_ship = findShip(playerID);
+		var originCoord = coord_ship.e1();
+		var movedShip = coord_ship.e2();
+
+		var failure = new T2<>(this, false);
+
+		if(movements.length == 0)
+			{ return failure; }
+
+		var targetCoordinates = new Coordinate[movements.length];
+		targetCoordinates[0] = movements[0].appliedTo(originCoord);
+
+		for(int i=1; i<movements.length; i++)
+		{
+			targetCoordinates[i] = movements[i].appliedTo(targetCoordinates[i-1]);
+		}
+
+		var movementCollidesWithOtherShip = Arrays.stream(targetCoordinates)
+				.anyMatch((target) -> shipAt(target).isPresent());
+
+		if(movementCollidesWithOtherShip)
+			{ return failure; }
+		else
+		{
+			//TODO actually do the thing
+			return failure;
+		}
+	}
+
+	private Board clear(Coordinate coordinate)
+	{
+		boardLayout.remove(coordinate);
+		return this;
+	}
+
+	private T2<Coordinate, Ship> findShip(int playerID)
+	{
+		for(var entry : boardLayout.entrySet())
+		{
+			if(entry.getValue().isShip(playerID))
+				{ return new T2<>(entry.getKey(), (Ship) entry.getValue()); }
+		}
+
+		throw new RuntimeException("Asked for ship that is not on board.");
 	}
 
 	private Optional<Ship> shipAt(Coordinate coordinate)

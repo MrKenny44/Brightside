@@ -5,7 +5,7 @@ import java.util.function.Function;
 
 public record T2<E1, E2>(E1 e1, E2 e2)
 {
-	static <E1, E2> T2<E1, E2> fromMapEntry(Map.Entry<E1, E2> entry)
+	public static <E1, E2> T2<E1, E2> fromMapEntry(Map.Entry<E1, E2> entry)
 	{
 		return new T2(entry.getKey(), entry.getValue());
 	}

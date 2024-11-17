@@ -25,6 +25,12 @@ public class Ship implements Entity
 
 	@Override
 	public boolean isShip(int playerID) {
+		return playerID == this.playerID;
+	}
+
+	@Override
+	public boolean isRock()
+	{
 		return false;
 	}
 }

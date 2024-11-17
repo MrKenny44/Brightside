@@ -21,4 +21,10 @@ public class Mine implements Entity
 	{
 		return false;
 	}
+
+	@Override
+	public boolean isRock()
+	{
+		return false;
+	}
 }
