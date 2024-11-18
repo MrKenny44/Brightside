@@ -1,7 +1,9 @@
 package org.model.GUI;
 
+
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
@@ -21,10 +23,13 @@ public class MenuePanel extends JPanel
     Integer maxLane = null;
     Integer maxProgess = null;
 
+    GUI frame;
+
     Font font = new Font("Dialog", Font.BOLD, 50);
 
-    public MenuePanel()
+    public MenuePanel(GUI frame)
     {       
+        this.frame = frame;
         this.setLayout(new BorderLayout());
         JPanel inputPanel = new JPanel(new GridLayout(4,1));
         JPanel buttonPanel = new JPanel(new BorderLayout());
@@ -43,6 +48,7 @@ public class MenuePanel extends JPanel
         JButton start = new JButton("Start");
         start.setPreferredSize(new Dimension(400,200));
         start.setFont(font);
+        start.addActionListener(e -> startGame());
 
         JButton close = new JButton("Beenden");
         close.setPreferredSize(new Dimension(400,200));
@@ -159,4 +165,9 @@ public class MenuePanel extends JPanel
         }   
     }
 
+    private void startGame()
+    {
+        GameWindow game = new GameWindow(frame);
+        frame.setVisible(false);
+    }
 }

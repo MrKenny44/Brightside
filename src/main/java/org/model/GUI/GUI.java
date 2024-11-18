@@ -11,7 +11,7 @@ public class GUI extends JFrame
     public static void main(String[] args)
     {
         GUI gui = new GUI();
-        MenuePanel menuePanel = new MenuePanel();
+        MenuePanel menuePanel = new MenuePanel(gui);
         gui.add(menuePanel);
         gui.pack();
         gui.setVisible(true);
@@ -22,4 +22,5 @@ public class GUI extends JFrame
         this.setPreferredSize(new Dimension(800, 500));
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
+
 }
