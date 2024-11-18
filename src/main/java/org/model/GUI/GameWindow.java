@@ -16,7 +16,7 @@ public class GameWindow extends JDialog
         this.frame = frame;
         this.setPreferredSize(new Dimension(1000, 800));
         this.setVisible(true);
-        this.addWindowListener(new windwoListenerTest());
+        this.addWindowListener(new GameWindowListener());
 
         Panel p = new Panel();
         p.setBackground(Color.BLUE);
@@ -26,7 +26,7 @@ public class GameWindow extends JDialog
         this.pack();
     }
 
-    class windwoListenerTest implements WindowListener
+    class GameWindowListener implements WindowListener
     {
 
         @Override
