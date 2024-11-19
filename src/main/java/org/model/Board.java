@@ -87,33 +87,7 @@ public class Board
 		return card.playOn(this, playerID);
 	}
 
-	public T2<Board, Boolean> afterMoving(int playerID, Movement movement)
-	{
-		var coord_ship = findShip(playerID);
-		var originCoord = coord_ship.e1();
-		var movedShip = coord_ship.e2();
-
-		var failure = new T2<>(this, false);
-
-		var targetCoordinate = movement.appliedTo(originCoord);
-
-
-		if(!this.coordIsInBounds(targetCoordinate))
-			{ return failure; }
-		else if(shipAt(targetCoordinate).isPresent())
-			{ return failure; }
-		else
-		{
-			this
-				.clear(originCoord)
-				.putEntity(targetCoordinate, movedShip);
-
-			return new T2<>(this, true);
-		}
-
-	}
-
-	public T2<Board, Boolean> afterMoving(int playerID, Movement[] movements)
+	public T2<Board, Boolean> afterMoving(int playerID, Direction[] movements)
 	{
 		var coord_ship = findShip(playerID);
 		var originCoord = coord_ship.e1();
@@ -143,6 +117,38 @@ public class Board
 			return failure;
 		}
 	}
+
+	public T2<Board, Boolean> afterMoving(int playerID, Direction direction)
+	{
+		var coord_ship = findShip(playerID);
+		var originCoord = coord_ship.e1();
+		var movedShip = coord_ship.e2();
+
+		var failure = new T2<>(this, false);
+
+		var targetCoordinate = direction.appliedTo(originCoord);
+
+
+		if(!this.coordIsInBounds(targetCoordinate))
+			{ return failure; }
+		else if(shipAt(targetCoordinate).isPresent())
+			{ return failure; }
+		else
+		{
+			this
+				.clear(originCoord)
+				.putEntity(targetCoordinate, movedShip);
+
+			return new T2<>(this, true);
+		}
+
+	}
+
+	/*public T2<Board, Boolean> afterManeuvering(int playerID, Direction direction)
+	{
+		throw new RuntimeException("Not implemented yet.");
+	}*/
+
 
 	private Board clear(Coordinate coordinate)
 	{

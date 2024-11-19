@@ -20,8 +20,7 @@ public class BoardTest
 	@Test void
 	preparing_a_board_for_play_puts_three_ships_on_the_second_through_fourth_field_on_the_lowest_progress_position()
 	{
-		var board = new Board();
-		board = board.prepared();
+		var board = new Board().prepared();
 		assertTrue(board.at(new Coordinate(2,1)).get().isShip());
 		assertTrue(board.at(new Coordinate(3,1)).get().isShip());
 		assertTrue(board.at(new Coordinate(4,1)).get().isShip());
@@ -36,7 +35,7 @@ public class BoardTest
 
 		var board_success = new Board()
 				.putEntity(movementOrigin, new Ship(1))
-				.afterMoving(1, Movement.FORWARD);
+				.afterMoving(1, Direction.FORWARD);
 
 		var boardAfterMoving = board_success.e1();
 		var moveWasSuccessful = board_success.e2();
@@ -55,7 +54,7 @@ public class BoardTest
 		var board_success = new Board()
 				.putEntity(ship1Position, new Ship(1))
 				.putEntity(ship2Position, new Ship(2))
-				.afterMoving(1, Movement.RIGHT);
+				.afterMoving(1, Direction.RIGHT);
 
 		var boardAfterAttempt = board_success.e1();
 		var moveWasSuccessful = board_success.e2();
@@ -76,13 +75,13 @@ public class BoardTest
 						.putEntity(new Coordinate(5,1), new Ship(4));
 
 		var couldMoveThroughLowerLeftCorner = boardWithShipsInCorners
-				.afterMoving(1, Movement.BACKWARD_LEFT).e2();
+				.afterMoving(1, Direction.BACKWARD_LEFT).e2();
 		var couldMoveThroughUpperLeftCorner = boardWithShipsInCorners
-				.afterMoving(2, Movement.FORWARD_LEFT).e2();
+				.afterMoving(2, Direction.FORWARD_LEFT).e2();
 		var couldMoveThroughUpperRightCorner = boardWithShipsInCorners
-				.afterMoving(3, Movement.FORWARD_RIGHT).e2();
+				.afterMoving(3, Direction.FORWARD_RIGHT).e2();
 		var couldMoveThroughLowerRightCorner = boardWithShipsInCorners
-				.afterMoving(4, Movement.BACKWARD_RIGHT).e2();
+				.afterMoving(4, Direction.BACKWARD_RIGHT).e2();
 
 		assertFalse(couldMoveThroughLowerLeftCorner);
 		assertFalse(couldMoveThroughUpperLeftCorner);

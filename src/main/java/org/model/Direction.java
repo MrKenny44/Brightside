@@ -1,6 +1,6 @@
 package org.model;
 
-public enum Movement
+public enum Direction
 {
 	FORWARD(0, 1),
 	FORWARD_RIGHT(1, 1),
@@ -14,7 +14,7 @@ public enum Movement
 	public final int laneDelta;
 	public final int progressDelta;
 
-	private Movement(int laneDelta, int progressDelta)
+	private Direction(int laneDelta, int progressDelta)
 	{
 		this.laneDelta = laneDelta;
 		this.progressDelta = progressDelta;
