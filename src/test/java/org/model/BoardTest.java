@@ -34,7 +34,7 @@ public class BoardTest
 		var movementTarget = new Coordinate(1,3);
 
 		var board_success = new Board()
-				.putEntity(movementOrigin, new Ship(1))
+				.placeEntity(movementOrigin, new Ship(1))
 				.afterMoving(1, Direction.FORWARD);
 
 		var boardAfterMoving = board_success.e1();
@@ -52,8 +52,8 @@ public class BoardTest
 		var ship2Position = new Coordinate(4,4);
 
 		var board_success = new Board()
-				.putEntity(ship1Position, new Ship(1))
-				.putEntity(ship2Position, new Ship(2))
+				.placeEntity(ship1Position, new Ship(1))
+				.placeEntity(ship2Position, new Ship(2))
 				.afterMoving(1, Direction.RIGHT);
 
 		var boardAfterAttempt = board_success.e1();
@@ -69,10 +69,10 @@ public class BoardTest
 	{
 		var boardWithShipsInCorners =
 				new Board()
-						.putEntity(new Coordinate(1,1), new Ship(1))
-						.putEntity(new Coordinate(1,10), new Ship(2))
-						.putEntity(new Coordinate(5,10), new Ship(3))
-						.putEntity(new Coordinate(5,1), new Ship(4));
+						.placeEntity(new Coordinate(1,1), new Ship(1))
+						.placeEntity(new Coordinate(1,10), new Ship(2))
+						.placeEntity(new Coordinate(5,10), new Ship(3))
+						.placeEntity(new Coordinate(5,1), new Ship(4));
 
 		var couldMoveThroughLowerLeftCorner = boardWithShipsInCorners
 				.afterMoving(1, Direction.BACKWARD_LEFT).e2();
@@ -91,12 +91,21 @@ public class BoardTest
 	}
 
 	@Test void
-	trying_to_put_a_rock_on_the_base_line_fails_and_does_not_change_the_board()
+	a_ship_colliding_with_an_obstacle_is_set_back_by_two_units_of_progress_until_blocked_by_another_ship_or_colliding_again()
 	{
-		var boardAfterAttempt = new Board()
-				.putEntity(new Coordinate(1,3), new Rock());
+		var board_success = new Board()
+				.placeEntity(new Coordinate(4,5), new Ship(1))
+				.placeEntity(new Coordinate(5,6), new Rock())
+				.afterMoving(1, Direction.FORWARD_RIGHT);
 
-		assertTrue(boardAfterAttempt.at(new Coordinate(1,3)).isEmpty());
+		var boardAfterCollision = board_success.e1();
+		var moveWasSuccessful = board_success.e2();
+
+		assertTrue(moveWasSuccessful);
+		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(5,6)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(5,5)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(5,4)).get().isShip(1));
 	}
 
 }

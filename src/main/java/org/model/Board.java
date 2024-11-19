@@ -7,14 +7,6 @@ import org.util.T2;
 
 import java.util.*;
 
-/**
- *
- * Description
- *
- * @version 1.0 from 22.10.2024
- * @author
- */
-
 public class Board
 {
 
@@ -44,27 +36,104 @@ public class Board
 		return boardLayout.isEmpty();
 	}
 
+	private boolean shipCanMoveTo(Coordinate target)
+	{
+		var targetIsOccupiedByOtherShip = at(target).filter(Entity::isShip).isEmpty();
+		return targetIsOccupiedByOtherShip && positionIsInBounds(target);
+	}
+
 	public Board prepared()
 	{
-		return this.putEntity(new Coordinate(2,1), new Ship(0))
-				.putEntity(new Coordinate(3,1), new Ship(1))
-				.putEntity(new Coordinate(4,1), new Ship(2));
+		return this.placeEntity(new Coordinate(2,1), new Ship(0))
+				.placeEntity(new Coordinate(3,1), new Ship(1))
+				.placeEntity(new Coordinate(4,1), new Ship(2));
 	}
 
-	Board putEntity(Coordinate coord, Entity entity)
+
+	Board placeEntity(Coordinate position, Entity placedEntity)
 	{
-		if(entity.isRock() && coord.lane() == 1)
+		if(!positionIsInBounds(position))
 			{ return this; }
-		else if(this.coordIsInBounds(coord))
+
+		if(at(position).isEmpty())
 		{
-			this.boardLayout.put(coord, entity);
+			boardLayout.put(position, placedEntity);
 			return this;
 		}
-		else
-			{ return this; }
+
+		var preexistingEntity = at(position).get();
+
+		var collision = placedEntity.landOn(preexistingEntity);
+
+		switch(collision)
+		{
+			case ROCK_LANDS_ON_ANYTHING ->
+				{ throw new RuntimeException("Cannot put Rock on non-empty space. This case needs checking."); }
+
+			case SHIP_LANDS_ON_SHIP ->
+				{ throw new RuntimeException("Cannot put ship on other ship. This case needs checking."); }
+
+			case MINE_LANDS_ON_MINE ->
+				{ boardLayout.remove(position); }
+
+			case MINE_LANDS_ON_ROCK ->
+			{
+				boardLayout.remove(position);
+				//spawnRock();
+			}
+
+			case MINE_LANDS_ON_SHIP ->
+				{ setBack((Ship) placedEntity, position); }
+
+			case SHIP_LANDS_ON_MINE ->
+			{
+				boardLayout.remove(position);
+				setBack((Ship) placedEntity, position);
+			}
+
+			case SHIP_LANDS_ON_ROCK ->
+			{
+				boardLayout.remove(position);
+				setBack((Ship) placedEntity, position);
+				//spawnRock();
+			}
+
+		}
+
+		return this;
 	}
 
-	private boolean coordIsInBounds(Coordinate coordinate)
+
+	private Board setBack(Ship ship, Coordinate previousPosition)
+	{
+		var targetPosition = previousPosition;
+		var pendingSteps = 2;
+
+		var blockedByShipOrBorder = false;
+		var hitAnObstacle = false;
+
+		do
+		{
+			targetPosition = Direction.BACKWARD.appliedTo(targetPosition);
+			pendingSteps -= 1;
+			blockedByShipOrBorder = !shipCanMoveTo(targetPosition);
+			hitAnObstacle = at(targetPosition).filter((ent)->ent.isMine()||ent.isRock()).isPresent();
+		} while(pendingSteps > 0 && !blockedByShipOrBorder && !hitAnObstacle);
+		
+		if(blockedByShipOrBorder)
+			{ boardLayout.put(Direction.FORWARD.appliedTo(targetPosition), ship); }
+		else if(hitAnObstacle)
+			{ placeEntity(targetPosition, ship); }
+		else if(pendingSteps == 0)
+			{ boardLayout.put(targetPosition, ship); }
+
+
+		return this;
+
+	}
+
+
+	private boolean positionIsInBounds(Coordinate coordinate)
 	{
 		return coordinate.lane() >= 1
 				&& coordinate.lane() <= width
@@ -79,7 +148,7 @@ public class Board
 
 	private Board afterPlaying(int playerID, Card card)
 	{
-		return null;
+		throw new RuntimeException("Under construction.");
 	}
 
 	Board afterMove(Card card, int playerID)
@@ -87,6 +156,7 @@ public class Board
 		return card.playOn(this, playerID);
 	}
 
+	/*
 	public T2<Board, Boolean> afterMoving(int playerID, Direction[] movements)
 	{
 		var coord_ship = findShip(playerID);
@@ -116,39 +186,46 @@ public class Board
 			//TODO actually do the thing
 			return failure;
 		}
-	}
+	}*/
 
 	public T2<Board, Boolean> afterMoving(int playerID, Direction direction)
 	{
-		var coord_ship = findShip(playerID);
-		var originCoord = coord_ship.e1();
-		var movedShip = coord_ship.e2();
+		var origin_ship = findShip(playerID);
+		var origin = origin_ship.e1();
+		var movedShip = origin_ship.e2();
 
 		var failure = new T2<>(this, false);
 
-		var targetCoordinate = direction.appliedTo(originCoord);
+		var target = direction.appliedTo(origin);
 
 
-		if(!this.coordIsInBounds(targetCoordinate))
-			{ return failure; }
-		else if(shipAt(targetCoordinate).isPresent())
+		if(!shipCanMoveTo(target))
 			{ return failure; }
 		else
 		{
 			this
-				.clear(originCoord)
-				.putEntity(targetCoordinate, movedShip);
+				.clear(origin)
+				.placeEntity(target, movedShip);
 
 			return new T2<>(this, true);
 		}
 
 	}
 
-	/*public T2<Board, Boolean> afterManeuvering(int playerID, Direction direction)
+	public T2<Board, Boolean> afterManeuvering(int playerID, Direction direction)
 	{
-		throw new RuntimeException("Not implemented yet.");
-	}*/
+		throw new RuntimeException("Under construction.");
+	}
 
+	public T2<Board, Boolean> afterShooting(int playerID, Direction direction)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public T2<Board, Boolean> afterLayingMines(int playerID, Coordinate[] targets)
+	{
+		throw new RuntimeException("Under construction.");
+	}
 
 	private Board clear(Coordinate coordinate)
 	{
@@ -156,7 +233,7 @@ public class Board
 		return this;
 	}
 
-	private T2<Coordinate, Ship> findShip(int playerID)
+	public T2<Coordinate, Ship> findShip(int playerID)
 	{
 		for(var entry : boardLayout.entrySet())
 		{

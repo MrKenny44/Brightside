@@ -1,4 +1,7 @@
 package org.model.entities;
+
+import org.model.Collision;
+
 /**
  *
  * Description
@@ -14,4 +17,8 @@ public interface Entity
 	public boolean isRock();
 
 	public boolean isShip(int playerID);
+
+	public boolean isMine();
+
+	public Collision landOn(Entity other);
 }
