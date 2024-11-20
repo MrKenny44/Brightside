@@ -16,17 +16,17 @@ import java.util.List;
 public class Match
 {
 
-	private int currentPlayer;
+	private Player currentPlayer;
 	private Board board;
 	private List<Player> players;
 	private List<Card> cardSelection;
 
-	public Match(MatchBuilder matchBuilder)
+	public Match(Setup setup)
 	{
-		this.currentPlayer = matchBuilder.currentPlayer;
-		this.board = matchBuilder.board;
-		this.cardSelection = matchBuilder.cardSelection;
-		this.players = matchBuilder.players;
+		this.cardSelection = setup.cardSelection;
+		this.players = setup.players;
+		this.board = setup.board;
+		this.currentPlayer = setup.currentPlayer;
 	}
 
 	public HashMap<Coordinate, Entity> boardLayout()

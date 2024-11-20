@@ -6,7 +6,8 @@ import java.awt.*;
 
 import static java.awt.GridBagConstraints.RELATIVE;
 
-public class MatchPanel extends JPanel {
+public class MatchPanel extends JPanel
+{
     NavigationPanel navPanel;
     CardsPanel cardsPanel;
     BoardPanel boardPanel;
@@ -15,7 +16,8 @@ public class MatchPanel extends JPanel {
      * TODO: https://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html
      */
 
-    public MatchPanel(int boardWidth, int boardHeight) {
+    public MatchPanel(int boardWidth, int boardHeight)
+    {
         navPanel = new NavigationPanel();
         cardsPanel = new CardsPanel();
         boardPanel = new BoardPanel(boardWidth,boardHeight);
@@ -37,7 +39,6 @@ public class MatchPanel extends JPanel {
         gbc.weightx = 1.0;
         gbc.weighty = 0.5;
         gbc.fill = GridBagConstraints.BOTH;
-        gbc.insets = new Insets(0,0,0,0);
         this.add(boardPanel, gbc);
 
         gbc.gridx = 0;

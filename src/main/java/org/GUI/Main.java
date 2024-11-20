@@ -12,8 +12,8 @@ public class Main extends JFrame {
     public static void main(String[] args)
     {
 
-        int boardWidth = 15;    // MIN = 10, MAX = 26
-        int boardHeight = 9;    // MIN = 3, MAX = 9
+        int boardWidth = 12;    // MIN = 10, MAX = 26
+        int boardHeight = 5;    // MIN = 3, MAX = 9
         screenWidth = Math.min(boardWidth * 48 + 15, Toolkit.getDefaultToolkit().getScreenSize().width);
         Main gui = new Main();
         MatchPanel matchPanel = new MatchPanel(boardWidth,boardHeight);

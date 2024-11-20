@@ -7,13 +7,15 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Description
+ * Loadout: This class is for holding and maintaining the players loadout,
+ * containing hand cards, draw pile and discard pile
  *
- * @author
- * @version 1.0 from 22.10.2024
+ * @author Florian Boekholder, Mohammad El-Charif, Trygve de Freese
+ * @version 1.0 from 20.11.2024
  */
 
-public class Loadout {
+public class Loadout
+{
 
     // start attributes
     private List<Card> drawPile;
@@ -22,7 +24,8 @@ public class Loadout {
     // end attributes
 
 
-    public Loadout(List<Card> cardSelection) {
+    public Loadout(List<Card> cardSelection)
+    {
         this.hand = new ArrayList<>();
         this.discardPile = new ArrayList<>();
         this.drawPile = new ArrayList<>(cardSelection);
@@ -31,19 +34,23 @@ public class Loadout {
     }
 
     // start methods
-    public Card chooseCard(int cardNumber) {
-        if(hand.isEmpty() ||cardNumber < 0 || cardNumber >= hand.size()) {
+    public Card chooseCard(int cardNumber)
+    {
+        if(hand.isEmpty() ||cardNumber < 0 || cardNumber >= hand.size())
+        {
             return null;
         }
         return hand.get(cardNumber);
     }
 
-    public Loadout shuffleDrawPile() {
+    public Loadout shuffleDrawPile()
+    {
         Collections.shuffle(drawPile);
         return this;
     }
 
-    public Loadout drawCards(int howMany) {
+    public Loadout drawCards(int howMany)
+    {
         if(howMany <= 0 || (drawPile.isEmpty() && discardPile.isEmpty()))
             return this;
         if(drawPile.isEmpty())
@@ -55,20 +62,23 @@ public class Loadout {
         return drawCards(howMany);
     }
 
-    private void resetPiles() {
+    private void resetPiles()
+    {
         drawPile = discardPile;
         discardPile = new ArrayList<>();
         shuffleDrawPile();
     }
 
-    public Loadout playCard(Card card) {
+    public Loadout playCard(Card card)
+    {
         discardPile.add(card);
         hand.remove(card);
         return this;
     }
 
     @Override
-    public String toString() {
+    public String toString()
+    {
         return "Loadout{" + "\n" +
                 "drawPile = " + drawPile + "\n" +
                 "hand = " + hand + "\n" +
