@@ -118,7 +118,8 @@ public class Board
 			pendingSteps -= 1;
 			blockedByShipOrBorder = !shipCanMoveTo(targetPosition);
 			hitAnObstacle = at(targetPosition).filter((ent)->ent.isMine()||ent.isRock()).isPresent();
-		} while(pendingSteps > 0 && !blockedByShipOrBorder && !hitAnObstacle);
+		}
+		while(pendingSteps > 0 && !blockedByShipOrBorder && !hitAnObstacle);
 		
 		if(blockedByShipOrBorder)
 			{ boardLayout.put(Direction.FORWARD.appliedTo(targetPosition), ship); }
@@ -156,37 +157,11 @@ public class Board
 		return card.playOn(this, playerID);
 	}
 
-	/*
+
 	public T2<Board, Boolean> afterMoving(int playerID, Direction[] movements)
 	{
-		var coord_ship = findShip(playerID);
-		var originCoord = coord_ship.e1();
-		var movedShip = coord_ship.e2();
-
-		var failure = new T2<>(this, false);
-
-		if(movements.length == 0)
-			{ return failure; }
-
-		var targetCoordinates = new Coordinate[movements.length];
-		targetCoordinates[0] = movements[0].appliedTo(originCoord);
-
-		for(int i=1; i<movements.length; i++)
-		{
-			targetCoordinates[i] = movements[i].appliedTo(targetCoordinates[i-1]);
-		}
-
-		var movementCollidesWithOtherShip = Arrays.stream(targetCoordinates)
-				.anyMatch((target) -> shipAt(target).isPresent());
-
-		if(movementCollidesWithOtherShip)
-			{ return failure; }
-		else
-		{
-			//TODO actually do the thing
-			return failure;
-		}
-	}*/
+		throw new RuntimeException("Under construction.");
+	}
 
 	public T2<Board, Boolean> afterMoving(int playerID, Direction direction)
 	{
@@ -223,6 +198,16 @@ public class Board
 	}
 
 	public T2<Board, Boolean> afterLayingMines(int playerID, Coordinate[] targets)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public T2<Board, Boolean> afterHook(int playerID, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public T2<Board, Boolean> afterRamming(int playerID, Direction direction)
 	{
 		throw new RuntimeException("Under construction.");
 	}
