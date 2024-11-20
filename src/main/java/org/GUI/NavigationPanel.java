@@ -6,13 +6,15 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class NavigationPanel extends JPanel {
+public class NavigationPanel extends JPanel
+{
 
     JButton back;
     JButton save;
     JButton rules;
 
-    public NavigationPanel() {
+    public NavigationPanel()
+    {
         this.setLayout(new FlowLayout(FlowLayout.RIGHT));
         this.setBackground(new Color(230, 205, 129));
         back = createButton("Zurück ins Hauptmenü", new Color(255, 213, 213),new Color(255, 51, 51));
@@ -41,7 +43,8 @@ public class NavigationPanel extends JPanel {
         this.add(rules);
     }
 
-    JButton createButton(String buttonTxt, Color backgroundColor, Color borderColor) {
+    JButton createButton(String buttonTxt, Color backgroundColor, Color borderColor)
+    {
         JButton button = new JButton(buttonTxt);
         button.setBackground(backgroundColor);
         button.setBorder(new LineBorder(borderColor));

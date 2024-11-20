@@ -1,9 +1,6 @@
 package org.model.GUI;
-import org.model.Match;
-import org.model.Setup;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import java.awt.Dimension;
 
 public class GUI extends JFrame
