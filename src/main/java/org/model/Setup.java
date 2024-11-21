@@ -1,23 +1,15 @@
 package org.model;
 
-import org.model.cards.Card;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Setup: This class is for generating a new match using builder pattern.
- *
- * @author Florian Boekholder, Mohammad El-Charif, Trygve de Freese
- * @version 1.0 from 20.11.2024
- */
 public class Setup
 {
 
     Player currentPlayer;
-    Board board;
-    List<Player> players;
-    List<Card> cardSelection = new ArrayList<>();
+    Board board = getDefaultBoard();
+    List<Player> players = getDefaultPlayers();
+    List<Card> cardSelection = getDefaultDeck();
 
     public Setup withCards(List<Card> cards)
     {
@@ -34,7 +26,7 @@ public class Setup
         return this;
     }
 
-    public Setup withCurrentPlayer(Player player)
+    public Setup withStartingPlayer(Player player)
     {
         this.currentPlayer = player;
         return this;
@@ -62,12 +54,47 @@ public class Setup
             players.add(p);
         }
         this.players = players;
-        this.currentPlayer = players.get(0);
+        this.currentPlayer = players.getFirst();
         return this;
     }
 
     public Match build() {
+        if(currentPlayer == null) {
+            currentPlayer = players.getFirst();
+        }
         return new Match(this);
     }
+
+    private List<Card> getDefaultDeck() {
+        List<Card> cards = new ArrayList<>();
+        cards.add(Card.BROADSIDE_RIGHT);
+        cards.add(Card.BROADSIDE_LEFT);
+        cards.add(Card.FORWARD_ONE);
+        cards.add(Card.FORWARD_TWO);
+        cards.add(Card.FORWARD_TWO);
+        cards.add(Card.STEER);
+        cards.add(Card.STEER);
+        cards.add(Card.STEER);
+        cards.add(Card.HOOK);
+        cards.add(Card.RAM);
+        cards.add(Card.LAY_MINES);
+        cards.add(Card.MANEUVER);
+        return cards;
+    }
+
+    private List<Player> getDefaultPlayers() {
+        List<Player> players = new ArrayList<>();
+        players.add(new Player(0));
+        players.add(new Player(1));
+        players.add(new Player(2));
+        players.add(new Player(3));
+        return players;
+    }
+
+    private Board getDefaultBoard() {
+        //Board board = new Board(5,10);
+        return null;
+    }
+    
 
 }

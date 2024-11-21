@@ -1,5 +1,8 @@
 package org.GUI;
 
+import org.model.Card;
+import org.model.Coordinate;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
@@ -17,6 +20,11 @@ public class BoardPanel extends JPanel
     int currentTile;
     public static final int TILE_SIZE = 48;
     Timer tileChangeTimer;
+
+    Card clickedCard;
+    Coordinate[] clickedCoordinates;
+
+
 
     public BoardPanel(int width, int height)
     {

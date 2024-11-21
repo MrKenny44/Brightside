@@ -1,6 +1,7 @@
 package org.model;
-import org.model.cards.Card;
 import org.model.entities.Entity;
+import org.model.moves.Move;
+import org.util.T2;
 
 import java.util.HashMap;
 import java.util.List;
@@ -29,6 +30,10 @@ public class Match
 		this.currentPlayer = setup.currentPlayer;
 	}
 
+	public T2<Board, Boolean> executeMove(Move move) {
+		return board.afterMove(move, currentPlayer.getPlayerID());
+	}
+
 	public HashMap<Coordinate, Entity> boardLayout()
 	{
 		return board.boardLayout();
@@ -38,5 +43,10 @@ public class Match
 	{
 		return this;
 	}
+
+	public Coordinate getCurrentPLayerPosition() {
+		return board.findShip(currentPlayer.getPlayerID()).e1();
+	}
+
 
 }
