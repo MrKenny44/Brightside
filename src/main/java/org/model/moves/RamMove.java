@@ -16,4 +16,8 @@ public class RamMove  implements Move {
     public T2<Board, Boolean> playOn(Board board, int playerID) {
         return board.afterRamming(playerID, direction);
     }
+
+    public Direction getDirection() {
+        return direction;
+    }
 }

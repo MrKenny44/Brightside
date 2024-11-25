@@ -7,6 +7,10 @@ import org.model.Direction;
 public class MoveFactory {
 
     public Move makeMove(Card card, Coordinate[] targets, Coordinate position) {
+        if (card == null) {
+            throw new NullPointerException("card is null");
+        }
+
         switch(card) {
             case HOOK -> {
                 return createHookMove(targets[0]);
@@ -36,7 +40,7 @@ public class MoveFactory {
                 return createLayMinesMove(targets);
             }
             default -> {
-                throw new RuntimeException("Unknown Card " + card);
+                throw new RuntimeException("Unknown Card.");
             }
         }
     }

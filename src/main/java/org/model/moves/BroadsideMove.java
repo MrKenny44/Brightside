@@ -16,4 +16,8 @@ public class BroadsideMove  implements Move {
     public T2<Board, Boolean> playOn(Board board, int playerID) {
         return board.afterShooting(playerID, direction);
     }
+
+    public Direction getDirection() {
+        return direction;
+    }
 }

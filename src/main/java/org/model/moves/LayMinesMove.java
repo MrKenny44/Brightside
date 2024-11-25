@@ -17,4 +17,8 @@ public class LayMinesMove  implements Move {
     public T2<Board, Boolean> playOn(Board board, int playerID) {
         return board.afterLayingMines(playerID, targets);
     }
+
+    public Coordinate[] getTargets() {
+        return targets;
+    }
 }

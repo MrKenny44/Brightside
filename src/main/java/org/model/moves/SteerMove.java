@@ -16,4 +16,8 @@ public class SteerMove implements Move {
     public T2<Board, Boolean> playOn(Board board, int playerID) {
         return board.afterMoving(playerID, direction);
     }
+
+    public Direction getDirection() {
+        return direction;
+    }
 }

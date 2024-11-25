@@ -16,4 +16,8 @@ public class ManeuverMove  implements Move {
     public T2<Board, Boolean> playOn(Board board, int playerID) {
         return board.afterManeuvering(playerID, direction);
     }
+
+    public Direction getDirection() {
+        return direction;
+    }
 }

@@ -16,4 +16,8 @@ public class HookMove  implements Move {
     public T2<Board, Boolean> playOn(Board board, int playerID) {
         return board.afterHook(playerID, target);
     }
+
+    public Coordinate getTarget() {
+        return target;
+    }
 }

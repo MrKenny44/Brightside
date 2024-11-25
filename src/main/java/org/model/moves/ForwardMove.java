@@ -21,5 +21,7 @@ public class ForwardMove  implements Move {
         return board.afterMoving(playerID, directions);
     }
 
-
+    public Direction[] getDirections() {
+        return directions;
+    }
 }
