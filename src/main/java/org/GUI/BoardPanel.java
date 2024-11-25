@@ -15,8 +15,6 @@ public class BoardPanel extends JPanel implements MouseListener
     final int widthInFields, heightInFields;
     BufferedImage[] waves;
     BufferedImage standardMarker;
-    BufferedImage background;
-
 
     int currentTile;
     public static final int TILE_SIZE = 48;
@@ -29,8 +27,7 @@ public class BoardPanel extends JPanel implements MouseListener
 
     public BoardPanel(int width, int height, int windowWidth, int windowHeight)
     {
-        //this.setPreferredSize(new Dimension(TILE_SIZE * width, TILE_SIZE * height));
-        this.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(255, 255, 255)));
+        //this.setPreferredSize(new Dimension(1200, getHeight()));
         //this.setBackground(new Color(38, 52, 59));
         this.setOpaque(false);
         this.widthInFields = width;
@@ -45,7 +42,7 @@ public class BoardPanel extends JPanel implements MouseListener
 
         this.addMouseListener(this);
 
-        background = new BufferedImage(1200, 800, BufferedImage.TYPE_INT_ARGB);
+
         waves = new BufferedImage[6];
         standardMarker = new BufferedImage(TILE_SIZE, TILE_SIZE, BufferedImage.TYPE_INT_ARGB);
 
@@ -67,7 +64,6 @@ public class BoardPanel extends JPanel implements MouseListener
                 waves[i] = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream("/waves/Wellen" + i + ".png")));
             }
             standardMarker = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream("/marker/standardmarker.png")));
-            background = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream("/backgrounds/matchbackground.jpg")));
         } catch (IOException e)
         {
             e.printStackTrace();
@@ -89,11 +85,28 @@ public class BoardPanel extends JPanel implements MouseListener
     public void paintComponent(Graphics g)
     {
         super.paintComponent(g);
-        drawBackground(g);
-        drawWaves(g);
+
+        int currentWidth = getWidth();
+        int currentHeight = getHeight();
+
+        double scaleX = currentWidth / (double) 1183;
+        double scaleY = currentHeight / (double) 324;
+        double scale = Math.min(scaleX, scaleY);
+
+        int newWidth = (int) (1183 * scale);
+        int newHeight = (int) (324 * scale);
+
+        int offsetX = (currentWidth - newWidth) / 2;
+        int offsetY = (currentHeight - newHeight) / 2;
+
+        Graphics2D g2d = (Graphics2D) g;
+        g2d.translate(offsetX, offsetY);
+        g2d.scale(scale, scale);
+
+        drawWaves(g2d);
     }
 
-    private void drawWaves(Graphics g)
+    private void drawWaves(Graphics2D g)
     {
         g.setColor(new Color(255,255,255));
         for(int y = 0; y < heightInFields; y++)
@@ -105,13 +118,9 @@ public class BoardPanel extends JPanel implements MouseListener
                 g.drawLine(boardStartX, boardStartY, boardEndX, boardStartY); // top horizontal
                 g.drawLine(boardStartX, boardStartY, boardStartX, boardEndY); // left vertical
                 g.drawLine(boardStartX, boardEndY, boardEndX, boardEndY); // bottom horizontal
-                g.drawLine(boardEndX, boardStartY, boardEndX, boardEndY); // left vertical
+                g.drawLine(boardEndX, boardStartY, boardEndX, boardEndY); // right vertical
             }
         }
-    }
-
-    private void drawBackground(Graphics g) {
-        g.drawImage(background, 0, 0, 1200, 400, this);
     }
 
     private void updateTile()
@@ -169,6 +178,7 @@ public class BoardPanel extends JPanel implements MouseListener
             default -> 0;
         };
     }
+
 
 
 }

@@ -4,6 +4,8 @@ import org.tiles.TileSheet;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
@@ -21,7 +23,7 @@ public class CardsPanel extends JPanel implements MouseListener
     {
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.setBackground(new Color(124, 95, 67));
-        this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        //this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         //this.setOpaque(false);
 
         this.addMouseListener(this);
@@ -50,10 +52,29 @@ public class CardsPanel extends JPanel implements MouseListener
     public void paintComponent(Graphics g)
     {
         super.paintComponent(g);
-        drawCards(g);
+
+        int currentWidth = getWidth();
+        int currentHeight = getHeight();
+
+        double scaleX = currentWidth / (double) 560;
+        double scaleY = currentHeight / (double) 325;
+        double scale = Math.min(scaleX, scaleY);
+
+        int newWidth = (int) (560 * scale);
+        int newHeight = (int) (325 * scale);
+
+        int offsetX = (currentWidth - newWidth) / 2;
+        int offsetY = (currentHeight - newHeight) / 2;
+
+        Graphics2D g2d = (Graphics2D) g;
+        g2d.translate(offsetX, offsetY);
+        g2d.scale(scale, scale);
+
+
+        drawCards(g2d);
     }
 
-    public void drawCards(Graphics g)
+    public void drawCards(Graphics2D g)
     {
         int y = 0;
         for(int x = 0; x < playerHand.length; x++) {
@@ -69,7 +90,7 @@ public class CardsPanel extends JPanel implements MouseListener
 
     @Override
     public void mouseClicked(MouseEvent e) {
-
+        System.out.println(e.getX() + " " + e.getY());
     }
 
     @Override
@@ -91,4 +112,6 @@ public class CardsPanel extends JPanel implements MouseListener
     public void mouseExited(MouseEvent e) {
 
     }
+
+
 }

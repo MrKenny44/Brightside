@@ -12,8 +12,8 @@ public class Main extends JFrame {
     public static void main(String[] args)
     {
 
-        int boardWidth = 18;    // 12, 18, 22
-        int boardHeight = 5;    // 4, 5, 6
+        int boardWidth = 22;    // 12, 18, 22
+        int boardHeight = 6;    // 4, 5, 6
 
         Main gui = new Main();
         MatchPanel matchPanel = new MatchPanel(boardWidth,boardHeight, windowWidth, windowHeight);
@@ -25,7 +25,7 @@ public class Main extends JFrame {
     public Main()
     {
         this.setPreferredSize(new Dimension(windowWidth, windowHeight));
-        this.setResizable(false);
+        //this.setResizable(false);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
 

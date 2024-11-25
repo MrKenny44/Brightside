@@ -21,9 +21,9 @@ public class NavigationPanel extends JPanel
     {
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
         //this.setBackground(new Color(0, 169, 255));
-        this.setBackground(new Color(98, 175, 197));
+        //this.setBackground(new Color(98, 175, 197));
         //this.setBorder(new MatteBorder(0,0,1,0, new Color(255, 255, 255)));
-        //this.setOpaque(false);
+        this.setOpaque(false);
         back = createButton("Zurück ins Hauptmenü", new Color(255, 213, 213),new Color(255, 51, 51));
         back.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
