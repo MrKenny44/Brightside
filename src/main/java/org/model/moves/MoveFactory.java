@@ -1,37 +1,74 @@
 package org.model.moves;
 
+import org.model.Card;
 import org.model.Coordinate;
 import org.model.Direction;
 
 public class MoveFactory {
 
-    public BroadsideMove createBroadsideMove(Direction direction) {
+    public Move makeMove(Card card, Coordinate[] targets, Coordinate position) {
+        switch(card) {
+            case HOOK -> {
+                return createHookMove(targets[0]);
+            }
+            case FORWARD_ONE -> {
+                return  createForwardMove(1);
+            }
+            case FORWARD_TWO -> {
+                return createForwardMove(2);
+            }
+            case RAM -> {
+                return createRamMove(position, targets[0]);
+            }
+            case MANEUVER -> {
+                return createManeuverMove(Direction.FORWARD);
+            }
+            case STEER -> {
+                return createSteerMove(position, targets[0]);
+            }
+            case BROADSIDE_LEFT -> {
+                return createBroadsideMove(Direction.LEFT);
+            }
+            case BROADSIDE_RIGHT -> {
+                return createBroadsideMove(Direction.RIGHT);
+            }
+            case LAY_MINES -> {
+                return createLayMinesMove(targets);
+            }
+            default -> {
+                throw new RuntimeException("Unknown Card " + card);
+            }
+        }
+    }
+
+
+    private BroadsideMove createBroadsideMove(Direction direction) {
         return new BroadsideMove(direction);
     }
 
-    public SteerMove createSteerMove(Coordinate position,  Coordinate target) {
+    private SteerMove createSteerMove(Coordinate position,  Coordinate target) {
         Direction direction = computeVector(position, target);
         return new SteerMove(direction);
     }
 
-    public ForwardMove createForwardMove(int howMany) {
+    private ForwardMove createForwardMove(int howMany) {
         return new ForwardMove(howMany);
     }
 
-    public HookMove createHookMove(Coordinate target) {
+    private HookMove createHookMove(Coordinate target) {
         return new HookMove(target);
     }
 
-    public LayMinesMove createLayMinesMove(Coordinate[] targets) {
+    private LayMinesMove createLayMinesMove(Coordinate[] targets) {
         return new LayMinesMove(targets);
     }
 
-    public RamMove createRamMove(Coordinate position,  Coordinate target) {
+    private RamMove createRamMove(Coordinate position,  Coordinate target) {
         Direction direction = computeVector(position, target);
         return new RamMove(direction);
     }
 
-    public ManeuverMove createManeuverMove(Direction direction) {
+    private ManeuverMove createManeuverMove(Direction direction) {
         return new ManeuverMove(direction);
     }
 

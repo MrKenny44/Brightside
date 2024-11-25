@@ -34,8 +34,8 @@ public class Setup
 
     public Setup withBoard(int boardWidth, int boardLength)
     {
-        //Board b = new Board(boardWidth, boardLength);
-        //this.board = b;
+        Board b = new Board(boardWidth, boardLength);
+        this.board = b;
         return this;
     }
 
@@ -92,8 +92,8 @@ public class Setup
     }
 
     private Board getDefaultBoard() {
-        //Board board = new Board(5,10);
-        return null;
+        Board board = new Board(12,4);
+        return board;
     }
     
 

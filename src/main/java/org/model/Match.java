@@ -44,9 +44,11 @@ public class Match
 		return this;
 	}
 
-	public Coordinate getCurrentPLayerPosition() {
+	public Coordinate getCurrentPlayerPosition() {
 		return board.findShip(currentPlayer.getPlayerID()).e1();
 	}
 
-
+	public Player getCurrentPlayer() {
+		return currentPlayer;
+	}
 }

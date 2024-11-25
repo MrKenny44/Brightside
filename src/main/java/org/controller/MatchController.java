@@ -1,62 +1,94 @@
 package org.controller;
 
-import org.model.Card;
-import org.model.Coordinate;
-import org.model.Direction;
-import org.model.Match;
-import org.model.moves.Move;
+import org.model.*;
 import org.model.moves.MoveFactory;
+import org.util.T2;
+
+import java.util.List;
+
 
 public class MatchController {
 
     private final Match match;
+    Card lockedCard = null;
+    Coordinate[] targets = null;
+    int targetIndex = 0;
 
     public MatchController(Match match) {
         this.match = match;
     }
 
-    // match.executeMove(makeMove(card));
-
-
-
-    public Move makeMove(Card card,  Coordinate[] targets) {
+    public T2<Board, Boolean> executeMove() {
+        Card locked = lockedCard;
+        Coordinate[] t = targets;
+        lockedCard = null;
+        targets = null;
+        targetIndex = 0;
         MoveFactory moveFactory = new MoveFactory();
-        Coordinate position = match.getCurrentPLayerPosition();
-        switch(card) {
-            case HOOK -> {
-                return moveFactory.createHookMove(targets[0]);
-            }
-            case FORWARD_ONE -> {
-                return  moveFactory.createForwardMove(1);
-            }
-            case FORWARD_TWO -> {
-                return moveFactory.createForwardMove(2);
-            }
-            case RAM -> {
-                return moveFactory.createRamMove(position, targets[0]);
-            }
-            case MANEUVER -> {
-                return moveFactory.createManeuverMove(Direction.FORWARD);
-            }
-            case STEER -> {
-                return moveFactory.createSteerMove(position, targets[0]);
-            }
-            case BROADSIDE_LEFT -> {
-                return moveFactory.createBroadsideMove(Direction.LEFT);
-            }
-            case BROADSIDE_RIGHT -> {
-                return moveFactory.createBroadsideMove(Direction.RIGHT);
-            }
-            case LAY_MINES -> {
-                return moveFactory.createLayMinesMove(targets);
-            }
-            default -> {
-                throw new RuntimeException("Unknown Card " + card);
-            }
-        }
-
+        return match.executeMove(moveFactory.makeMove(locked, t, match.getCurrentPlayerPosition()));
     }
 
+    public List<Card> getCurrentPlayerHand() {
+        return match.getCurrentPlayer().getLoadout().getHand();
+    }
 
+    public int chooseCard(Card chosenCard) {
+        this.lockedCard = chosenCard;
+        switch(chosenCard) {
+            case LAY_MINES -> {
+                targets = new Coordinate[2];
+                return 2; //Returns the amount of target coordinates needed for the given card
+            }
+            case RAM, STEER, HOOK -> {
+                targets = new Coordinate[1];
+                return 1;
+            }
+            default -> {
+                targets = new Coordinate[0];
+                executeMove();
+                return 0;
+            }
+        }
+    }
+
+    public void setTarget(Coordinate target) {
+        for (int i = 0; i < targets.length && targets.length > 1; i++) {
+            // Remove target, if changed mind
+            if (targets[i] != null && targets[i].equals(target)) {
+                targets[i] = null;
+                targets = removeEmptyElements();
+                targetIndex--;
+                return;
+            }
+        }
+        this.targets[targetIndex] = target;
+        if(targetIndex == targets.length-1) {
+            executeMove();
+        } else
+            targetIndex++;
+    }
+
+    private Coordinate[] removeEmptyElements() {
+        Coordinate[] targetsCpy = new Coordinate[targets.length];
+        int indexCpy = 0;
+        for(int i = 0; i < targets.length; i++) {
+            if(targets[i] != null) {
+                targetsCpy[indexCpy++] = targets[i];
+            }
+        }
+        return targetsCpy;
+    }
+
+    public Card getLockedCard() {
+        return lockedCard;
+    }
+
+    public Coordinate[] getTargets() {
+        return targets;
+    }
+
+    public int getTargetIndex() {
+        return targetIndex;
+    }
 
 }
