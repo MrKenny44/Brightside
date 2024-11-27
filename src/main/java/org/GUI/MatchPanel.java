@@ -46,7 +46,7 @@ public class MatchPanel extends JPanel
 
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 3;
+        gbc.gridwidth = 4;
         gbc.weightx = 1;
         gbc.weighty = 0;
         gbc.fill = GridBagConstraints.BOTH;

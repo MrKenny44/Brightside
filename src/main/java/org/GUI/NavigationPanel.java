@@ -53,11 +53,11 @@ public class NavigationPanel extends JPanel
                 // DO MEMENTO
             }
         });
-        endTurn = createButton("Zug zurücksetzen", new Color(255, 255, 255),new Color(255, 255, 255));
+        endTurn = createButton("Zug beenden", new Color(255, 255, 255),new Color(255, 255, 255));
         endTurn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                System.out.println("Zug zurücksetzen");
-                // DO MEMENTO
+                System.out.println("Zug beenden");
+                // END TURN
             }
         });
         this.add(back);
