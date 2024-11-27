@@ -18,12 +18,17 @@ public class CardsPanel extends JPanel implements MouseListener
     Map<Card, BufferedImage> cardsAtlas;
     Card[] playerHand;
 
+    boolean init = true;
+    int baseWidth;
+    int baseHeight;
+
     public CardsPanel()
     {
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
-        this.setBackground(new Color(124, 95, 67));
-        //this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        //this.setOpaque(false);
+        //this.setBackground(new Color(124, 95, 67));
+        this.setPreferredSize(new Dimension(800, 300));
+        this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        this.setOpaque(false);
 
         this.addMouseListener(this);
 
@@ -50,23 +55,29 @@ public class CardsPanel extends JPanel implements MouseListener
 
     public void paintComponent(Graphics g)
     {
+        if(init) {
+            baseWidth = this.getWidth();
+            baseHeight = this.getHeight();
+            init = false;
+        }
+
         super.paintComponent(g);
 
         int currentWidth = getWidth();
         int currentHeight = getHeight();
 
-        double scaleX = currentWidth / (double) 560;
-        double scaleY = currentHeight / (double) 325;
+        double scaleX = currentWidth / (double) baseWidth;
+        double scaleY = currentHeight / (double) baseHeight;
         double scale = Math.min(scaleX, scaleY);
 
-        int newWidth = (int) (560 * scale);
-        int newHeight = (int) (325 * scale);
+        int newWidth = (int) (baseWidth * scale);
+        int newHeight = (int) (baseHeight * scale);
 
         int offsetX = (currentWidth - newWidth) / 2;
         int offsetY = (currentHeight - newHeight) / 2;
 
-        offsetX = 0;
-        offsetY = 0;
+        //offsetX = 0;
+        //offsetY = 0;
 
         Graphics2D g2d = (Graphics2D) g;
         g2d.translate(offsetX, offsetY);

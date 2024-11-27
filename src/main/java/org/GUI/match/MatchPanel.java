@@ -18,6 +18,7 @@ public class MatchPanel extends JPanel
     NavigationPanel navPanel;
     CardsPanel cardsPanel;
     BoardPanel boardPanel;
+    SouthPanel southPanel;
 
     /**
      * TODO: https://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html
@@ -30,9 +31,9 @@ public class MatchPanel extends JPanel
 
 
         navPanel = new NavigationPanel();
-        cardsPanel = new CardsPanel();
-        boardPanel = new BoardPanel(boardWidth,boardHeight, windowWidth, windowHeight);
-
+        //cardsPanel = new CardsPanel();
+        boardPanel = new BoardPanel(boardWidth, boardHeight);
+        southPanel = new SouthPanel();
 
         this.setLayout(new GridBagLayout());
         //this.setBackground(new Color(12, 86, 136));
@@ -48,7 +49,7 @@ public class MatchPanel extends JPanel
         gbc.gridy = 0;
         gbc.gridwidth = 4;
         gbc.weightx = 1;
-        gbc.weighty = 0;
+        gbc.weighty = 1;
         gbc.fill = GridBagConstraints.BOTH;
         gbc.anchor = GridBagConstraints.WEST;
         this.add(navPanel, gbc);
@@ -57,12 +58,12 @@ public class MatchPanel extends JPanel
         gbc.gridy = 1;
         gbc.gridwidth = 4;
         gbc.gridheight = 3;
-        gbc.weightx = 1.0;
-        gbc.weighty = 1.0;
-        gbc.fill = GridBagConstraints.BOTH;
-        //gbc.anchor = GridBagConstraints.CENTER;
+        gbc.weightx = 0.5;
+        gbc.weighty = 0.5;
+        gbc.fill = GridBagConstraints.NONE;
+        gbc.anchor = GridBagConstraints.CENTER;
         this.add(boardPanel, gbc);
-
+/*
         gbc.gridx = 0;
         gbc.gridy = 4;
         gbc.gridwidth = 4;
@@ -72,24 +73,24 @@ public class MatchPanel extends JPanel
         gbc.fill = GridBagConstraints.BOTH;
         gbc.anchor = GridBagConstraints.CENTER;
         this.add(new JButton(), gbc);
-
+*/
         gbc.gridx = 0;
-        gbc.gridy = 5;
-        gbc.gridwidth = 3;
+        gbc.gridy = 4;
+        gbc.gridwidth = 4;
         gbc.gridheight = 1;
         gbc.weightx = 1;
         gbc.weighty = 1;
         gbc.fill = GridBagConstraints.BOTH;
         gbc.insets = new Insets(10,10,10,10);
         gbc.anchor = GridBagConstraints.CENTER;
-        this.add(cardsPanel, gbc);
+        this.add(southPanel, gbc);
 
-        gbc.gridx = 3;
+        /*gbc.gridx = 3;
         gbc.gridy = 5;
         gbc.gridwidth = 1;
         gbc.weightx = 1;
         gbc.weighty = 1;
-        this.add(new JButton(), gbc);
+        this.add(new JButton(), gbc);*/
 
 
     }

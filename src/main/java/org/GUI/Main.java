@@ -14,7 +14,7 @@ public class Main extends JFrame {
     public static void main(String[] args)
     {
 
-        int boardWidth = 22;    // 12, 18, 22
+        int boardWidth = 22;    // 12, 18, 22W
         int boardHeight = 6;    // 4, 5, 6
 
         Main gui = new Main();

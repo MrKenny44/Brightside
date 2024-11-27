@@ -1,182 +1,87 @@
 package org.GUI.match;
 
-import javax.imageio.ImageIO;
+import org.tiles.TileSheet;
+
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.awt.event.*;
+import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.util.Objects;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
 
-public class BoardPanel extends JPanel implements MouseListener
-{
+public class BoardPanel extends JPanel {
 
-    final int windowWidth, windowHeight;
-    final int widthInFields, heightInFields;
-    BufferedImage[] waves;
-    BufferedImage standardMarker;
+    int boardwidth, boardheight;
+    TileSheet waves;
+    Map<Integer, BufferedImage> wavesAtlas;
+    List<FieldPanel> fields;
 
-    int currentTile;
-    public static final int TILE_SIZE = 48;
+    TileSheet fieldmarker;
+    Map<String, BufferedImage> markerAtlas;
+
+    int currentWaveTile;
     Timer tileChangeTimer;
 
-    int boardStartX;
-    int boardStartY;
-    int boardEndX;
-    int boardEndY;
+    final int TILE_SIZE = 48;
 
-    public BoardPanel(int width, int height, int windowWidth, int windowHeight)
-    {
-        //this.setPreferredSize(new Dimension(1200, getHeight()));
-        //this.setBackground(new Color(38, 52, 59));
+    public BoardPanel(int boardWidth, int boardHeight) {
+
+        this.boardwidth = boardWidth;
+        this.boardheight = boardHeight;
+
+        this.setLayout(new GridLayout(boardHeight, boardWidth));
+        this.setBorder(new LineBorder(Color.WHITE));
         this.setOpaque(false);
-        this.widthInFields = width;
-        this.heightInFields = height;
-        this.windowWidth = windowWidth;
-        this.windowHeight = windowHeight;
 
-        this.boardStartX = ( windowWidth / 2 ) -  (TILE_SIZE * widthInFields / 2);
-        this.boardStartY = setBoardStartY();
-        this.boardEndX = boardStartX + widthInFields * TILE_SIZE;
-        this.boardEndY = boardStartY + heightInFields * TILE_SIZE;
+        waves = new TileSheet("/waves/waves.png",32,32);
+        wavesAtlas = initWaves();
 
-        this.addMouseListener(this);
+        fieldmarker = new TileSheet("/marker/fieldmarker.png",59,59);
+        markerAtlas = initMarker();
 
+        fields = initFields();
 
-        waves = new BufferedImage[6];
-        standardMarker = new BufferedImage(TILE_SIZE, TILE_SIZE, BufferedImage.TYPE_INT_ARGB);
-
-        getTextures();
-
-        currentTile = 0;
+        currentWaveTile = 0;
         tileChangeTimer = new Timer(200, (ActionEvent e) -> updateTile());
         tileChangeTimer.start();
+
     }
 
-
-    private void getTextures()
-    {
-
-        try
-        {
-            for (int i = 0; i < waves.length; i++)
-            {
-                waves[i] = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream("/waves/Wellen" + i + ".png")));
-            }
-            standardMarker = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream("/marker/standardmarker.png")));
-        } catch (IOException e)
-        {
-            e.printStackTrace();
-        }
-
-        for (int i = 0; i < waves.length; i++)
-        {
-            try
-            {
-                waves[i] = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream("/waves/Wellen" + i + ".png")));
-            }
-            catch(IOException e)
-            {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    public void paintComponent(Graphics g)
-    {
-        super.paintComponent(g);
-
-        int currentWidth = getWidth();
-        int currentHeight = getHeight();
-
-        double scaleX = currentWidth / (double) 1183;
-        double scaleY = currentHeight / (double) 324;
-        double scale = Math.min(scaleX, scaleY);
-
-        int newWidth = (int) (1183 * scale);
-        int newHeight = (int) (324 * scale);
-
-        int offsetX = (currentWidth - newWidth) / 2;
-        int offsetY = (currentHeight - newHeight) / 2;
-
-        Graphics2D g2d = (Graphics2D) g;
-        g2d.translate(offsetX, offsetY);
-        g2d.scale(scale, scale);
-
-        drawWaves(g2d);
-    }
-
-    private void drawWaves(Graphics2D g)
-    {
-        g.setColor(new Color(255,255,255));
-        for(int y = 0; y < heightInFields; y++)
-        {
-            for(int x = 0; x < widthInFields; x++)
-            {
-                g.drawImage(waves[currentTile], x*TILE_SIZE + boardStartX, y*TILE_SIZE + boardStartY, TILE_SIZE, TILE_SIZE, this);
-                g.drawImage(standardMarker, x*TILE_SIZE+2 + boardStartX, y*TILE_SIZE+2 + boardStartY, TILE_SIZE-4, TILE_SIZE-4, this);
-                g.drawLine(boardStartX, boardStartY, boardEndX, boardStartY); // top horizontal
-                g.drawLine(boardStartX, boardStartY, boardStartX, boardEndY); // left vertical
-                g.drawLine(boardStartX, boardEndY, boardEndX, boardEndY); // bottom horizontal
-                g.drawLine(boardEndX, boardStartY, boardEndX, boardEndY); // right vertical
-            }
-        }
-    }
-
-    private void updateTile()
-    {
-        currentTile = (currentTile + 1) % 6;
+    private void updateTile() {
+        currentWaveTile = (currentWaveTile + 1) % 5;
         repaint();
     }
 
-    @Override
-    public void mouseClicked(MouseEvent e) {
-        System.out.println(e.getX() + " " + e.getY());
+    private Map<Integer, BufferedImage> initWaves() {
+        Map<Integer, BufferedImage> wavesAtlas = new HashMap<>();
+        wavesAtlas.put(0,waves.getTile(0,0));
+        wavesAtlas.put(1,waves.getTile(1,0));
+        wavesAtlas.put(2,waves.getTile(2,0));
+        wavesAtlas.put(3,waves.getTile(3,0));
+        wavesAtlas.put(4,waves.getTile(4,0));
+        return wavesAtlas;
     }
 
-    @Override
-    public void mousePressed(MouseEvent e) {
-
-
+    private List<FieldPanel> initFields() {
+        List<FieldPanel> fields = new ArrayList<>();
+        for(int lane = 0; lane < boardheight; lane++) {
+            for(int progress = 0; progress < boardwidth; progress++) {
+                FieldPanel field = new FieldPanel(lane,progress,this);
+                this.add(field);
+                fields.add(field);
+            }
+        }
+        return fields;
     }
 
-    @Override
-    public void mouseReleased(MouseEvent e) {
-
-    }
-
-    @Override
-    public void mouseEntered(MouseEvent e) {
-
-    }
-
-    @Override
-    public void mouseExited(MouseEvent e) {
-
-    }
-
-    public static void main(String[] args) {
-        BoardPanel panel = new BoardPanel(12, 5, 600, 600);
-
-        JFrame frame = new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setPreferredSize(new Dimension(panel.windowWidth, panel.windowHeight));
-        frame.setResizable(false);
-
-        frame.add(panel);
-        frame.pack();
-        frame.setVisible(true);
-
-    }
-
-
-    private int setBoardStartY() {
-        return switch (heightInFields) {
-            case 4 -> 64;
-            case 5 -> 36;
-            case 6 -> 16;
-            default -> 0;
-        };
+    private Map<String, BufferedImage> initMarker() {
+        Map<String, BufferedImage> markerAtlas = new HashMap<>();
+        markerAtlas.put("standard", fieldmarker.getTile(0,0));
+        markerAtlas.put("hover", fieldmarker.getTile(1,0));
+        return markerAtlas;
     }
 
 
