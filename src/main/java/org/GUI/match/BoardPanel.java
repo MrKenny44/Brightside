@@ -1,4 +1,4 @@
-package org.GUI;
+package org.GUI.match;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;

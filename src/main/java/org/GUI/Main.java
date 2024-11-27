@@ -1,5 +1,7 @@
 package org.GUI;
 
+import org.GUI.match.MatchPanel;
+
 import javax.swing.*;
 import java.awt.*;
 

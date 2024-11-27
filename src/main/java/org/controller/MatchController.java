@@ -6,7 +6,6 @@ import org.util.T2;
 
 import java.util.List;
 
-
 public class MatchController {
 
     private final Match match;

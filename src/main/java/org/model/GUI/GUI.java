@@ -1,5 +1,7 @@
 package org.model.GUI;
 
+import org.GUI.setup.MenuePanel;
+
 import javax.swing.JFrame;
 import java.awt.Dimension;
 

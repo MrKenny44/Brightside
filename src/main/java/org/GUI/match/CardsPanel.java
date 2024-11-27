@@ -1,12 +1,10 @@
-package org.GUI;
+package org.GUI.match;
 
 import org.model.Card;
 import org.tiles.TileSheet;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
