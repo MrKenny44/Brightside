@@ -71,9 +71,9 @@ public class MatchController {
     private Coordinate[] removeEmptyElements() {
         Coordinate[] targetsCpy = new Coordinate[targets.length];
         int indexCpy = 0;
-        for(int i = 0; i < targets.length; i++) {
-            if(targets[i] != null) {
-                targetsCpy[indexCpy++] = targets[i];
+        for (Coordinate target : targets) {
+            if (target != null) {
+                targetsCpy[indexCpy++] = target;
             }
         }
         return targetsCpy;
