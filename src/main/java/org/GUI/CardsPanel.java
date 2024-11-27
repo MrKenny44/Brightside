@@ -67,6 +67,9 @@ public class CardsPanel extends JPanel implements MouseListener
         int offsetX = (currentWidth - newWidth) / 2;
         int offsetY = (currentHeight - newHeight) / 2;
 
+        offsetX = 0;
+        offsetY = 0;
+
         Graphics2D g2d = (Graphics2D) g;
         g2d.translate(offsetX, offsetY);
         g2d.scale(scale, scale);
