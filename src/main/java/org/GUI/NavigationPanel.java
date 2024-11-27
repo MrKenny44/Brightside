@@ -16,6 +16,7 @@ public class NavigationPanel extends JPanel
     JButton save;
     JButton rules;
     JButton reverse;
+    JButton endTurn;
 
     public NavigationPanel()
     {
@@ -52,11 +53,18 @@ public class NavigationPanel extends JPanel
                 // DO MEMENTO
             }
         });
-
+        endTurn = createButton("Zug zurücksetzen", new Color(255, 255, 255),new Color(255, 255, 255));
+        endTurn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("Zug zurücksetzen");
+                // DO MEMENTO
+            }
+        });
         this.add(back);
         this.add(save);
         this.add(rules);
         this.add(reverse);
+        this.add(endTurn);
     }
 
     JButton createButton(String buttonTxt, Color backgroundColor, Color borderColor)

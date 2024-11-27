@@ -32,7 +32,7 @@ public class CardsPanel extends JPanel implements MouseListener
         cardSheet = new TileSheet("/cards/cards.png" , 162, 302);
         cardsAtlas = initCardImages();
 
-        playerHand = new Card[]{Card.BROADSIDE_LEFT, Card.BROADSIDE_RIGHT, Card.RAM, Card.MANEUVER, Card.HOOK, Card.STEER, Card.LAY_MINES, Card.FORWARD_ONE, Card.FORWARD_TWO };
+        playerHand = new Card[]{Card.BROADSIDE_LEFT, Card.BROADSIDE_RIGHT, Card.RAM, Card.MANEUVER, Card.HOOK, Card.STEER, Card.LAY_MINES, Card.FORWARD_ONE, Card.FORWARD_TWO, Card.RAM, Card.LAY_MINES, Card.FORWARD_ONE };
 
     }
 
