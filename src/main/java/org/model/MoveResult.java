@@ -3,6 +3,7 @@ package org.model;
 public enum MoveResult
 {
 	VALID,
+	SPACE_IS_OCCUPIED,
 	OUT_OF_BOUNDS;
 	//...
 

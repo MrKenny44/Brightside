@@ -58,14 +58,23 @@ public class Board
 		return move.playOn(this, playerID);
 	}
 
-	public MoveResult canMoveShip(int playerID, Direction direction)
+	private MoveResult canMoveShip(int playerID, Direction direction)
 	{
-		throw new RuntimeException("Under construction.");
+		Coordinate currentPosition = findShip(playerID).e1();
+		Coordinate targetPosition = direction.appliedTo(currentPosition);
+
+		if(shipAt(targetPosition).isPresent())
+			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		else if(positionIsInBounds(targetPosition))
+			{ return MoveResult.OUT_OF_BOUNDS; }
+		else
+			{ return MoveResult.VALID; }
+
 	}
 
 	public MoveResult canMoveShip(int playerID, Direction[] movements)
 	{
-		throw new RuntimeException("Under construction.");
+		return canMoveShip(playerID, movements[0]);
 	}
 
 	public Board moveShip(int playerID, Direction[] movements)
@@ -82,6 +91,7 @@ public class Board
 		var failure = this;
 
 		var target = direction.appliedTo(origin);
+
 
 
 		if(!isValidPositionForShip(target))
@@ -116,7 +126,7 @@ public class Board
 		throw new RuntimeException("Under construction.");
 	}
 
-	public MoveResult canLayMines(int id, Coordinate[] targets)
+	public MoveResult canLayMine(int id, Coordinate target)
 	{
 		throw new RuntimeException("Under construction.");
 	}
@@ -158,8 +168,7 @@ public class Board
 
 	private boolean isValidPositionForShip(Coordinate target)
 	{
-		var targetIsOccupiedByOtherShip = at(target).filter(Entity::isShip).isEmpty();
-		return targetIsOccupiedByOtherShip && positionIsInBounds(target);
+		return shipAt(target).isEmpty()&& positionIsInBounds(target);
 	}
 
 	Board placeEntity(Coordinate position, Entity placedEntity)

@@ -69,16 +69,14 @@ public class BoardTest
 						.placeEntity(new Coordinate(5,10), new Ship(3))
 						.placeEntity(new Coordinate(5,1), new Ship(4));
 
-
-
 		var couldMoveThroughLowerLeftCorner = boardWithShipsInCorners
-				.canMoveShip(1, Direction.BACKWARD_LEFT).isValid();
+				.canMoveShip(1, new Direction[]{Direction.BACKWARD_LEFT}).isValid();
 		var couldMoveThroughUpperLeftCorner = boardWithShipsInCorners
-				.canMoveShip(2, Direction.FORWARD_LEFT).isValid();
+				.canMoveShip(2, new Direction[]{Direction.FORWARD_LEFT}).isValid();
 		var couldMoveThroughUpperRightCorner = boardWithShipsInCorners
-				.canMoveShip(3, Direction.FORWARD_RIGHT).isValid();
+				.canMoveShip(3, new Direction[]{Direction.FORWARD_RIGHT}).isValid();
 		var couldMoveThroughLowerRightCorner = boardWithShipsInCorners
-				.canMoveShip(4, Direction.BACKWARD_RIGHT).isValid();
+				.canMoveShip(4, new Direction[]{Direction.BACKWARD_RIGHT}).isValid();
 
 		assertFalse(couldMoveThroughLowerLeftCorner);
 		assertFalse(couldMoveThroughUpperLeftCorner);
@@ -90,15 +88,11 @@ public class BoardTest
 	@Test void
 	a_ship_colliding_with_an_obstacle_is_set_back_by_two_units_of_progress_until_blocked_by_another_ship_or_colliding_again()
 	{
-		var board_success = new Board()
+		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(4,5), new Ship(1))
 				.placeEntity(new Coordinate(5,6), new Rock())
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
-		var boardAfterCollision = board_success.e1();
-		var moveWasSuccessful = board_success.e2();
-
-		assertTrue(moveWasSuccessful);
 		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).isEmpty());
 		assertTrue(boardAfterCollision.at(new Coordinate(5,6)).isEmpty());
 		assertTrue(boardAfterCollision.at(new Coordinate(5,5)).isEmpty());
