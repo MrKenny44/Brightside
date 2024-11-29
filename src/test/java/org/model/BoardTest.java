@@ -34,16 +34,13 @@ public class BoardTest
 		var movementOrigin = new Coordinate(1,2);
 		var movementTarget = new Coordinate(1,3);
 
-		var board_success = new Board()
+		var boardAfterMoving = new Board()
 				.placeEntity(movementOrigin, new Ship(1))
 				.moveShip(1, Direction.FORWARD);
 
-		var boardAfterMoving = board_success.e1();
-		var moveWasSuccessful = board_success.e2();
 
 		assertTrue(boardAfterMoving.at(movementOrigin).isEmpty());
 		assertTrue(boardAfterMoving.at(movementTarget).get().isShip(1));
-		assertTrue(moveWasSuccessful);
 	}
 
 	@Test void
@@ -52,17 +49,14 @@ public class BoardTest
 		var ship1Position = new Coordinate(3,4);
 		var ship2Position = new Coordinate(4,4);
 
-		var board_success = new Board()
+		var boardAfterAttempt = new Board()
 				.placeEntity(ship1Position, new Ship(1))
 				.placeEntity(ship2Position, new Ship(2))
 				.moveShip(1, Direction.RIGHT);
 
-		var boardAfterAttempt = board_success.e1();
-		var moveWasSuccessful = board_success.e2();
 
 		assertTrue(boardAfterAttempt.at(ship1Position).get().isShip(1));
 		assertTrue(boardAfterAttempt.at(ship2Position).get().isShip(2));
-		assertFalse(moveWasSuccessful);
 	}
 
 	@Test void
@@ -75,14 +69,16 @@ public class BoardTest
 						.placeEntity(new Coordinate(5,10), new Ship(3))
 						.placeEntity(new Coordinate(5,1), new Ship(4));
 
+
+
 		var couldMoveThroughLowerLeftCorner = boardWithShipsInCorners
-				.moveShip(1, Direction.BACKWARD_LEFT).e2();
+				.canMoveShip(1, Direction.BACKWARD_LEFT).isValid();
 		var couldMoveThroughUpperLeftCorner = boardWithShipsInCorners
-				.moveShip(2, Direction.FORWARD_LEFT).e2();
+				.canMoveShip(2, Direction.FORWARD_LEFT).isValid();
 		var couldMoveThroughUpperRightCorner = boardWithShipsInCorners
-				.moveShip(3, Direction.FORWARD_RIGHT).e2();
+				.canMoveShip(3, Direction.FORWARD_RIGHT).isValid();
 		var couldMoveThroughLowerRightCorner = boardWithShipsInCorners
-				.moveShip(4, Direction.BACKWARD_RIGHT).e2();
+				.canMoveShip(4, Direction.BACKWARD_RIGHT).isValid();
 
 		assertFalse(couldMoveThroughLowerLeftCorner);
 		assertFalse(couldMoveThroughUpperLeftCorner);
