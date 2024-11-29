@@ -31,7 +31,7 @@ public class Match
 	}
 
 	public T2<Board, Boolean> executeMove(Move move) {
-		return board.afterMove(move, currentPlayer.getPlayerID());
+		return board.makeMove(move, currentPlayer.getPlayerID());
 	}
 
 	public HashMap<Coordinate, Entity> boardLayout()

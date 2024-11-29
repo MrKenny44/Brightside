@@ -1,6 +1,5 @@
 package org.model;
 
-import org.model.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
@@ -37,17 +36,17 @@ public class Board
 		return boardLayout.isEmpty();
 	}
 
-	private boolean shipCanMoveTo(Coordinate target)
-	{
-		var targetIsOccupiedByOtherShip = at(target).filter(Entity::isShip).isEmpty();
-		return targetIsOccupiedByOtherShip && positionIsInBounds(target);
-	}
-
 	public Board prepared()
 	{
 		return this.placeEntity(new Coordinate(2,1), new Ship(0))
 				.placeEntity(new Coordinate(3,1), new Ship(1))
 				.placeEntity(new Coordinate(4,1), new Ship(2));
+	}
+
+	private boolean isValidPositionForShip(Coordinate target)
+	{
+		var targetIsOccupiedByOtherShip = at(target).filter(Entity::isShip).isEmpty();
+		return targetIsOccupiedByOtherShip && positionIsInBounds(target);
 	}
 
 
@@ -117,7 +116,7 @@ public class Board
 		{
 			targetPosition = Direction.BACKWARD.appliedTo(targetPosition);
 			pendingSteps -= 1;
-			blockedByShipOrBorder = !shipCanMoveTo(targetPosition);
+			blockedByShipOrBorder = !isValidPositionForShip(targetPosition);
 			hitAnObstacle = at(targetPosition).filter((ent)->ent.isMine()||ent.isRock()).isPresent();
 		}
 		while(pendingSteps > 0 && !blockedByShipOrBorder && !hitAnObstacle);
@@ -154,17 +153,10 @@ public class Board
 	}
 
 
-	// Von Team "Player" erstellt
-	T2<Board, Boolean> afterMove(Move move, int playerID) {
+	T2<Board, Boolean> makeMove(Move move, int playerID)
+	{
 		return move.playOn(this, playerID);
 	}
-
-	Board afterMove(Card card, int playerID)
-	{
-		return null; // Karte ist jetzt ein Enum, playOn erstmal nicht vorhanden
-		//return card.playOn(this, playerID);
-	}
-
 
 	public T2<Board, Boolean> afterMoving(int playerID, Direction[] movements)
 	{
@@ -182,7 +174,7 @@ public class Board
 		var target = direction.appliedTo(origin);
 
 
-		if(!shipCanMoveTo(target))
+		if(!isValidPositionForShip(target))
 			{ return failure; }
 		else
 		{
