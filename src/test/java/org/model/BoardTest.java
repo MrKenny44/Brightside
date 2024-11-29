@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class BoardTest
 {
-	
+
 	@Test void
 	generating_a_new_board_instantiates_all_its_fields_to_be_empty()
 	{

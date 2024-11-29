@@ -2,7 +2,6 @@ package org.controller;
 
 import org.model.*;
 import org.model.moves.MoveFactory;
-import org.util.T2;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +12,7 @@ public class MatchController {
     Card lockedCard = null;
     Coordinate[] targets = null;
     int targetIndex = 0;
-    List<Coordinate> validatedTargets;
+    List<Coordinate> possibleTargets;
 
     public MatchController(Match match) {
         this.match = match;
@@ -22,9 +21,7 @@ public class MatchController {
     public Board executeMove() {
         Card locked = lockedCard;
         Coordinate[] t = targets;
-        lockedCard = null;
-        targets = null;
-        targetIndex = 0;
+        resetGUIParameters();
         MoveFactory moveFactory = new MoveFactory();
         return match.executeMove(moveFactory.makeMove(locked, t));
     }
@@ -35,8 +32,10 @@ public class MatchController {
 
     public int chooseCard(Card chosenCard) {
         this.lockedCard = chosenCard;
-        List<Coordinate> possibleTargets = getPossibleTargets(chosenCard, match.getCurrentPlayerPosition());
-        validatedTargets = validateTargets(chosenCard, possibleTargets);
+        possibleTargets = getPossibleTargets(chosenCard, match.getCurrentPlayerPosition());
+        if(possibleTargets.isEmpty()) {
+            return -1; //Fehler: "Kein possible Target"
+        }
         switch(chosenCard) {
             case LAY_MINES -> {
                 targets = new Coordinate[2];
@@ -51,17 +50,21 @@ public class MatchController {
                 executeMove();
                 return 0;
             }
+
         }
     }
 
-    public void setTarget(Coordinate target) {
+    public boolean setTarget(Coordinate target) {
+        if(!possibleTargets.contains(target)) {
+            return false;
+        }
         for (int i = 0; i < targets.length && targets.length > 1; i++) {
-            // Remove target, if changed mind
+            // Remove target, if changed mind (e.g taking mine back)
             if (targets[i] != null && targets[i].equals(target)) {
                 targets[i] = null;
                 targets = removeEmptyElements();
                 targetIndex--;
-                return;
+                return true;
             }
         }
         this.targets[targetIndex] = target;
@@ -69,6 +72,7 @@ public class MatchController {
             executeMove();
         } else
             targetIndex++;
+        return true;
     }
 
     private Coordinate[] removeEmptyElements() {
@@ -86,16 +90,27 @@ public class MatchController {
         List<Coordinate> possibleTargets = new ArrayList<>();
         switch(chosenCard){
             case FORWARD_ONE -> {
-                possibleTargets.add(new Coordinate(position.lane(), position.progress() + 1));
+                Direction[] dirs = new Direction[]{Direction.FORWARD};
+                if(match.getBoard().canMoveShip(match.getCurrentPlayer().getPlayerID(), dirs).isValid())
+                    possibleTargets.add(new Coordinate(position.lane(), position.progress() + 1));
                 return possibleTargets;
+
             }
             case FORWARD_TWO -> {
-                possibleTargets.add(new Coordinate(position.lane(), position.progress() + 2));
+                Direction[] dirs = new Direction[]{Direction.FORWARD, Direction.FORWARD};
+                if(match.getBoard().canMoveShip(match.getCurrentPlayer().getPlayerID(), dirs).isValid())
+                    possibleTargets.add(new Coordinate(position.lane(), position.progress() + 2));
                 return possibleTargets;
             }
             case STEER -> {
-                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() + 1)); //Right
-                possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() + 1)); //Left
+                Coordinate right = new Coordinate(position.lane() + 1, position.progress() + 1);
+                Coordinate left = new Coordinate(position.lane() - 1, position.progress() + 1);
+                if(match.getBoard().canSteerShip(match.getCurrentPlayer().getPlayerID(), right).isValid()) {
+                    possibleTargets.add(right);
+                }
+                if(match.getBoard().canSteerShip(match.getCurrentPlayer().getPlayerID(), left).isValid()) {
+                    possibleTargets.add(left);
+                }
                 return possibleTargets;
             }
             case RAM -> {
@@ -107,25 +122,48 @@ public class MatchController {
                 possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() - 1));//RightDown
                 possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() - 1));//LeftDown
                 possibleTargets.add(new Coordinate(position.lane(), position.progress() + 1));//Down
+                for (Coordinate c: possibleTargets) {
+                    if (!(match.getBoard().canSteerShip(match.getCurrentPlayer().getPlayerID(), c).isValid())){
+                        possibleTargets.remove(c);
+                    }
+                }
                 return possibleTargets;
             }
             case MANEUVER -> {
-                possibleTargets.add(new Coordinate(position.lane(), position.progress() + 2));
+                Coordinate possible = new Coordinate(position.lane(), position.progress() + 2);
+                if(match.getBoard().canManeuverShip(match.getCurrentPlayer().getPlayerID(),possible).isValid())
+                    possibleTargets.add(possible);
                 return possibleTargets;
             }
-            case BROADSIDE_LEFT, BROADSIDE_RIGHT -> {
+            case BROADSIDE_LEFT -> {
+                Direction dir = Direction.LEFT;
+                if(match.getBoard().canShoot(match.getCurrentPlayer().getPlayerID(), dir).isValid())
+                    possibleTargets.add(new Coordinate(position.lane() - 1, position.progress()));
+                return possibleTargets;
+            }
+            case BROADSIDE_RIGHT -> {
+                Direction dir = Direction.RIGHT;
+                if(match.getBoard().canShoot(match.getCurrentPlayer().getPlayerID(), dir).isValid())
+                    possibleTargets.add(new Coordinate(position.lane() + 1, position.progress()));
                 return possibleTargets;
             }
             case HOOK -> {
                 possibleTargets.add(new Coordinate(position.lane() -1, position.progress() + 2));//Left1
                 possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() + 3));//Left2
                 possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() + 2));//Right1
-                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() +3));//Right2
+                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() + 3));//Right2
+                for (Coordinate c: possibleTargets) {
+                    if (!(match.getBoard().canHook(match.getCurrentPlayer().getPlayerID(), c).isValid())){
+                        possibleTargets.remove(c);
+                    }
+                }
                 return possibleTargets;
             }
             case LAY_MINES -> {
                 for(int i = 1; i <= match.getBoard().width(); i++){
-                    possibleTargets.add(new Coordinate(i, position.progress() + 4));
+                    Coordinate possible = new Coordinate(i, position.progress() + 4);
+                    if(match.getBoard().canLayMine(match.getCurrentPlayer().getPlayerID(), possible).isValid())
+                        possibleTargets.add(possible);
                 }
                 return possibleTargets;
             }
@@ -133,17 +171,8 @@ public class MatchController {
                 throw new IllegalStateException("Unexpected value: " + chosenCard);
             }
         }
-
     }
 
-    public List<Coordinate> validateTargets(Card chosenCard, List<Coordinate> targets){
-        switch(chosenCard){
-            case FORWARD_ONE -> {
-
-            }
-        }
-        return null;
-    }
 
     public Card getLockedCard() {
         return lockedCard;
@@ -155,6 +184,13 @@ public class MatchController {
 
     public int getTargetIndex() {
         return targetIndex;
+    }
+
+    private void resetGUIParameters() {
+        lockedCard = null;
+        targets = null;
+        targetIndex = 0;
+        possibleTargets = new ArrayList<>();
     }
 
 }
