@@ -3,7 +3,7 @@ package org.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.model.cards.*;
+import org.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,13 +19,14 @@ public class SetupTest {
     public void setUp() {
         setup = new Setup();
         cards = new ArrayList<>();
-        cards.add(new RamCard());
-        cards.add(new BroadsideCard());
-        cards.add(new ForwardCard());
-        cards.add(new HookCard());
-        cards.add(new LayMinesCard());
-        cards.add(new ManeuverCard());
-        cards.add(new SteerCard());
+        cards.add(Card.RAM);
+        cards.add(Card.HOOK);
+        cards.add(Card.MANEUVER);
+        cards.add(Card.BROADSIDE_LEFT);
+        cards.add(Card.BROADSIDE_RIGHT);
+        cards.add(Card.STEER);
+        cards.add(Card.FORWARD_ONE);
+        setup.withCards(cards);
     }
 
 
@@ -41,7 +42,7 @@ public class SetupTest {
     @Test
     @DisplayName("withCurrentPlayer should return correct player")
     public void withCurrentPlayer_should_return_correct_player(){
-        setup.withCurrentPlayer(setup.players.get(1));
+        setup.withStartingPlayer(setup.players.get(1));
         assertEquals(setup.currentPlayer, setup.players.get(1), "Match should start with first player in playerList");
     }
 

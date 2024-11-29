@@ -1,8 +1,9 @@
 package org.model;
 
-import org.model.cards.Card;
+import org.model.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
+import org.model.moves.Move;
 import org.util.T2;
 
 import java.util.*;
@@ -15,7 +16,7 @@ public class Board
 
 	final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
 
-	private Board(int length, int width)
+	public Board(int length, int width)
 	{
 		this.length = length;
 		this.width = width;
@@ -152,9 +153,16 @@ public class Board
 		throw new RuntimeException("Under construction.");
 	}
 
+
+	// Von Team "Player" erstellt
+	T2<Board, Boolean> afterMove(Move move, int playerID) {
+		return move.playOn(this, playerID);
+	}
+
 	Board afterMove(Card card, int playerID)
 	{
-		return card.playOn(this, playerID);
+		return null; // Karte ist jetzt ein Enum, playOn erstmal nicht vorhanden
+		//return card.playOn(this, playerID);
 	}
 
 

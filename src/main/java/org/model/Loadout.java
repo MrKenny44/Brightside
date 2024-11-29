@@ -1,18 +1,10 @@
 package org.model;
 
-import org.model.cards.Card;
+import org.model.Card;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-/**
- * Loadout: This class is for holding and maintaining the players loadout,
- * containing hand cards, draw pile and discard pile
- *
- * @author Florian Boekholder, Mohammad El-Charif, Trygve de Freese
- * @version 1.0 from 20.11.2024
- */
 
 public class Loadout
 {

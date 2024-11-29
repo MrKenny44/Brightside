@@ -26,4 +26,5 @@ public enum Direction
 		var newProgress = coordinate.progress() + progressDelta;
 		return new Coordinate(newLane, newProgress);
 	}
+
 }

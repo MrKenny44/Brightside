@@ -1,6 +1,6 @@
 package org.model;
 
-import org.model.cards.Card;
+import org.model.Card;
 
 /**
  *

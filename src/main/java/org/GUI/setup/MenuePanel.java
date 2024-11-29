@@ -1,9 +1,11 @@
-package org.model.GUI;
+package org.GUI.setup;
 
+
+import org.model.GUI.GUI;
+import org.model.GUI.GameWindow;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
