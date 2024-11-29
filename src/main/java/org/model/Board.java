@@ -237,8 +237,4 @@ public class Board
 				.map((ent) -> (Ship) ent);
 	}
 
-	private Board afterLayingMines(int playerID, List<Coordinate> coordinates)
-	{
-		return null;
-	}
 }
