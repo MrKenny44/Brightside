@@ -16,7 +16,7 @@ public class ForwardMove  implements Move {
     }
 
     @Override
-    public T2<Board, Boolean> playOn(Board board, int playerID) {
+    public Board playOn(Board board, int playerID) {
         return board.moveShip(playerID, directions);
     }
 

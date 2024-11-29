@@ -1,23 +1,24 @@
 package org.model.moves;
 
 import org.model.Board;
+import org.model.Coordinate;
 import org.model.Direction;
 import org.util.T2;
 
 public class SteerMove implements Move {
 
-    Direction direction;
+    Coordinate target;
 
-    public SteerMove(Direction direction) {
-        this.direction = direction;
+    public SteerMove(Coordinate target) {
+        this.target = target;
     }
 
     @Override
-    public T2<Board, Boolean> playOn(Board board, int playerID) {
-        return board.moveShip(playerID, direction);
+    public Board playOn(Board board, int playerID) {
+        return board.steerShip(playerID, target);
     }
 
-    public Direction getDirection() {
-        return direction;
+    public Coordinate getCoordinate() {
+        return target;
     }
 }

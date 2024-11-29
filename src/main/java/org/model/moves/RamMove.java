@@ -1,23 +1,24 @@
 package org.model.moves;
 
 import org.model.Board;
+import org.model.Coordinate;
 import org.model.Direction;
 import org.util.T2;
 
 public class RamMove  implements Move {
 
-    Direction direction;
+    Coordinate target;
 
-    public RamMove(Direction direction) {
-        this.direction = direction;
+    public RamMove(Coordinate target) {
+        this.target = target;
     }
 
     @Override
-    public T2<Board, Boolean> playOn(Board board, int playerID) {
-        return board.afterRamming(playerID, direction);
+    public Board playOn(Board board, int playerID) {
+        return board.ram(playerID, target);
     }
 
-    public Direction getDirection() {
-        return direction;
+    public Coordinate getCoordinate() {
+        return target;
     }
 }

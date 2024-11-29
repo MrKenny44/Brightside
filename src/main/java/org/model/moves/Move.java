@@ -5,6 +5,6 @@ import org.util.T2;
 
 public interface Move {
 
-    T2<Board, Boolean> playOn(Board board, int playerID);
+    Board playOn(Board board, int playerID);
 
 }

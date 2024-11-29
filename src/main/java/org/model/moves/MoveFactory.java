@@ -6,7 +6,7 @@ import org.model.Direction;
 
 public class MoveFactory {
 
-    public Move makeMove(Card card, Coordinate[] targets, Coordinate position) {
+    public Move makeMove(Card card, Coordinate[] targets) {
         if (card == null) {
             throw new NullPointerException("card is null");
         }
@@ -22,13 +22,13 @@ public class MoveFactory {
                 return createForwardMove(2);
             }
             case RAM -> {
-                return createRamMove(position, targets[0]);
+                return createRamMove(targets[0]);
             }
             case MANEUVER -> {
-                return createManeuverMove(Direction.FORWARD);
+                return createManeuverMove(targets[0]);
             }
             case STEER -> {
-                return createSteerMove(position, targets[0]);
+                return createSteerMove(targets[0]);
             }
             case BROADSIDE_LEFT -> {
                 return createBroadsideMove(Direction.LEFT);
@@ -50,9 +50,8 @@ public class MoveFactory {
         return new BroadsideMove(direction);
     }
 
-    private SteerMove createSteerMove(Coordinate position,  Coordinate target) {
-        Direction direction = computeVector(position, target);
-        return new SteerMove(direction);
+    private SteerMove createSteerMove(Coordinate target) {
+        return new SteerMove(target);
     }
 
     private ForwardMove createForwardMove(int howMany) {
@@ -67,48 +66,14 @@ public class MoveFactory {
         return new LayMinesMove(targets);
     }
 
-    private RamMove createRamMove(Coordinate position,  Coordinate target) {
-        Direction direction = computeVector(position, target);
-        return new RamMove(direction);
+    private RamMove createRamMove(Coordinate target) {
+        return new RamMove(target);
     }
 
-    private ManeuverMove createManeuverMove(Direction direction) {
-        return new ManeuverMove(direction);
+    private ManeuverMove createManeuverMove(Coordinate target) {
+        return new ManeuverMove(target);
     }
 
-    private Direction computeVector(Coordinate position, Coordinate target) {
-        int progressDelta = target.progress() - position.progress();
-        int laneDelta = target.lane() - position.lane();
-        String deltas = laneDelta + "/" + progressDelta;
-        switch (deltas) {
-            case "0/1" -> {
-                return Direction.FORWARD;
-            }
-            case "1/1" -> {
-                return Direction.FORWARD_RIGHT;
-            }
-            case "1/0" -> {
-                return Direction.RIGHT;
-            }
-            case "1/-1" -> {
-                return Direction.BACKWARD_RIGHT;
-            }
-            case "0/-1" -> {
-                return Direction.BACKWARD;
-            }
-            case "-1/-1" -> {
-                return Direction.BACKWARD_LEFT;
-            }
-            case "-1/0" -> {
-                return Direction.LEFT;
-            }
-            case "-1/1" -> {
-                return Direction.FORWARD_LEFT;
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + deltas);
-        }
-
-    }
 
 
 }

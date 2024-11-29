@@ -14,8 +14,9 @@ public class LayMinesMove  implements Move {
 
 
     @Override
-    public T2<Board, Boolean> playOn(Board board, int playerID) {
-        return board.afterLayingMines(playerID, targets);
+    public Board playOn(Board board, int playerID)
+    {
+        return board.layMines(playerID, targets);
     }
 
     public Coordinate[] getTargets() {

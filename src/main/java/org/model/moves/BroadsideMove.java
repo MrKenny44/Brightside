@@ -13,8 +13,9 @@ public class BroadsideMove  implements Move {
     }
 
     @Override
-    public T2<Board, Boolean> playOn(Board board, int playerID) {
-        return board.afterShooting(playerID, direction);
+    public Board playOn(Board board, int playerID)
+    {
+        return board.shoot(playerID, direction);
     }
 
     public Direction getDirection() {

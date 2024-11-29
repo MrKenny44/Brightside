@@ -30,7 +30,7 @@ public class Match
 		this.currentPlayer = setup.currentPlayer;
 	}
 
-	public T2<Board, Boolean> executeMove(Move move) {
+	public Board executeMove(Move move) {
 		return board.makeMove(move, currentPlayer.getPlayerID());
 	}
 
@@ -50,5 +50,9 @@ public class Match
 
 	public Player getCurrentPlayer() {
 		return currentPlayer;
+	}
+
+	public Board getBoard() {
+		return board;
 	}
 }

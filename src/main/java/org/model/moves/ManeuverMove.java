@@ -1,23 +1,24 @@
 package org.model.moves;
 
 import org.model.Board;
+import org.model.Coordinate;
 import org.model.Direction;
 import org.util.T2;
 
 public class ManeuverMove  implements Move {
 
-    Direction direction;
+    Coordinate target;
 
-    public ManeuverMove(Direction direction) {
-        this.direction = direction;
+    public ManeuverMove(Coordinate target) {
+        this.target = target;
     }
 
     @Override
-    public T2<Board, Boolean> playOn(Board board, int playerID) {
-        return board.afterManeuvering(playerID, direction);
+    public Board playOn(Board board, int playerID) {
+        return board.maneuverShip(playerID, target);
     }
 
-    public Direction getDirection() {
-        return direction;
+    public Coordinate getTarget() {
+        return target;
     }
 }

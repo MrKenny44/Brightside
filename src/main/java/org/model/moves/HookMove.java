@@ -13,8 +13,8 @@ public class HookMove  implements Move {
     }
 
     @Override
-    public T2<Board, Boolean> playOn(Board board, int playerID) {
-        return board.afterHook(playerID, target);
+    public Board playOn(Board board, int playerID) {
+        return board.hook(playerID, target);
     }
 
     public Coordinate getTarget() {

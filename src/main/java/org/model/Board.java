@@ -26,6 +26,16 @@ public class Board
 		this(10, 5);
 	}
 
+	public int width()
+	{
+		return width;
+	}
+
+	public int length()
+	{
+		return length;
+	}
+
 	public HashMap<Coordinate, Entity> boardLayout()
 	{
 		return this.boardLayout;
@@ -43,12 +53,114 @@ public class Board
 				.placeEntity(new Coordinate(4,1), new Ship(2));
 	}
 
+	public Board makeMove(Move move, int playerID)
+	{
+		return move.playOn(this, playerID);
+	}
+
+	public MoveResult canMoveShip(int playerID, Direction direction)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public MoveResult canMoveShip(int playerID, Direction[] movements)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public Board moveShip(int playerID, Direction[] movements)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public Board moveShip(int playerID, Direction direction)
+	{
+		var origin_ship = findShip(playerID);
+		var origin = origin_ship.e1();
+		var movedShip = origin_ship.e2();
+
+		var failure = this;
+
+		var target = direction.appliedTo(origin);
+
+
+		if(!isValidPositionForShip(target))
+		{ return failure; }
+		else
+		{
+			return this
+				.clear(origin)
+				.placeEntity(target, movedShip);
+
+		}
+
+	}
+
+	public MoveResult canSteerShip(int id, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public Board steerShip(int id, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public MoveResult canShoot(int id, Direction direction)
+	{
+		return MoveResult.VALID;
+	}
+
+	public Board shoot(int id, Direction direction)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public MoveResult canLayMines(int id, Coordinate[] targets)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public Board layMines(int id, Coordinate[] targets)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public MoveResult canManeuverShip(int id, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public Board maneuverShip(int id, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public MoveResult canRam(int id, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public Board ram(int id, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public MoveResult canHook(int id, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
+	public Board hook(int id, Coordinate target)
+	{
+		throw new RuntimeException("Under construction.");
+	}
+
 	private boolean isValidPositionForShip(Coordinate target)
 	{
 		var targetIsOccupiedByOtherShip = at(target).filter(Entity::isShip).isEmpty();
 		return targetIsOccupiedByOtherShip && positionIsInBounds(target);
 	}
-
 
 	Board placeEntity(Coordinate position, Entity placedEntity)
 	{
@@ -145,65 +257,6 @@ public class Board
 	Optional<Entity> at(Coordinate coordinate)
 	{
 		return Optional.ofNullable(boardLayout.get(coordinate));
-	}
-
-	public T2<Board, Boolean> makeMove(Move move, int playerID)
-	{
-		return move.playOn(this, playerID);
-	}
-
-	public T2<Board, Boolean> moveShip(int playerID, Direction[] movements)
-	{
-		throw new RuntimeException("Under construction.");
-	}
-
-	public T2<Board, Boolean> moveShip(int playerID, Direction direction)
-	{
-		var origin_ship = findShip(playerID);
-		var origin = origin_ship.e1();
-		var movedShip = origin_ship.e2();
-
-		var failure = new T2<>(this, false);
-
-		var target = direction.appliedTo(origin);
-
-
-		if(!isValidPositionForShip(target))
-			{ return failure; }
-		else
-		{
-			this
-				.clear(origin)
-				.placeEntity(target, movedShip);
-
-			return new T2<>(this, true);
-		}
-
-	}
-
-	public T2<Board, Boolean> afterManeuvering(int playerID, Direction direction)
-	{
-		throw new RuntimeException("Under construction.");
-	}
-
-	public T2<Board, Boolean> afterShooting(int playerID, Direction direction)
-	{
-		throw new RuntimeException("Under construction.");
-	}
-
-	public T2<Board, Boolean> afterLayingMines(int playerID, Coordinate[] targets)
-	{
-		throw new RuntimeException("Under construction.");
-	}
-
-	public T2<Board, Boolean> afterHook(int playerID, Coordinate target)
-	{
-		throw new RuntimeException("Under construction.");
-	}
-
-	public T2<Board, Boolean> afterRamming(int playerID, Direction direction)
-	{
-		throw new RuntimeException("Under construction.");
 	}
 
 	private Board clear(Coordinate coordinate)
