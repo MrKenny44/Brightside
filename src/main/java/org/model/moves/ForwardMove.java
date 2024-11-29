@@ -5,7 +5,6 @@ import org.model.Direction;
 import org.util.T2;
 
 import java.util.Arrays;
-import java.util.List;
 
 public class ForwardMove  implements Move {
 
@@ -18,7 +17,7 @@ public class ForwardMove  implements Move {
 
     @Override
     public T2<Board, Boolean> playOn(Board board, int playerID) {
-        return board.afterMoving(playerID, directions);
+        return board.moveShip(playerID, directions);
     }
 
     public Direction[] getDirections() {

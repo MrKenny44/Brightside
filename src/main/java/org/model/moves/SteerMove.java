@@ -14,7 +14,7 @@ public class SteerMove implements Move {
 
     @Override
     public T2<Board, Boolean> playOn(Board board, int playerID) {
-        return board.afterMoving(playerID, direction);
+        return board.moveShip(playerID, direction);
     }
 
     public Direction getDirection() {

@@ -147,23 +147,17 @@ public class Board
 		return Optional.ofNullable(boardLayout.get(coordinate));
 	}
 
-	private Board afterPlaying(int playerID, Card card)
-	{
-		throw new RuntimeException("Under construction.");
-	}
-
-
-	T2<Board, Boolean> makeMove(Move move, int playerID)
+	public T2<Board, Boolean> makeMove(Move move, int playerID)
 	{
 		return move.playOn(this, playerID);
 	}
 
-	public T2<Board, Boolean> afterMoving(int playerID, Direction[] movements)
+	public T2<Board, Boolean> moveShip(int playerID, Direction[] movements)
 	{
 		throw new RuntimeException("Under construction.");
 	}
 
-	public T2<Board, Boolean> afterMoving(int playerID, Direction direction)
+	public T2<Board, Boolean> moveShip(int playerID, Direction direction)
 	{
 		var origin_ship = findShip(playerID);
 		var origin = origin_ship.e1();
