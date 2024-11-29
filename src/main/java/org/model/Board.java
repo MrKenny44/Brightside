@@ -65,11 +65,10 @@ public class Board
 
 		if(shipAt(targetPosition).isPresent())
 			{ return MoveResult.SPACE_IS_OCCUPIED; }
-		else if(positionIsInBounds(targetPosition))
+		else if(!positionIsInBounds(targetPosition))
 			{ return MoveResult.OUT_OF_BOUNDS; }
 		else
 			{ return MoveResult.VALID; }
-
 	}
 
 	public MoveResult canMoveShip(int playerID, Direction[] movements)
@@ -91,8 +90,6 @@ public class Board
 		var failure = this;
 
 		var target = direction.appliedTo(origin);
-
-
 
 		if(!isValidPositionForShip(target))
 		{ return failure; }
