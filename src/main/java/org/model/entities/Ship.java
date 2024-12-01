@@ -43,6 +43,12 @@ public class Ship implements Entity
 	}
 
 	@Override
+	public boolean isObstacle()
+	{
+		return false;
+	}
+
+	@Override
 	public Collision landOn(Entity other)
 	{
 		return switch(other)

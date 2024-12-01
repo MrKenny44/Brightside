@@ -157,7 +157,49 @@ public class BoardTest
 		assertTrue(boardAfterCollision.at(new Coordinate(4,7)).isEmpty());
 		assertTrue(boardAfterCollision.at(new Coordinate(4,6)).isEmpty());
 		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).get().isShip(1));
+	}
 
+	@Test void
+	chained_movements_will_fail_if_the_first_movement_fails()
+	{
+		var movements = new Direction[] {Direction.FORWARD_RIGHT, Direction.FORWARD};
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,7), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Ship(2))
+			.moveShip(1, movements);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).get().isShip(1));
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).get().isShip(2));
+	}
+
+	@Test void
+	all_valid_chained_movements_will_be_made_if_the_first_movement_is_valid()
+	{
+		var movements = new Direction[] {Direction.FORWARD, Direction.RIGHT};
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,7), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Ship(2))
+			.moveShip(1, movements);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(3,8)).get().isShip(1));
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).get().isShip(2));
+	}
+
+	@Test void
+	chained_movements_into_an_obstacle_will_result_in_a_setback_and_stop_there()
+	{
+		var movements = new Direction[] {Direction.FORWARD_RIGHT, Direction.LEFT};
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,7), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Mine())
+			.moveShip(1, movements);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,6)).get().isShip(1));
+		assertTrue(boardAfterCollision.at(new Coordinate(3,6)).isEmpty());
 	}
 
 

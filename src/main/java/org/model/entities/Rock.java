@@ -36,6 +36,12 @@ public class Rock implements Entity
 	}
 
 	@Override
+	public boolean isObstacle()
+	{
+		return true;
+	}
+
+	@Override
 	public Collision landOn(Entity other)
 	{
 		return Collision.ROCK_LANDS_ON_ANYTHING;

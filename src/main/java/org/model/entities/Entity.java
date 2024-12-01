@@ -20,5 +20,7 @@ public interface Entity
 
 	public boolean isMine();
 
+	public boolean isObstacle();
+
 	public Collision landOn(Entity other);
 }

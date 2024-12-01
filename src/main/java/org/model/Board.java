@@ -78,7 +78,35 @@ public class Board
 
 	public Board moveShip(int playerID, Direction[] movements)
 	{
-		throw new RuntimeException("Under construction.");
+		var origin_ship = findShip(playerID);
+		var origin = origin_ship.e1();
+		var movedShip = origin_ship.e2();
+
+		var result = this;
+
+		for (Direction direction:movements)
+		{
+			var target = direction.appliedTo(origin);
+
+			if(!isValidPositionForShip(target))
+				{ return result; }
+			else if(obstacleAt(target).isPresent())
+			{
+				return result
+					.clear(origin)
+					.placeEntity(target, movedShip);
+			}
+			else
+			{
+				result = result
+					.clear(origin)
+					.placeEntity(target, movedShip);
+
+				origin = direction.appliedTo(origin);
+			}
+
+		}
+		return result;
 	}
 
 	public Board moveShip(int playerID, Direction direction)
@@ -86,21 +114,18 @@ public class Board
 		var origin_ship = findShip(playerID);
 		var origin = origin_ship.e1();
 		var movedShip = origin_ship.e2();
+		var target = direction.appliedTo(origin);
 
 		var failure = this;
 
-		var target = direction.appliedTo(origin);
-
 		if(!isValidPositionForShip(target))
-		{ return failure; }
+			{ return failure; }
 		else
 		{
 			return this
 				.clear(origin)
 				.placeEntity(target, movedShip);
-
 		}
-
 	}
 
 	public MoveResult canSteerShip(int id, Coordinate target)
@@ -246,9 +271,7 @@ public class Board
 		else if(pendingSteps == 0)
 			{ boardLayout.put(targetPosition, ship); }
 
-
 		return this;
-
 	}
 
 
@@ -288,6 +311,13 @@ public class Board
 				.at(coordinate)
 				.filter(Entity::isShip)
 				.map((ent) -> (Ship) ent);
+	}
+
+	private Optional<Entity> obstacleAt(Coordinate coordinate)
+	{
+		return this
+				.at(coordinate)
+				.filter(Entity::isObstacle);
 	}
 
 }

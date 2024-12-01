@@ -37,6 +37,12 @@ public class Mine implements Entity
 	}
 
 	@Override
+	public boolean isObstacle()
+	{
+		return true;
+	}
+
+	@Override
 	public Collision landOn(Entity other)
 	{
 		return switch(other)
