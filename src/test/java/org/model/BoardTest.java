@@ -1,7 +1,6 @@
 package org.model;
 
-import org.model.entities.Rock;
-import org.model.entities.Ship;
+import org.model.entities.*;
 
 import org.junit.jupiter.api.Test;
 
@@ -86,7 +85,7 @@ public class BoardTest
 	}
 
 	@Test void
-	a_ship_colliding_with_an_obstacle_is_set_back_by_two_units_of_progress_until_blocked_by_another_ship_or_colliding_again()
+	a_ship_colliding_with_an_obstacle_is_set_back_by_two_units_if_the_way_is_not_obstructed()
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(4,5), new Ship(1))
@@ -98,5 +97,68 @@ public class BoardTest
 		assertTrue(boardAfterCollision.at(new Coordinate(5,5)).isEmpty());
 		assertTrue(boardAfterCollision.at(new Coordinate(5,4)).get().isShip(1));
 	}
+
+	@Test void
+	a_ship_collinding_with_an_obstacle_stops_the_setback_if_there_is_a_ship_in_the_way()
+	{
+		var boardAfterCollision = new Board()
+				.placeEntity(new Coordinate(4,5), new Ship(1))
+				.placeEntity(new Coordinate(5,6), new Rock())
+				.placeEntity(new Coordinate(5,4), new Ship(2))
+				.moveShip(1, Direction.FORWARD_RIGHT);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(5,6)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(5,5)).get().isShip(1));
+		assertTrue(boardAfterCollision.at(new Coordinate(5,4)).get().isShip(2));
+	}
+
+	@Test void
+	a_ship_collinding_with_an_obstacle_stops_the_setback_if_it_would_move_out_of_bounds()
+	{
+		var boardAfterCollision = new Board()
+				.placeEntity(new Coordinate(3,1), new Ship(1))
+				.placeEntity(new Coordinate(4,2), new Rock())
+				.moveShip(1, Direction.FORWARD_RIGHT);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,1)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,2)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,1)).get().isShip(1));
+	}
+
+	@Test void
+	a_ship_colliding_with_an_obstacle_will_start_a_new_setback_if_it_hits_more_obstacles()
+	{
+		var boardAfterCollision = new Board()
+				.placeEntity(new Coordinate(3,7), new Ship(1))
+				.placeEntity(new Coordinate(4,8), new Rock())
+				.placeEntity(new Coordinate(4,6), new Mine())
+				.moveShip(1, Direction.FORWARD_RIGHT);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,6)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,4)).get().isShip(1));
+	}
+
+	@Test void
+	setbacks_from_obstacles_do_not_stack()
+	{
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,7), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Rock())
+			.placeEntity(new Coordinate(4,7), new Mine())
+			.moveShip(1, Direction.FORWARD_RIGHT);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,6)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).get().isShip(1));
+
+	}
+
 
 }
