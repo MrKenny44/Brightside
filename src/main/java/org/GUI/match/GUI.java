@@ -1,4 +1,4 @@
-package org.model.GUI;
+package org.GUI.match;
 
 import org.GUI.setup.MenuePanel;
 
@@ -14,6 +14,7 @@ public class GUI extends JFrame
         gui.add(menuePanel);
         gui.pack();
         gui.setVisible(true);
+
     }
 
     public GUI()

@@ -1,22 +1,12 @@
 package org.GUI.setup;
 
 
-import org.model.GUI.GUI;
-import org.model.GUI.GameWindow;
+import org.GUI.match.MatchPanel;
+import org.GUI.match.GUI;
 
-import javax.swing.ButtonGroup;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JRadioButton;
+import javax.swing.*;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.GridLayout;
-import java.awt.Insets;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 
 public class MenuePanel extends JPanel
@@ -169,7 +159,20 @@ public class MenuePanel extends JPanel
 
     private void startGame()
     {
-        GameWindow game = new GameWindow(frame);
+        int boardWidth = 22;    // 12, 18, 22W
+        int boardHeight = 6;    // 4, 5, 6
+        final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
+        final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);;
+
+        JFrame gameUI = new JFrame();
+        gameUI.setPreferredSize(new Dimension(windowWidth, windowHeight));
+        gameUI.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+
+        MatchPanel matchPanel = new MatchPanel(boardWidth,boardHeight, windowWidth, windowHeight);
+        gameUI.add(matchPanel);
+        gameUI.pack();
+        gameUI.setVisible(true);
+
         frame.setVisible(false);
     }
 }
