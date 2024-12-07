@@ -1,26 +1,13 @@
 package org.GUI.match;
 
-import org.GUI.setup.MenuePanel;
+import org.GUI.windowManager.WindowManager;
 
-import javax.swing.JFrame;
-import java.awt.Dimension;
 
-public class GUI extends JFrame
+public class GUI
 {
     public static void main(String[] args)
     {
-        GUI gui = new GUI();
-        MenuePanel menuePanel = new MenuePanel(gui);
-        gui.add(menuePanel);
-        gui.pack();
-        gui.setVisible(true);
-
+        WindowManager win = new WindowManager();
+        win.showMenue();
     }
-
-    public GUI()
-    {
-        this.setPreferredSize(new Dimension(800, 500));
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-    }
-
 }

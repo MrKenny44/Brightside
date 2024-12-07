@@ -1,0 +1,99 @@
+package org.GUI.windowManager;
+
+import org.GUI.match.MatchFrame;
+import org.GUI.setup.MenueFrame;
+
+import javax.swing.*;
+import java.awt.*;
+
+
+
+public class WindowManager {
+
+    MenueFrame menueFrame = null;
+    MatchFrame matchFrame = null;
+
+    Integer playerAmount = 2;
+    Integer maxLane = 5;
+    Integer maxProgress = 8;
+
+    public WindowManager(){
+
+    }
+    private void createMenue(){
+        MenueFrame menueFrame = new MenueFrame(this);
+        this.menueFrame = menueFrame;
+        menueFrame.setSize(800,500);
+        menueFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+
+        showMenue();
+
+    }
+    private void createGame(){
+        //int boardWidth = 22;    // 12, 18, 22W
+        //int boardHeight = 6;    // 4, 5, 6
+
+        final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
+        final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);;
+
+        MatchFrame matchFrame = new MatchFrame(this, this.maxProgress, this.maxLane, windowWidth, windowHeight);
+        this.matchFrame = matchFrame;
+        matchFrame.setSize(windowWidth, windowHeight);
+        matchFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+
+        showMatch();
+
+    }
+
+    public void showMenue(){
+        if (doesMatchExist()){
+            matchFrame.setVisible(false);
+        }
+
+
+        if (doesMenuExist()){
+
+            menueFrame.setVisible(true);
+        }
+        else{
+            createMenue();
+            menueFrame.setVisible(true);
+        }
+
+    }
+
+    public void showMatch(){
+        if (doesMenuExist()){
+            menueFrame.setVisible(false);
+        }
+
+
+        if (doesMatchExist()){
+            matchFrame.setVisible(true);
+        }
+        else {
+            createGame();
+            matchFrame.setVisible(true);
+        }
+    }
+
+    private boolean doesMenuExist (){
+        return menueFrame != null;
+    }
+
+    private boolean doesMatchExist (){
+        return matchFrame != null;
+    }
+
+    public void lockMenue(){
+
+       menueFrame.setRunningGame();
+    }
+
+    public void gameSettings(Integer playerAmount, Integer maxLane, Integer maxProgress){
+        this.playerAmount = playerAmount;
+        this.maxLane = maxLane;
+        this.maxProgress = maxProgress;
+    }
+
+}
