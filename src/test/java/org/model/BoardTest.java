@@ -202,5 +202,73 @@ public class BoardTest
 		assertTrue(boardAfterCollision.at(new Coordinate(3,6)).isEmpty());
 	}
 
+	@Test void
+	the_current_moves_all_mines_backward_by_one_progress()
+	{
+		var boardAfterCurrent = new Board()
+			.placeEntity(new Coordinate(3,3), new Mine())
+			.placeEntity(new Coordinate(4,3), new Mine())
+			.driftMines();
+
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,3)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,2)).get().isMine());
+		assertTrue(boardAfterCurrent.at(new Coordinate(4,3)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(4,2)).get().isMine());
+	}
+
+	@Test void
+	mines_will_be_drifted_starting_from_the_lowest_progress()
+	{
+		var boardAfterCurrent = new Board()
+			.placeEntity(new Coordinate(3,3), new Mine())
+			.placeEntity(new Coordinate(3,4), new Mine())
+			.driftMines();
+
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,2)).get().isMine());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,4)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,3)).get().isMine());
+	}
+
+	@Test void
+	mines_can_drift_off_of_the_Board_due_to_the_current()
+	{
+		var boardAfterCurrent = new Board()
+			.placeEntity(new Coordinate(3,1), new Mine())
+			.driftMines();
+
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,1)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,0)).isEmpty());
+	}
+
+	@Test void
+	if_a_mine_drifts_into_a_ship_and_that_ship_lands_on_a_lower_mine_that_lower_mines_drift_is_resolved_before_the_collision()
+	{
+		var boardAfterCurrent = new Board()
+			.placeEntity(new Coordinate(3,6), new Mine())
+			.placeEntity(new Coordinate(3,3), new Mine())
+			.placeEntity(new Coordinate(3,5), new Ship(1))
+			.driftMines();
+
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,6)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,5)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,3)).get().isShip());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,2)).get().isMine());
+	}
+
+	@Test void
+	the_number_of_rocks_does_not_change_after_a_collision_between_a_rock_and_a_ship()
+	{
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,4), new Rock())
+			.placeEntity(new Coordinate(3,3), new Ship(1))
+			.moveShip(1, Direction.FORWARD);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,2)).get().isShip(1));
+		assertTrue(boardAfterCollision.boardLayout()
+			.entrySet()
+			.stream()
+			.filter(ent -> ent.getValue().isRock())
+			.count() == 1);
+	}
 
 }
