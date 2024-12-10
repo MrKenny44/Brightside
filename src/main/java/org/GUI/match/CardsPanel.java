@@ -93,9 +93,9 @@ public class CardsPanel extends JPanel implements MouseListener
         for(int x = 0; x < playerHand.length; x++) {
             if(x > 5) {
                 y = 1;
-                g.drawImage(cardsAtlas.get(playerHand[x]), (x-6)*90 + 13, y*160 + 7,81,151, null);
+                g.drawImage(cardsAtlas.get(playerHand[x].identifier()), (x-6)*90 + 13, y*160 + 7,81,151, null);
             } else {
-                g.drawImage(cardsAtlas.get(playerHand[x]), x*90 + 13, y*160 + 7,81,151, null);
+                g.drawImage(cardsAtlas.get(playerHand[x].identifier()), x*90 + 13, y*160 + 7,81,151, null);
             }
 
         }
