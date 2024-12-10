@@ -1,7 +1,7 @@
 package org.model;
 import org.model.entities.Entity;
 import org.model.moves.Move;
-
+import org.model.cards.*;
 import java.util.HashMap;
 import java.util.List;
 

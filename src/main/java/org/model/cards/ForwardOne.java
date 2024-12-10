@@ -1,12 +1,25 @@
 package org.model.cards;
 
-import org.model.Coordinate;
 
+import org.model.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class ForwardOne  implements Card{
+
     @Override
-    public List<Coordinate> possibleTargets(Coordinate playerPosition) {
-        return List.of();
+    public String identifier() {
+        return "ForwardOne";
+    }
+
+    @Override
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+        List<Coordinate> possibleTargets = new ArrayList<>();
+        Direction[] dirs = new Direction[]{Direction.FORWARD};
+        if(board.canMoveShip(player.getPlayerID(), dirs).isValid())
+            possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1));
+        return possibleTargets;
     }
 }
+

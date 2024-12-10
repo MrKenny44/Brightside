@@ -2,6 +2,7 @@ package org.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.model.cards.*;
 
 public class Setup
 {
@@ -62,18 +63,18 @@ public class Setup
 
     private List<Card> getDefaultDeck() {
         List<Card> cards = new ArrayList<>();
-        cards.add(Card.BROADSIDE_RIGHT);
-        cards.add(Card.BROADSIDE_LEFT);
-        cards.add(Card.FORWARD_ONE);
-        cards.add(Card.FORWARD_TWO);
-        cards.add(Card.FORWARD_TWO);
-        cards.add(Card.STEER);
-        cards.add(Card.STEER);
-        cards.add(Card.STEER);
-        cards.add(Card.HOOK);
-        cards.add(Card.RAM);
-        cards.add(Card.LAY_MINES);
-        cards.add(Card.MANEUVER);
+        cards.add(new BroadsideLeft());
+        cards.add(new BroadsideRight());
+        cards.add(new ForwardOne());
+        cards.add(new ForwardTwo());
+        cards.add(new ForwardTwo());
+        cards.add(new Steer());
+        cards.add(new Steer());
+        cards.add(new Steer());
+        cards.add(new Hook());
+        cards.add(new Ram());
+        cards.add(new LayMines());
+        cards.add(new Maneuver());
         return cards;
     }
 

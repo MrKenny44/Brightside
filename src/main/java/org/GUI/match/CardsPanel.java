@@ -1,7 +1,7 @@
 package org.GUI.match;
 
-import org.model.Card;
 import org.tiles.TileSheet;
+import org.model.cards.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,7 +15,7 @@ public class CardsPanel extends JPanel implements MouseListener
 {
 
     TileSheet cardSheet;
-    Map<Card, BufferedImage> cardsAtlas;
+    Map<String, BufferedImage> cardsAtlas;
     Card[] playerHand;
 
     boolean init = true;
@@ -35,21 +35,21 @@ public class CardsPanel extends JPanel implements MouseListener
         cardSheet = new TileSheet("/cards/cards.png" , 162, 302);
         cardsAtlas = initCardImages();
 
-        playerHand = new Card[]{Card.BROADSIDE_LEFT, Card.BROADSIDE_RIGHT, Card.RAM, Card.MANEUVER, Card.HOOK, Card.STEER, Card.LAY_MINES, Card.FORWARD_ONE, Card.FORWARD_TWO, Card.RAM, Card.LAY_MINES, Card.FORWARD_ONE };
+        playerHand = new Card[]{new BroadsideLeft(), new BroadsideRight(), new Ram(), new Maneuver(), new Hook(), new Steer(), new LayMines(), new ForwardOne(), new ForwardTwo(), new Ram(), new LayMines(), new ForwardOne()};
 
     }
 
-    Map<Card, BufferedImage> initCardImages() {
-        Map<Card, BufferedImage> cardImages = new HashMap<>();
-        cardImages.put(Card.BROADSIDE_LEFT, cardSheet.getTile(0, 0));
-        cardImages.put(Card.BROADSIDE_RIGHT, cardSheet.getTile(1, 0));
-        cardImages.put(Card.RAM, cardSheet.getTile(2, 0));
-        cardImages.put(Card.MANEUVER, cardSheet.getTile(3, 0));
-        cardImages.put(Card.HOOK, cardSheet.getTile(4, 0));
-        cardImages.put(Card.STEER, cardSheet.getTile(5, 0));
-        cardImages.put(Card.LAY_MINES, cardSheet.getTile(6, 0));
-        cardImages.put(Card.FORWARD_ONE, cardSheet.getTile(7, 0));
-        cardImages.put(Card.FORWARD_TWO, cardSheet.getTile(8, 0));
+    Map<String, BufferedImage> initCardImages() {
+        Map<String, BufferedImage> cardImages = new HashMap<>();
+        cardImages.put("BroadsideLeft", cardSheet.getTile(0, 0));
+        cardImages.put("BroadsideRight", cardSheet.getTile(1, 0));
+        cardImages.put("Ram", cardSheet.getTile(2, 0));
+        cardImages.put("Maneuver", cardSheet.getTile(3, 0));
+        cardImages.put("Hook", cardSheet.getTile(4, 0));
+        cardImages.put("Steer", cardSheet.getTile(5, 0));
+        cardImages.put("LayMines", cardSheet.getTile(6, 0));
+        cardImages.put("ForwardOne", cardSheet.getTile(7, 0));
+        cardImages.put("ForwardTwo", cardSheet.getTile(8, 0));
         return cardImages;
     }
 

@@ -3,7 +3,8 @@ package org.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.model.*;
+
+import org.model.cards.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,13 +20,13 @@ public class SetupTest {
     public void setUp() {
         setup = new Setup();
         cards = new ArrayList<>();
-        cards.add(Card.RAM);
-        cards.add(Card.HOOK);
-        cards.add(Card.MANEUVER);
-        cards.add(Card.BROADSIDE_LEFT);
-        cards.add(Card.BROADSIDE_RIGHT);
-        cards.add(Card.STEER);
-        cards.add(Card.FORWARD_ONE);
+        cards.add(new Ram());
+        cards.add(new Hook());
+        cards.add(new Maneuver());
+        cards.add(new BroadsideLeft());
+        cards.add(new BroadsideRight());
+        cards.add(new Steer());
+        cards.add(new ForwardOne());
         setup.withCards(cards);
     }
 

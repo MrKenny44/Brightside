@@ -1,7 +1,7 @@
 package org.model;
 
-import org.model.Card;
-
+import org.model.*;
+import org.model.cards.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

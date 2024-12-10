@@ -1,9 +1,8 @@
 package org.model.moves;
 
-import org.model.Card;
 import org.model.Coordinate;
 import org.model.Direction;
-
+import org.model.cards.*;
 public class MoveFactory {
 
     public Move makeMove(Card card, Coordinate[] targets) {
@@ -11,32 +10,32 @@ public class MoveFactory {
             throw new NullPointerException("card is null");
         }
 
-        switch(card) {
-            case HOOK -> {
+        switch(card.identifier()) {
+            case "Hook" -> {
                 return createHookMove(targets[0]);
             }
-            case FORWARD_ONE -> {
+            case "ForwardOne" -> {
                 return  createForwardMove(1);
             }
-            case FORWARD_TWO -> {
+            case "ForwardTwo" -> {
                 return createForwardMove(2);
             }
-            case RAM -> {
+            case "Ram" -> {
                 return createRamMove(targets[0]);
             }
-            case MANEUVER -> {
+            case "Maneuver" -> {
                 return createManeuverMove(targets[0]);
             }
-            case STEER -> {
+            case "Steer" -> {
                 return createSteerMove(targets[0]);
             }
-            case BROADSIDE_LEFT -> {
+            case "BroadsideRight" -> {
                 return createBroadsideMove(Direction.LEFT);
             }
-            case BROADSIDE_RIGHT -> {
+            case "BroadsideLeft" -> {
                 return createBroadsideMove(Direction.RIGHT);
             }
-            case LAY_MINES -> {
+            case "LayMines"-> {
                 return createLayMinesMove(targets);
             }
             default -> {

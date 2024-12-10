@@ -1,12 +1,26 @@
 package org.model.cards;
 
 import org.model.Coordinate;
+import org.model.Board;
+import org.model.Direction;
+import org.model.Player;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class BroadsideRight  implements Card{
+
     @Override
-    public List<Coordinate> possibleTargets(Coordinate playerPosition) {
-        return List.of();
+    public String identifier() {
+        return "BroadsideRight";
+    }
+
+    @Override
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+        List<Coordinate> possibleTargets = new ArrayList<>();
+        Direction dir = Direction.RIGHT;
+        if(board.canShoot(player.getPlayerID(), dir).isValid())
+            possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress()));
+        return possibleTargets;
     }
 }

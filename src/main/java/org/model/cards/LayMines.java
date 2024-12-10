@@ -1,12 +1,27 @@
 package org.model.cards;
 
 import org.model.Coordinate;
+import org.model.Board;
+import org.model.Player;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class LayMines  implements Card{
+
     @Override
-    public List<Coordinate> possibleTargets(Coordinate playerPosition) {
-        return List.of();
+    public String identifier() {
+        return "LayMines";
+    }
+
+    @Override
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+        List<Coordinate> possibleTargets = new ArrayList<>();
+        for(int i = 1; i <= board.width(); i++){
+            Coordinate possible = new Coordinate(i, playerPosition.progress() + 4);
+            if(board.canLayMine(player.getPlayerID(), possible).isValid())
+                possibleTargets.add(possible);
+        }
+        return possibleTargets;
     }
 }
