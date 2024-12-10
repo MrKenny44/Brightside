@@ -30,17 +30,15 @@ public class MoveFactory {
                 return createSteerMove(targets[0]);
             }
             case "BroadsideRight" -> {
-                return createBroadsideMove(Direction.LEFT);
+                return createBroadsideMove(Direction.RIGHT);
             }
             case "BroadsideLeft" -> {
-                return createBroadsideMove(Direction.RIGHT);
+                return createBroadsideMove(Direction.LEFT);
             }
             case "LayMines"-> {
                 return createLayMinesMove(targets);
             }
-            default -> {
-                throw new RuntimeException("Unknown Card.");
-            }
+            default -> throw new RuntimeException("Unknown Card.");
         }
     }
 

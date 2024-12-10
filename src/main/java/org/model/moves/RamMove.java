@@ -18,7 +18,7 @@ public class RamMove  implements Move {
         return board.ram(playerID, target);
     }
 
-    public Coordinate getCoordinate() {
+    public Coordinate getTarget() {
         return target;
     }
 }

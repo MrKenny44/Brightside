@@ -17,10 +17,10 @@ public class Player {
   private Loadout loadout;
   // end attributes
 
-  public Player(int playerID)
+  /*public Player(int playerID)
   {
     this.playerID = playerID;
-  }
+  }*/
 
   public Player(int playerID, Loadout loadout)
   {

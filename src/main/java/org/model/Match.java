@@ -5,14 +5,6 @@ import org.model.cards.*;
 import java.util.HashMap;
 import java.util.List;
 
-/**
- *
- * Description
- *
- * @version 1.0 from 22.10.2024
- * @author
- */
-
 public class Match
 {
 
@@ -58,15 +50,6 @@ public class Match
 		return board;
 	}
 
-	public HashMap<Coordinate, Entity> boardLayout()
-	{
-		return board.boardLayout();
-	}
-
-	public Match afterPlaying(int cardNumberOnHand)
-	{
-		return this;
-	}
 
 	public Coordinate getCurrentPlayerPosition() {
 		return board.findShip(currentPlayer.getPlayerID()).e1();
@@ -75,7 +58,6 @@ public class Match
 	public Player getCurrentPlayer() {
 		return currentPlayer;
 	}
-
 
 	public Board getBoard() {
 		return board;
@@ -89,4 +71,7 @@ public class Match
 		return numberRounds;
 	}
 
+	public List<Player> getPlayers() {
+		return players;
+	}
 }

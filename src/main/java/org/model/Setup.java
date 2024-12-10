@@ -41,6 +41,9 @@ public class Setup
 
     public Setup withPlayers(int playerCount)
     {
+        if(playerCount < 0) {
+            playerCount = 4; // Illegal Argument = Default Value
+        }
         List<Player> players = new ArrayList<>();
         for (int i = 0; i < playerCount; i++)
         {
@@ -80,16 +83,15 @@ public class Setup
 
     private List<Player> getDefaultPlayers() {
         List<Player> players = new ArrayList<>();
-        players.add(new Player(0));
-        players.add(new Player(1));
-        players.add(new Player(2));
-        players.add(new Player(3));
+        players.add(new Player(0, new Loadout(getDefaultDeck())));
+        players.add(new Player(1, new Loadout(getDefaultDeck())));
+        players.add(new Player(2, new Loadout(getDefaultDeck())));
+        players.add(new Player(3, new Loadout(getDefaultDeck())));
         return players;
     }
 
     private Board getDefaultBoard() {
-        Board board = new Board(12,4);
-        return board;
+        return new Board(12,4);
     }
     
 

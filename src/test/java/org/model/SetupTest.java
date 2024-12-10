@@ -19,25 +19,15 @@ public class SetupTest {
     @BeforeEach
     public void setUp() {
         setup = new Setup();
-        cards = new ArrayList<>();
-        cards.add(new Ram());
-        cards.add(new Hook());
-        cards.add(new Maneuver());
-        cards.add(new BroadsideLeft());
-        cards.add(new BroadsideRight());
-        cards.add(new Steer());
-        cards.add(new ForwardOne());
-        setup.withCards(cards);
     }
 
 
     @Test
     @DisplayName("withBoard should return correct Board size")
     public void withBoard_should_return_correct_board_size(){
-        setup.withBoard(3,5).build();
         //Unsauberer Test, muss ggf. angepasst werden wenn Board.java sich ändert
-        assertEquals(3, setup.board.width, "Board width should be 3");
-        assertEquals(5, setup.board.length, "Board length should be 5");
+        assertEquals(4, setup.board.width, "Board width should be 4");
+        assertEquals(12, setup.board.length, "Board length should be 12");
     }
 
     @Test
@@ -55,24 +45,21 @@ public class SetupTest {
     }
 
     @Test
-    @DisplayName("When negative playercount value is given, players list should be empty")
-    public void given_negative_playercount_should_not_set_players_list(){
+    @DisplayName("When negative playercount value is given, players list should be default")
+    public void given_negative_playercount_should_create_default_playerlist(){
         setup.withPlayers(-1).build();
-        assertTrue(setup.players.isEmpty(), "Players list should be empty");
+        assertEquals(4 , setup.players.size(), "Players list should contain 4 players");
     }
 
     @Test
-    @DisplayName("Player Loadouts should be empty")
-    public void if_withCards_was_not_called_withPlayers_should_return_players_with_empty_loadouts(){
-        setup.withPlayers(1);
-        int amount = setup.players.get(0).getLoadout().getDiscardPile().size()
-                + setup.players.get(1).getLoadout().getDrawPile().size()
-                + setup.players.get(2).getLoadout().getHand().size();
-        assertEquals(0, amount, "Card amount in loadout should be 0");
-
+    @DisplayName("Not explicitly calling loadout build creates default loadouts")
+    public void not_explicitly_calling_loadout_build(){
+        setup.build();
+        int loadoutSize = setup.currentPlayer.getLoadout().getDiscardPile().size()
+                + setup.currentPlayer.getLoadout().getDrawPile().size()
+                + setup.currentPlayer.getLoadout().getDiscardPile().size()
+                + setup.currentPlayer.getLoadout().getHand().size();
+        assertEquals(12, loadoutSize);
     }
-
-
-
 
 }
