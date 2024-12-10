@@ -20,6 +20,13 @@ public class WindowManager {
     public WindowManager(){
 
     }
+
+    public static void main(String[] args)
+    {
+        WindowManager win = new WindowManager();
+        win.showMenue();
+    }
+
     private void createMenue(){
         MenueFrame menueFrame = new MenueFrame(this);
         this.menueFrame = menueFrame;
