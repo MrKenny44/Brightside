@@ -1,5 +1,6 @@
 package org.GUI.windowManager;
 
+import org.GUI.Manuel.Manuel;
 import org.GUI.match.MatchFrame;
 import org.GUI.setup.MenueFrame;
 
@@ -25,6 +26,8 @@ public class WindowManager {
     {
         WindowManager win = new WindowManager();
         win.showMenue();
+        Manuel manuel = new Manuel();
+        manuel.show();
     }
 
     private void createMenue(){

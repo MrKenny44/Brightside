@@ -1,0 +1,25 @@
+package org.GUI.Manuel;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+
+public class ManuelElement {
+
+    String title, text;
+    BufferedImage pic;
+
+    public ManuelElement(String title, String pic, String text)
+    {
+        try{
+            //this.pic = new BufferedImage(400,400, BufferedImage.TYPE_INT_ARGB);
+            this.pic = ImageIO.read(new File(pic));
+            this.text = text;
+            this.title = title;
+        }catch (IOException _)
+        {
+
+        }
+    }
+}
