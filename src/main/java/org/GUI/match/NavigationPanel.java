@@ -44,6 +44,7 @@ public class NavigationPanel extends JPanel
             public void actionPerformed(ActionEvent e) {
                 System.out.println("Spiel speichern");
                 // GOTO Speichern View
+                windowManager.showSaveSlots();
             }
         });
         rules = createButton("Spielregeln", new Color(255, 255, 255),new Color(255, 255, 255));
