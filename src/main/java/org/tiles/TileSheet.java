@@ -13,7 +13,8 @@ public class TileSheet {
 
     public TileSheet(String path, int tileWidth, int tileHeight) {
         try {
-            tileSheet = ImageIO.read(Objects.requireNonNull(getClass().getResource(path)));
+            //tileSheet = ImageIO.read(Objects.requireNonNull(getClass().getResource(path)));
+            tileSheet = ImageIO.read(getClass().getResourceAsStream(path));
         } catch (IOException e) {
             e.printStackTrace();
         }

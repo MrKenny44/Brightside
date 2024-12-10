@@ -1,7 +1,6 @@
 package org.model;
 import org.model.entities.Entity;
 import org.model.moves.Move;
-import org.util.T2;
 
 import java.util.HashMap;
 import java.util.List;
@@ -21,6 +20,8 @@ public class Match
 	private Board board;
 	private List<Player> players;
 	private List<Card> cardSelection;
+	private int numberTurns;
+	private int numberRounds;
 
 	public Match(Setup setup)
 	{
@@ -28,10 +29,33 @@ public class Match
 		this.players = setup.players;
 		this.board = setup.board;
 		this.currentPlayer = setup.currentPlayer;
+		numberTurns = 0;
+		numberRounds = 1;
 	}
 
-	public Board executeMove(Move move) {
-		return board.makeMove(move, currentPlayer.getPlayerID());
+	public Board executeMove(Move move)
+	{
+		board = board.makeMove(move, currentPlayer.getPlayerID());
+		return board;
+	}
+
+	public Board endTurn()
+	{
+		currentPlayer = players.get((currentPlayer.getPlayerID()+ 1) % players.size());
+		currentPlayer.getLoadout().drawCards(2);
+		numberTurns++;
+		if(numberTurns == players.size()) {
+			numberTurns = 0;
+			return endRound();
+		}
+		return board;
+	}
+
+	private Board endRound()
+	{
+		board = board.driftMines();
+		numberRounds++;
+		return board;
 	}
 
 	public HashMap<Coordinate, Entity> boardLayout()
@@ -52,7 +76,17 @@ public class Match
 		return currentPlayer;
 	}
 
+
 	public Board getBoard() {
 		return board;
 	}
+
+	public int getNumberTurns() {
+		return numberTurns;
+	}
+
+	public int getNumberRounds() {
+		return numberRounds;
+	}
+
 }

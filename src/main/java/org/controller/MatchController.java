@@ -23,6 +23,7 @@ public class MatchController {
         Coordinate[] t = targets;
         resetGUIParameters();
         MoveFactory moveFactory = new MoveFactory();
+        match.getCurrentPlayer().getLoadout().playCard(locked);
         return match.executeMove(moveFactory.makeMove(locked, t));
     }
 
@@ -148,7 +149,7 @@ public class MatchController {
                 return possibleTargets;
             }
             case HOOK -> {
-                possibleTargets.add(new Coordinate(position.lane() -1, position.progress() + 2));//Left1
+                possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() + 2));//Left1
                 possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() + 3));//Left2
                 possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() + 2));//Right1
                 possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() + 3));//Right2
@@ -192,5 +193,19 @@ public class MatchController {
         targetIndex = 0;
         possibleTargets = new ArrayList<>();
     }
+
+    public boolean newRoundStarted() {
+        return match.getNumberTurns() == 0;
+    }
+
+    public Board endTurn(){
+        return match.endTurn();
+    }
+
+    // TODO: TRANSLATE BOARD TO SIMPLE UI SUITABLE FORMAT
+    public Board getBoard() {
+        return match.getBoard();
+    }
+
 
 }

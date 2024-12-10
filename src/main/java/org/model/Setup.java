@@ -34,8 +34,7 @@ public class Setup
 
     public Setup withBoard(int boardWidth, int boardLength)
     {
-        Board b = new Board(boardWidth, boardLength);
-        this.board = b;
+        this.board = new Board(boardWidth, boardLength);
         return this;
     }
 
@@ -45,12 +44,8 @@ public class Setup
         for (int i = 0; i < playerCount; i++)
         {
             Player p;
-            if (cardSelection.isEmpty()) {
-                p = new Player(i);
-            } else {
-                Loadout loadout = new Loadout(cardSelection);
-                p = new Player(i, loadout);
-            }
+            Loadout loadout = new Loadout(cardSelection);
+            p = new Player(i, loadout);
             players.add(p);
         }
         this.players = players;
