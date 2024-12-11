@@ -39,11 +39,9 @@ public class WindowManager {
 
     }
     private void createGame(){
-        //int boardWidth = 22;    // 12, 18, 22W
-        //int boardHeight = 6;    // 4, 5, 6
 
         final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
-        final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);;
+        final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
 
         MatchFrame matchFrame = new MatchFrame(this, this.maxProgress, this.maxLane, windowWidth, windowHeight);
         this.matchFrame = matchFrame;
@@ -72,6 +70,7 @@ public class WindowManager {
 
     public void showSaveSlots(){
         SaveSlotsDialog saveSlotsDialog = new SaveSlotsDialog();
+        saveSlotsDialog.setVisible(true);
     }
 
     public void showManuel()
