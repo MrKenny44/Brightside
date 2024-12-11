@@ -17,9 +17,8 @@ public class ManuelElement {
             this.pic = ImageIO.read(new File(pic));
             this.text = text;
             this.title = title;
-        }catch (IOException _)
-        {
-
+        }catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 }
