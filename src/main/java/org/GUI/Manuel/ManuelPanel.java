@@ -6,8 +6,12 @@ import java.awt.image.BufferedImage;
 
 public class ManuelPanel extends JPanel
 {
+    private final static int border = 10;
+
     public ManuelPanel(String title, BufferedImage pic, String text){
-        this.setPreferredSize(new Dimension(300, 50));
+        this.setPreferredSize(new Dimension(300, 100));
+        this.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
+        this.setBackground(Color.LIGHT_GRAY);
 
         this.setLayout(new BorderLayout());
         JPanel titlePanel = new JPanel();

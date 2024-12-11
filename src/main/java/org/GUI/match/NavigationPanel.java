@@ -51,7 +51,7 @@ public class NavigationPanel extends JPanel
         rules.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("Spielregeln");
-                // GOTO Spielregeln
+                windowManager.showManuel();
             }
         });
         reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255),new Color(255, 255, 255));

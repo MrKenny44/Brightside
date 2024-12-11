@@ -2,7 +2,7 @@ package org.GUI.windowManager;
 
 import org.GUI.Manuel.Manuel;
 import org.GUI.match.MatchFrame;
-import org.GUI.match.saveSlots.SaveSlotsFrame;
+import org.GUI.match.saveSlots.SaveSlotsDialog;
 import org.GUI.setup.MenueFrame;
 
 import javax.swing.*;
@@ -27,8 +27,6 @@ public class WindowManager {
     {
         WindowManager win = new WindowManager();
         win.showMenue();
-        Manuel manuel = new Manuel();
-        manuel.show();
     }
 
     private void createMenue(){
@@ -73,7 +71,13 @@ public class WindowManager {
     }
 
     public void showSaveSlots(){
-        SaveSlotsFrame saveSlotsFrame = new SaveSlotsFrame();
+        SaveSlotsDialog saveSlotsDialog = new SaveSlotsDialog();
+    }
+
+    public void showManuel()
+    {
+        Manuel manuel = new Manuel();
+        manuel.setVisible(true);
     }
 
     public void showMatch(){

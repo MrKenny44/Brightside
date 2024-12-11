@@ -8,6 +8,7 @@ import java.util.List;
 public class Manuel extends JDialog
 {
     List<ManuelElement> manuelElements = new ArrayList<>();
+    private final static int border = 5;
 
     public Manuel (){
         this.setSize(new Dimension(500, 400));
@@ -19,14 +20,12 @@ public class Manuel extends JDialog
     {
         JPanel scrollPanel = new JPanel();
         scrollPanel.setLayout(new BoxLayout(scrollPanel, BoxLayout.Y_AXIS));
+        scrollPanel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
         manuelElements = getManuel();
 
-        int i = 0;
         for(ManuelElement me: manuelElements)
         {
             scrollPanel.add(new ManuelPanel(me.title, me.pic, me.text));
-            System.out.println(i);
-            i++;
         }
 
 

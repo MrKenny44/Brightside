@@ -3,10 +3,10 @@ package org.GUI.match.saveSlots;
 import javax.swing.*;
 import java.awt.*;
 
-public class SaveSlotsFrame extends JFrame {
+public class SaveSlotsDialog extends JDialog {
     int numOfSlots = 5;
 
-    public SaveSlotsFrame(){
+    public SaveSlotsDialog(){
         this.setTitle("Speicherstände");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setSize(300, 400);
@@ -30,6 +30,6 @@ public class SaveSlotsFrame extends JFrame {
 
     public static void main(String[] args) {
 
-        SaveSlotsFrame frame = new SaveSlotsFrame();
+        SaveSlotsDialog frame = new SaveSlotsDialog();
     }
 }
