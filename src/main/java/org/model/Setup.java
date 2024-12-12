@@ -61,7 +61,7 @@ public class Setup
         if(currentPlayer == null) {
             currentPlayer = players.getFirst();
         }
-        return new Match(this);
+        return new Match(cardSelection, players, board, currentPlayer);
     }
 
     private List<Card> getDefaultDeck() {
