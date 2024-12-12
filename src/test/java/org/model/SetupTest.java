@@ -45,6 +45,21 @@ public class SetupTest {
     }
 
     @Test
+    @DisplayName("withCards should return correct card set")
+    public void withCards_should_return_correct_card_set(){
+        setup.withCards(cards);
+        assertEquals(5, setup.players.get(0).getLoadout().getDiscardPile().size()
+                + setup.players.get(0).getLoadout().getHand().size()
+                + setup.players.get(0).getLoadout().getDrawPile().size(), "Loadout should contain 5 cards total");
+        assertEquals(Card.broadsideLeft, cards.get(0).identifier(), "first card in cardSelection should be " + Card.broadsideLeft);
+        assertEquals(Card.ram, cards.get(1).identifier(), "secont card in cardSelection should be " + Card.ram);
+        assertEquals(Card.forwardOne, cards.get(2).identifier(), "third card in cardSelection should be " + Card.forwardOne);
+        assertEquals(Card.maneuver, cards.get(3).identifier(), "fourth card in cardSelection should be " + Card.maneuver);
+        assertEquals(Card.hook, cards.get(4).identifier(), "fifth card in cardSelection should be " + Card.hook);
+
+    }
+
+    @Test
     @DisplayName("When negative playercount value is given, players list should be default")
     public void given_negative_playercount_should_create_default_playerlist(){
         setup.withPlayers(-1).build();

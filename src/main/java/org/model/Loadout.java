@@ -68,15 +68,7 @@ public class Loadout
         return this;
     }
 
-    @Override
-    public String toString()
-    {
-        return "Loadout{" + "\n" +
-                "drawPile = " + drawPile + "\n" +
-                "hand = " + hand + "\n" +
-                "discardPile = " + discardPile + "\n" +
-                '}';
-    }
+
 
     public List<Card> getDrawPile() {
         return drawPile;
