@@ -82,7 +82,7 @@ class LoadoutTest {
 
     @Test
     @DisplayName("When card is being played, discard pile should get played card")
-    void playing_card_should_be_given_to_discard_pile() {
+    void played_card_should_be_given_to_discard_pile() {
         Card c = loadoutInit.chooseCard(0);
         loadoutInit.playCard(c);
         assertEquals(c, loadoutInit.getDiscardPile().get(loadoutInit.getDiscardPile().size()-1), "Top card of discard pile should be " + c);

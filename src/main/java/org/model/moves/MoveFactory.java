@@ -26,16 +26,16 @@ public class MoveFactory {
             case Card.maneuver -> {
                 return createManeuverMove(targets[0]);
             }
-            case "Steer" -> {
+            case Card.steer -> {
                 return createSteerMove(targets[0]);
             }
-            case "BroadsideRight" -> {
+            case Card.broadsideRight -> {
                 return createBroadsideMove(Direction.RIGHT);
             }
-            case "BroadsideLeft" -> {
+            case Card.broadsideLeft -> {
                 return createBroadsideMove(Direction.LEFT);
             }
-            case "LayMines"-> {
+            case Card.layMines-> {
                 return createLayMinesMove(targets);
             }
             default -> throw new RuntimeException("Unknown Card.");
