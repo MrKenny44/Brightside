@@ -93,6 +93,5 @@ public class Setup
     private Board getDefaultBoard() {
         return new Board(12,4);
     }
-    
 
 }

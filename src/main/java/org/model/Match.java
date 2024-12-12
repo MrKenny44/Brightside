@@ -15,12 +15,12 @@ public class Match
 	private int numberTurns;
 	private int numberRounds;
 
-	public Match(Setup setup)
+	public Match(List<Card> cardSelection, List<Player> players, Board board, Player currentPlayer)
 	{
-		this.cardSelection = setup.cardSelection;
-		this.players = setup.players;
-		this.board = setup.board;
-		this.currentPlayer = setup.currentPlayer;
+		this.cardSelection = cardSelection;
+		this.players = players;
+		this.board = board;
+		this.currentPlayer = currentPlayer;
 		numberTurns = 0;
 		numberRounds = 1;
 	}
