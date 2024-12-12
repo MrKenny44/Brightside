@@ -31,23 +31,22 @@ public class Match
 		return board;
 	}
 
-	public Board endTurn()
+	public void endTurn()
 	{
 		currentPlayer = players.get((currentPlayer.getPlayerID()+ 1) % players.size());
 		currentPlayer.getLoadout().drawCards(2);
 		numberTurns++;
-		if(numberTurns == players.size()) {
+		if(numberTurns == players.size())
+		{
 			numberTurns = 0;
-			return endRound();
+			endRound();
 		}
-		return board;
 	}
 
-	private Board endRound()
+	private void endRound()
 	{
 		board = board.driftMines();
 		numberRounds++;
-		return board;
 	}
 
 

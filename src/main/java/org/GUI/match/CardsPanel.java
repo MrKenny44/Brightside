@@ -41,15 +41,15 @@ public class CardsPanel extends JPanel implements MouseListener
 
     Map<String, BufferedImage> initCardImages() {
         Map<String, BufferedImage> cardImages = new HashMap<>();
-        cardImages.put("BroadsideLeft", cardSheet.getTile(0, 0));
-        cardImages.put("BroadsideRight", cardSheet.getTile(1, 0));
-        cardImages.put("Ram", cardSheet.getTile(2, 0));
-        cardImages.put("Maneuver", cardSheet.getTile(3, 0));
-        cardImages.put("Hook", cardSheet.getTile(4, 0));
-        cardImages.put("Steer", cardSheet.getTile(5, 0));
-        cardImages.put("LayMines", cardSheet.getTile(6, 0));
-        cardImages.put("ForwardOne", cardSheet.getTile(7, 0));
-        cardImages.put("ForwardTwo", cardSheet.getTile(8, 0));
+        cardImages.put(Card.broadsideLeft, cardSheet.getTile(0, 0));
+        cardImages.put(Card.broadsideRight, cardSheet.getTile(1, 0));
+        cardImages.put(Card.ram, cardSheet.getTile(2, 0));
+        cardImages.put(Card.maneuver, cardSheet.getTile(3, 0));
+        cardImages.put(Card.hook, cardSheet.getTile(4, 0));
+        cardImages.put(Card.steer, cardSheet.getTile(5, 0));
+        cardImages.put(Card.layMines, cardSheet.getTile(6, 0));
+        cardImages.put(Card.forwardOne, cardSheet.getTile(7, 0));
+        cardImages.put(Card.forwardTwo, cardSheet.getTile(8, 0));
         return cardImages;
     }
 

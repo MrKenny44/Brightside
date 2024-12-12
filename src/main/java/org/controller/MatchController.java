@@ -42,11 +42,11 @@ public class MatchController {
         }
 
         switch (chosenCard.identifier()) {
-            case "LayMines" -> {
+            case Card.layMines -> {
                 targets = new Coordinate[2];
                 return 2; //Returns the amount of target coordinates needed for the given card
             }
-            case "Ram", "Steer", "Hook" -> {
+            case Card.ram, Card.steer, Card.hook -> {
                 targets = new Coordinate[1];
                 return 1;
             }
@@ -177,15 +177,5 @@ public class MatchController {
     }
     */
 
-    /**
-     * Board
-     * - was drauf ist
-     * - wie groß es ist
-     *
-     *
-     *
-     *
-     *
-     */
 
 }
