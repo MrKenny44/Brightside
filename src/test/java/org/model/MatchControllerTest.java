@@ -20,6 +20,9 @@ class MatchControllerTest {
         matchController = new MatchController(new Setup().build());
     }
 
+    //TODO: Choose cards test
+    //TODO: current player schiff finden und daraus targets berechnen
+
     @Test
     @DisplayName("Test initial state of MatchController")
     void testInitialState() {

@@ -21,7 +21,7 @@ public class Setup
         }
         for (Player player : players)
         {
-            Loadout loadout = new Loadout(cardSelection);
+            Loadout loadout = new Loadout(cards);
             player.setLoadout(loadout);
         }
         return this;

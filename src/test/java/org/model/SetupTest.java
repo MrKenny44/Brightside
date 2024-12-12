@@ -19,15 +19,22 @@ public class SetupTest {
     @BeforeEach
     public void setUp() {
         setup = new Setup();
+        cards = new ArrayList<>();
+        cards.add(new BroadsideLeft());
+        cards.add(new Ram());
+        cards.add(new ForwardOne());
+        cards.add(new Maneuver());
+        cards.add(new Hook());
+
     }
 
 
     @Test
-    @DisplayName("withBoard should return correct Board size")
+    @DisplayName("withBoard should return Board size")
     public void withBoard_should_return_correct_board_size(){
-        //Unsauberer Test, muss ggf. angepasst werden wenn Board.java sich ändert
-        assertEquals(4, setup.board.width, "Board width should be 4");
-        assertEquals(12, setup.board.length, "Board length should be 12");
+        setup.withBoard(5,8);
+        assertEquals(5, setup.board.width(), "Board width should be 5");
+        assertEquals(8, setup.board.length(), "Board length should be 8");
     }
 
     @Test
