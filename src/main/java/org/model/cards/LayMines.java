@@ -11,7 +11,7 @@ public class LayMines  implements Card{
 
     @Override
     public String identifier() {
-        return "LayMines";
+        return Card.layMines;
     }
 
     @Override
