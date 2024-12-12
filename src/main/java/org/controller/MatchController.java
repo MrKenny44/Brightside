@@ -124,8 +124,6 @@ public class MatchController {
         match.endTurn();
     }
 
-    // TRANSLATES BOARD TO SIMPLE UI SUITABLE FORMAT
-
     public HashMap<Coordinate, Entity> getBoard() {
         return match.getBoard().boardLayout();
     }

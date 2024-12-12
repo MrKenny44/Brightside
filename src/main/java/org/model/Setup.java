@@ -14,11 +14,7 @@ public class Setup
 
     public Setup withCards(List<Card> cards)
     {
-        if(players.isEmpty())
-        {
-            this.cardSelection = cards;
-            return this;
-        }
+        this.cardSelection = cards;
         for (Player player : players)
         {
             Loadout loadout = new Loadout(cards);
