@@ -6,6 +6,7 @@ import org.model.entities.Ship;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,34 +32,25 @@ public class MatchController {
         return match.executeMove(moveFactory.makeMove(locked, t));
     }
 
-    public List<Card> getCurrentPlayerHand() {
-        return match.getCurrentPlayer().getLoadout().getHand();
-    }
 
-    public int chooseCard(Card chosenCard)
-    {
+    public int chooseCard(Card chosenCard) {
         this.lockedCard = chosenCard;
         possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
 
-        if(possibleTargets.isEmpty())
-        {
+        if (possibleTargets.isEmpty()) {
             return -1; //Fehler: "Kein possible Target"
         }
 
-        switch(chosenCard.identifier())
-        {
-            case "LayMines" ->
-            {
+        switch (chosenCard.identifier()) {
+            case "LayMines" -> {
                 targets = new Coordinate[2];
                 return 2; //Returns the amount of target coordinates needed for the given card
             }
-            case "Ram", "Steer", "Hook" ->
-            {
+            case "Ram", "Steer", "Hook" -> {
                 targets = new Coordinate[1];
                 return 1;
             }
-            default ->
-            {
+            default -> {
                 targets = new Coordinate[0];
                 executeMove();
                 return 0;
@@ -67,9 +59,11 @@ public class MatchController {
         }
     }
 
-    public boolean setTarget(Coordinate target) {
-        if(!possibleTargets.contains(target)) {
-            return false;
+
+
+    public int setTarget(Coordinate target) {
+        if (!possibleTargets.contains(target)) {
+            return possibleTargets.size();
         }
         for (int i = 0; i < targets.length && targets.length > 1; i++) {
             // Remove target, if changed mind (e.g taking mine back)
@@ -77,15 +71,15 @@ public class MatchController {
                 targets[i] = null;
                 targets = removeEmptyElements();
                 targetIndex--;
-                return true;
+                return possibleTargets.size();
             }
         }
         this.targets[targetIndex] = target;
-        if(targetIndex == targets.length-1) {
+        if (targetIndex == targets.length - 1) {
             executeMove();
         } else
             targetIndex++;
-        return true;
+        return possibleTargets.size();
     }
 
     private Coordinate[] removeEmptyElements() {
@@ -111,8 +105,7 @@ public class MatchController {
         return targetIndex;
     }
 
-    private void resetGUIParameters()
-    {
+    private void resetGUIParameters() {
         lockedCard = null;
         targets = null;
         targetIndex = 0;
@@ -123,11 +116,43 @@ public class MatchController {
         return match.getNumberTurns() == 0;
     }
 
-    public Board endTurn(){
-        return match.endTurn();
+    public int rounds() {
+        return match.getNumberRounds();
+    }
+
+    public void endTurn(){
+        match.endTurn();
     }
 
     // TRANSLATES BOARD TO SIMPLE UI SUITABLE FORMAT
+
+    public HashMap<Coordinate, Entity> getBoard() {
+        return match.getBoard().boardLayout();
+    }
+
+    public Player getCurrentPlayer() {
+        return match.getCurrentPlayer();
+    }
+
+    public List<Card> getCurrentHand(){ return match.getCurrentPlayer().getLoadout().getHand(); }
+
+    /**
+     * @return Breite, Höhe
+     */
+    public Dimension getBoardDimension(){
+        return new Dimension(match.getBoard().length(), match.getBoard().width());
+    }
+
+    public HashMap<Integer, Coordinate> playerShipMap(){
+        HashMap<Integer, Coordinate> map = new HashMap<>();
+        for (Player p: match.getPlayers()) {
+            map.put(p.getPlayerID() , match.getBoard().findShip(p.getPlayerID()).e1());
+        }
+        return map;
+    }
+
+
+    /**
     public String[][] getBoard() {
         String[][] board = new String[match.getBoard().width()][match.getBoard().length()];
         HashMap<Coordinate, Entity> boardLayout = match.getBoard().boardLayout();
@@ -150,6 +175,17 @@ public class MatchController {
         }
         return board;
     }
+    */
 
+    /**
+     * Board
+     * - was drauf ist
+     * - wie groß es ist
+     *
+     *
+     *
+     *
+     *
+     */
 
 }

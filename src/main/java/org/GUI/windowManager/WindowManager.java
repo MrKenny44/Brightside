@@ -10,6 +10,7 @@ import java.awt.*;
 
 
 
+//TODO: Start-> Infos mithilfe Setup -> Match -> MatchController
 public class WindowManager {
 
     MenueFrame menueFrame = null;
