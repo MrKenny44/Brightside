@@ -11,6 +11,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Autoformatieren: strg, alt, l
+ */
+
 public class MatchController {
 
     private final Match match;

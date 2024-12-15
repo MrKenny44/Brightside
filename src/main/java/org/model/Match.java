@@ -73,5 +73,34 @@ public class Match
 	public List<Player> getPlayers() {
 		return players;
 	}
+
+	public void setCurrentPlayer(Player currentPlayer) {
+		this.currentPlayer = currentPlayer;
+	}
+
+	public void setBoard(Board board) {
+		this.board = board;
+	}
+
+	public void setPlayers(List<Player> players) {
+		this.players = players;
+	}
+
+	public List<Card> getCardSelection() {
+		return cardSelection;
+	}
+
+	public void setCardSelection(List<Card> cardSelection) {
+		this.cardSelection = cardSelection;
+	}
+
+	public void setNumberTurns(int numberTurns) {
+		this.numberTurns = numberTurns;
+	}
+
+	public void setNumberRounds(int numberRounds) {
+		this.numberRounds = numberRounds;
+	}
+
 }
 

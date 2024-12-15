@@ -17,7 +17,6 @@ public class Board
 	final int width;
 
 	private final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
-
 	private final RandomGenerator random = new Random();
 
 	public Board(int length, int width)
