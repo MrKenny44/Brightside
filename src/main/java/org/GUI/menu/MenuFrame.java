@@ -12,7 +12,7 @@ public class MenuFrame extends JFrame
     Integer maxLane = 5;
     Integer maxProgress = 8;
 
-    WindowManager windowManager = null;
+    WindowManager windowManager;
 
     Font font = new Font("Dialog", Font.BOLD, 50);
 
@@ -112,7 +112,7 @@ public class MenuFrame extends JFrame
 
         JRadioButton small = new JRadioButton("5X8", true);
         JRadioButton middle = new JRadioButton("6X9");
-        JRadioButton big = new JRadioButton("7X10");
+        JRadioButton big = new JRadioButton("7X20");
 
 
         JPanel mapRadioPanel = new JPanel(new GridBagLayout());

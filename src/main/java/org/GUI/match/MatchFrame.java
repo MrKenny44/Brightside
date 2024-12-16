@@ -40,5 +40,6 @@ public class MatchFrame extends JFrame {
         });
 
         this.add(matchPanel);
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 }
