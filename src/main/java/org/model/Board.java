@@ -27,7 +27,7 @@ public class Board implements MoveResolver
 
 	Board()
 	{
-		this(10, 5);
+		this(5, 10);
 	}
 
 	public int width()
@@ -257,26 +257,82 @@ public class Board implements MoveResolver
 
 	public MoveResult canManeuverShip(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		if(!positionIsInBounds(target))
+			{ return MoveResult.OUT_OF_BOUNDS; }
+
+		if(shipAt(target).isPresent())
+			{ return MoveResult.SPACE_IS_OCCUPIED; }
+
+		var origin = findShip(id).e1();
+
+		var alignedDirection = Direction.streamAll()
+				.filter((dir) -> origin.plus(dir).plus(dir).equals(target))
+				.findAny();
+
+		if(alignedDirection.isEmpty())
+			{ return MoveResult.WRONG_ALIGNMENT; }
+
+		if(shipAt(origin.plus(alignedDirection.get())).isEmpty())
+			{ return MoveResult.WRONG_VICTIM; }
+
+		return MoveResult.VALID;
+
 	}
 
 	public Board maneuverShip(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		var origin_ship = findShip(id);
+		var origin = origin_ship.e1();
+		var movingShip = origin_ship.e2();
+
+		if(canManeuverShip(id, target).isValid())
+		{
+			clear(origin);
+			placeEntity(target, movingShip);
+		}
+
+		return this;
 	}
 
 	public MoveResult canRam(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		if(!positionIsInBounds(target))
+			{ return MoveResult.OUT_OF_BOUNDS; }
+
+		var origin = findShip(id).e1();
+
+		if(!origin.isNeighborsWith(target))
+			{ return MoveResult.WRONG_ALIGNMENT; }
+
+		if(shipAt(target).isEmpty())
+			{ return MoveResult.WRONG_VICTIM; }
+
+		return MoveResult.VALID;
 	}
 
 	public Board ram(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		if(canRam(id, target).isValid())
+		{
+			var origin = findShip(id).e1();
+			var targetID = shipAt(target).get().playerID();
+			var rammingDirection
+					= Direction.streamAll()
+					.filter((dir) -> origin.plus(dir).equals(target))
+					.findAny()
+					.get();
+
+			moveShip(targetID, rammingDirection);
+			moveShip(id, rammingDirection.opposite());
+		}
+
+		return this;
 	}
 
 	public MoveResult canHook(int id, Coordinate target)
 	{
+		if(!positionIsInBounds(target))
+			{ return MoveResult.OUT_OF_BOUNDS; }
 		throw new RuntimeException("Under construction.");
 	}
 
@@ -290,7 +346,7 @@ public class Board implements MoveResolver
 		return shipAt(target).isEmpty()&& positionIsInBounds(target);
 	}
 
-	Board placeEntity(Coordinate position, Entity placedEntity)
+	public Board placeEntity(Coordinate position, Entity placedEntity)
 	{
 		if(!positionIsInBounds(position))
 			{ return this; }

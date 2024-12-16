@@ -2,14 +2,6 @@ package org.model.entities;
 
 import org.model.Collision;
 
-/**
- *
- * Description
- *
- * @version 1.0 from 22.10.2024
- * @author 
- */
-
 public class Rock implements Entity
 {
 	@Override
@@ -50,5 +42,11 @@ public class Rock implements Entity
 	public Collision landOn(Entity other)
 	{
 		return Collision.ROCK_LANDS_ON_ANYTHING;
+	}
+
+	@Override
+	public boolean canBeManeuveredAround()
+	{
+		return false;
 	}
 }

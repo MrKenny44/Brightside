@@ -58,4 +58,10 @@ public class Mine implements Entity
 			default -> throw new RuntimeException("There was a type of entity collision that is unaccounted for.");
 		};
 	}
+
+	@Override
+	public boolean canBeManeuveredAround()
+	{
+		return true;
+	}
 }

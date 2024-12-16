@@ -7,7 +7,8 @@ public enum MoveResult
 	OUT_OF_BOUNDS,
 	WRONG_ALIGNMENT,
 	WRONG_NUMBER_OF_TARGETS,
-	TARGETS_OVERLAP;
+	TARGETS_OVERLAP,
+	WRONG_VICTIM;
 
 	public boolean isValid()
 	{

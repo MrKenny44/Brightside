@@ -1,5 +1,6 @@
 package org.model;
 
+import java.util.Arrays;
 import java.util.stream.Stream;
 
 public enum Direction
@@ -44,9 +45,18 @@ public enum Direction
 		};
 	}
 
-	/*Stream<Direction> all()
+	static Stream<Direction> streamAll()
 	{
-
-	}*/
+		return Arrays.stream(new Direction[]
+		{
+			FORWARD,
+			FORWARD_RIGHT,
+			RIGHT, BACKWARD_RIGHT,
+			BACKWARD,
+			BACKWARD_LEFT,
+			LEFT,
+			FORWARD_LEFT
+		});
+	}
 
 }
