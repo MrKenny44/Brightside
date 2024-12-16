@@ -44,7 +44,7 @@ public class MatchPanel extends JPanel
         navPanel = new NavigationPanel(this.windowManager);
         //cardsPanel = new CardsPanel();
         boardPanel = new BoardPanel(controller,gallery,boardWidth, boardHeight);
-        southPanel = new SouthPanel(gallery);
+        southPanel = new SouthPanel(gallery, controller);
 
         this.setLayout(new GridBagLayout());
         //this.setBackground(new Color(12, 86, 136));

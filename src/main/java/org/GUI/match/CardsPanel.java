@@ -1,23 +1,28 @@
 package org.GUI.match;
 
 import org.GUI.Gallery;
+import org.controller.MatchController;
 import org.model.cards.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.util.List;
 
 public class CardsPanel extends JPanel implements MouseListener
 {
-    Card[] playerHand;
+    List<Card> playerHand;
+
+    MatchController controller;
 
     boolean init = true;
     int baseWidth;
     int baseHeight;
     Gallery gallery;
 
-    public CardsPanel(Gallery gallery)
+    public CardsPanel(Gallery gallery, MatchController controller)
     {
+        this.controller = controller;
         this.gallery = gallery;
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         //this.setBackground(new Color(124, 95, 67));
@@ -27,7 +32,7 @@ public class CardsPanel extends JPanel implements MouseListener
 
         this.addMouseListener(this);
 
-        playerHand = new Card[]{new BroadsideLeft(), new BroadsideRight(), new Ram(), new Maneuver(), new Hook(), new Steer(), new LayMines(), new ForwardOne(), new ForwardTwo(), new Ram(), new LayMines(), new ForwardOne()};
+        playerHand = controller.getCurrentHand(); //new Card[]{new BroadsideLeft(), new BroadsideRight(), new Ram(), new Maneuver(), new Hook(), new Steer(), new LayMines(), new ForwardOne(), new ForwardTwo(), new Ram(), new LayMines(), new ForwardOne()};
 
     }
 
@@ -68,12 +73,12 @@ public class CardsPanel extends JPanel implements MouseListener
     public void drawCards(Graphics2D g)
     {
         int y = 0;
-        for(int x = 0; x < playerHand.length; x++) {
+        for(int x = 0; x < playerHand.size(); x++) {
             if(x > 5) {
                 y = 1;
-                g.drawImage(gallery.cards.get(playerHand[x].identifier()), (x-6)*90 + 13, y*160 + 7,81,151, null);
+                g.drawImage(gallery.cards.get(playerHand.get(x).identifier()), (x-6)*90 + 13, y*160 + 7,81,151, null);
             } else {
-                g.drawImage(gallery.cards.get(playerHand[x].identifier()), x*90 + 13, y*160 + 7,81,151, null);
+                g.drawImage(gallery.cards.get(playerHand.get(x).identifier()), x*90 + 13, y*160 + 7,81,151, null);
             }
 
         }
