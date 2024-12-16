@@ -18,6 +18,8 @@ public interface Card {
     String forwardTwo = "forwardTwo";
     String layMines = "layMines";
 
+
+
     List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player);
 
     String identifier();
