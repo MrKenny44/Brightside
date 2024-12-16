@@ -13,11 +13,11 @@ import java.util.Random;
 public class Board implements MoveResolver
 {
 
-	final int length;
-	final int width;
+	int length;
+	int width;
 
-	private final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
-	private final RandomGenerator random = new Random();
+	HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
+	RandomGenerator random = new Random();
 
 	public Board(int length, int width)
 	{
