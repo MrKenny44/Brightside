@@ -10,6 +10,7 @@ public class SouthPanel extends JPanel {
 
     Gallery gallery;
     MatchController controller;
+    CardsPanel cardsPanel;
     public SouthPanel(Gallery gallery, MatchController controller)
     {
         this.controller = controller;
@@ -17,13 +18,16 @@ public class SouthPanel extends JPanel {
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
         this.setOpaque(false);
 
-        CardsPanel cardsPanel = new CardsPanel(gallery, controller);
+        this.cardsPanel = new CardsPanel(gallery, controller);
 
         JPanel right = new JPanel();
         right.setBackground(Color.WHITE);
-        right.setPreferredSize(new Dimension(300, 300));
         this.add(cardsPanel);
-        //this.add(right);
+    }
+
+    public void updateSouthPanel()
+    {
+        this.cardsPanel.updateCards();
     }
 }
 

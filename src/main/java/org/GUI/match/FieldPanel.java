@@ -1,5 +1,7 @@
 package org.GUI.match;
 
+import org.controller.MatchController;
+import org.model.Coordinate;
 import org.model.entities.Entity;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
@@ -21,17 +23,18 @@ public class FieldPanel extends JPanel {
     int progress;
 
     String marker;
+    MatchController controller;
 
 
-    public FieldPanel(int lane, int progress, BoardPanel board, Entity entity) {
+    public FieldPanel(MatchController controller, int lane, int progress, BoardPanel board) {
 
         this.lane = lane;
         this.progress = progress;
         this.boardPanel = board;
         this.marker = "standard";
+        this.controller = controller;
 
-        this.imgEntity = getEntityImg(entity);
-
+        updateField();
         //this.setBorder(BorderFactory.createLineBorder(Color.black));
         this.setPreferredSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
         this.setOpaque(false);
@@ -39,7 +42,8 @@ public class FieldPanel extends JPanel {
             @Override
             public void mousePressed(MouseEvent e) {
                 super.mousePressed(e);
-                System.out.println(e.getX() + "," + e.getY());
+                System.out.println(progress + "," + lane);
+                controller.setTarget(new Coordinate(lane, progress));
             }
 
             @Override
@@ -51,9 +55,13 @@ public class FieldPanel extends JPanel {
             public void mouseExited(MouseEvent e) {
                 marker = "standard";
             }
-
         });
+    }
 
+
+    public void updateField()
+    {
+        this.imgEntity = getEntityImg(controller.getBoard().get(new Coordinate(lane, progress)));
     }
 
     private BufferedImage getEntityImg (Entity entity){

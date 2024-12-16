@@ -36,10 +36,8 @@ public class WindowManager {
         menuFrame.setSize(800,500);
         menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         showMenue();
-
     }
     private void createGame(){
-
         final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
         final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
 
@@ -47,16 +45,13 @@ public class WindowManager {
         this.matchFrame = matchFrame;
         matchFrame.setSize(windowWidth, windowHeight);
         matchFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-
         showMatch();
-
     }
 
     public void showMenue(){
         if (doesMatchExist()){
             matchFrame.setVisible(false);
         }
-
 
         if (doesMenuExist()){
 

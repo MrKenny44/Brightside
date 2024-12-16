@@ -1,6 +1,7 @@
 package org.GUI.match;
 
 import org.GUI.windowManager.WindowManager;
+import org.controller.MatchController;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
@@ -20,10 +21,13 @@ public class NavigationPanel extends JPanel
     JButton endTurn;
 
     WindowManager windowManager;
+    MatchController controller;
 
-    public NavigationPanel(WindowManager windowManager)
+    public NavigationPanel(WindowManager windowManager, MatchController controller)
     {
         this.windowManager = windowManager;
+        this.controller = controller;
+
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
         //this.setBackground(new Color(0, 169, 255));
         //this.setBackground(new Color(98, 175, 197));
@@ -65,6 +69,7 @@ public class NavigationPanel extends JPanel
         endTurn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("Zug beenden");
+                controller.endTurn();
                 // END TURN
             }
         });

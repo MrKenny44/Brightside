@@ -7,6 +7,7 @@ import org.controller.MatchController;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Objects;
@@ -16,8 +17,6 @@ public class MatchPanel extends JPanel
 {
 
     public Gallery gallery;
-
-
     int windowWidth, windowHeight;
 
     BufferedImage background;
@@ -26,31 +25,25 @@ public class MatchPanel extends JPanel
     SouthPanel southPanel;
 
     WindowManager windowManager;
+    Timer tileChangeTimer;
     /**
      * TODO: https://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html
      */
 
     public MatchPanel(MatchController controller ,WindowManager windowManager, int boardWidth, int boardHeight, int windowWidth, int windowHeight)
     {
-
         this.windowManager = windowManager;
-
         this.windowWidth = windowWidth;
         this.windowHeight = windowHeight;
 
         gallery = new Gallery();
 
 
-        navPanel = new NavigationPanel(this.windowManager);
-        //cardsPanel = new CardsPanel();
+        navPanel = new NavigationPanel(this.windowManager, controller);
         boardPanel = new BoardPanel(controller,gallery,boardWidth, boardHeight);
         southPanel = new SouthPanel(gallery, controller);
 
         this.setLayout(new GridBagLayout());
-        //this.setBackground(new Color(12, 86, 136));
-        //this.setBackground(new Color(145, 111, 86));
-
-
         background = new BufferedImage(1200, 800, BufferedImage.TYPE_INT_ARGB);
         getTextures();
 
@@ -104,14 +97,15 @@ public class MatchPanel extends JPanel
         this.add(new JButton(), gbc);*/
 
 
+        tileChangeTimer = new Timer(500, (ActionEvent e) -> updateAll());
+        tileChangeTimer.start();
+
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-
         g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
-
     }
 
     private void getTextures() {
@@ -121,6 +115,12 @@ public class MatchPanel extends JPanel
            throw new RuntimeException(e);
        }
 
+    }
+
+    private void updateAll()
+    {
+        boardPanel.updateBoard();
+        southPanel.updateSouthPanel();
     }
 
 }
