@@ -274,7 +274,7 @@ public class Board implements MoveResolver
 
 		var hoppedPosition = origin.plus(alignedDirection.get());
 
-		if(!at(hoppedPosition).get().canBeManeuveredAround())
+		if(at(hoppedPosition).filter(Entity::canBeManeuveredAround).isEmpty())
 			{ return MoveResult.WRONG_VICTIM; }
 
 		return MoveResult.VALID;
