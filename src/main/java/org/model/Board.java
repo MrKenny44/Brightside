@@ -13,16 +13,16 @@ import java.util.Random;
 public class Board implements MoveResolver
 {
 
-	int length;
-	int width;
+	int maxProgress;
+	int maxLane;
 
 	HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
 	RandomGenerator random = new Random();
 
 	public Board(int maxLane, int maxProgress)
 	{
-		this.length = maxProgress;
-		this.width = maxLane;
+		this.maxProgress = maxProgress;
+		this.maxLane = maxLane;
 	}
 
 	Board()
@@ -32,12 +32,12 @@ public class Board implements MoveResolver
 
 	public int width()
 	{
-		return width;
+		return maxLane;
 	}
 
 	public int length()
 	{
-		return length;
+		return maxProgress;
 	}
 
 	public HashMap<Coordinate, Entity> boardLayout()
@@ -52,15 +52,15 @@ public class Board implements MoveResolver
 
 	public Board prepared()
 	{
-		return this.prepared(width - 2);
+		return this.prepared(maxLane - 2);
 	}
 
 	public Board prepared(int players)
 	{
-		if(players > width)
+		if(players > maxLane)
 			{ throw new RuntimeException("Not enough space for all players."); }
 
-		int unusedLanes = width - players;
+		int unusedLanes = maxLane - players;
 		int unusedLanesLeftSide = unusedLanes / 2;
 		int firstLaneWithShip = unusedLanesLeftSide + 1;
 
@@ -357,8 +357,8 @@ public class Board implements MoveResolver
 
 		do
 		{
-			var targetLane = random.nextInt(width) + 1;
-			var targetProgress = random.nextInt(length - lowestProgress) + lowestProgress + 1;
+			var targetLane = random.nextInt(maxLane) + 1;
+			var targetProgress = random.nextInt(maxProgress - lowestProgress) + lowestProgress + 1;
 
 			targetCoordinate = new Coordinate(targetLane, targetProgress);
 		}
@@ -401,9 +401,9 @@ public class Board implements MoveResolver
 	private boolean positionIsInBounds(Coordinate coordinate)
 	{
 		return coordinate.lane() >= 1
-				&& coordinate.lane() <= width
+				&& coordinate.lane() <= maxLane
 				&& coordinate.progress() >= 1
-				&& coordinate.progress() <= length;
+				&& coordinate.progress() <= maxProgress;
 	}
 
 	Optional<Entity> at(Coordinate coordinate)
