@@ -105,7 +105,7 @@ public class BoardTest
 	}
 
 	@Test void
-	a_ship_collinding_with_an_obstacle_stops_the_setback_if_there_is_a_ship_in_the_way()
+	a_ship_colliding_with_an_obstacle_stops_the_setback_if_there_is_a_ship_in_the_way()
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(4,5), new Ship(1))
@@ -120,7 +120,7 @@ public class BoardTest
 	}
 
 	@Test void
-	a_ship_collinding_with_an_obstacle_stops_the_setback_if_it_would_move_out_of_bounds()
+	a_ship_colliding_with_an_obstacle_stops_the_setback_if_it_would_move_out_of_bounds()
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(3,1), new Ship(1))
@@ -417,7 +417,7 @@ public class BoardTest
 	a_ship_hooking_another_ship_is_moved_forward_by_two_units_of_progress_while_the_victim_is_moved_back_by_one_unit_of_progress()
 	{
 		var attackerPosition = new Coordinate(2,2);
-		var victimPosition = new Coordinate(3,6);
+		var victimPosition = new Coordinate(3,5);
 		var attackerGoesTo = attackerPosition.plus(Direction.FORWARD).plus(Direction.FORWARD);
 		var victimGoesTo = victimPosition.plus(Direction.BACKWARD);
 
