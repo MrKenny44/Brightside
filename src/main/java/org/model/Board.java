@@ -19,10 +19,10 @@ public class Board implements MoveResolver
 	HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
 	RandomGenerator random = new Random();
 
-	public Board(int length, int width)
+	public Board(int maxLane, int maxProgress)
 	{
-		this.length = length;
-		this.width = width;
+		this.length = maxProgress;
+		this.width = maxLane;
 	}
 
 	Board()

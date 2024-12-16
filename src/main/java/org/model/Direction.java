@@ -1,5 +1,7 @@
 package org.model;
 
+import java.util.stream.Stream;
+
 public enum Direction
 {
 	FORWARD(0, 1),
@@ -41,5 +43,10 @@ public enum Direction
 			case FORWARD_LEFT -> BACKWARD_RIGHT;
 		};
 	}
+
+	/*Stream<Direction> all()
+	{
+
+	}*/
 
 }
