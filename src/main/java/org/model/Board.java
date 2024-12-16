@@ -46,11 +46,22 @@ public class Board
 		return boardLayout.isEmpty();
 	}
 
-	public Board prepared()
+	public Board prepared(int players)
 	{
-		return this.placeEntity(new Coordinate(2,1), new Ship(0))
-				.placeEntity(new Coordinate(3,1), new Ship(1))
-				.placeEntity(new Coordinate(4,1), new Ship(2));
+		if(players > width)
+			{ throw new RuntimeException("Not enough space for all players."); }
+
+		int unusedLanes = width - players;
+		int unusedLanesLeftSide = unusedLanes / 2;
+		int firstLaneWithShip = unusedLanesLeftSide + 1;
+
+		for(int i=0; i<players; i++)
+		{
+			int lane = firstLaneWithShip + i;
+			placeEntity(new Coordinate(lane, 1), new Ship(i));
+		}
+
+		return this;
 	}
 
 	public Board makeMove(Move move, int playerID)
