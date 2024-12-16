@@ -331,6 +331,8 @@ public class Board implements MoveResolver
 
 	public MoveResult canHook(int id, Coordinate target)
 	{
+		if(!positionIsInBounds(target))
+			{ return MoveResult.OUT_OF_BOUNDS; }
 		throw new RuntimeException("Under construction.");
 	}
 
@@ -344,7 +346,7 @@ public class Board implements MoveResolver
 		return shipAt(target).isEmpty()&& positionIsInBounds(target);
 	}
 
-	Board placeEntity(Coordinate position, Entity placedEntity)
+	public Board placeEntity(Coordinate position, Entity placedEntity)
 	{
 		if(!positionIsInBounds(position))
 			{ return this; }
