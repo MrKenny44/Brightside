@@ -1,19 +1,14 @@
 package org.GUI.match;
 
-import org.controller.MatchController;
 import org.model.entities.Entity;
-import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
 
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 
 public class FieldPanel extends JPanel {
 

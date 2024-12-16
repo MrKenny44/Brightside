@@ -1,14 +1,12 @@
 package org.GUI.menu;
 
 import org.GUI.windowManager.WindowManager;
-
 import javax.swing.*;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
-public class MenueFrame extends JFrame
+public class MenuFrame extends JFrame
 {
     Integer playerAmount = 2;
     Integer maxLane = 5;
@@ -20,7 +18,7 @@ public class MenueFrame extends JFrame
 
     ArrayList<JComponent> components = new ArrayList<>();
 
-    public MenueFrame(WindowManager windowManager)
+    public MenuFrame(WindowManager windowManager)
     {       
         this.windowManager = windowManager;
         this.setLayout(new BorderLayout());
@@ -154,9 +152,7 @@ public class MenueFrame extends JFrame
 
         Object source = e.getSource();
 
-        if (source instanceof JRadioButton){
-            JRadioButton radioButton = (JRadioButton) source; 
-
+        if (source instanceof JRadioButton radioButton){
             this.playerAmount = Integer.parseInt(radioButton.getText());
         }   
     }
@@ -165,9 +161,7 @@ public class MenueFrame extends JFrame
 
         Object source = e.getSource();
 
-        if (source instanceof JRadioButton){
-            JRadioButton radioButton = (JRadioButton) source;
-
+        if (source instanceof JRadioButton radioButton){
             String radioText = radioButton.getText();
             String[] splitedText = radioText.split("X");
 
@@ -185,9 +179,8 @@ public class MenueFrame extends JFrame
     public void setRunningGame(){
         for (Component component : components) {
             component.setEnabled(false);
-            if (component instanceof JButton) {
-                JButton button = (JButton) component;
-                if (button.getText() == "Start" || button.getText() == "Weiter") {
+            if (component instanceof JButton button) {
+                if (button.getText().equals("Start") || button.getText().equals("Weiter")) {
                     button.setText("Weiter");
                 }
                 button.setEnabled(true);

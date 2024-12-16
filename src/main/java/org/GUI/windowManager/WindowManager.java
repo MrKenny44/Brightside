@@ -3,7 +3,7 @@ package org.GUI.windowManager;
 import org.GUI.Manual.Manual;
 import org.GUI.match.MatchFrame;
 import org.GUI.match.saveSlots.SaveSlotsDialog;
-import org.GUI.menu.MenueFrame;
+import org.GUI.menu.MenuFrame;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,7 +13,7 @@ import java.awt.*;
 //TODO: Start-> Infos mithilfe Setup -> Match -> MatchController
 public class WindowManager {
 
-    MenueFrame menueFrame = null;
+    MenuFrame menuFrame = null;
     MatchFrame matchFrame = null;
 
     Integer playerAmount = 2;
@@ -31,10 +31,10 @@ public class WindowManager {
     }
 
     private void createMenue(){
-        MenueFrame menueFrame = new MenueFrame(this);
-        this.menueFrame = menueFrame;
-        menueFrame.setSize(800,500);
-        menueFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        MenuFrame menuFrame = new MenuFrame(this);
+        this.menuFrame = menuFrame;
+        menuFrame.setSize(800,500);
+        menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         showMenue();
 
     }
@@ -60,11 +60,11 @@ public class WindowManager {
 
         if (doesMenuExist()){
 
-            menueFrame.setVisible(true);
+            menuFrame.setVisible(true);
         }
         else{
             createMenue();
-            menueFrame.setVisible(true);
+            menuFrame.setVisible(true);
         }
     }
 
@@ -81,7 +81,7 @@ public class WindowManager {
 
     public void showMatch(){
         if (doesMenuExist()){
-            menueFrame.setVisible(false);
+            menuFrame.setVisible(false);
         }
 
 
@@ -95,7 +95,7 @@ public class WindowManager {
     }
 
     private boolean doesMenuExist (){
-        return menueFrame != null;
+        return menuFrame != null;
     }
 
     private boolean doesMatchExist (){
@@ -104,7 +104,7 @@ public class WindowManager {
 
     public void lockMenue(){
 
-       menueFrame.setRunningGame();
+       menuFrame.setRunningGame();
     }
 
     public Integer getPlayerAmount(){

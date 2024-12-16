@@ -6,15 +6,11 @@ import org.model.Match;
 import org.model.Setup;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 public class MatchFrame extends JFrame {
-    private MatchController controller;
 
-
-    private WindowManager windowManager = null;
 
     public MatchFrame(WindowManager windowManager, int boardWidth, int boardHeight, int windowWidth, int windowHeight) {
 
@@ -24,9 +20,8 @@ public class MatchFrame extends JFrame {
                 .withPlayers(windowManager.getPlayerAmount())
                 .build();
 
-        controller = new MatchController(match);
+        MatchController controller = new MatchController(match);
 
-        this.windowManager = windowManager;
         MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight, windowWidth, windowHeight);
 
         addWindowListener(new WindowAdapter() {
@@ -44,15 +39,6 @@ public class MatchFrame extends JFrame {
             }
         });
 
-
         this.add(matchPanel);
-
-
     }
-
-
-
-
-
-
 }
