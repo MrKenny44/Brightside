@@ -23,6 +23,7 @@ public class MatchController {
     List<Coordinate> possibleTargets;
     int requiredFields;
 
+
     public MatchController(Match match) {
         this.match = match;
     }
@@ -63,6 +64,9 @@ public class MatchController {
     }
 
     public int setTarget(Coordinate target) {
+        if(lockedCard == null) {
+            return -1;
+        }
         if (!possibleTargets.contains(target)) {
             return possibleTargets.size();
         }
