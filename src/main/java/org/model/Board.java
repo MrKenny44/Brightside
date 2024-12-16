@@ -50,6 +50,11 @@ public class Board
 		return boardLayout.isEmpty();
 	}
 
+	public Board prepared()
+	{
+		return this.prepared(width - 2);
+	}
+
 	public Board prepared(int players)
 	{
 		if(players > width)
