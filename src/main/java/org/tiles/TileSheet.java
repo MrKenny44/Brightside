@@ -8,19 +8,27 @@ import java.util.Objects;
 public class TileSheet {
 
     private BufferedImage tileSheet;
-    private int tileWidth;
-    private int tileHeight;
+    private int tileWidth = 32;
+    private int tileHeight = 32;
 
-    public TileSheet(String path, int tileWidth, int tileHeight) {
+    public TileSheet(String path) {
         try {
             //tileSheet = ImageIO.read(Objects.requireNonNull(getClass().getResource(path)));
             tileSheet = ImageIO.read(getClass().getResourceAsStream(path));
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
 
-        this.tileWidth = tileWidth;
-        this.tileHeight = tileHeight;
+    public TileSheet(String path, int width, int height) {
+        this.tileHeight = height;
+        this.tileWidth = width;
+        try {
+            //tileSheet = ImageIO.read(Objects.requireNonNull(getClass().getResource(path)));
+            tileSheet = ImageIO.read(getClass().getResourceAsStream(path));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public BufferedImage getTile(int col, int row) {

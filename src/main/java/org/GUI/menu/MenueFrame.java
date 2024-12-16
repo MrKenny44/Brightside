@@ -1,4 +1,4 @@
-package org.GUI.setup;
+package org.GUI.menu;
 
 import org.GUI.windowManager.WindowManager;
 

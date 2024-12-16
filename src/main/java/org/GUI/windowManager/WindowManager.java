@@ -3,7 +3,7 @@ package org.GUI.windowManager;
 import org.GUI.Manual.Manual;
 import org.GUI.match.MatchFrame;
 import org.GUI.match.saveSlots.SaveSlotsDialog;
-import org.GUI.setup.MenueFrame;
+import org.GUI.menu.MenueFrame;
 
 import javax.swing.*;
 import java.awt.*;

@@ -30,14 +30,12 @@ public class FieldPanel extends JPanel {
 
     public FieldPanel(int lane, int progress, BoardPanel board, Entity entity) {
 
-        if (entity != null) {
-            this.imgEntity = getEntityImg(entity);
-        }
-
         this.lane = lane;
         this.progress = progress;
         this.boardPanel = board;
         this.marker = "standard";
+
+        this.imgEntity = getEntityImg(entity);
 
         //this.setBorder(BorderFactory.createLineBorder(Color.black));
         this.setPreferredSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
@@ -64,38 +62,27 @@ public class FieldPanel extends JPanel {
     }
 
     private BufferedImage getEntityImg (Entity entity){
-        BufferedImage img;
+        if (entity instanceof Ship ship){
+            int player = ship.playerID();
+            return boardPanel.gallery.shipAtlas.get(player);
 
-        String resPath = "";
-        if (entity instanceof Ship){
-            resPath = "ships/Schiff_blau.png";
         }
         else if (entity instanceof Rock){
-            resPath = "rocks/Felsen_oben_1.png";
+            return boardPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
         }
 
-        try {
-            img = ImageIO.read(new File("src/main/resources/" + resPath));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        return img;
+        return null;
     }
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        g.drawImage(boardPanel.wavesAtlas.get(boardPanel.currentWaveTile), 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+        g.drawImage(boardPanel.gallery.waveAtlas.get(boardPanel.currentWaveTile),
+                0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 
         if (this.imgEntity != null){
-
             g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
-
         }
-
-        g.drawImage(boardPanel.markerAtlas.get(marker), 2,2,boardPanel.TILE_SIZE-4, boardPanel.TILE_SIZE-4, null);
-
+        //g.drawImage(boardPanel.markerAtlas.get(marker), 2,2,boardPanel.TILE_SIZE-4, boardPanel.TILE_SIZE-4, null);
     }
-
 }
