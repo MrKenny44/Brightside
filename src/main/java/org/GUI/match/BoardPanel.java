@@ -3,16 +3,12 @@ package org.GUI.match;
 import org.GUI.Gallery;
 import org.controller.MatchController;
 import org.model.Coordinate;
-import org.tiles.TileSheet;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.List;
 
 public class BoardPanel extends JPanel {
@@ -20,9 +16,9 @@ public class BoardPanel extends JPanel {
     public int currentRockTile;
     public Gallery gallery;
 
-    private MatchController controller;
+    private final MatchController controller;
 
-    int boardwidth, boardheight;
+    int boardWidth, boardHeight;
     List<FieldPanel> fields;
     Timer tileChangeTimer;
 
@@ -32,8 +28,8 @@ public class BoardPanel extends JPanel {
     public BoardPanel(MatchController controller, int boardWidth, int boardHeight) {
 
         this.controller = controller;
-        this.boardwidth = boardWidth;
-        this.boardheight = boardHeight;
+        this.boardWidth = boardWidth;
+        this.boardHeight = boardHeight;
 
         this.setLayout(new GridLayout(boardHeight, boardWidth));
         this.setBorder(new LineBorder(Color.WHITE));
@@ -57,8 +53,8 @@ public class BoardPanel extends JPanel {
 
     private List<FieldPanel> initFields() {
         List<FieldPanel> fields = new ArrayList<>();
-        for(int lane = 1; lane <= boardheight; lane++) {
-            for(int progress = 1; progress <= boardwidth; progress++) {
+        for(int lane = 1; lane <= boardHeight; lane++) {
+            for(int progress = 1; progress <= boardWidth; progress++) {
                 FieldPanel field = new FieldPanel(lane,progress,this, controller.getBoard().get(new Coordinate(lane, progress)));
                 this.add(field);
                 fields.add(field);
