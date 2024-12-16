@@ -24,7 +24,7 @@ public interface Persistence {
   Match deserialize(JsonElement jsonElement);
 
   // start methods
-  public boolean save(Loadout loadout);
+  public boolean save(String fileName, Match match);
 
   public Loadout load();
 

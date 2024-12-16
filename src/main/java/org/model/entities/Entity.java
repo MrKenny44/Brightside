@@ -12,6 +12,13 @@ import org.model.Collision;
 
 public interface Entity
 {
+
+	String rock = "rock";
+	String ship = "ship";
+	String mine = "mine";
+
+	public String identifier();
+
 	public boolean isShip();
 
 	public boolean isRock();

@@ -29,9 +29,9 @@ public class Setup
         return this;
     }
 
-    public Setup withBoard(int boardWidth, int boardLength)
+    public Setup withBoard(int boardLength, int boardWidth)
     {
-        this.board = new Board(boardWidth, boardLength);
+        this.board = new Board(boardLength, boardWidth);
         return this;
     }
 
