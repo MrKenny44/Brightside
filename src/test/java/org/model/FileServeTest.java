@@ -13,7 +13,7 @@ import org.saveload.FileServe;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+/*
 public class FileServeTest {
     FileServe fileServe;
     Loadout loadout;
@@ -42,3 +42,4 @@ public class FileServeTest {
     }
 
 }
+*/

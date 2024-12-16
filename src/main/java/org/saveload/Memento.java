@@ -1,6 +1,6 @@
 package org.saveload;
 
-public class Collector {
+public class Memento {
 
 
 
