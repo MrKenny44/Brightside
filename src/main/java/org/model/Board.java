@@ -298,6 +298,7 @@ public class Board implements MoveResolver
 
 	public MoveResult canRam(int id, Coordinate target)
 	{
+
 		if(!positionIsInBounds(target))
 			{ return MoveResult.OUT_OF_BOUNDS; }
 
