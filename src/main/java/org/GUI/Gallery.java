@@ -1,5 +1,6 @@
 package org.GUI;
 
+import org.model.cards.Card;
 import org.tiles.TileSheet;
 
 import java.awt.image.BufferedImage;
@@ -15,24 +16,42 @@ public class Gallery {
     private static final String wavesPfad = "/waves/waves.png";
     private static final String rockPfad = "/rocks/Felsen_oben.png";
     private static final String shipPfad = "/ships/Schiffe.png";
+    private static final String cardPfad = "/cards/cards.png";
 
     public Map<Integer, BufferedImage> waveAtlas;
     public Map<Integer, BufferedImage> rockAtlas;
     public Map<Integer, BufferedImage> shipAtlas;
+    public Map<String, BufferedImage> cards;
 
     public Gallery(){
         waveAtlas = loadFiles(wavesPfad, wavesCount);
         rockAtlas = loadFiles(rockPfad, rockCount);
         shipAtlas = loadFiles(shipPfad, shipCount);
+        cards = loadCards();
     }
 
     private Map<Integer, BufferedImage> loadFiles(String path, int count){
-        TileSheet ts = new TileSheet(path);
+        TileSheet ts = TileSheet.getTiles(path);
         Map<Integer, BufferedImage> atlas = new HashMap<>();
         for (int i = 0; i < count; i++)
         {
             atlas.put(i, ts.getTile(i, 0));
         }
         return atlas;
+    }
+
+    private Map<String, BufferedImage> loadCards(){
+        TileSheet cardSheet = TileSheet.getCards(cardPfad);
+        Map<String, BufferedImage> cards = new HashMap<>();
+        cards.put(Card.broadsideLeft, cardSheet.getCard(0, 0));
+        cards.put(Card.broadsideRight, cardSheet.getCard(1, 0));
+        cards.put(Card.ram, cardSheet.getCard(2, 0));
+        cards.put(Card.maneuver, cardSheet.getCard(3, 0));
+        cards.put(Card.hook, cardSheet.getCard(4, 0));
+        cards.put(Card.steer, cardSheet.getCard(5, 0));
+        cards.put(Card.layMines, cardSheet.getCard(6, 0));
+        cards.put(Card.forwardOne, cardSheet.getCard(7, 0));
+        cards.put(Card.forwardTwo, cardSheet.getCard(8, 0));
+        return cards;
     }
 }

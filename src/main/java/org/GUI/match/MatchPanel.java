@@ -1,5 +1,6 @@
 package org.GUI.match;
 
+import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
 import org.controller.MatchController;
 
@@ -13,36 +14,37 @@ import java.util.Objects;
 
 public class MatchPanel extends JPanel
 {
-    private MatchController controller;
 
-    BufferedImage background;
-    private BufferedImage scaledImage;
+    public Gallery gallery;
+
 
     int windowWidth, windowHeight;
+
+    BufferedImage background;
     NavigationPanel navPanel;
-    CardsPanel cardsPanel;
     BoardPanel boardPanel;
     SouthPanel southPanel;
 
-    WindowManager windowManager = null;
+    WindowManager windowManager;
     /**
      * TODO: https://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html
      */
 
     public MatchPanel(MatchController controller ,WindowManager windowManager, int boardWidth, int boardHeight, int windowWidth, int windowHeight)
     {
-        this.controller = controller;
 
         this.windowManager = windowManager;
 
         this.windowWidth = windowWidth;
         this.windowHeight = windowHeight;
 
+        gallery = new Gallery();
+
 
         navPanel = new NavigationPanel(this.windowManager);
         //cardsPanel = new CardsPanel();
-        boardPanel = new BoardPanel(controller,boardWidth, boardHeight);
-        southPanel = new SouthPanel();
+        boardPanel = new BoardPanel(controller,gallery,boardWidth, boardHeight);
+        southPanel = new SouthPanel(gallery);
 
         this.setLayout(new GridBagLayout());
         //this.setBackground(new Color(12, 86, 136));
