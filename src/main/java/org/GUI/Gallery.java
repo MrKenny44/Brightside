@@ -12,7 +12,7 @@ public class Gallery {
     public static final int wavesCount = 6;
     public static final int rockCount = 6;
     public static final int shipCount = 6;
-    public static final int markerCount = 2;
+    public static final int markerCount = 3;
     public static final int mineCount = 1;
 
     private static final String wavesPfad = "/waves/waves.png";

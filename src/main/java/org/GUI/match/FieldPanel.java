@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
+import java.util.List;
 
 public class FieldPanel extends JPanel {
 
@@ -69,7 +70,19 @@ public class FieldPanel extends JPanel {
 
     public void updateField()
     {
-        this.imgEntity = getEntityImg(controller.getBoard().get(new Coordinate(lane, progress)));
+        Coordinate c = new Coordinate(lane, progress);
+        this.imgEntity = getEntityImg(controller.getBoard().get(c));
+
+        List<Coordinate> possibleTargets = controller.getPossibleTargets();
+        if(possibleTargets != null){
+            if (possibleTargets.contains(c))
+            {
+                markerImage = boardPanel.gallery.markerAtlas.get(2);
+            }else
+            {
+                markerImage = boardPanel.gallery.markerAtlas.get(0);
+            }
+        }
     }
 
     private BufferedImage getEntityImg (Entity entity){
@@ -99,12 +112,11 @@ public class FieldPanel extends JPanel {
         g.drawImage(markerImage,0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 
         if (this.imgEntity != null){
-            g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
             if(shipOfCurrentPlayer)
             {
                 g.drawImage(boardPanel.gallery.shipHighlight, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
             }
+            g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
         }
-        //g.drawImage(boardPanel.markerAtlas.get(marker), 2,2,boardPanel.TILE_SIZE-4, boardPanel.TILE_SIZE-4, null);
     }
 }
