@@ -22,6 +22,8 @@ public interface MoveResolver
 
     public MoveResult canLayMine(int id, Coordinate target);
 
+    public MoveResult canLayMines(int id, Coordinate[] targets);
+
     public MoveResolver layMines(int id, Coordinate[] targets);
 
     public MoveResult canManeuverShip(int id, Coordinate target);

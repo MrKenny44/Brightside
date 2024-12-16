@@ -27,4 +27,19 @@ public enum Direction
 		return new Coordinate(newLane, newProgress);
 	}
 
+	Direction opposite()
+	{
+		return switch(this)
+		{
+			case FORWARD -> BACKWARD;
+			case FORWARD_RIGHT -> BACKWARD_LEFT;
+			case RIGHT -> LEFT;
+			case BACKWARD_RIGHT -> FORWARD_LEFT;
+			case BACKWARD -> FORWARD;
+			case BACKWARD_LEFT -> FORWARD_RIGHT;
+			case LEFT -> RIGHT;
+			case FORWARD_LEFT -> BACKWARD_RIGHT;
+		};
+	}
+
 }

@@ -168,7 +168,16 @@ public class Board implements MoveResolver
 
 	public Board steerShip(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		if(canSteerShip(id, target).isValid())
+		{
+			var origin_ship = findShip(id);
+			var origin = origin_ship.e1();
+			var movedShip = origin_ship.e2();
+
+			clear(origin);
+			placeEntity(target, movedShip);
+		}
+		return this;
 	}
 
 	public MoveResult canShoot(int id, Direction direction)
@@ -178,17 +187,72 @@ public class Board implements MoveResolver
 
 	public Board shoot(int id, Direction direction)
 	{
-		throw new RuntimeException("Under construction.");
+
+		var origin_ship = findShip(id);
+		var origin = origin_ship.e1();
+
+		Optional<Integer> hitShipId = Optional.empty();
+
+		for(var hitSpace=origin.plus(direction); positionIsInBounds(hitSpace); hitSpace=hitSpace.plus(direction))
+		{
+			var hitShip = shipAt(hitSpace);
+			if(hitShip.isPresent())
+			{
+				hitShipId = Optional.of(hitShip.get().playerID());
+				break;
+			}
+		}
+
+		hitShipId.ifPresent((hit) -> setBack(hit));
+
+		moveShip(id, direction.opposite());
+
+		return this;
 	}
 
 	public MoveResult canLayMine(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		if(!positionIsInBounds(target))
+			{ return MoveResult.OUT_OF_BOUNDS; }
+
+		var origin = findShip(id).e1();
+
+		if(target.progress() != origin.progress() + 4)
+			{ return MoveResult.WRONG_ALIGNMENT; }
+
+		return MoveResult.VALID;
+	}
+
+	public MoveResult canLayMines(int id, Coordinate[] targets)
+	{
+		if(targets.length != 2)
+			{ return MoveResult.WRONG_NUMBER_OF_TARGETS; }
+
+		if(targets[0].equals(targets[1]))
+			{ return MoveResult.TARGETS_OVERLAP; }
+
+		var canLayFirstMine = canLayMine(id, targets[0]);
+
+		if(canLayFirstMine.isInvalid())
+			{ return canLayFirstMine; }
+
+		var canLaySecondMine = canLayMine(id, targets[1]);
+
+		if(canLaySecondMine.isInvalid())
+			{ return canLaySecondMine; }
+
+		return MoveResult.VALID;
 	}
 
 	public Board layMines(int id, Coordinate[] targets)
 	{
-		throw new RuntimeException("Under construction.");
+		if(canLayMines(id, targets).isValid())
+		{
+			for(var target : targets)
+				{ placeEntity(target, new Mine()); }
+		}
+
+		return this;
 	}
 
 	public MoveResult canManeuverShip(int id, Coordinate target)
