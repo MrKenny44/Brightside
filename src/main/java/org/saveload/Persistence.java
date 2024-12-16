@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import org.model.Loadout;
 import org.model.Match;
+import org.model.Player;
 
 /**
  *
@@ -18,9 +19,9 @@ public interface Persistence {
   // start attributes
   // end attributes
 
-  JsonElement serialize(Loadout loadout);
+  JsonElement serialize(Match match);
 
-  Loadout deserialize(JsonElement jsonElement);
+  Match deserialize(JsonElement jsonElement);
 
   // start methods
   public boolean save(Loadout loadout);

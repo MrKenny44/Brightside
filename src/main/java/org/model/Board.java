@@ -150,7 +150,20 @@ public class Board implements MoveResolver
 
 	public MoveResult canSteerShip(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		var origin_ship = findShip(id);
+		var origin = origin_ship.e1();
+
+		if(shipAt(target).isPresent())
+			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		else if(!positionIsInBounds(target))
+			{ return MoveResult.OUT_OF_BOUNDS; }
+		else if(!(origin.plus(Direction.FORWARD_LEFT).equals(target)
+			|| origin.plus(Direction.FORWARD_RIGHT).equals(target)))
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
+		else
+			{ return MoveResult.VALID; }
 	}
 
 	public Board steerShip(int id, Coordinate target)
