@@ -29,9 +29,9 @@ public class Setup
         return this;
     }
 
-    public Setup withBoard(int boardLength, int boardWidth)
+    public Setup withBoard(int maxLane, int maxProgress)
     {
-        this.board = new Board(boardWidth, boardLength);
+        this.board = new Board(maxLane, maxProgress);
         return this;
     }
 

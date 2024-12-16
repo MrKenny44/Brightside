@@ -47,8 +47,8 @@ public class SetupTest {
     @Test
     @DisplayName("withPlayers should return correct player amount")
     public void withPlayers_should_return_correct_player_amount (){
-        setup.withPlayers(10).build();
-        assertEquals(setup.players.size(),10, "withPlayers should return 10 players");
+        setup.withPlayers(3).build();
+        assertEquals(setup.players.size(),3, "withPlayers should return 10 players");
     }
 
     @Test
