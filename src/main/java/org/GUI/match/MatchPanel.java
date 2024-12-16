@@ -1,5 +1,7 @@
 package org.GUI.match;
 
+import org.GUI.windowManager.WindowManager;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
@@ -20,17 +22,20 @@ public class MatchPanel extends JPanel
     BoardPanel boardPanel;
     SouthPanel southPanel;
 
+    WindowManager windowManager = null;
     /**
      * TODO: https://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html
      */
 
-    public MatchPanel(int boardWidth, int boardHeight, int windowWidth, int windowHeight)
+    public MatchPanel(WindowManager windowManager, int boardWidth, int boardHeight, int windowWidth, int windowHeight)
     {
+        this.windowManager = windowManager;
+
         this.windowWidth = windowWidth;
         this.windowHeight = windowHeight;
 
 
-        navPanel = new NavigationPanel();
+        navPanel = new NavigationPanel(this.windowManager);
         //cardsPanel = new CardsPanel();
         boardPanel = new BoardPanel(boardWidth, boardHeight);
         southPanel = new SouthPanel();

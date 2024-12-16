@@ -2,6 +2,7 @@ package org.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.model.cards.*;
 
 public class Setup
 {
@@ -13,14 +14,10 @@ public class Setup
 
     public Setup withCards(List<Card> cards)
     {
-        if(players.isEmpty())
-        {
-            this.cardSelection = cards;
-            return this;
-        }
+        this.cardSelection = cards;
         for (Player player : players)
         {
-            Loadout loadout = new Loadout(cardSelection);
+            Loadout loadout = new Loadout(cards);
             player.setLoadout(loadout);
         }
         return this;
@@ -34,23 +31,21 @@ public class Setup
 
     public Setup withBoard(int boardWidth, int boardLength)
     {
-        Board b = new Board(boardWidth, boardLength);
-        this.board = b;
+        this.board = new Board(boardWidth, boardLength);
         return this;
     }
 
     public Setup withPlayers(int playerCount)
     {
+        if(playerCount < 0) {
+            playerCount = 4; // Illegal Argument = Default Value
+        }
         List<Player> players = new ArrayList<>();
         for (int i = 0; i < playerCount; i++)
         {
             Player p;
-            if (cardSelection.isEmpty()) {
-                p = new Player(i);
-            } else {
-                Loadout loadout = new Loadout(cardSelection);
-                p = new Player(i, loadout);
-            }
+            Loadout loadout = new Loadout(cardSelection);
+            p = new Player(i, loadout);
             players.add(p);
         }
         this.players = players;
@@ -62,39 +57,37 @@ public class Setup
         if(currentPlayer == null) {
             currentPlayer = players.getFirst();
         }
-        return new Match(this);
+        return new Match(cardSelection, players, board, currentPlayer);
     }
 
     private List<Card> getDefaultDeck() {
         List<Card> cards = new ArrayList<>();
-        cards.add(Card.BROADSIDE_RIGHT);
-        cards.add(Card.BROADSIDE_LEFT);
-        cards.add(Card.FORWARD_ONE);
-        cards.add(Card.FORWARD_TWO);
-        cards.add(Card.FORWARD_TWO);
-        cards.add(Card.STEER);
-        cards.add(Card.STEER);
-        cards.add(Card.STEER);
-        cards.add(Card.HOOK);
-        cards.add(Card.RAM);
-        cards.add(Card.LAY_MINES);
-        cards.add(Card.MANEUVER);
+        cards.add(new BroadsideLeft());
+        cards.add(new BroadsideRight());
+        cards.add(new ForwardOne());
+        cards.add(new ForwardTwo());
+        cards.add(new ForwardTwo());
+        cards.add(new Steer());
+        cards.add(new Steer());
+        cards.add(new Steer());
+        cards.add(new Hook());
+        cards.add(new Ram());
+        cards.add(new LayMines());
+        cards.add(new Maneuver());
         return cards;
     }
 
     private List<Player> getDefaultPlayers() {
         List<Player> players = new ArrayList<>();
-        players.add(new Player(0));
-        players.add(new Player(1));
-        players.add(new Player(2));
-        players.add(new Player(3));
+        players.add(new Player(0, new Loadout(getDefaultDeck())));
+        players.add(new Player(1, new Loadout(getDefaultDeck())));
+        players.add(new Player(2, new Loadout(getDefaultDeck())));
+        players.add(new Player(3, new Loadout(getDefaultDeck())));
         return players;
     }
 
     private Board getDefaultBoard() {
-        Board board = new Board(12,4);
-        return board;
+        return new Board(12,4);
     }
-    
 
 }

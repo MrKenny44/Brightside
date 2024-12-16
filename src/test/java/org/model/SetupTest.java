@@ -3,7 +3,8 @@ package org.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.model.*;
+
+import org.model.cards.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,24 +20,21 @@ public class SetupTest {
     public void setUp() {
         setup = new Setup();
         cards = new ArrayList<>();
-        cards.add(Card.RAM);
-        cards.add(Card.HOOK);
-        cards.add(Card.MANEUVER);
-        cards.add(Card.BROADSIDE_LEFT);
-        cards.add(Card.BROADSIDE_RIGHT);
-        cards.add(Card.STEER);
-        cards.add(Card.FORWARD_ONE);
-        setup.withCards(cards);
+        cards.add(new BroadsideLeft());
+        cards.add(new Ram());
+        cards.add(new ForwardOne());
+        cards.add(new Maneuver());
+        cards.add(new Hook());
+
     }
 
 
     @Test
-    @DisplayName("withBoard should return correct Board size")
+    @DisplayName("withBoard should return Board size")
     public void withBoard_should_return_correct_board_size(){
-        setup.withBoard(3,5).build();
-        //Unsauberer Test, muss ggf. angepasst werden wenn Board.java sich ändert
-        assertEquals(3, setup.board.width, "Board width should be 3");
-        assertEquals(5, setup.board.length, "Board length should be 5");
+        setup.withBoard(5,8);
+        assertEquals(5, setup.board.width(), "Board width should be 5");
+        assertEquals(8, setup.board.length(), "Board length should be 8");
     }
 
     @Test
@@ -54,24 +52,36 @@ public class SetupTest {
     }
 
     @Test
-    @DisplayName("When negative playercount value is given, players list should be empty")
-    public void given_negative_playercount_should_not_set_players_list(){
-        setup.withPlayers(-1).build();
-        assertTrue(setup.players.isEmpty(), "Players list should be empty");
+    @DisplayName("withCards should return correct card set")
+    public void withCards_should_return_correct_card_set(){
+        setup.withCards(cards);
+        assertEquals(5, setup.players.get(0).getLoadout().getDiscardPile().size()
+                + setup.players.get(0).getLoadout().getHand().size()
+                + setup.players.get(0).getLoadout().getDrawPile().size(), "Loadout should contain 5 cards total");
+        assertEquals(Card.broadsideLeft, cards.get(0).identifier(), "first card in cardSelection should be " + Card.broadsideLeft);
+        assertEquals(Card.ram, cards.get(1).identifier(), "secont card in cardSelection should be " + Card.ram);
+        assertEquals(Card.forwardOne, cards.get(2).identifier(), "third card in cardSelection should be " + Card.forwardOne);
+        assertEquals(Card.maneuver, cards.get(3).identifier(), "fourth card in cardSelection should be " + Card.maneuver);
+        assertEquals(Card.hook, cards.get(4).identifier(), "fifth card in cardSelection should be " + Card.hook);
+
     }
 
     @Test
-    @DisplayName("Player Loadouts should be empty")
-    public void if_withCards_was_not_called_withPlayers_should_return_players_with_empty_loadouts(){
-        setup.withPlayers(1);
-        int amount = setup.players.get(0).getLoadout().getDiscardPile().size()
-                + setup.players.get(1).getLoadout().getDrawPile().size()
-                + setup.players.get(2).getLoadout().getHand().size();
-        assertEquals(0, amount, "Card amount in loadout should be 0");
-
+    @DisplayName("When negative playercount value is given, players list should be default")
+    public void given_negative_playercount_should_create_default_playerlist(){
+        setup.withPlayers(-1).build();
+        assertEquals(4 , setup.players.size(), "Players list should contain 4 players");
     }
 
-
-
+    @Test
+    @DisplayName("Not explicitly calling loadout build creates default loadouts")
+    public void not_explicitly_calling_loadout_build(){
+        setup.build();
+        int loadoutSize = setup.currentPlayer.getLoadout().getDiscardPile().size()
+                + setup.currentPlayer.getLoadout().getDrawPile().size()
+                + setup.currentPlayer.getLoadout().getDiscardPile().size()
+                + setup.currentPlayer.getLoadout().getHand().size();
+        assertEquals(12, loadoutSize);
+    }
 
 }

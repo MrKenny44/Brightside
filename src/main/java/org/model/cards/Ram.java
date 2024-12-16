@@ -1,0 +1,35 @@
+package org.model.cards;
+
+import org.model.Coordinate;
+import org.model.Board;
+import org.model.Player;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Ram  implements Card{
+
+    @Override
+    public String identifier() {
+        return Card.ram;
+    }
+
+    @Override
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+        List<Coordinate> possibleTargets = new ArrayList<>();
+        possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1));//Up
+        possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress() + 1));//RightUp
+        possibleTargets.add(new Coordinate(playerPosition.lane() - 1, playerPosition.progress() + 1));//LeftUp
+        possibleTargets.add(new Coordinate(playerPosition.lane() - 1, playerPosition.progress()));//Left
+        possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress()));//Right
+        possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress() - 1));//RightDown
+        possibleTargets.add(new Coordinate(playerPosition.lane() - 1, playerPosition.progress() - 1));//LeftDown
+        possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1));//Down
+        for (Coordinate c: possibleTargets) {
+            if (!(board.canSteerShip(player.getPlayerID(), c).isValid())){
+                possibleTargets.remove(c);
+            }
+        }
+        return possibleTargets;
+    }
+}

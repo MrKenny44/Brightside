@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.model.*;
+import org.model.cards.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,13 +20,13 @@ class LoadoutTest {
     void setUp() {
 
         cards = new ArrayList<>();
-        cards.add(Card.RAM);
-        cards.add(Card.HOOK);
-        cards.add(Card.MANEUVER);
-        cards.add(Card.BROADSIDE_LEFT);
-        cards.add(Card.BROADSIDE_RIGHT);
-        cards.add(Card.STEER);
-        cards.add(Card.FORWARD_ONE);
+        cards.add(new Ram());
+        cards.add(new Hook());
+        cards.add(new Maneuver());
+        cards.add(new BroadsideLeft());
+        cards.add(new BroadsideRight());
+        cards.add(new Steer());
+        cards.add(new ForwardOne());
 
         loadoutInit = new Loadout(cards);
         //BasicLoadout - also beim Starten
@@ -81,7 +82,7 @@ class LoadoutTest {
 
     @Test
     @DisplayName("When card is being played, discard pile should get played card")
-    void playing_card_should_be_given_to_discard_pile() {
+    void played_card_should_be_given_to_discard_pile() {
         Card c = loadoutInit.chooseCard(0);
         loadoutInit.playCard(c);
         assertEquals(c, loadoutInit.getDiscardPile().get(loadoutInit.getDiscardPile().size()-1), "Top card of discard pile should be " + c);

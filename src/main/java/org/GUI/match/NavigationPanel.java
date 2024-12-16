@@ -1,5 +1,7 @@
 package org.GUI.match;
 
+import org.GUI.windowManager.WindowManager;
+
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
@@ -17,8 +19,11 @@ public class NavigationPanel extends JPanel
     JButton reverse;
     JButton endTurn;
 
-    public NavigationPanel()
+    WindowManager windowManager;
+
+    public NavigationPanel(WindowManager windowManager)
     {
+        this.windowManager = windowManager;
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
         //this.setBackground(new Color(0, 169, 255));
         //this.setBackground(new Color(98, 175, 197));
@@ -28,6 +33,9 @@ public class NavigationPanel extends JPanel
         back.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("zurück ins Menu");
+                windowManager.lockMenue();
+                windowManager.showMenue();
+
                 // GOTO Hauptmenu
             }
         });
@@ -36,13 +44,14 @@ public class NavigationPanel extends JPanel
             public void actionPerformed(ActionEvent e) {
                 System.out.println("Spiel speichern");
                 // GOTO Speichern View
+                windowManager.showSaveSlots();
             }
         });
         rules = createButton("Spielregeln", new Color(255, 255, 255),new Color(255, 255, 255));
         rules.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("Spielregeln");
-                // GOTO Spielregeln
+                windowManager.showManuel();
             }
         });
         reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255),new Color(255, 255, 255));

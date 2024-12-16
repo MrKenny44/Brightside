@@ -18,7 +18,7 @@ public class SteerMove implements Move {
         return board.steerShip(playerID, target);
     }
 
-    public Coordinate getCoordinate() {
+    public Coordinate getTarget() {
         return target;
     }
 }

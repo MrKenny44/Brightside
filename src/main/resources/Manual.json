@@ -1,0 +1,25 @@
+
+{
+  "Anleitungsinhalt" : [
+    {
+      "Titel": "Deck",
+      "pic": "src/main/resources/waves/waves.png",
+      "Inhalt" : "1 Abschleppen \n 1 Breitseite l \n 1 Breitseite r \n  1 Minen \n 1 Rammen \n 3 Steuern \n 1 Springen/Überholmanöver \n 1 Feld vor \n 2 Felder vor \n"
+    },
+    {
+      "Titel": "Deck",
+      "pic": "src/main/resources/waves/waves.png",
+      "Inhalt" : "1 Abschleppen \n 1 Breitseite l \n 1 Breitseite r \n  1 Minen \n 1 Rammen \n 3 Steuern \n 1 Springen/Überholmanöver \n 1 Feld vor \n 2 Felder vor \n"
+    },
+    {
+      "Titel": "Deck",
+      "pic": "src/main/resources/waves/waves.png",
+      "Inhalt" : "1 Abschleppen \n 1 Breitseite l \n 1 Breitseite r \n  1 Minen \n 1 Rammen \n 3 Steuern \n 1 Springen/Überholmanöver \n 1 Feld vor \n 2 Felder vor \n"
+    },
+    {
+      "Titel": "Deck",
+      "pic": "src/main/resources/waves/waves.png",
+      "Inhalt" : "1 Abschleppen \n 1 Breitseite l \n 1 Breitseite r \n  1 Minen \n 1 Rammen \n 3 Steuern \n 1 Springen/Überholmanöver \n 1 Feld vor \n 2 Felder vor \n"
+    }
+  ]
+}

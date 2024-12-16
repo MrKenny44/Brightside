@@ -1,7 +1,7 @@
 package org.model;
 
-import org.model.Card;
-
+import org.model.*;
+import org.model.cards.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -9,12 +9,9 @@ import java.util.List;
 public class Loadout
 {
 
-    // start attributes
     private List<Card> drawPile;
     private List<Card> hand;
     private List<Card> discardPile;
-    // end attributes
-
 
     public Loadout(List<Card> cardSelection)
     {
@@ -25,7 +22,6 @@ public class Loadout
         this.drawCards(Math.min(cardSelection.size(), 3));
     }
 
-    // start methods
     public Card chooseCard(int cardNumber)
     {
         if(hand.isEmpty() ||cardNumber < 0 || cardNumber >= hand.size())
@@ -68,15 +64,7 @@ public class Loadout
         return this;
     }
 
-    @Override
-    public String toString()
-    {
-        return "Loadout{" + "\n" +
-                "drawPile = " + drawPile + "\n" +
-                "hand = " + hand + "\n" +
-                "discardPile = " + discardPile + "\n" +
-                '}';
-    }
+
 
     public List<Card> getDrawPile() {
         return drawPile;
@@ -102,8 +90,4 @@ public class Loadout
         this.discardPile = discardPile;
     }
 
-
-    // end methods
-} // end of Loadout
-
-// strg, alt, l
+}

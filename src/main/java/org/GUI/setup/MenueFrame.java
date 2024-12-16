@@ -1,41 +1,31 @@
 package org.GUI.setup;
 
+import org.GUI.windowManager.WindowManager;
 
-import org.model.GUI.GUI;
-import org.model.GUI.GameWindow;
+import javax.swing.*;
 
-import javax.swing.ButtonGroup;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JRadioButton;
-
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.GridLayout;
-import java.awt.Insets;
+import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 
-public class MenuePanel extends JPanel
+public class MenueFrame extends JFrame
 {
-    Integer playerCount = null;
-    Integer maxLane = null;
-    Integer maxProgess = null;
+    Integer playerAmount = 2;
+    Integer maxLane = 5;
+    Integer maxProgress = 8;
 
-    GUI frame;
+    WindowManager windowManager = null;
 
     Font font = new Font("Dialog", Font.BOLD, 50);
 
-    public MenuePanel(GUI frame)
+    ArrayList<JComponent> components = new ArrayList<>();
+
+    public MenueFrame(WindowManager windowManager)
     {       
-        this.frame = frame;
+        this.windowManager = windowManager;
         this.setLayout(new BorderLayout());
         JPanel inputPanel = new JPanel(new GridLayout(4,1));
         JPanel buttonPanel = new JPanel(new BorderLayout());
-
 
         inputPanel.setPreferredSize(new Dimension(400,400));
         inputPanel.setMaximumSize(new Dimension(500,400));
@@ -52,15 +42,18 @@ public class MenuePanel extends JPanel
         start.setFont(font);
         start.addActionListener(e -> startGame());
 
+
         JButton close = new JButton("Beenden");
         close.setPreferredSize(new Dimension(400,200));
         close.setFont(font);
         close.addActionListener(e -> System.exit(0));
 
         inputPanel.add(playerCountLabel);
-        inputPanel.add(createPlayerRadioPanel());
+        JPanel playerRadioPanel = createPlayerRadioPanel();
+        inputPanel.add(playerRadioPanel);
         inputPanel.add(mapSizeLabel);
-        inputPanel.add(createMapRadioPanel());
+        JPanel mapRadioPanel =  createMapRadioPanel();
+        inputPanel.add(mapRadioPanel);
 
 
         buttonPanel.add(start, BorderLayout.EAST);
@@ -68,6 +61,12 @@ public class MenuePanel extends JPanel
 
         this.add(inputPanel, BorderLayout.CENTER);
         this.add(buttonPanel, BorderLayout.SOUTH);
+
+
+        components.add(start);
+        components.add(close);
+
+
     }
 
     private JPanel createPlayerRadioPanel(){
@@ -76,6 +75,7 @@ public class MenuePanel extends JPanel
         JRadioButton threePlayer = new JRadioButton("3");
         JRadioButton fourPlayer = new JRadioButton("4");
 
+        twoPlayer.setSelected(true);
 
         JPanel playerRadioPanel = new JPanel(new GridBagLayout());
 
@@ -103,6 +103,10 @@ public class MenuePanel extends JPanel
         playerRadioPanel.add(threePlayer,gbc);
         playerRadioPanel.add(fourPlayer,gbc);
 
+        components.add(twoPlayer);
+        components.add(threePlayer);
+        components.add(fourPlayer);
+
         return playerRadioPanel;
     }
 
@@ -111,6 +115,7 @@ public class MenuePanel extends JPanel
         JRadioButton small = new JRadioButton("5X8", true);
         JRadioButton middle = new JRadioButton("6X9");
         JRadioButton big = new JRadioButton("7X10");
+
 
         JPanel mapRadioPanel = new JPanel(new GridBagLayout());
 
@@ -138,6 +143,10 @@ public class MenuePanel extends JPanel
         mapRadioPanel.add(middle,gbc);
         mapRadioPanel.add(big,gbc);
 
+        components.add(small);
+        components.add(middle);
+        components.add(big);
+
         return mapRadioPanel;
     }
 
@@ -148,7 +157,7 @@ public class MenuePanel extends JPanel
         if (source instanceof JRadioButton){
             JRadioButton radioButton = (JRadioButton) source; 
 
-            this.playerCount = Integer.parseInt(radioButton.getText());
+            this.playerAmount = Integer.parseInt(radioButton.getText());
         }   
     }
 
@@ -163,13 +172,27 @@ public class MenuePanel extends JPanel
             String[] splitedText = radioText.split("X");
 
             this.maxLane = Integer.parseInt(splitedText[0]);
-            this.maxProgess = Integer.parseInt(splitedText[1]);
+            this.maxProgress = Integer.parseInt(splitedText[1]);
         }   
     }
 
     private void startGame()
     {
-        GameWindow game = new GameWindow(frame);
-        frame.setVisible(false);
+        windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress);
+        windowManager.showMatch();
+    }
+
+    public void setRunningGame(){
+        for (Component component : components) {
+            component.setEnabled(false);
+            if (component instanceof JButton) {
+                JButton button = (JButton) component;
+                if (button.getText() == "Start" || button.getText() == "Weiter") {
+                    button.setText("Weiter");
+                }
+                button.setEnabled(true);
+            }
+        }
+
     }
 }

@@ -1,7 +1,6 @@
 package org.model;
 
-import org.model.entities.Rock;
-import org.model.entities.Ship;
+import org.model.entities.*;
 
 import org.junit.jupiter.api.Test;
 
@@ -10,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class BoardTest
 {
-	
+
 	@Test void
 	generating_a_new_board_instantiates_all_its_fields_to_be_empty()
 	{
@@ -86,7 +85,7 @@ public class BoardTest
 	}
 
 	@Test void
-	a_ship_colliding_with_an_obstacle_is_set_back_by_two_units_of_progress_until_blocked_by_another_ship_or_colliding_again()
+	a_ship_colliding_with_an_obstacle_is_set_back_by_two_units_if_the_way_is_not_obstructed()
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(4,5), new Ship(1))
@@ -97,6 +96,179 @@ public class BoardTest
 		assertTrue(boardAfterCollision.at(new Coordinate(5,6)).isEmpty());
 		assertTrue(boardAfterCollision.at(new Coordinate(5,5)).isEmpty());
 		assertTrue(boardAfterCollision.at(new Coordinate(5,4)).get().isShip(1));
+	}
+
+	@Test void
+	a_ship_collinding_with_an_obstacle_stops_the_setback_if_there_is_a_ship_in_the_way()
+	{
+		var boardAfterCollision = new Board()
+				.placeEntity(new Coordinate(4,5), new Ship(1))
+				.placeEntity(new Coordinate(5,6), new Rock())
+				.placeEntity(new Coordinate(5,4), new Ship(2))
+				.moveShip(1, Direction.FORWARD_RIGHT);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(5,6)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(5,5)).get().isShip(1));
+		assertTrue(boardAfterCollision.at(new Coordinate(5,4)).get().isShip(2));
+	}
+
+	@Test void
+	a_ship_collinding_with_an_obstacle_stops_the_setback_if_it_would_move_out_of_bounds()
+	{
+		var boardAfterCollision = new Board()
+				.placeEntity(new Coordinate(3,1), new Ship(1))
+				.placeEntity(new Coordinate(4,2), new Rock())
+				.moveShip(1, Direction.FORWARD_RIGHT);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,1)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,2)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,1)).get().isShip(1));
+	}
+
+	@Test void
+	a_ship_colliding_with_an_obstacle_will_start_a_new_setback_if_it_hits_more_obstacles()
+	{
+		var boardAfterCollision = new Board()
+				.placeEntity(new Coordinate(3,7), new Ship(1))
+				.placeEntity(new Coordinate(4,8), new Rock())
+				.placeEntity(new Coordinate(4,6), new Mine())
+				.moveShip(1, Direction.FORWARD_RIGHT);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,6)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,4)).get().isShip(1));
+	}
+
+	@Test void
+	setbacks_from_obstacles_do_not_stack()
+	{
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,7), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Rock())
+			.placeEntity(new Coordinate(4,7), new Mine())
+			.moveShip(1, Direction.FORWARD_RIGHT);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,6)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).get().isShip(1));
+	}
+
+	@Test void
+	chained_movements_will_fail_if_the_first_movement_fails()
+	{
+		var movements = new Direction[] {Direction.FORWARD_RIGHT, Direction.FORWARD};
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,7), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Ship(2))
+			.moveShip(1, movements);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).get().isShip(1));
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).get().isShip(2));
+	}
+
+	@Test void
+	all_valid_chained_movements_will_be_made_if_the_first_movement_is_valid()
+	{
+		var movements = new Direction[] {Direction.FORWARD, Direction.RIGHT};
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,7), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Ship(2))
+			.moveShip(1, movements);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(3,8)).get().isShip(1));
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).get().isShip(2));
+	}
+
+	@Test void
+	chained_movements_into_an_obstacle_will_result_in_a_setback_and_stop_there()
+	{
+		var movements = new Direction[] {Direction.FORWARD_RIGHT, Direction.LEFT};
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,7), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Mine())
+			.moveShip(1, movements);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,8)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,7)).isEmpty());
+		assertTrue(boardAfterCollision.at(new Coordinate(4,6)).get().isShip(1));
+		assertTrue(boardAfterCollision.at(new Coordinate(3,6)).isEmpty());
+	}
+
+	@Test void
+	the_current_moves_all_mines_backward_by_one_progress()
+	{
+		var boardAfterCurrent = new Board()
+			.placeEntity(new Coordinate(3,3), new Mine())
+			.placeEntity(new Coordinate(4,3), new Mine())
+			.driftMines();
+
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,3)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,2)).get().isMine());
+		assertTrue(boardAfterCurrent.at(new Coordinate(4,3)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(4,2)).get().isMine());
+	}
+
+	@Test void
+	mines_will_be_drifted_starting_from_the_lowest_progress()
+	{
+		var boardAfterCurrent = new Board()
+			.placeEntity(new Coordinate(3,3), new Mine())
+			.placeEntity(new Coordinate(3,4), new Mine())
+			.driftMines();
+
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,2)).get().isMine());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,4)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,3)).get().isMine());
+	}
+
+	@Test void
+	mines_can_drift_off_of_the_Board_due_to_the_current()
+	{
+		var boardAfterCurrent = new Board()
+			.placeEntity(new Coordinate(3,1), new Mine())
+			.driftMines();
+
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,1)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,0)).isEmpty());
+	}
+
+	@Test void
+	if_a_mine_drifts_into_a_ship_and_that_ship_lands_on_a_lower_mine_that_lower_mines_drift_is_resolved_before_the_collision()
+	{
+		var boardAfterCurrent = new Board()
+			.placeEntity(new Coordinate(3,6), new Mine())
+			.placeEntity(new Coordinate(3,3), new Mine())
+			.placeEntity(new Coordinate(3,5), new Ship(1))
+			.driftMines();
+
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,6)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,5)).isEmpty());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,3)).get().isShip());
+		assertTrue(boardAfterCurrent.at(new Coordinate(3,2)).get().isMine());
+	}
+
+	@Test void
+	the_number_of_rocks_does_not_change_after_a_collision_between_a_rock_and_a_ship()
+	{
+		var boardAfterCollision = new Board()
+			.placeEntity(new Coordinate(3,4), new Rock())
+			.placeEntity(new Coordinate(3,3), new Ship(1))
+			.moveShip(1, Direction.FORWARD);
+
+		assertTrue(boardAfterCollision.at(new Coordinate(3,2)).get().isShip(1));
+		assertTrue(boardAfterCollision.boardLayout()
+			.entrySet()
+			.stream()
+			.filter(ent -> ent.getValue().isRock())
+			.count() == 1);
 	}
 
 }

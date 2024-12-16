@@ -1,7 +1,7 @@
 package org.GUI.match;
 
-import org.model.Card;
 import org.tiles.TileSheet;
+import org.model.cards.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,7 +15,7 @@ public class CardsPanel extends JPanel implements MouseListener
 {
 
     TileSheet cardSheet;
-    Map<Card, BufferedImage> cardsAtlas;
+    Map<String, BufferedImage> cardsAtlas;
     Card[] playerHand;
 
     boolean init = true;
@@ -35,21 +35,21 @@ public class CardsPanel extends JPanel implements MouseListener
         cardSheet = new TileSheet("/cards/cards.png" , 162, 302);
         cardsAtlas = initCardImages();
 
-        playerHand = new Card[]{Card.BROADSIDE_LEFT, Card.BROADSIDE_RIGHT, Card.RAM, Card.MANEUVER, Card.HOOK, Card.STEER, Card.LAY_MINES, Card.FORWARD_ONE, Card.FORWARD_TWO, Card.RAM, Card.LAY_MINES, Card.FORWARD_ONE };
+        playerHand = new Card[]{new BroadsideLeft(), new BroadsideRight(), new Ram(), new Maneuver(), new Hook(), new Steer(), new LayMines(), new ForwardOne(), new ForwardTwo(), new Ram(), new LayMines(), new ForwardOne()};
 
     }
 
-    Map<Card, BufferedImage> initCardImages() {
-        Map<Card, BufferedImage> cardImages = new HashMap<>();
-        cardImages.put(Card.BROADSIDE_LEFT, cardSheet.getTile(0, 0));
-        cardImages.put(Card.BROADSIDE_RIGHT, cardSheet.getTile(1, 0));
-        cardImages.put(Card.RAM, cardSheet.getTile(2, 0));
-        cardImages.put(Card.MANEUVER, cardSheet.getTile(3, 0));
-        cardImages.put(Card.HOOK, cardSheet.getTile(4, 0));
-        cardImages.put(Card.STEER, cardSheet.getTile(5, 0));
-        cardImages.put(Card.LAY_MINES, cardSheet.getTile(6, 0));
-        cardImages.put(Card.FORWARD_ONE, cardSheet.getTile(7, 0));
-        cardImages.put(Card.FORWARD_TWO, cardSheet.getTile(8, 0));
+    Map<String, BufferedImage> initCardImages() {
+        Map<String, BufferedImage> cardImages = new HashMap<>();
+        cardImages.put(Card.broadsideLeft, cardSheet.getTile(0, 0));
+        cardImages.put(Card.broadsideRight, cardSheet.getTile(1, 0));
+        cardImages.put(Card.ram, cardSheet.getTile(2, 0));
+        cardImages.put(Card.maneuver, cardSheet.getTile(3, 0));
+        cardImages.put(Card.hook, cardSheet.getTile(4, 0));
+        cardImages.put(Card.steer, cardSheet.getTile(5, 0));
+        cardImages.put(Card.layMines, cardSheet.getTile(6, 0));
+        cardImages.put(Card.forwardOne, cardSheet.getTile(7, 0));
+        cardImages.put(Card.forwardTwo, cardSheet.getTile(8, 0));
         return cardImages;
     }
 
@@ -93,9 +93,9 @@ public class CardsPanel extends JPanel implements MouseListener
         for(int x = 0; x < playerHand.length; x++) {
             if(x > 5) {
                 y = 1;
-                g.drawImage(cardsAtlas.get(playerHand[x]), (x-6)*90 + 13, y*160 + 7,81,151, null);
+                g.drawImage(cardsAtlas.get(playerHand[x].identifier()), (x-6)*90 + 13, y*160 + 7,81,151, null);
             } else {
-                g.drawImage(cardsAtlas.get(playerHand[x]), x*90 + 13, y*160 + 7,81,151, null);
+                g.drawImage(cardsAtlas.get(playerHand[x].identifier()), x*90 + 13, y*160 + 7,81,151, null);
             }
 
         }

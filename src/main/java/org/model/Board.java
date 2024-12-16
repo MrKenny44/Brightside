@@ -1,11 +1,14 @@
 package org.model;
 
-import org.model.entities.Entity;
-import org.model.entities.Ship;
+import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.random.RandomGenerator;
+import java.util.Random;
 
 public class Board
 {
@@ -13,7 +16,8 @@ public class Board
 	final int length;
 	final int width;
 
-	final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
+	private final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
+	private final RandomGenerator random = new Random();
 
 	public Board(int length, int width)
 	{
@@ -89,7 +93,35 @@ public class Board
 
 	public Board moveShip(int playerID, Direction[] movements)
 	{
-		throw new RuntimeException("Under construction.");
+		var origin_ship = findShip(playerID);
+		var origin = origin_ship.e1();
+		var movedShip = origin_ship.e2();
+
+		var result = this;
+
+		for (Direction direction:movements)
+		{
+			var target = direction.appliedTo(origin);
+
+			if(!isValidPositionForShip(target))
+				{ return result; }
+			else if(obstacleAt(target).isPresent())
+			{
+				return result
+					.clear(origin)
+					.placeEntity(target, movedShip);
+			}
+			else
+			{
+				result = result
+					.clear(origin)
+					.placeEntity(target, movedShip);
+
+				origin = direction.appliedTo(origin);
+			}
+
+		}
+		return result;
 	}
 
 	public Board moveShip(int playerID, Direction direction)
@@ -97,21 +129,18 @@ public class Board
 		var origin_ship = findShip(playerID);
 		var origin = origin_ship.e1();
 		var movedShip = origin_ship.e2();
+		var target = direction.appliedTo(origin);
 
 		var failure = this;
 
-		var target = direction.appliedTo(origin);
-
 		if(!isValidPositionForShip(target))
-		{ return failure; }
+			{ return failure; }
 		else
 		{
 			return this
 				.clear(origin)
 				.placeEntity(target, movedShip);
-
 		}
-
 	}
 
 	public MoveResult canSteerShip(int id, Coordinate target)
@@ -208,23 +237,23 @@ public class Board
 			case MINE_LANDS_ON_ROCK ->
 			{
 				boardLayout.remove(position);
-				//spawnRock();
+				spawnRock();
 			}
 
 			case MINE_LANDS_ON_SHIP ->
-				{ setBack((Ship) placedEntity, position); }
+				{ setBack(((Ship)preexistingEntity).playerID()); }
 
 			case SHIP_LANDS_ON_MINE ->
 			{
-				boardLayout.remove(position);
-				setBack((Ship) placedEntity, position);
+				boardLayout.put(position, placedEntity);
+				setBack(((Ship)placedEntity).playerID());
 			}
 
 			case SHIP_LANDS_ON_ROCK ->
 			{
-				boardLayout.remove(position);
-				setBack((Ship) placedEntity, position);
-				//spawnRock();
+				boardLayout.put(position, placedEntity);
+				setBack(((Ship)placedEntity).playerID());
+				spawnRock();
 			}
 
 		}
@@ -233,33 +262,57 @@ public class Board
 	}
 
 
-	private Board setBack(Ship ship, Coordinate previousPosition)
+	private Board spawnRock()
 	{
-		var targetPosition = previousPosition;
-		var pendingSteps = 2;
+		var lowestProgress
+			= boardLayout.entrySet().stream()
+			.filter((entry) -> entry.getValue().isShip())
+			.map((entry) -> entry.getKey().progress())
+			.min(Integer::compare)
+			.orElse(1);
 
-		var blockedByShipOrBorder = false;
-		var hitAnObstacle = false;
+		Coordinate targetCoordinate;
 
 		do
 		{
-			targetPosition = Direction.BACKWARD.appliedTo(targetPosition);
-			pendingSteps -= 1;
-			blockedByShipOrBorder = !isValidPositionForShip(targetPosition);
-			hitAnObstacle = at(targetPosition).filter((ent)->ent.isMine()||ent.isRock()).isPresent();
-		}
-		while(pendingSteps > 0 && !blockedByShipOrBorder && !hitAnObstacle);
-		
-		if(blockedByShipOrBorder)
-			{ boardLayout.put(Direction.FORWARD.appliedTo(targetPosition), ship); }
-		else if(hitAnObstacle)
-			{ placeEntity(targetPosition, ship); }
-		else if(pendingSteps == 0)
-			{ boardLayout.put(targetPosition, ship); }
+			var targetLane = random.nextInt(width) + 1;
+			var targetProgress = random.nextInt(length - lowestProgress) + lowestProgress + 1;
 
+			targetCoordinate = new Coordinate(targetLane, targetProgress);
+		}
+		while(at(targetCoordinate).isPresent());
+
+		placeEntity(targetCoordinate, new Rock());
 
 		return this;
+	}
 
+
+	private Board setBack(int playerID)
+	{
+		var movements = new Direction[]{Direction.BACKWARD, Direction.BACKWARD};
+
+		return moveShip(playerID, movements);
+	}
+
+
+	Board driftMines()
+	{
+		var minePositions = boardLayout.entrySet().stream()
+			.filter((entry) -> entry.getValue().isMine())
+			.map((entry) -> entry.getKey())
+			.collect(Collectors.toList());
+
+		minePositions.sort((coord1, coord2) -> coord1.progress() - coord2.progress());
+
+		minePositions.stream()
+			.forEach( (coord) -> {clear(coord);} );
+
+		minePositions.stream()
+			.map((coord) -> Direction.BACKWARD.appliedTo(coord))
+			.forEach( (coord) -> {placeEntity(coord, new Mine());} );
+
+		return this;
 	}
 
 
@@ -299,6 +352,13 @@ public class Board
 				.at(coordinate)
 				.filter(Entity::isShip)
 				.map((ent) -> (Ship) ent);
+	}
+
+	private Optional<Entity> obstacleAt(Coordinate coordinate)
+	{
+		return this
+				.at(coordinate)
+				.filter(Entity::isObstacle);
 	}
 
 }

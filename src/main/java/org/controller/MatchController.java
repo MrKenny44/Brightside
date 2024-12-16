@@ -1,11 +1,18 @@
 package org.controller;
 
 import org.model.*;
+import org.model.entities.Entity;
 import org.model.moves.MoveFactory;
-import org.util.T2;
+import org.model.cards.*;
 
+import java.awt.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+
+/**
+ * Autoformatieren: strg, alt, l
+ */
 
 public class MatchController {
 
@@ -13,7 +20,7 @@ public class MatchController {
     Card lockedCard = null;
     Coordinate[] targets = null;
     int targetIndex = 0;
-    List<Coordinate> validatedTargets;
+    List<Coordinate> possibleTargets;
 
     public MatchController(Match match) {
         this.match = match;
@@ -22,53 +29,56 @@ public class MatchController {
     public Board executeMove() {
         Card locked = lockedCard;
         Coordinate[] t = targets;
-        lockedCard = null;
-        targets = null;
-        targetIndex = 0;
+        resetGUIParameters();
         MoveFactory moveFactory = new MoveFactory();
+        match.getCurrentPlayer().getLoadout().playCard(locked);
         return match.executeMove(moveFactory.makeMove(locked, t));
-    }
-
-    public List<Card> getCurrentPlayerHand() {
-        return match.getCurrentPlayer().getLoadout().getHand();
     }
 
     public int chooseCard(Card chosenCard) {
         this.lockedCard = chosenCard;
-        List<Coordinate> possibleTargets = getPossibleTargets(chosenCard, match.getCurrentPlayerPosition());
-        validatedTargets = validateTargets(chosenCard, possibleTargets);
-        switch(chosenCard) {
-            case LAY_MINES -> {
+        possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
+
+        if (possibleTargets.isEmpty()) {
+            return -1; //Fehler: "Kein possible Target"
+        }
+
+        switch (chosenCard.identifier()) {
+            case Card.layMines -> {
                 targets = new Coordinate[2];
-                return 2; //Returns the amount of target coordinates needed for the given card
+                return targets.length; //Returns the amount of target coordinates needed for the given card
             }
-            case RAM, STEER, HOOK -> {
+            case Card.ram, Card.steer, Card.hook -> {
                 targets = new Coordinate[1];
-                return 1;
+                return targets.length;
             }
             default -> {
                 targets = new Coordinate[0];
                 executeMove();
-                return 0;
+                return targets.length;
             }
         }
     }
 
-    public void setTarget(Coordinate target) {
+    public int setTarget(Coordinate target) {
+        if (!possibleTargets.contains(target)) {
+            return possibleTargets.size();
+        }
         for (int i = 0; i < targets.length && targets.length > 1; i++) {
-            // Remove target, if changed mind
+            // Remove target, if changed mind (e.g taking mine back)
             if (targets[i] != null && targets[i].equals(target)) {
                 targets[i] = null;
                 targets = removeEmptyElements();
                 targetIndex--;
-                return;
+                return possibleTargets.size();
             }
         }
         this.targets[targetIndex] = target;
-        if(targetIndex == targets.length-1) {
+        if (targetIndex == targets.length - 1) {
             executeMove();
         } else
             targetIndex++;
+        return possibleTargets.size();
     }
 
     private Coordinate[] removeEmptyElements() {
@@ -80,69 +90,6 @@ public class MatchController {
             }
         }
         return targetsCpy;
-    }
-
-    private List<Coordinate> getPossibleTargets(Card chosenCard, Coordinate position) {
-        List<Coordinate> possibleTargets = new ArrayList<>();
-        switch(chosenCard){
-            case FORWARD_ONE -> {
-                possibleTargets.add(new Coordinate(position.lane(), position.progress() + 1));
-                return possibleTargets;
-            }
-            case FORWARD_TWO -> {
-                possibleTargets.add(new Coordinate(position.lane(), position.progress() + 2));
-                return possibleTargets;
-            }
-            case STEER -> {
-                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() + 1)); //Right
-                possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() + 1)); //Left
-                return possibleTargets;
-            }
-            case RAM -> {
-                possibleTargets.add(new Coordinate(position.lane(), position.progress() + 1));//Up
-                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() + 1));//RightUp
-                possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() + 1));//LeftUp
-                possibleTargets.add(new Coordinate(position.lane() - 1, position.progress()));//Left
-                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress()));//Right
-                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() - 1));//RightDown
-                possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() - 1));//LeftDown
-                possibleTargets.add(new Coordinate(position.lane(), position.progress() + 1));//Down
-                return possibleTargets;
-            }
-            case MANEUVER -> {
-                possibleTargets.add(new Coordinate(position.lane(), position.progress() + 2));
-                return possibleTargets;
-            }
-            case BROADSIDE_LEFT, BROADSIDE_RIGHT -> {
-                return possibleTargets;
-            }
-            case HOOK -> {
-                possibleTargets.add(new Coordinate(position.lane() -1, position.progress() + 2));//Left1
-                possibleTargets.add(new Coordinate(position.lane() - 1, position.progress() + 3));//Left2
-                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() + 2));//Right1
-                possibleTargets.add(new Coordinate(position.lane() + 1, position.progress() +3));//Right2
-                return possibleTargets;
-            }
-            case LAY_MINES -> {
-                for(int i = 1; i <= match.getBoard().width(); i++){
-                    possibleTargets.add(new Coordinate(i, position.progress() + 4));
-                }
-                return possibleTargets;
-            }
-            default -> {
-                throw new IllegalStateException("Unexpected value: " + chosenCard);
-            }
-        }
-
-    }
-
-    public List<Coordinate> validateTargets(Card chosenCard, List<Coordinate> targets){
-        switch(chosenCard){
-            case FORWARD_ONE -> {
-
-            }
-        }
-        return null;
     }
 
     public Card getLockedCard() {
@@ -157,4 +104,47 @@ public class MatchController {
         return targetIndex;
     }
 
+    private void resetGUIParameters() {
+        lockedCard = null;
+        targets = null;
+        targetIndex = 0;
+        possibleTargets = new ArrayList<>();
+    }
+
+    public boolean newRoundStarted() {
+        return match.getNumberTurns() == 0;
+    }
+
+    public int rounds() {
+        return match.getNumberRounds();
+    }
+
+    public void endTurn(){
+        match.endTurn();
+    }
+
+    public HashMap<Coordinate, Entity> getBoard() {
+        return match.getBoard().boardLayout();
+    }
+
+    public Player getCurrentPlayer() {
+        return match.getCurrentPlayer();
+    }
+
+    public List<Card> getCurrentHand(){ return match.getCurrentPlayer().getLoadout().getHand(); }
+
+    /**
+     * @return Breite, Höhe
+     */
+    public Dimension getBoardDimension(){
+        return new Dimension(match.getBoard().length(), match.getBoard().width());
+    }
+
+    public HashMap<Integer, Coordinate> playerShipMap(){
+        HashMap<Integer, Coordinate> map = new HashMap<>();
+        for (Player p: match.getPlayers()) {
+            map.put(p.getPlayerID() , match.getBoard().findShip(p.getPlayerID()).e1());
+        }
+        return map;
+    }
 }

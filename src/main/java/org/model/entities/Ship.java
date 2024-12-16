@@ -30,6 +30,9 @@ public class Ship implements Entity
 		return playerID == this.playerID;
 	}
 
+	public int playerID()
+		{ return this.playerID; }
+
 	@Override
 	public boolean isMine()
 	{
@@ -38,6 +41,12 @@ public class Ship implements Entity
 
 	@Override
 	public boolean isRock()
+	{
+		return false;
+	}
+
+	@Override
+	public boolean isObstacle()
 	{
 		return false;
 	}

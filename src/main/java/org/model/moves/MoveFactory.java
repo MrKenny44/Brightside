@@ -1,9 +1,8 @@
 package org.model.moves;
 
-import org.model.Card;
 import org.model.Coordinate;
 import org.model.Direction;
-
+import org.model.cards.*;
 public class MoveFactory {
 
     public Move makeMove(Card card, Coordinate[] targets) {
@@ -11,37 +10,35 @@ public class MoveFactory {
             throw new NullPointerException("card is null");
         }
 
-        switch(card) {
-            case HOOK -> {
+        switch(card.identifier()) {
+            case Card.hook -> {
                 return createHookMove(targets[0]);
             }
-            case FORWARD_ONE -> {
+            case Card.forwardOne -> {
                 return  createForwardMove(1);
             }
-            case FORWARD_TWO -> {
+            case Card.forwardTwo -> {
                 return createForwardMove(2);
             }
-            case RAM -> {
+            case Card.ram -> {
                 return createRamMove(targets[0]);
             }
-            case MANEUVER -> {
+            case Card.maneuver -> {
                 return createManeuverMove(targets[0]);
             }
-            case STEER -> {
+            case Card.steer -> {
                 return createSteerMove(targets[0]);
             }
-            case BROADSIDE_LEFT -> {
-                return createBroadsideMove(Direction.LEFT);
-            }
-            case BROADSIDE_RIGHT -> {
+            case Card.broadsideRight -> {
                 return createBroadsideMove(Direction.RIGHT);
             }
-            case LAY_MINES -> {
+            case Card.broadsideLeft -> {
+                return createBroadsideMove(Direction.LEFT);
+            }
+            case Card.layMines-> {
                 return createLayMinesMove(targets);
             }
-            default -> {
-                throw new RuntimeException("Unknown Card.");
-            }
+            default -> throw new RuntimeException("Unknown Card.");
         }
     }
 

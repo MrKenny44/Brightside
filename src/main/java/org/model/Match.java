@@ -1,18 +1,7 @@
 package org.model;
-import org.model.entities.Entity;
 import org.model.moves.Move;
-import org.util.T2;
-
-import java.util.HashMap;
+import org.model.cards.*;
 import java.util.List;
-
-/**
- *
- * Description
- *
- * @version 1.0 from 22.10.2024
- * @author
- */
 
 public class Match
 {
@@ -21,28 +10,43 @@ public class Match
 	private Board board;
 	private List<Player> players;
 	private List<Card> cardSelection;
+	private int numberTurns;
+	private int numberRounds;
 
-	public Match(Setup setup)
+	public Match(List<Card> cardSelection, List<Player> players, Board board, Player currentPlayer)
 	{
-		this.cardSelection = setup.cardSelection;
-		this.players = setup.players;
-		this.board = setup.board;
-		this.currentPlayer = setup.currentPlayer;
+		this.cardSelection = cardSelection;
+		this.players = players;
+		this.board = board;
+		this.currentPlayer = currentPlayer;
+		numberTurns = 0;
+		numberRounds = 1;
 	}
 
-	public Board executeMove(Move move) {
-		return board.makeMove(move, currentPlayer.getPlayerID());
-	}
-
-	public HashMap<Coordinate, Entity> boardLayout()
+	public Board executeMove(Move move)
 	{
-		return board.boardLayout();
+		board = board.makeMove(move, currentPlayer.getPlayerID());
+		return board;
 	}
 
-	public Match afterPlaying(int cardNumberOnHand)
+	public void endTurn()
 	{
-		return this;
+		currentPlayer = players.get((numberTurns + 1) % players.size());
+		currentPlayer.getLoadout().drawCards(2);
+		numberTurns++;
+		if(numberTurns == players.size())
+		{
+			numberTurns = 0;
+			endRound();
+		}
 	}
+
+	private void endRound()
+	{
+		board = board.driftMines();
+		numberRounds++;
+	}
+
 
 	public Coordinate getCurrentPlayerPosition() {
 		return board.findShip(currentPlayer.getPlayerID()).e1();
@@ -55,4 +59,46 @@ public class Match
 	public Board getBoard() {
 		return board;
 	}
+
+	public int getNumberTurns() {
+		return numberTurns;
+	}
+
+	public int getNumberRounds() {
+		return numberRounds;
+	}
+
+	public List<Player> getPlayers() {
+		return players;
+	}
+
+	public void setCurrentPlayer(Player currentPlayer) {
+		this.currentPlayer = currentPlayer;
+	}
+
+	public void setBoard(Board board) {
+		this.board = board;
+	}
+
+	public void setPlayers(List<Player> players) {
+		this.players = players;
+	}
+
+	public List<Card> getCardSelection() {
+		return cardSelection;
+	}
+
+	public void setCardSelection(List<Card> cardSelection) {
+		this.cardSelection = cardSelection;
+	}
+
+	public void setNumberTurns(int numberTurns) {
+		this.numberTurns = numberTurns;
+	}
+
+	public void setNumberRounds(int numberRounds) {
+		this.numberRounds = numberRounds;
+	}
+
 }
+
