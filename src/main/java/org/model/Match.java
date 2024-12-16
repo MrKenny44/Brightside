@@ -1,11 +1,9 @@
 package org.model;
-import org.model.entities.Entity;
 import org.model.moves.Move;
 import org.model.cards.*;
-import java.util.HashMap;
 import java.util.List;
 
-public class Match
+public class Match implements Cloneable
 {
 
 	private Player currentPlayer;
@@ -33,7 +31,7 @@ public class Match
 
 	public void endTurn()
 	{
-		currentPlayer = players.get((currentPlayer.getPlayerID()+ 1) % players.size());
+		currentPlayer = players.get((numberTurns + 1) % players.size());
 		currentPlayer.getLoadout().drawCards(2);
 		numberTurns++;
 		if(numberTurns == players.size())

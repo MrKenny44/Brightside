@@ -18,13 +18,20 @@ public class BoardTest
 	}
 
 	@Test void
-	preparing_a_board_for_play_puts_three_ships_on_the_second_through_fourth_field_on_the_lowest_progress_position()
+	preparing_a_board_for_play_puts_the_given_number_of_players_on_the_lowest_progress_position()
 	{
-		var board = new Board().prepared();
-		assertTrue(board.at(new Coordinate(2,1)).get().isShip());
-		assertTrue(board.at(new Coordinate(3,1)).get().isShip());
-		assertTrue(board.at(new Coordinate(4,1)).get().isShip());
-		assertTrue(board.at(new Coordinate(2,3)).isEmpty());
+		var boardWith3Ships = new Board().prepared(3);
+		assertTrue(boardWith3Ships.at(new Coordinate(2,1)).get().isShip());
+		assertTrue(boardWith3Ships.at(new Coordinate(3,1)).get().isShip());
+		assertTrue(boardWith3Ships.at(new Coordinate(4,1)).get().isShip());
+		assertTrue(boardWith3Ships.at(new Coordinate(2,3)).isEmpty());
+
+		var boardWith5Ships = new Board().prepared(5);
+		assertTrue(boardWith5Ships.at(new Coordinate(1,1)).get().isShip());
+		assertTrue(boardWith5Ships.at(new Coordinate(2,1)).get().isShip());
+		assertTrue(boardWith5Ships.at(new Coordinate(3,1)).get().isShip());
+		assertTrue(boardWith5Ships.at(new Coordinate(4,1)).get().isShip());
+		assertTrue(boardWith5Ships.at(new Coordinate(5,1)).get().isShip());
 	}
 
 	@Test void
@@ -89,7 +96,7 @@ public class BoardTest
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(4,5), new Ship(1))
-				.placeEntity(new Coordinate(5,6), new Rock())
+				.placeEntity(new Coordinate(5,6), new Mine())
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
 		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).isEmpty());
@@ -103,7 +110,7 @@ public class BoardTest
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(4,5), new Ship(1))
-				.placeEntity(new Coordinate(5,6), new Rock())
+				.placeEntity(new Coordinate(5,6), new Mine())
 				.placeEntity(new Coordinate(5,4), new Ship(2))
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
@@ -118,7 +125,7 @@ public class BoardTest
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(3,1), new Ship(1))
-				.placeEntity(new Coordinate(4,2), new Rock())
+				.placeEntity(new Coordinate(4,2), new Mine())
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
 		assertTrue(boardAfterCollision.at(new Coordinate(3,1)).isEmpty());
@@ -131,7 +138,7 @@ public class BoardTest
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(3,7), new Ship(1))
-				.placeEntity(new Coordinate(4,8), new Rock())
+				.placeEntity(new Coordinate(4,8), new Mine())
 				.placeEntity(new Coordinate(4,6), new Mine())
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
@@ -148,7 +155,7 @@ public class BoardTest
 	{
 		var boardAfterCollision = new Board()
 			.placeEntity(new Coordinate(3,7), new Ship(1))
-			.placeEntity(new Coordinate(4,8), new Rock())
+			.placeEntity(new Coordinate(4,8), new Mine())
 			.placeEntity(new Coordinate(4,7), new Mine())
 			.moveShip(1, Direction.FORWARD_RIGHT);
 
@@ -269,6 +276,12 @@ public class BoardTest
 			.stream()
 			.filter(ent -> ent.getValue().isRock())
 			.count() == 1);
+	}
+
+	@Test void
+	rocks_will_not_spawn_in_progresses_behind_the_last_ship()
+	{
+		// TBD
 	}
 
 }

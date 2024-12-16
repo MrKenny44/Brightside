@@ -10,14 +10,14 @@ import java.util.stream.Collectors;
 import java.util.random.RandomGenerator;
 import java.util.Random;
 
-public class Board
+public class Board implements MoveResolver
 {
 
-	final int length;
-	final int width;
+	int length;
+	int width;
 
-	private final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
-	private final RandomGenerator random = new Random();
+	HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
+	RandomGenerator random = new Random();
 
 	public Board(int length, int width)
 	{
@@ -52,9 +52,25 @@ public class Board
 
 	public Board prepared()
 	{
-		return this.placeEntity(new Coordinate(2,1), new Ship(0))
-				.placeEntity(new Coordinate(3,1), new Ship(1))
-				.placeEntity(new Coordinate(4,1), new Ship(2));
+		return this.prepared(width - 2);
+	}
+
+	public Board prepared(int players)
+	{
+		if(players > width)
+			{ throw new RuntimeException("Not enough space for all players."); }
+
+		int unusedLanes = width - players;
+		int unusedLanesLeftSide = unusedLanes / 2;
+		int firstLaneWithShip = unusedLanesLeftSide + 1;
+
+		for(int i=0; i<players; i++)
+		{
+			int lane = firstLaneWithShip + i;
+			placeEntity(new Coordinate(lane, 1), new Ship(i));
+		}
+
+		return this;
 	}
 
 	public Board makeMove(Move move, int playerID)
@@ -134,7 +150,20 @@ public class Board
 
 	public MoveResult canSteerShip(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		var origin_ship = findShip(id);
+		var origin = origin_ship.e1();
+
+		if(shipAt(target).isPresent())
+			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		else if(!positionIsInBounds(target))
+			{ return MoveResult.OUT_OF_BOUNDS; }
+		else if(!(origin.plus(Direction.FORWARD_LEFT).equals(target)
+			|| origin.plus(Direction.FORWARD_RIGHT).equals(target)))
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
+		else
+			{ return MoveResult.VALID; }
 	}
 
 	public Board steerShip(int id, Coordinate target)

@@ -2,7 +2,6 @@ package org.controller;
 
 import org.model.*;
 import org.model.entities.Entity;
-import org.model.entities.Ship;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
 
@@ -36,7 +35,6 @@ public class MatchController {
         return match.executeMove(moveFactory.makeMove(locked, t));
     }
 
-
     public int chooseCard(Card chosenCard) {
         this.lockedCard = chosenCard;
         possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
@@ -48,22 +46,19 @@ public class MatchController {
         switch (chosenCard.identifier()) {
             case Card.layMines -> {
                 targets = new Coordinate[2];
-                return 2; //Returns the amount of target coordinates needed for the given card
+                return targets.length; //Returns the amount of target coordinates needed for the given card
             }
             case Card.ram, Card.steer, Card.hook -> {
                 targets = new Coordinate[1];
-                return 1;
+                return targets.length;
             }
             default -> {
                 targets = new Coordinate[0];
                 executeMove();
-                return 0;
+                return targets.length;
             }
-
         }
     }
-
-
 
     public int setTarget(Coordinate target) {
         if (!possibleTargets.contains(target)) {
@@ -152,32 +147,4 @@ public class MatchController {
         }
         return map;
     }
-
-
-    /**
-    public String[][] getBoard() {
-        String[][] board = new String[match.getBoard().width()][match.getBoard().length()];
-        HashMap<Coordinate, Entity> boardLayout = match.getBoard().boardLayout();
-        for(int lane = 1; lane <= match.getBoard().width(); lane++) {
-            for(int progress = 1; progress <= match.getBoard().length(); progress++) {
-                Coordinate field = new Coordinate(lane, progress);
-                if (boardLayout.containsKey(field)) {
-                    if(boardLayout.get(field).isShip()) {
-                        board[lane][progress] = "ship" + ((Ship)boardLayout.get(field)).playerID();
-                    }
-                    if(boardLayout.get(field).isMine()) {
-                        board[lane][progress] = "mine";
-                    }
-                    if(boardLayout.get(field).isRock()) {
-                        board[lane][progress] = "rock";
-                    }
-                } else
-                    board[lane][progress] = "";
-            }
-        }
-        return board;
-    }
-    */
-
-
 }
