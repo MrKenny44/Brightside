@@ -13,11 +13,11 @@ import java.util.Random;
 public class Board implements MoveResolver
 {
 
-	int maxProgress;
-	int maxLane;
+	public int maxProgress;
+	public int maxLane;
 
-	HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
-	RandomGenerator random = new Random();
+	public HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
+	public RandomGenerator random = new Random();
 
 	public Board(int maxLane, int maxProgress)
 	{

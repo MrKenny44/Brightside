@@ -9,7 +9,6 @@ public class SouthPanel extends JPanel {
 
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
         this.setOpaque(false);
-        GridBagConstraints c = new GridBagConstraints();
 
         CardsPanel cardsPanel = new CardsPanel();
 
@@ -18,10 +17,7 @@ public class SouthPanel extends JPanel {
         right.setPreferredSize(new Dimension(300, 300));
         this.add(cardsPanel);
         //this.add(right);
-
-
     }
-
 }
 
 

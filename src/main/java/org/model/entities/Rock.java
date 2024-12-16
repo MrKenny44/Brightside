@@ -5,6 +5,11 @@ import org.model.Collision;
 public class Rock implements Entity
 {
 	@Override
+	public String identifier() {
+		return Entity.rock;
+	}
+
+	@Override
 	public boolean isShip()
 	{
 		return false;

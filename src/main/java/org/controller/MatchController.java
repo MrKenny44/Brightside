@@ -78,6 +78,7 @@ public class MatchController {
             executeMove();
         } else
             targetIndex++;
+        System.out.println(targetIndex);
         return possibleTargets.size();
     }
 
@@ -146,5 +147,9 @@ public class MatchController {
             map.put(p.getPlayerID() , match.getBoard().findShip(p.getPlayerID()).e1());
         }
         return map;
+    }
+
+    public Match getMatch() {
+        return match;
     }
 }

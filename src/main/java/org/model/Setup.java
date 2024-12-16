@@ -29,16 +29,16 @@ public class Setup
         return this;
     }
 
-    public Setup withBoard(int boardWidth, int boardLength)
+    public Setup withBoard(int maxLane, int maxProgress)
     {
-        this.board = new Board(boardWidth, boardLength);
+        this.board = new Board(maxLane, maxProgress);
         return this;
     }
 
     public Setup withPlayers(int playerCount)
     {
-        if(playerCount < 0) {
-            playerCount = 4; // Illegal Argument = Default Value
+        if(playerCount < 0 || playerCount > board.maxLane) {
+            playerCount = board.maxLane - 2; // Illegal Argument = Default Value
         }
         List<Player> players = new ArrayList<>();
         for (int i = 0; i < playerCount; i++)
@@ -88,7 +88,7 @@ public class Setup
     }
 
     private Board getDefaultBoard() {
-        return new Board(12,4);
+        return new Board(4,12);
     }
 
 }

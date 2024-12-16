@@ -12,11 +12,17 @@ import org.model.Collision;
 
 public class Ship implements Entity
 {
+
 	final private int playerID;
 
 	public Ship(int playerID)
 	{
 		this.playerID = playerID;
+	}
+
+	@Override
+	public String identifier() {
+		return Entity.ship;
 	}
 
 	@Override

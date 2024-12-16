@@ -102,8 +102,9 @@ class MatchControllerTest {
     @DisplayName("choosing target after playing LayMines should execute move and restore GUI params to default")
     void choosing_two_targets_after_playing_lay_mines_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new LayMines());
-        matchController.setTarget(new Coordinate(0, 0)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
-        matchController.setTarget(new Coordinate(1, 1));
+        Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
+        matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress()+4)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
+        matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress()+4));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
         assertNull(matchController.getTargets(), "Targets should be null after move execution");
@@ -148,13 +149,14 @@ class MatchControllerTest {
     @DisplayName("Choosing the same coordinate for LayMines twice should remove it from targets")
     void choosing_the_same_Coordinate_for_laymines_twice_should_remove_it_from_targets() {
         matchController.chooseCard(new LayMines());
-        matchController.setTarget(new Coordinate(0, 0)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
+        Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
+        matchController.setTarget(new Coordinate(0, currentPlayerPosition.progress() + 4)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
         // Remove the first target
-        matchController.setTarget(new Coordinate(0, 0));
-        matchController.setTarget(new Coordinate(1, 1));
+        matchController.setTarget(new Coordinate(0, currentPlayerPosition.progress() + 4));
+        matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress() + 4));
 
-        assertEquals(1, matchController.getTargets().length, "Only one target should remain");
-        assertEquals(new Coordinate(1, 1), matchController.getTargets()[0], "Remaining target should be (1,1)");
+        assertEquals(new Coordinate(1, currentPlayerPosition.progress() + 4), matchController.getTargets()[0], "Remaining target should be (1,currentPlayerposition.progress() + 4)");
+        assertNull(matchController.getTargets()[1], "There should only be one target in targets array");
     }
 
 
