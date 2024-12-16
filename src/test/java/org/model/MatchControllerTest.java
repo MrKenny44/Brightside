@@ -107,7 +107,7 @@ class MatchControllerTest {
     void choosing_two_targets_after_playing_lay_mines_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new LayMines());
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress()+4)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
+        matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress()+4));
         matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress()+4));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");

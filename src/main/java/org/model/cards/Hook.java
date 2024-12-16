@@ -21,11 +21,12 @@ public class Hook  implements Card{
         possibleTargets.add(new Coordinate(playerPosition.lane() - 1, playerPosition.progress() + 3));//Left2
         possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress() + 2));//Right1
         possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress() + 3));//Right2
+        List<Coordinate> realPossibleTargets = new ArrayList<>();
         for (Coordinate c: possibleTargets) {
-            if (!(board.canHook(player.getPlayerID(), c).isValid())){
-                possibleTargets.remove(c);
+            if (board.canHook(player.getPlayerID(), c).isValid()){
+                realPossibleTargets.add(c);
             }
         }
-        return possibleTargets;
+        return realPossibleTargets;
     }
 }

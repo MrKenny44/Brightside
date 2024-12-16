@@ -27,7 +27,7 @@ public class Ram  implements Card{
         possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() - 1));//Down
         List<Coordinate> realPossibleTargets = new ArrayList<>();
         for (Coordinate c: possibleTargets) {
-            if (board.canManeuverShip(player.getPlayerID(), c).isValid()){
+            if (board.canRam(player.getPlayerID(), c).isValid()){
                 realPossibleTargets.add(c);
             }
         }
