@@ -4,8 +4,7 @@ import org.model.entities.*;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardTest
 {
@@ -282,6 +281,72 @@ public class BoardTest
 	rocks_will_not_spawn_in_progresses_behind_the_last_ship()
 	{
 		// TBD
+	}
+
+	@Test void
+	a_ship_shooting_in_a_direction_sets_back_the_first_other_ship_in_that_direction_and_moves_the_shooting_ship_in_the_opposite_direction()
+	{
+		var boardAfterShooting = new Board()
+				.placeEntity(new Coordinate(2,4), new Ship(0))
+				.placeEntity(new Coordinate(4,4), new Ship(1))
+				.shoot(0, Direction.RIGHT);
+
+		assertTrue(boardAfterShooting.at(new Coordinate(2,4)).isEmpty());
+		assertTrue(boardAfterShooting.at(new Coordinate(1,4)).get().isShip(0));
+		assertTrue(boardAfterShooting.at(new Coordinate(4,4)).isEmpty());
+		assertTrue(boardAfterShooting.at(new Coordinate(4,2)).get().isShip(1));
+	}
+
+	@Test void
+	a_ship_laying_mines_out_of_bounds_is_not_allowed()
+	{
+		var result = new Board(10,5)
+				.placeEntity(new Coordinate(3,8), new Ship(0))
+				.canLayMines(0, new Coordinate[]{new Coordinate(2,12), new Coordinate(4,12)});
+
+		assertEquals(MoveResult.OUT_OF_BOUNDS, result);
+	}
+
+	@Test void
+	a_ship_can_only_lay_mines_on_positions_that_are_four_units_of_progress_ahead()
+	{
+		var shipPosition = new Coordinate(3,3);
+		var correctTarget = new Coordinate(2,3+4);
+		var wrongTarget = new Coordinate(4,3+5);
+		var result = new Board(10,5)
+				.placeEntity(shipPosition, new Ship(0))
+				.canLayMines(0, new Coordinate[]{correctTarget, wrongTarget});
+
+		assertEquals(MoveResult.WRONG_ALIGNMENT, result);
+	}
+
+	@Test void
+	a_ship_cannot_lay_mines_on_two_equal_spaces_at_once()
+	{
+		var shipPosition = new Coordinate(3,3);
+		var correctTarget = new Coordinate(2,3+4);
+		var sameTarget = new Coordinate(2,3+4);
+
+		var result = new Board(10,5)
+				.placeEntity(shipPosition, new Ship(0))
+				.canLayMines(0, new Coordinate[]{correctTarget, sameTarget});
+
+		assertEquals(MoveResult.TARGETS_OVERLAP, result);
+	}
+	
+	@Test void
+	a_ship_can_lay_mines_on_two_distinct_positions_that_are_four_units_of_progress_ahead_and_in_bounds()
+	{
+		var shipPosition = new Coordinate(3,3);
+		var target1 = new Coordinate(2,3+4);
+		var target2 = new Coordinate(4,3+4);
+
+		var boardAfterLayingMines = new Board(10,5)
+				.placeEntity(shipPosition, new Ship(0))
+				.layMines(0, new Coordinate[]{target1, target2});
+
+		assertTrue(boardAfterLayingMines.at(target1).get().isMine());
+		assertTrue(boardAfterLayingMines.at(target2).get().isMine());
 	}
 
 }
