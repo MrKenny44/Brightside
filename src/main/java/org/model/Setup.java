@@ -57,6 +57,7 @@ public class Setup
         if(currentPlayer == null) {
             currentPlayer = players.getFirst();
         }
+        board = board.prepared(players.size());
         return new Match(cardSelection, players, board, currentPlayer);
     }
 

@@ -3,7 +3,7 @@ import org.model.moves.Move;
 import org.model.cards.*;
 import java.util.List;
 
-public class Match
+public class Match implements Cloneable
 {
 
 	private Player currentPlayer;
