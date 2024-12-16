@@ -3,6 +3,7 @@ package org.GUI.match;
 import org.controller.MatchController;
 import org.model.Coordinate;
 import org.model.entities.Entity;
+import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
 
@@ -22,7 +23,8 @@ public class FieldPanel extends JPanel {
     int lane;
     int progress;
 
-    String marker;
+
+    BufferedImage markerImage;
     MatchController controller;
 
 
@@ -31,8 +33,8 @@ public class FieldPanel extends JPanel {
         this.lane = lane;
         this.progress = progress;
         this.boardPanel = board;
-        this.marker = "standard";
         this.controller = controller;
+        this.markerImage = boardPanel.gallery.markerAtlas.get(0);
 
         updateField();
         //this.setBorder(BorderFactory.createLineBorder(Color.black));
@@ -47,13 +49,18 @@ public class FieldPanel extends JPanel {
             }
 
             @Override
-            public void mouseEntered(MouseEvent e) {
-                marker = "hover";
+            public void mouseEntered(MouseEvent e)
+            {
+                markerImage = boardPanel.gallery.markerAtlas.get(1);
+                repaint();
             }
 
+
             @Override
-            public void mouseExited(MouseEvent e) {
-                marker = "standard";
+            public void mouseExited(MouseEvent e)
+            {
+                markerImage = boardPanel.gallery.markerAtlas.get(0);
+                repaint();
             }
         });
     }
@@ -73,6 +80,10 @@ public class FieldPanel extends JPanel {
         else if (entity instanceof Rock){
             return boardPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
         }
+        else if (entity instanceof Mine){
+            return boardPanel.gallery.mineAtlas.get(0);
+        }
+
 
         return null;
     }
@@ -82,6 +93,8 @@ public class FieldPanel extends JPanel {
 
         g.drawImage(boardPanel.gallery.waveAtlas.get(boardPanel.currentWaveTile),
                 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+
+        g.drawImage(markerImage,0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 
         if (this.imgEntity != null){
             g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);

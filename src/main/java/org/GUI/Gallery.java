@@ -12,21 +12,29 @@ public class Gallery {
     public static final int wavesCount = 6;
     public static final int rockCount = 6;
     public static final int shipCount = 6;
+    public static final int markerCount = 2;
+    public static final int mineCount = 1;
 
     private static final String wavesPfad = "/waves/waves.png";
     private static final String rockPfad = "/rocks/Felsen_oben.png";
     private static final String shipPfad = "/ships/Schiffe.png";
     private static final String cardPfad = "/cards/cards.png";
+    private static final String markerPfad = "/marker/Fieldmarker_64x32.png";
+    private static final String minePfad = "/mine/Mine.png";
 
     public Map<Integer, BufferedImage> waveAtlas;
     public Map<Integer, BufferedImage> rockAtlas;
     public Map<Integer, BufferedImage> shipAtlas;
+    public Map<Integer, BufferedImage> markerAtlas;
+    public Map<Integer, BufferedImage> mineAtlas;
     public Map<String, BufferedImage> cards;
 
     public Gallery(){
         waveAtlas = loadFiles(wavesPfad, wavesCount);
         rockAtlas = loadFiles(rockPfad, rockCount);
         shipAtlas = loadFiles(shipPfad, shipCount);
+        markerAtlas = loadFiles(markerPfad, markerCount);
+        mineAtlas = loadFiles(minePfad, mineCount);
         cards = loadCards();
     }
 

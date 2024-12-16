@@ -12,10 +12,6 @@ public class CardsPanel extends JPanel
     List<Card> playerHand;
 
     MatchController controller;
-
-    boolean init = true;
-    int baseWidth;
-    int baseHeight;
     Gallery gallery;
 
     public CardsPanel(Gallery gallery, MatchController controller)
