@@ -6,4 +6,9 @@ public record Coordinate (int lane, int progress)
     {
         return direction.appliedTo(this);
     }
+
+    boolean isNeighborsWith(Coordinate other)
+    {
+        return Math.abs(this.lane() - other.lane()) <= 1 && Math.abs(this.progress() - other.progress()) <= 1;
+    }
 }

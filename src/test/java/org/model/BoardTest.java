@@ -313,7 +313,7 @@ public class BoardTest
 		var shipPosition = new Coordinate(3,3);
 		var correctTarget = new Coordinate(2,3+4);
 		var wrongTarget = new Coordinate(4,3+5);
-		var result = new Board(10,5)
+		var result = new Board(5,10)
 				.placeEntity(shipPosition, new Ship(0))
 				.canLayMines(0, new Coordinate[]{correctTarget, wrongTarget});
 
@@ -327,7 +327,7 @@ public class BoardTest
 		var correctTarget = new Coordinate(2,3+4);
 		var sameTarget = new Coordinate(2,3+4);
 
-		var result = new Board(10,5)
+		var result = new Board(5,10)
 				.placeEntity(shipPosition, new Ship(0))
 				.canLayMines(0, new Coordinate[]{correctTarget, sameTarget});
 
@@ -341,7 +341,7 @@ public class BoardTest
 		var target1 = new Coordinate(2,3+4);
 		var target2 = new Coordinate(4,3+4);
 
-		var boardAfterLayingMines = new Board(10,5)
+		var boardAfterLayingMines = new Board(5,10)
 				.placeEntity(shipPosition, new Ship(0))
 				.layMines(0, new Coordinate[]{target1, target2});
 
@@ -349,4 +349,67 @@ public class BoardTest
 		assertTrue(boardAfterLayingMines.at(target2).get().isMine());
 	}
 
+	@Test void
+	a_ship_cannot_maneuver_out_of_bounds()
+	{
+		var shipPosition = new Coordinate(4,6);
+		var hoppedShipPosition = new Coordinate(5,7);
+
+		var canManeuver = new Board(5,10)
+				.placeEntity(shipPosition, new Ship(0))
+				.placeEntity(hoppedShipPosition, new Ship(1))
+				.canManeuverShip(0, new Coordinate(6,8));
+
+		assertEquals(MoveResult.OUT_OF_BOUNDS, canManeuver);
+	}
+
+	@Test void
+	a_ship_cannot_maneuver_around_a_ship_that_is_not_adjacent()
+	{
+		var shipPosition = new Coordinate(4,3);
+		var hoppedShipPosition = new Coordinate(2,3);
+
+		var canManeuver = new Board(5,10)
+				.placeEntity(shipPosition, new Ship(0))
+				.placeEntity(hoppedShipPosition, new Ship(1))
+				.canManeuverShip(0, new Coordinate(1,3));
+
+		assertEquals(MoveResult.WRONG_ALIGNMENT, canManeuver);
+	}
+
+	@Test void
+	a_ship_can_maneuver_around_an_adjacent_ship()
+	{
+		var shipPosition = new Coordinate(4,3);
+		var hoppedShipPosition = shipPosition.plus(Direction.FORWARD_LEFT);
+		var targetPosition = hoppedShipPosition.plus(Direction.FORWARD_LEFT);
+
+		var boardAfterManeuver = new Board(5,10)
+				.placeEntity(shipPosition, new Ship(0))
+				.placeEntity(hoppedShipPosition, new Ship(1))
+				.maneuverShip(0, targetPosition);
+
+		assertTrue(boardAfterManeuver.at(shipPosition).isEmpty());
+		assertTrue(boardAfterManeuver.at(targetPosition).get().isShip(0));
+	}
+
+	@Test void
+	a_ship_ramming_an_adjacent_ship_results_in_both_ships_moving_away_from_each_other_by_1()
+	{
+		var rammingShipPosition = new Coordinate(3,3);
+		var rammingShipMovesTo = rammingShipPosition.plus(Direction.LEFT);
+		var rammedShipPosition = rammingShipPosition.plus(Direction.RIGHT);
+		var rammedShipMovesTo = rammedShipPosition.plus(Direction.RIGHT);
+
+		var boardAfterRam = new Board(5,10)
+				.placeEntity(rammingShipPosition, new Ship(0))
+				.placeEntity(rammedShipPosition, new Ship(1))
+				.ram(0, rammedShipPosition);
+
+		assertTrue(boardAfterRam.at(rammingShipPosition).isEmpty());
+		assertTrue(boardAfterRam.at(rammedShipPosition).isEmpty());
+
+		assertTrue(boardAfterRam.at(rammingShipMovesTo).get().isShip(0));
+		assertTrue(boardAfterRam.at(rammedShipMovesTo).get().isShip(1));
+	}
 }
