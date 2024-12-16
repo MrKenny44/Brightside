@@ -1,6 +1,7 @@
 package org.GUI.match;
 
 import org.controller.MatchController;
+import org.model.Coordinate;
 import org.tiles.TileSheet;
 
 import javax.swing.*;
@@ -33,6 +34,8 @@ public class BoardPanel extends JPanel {
     public BoardPanel(MatchController controller, int boardWidth, int boardHeight) {
 
         this.controller = controller;
+
+        System.out.println(controller.getBoard());
 
         this.boardwidth = boardWidth;
         this.boardheight = boardHeight;
@@ -72,9 +75,9 @@ public class BoardPanel extends JPanel {
 
     private List<FieldPanel> initFields() {
         List<FieldPanel> fields = new ArrayList<>();
-        for(int lane = 0; lane < boardheight; lane++) {
-            for(int progress = 0; progress < boardwidth; progress++) {
-                FieldPanel field = new FieldPanel(lane,progress,this, controller);
+        for(int lane = 1; lane <= boardheight; lane++) {
+            for(int progress = 1; progress <= boardwidth; progress++) {
+                FieldPanel field = new FieldPanel(lane,progress,this, controller.getBoard().get(new Coordinate(lane, progress)));
                 this.add(field);
                 fields.add(field);
             }

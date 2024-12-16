@@ -1,15 +1,21 @@
 package org.GUI.match;
 
 import org.controller.MatchController;
+import org.model.entities.Entity;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 public class FieldPanel extends JPanel {
 
-    private MatchController controller;
+    private BufferedImage imgEntity = null;
+    //private Entity entity = null;
 
     BoardPanel boardPanel;
 
@@ -19,9 +25,19 @@ public class FieldPanel extends JPanel {
     String marker;
 
 
-    public FieldPanel(int lane, int progress, BoardPanel board, MatchController controller) {
+    public FieldPanel(int lane, int progress, BoardPanel board, Entity entity) {
 
-        this.controller = controller;
+        if (entity != null) {
+            BufferedImage img;
+            try {
+                img = ImageIO.read(new File("src/main/resources/ships/Schiff_blau.png"));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            this.imgEntity = img;
+
+        }
+
 
         this.lane = lane;
         this.progress = progress;
@@ -49,12 +65,21 @@ public class FieldPanel extends JPanel {
             }
 
         });
+
     }
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
 
         g.drawImage(boardPanel.wavesAtlas.get(boardPanel.currentWaveTile), 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+
+        if (this.imgEntity != null){
+
+            g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+
+        }
+
+
         g.drawImage(boardPanel.markerAtlas.get(marker), 2,2,boardPanel.TILE_SIZE-4, boardPanel.TILE_SIZE-4, null);
 
     }
