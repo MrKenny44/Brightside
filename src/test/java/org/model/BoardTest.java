@@ -18,13 +18,20 @@ public class BoardTest
 	}
 
 	@Test void
-	preparing_a_board_for_play_puts_three_ships_on_the_second_through_fourth_field_on_the_lowest_progress_position()
+	preparing_a_board_for_play_puts_the_given_number_of_players_on_the_lowest_progress_position()
 	{
-		var board = new Board().prepared();
-		assertTrue(board.at(new Coordinate(2,1)).get().isShip());
-		assertTrue(board.at(new Coordinate(3,1)).get().isShip());
-		assertTrue(board.at(new Coordinate(4,1)).get().isShip());
-		assertTrue(board.at(new Coordinate(2,3)).isEmpty());
+		var boardWith3Ships = new Board().prepared(3);
+		assertTrue(boardWith3Ships.at(new Coordinate(2,1)).get().isShip());
+		assertTrue(boardWith3Ships.at(new Coordinate(3,1)).get().isShip());
+		assertTrue(boardWith3Ships.at(new Coordinate(4,1)).get().isShip());
+		assertTrue(boardWith3Ships.at(new Coordinate(2,3)).isEmpty());
+
+		var boardWith5Ships = new Board().prepared(5);
+		assertTrue(boardWith5Ships.at(new Coordinate(1,1)).get().isShip());
+		assertTrue(boardWith5Ships.at(new Coordinate(2,1)).get().isShip());
+		assertTrue(boardWith5Ships.at(new Coordinate(3,1)).get().isShip());
+		assertTrue(boardWith5Ships.at(new Coordinate(4,1)).get().isShip());
+		assertTrue(boardWith5Ships.at(new Coordinate(5,1)).get().isShip());
 	}
 
 	@Test void
