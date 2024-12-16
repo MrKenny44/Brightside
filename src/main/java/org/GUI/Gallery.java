@@ -21,6 +21,7 @@ public class Gallery {
     private static final String cardPfad = "/cards/cards.png";
     private static final String markerPfad = "/marker/Fieldmarker_64x32.png";
     private static final String minePfad = "/mine/Mine.png";
+    private static final String shipHighlightPfad = "/ships/Schiff_ausgewaehlt.png";
 
     public Map<Integer, BufferedImage> waveAtlas;
     public Map<Integer, BufferedImage> rockAtlas;
@@ -28,6 +29,7 @@ public class Gallery {
     public Map<Integer, BufferedImage> markerAtlas;
     public Map<Integer, BufferedImage> mineAtlas;
     public Map<String, BufferedImage> cards;
+    public BufferedImage shipHighlight;
 
     public Gallery(){
         waveAtlas = loadFiles(wavesPfad, wavesCount);
@@ -35,6 +37,7 @@ public class Gallery {
         shipAtlas = loadFiles(shipPfad, shipCount);
         markerAtlas = loadFiles(markerPfad, markerCount);
         mineAtlas = loadFiles(minePfad, mineCount);
+        shipHighlight = loadFile(shipHighlightPfad);
         cards = loadCards();
     }
 
@@ -62,4 +65,10 @@ public class Gallery {
         cards.put(Card.forwardTwo, cardSheet.getCard(8, 0));
         return cards;
     }
+
+    private BufferedImage loadFile(String path){
+        TileSheet ts = TileSheet.getTiles(path);
+        return ts.getTile(0,0);
+    }
+
 }

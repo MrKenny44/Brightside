@@ -26,6 +26,7 @@ public class FieldPanel extends JPanel {
 
     BufferedImage markerImage;
     MatchController controller;
+    boolean shipOfCurrentPlayer = false;
 
 
     public FieldPanel(MatchController controller, int lane, int progress, BoardPanel board) {
@@ -74,6 +75,7 @@ public class FieldPanel extends JPanel {
     private BufferedImage getEntityImg (Entity entity){
         if (entity instanceof Ship ship){
             int player = ship.playerID();
+            shipOfCurrentPlayer =(player == controller.getCurrentPlayer().getPlayerID());
             return boardPanel.gallery.shipAtlas.get(player);
 
         }
@@ -98,6 +100,10 @@ public class FieldPanel extends JPanel {
 
         if (this.imgEntity != null){
             g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+            if(shipOfCurrentPlayer)
+            {
+                g.drawImage(boardPanel.gallery.shipHighlight, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+            }
         }
         //g.drawImage(boardPanel.markerAtlas.get(marker), 2,2,boardPanel.TILE_SIZE-4, boardPanel.TILE_SIZE-4, null);
     }

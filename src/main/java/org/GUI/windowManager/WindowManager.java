@@ -117,5 +117,4 @@ public class WindowManager {
         this.maxLane = maxLane;
         this.maxProgress = maxProgress;
     }
-
 }
