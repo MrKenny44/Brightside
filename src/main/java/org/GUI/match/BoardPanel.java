@@ -1,5 +1,6 @@
 package org.GUI.match;
 
+import org.controller.MatchController;
 import org.tiles.TileSheet;
 
 import javax.swing.*;
@@ -14,6 +15,8 @@ import java.util.List;
 
 public class BoardPanel extends JPanel {
 
+    private MatchController controller;
+
     int boardwidth, boardheight;
     TileSheet waves;
     Map<Integer, BufferedImage> wavesAtlas;
@@ -27,7 +30,9 @@ public class BoardPanel extends JPanel {
 
     final int TILE_SIZE = 48;
 
-    public BoardPanel(int boardWidth, int boardHeight) {
+    public BoardPanel(MatchController controller, int boardWidth, int boardHeight) {
+
+        this.controller = controller;
 
         this.boardwidth = boardWidth;
         this.boardheight = boardHeight;
@@ -69,7 +74,7 @@ public class BoardPanel extends JPanel {
         List<FieldPanel> fields = new ArrayList<>();
         for(int lane = 0; lane < boardheight; lane++) {
             for(int progress = 0; progress < boardwidth; progress++) {
-                FieldPanel field = new FieldPanel(lane,progress,this);
+                FieldPanel field = new FieldPanel(lane,progress,this, controller);
                 this.add(field);
                 fields.add(field);
             }

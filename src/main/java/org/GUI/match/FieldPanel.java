@@ -1,11 +1,15 @@
 package org.GUI.match;
 
+import org.controller.MatchController;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 public class FieldPanel extends JPanel {
+
+    private MatchController controller;
 
     BoardPanel boardPanel;
 
@@ -15,7 +19,9 @@ public class FieldPanel extends JPanel {
     String marker;
 
 
-    public FieldPanel(int lane, int progress, BoardPanel board) {
+    public FieldPanel(int lane, int progress, BoardPanel board, MatchController controller) {
+
+        this.controller = controller;
 
         this.lane = lane;
         this.progress = progress;

@@ -107,6 +107,16 @@ public class WindowManager {
        menueFrame.setRunningGame();
     }
 
+    public Integer getPlayerAmount(){
+        return playerAmount;
+    }
+    public Integer getMaxLane(){
+        return maxLane;
+    }
+    public Integer getMaxProgress(){
+        return maxProgress;
+    }
+
     public void gameSettings(Integer playerAmount, Integer maxLane, Integer maxProgress){
         this.playerAmount = playerAmount;
         this.maxLane = maxLane;
