@@ -12,6 +12,13 @@ public class Memento {
         matchState = fileServe.serialize(match);
     }
 
-
-
+    public Match restoreState() {
+        if(matchState == null) {
+            return null;
+        }
+        FileServe fileServe = new FileServe();
+        Match match = fileServe.deserialize(matchState);
+        matchState = null;
+        return match;
+    }
 }

@@ -24,12 +24,13 @@ public class Ram  implements Card{
         possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress()));//Right
         possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress() - 1));//RightDown
         possibleTargets.add(new Coordinate(playerPosition.lane() - 1, playerPosition.progress() - 1));//LeftDown
-        possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1));//Down
+        possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() - 1));//Down
+        List<Coordinate> realPossibleTargets = new ArrayList<>();
         for (Coordinate c: possibleTargets) {
-            if (!(board.canSteerShip(player.getPlayerID(), c).isValid())){
-                possibleTargets.remove(c);
+            if (board.canManeuverShip(player.getPlayerID(), c).isValid()){
+                realPossibleTargets.add(c);
             }
         }
-        return possibleTargets;
+        return realPossibleTargets;
     }
 }

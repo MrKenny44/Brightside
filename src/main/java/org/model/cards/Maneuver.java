@@ -16,10 +16,22 @@ public class Maneuver  implements Card{
 
     @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+
         List<Coordinate> possibleTargets = new ArrayList<>();
-        Coordinate possible = new Coordinate(playerPosition.lane(), playerPosition.progress() + 2);
-        if(board.canManeuverShip(player.getPlayerID(),possible).isValid())
-            possibleTargets.add(possible);
-        return possibleTargets;
+        possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 2));//Up
+        possibleTargets.add(new Coordinate(playerPosition.lane() + 2, playerPosition.progress() + 2));//RightUp
+        possibleTargets.add(new Coordinate(playerPosition.lane() - 2, playerPosition.progress() + 2));//LeftUp
+        possibleTargets.add(new Coordinate(playerPosition.lane() - 2, playerPosition.progress()));//Left
+        possibleTargets.add(new Coordinate(playerPosition.lane() + 2, playerPosition.progress()));//Right
+        possibleTargets.add(new Coordinate(playerPosition.lane() + 2, playerPosition.progress() - 2));//RightDown
+        possibleTargets.add(new Coordinate(playerPosition.lane() - 2, playerPosition.progress() - 2));//LeftDown
+        possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() - 2));//Down
+        List<Coordinate> realPossibleTargets = new ArrayList<>();
+        for (Coordinate c: possibleTargets) {
+            if (board.canManeuverShip(player.getPlayerID(), c).isValid()){
+                realPossibleTargets.add(c);
+            }
+        }
+        return realPossibleTargets;
     }
 }
