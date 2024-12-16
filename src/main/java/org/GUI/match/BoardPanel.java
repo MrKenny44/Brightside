@@ -14,28 +14,28 @@ import java.util.List;
 public class BoardPanel extends JPanel {
     public int currentWaveTile;
     public int currentRockTile;
-    public Gallery gallery;
 
     private final MatchController controller;
 
     int boardWidth, boardHeight;
     List<FieldPanel> fields;
     Timer tileChangeTimer;
+    Gallery gallery;
 
     final int TILE_SIZE = 48;
 
 
-    public BoardPanel(MatchController controller, int boardWidth, int boardHeight) {
+    public BoardPanel(MatchController controller, Gallery gallery, int boardWidth, int boardHeight) {
 
         this.controller = controller;
         this.boardWidth = boardWidth;
         this.boardHeight = boardHeight;
+        this.gallery = gallery;
 
         this.setLayout(new GridLayout(boardHeight, boardWidth));
         this.setBorder(new LineBorder(Color.WHITE));
         this.setOpaque(false);
 
-        gallery = new Gallery();
 
         fields = initFields();
 

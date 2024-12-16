@@ -70,7 +70,7 @@ public class SetupTest {
     @DisplayName("When negative playercount value is given, players list should be default")
     public void given_negative_playercount_should_create_default_playerlist(){
         setup.withPlayers(-1).build();
-        assertEquals(4 , setup.players.size(), "Players list should contain 4 players");
+        assertEquals(setup.board.maxLane - 2 , setup.players.size(), "Players list should contain 4 players");
     }
 
     @Test

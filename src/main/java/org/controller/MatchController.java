@@ -48,14 +48,14 @@ public class MatchController {
                 targets = new Coordinate[2];
                 return targets.length; //Returns the amount of target coordinates needed for the given card
             }
-            case Card.ram, Card.steer, Card.hook -> {
+            case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
                 targets = new Coordinate[1];
                 return targets.length;
             }
             default -> {
                 targets = new Coordinate[0];
                 executeMove();
-                return targets.length;
+                return 0;
             }
         }
     }
@@ -151,5 +151,9 @@ public class MatchController {
 
     public Match getMatch() {
         return match;
+    }
+
+    public List<Coordinate> getPossibleTargets() {
+        return possibleTargets;
     }
 }
