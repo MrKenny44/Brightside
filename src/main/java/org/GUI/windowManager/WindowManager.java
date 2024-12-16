@@ -1,6 +1,6 @@
 package org.GUI.windowManager;
 
-import org.GUI.Manuel.Manuel;
+import org.GUI.Manual.Manual;
 import org.GUI.match.MatchFrame;
 import org.GUI.match.saveSlots.SaveSlotsDialog;
 import org.GUI.setup.MenueFrame;
@@ -10,6 +10,7 @@ import java.awt.*;
 
 
 
+//TODO: Start-> Infos mithilfe Setup -> Match -> MatchController
 public class WindowManager {
 
     MenueFrame menueFrame = null;
@@ -34,7 +35,6 @@ public class WindowManager {
         this.menueFrame = menueFrame;
         menueFrame.setSize(800,500);
         menueFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-
         showMenue();
 
     }
@@ -75,8 +75,8 @@ public class WindowManager {
 
     public void showManuel()
     {
-        Manuel manuel = new Manuel();
-        manuel.setVisible(true);
+        Manual manual = new Manual();
+        manual.setVisible(true);
     }
 
     public void showMatch(){

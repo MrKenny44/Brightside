@@ -10,7 +10,7 @@ public class ForwardOne  implements Card{
 
     @Override
     public String identifier() {
-        return "ForwardOne";
+        return Card.forwardOne;
     }
 
     @Override

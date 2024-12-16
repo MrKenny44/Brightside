@@ -19,15 +19,22 @@ public class SetupTest {
     @BeforeEach
     public void setUp() {
         setup = new Setup();
+        cards = new ArrayList<>();
+        cards.add(new BroadsideLeft());
+        cards.add(new Ram());
+        cards.add(new ForwardOne());
+        cards.add(new Maneuver());
+        cards.add(new Hook());
+
     }
 
 
     @Test
-    @DisplayName("withBoard should return correct Board size")
+    @DisplayName("withBoard should return Board size")
     public void withBoard_should_return_correct_board_size(){
-        //Unsauberer Test, muss ggf. angepasst werden wenn Board.java sich ändert
-        assertEquals(4, setup.board.width, "Board width should be 4");
-        assertEquals(12, setup.board.length, "Board length should be 12");
+        setup.withBoard(5,8);
+        assertEquals(5, setup.board.width(), "Board width should be 5");
+        assertEquals(8, setup.board.length(), "Board length should be 8");
     }
 
     @Test
@@ -42,6 +49,21 @@ public class SetupTest {
     public void withPlayers_should_return_correct_player_amount (){
         setup.withPlayers(10).build();
         assertEquals(setup.players.size(),10, "withPlayers should return 10 players");
+    }
+
+    @Test
+    @DisplayName("withCards should return correct card set")
+    public void withCards_should_return_correct_card_set(){
+        setup.withCards(cards);
+        assertEquals(5, setup.players.get(0).getLoadout().getDiscardPile().size()
+                + setup.players.get(0).getLoadout().getHand().size()
+                + setup.players.get(0).getLoadout().getDrawPile().size(), "Loadout should contain 5 cards total");
+        assertEquals(Card.broadsideLeft, cards.get(0).identifier(), "first card in cardSelection should be " + Card.broadsideLeft);
+        assertEquals(Card.ram, cards.get(1).identifier(), "secont card in cardSelection should be " + Card.ram);
+        assertEquals(Card.forwardOne, cards.get(2).identifier(), "third card in cardSelection should be " + Card.forwardOne);
+        assertEquals(Card.maneuver, cards.get(3).identifier(), "fourth card in cardSelection should be " + Card.maneuver);
+        assertEquals(Card.hook, cards.get(4).identifier(), "fifth card in cardSelection should be " + Card.hook);
+
     }
 
     @Test

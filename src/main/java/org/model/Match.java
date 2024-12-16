@@ -1,8 +1,6 @@
 package org.model;
-import org.model.entities.Entity;
 import org.model.moves.Move;
 import org.model.cards.*;
-import java.util.HashMap;
 import java.util.List;
 
 public class Match
@@ -15,12 +13,12 @@ public class Match
 	private int numberTurns;
 	private int numberRounds;
 
-	public Match(Setup setup)
+	public Match(List<Card> cardSelection, List<Player> players, Board board, Player currentPlayer)
 	{
-		this.cardSelection = setup.cardSelection;
-		this.players = setup.players;
-		this.board = setup.board;
-		this.currentPlayer = setup.currentPlayer;
+		this.cardSelection = cardSelection;
+		this.players = players;
+		this.board = board;
+		this.currentPlayer = currentPlayer;
 		numberTurns = 0;
 		numberRounds = 1;
 	}
@@ -31,23 +29,22 @@ public class Match
 		return board;
 	}
 
-	public Board endTurn()
+	public void endTurn()
 	{
-		currentPlayer = players.get((currentPlayer.getPlayerID()+ 1) % players.size());
+		currentPlayer = players.get((numberTurns + 1) % players.size());
 		currentPlayer.getLoadout().drawCards(2);
 		numberTurns++;
-		if(numberTurns == players.size()) {
+		if(numberTurns == players.size())
+		{
 			numberTurns = 0;
-			return endRound();
+			endRound();
 		}
-		return board;
 	}
 
-	private Board endRound()
+	private void endRound()
 	{
 		board = board.driftMines();
 		numberRounds++;
-		return board;
 	}
 
 
@@ -74,4 +71,34 @@ public class Match
 	public List<Player> getPlayers() {
 		return players;
 	}
+
+	public void setCurrentPlayer(Player currentPlayer) {
+		this.currentPlayer = currentPlayer;
+	}
+
+	public void setBoard(Board board) {
+		this.board = board;
+	}
+
+	public void setPlayers(List<Player> players) {
+		this.players = players;
+	}
+
+	public List<Card> getCardSelection() {
+		return cardSelection;
+	}
+
+	public void setCardSelection(List<Card> cardSelection) {
+		this.cardSelection = cardSelection;
+	}
+
+	public void setNumberTurns(int numberTurns) {
+		this.numberTurns = numberTurns;
+	}
+
+	public void setNumberRounds(int numberRounds) {
+		this.numberRounds = numberRounds;
+	}
+
 }
+

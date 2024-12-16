@@ -11,7 +11,7 @@ public class Maneuver  implements Card{
 
     @Override
     public String identifier() {
-        return "Maneuver";
+        return Card.maneuver;
     }
 
     @Override

@@ -11,7 +11,7 @@ public class Ram  implements Card{
 
     @Override
     public String identifier() {
-        return "Ram";
+        return Card.ram;
     }
 
     @Override

@@ -12,7 +12,7 @@ public class BroadsideLeft implements Card{
 
     @Override
     public String identifier() {
-        return "BroadsideLeft";
+        return Card.broadsideLeft;
     }
 
     @Override

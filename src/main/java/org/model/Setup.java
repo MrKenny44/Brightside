@@ -14,14 +14,10 @@ public class Setup
 
     public Setup withCards(List<Card> cards)
     {
-        if(players.isEmpty())
-        {
-            this.cardSelection = cards;
-            return this;
-        }
+        this.cardSelection = cards;
         for (Player player : players)
         {
-            Loadout loadout = new Loadout(cardSelection);
+            Loadout loadout = new Loadout(cards);
             player.setLoadout(loadout);
         }
         return this;
@@ -61,7 +57,7 @@ public class Setup
         if(currentPlayer == null) {
             currentPlayer = players.getFirst();
         }
-        return new Match(this);
+        return new Match(cardSelection, players, board, currentPlayer);
     }
 
     private List<Card> getDefaultDeck() {
@@ -93,6 +89,5 @@ public class Setup
     private Board getDefaultBoard() {
         return new Board(12,4);
     }
-    
 
 }

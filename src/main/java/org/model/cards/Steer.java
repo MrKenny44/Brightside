@@ -11,7 +11,7 @@ public class Steer  implements Card {
 
     @Override
     public String identifier() {
-        return "Steer";
+        return Card.steer;
     }
 
     @Override

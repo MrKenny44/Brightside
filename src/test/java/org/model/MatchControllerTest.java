@@ -4,9 +4,7 @@ import org.controller.MatchController;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.model.cards.ForwardOne;
-import org.model.cards.LayMines;
-import org.model.cards.Ram;
+import org.model.cards.*;
 import org.util.T2;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,17 +18,20 @@ class MatchControllerTest {
         matchController = new MatchController(new Setup().build());
     }
 
+    //TODO: Choose cards test
+    //TODO: current player schiff finden und daraus targets berechnen
+
     @Test
-    @DisplayName("Test initial state of MatchController")
-    void testInitialState() {
+    @DisplayName("Variables should be null on setup")
+    void variables_should_be_null_on_setup() {
         assertNull(matchController.getLockedCard(), "LockedCard should initially be null");
         assertNull(matchController.getTargets(), "Targets should initially be null");
         assertEquals(0, matchController.getTargetIndex(), "TargetIndex should initially be 0");
     }
 
     @Test
-    @DisplayName("Choose a card and check required target count")
-    void testChooseCard() {
+    @DisplayName("Target coordinate amount should be based on selected card")
+    void target_coordinate_amount_should_be_based_on_selected_card() {
         int targetCount = matchController.chooseCard(new LayMines());
         assertEquals(2, targetCount, "LAY_MINES should require 2 target coordinates");
         assertEquals(new LayMines(), matchController.getLockedCard(), "LockedCard should be set to LAY_MINES");
@@ -45,10 +46,63 @@ class MatchControllerTest {
     }
 
     @Test
-    @DisplayName("Set target coordinates and execute move")
-    void testSetTarget() {
+    @DisplayName("choosing target after playing BroadsideLeft should execute move and restore GUI params to default")
+    void choosing_target_after_playing_broadside_left_should_execute_move_and_restore_gui_params_to_default() {
+        matchController.chooseCard(new BroadsideLeft());
+        matchController.setTarget(new Coordinate(2, 2)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
+
+        assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
+        assertNull(matchController.getTargets(), "Targets should be null after move execution");
+        assertEquals(0, matchController.getTargetIndex(), "TargetIndex should be reset to 0 after move execution");
+    }
+
+    @Test
+    @DisplayName("choosing target after playing BroadsideRight should execute move and restore GUI params to default")
+    void choosing_target_after_playing_broadside_right_should_execute_move_and_restore_gui_params_to_default() {
+        matchController.chooseCard(new BroadsideRight());
+        matchController.setTarget(new Coordinate(2, 2)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
+
+        assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
+        assertNull(matchController.getTargets(), "Targets should be null after move execution");
+        assertEquals(0, matchController.getTargetIndex(), "TargetIndex should be reset to 0 after move execution");
+    }
+
+    @Test
+    @DisplayName("choosing target after playing ForwardOne should execute move and restore GUI params to default")
+    void playing_forward_one_should_execute_move_and_restore_gui_params_to_default() {
+        matchController.chooseCard(new ForwardOne());
+
+        assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
+        assertNull(matchController.getTargets(), "Targets should be null after move execution");
+        assertEquals(0, matchController.getTargetIndex(), "TargetIndex should be reset to 0 after move execution");
+    }
+
+    @Test
+    @DisplayName("choosing target after playing ForwardTwo should execute move and restore GUI params to default")
+    void playing_forward_two_should_execute_move_and_restore_gui_params_to_default() {
+        matchController.chooseCard(new ForwardTwo());
+
+        assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
+        assertNull(matchController.getTargets(), "Targets should be null after move execution");
+        assertEquals(0, matchController.getTargetIndex(), "TargetIndex should be reset to 0 after move execution");
+    }
+
+    @Test
+    @DisplayName("choosing target after playing Hook should execute move and restore GUI params to default")
+    void choosing_target_after_playing_hook_should_execute_move_and_restore_gui_params_to_default() {
+        matchController.chooseCard(new Hook());
+        matchController.setTarget(new Coordinate(2, 2)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
+
+        assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
+        assertNull(matchController.getTargets(), "Targets should be null after move execution");
+        assertEquals(0, matchController.getTargetIndex(), "TargetIndex should be reset to 0 after move execution");
+    }
+
+    @Test
+    @DisplayName("choosing target after playing LayMines should execute move and restore GUI params to default")
+    void choosing_two_targets_after_playing_lay_mines_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new LayMines());
-        matchController.setTarget(new Coordinate(0, 0));
+        matchController.setTarget(new Coordinate(0, 0)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
         matchController.setTarget(new Coordinate(1, 1));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
@@ -57,26 +111,51 @@ class MatchControllerTest {
     }
 
     @Test
-    @DisplayName("Remove a target coordinate")
-    void testRemoveTarget() {
-        matchController.chooseCard(new LayMines());
-        matchController.setTarget(new Coordinate(0, 0));
-        matchController.setTarget(new Coordinate(1, 1));
+    @DisplayName("choosing target after playing Maneuver should execute move and restore GUI params to default")
+    void choosing_target_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default() {
+        matchController.chooseCard(new Maneuver());
+        matchController.setTarget(new Coordinate(2, 2)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
 
+        assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
+        assertNull(matchController.getTargets(), "Targets should be null after move execution");
+        assertEquals(0, matchController.getTargetIndex(), "TargetIndex should be reset to 0 after move execution");
+    }
+
+    @Test
+    @DisplayName("choosing target after playing Ram should execute move and restore GUI params to default")
+    void choosing_target_after_playing_ram_should_execute_move_and_restore_gui_params_to_default() {
+        matchController.chooseCard(new Ram());
+        matchController.setTarget(new Coordinate(2, 2)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
+
+        assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
+        assertNull(matchController.getTargets(), "Targets should be null after move execution");
+        assertEquals(0, matchController.getTargetIndex(), "TargetIndex should be reset to 0 after move execution");
+    }
+
+    @Test
+    @DisplayName("choosing target after playing Steer should execute move and restore GUI params to default")
+    void choosing_target_after_playing_steer_should_execute_move_and_restore_gui_params_to_default() {
+        matchController.chooseCard(new Steer());
+        matchController.setTarget(new Coordinate(2, 2)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
+
+        assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
+        assertNull(matchController.getTargets(), "Targets should be null after move execution");
+        assertEquals(0, matchController.getTargetIndex(), "TargetIndex should be reset to 0 after move execution");
+    }
+
+
+    @Test
+    @DisplayName("Choosing the same coordinate for LayMines twice should remove it from targets")
+    void choosing_the_same_Coordinate_for_laymines_twice_should_remove_it_from_targets() {
+        matchController.chooseCard(new LayMines());
+        matchController.setTarget(new Coordinate(0, 0)); //TODO: Koordinaten anpassen wenn Board Schiffe hat
         // Remove the first target
         matchController.setTarget(new Coordinate(0, 0));
+        matchController.setTarget(new Coordinate(1, 1));
 
         assertEquals(1, matchController.getTargets().length, "Only one target should remain");
         assertEquals(new Coordinate(1, 1), matchController.getTargets()[0], "Remaining target should be (1,1)");
     }
 
-    @Test
-    @DisplayName("Execute move with correct parameters")
-    void testExecuteMove() {
-        matchController.chooseCard(new Ram());
-        matchController.setTarget(new Coordinate(2, 2));
-        Board result = matchController.executeMove();
 
-        assertNotNull(result, "Board should not be null");
-    }
 }

@@ -11,31 +11,31 @@ public class MoveFactory {
         }
 
         switch(card.identifier()) {
-            case "Hook" -> {
+            case Card.hook -> {
                 return createHookMove(targets[0]);
             }
-            case "ForwardOne" -> {
+            case Card.forwardOne -> {
                 return  createForwardMove(1);
             }
-            case "ForwardTwo" -> {
+            case Card.forwardTwo -> {
                 return createForwardMove(2);
             }
-            case "Ram" -> {
+            case Card.ram -> {
                 return createRamMove(targets[0]);
             }
-            case "Maneuver" -> {
+            case Card.maneuver -> {
                 return createManeuverMove(targets[0]);
             }
-            case "Steer" -> {
+            case Card.steer -> {
                 return createSteerMove(targets[0]);
             }
-            case "BroadsideRight" -> {
+            case Card.broadsideRight -> {
                 return createBroadsideMove(Direction.RIGHT);
             }
-            case "BroadsideLeft" -> {
+            case Card.broadsideLeft -> {
                 return createBroadsideMove(Direction.LEFT);
             }
-            case "LayMines"-> {
+            case Card.layMines-> {
                 return createLayMinesMove(targets);
             }
             default -> throw new RuntimeException("Unknown Card.");

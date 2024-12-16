@@ -11,7 +11,7 @@ public class Hook  implements Card{
 
     @Override
     public String identifier() {
-        return "Hook";
+        return Card.hook;
     }
 
     @Override
