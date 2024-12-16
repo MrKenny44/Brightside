@@ -21,6 +21,7 @@ public class MatchController {
     Coordinate[] targets = null;
     int targetIndex = 0;
     List<Coordinate> possibleTargets;
+    int requiredFields;
 
     public MatchController(Match match) {
         this.match = match;
@@ -35,29 +36,30 @@ public class MatchController {
         return match.executeMove(moveFactory.makeMove(locked, t));
     }
 
-    public int chooseCard(Card chosenCard) {
+    public void chooseCard(Card chosenCard) {
         this.lockedCard = chosenCard;
         possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
 
         if (possibleTargets.isEmpty()) {
-            return -1; //Fehler: "Kein possible Target"
+            requiredFields = -1; //Fehler: "Kein possible Target"
         }
 
         switch (chosenCard.identifier()) {
             case Card.layMines -> {
                 targets = new Coordinate[2];
-                return targets.length; //Returns the amount of target coordinates needed for the given card
+                requiredFields = targets.length; //Returns the amount of target coordinates needed for the given card
             }
             case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
                 targets = new Coordinate[1];
-                return targets.length;
+                requiredFields = targets.length;
             }
             default -> {
                 targets = new Coordinate[0];
                 executeMove();
-                return 0;
+                requiredFields = 0;
             }
         }
+
     }
 
     public int setTarget(Coordinate target) {
@@ -109,6 +111,7 @@ public class MatchController {
         lockedCard = null;
         targets = null;
         targetIndex = 0;
+        requiredFields = -1;
         possibleTargets = new ArrayList<>();
     }
 
@@ -156,4 +159,9 @@ public class MatchController {
     public List<Coordinate> getPossibleTargets() {
         return possibleTargets;
     }
+
+    public int getRequiredFields() {
+        return requiredFields;
+    }
 }
+
