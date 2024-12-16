@@ -2,6 +2,9 @@ package org.GUI.match;
 
 import org.controller.MatchController;
 import org.model.entities.Entity;
+import org.model.entities.Mine;
+import org.model.entities.Rock;
+import org.model.entities.Ship;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -28,16 +31,8 @@ public class FieldPanel extends JPanel {
     public FieldPanel(int lane, int progress, BoardPanel board, Entity entity) {
 
         if (entity != null) {
-            BufferedImage img;
-            try {
-                img = ImageIO.read(new File("src/main/resources/ships/Schiff_blau.png"));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-            this.imgEntity = img;
-
+            this.imgEntity = getEntityImg(entity);
         }
-
 
         this.lane = lane;
         this.progress = progress;
@@ -68,6 +63,26 @@ public class FieldPanel extends JPanel {
 
     }
 
+    private BufferedImage getEntityImg (Entity entity){
+        BufferedImage img;
+
+        String resPath = "";
+        if (entity instanceof Ship){
+            resPath = "ships/Schiff_blau.png";
+        }
+        else if (entity instanceof Rock){
+            resPath = "rocks/Felsen_oben_1.png";
+        }
+
+        try {
+            img = ImageIO.read(new File("src/main/resources/" + resPath));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        return img;
+    }
+
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
 
@@ -78,7 +93,6 @@ public class FieldPanel extends JPanel {
             g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 
         }
-
 
         g.drawImage(boardPanel.markerAtlas.get(marker), 2,2,boardPanel.TILE_SIZE-4, boardPanel.TILE_SIZE-4, null);
 
