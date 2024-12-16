@@ -51,7 +51,8 @@ public enum Direction
 		{
 			FORWARD,
 			FORWARD_RIGHT,
-			RIGHT, BACKWARD_RIGHT,
+			RIGHT,
+			BACKWARD_RIGHT,
 			BACKWARD,
 			BACKWARD_LEFT,
 			LEFT,

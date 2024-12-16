@@ -272,7 +272,9 @@ public class Board implements MoveResolver
 		if(alignedDirection.isEmpty())
 			{ return MoveResult.WRONG_ALIGNMENT; }
 
-		if(shipAt(origin.plus(alignedDirection.get())).isEmpty())
+		var hoppedPosition = origin.plus(alignedDirection.get());
+
+		if(!at(hoppedPosition).get().canBeManeuveredAround())
 			{ return MoveResult.WRONG_VICTIM; }
 
 		return MoveResult.VALID;
@@ -333,12 +335,37 @@ public class Board implements MoveResolver
 	{
 		if(!positionIsInBounds(target))
 			{ return MoveResult.OUT_OF_BOUNDS; }
-		throw new RuntimeException("Under construction.");
+
+		var origin = findShip(id).e1();
+		var targetLaneIsNextToOriginLane
+				= origin.lane() + 1 == target.lane()
+				|| origin.lane() - 1 == target.lane();
+		var targetProgressIsThreeOrFourAhead
+				= origin.progress() + 3 == target.progress()
+				|| origin.progress() + 4 == target.progress();
+
+		if(!(targetLaneIsNextToOriginLane && targetProgressIsThreeOrFourAhead))
+			{ return MoveResult.WRONG_ALIGNMENT; }
+
+		if(shipAt(target).isEmpty())
+			{ return MoveResult.WRONG_VICTIM; }
+
+		return MoveResult.VALID;
+
 	}
 
 	public Board hook(int id, Coordinate target)
 	{
-		throw new RuntimeException("Under construction.");
+		if(canHook(id, target).isValid())
+		{
+			var targetID = shipAt(target).get().playerID();
+			var ownMovement = new Direction[]{Direction.FORWARD, Direction.FORWARD};
+			var victimMovement = Direction.BACKWARD;
+			moveShip(id, ownMovement);
+			moveShip(targetID, victimMovement);
+		}
+
+		return this;
 	}
 
 	private boolean isValidPositionForShip(Coordinate target)

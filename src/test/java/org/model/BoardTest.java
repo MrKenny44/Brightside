@@ -412,4 +412,24 @@ public class BoardTest
 		assertTrue(boardAfterRam.at(rammingShipMovesTo).get().isShip(0));
 		assertTrue(boardAfterRam.at(rammedShipMovesTo).get().isShip(1));
 	}
+
+	@Test void
+	a_ship_hooking_another_ship_is_moved_forward_by_two_units_of_progress_while_the_victim_is_moved_back_by_one_unit_of_progress()
+	{
+		var attackerPosition = new Coordinate(2,2);
+		var victimPosition = new Coordinate(3,6);
+		var attackerGoesTo = attackerPosition.plus(Direction.FORWARD).plus(Direction.FORWARD);
+		var victimGoesTo = victimPosition.plus(Direction.BACKWARD);
+
+		var boardAfterHook = new Board(5,10)
+				.placeEntity(attackerPosition, new Ship(0))
+				.placeEntity(victimPosition, new Ship(1))
+				.hook(0, victimPosition);
+
+		assertTrue(boardAfterHook.at(attackerPosition).isEmpty());
+		assertTrue(boardAfterHook.at(victimPosition).isEmpty());
+		assertTrue(boardAfterHook.at(attackerGoesTo).get().isShip(0));
+		assertTrue(boardAfterHook.at(victimGoesTo).get().isShip(1));
+	}
+
 }
