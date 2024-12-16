@@ -341,8 +341,8 @@ public class Board implements MoveResolver
 				= origin.lane() + 1 == target.lane()
 				|| origin.lane() - 1 == target.lane();
 		var targetProgressIsThreeOrFourAhead
-				= origin.progress() + 3 == target.progress()
-				|| origin.progress() + 4 == target.progress();
+				= origin.progress() + 2 == target.progress()
+				|| origin.progress() + 3 == target.progress();
 
 		if(!(targetLaneIsNextToOriginLane && targetProgressIsThreeOrFourAhead))
 			{ return MoveResult.WRONG_ALIGNMENT; }
