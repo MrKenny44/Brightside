@@ -32,9 +32,9 @@ public class SetupTest {
     @Test
     @DisplayName("withBoard should return Board size")
     public void withBoard_should_return_correct_board_size(){
-        setup.withBoard(8,5);
-        assertEquals(5, setup.board.width(), "Board width should be 5");
-        assertEquals(8, setup.board.length(), "Board length should be 8");
+        setup.withBoard(5,8);
+        assertEquals(8, setup.board.maxProgress, "Board width should be 8");
+        assertEquals(5, setup.board.maxLane, "Board length should be 5");
     }
 
     @Test

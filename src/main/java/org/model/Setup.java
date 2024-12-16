@@ -31,14 +31,14 @@ public class Setup
 
     public Setup withBoard(int boardLength, int boardWidth)
     {
-        this.board = new Board(boardLength, boardWidth);
+        this.board = new Board(boardWidth, boardLength);
         return this;
     }
 
     public Setup withPlayers(int playerCount)
     {
-        if(playerCount < 0) {
-            playerCount = 4; // Illegal Argument = Default Value
+        if(playerCount < 0 || playerCount > board.maxLane) {
+            playerCount = board.maxLane - 2; // Illegal Argument = Default Value
         }
         List<Player> players = new ArrayList<>();
         for (int i = 0; i < playerCount; i++)
@@ -88,7 +88,7 @@ public class Setup
     }
 
     private Board getDefaultBoard() {
-        return new Board(12,4);
+        return new Board(4,12);
     }
 
 }
