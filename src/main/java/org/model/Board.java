@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 import java.util.random.RandomGenerator;
 import java.util.Random;
 
-public class Board
+public class Board implements MoveResolver
 {
 
 	final int length;
