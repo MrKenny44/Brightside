@@ -13,12 +13,12 @@ public class Match
 	private int numberTurns;
 	private int numberRounds;
 
-	public Match(List<Card> cardSelection, List<Player> players, Board board, Player currentPlayer)
+	public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{
 		this.cardSelection = cardSelection;
 		this.players = players;
 		this.board = board;
-		this.currentPlayer = currentPlayer;
+		this.currentPlayer = startingPlayer;
 		numberTurns = 0;
 		numberRounds = 1;
 	}
