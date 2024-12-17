@@ -4,16 +4,22 @@
     "loadout": {
       "drawPile": [
         {
-          "card": "ram"
-        },
-        {
           "card": "steer"
         },
         {
           "card": "forwardOne"
         },
         {
+          "card": "maneuver"
+        },
+        {
+          "card": "layMines"
+        },
+        {
           "card": "forwardTwo"
+        },
+        {
+          "card": "steer"
         },
         {
           "card": "hook"
@@ -22,24 +28,18 @@
           "card": "steer"
         },
         {
-          "card": "broadsideRight"
-        },
-        {
-          "card": "forwardTwo"
-        },
-        {
-          "card": "maneuver"
+          "card": "ram"
         }
       ],
       "hand": [
         {
+          "card": "broadsideRight"
+        },
+        {
           "card": "broadsideLeft"
         },
         {
-          "card": "layMines"
-        },
-        {
-          "card": "steer"
+          "card": "forwardTwo"
         }
       ],
       "discardPile": []
@@ -97,16 +97,22 @@
       "loadout": {
         "drawPile": [
           {
-            "card": "ram"
-          },
-          {
             "card": "steer"
           },
           {
             "card": "forwardOne"
           },
           {
+            "card": "maneuver"
+          },
+          {
+            "card": "layMines"
+          },
+          {
             "card": "forwardTwo"
+          },
+          {
+            "card": "steer"
           },
           {
             "card": "hook"
@@ -115,24 +121,18 @@
             "card": "steer"
           },
           {
-            "card": "broadsideRight"
-          },
-          {
-            "card": "forwardTwo"
-          },
-          {
-            "card": "maneuver"
+            "card": "ram"
           }
         ],
         "hand": [
           {
+            "card": "broadsideRight"
+          },
+          {
             "card": "broadsideLeft"
           },
           {
-            "card": "layMines"
-          },
-          {
-            "card": "steer"
+            "card": "forwardTwo"
           }
         ],
         "discardPile": []
@@ -143,7 +143,19 @@
       "loadout": {
         "drawPile": [
           {
+            "card": "ram"
+          },
+          {
             "card": "steer"
+          },
+          {
+            "card": "hook"
+          },
+          {
+            "card": "steer"
+          },
+          {
+            "card": "layMines"
           },
           {
             "card": "broadsideLeft"
@@ -152,33 +164,21 @@
             "card": "forwardTwo"
           },
           {
-            "card": "ram"
-          },
-          {
-            "card": "maneuver"
+            "card": "forwardOne"
           },
           {
             "card": "steer"
-          },
-          {
-            "card": "steer"
-          },
+          }
+        ],
+        "hand": [
           {
             "card": "forwardTwo"
           },
           {
             "card": "broadsideRight"
-          }
-        ],
-        "hand": [
-          {
-            "card": "forwardOne"
           },
           {
-            "card": "hook"
-          },
-          {
-            "card": "layMines"
+            "card": "maneuver"
           }
         ],
         "discardPile": []
@@ -189,22 +189,19 @@
       "loadout": {
         "drawPile": [
           {
-            "card": "layMines"
-          },
-          {
-            "card": "broadsideLeft"
-          },
-          {
-            "card": "ram"
-          },
-          {
-            "card": "forwardTwo"
+            "card": "steer"
           },
           {
             "card": "steer"
           },
           {
-            "card": "forwardOne"
+            "card": "hook"
+          },
+          {
+            "card": "layMines"
+          },
+          {
+            "card": "broadsideLeft"
           },
           {
             "card": "maneuver"
@@ -214,6 +211,9 @@
           },
           {
             "card": "broadsideRight"
+          },
+          {
+            "card": "ram"
           }
         ],
         "hand": [
@@ -221,10 +221,10 @@
             "card": "steer"
           },
           {
-            "card": "hook"
+            "card": "forwardTwo"
           },
           {
-            "card": "steer"
+            "card": "forwardOne"
           }
         ],
         "discardPile": []
@@ -235,42 +235,42 @@
       "loadout": {
         "drawPile": [
           {
-            "card": "steer"
+            "card": "broadsideRight"
           },
           {
-            "card": "broadsideRight"
+            "card": "forwardTwo"
           },
           {
             "card": "layMines"
           },
           {
-            "card": "forwardOne"
+            "card": "maneuver"
           },
           {
             "card": "ram"
           },
           {
-            "card": "steer"
-          },
-          {
-            "card": "maneuver"
+            "card": "broadsideLeft"
           },
           {
             "card": "steer"
           },
           {
             "card": "hook"
+          },
+          {
+            "card": "forwardTwo"
           }
         ],
         "hand": [
           {
-            "card": "forwardTwo"
+            "card": "forwardOne"
           },
           {
-            "card": "forwardTwo"
+            "card": "steer"
           },
           {
-            "card": "broadsideLeft"
+            "card": "steer"
           }
         ],
         "discardPile": []
@@ -316,5 +316,6 @@
     }
   ],
   "numberTurns": 0,
-  "numberRounds": 1
+  "numberRounds": 1,
+  "memento": {}
 }

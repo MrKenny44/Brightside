@@ -4,6 +4,7 @@ import org.model.*;
 import org.model.entities.Entity;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
+import org.saveload.Memento;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -16,16 +17,17 @@ import java.util.List;
 
 public class MatchController {
 
-    private final Match match;
+    private Match match;
     Card lockedCard = null;
     Coordinate[] targets = null;
     int targetIndex = 0;
     List<Coordinate> possibleTargets;
     int requiredFields;
-
+    Memento memento;
 
     public MatchController(Match match) {
         this.match = match;
+        this.memento = new Memento();
     }
 
     public Board executeMove() {
@@ -129,6 +131,16 @@ public class MatchController {
 
     public void endTurn(){
         match.endTurn();
+    }
+
+    public boolean resetTurn() {
+        Match restored = match.getMemento().restoreState();
+        if (restored == null) {
+            return false;
+        } else {
+            this.match = restored;
+            return true;
+        }
     }
 
     public HashMap<Coordinate, Entity> getBoard() {

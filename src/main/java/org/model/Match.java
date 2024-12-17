@@ -1,6 +1,8 @@
 package org.model;
 import org.model.moves.Move;
 import org.model.cards.*;
+import org.saveload.Memento;
+
 import java.util.List;
 
 public class Match
@@ -12,6 +14,7 @@ public class Match
 	private List<Card> cardSelection;
 	private int numberTurns;
 	private int numberRounds;
+	private Memento memento;
 
 	public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{
@@ -19,6 +22,7 @@ public class Match
 		this.players = players;
 		this.board = board;
 		this.currentPlayer = startingPlayer;
+		this.memento = new Memento();
 		numberTurns = 0;
 		numberRounds = 1;
 	}
@@ -38,6 +42,7 @@ public class Match
 		{
 			endRound();
 		}
+		memento.saveState(this);
 	}
 
 	private void endRound()
@@ -69,6 +74,10 @@ public class Match
 
 	public List<Player> getPlayers() {
 		return players;
+	}
+
+	public Memento getMemento() {
+		return memento;
 	}
 
 	public void setCurrentPlayer(Player currentPlayer) {
