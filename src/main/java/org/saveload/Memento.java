@@ -10,6 +10,7 @@ public class Memento {
     public void saveState(Match match) {
         FileServe fileServe = new FileServe();
         matchState = fileServe.serialize(match);
+        fileServe.save("autosave.json", match);
     }
 
     public Match restoreState() {

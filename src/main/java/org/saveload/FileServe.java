@@ -3,7 +3,6 @@ package org.saveload;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
-import com.google.gson.reflect.TypeToken;
 import org.model.*;
 import org.model.cards.Card;
 import org.model.entities.Entity;
@@ -11,9 +10,7 @@ import org.model.entities.Entity;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.Map;
+import java.util.HashMap;
 
 
 public class FileServe implements Persistence {
@@ -86,10 +83,10 @@ public class FileServe implements Persistence {
     }
 
     @Override
-    public Loadout load(){
+    public Match load(){
+        //TODO: Memento nochmal saven
         return null;
     }
-
 
     @Override
     public boolean delete(Match match) {

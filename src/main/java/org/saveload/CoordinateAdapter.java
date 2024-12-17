@@ -13,7 +13,6 @@ public class CoordinateAdapter implements JsonSerializer<Coordinate>, JsonDeseri
     public JsonElement serialize(Coordinate coordinate, Type type, JsonSerializationContext context) {
         JsonObject jsonObject = new JsonObject();
         jsonObject.addProperty("lane", coordinate.lane());
-        System.out.println("LANE: " + coordinate.lane());
         jsonObject.addProperty("progress", coordinate.progress());
         return jsonObject;
     }

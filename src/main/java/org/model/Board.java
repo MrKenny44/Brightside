@@ -55,6 +55,9 @@ public class Board implements MoveResolver
 		return this.prepared(maxLane - 2);
 	}
 
+	/**
+	 * TODO: Parameter muss die Liste der Player sein, damit Player IDs richtig den Schiffen zugeordnet werden können
+	 */
 	public Board prepared(int players)
 	{
 		if(players > maxLane)

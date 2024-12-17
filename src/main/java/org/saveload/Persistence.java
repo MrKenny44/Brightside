@@ -12,7 +12,7 @@ public interface Persistence {
 
   public boolean save(String fileName, Match match);
 
-  public Loadout load();
+  public Match load();
 
   public boolean delete(Match match);
 

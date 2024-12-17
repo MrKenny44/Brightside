@@ -62,6 +62,7 @@ public class NavigationPanel extends JPanel
         reverse.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("Zug zurücksetzen");
+                controller.resetTurn();
                 // DO MEMENTO
             }
         });

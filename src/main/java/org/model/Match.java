@@ -14,7 +14,7 @@ public class Match
 	private List<Card> cardSelection;
 	private int numberTurns;
 	private int numberRounds;
-	private Memento memento;
+	private transient Memento memento;
 
 	public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{

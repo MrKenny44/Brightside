@@ -37,8 +37,8 @@ public class Setup
 
     public Setup withPlayers(int playerCount)
     {
-        if(playerCount < 0 || playerCount > board.maxLane) {
-            playerCount = board.maxLane - 2; // Illegal Argument = Default Value
+        if(playerCount <= 0) {
+            playerCount = board.maxLane; // Illegal Argument = Default Value
         }
         List<Player> players = new ArrayList<>();
         for (int i = 0; i < playerCount; i++)
@@ -56,6 +56,10 @@ public class Setup
     public Match build() {
         if(currentPlayer == null) {
             currentPlayer = players.getFirst();
+        }
+        if(players.isEmpty() || players.size() > board.maxLane) {
+            int playerCount = board.maxLane; // Illegal Argument = Default Value
+            withPlayers(playerCount);
         }
         board = board.prepared(players.size());
         return new Match(cardSelection, players, board, currentPlayer);
