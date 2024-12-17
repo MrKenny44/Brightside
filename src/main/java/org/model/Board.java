@@ -17,7 +17,7 @@ public class Board implements MoveResolver
 	public int maxLane;
 
 	public HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
-	public RandomGenerator random = new Random();
+	public transient RandomGenerator random = new Random();
 
 	public Board(int maxLane, int maxProgress)
 	{

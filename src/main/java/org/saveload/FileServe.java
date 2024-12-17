@@ -24,6 +24,7 @@ public class FileServe implements Persistence {
 
     public FileServe() {
         gson = new GsonBuilder()
+                .enableComplexMapKeySerialization()
                 .registerTypeAdapter(Card.class, new CardAdapter())
                 .registerTypeAdapter(Entity.class, new EntityAdapter())
                 .registerTypeAdapter(Coordinate.class, new CoordinateAdapter())
