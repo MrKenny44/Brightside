@@ -3,7 +3,7 @@ import org.model.moves.Move;
 import org.model.cards.*;
 import java.util.List;
 
-public class Match implements Cloneable
+public class Match
 {
 
 	private Player currentPlayer;
@@ -32,21 +32,20 @@ public class Match implements Cloneable
 	public void endTurn()
 	{
 		currentPlayer.getLoadout().drawCards(2);
-		currentPlayer = players.get((numberTurns + 1) % players.size());
+		setCurrentPlayer(players.get((numberTurns + 1) % players.size()));
 		numberTurns++;
-		if(numberTurns == players.size())
+		if(roundFinished())
 		{
-			numberTurns = 0;
 			endRound();
 		}
 	}
 
 	private void endRound()
 	{
+		numberTurns = 0;
 		board = board.driftMines();
 		numberRounds++;
 	}
-
 
 	public Coordinate getCurrentPlayerPosition() {
 		return board.findShip(currentPlayer.getPlayerID()).e1();
@@ -98,6 +97,10 @@ public class Match implements Cloneable
 
 	public void setNumberRounds(int numberRounds) {
 		this.numberRounds = numberRounds;
+	}
+
+	private boolean roundFinished() {
+		return numberTurns == players.size();
 	}
 
 }
