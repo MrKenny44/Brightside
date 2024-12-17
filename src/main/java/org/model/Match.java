@@ -14,7 +14,7 @@ public class Match
 	private List<Card> cardSelection;
 	private int numberTurns;
 	private int numberRounds;
-	private transient Memento memento;
+	private Memento memento;
 
 	public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{
@@ -23,6 +23,7 @@ public class Match
 		this.board = board;
 		this.currentPlayer = startingPlayer;
 		this.memento = new Memento();
+		memento.saveState(this);
 		numberTurns = 0;
 		numberRounds = 1;
 	}
