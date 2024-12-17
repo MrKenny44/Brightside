@@ -31,8 +31,8 @@ public class Match implements Cloneable
 
 	public void endTurn()
 	{
-		currentPlayer = players.get((numberTurns + 1) % players.size());
 		currentPlayer.getLoadout().drawCards(2);
+		currentPlayer = players.get((numberTurns + 1) % players.size());
 		numberTurns++;
 		if(numberTurns == players.size())
 		{
