@@ -141,8 +141,10 @@ public class MatchController {
             return false;
         } else {
             this.match = restored;
+            resetGUIParameters();
             return true;
         }
+
     }
 
     public boolean saveMatch(Persistence repo, String fileName) {
