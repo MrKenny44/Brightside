@@ -5,6 +5,7 @@ import org.model.entities.Entity;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
 import org.saveload.Memento;
+import org.saveload.Persistence;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -131,6 +132,7 @@ public class MatchController {
 
     public void endTurn(){
         match.endTurn();
+        resetGUIParameters();
     }
 
     public boolean resetTurn() {
@@ -142,6 +144,12 @@ public class MatchController {
             return true;
         }
     }
+
+    public boolean saveMatch(Persistence repo, String fileName) {
+        return repo.save(fileName, match);
+    }
+
+
 
     public HashMap<Coordinate, Entity> getBoard() {
         return match.getBoard().boardLayout();

@@ -1,35 +1,13 @@
 {
   "currentPlayer": {
-    "playerID": 1,
+    "playerID": 0,
     "loadout": {
-      "drawPile": [],
-      "hand": [
-        {
-          "card": "broadsideRight"
-        },
+      "drawPile": [
         {
           "card": "steer"
-        },
-        {
-          "card": "ram"
-        },
-        {
-          "card": "steer"
-        },
-        {
-          "card": "forwardOne"
         },
         {
           "card": "forwardTwo"
-        },
-        {
-          "card": "forwardTwo"
-        },
-        {
-          "card": "steer"
-        },
-        {
-          "card": "maneuver"
         },
         {
           "card": "broadsideLeft"
@@ -39,6 +17,29 @@
         },
         {
           "card": "hook"
+        },
+        {
+          "card": "maneuver"
+        },
+        {
+          "card": "steer"
+        },
+        {
+          "card": "broadsideRight"
+        },
+        {
+          "card": "steer"
+        }
+      ],
+      "hand": [
+        {
+          "card": "forwardOne"
+        },
+        {
+          "card": "ram"
+        },
+        {
+          "card": "forwardTwo"
         }
       ],
       "discardPile": []
@@ -50,22 +51,22 @@
     "boardLayout": [
       [
         {
-          "lane": 2,
-          "progress": 3
-        },
-        {
-          "entity": "ship",
-          "playerID": 0
-        }
-      ],
-      [
-        {
           "lane": 3,
           "progress": 1
         },
         {
           "entity": "ship",
           "playerID": 1
+        }
+      ],
+      [
+        {
+          "lane": 2,
+          "progress": 1
+        },
+        {
+          "entity": "ship",
+          "playerID": 0
         }
       ]
     ]
@@ -74,19 +75,21 @@
     {
       "playerID": 0,
       "loadout": {
-        "drawPile": [],
-        "hand": [
-          {
-            "card": "hook"
-          },
-          {
-            "card": "ram"
-          },
+        "drawPile": [
           {
             "card": "steer"
           },
           {
+            "card": "forwardTwo"
+          },
+          {
+            "card": "broadsideLeft"
+          },
+          {
             "card": "layMines"
+          },
+          {
+            "card": "hook"
           },
           {
             "card": "maneuver"
@@ -99,15 +102,14 @@
           },
           {
             "card": "steer"
-          },
+          }
+        ],
+        "hand": [
           {
             "card": "forwardOne"
           },
           {
-            "card": "forwardTwo"
-          },
-          {
-            "card": "broadsideLeft"
+            "card": "ram"
           },
           {
             "card": "forwardTwo"
@@ -119,8 +121,22 @@
     {
       "playerID": 1,
       "loadout": {
-        "drawPile": [],
-        "hand": [
+        "drawPile": [
+          {
+            "card": "broadsideLeft"
+          },
+          {
+            "card": "maneuver"
+          },
+          {
+            "card": "steer"
+          },
+          {
+            "card": "hook"
+          },
+          {
+            "card": "steer"
+          },
           {
             "card": "broadsideRight"
           },
@@ -128,34 +144,21 @@
             "card": "steer"
           },
           {
-            "card": "ram"
-          },
-          {
-            "card": "steer"
-          },
-          {
-            "card": "forwardOne"
-          },
-          {
             "card": "forwardTwo"
           },
           {
             "card": "forwardTwo"
-          },
-          {
-            "card": "steer"
-          },
-          {
-            "card": "maneuver"
-          },
-          {
-            "card": "broadsideLeft"
-          },
+          }
+        ],
+        "hand": [
           {
             "card": "layMines"
           },
           {
-            "card": "hook"
+            "card": "ram"
+          },
+          {
+            "card": "forwardOne"
           }
         ],
         "discardPile": []
@@ -200,7 +203,7 @@
       "card": "maneuver"
     }
   ],
-  "numberTurns": 1,
-  "numberRounds": 13,
+  "numberTurns": 0,
+  "numberRounds": 0,
   "memento": {}
 }
