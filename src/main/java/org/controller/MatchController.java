@@ -151,8 +151,6 @@ public class MatchController {
         return repo.save(fileName, match);
     }
 
-
-
     public HashMap<Coordinate, Entity> getBoard() {
         return match.getBoard().boardLayout();
     }

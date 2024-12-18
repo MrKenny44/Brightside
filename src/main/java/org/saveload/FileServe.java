@@ -35,12 +35,10 @@ public class FileServe implements Persistence {
                 .create();
     }
 
-    @Override
     public JsonElement serialize(Match match) {
         return gson.toJsonTree(match);
     }
 
-    @Override
     public Match deserialize(JsonElement jsonElement) {
         return gson.fromJson(jsonElement, Match.class);
     }

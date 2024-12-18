@@ -6,10 +6,6 @@ import org.model.Match;
 
 public interface Persistence {
 
-  JsonElement serialize(Match match);
-
-  Match deserialize(JsonElement jsonElement);
-
   public boolean save(String fileName, Match match);
 
   public Match load(String fileName);
