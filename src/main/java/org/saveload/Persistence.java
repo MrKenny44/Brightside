@@ -1,7 +1,5 @@
 package org.saveload;
 
-import com.google.gson.JsonElement;
-import org.model.Loadout;
 import org.model.Match;
 
 public interface Persistence {
