@@ -89,7 +89,7 @@ public class FileServe implements Persistence {
             File file = new File(SAVE_FOLDER, fileName);
             return file.delete();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+           return false;
         }
     }
 

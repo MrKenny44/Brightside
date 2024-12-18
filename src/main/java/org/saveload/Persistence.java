@@ -6,10 +6,10 @@ import org.model.Match;
 
 public interface Persistence {
 
-  public boolean save(String fileName, Match match);
+  public boolean save(String identifier, Match match);
 
-  public Match load(String fileName);
+  public Match load(String identifier);
 
-  public boolean delete(String fileName);
+  public boolean delete(String identifier);
 
 }
