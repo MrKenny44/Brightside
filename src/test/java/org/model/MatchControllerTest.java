@@ -93,9 +93,9 @@ class MatchControllerTest {
     @DisplayName("choosing target after playing Hook should execute move and restore GUI params to default")
     void choosing_target_after_playing_hook_should_execute_move_and_restore_gui_params_to_default() {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane()+1, currentPlayerPosition.progress()+2), new Ship(67));
+        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2), new Ship(67));
         matchController.chooseCard(new Hook());
-        matchController.setTarget(new Coordinate(currentPlayerPosition.lane()+1, currentPlayerPosition.progress()+2));
+        matchController.setTarget(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
         assertNull(matchController.getTargets(), "Targets should be null after move execution");
@@ -107,8 +107,8 @@ class MatchControllerTest {
     void choosing_two_targets_after_playing_lay_mines_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new LayMines());
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress()+4));
-        matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress()+4));
+        matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress() + 4));
+        matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
         assertNull(matchController.getTargets(), "Targets should be null after move execution");
@@ -119,9 +119,9 @@ class MatchControllerTest {
     @DisplayName("choosing target (Ship) after playing Maneuver should execute move and restore GUI params to default")
     void choosing_target_that_is_a_ship_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default() {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress()+1), new Ship(98));
+        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(98));
         matchController.chooseCard(new Maneuver());
-        matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress()+2));
+        matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
         assertNull(matchController.getTargets(), "Targets should be null after move execution");
@@ -132,9 +132,9 @@ class MatchControllerTest {
     @DisplayName("choosing target (Mine) after playing Maneuver should execute move and restore GUI params to default")
     void choosing_target_that_is_a_mine_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default() {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress()+1), new Mine());
+        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine());
         matchController.chooseCard(new Maneuver());
-        matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress()+2));
+        matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
         assertNull(matchController.getTargets(), "Targets should be null after move execution");
@@ -145,10 +145,10 @@ class MatchControllerTest {
     @DisplayName("choosing target after playing Ram should execute move and restore GUI params to default")
     void choosing_target_after_playing_ram_should_execute_move_and_restore_gui_params_to_default() {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress()+1), new Ship(46));
+        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(46));
         matchController.chooseCard(new Ram());
         System.out.println(matchController.getPossibleTargets());
-        matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress()+1));
+        matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");
         assertNull(matchController.getTargets(), "Targets should be null after move execution");
@@ -181,5 +181,18 @@ class MatchControllerTest {
         assertNull(matchController.getTargets()[1], "There should only be one target in targets array");
     }
 
+    @Test
+    void choosing_card_that_is_not_currently_playable_should_set_requiredFields_to_minus_one() {
+        matchController.chooseCard(new Hook());
+        assertEquals(-1, matchController.getRequiredFields());
+    }
+
+    @Test
+    void ending_all_turns_should_start_a_new_round() {
+        for(int i = 0; i < matchController.getMatch().getPlayers().size(); i++) {
+            matchController.endTurn();
+        }
+        assertEquals(2, matchController.rounds());
+    }
 
 }

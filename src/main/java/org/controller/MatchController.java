@@ -46,23 +46,23 @@ public class MatchController {
         if (possibleTargets.isEmpty()) {
             requiredFields = -1; //Fehler: "Kein possible Target"
         }
-
-        switch (chosenCard.identifier()) {
-            case Card.layMines -> {
-                targets = new Coordinate[2];
-                requiredFields = targets.length; //Returns the amount of target coordinates needed for the given card
-            }
-            case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
-                targets = new Coordinate[1];
-                requiredFields = targets.length;
-            }
-            default -> {
-                targets = new Coordinate[0];
-                executeMove();
-                requiredFields = 0;
+        else{
+            switch (chosenCard.identifier()) {
+                case Card.layMines -> {
+                    targets = new Coordinate[2];
+                    requiredFields = targets.length; //Returns the amount of target coordinates needed for the given card
+                }
+                case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
+                    targets = new Coordinate[1];
+                    requiredFields = targets.length;
+                }
+                default -> {
+                    targets = new Coordinate[0];
+                    executeMove();
+                    requiredFields = 0;
+                }
             }
         }
-
     }
 
     public int setTarget(Coordinate target) {
@@ -78,6 +78,7 @@ public class MatchController {
                 targets[i] = null;
                 targets = removeEmptyElements();
                 targetIndex--;
+                System.out.println("HI");
                 return possibleTargets.size();
             }
         }
@@ -86,7 +87,6 @@ public class MatchController {
             executeMove();
         } else
             targetIndex++;
-        System.out.println(targetIndex);
         return possibleTargets.size();
     }
 

@@ -3,19 +3,25 @@ package org.saveload;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.google.gson.stream.JsonReader;
 import org.model.*;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.HashMap;
 
 
 public class FileServe implements Persistence {
 
-    //TODO: Change loadout to match, adapter für alle klassen (Board (Entities?), Match (Players und co))
+    public static final String SAVE_SLOT_AUTO = "autosave.json";
+    public static final String SAVE_SLOT_1 = "saveSlot1.json";
+    public static final String SAVE_SLOT_2 = "saveSlot2.json";
+    public static final String SAVE_SLOT_3 = "saveSlot3.json";
+    public static final String SAVE_SLOT_4 = "saveSlot4.json";
+    public static final String SAVE_SLOT_5 = "saveSlot5.json";
+    public static final String SAVE_SLOT_DEV = "saveSlotDev.json";
     private static final String SAVE_FOLDER = "src/savefiles";
     private final Gson gson;
 
@@ -29,28 +35,6 @@ public class FileServe implements Persistence {
                 .create();
     }
 
-    public static void main(String[] args) {
-
-
-
-        Match match = new Setup().build();
-        Player player = match.getCurrentPlayer();
-        FileServe fileServe = new FileServe();
-
-        //Coordinates sind in einer Hashmap gespeichert. Auf den Coordinate Adapter wird nicht zugegriffen
-        //Lösungsansatz: Hashmap zu array/Liste umschreiben, Coordinate dementsprechend anpassen
-
-        Coordinate coord = new Coordinate(1, 2);
-        System.out.println(fileServe.gson.toJson(coord));
-
-        JsonElement jsonElement = fileServe.serialize(match);
-        fileServe.save("Testsave.json", match);
-        System.out.println(jsonElement.toString());
-
-        //Match pldeser = fileServe.deserialize(jsonElement);
-        //System.out.println(player.getPlayerID());
-    }
-
     @Override
     public JsonElement serialize(Match match) {
         return gson.toJsonTree(match);
@@ -62,7 +46,7 @@ public class FileServe implements Persistence {
     }
 
     @Override
-    public boolean save(String fileName, Match match){
+    public boolean save(String fileName, Match match) {
         JsonElement matchJson = serialize(match);
         try {
             File directory = new File(SAVE_FOLDER);
@@ -74,7 +58,6 @@ public class FileServe implements Persistence {
             try (FileWriter writer = new FileWriter(file)) {
                 writer.write(gson.toJson(matchJson));
             }
-            System.out.println("Datei gespeichert: " + file.getAbsolutePath());
             return true;
         } catch (IOException e) {
             e.printStackTrace();
@@ -83,14 +66,33 @@ public class FileServe implements Persistence {
     }
 
     @Override
-    public Match load(){
-        //TODO: Memento nochmal saven
-        return null;
+    public Match load(String fileName) {
+        Match match;
+        try {
+            File file = new File(SAVE_FOLDER, fileName);
+            try (JsonReader reader = new JsonReader(new FileReader(file))) {
+                JsonElement jsonElement = JsonParser.parseReader(reader);
+                match = deserialize(jsonElement);
+                //match.getMemento().saveState(match);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return match;
     }
 
     @Override
-    public boolean delete(Match match) {
-        return false;
+    public boolean delete(String fileName) {
+        try {
+            File directory = new File(SAVE_FOLDER);
+            if (!directory.exists()) {
+                throw new FileNotFoundException();
+            }
+            File file = new File(SAVE_FOLDER, fileName);
+            return file.delete();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }

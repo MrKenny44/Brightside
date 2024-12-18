@@ -1,6 +1,7 @@
 package org.model;
 
 import com.google.gson.JsonElement;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.cards.Card;
@@ -15,29 +16,34 @@ import static org.junit.jupiter.api.Assertions.*;
 public class FileServeTest {
     FileServe fileServe;
     Match match;
+    Match loaded;
 
     @BeforeEach
     void setUp() {
         match = new Setup().build();
         fileServe = new FileServe();
+        fileServe.save(FileServe.SAVE_SLOT_DEV, match);
+        loaded = fileServe.load(FileServe.SAVE_SLOT_DEV);
+    }
+
+    @AfterEach
+    void tearDown() {
+        fileServe.delete(FileServe.SAVE_SLOT_DEV);
     }
 
     @Test
-    void current_player_should_stay_the_same_after_serializing_and_deserializing() {
-        JsonElement serialized = fileServe.serialize(match);
-        Match deserialized = fileServe.deserialize(serialized);
-        assertEquals(match.getCurrentPlayer().getPlayerID(), deserialized.getCurrentPlayer().getPlayerID());
+    void current_player_should_stay_the_same_after_saving_and_loading() {
+        assertEquals(match.getCurrentPlayer().getPlayerID(), loaded.getCurrentPlayer().getPlayerID());
     }
 
     @Test
-    void player_list_should_stay_the_same_after_serializing_and_deserializing() {
-        JsonElement serialized = fileServe.serialize(match);
-        Match deserialized = fileServe.deserialize(serialized);
+    void player_list_should_stay_the_same_after_saving_and_loading() {
+
         List<Integer> playerIDsBefore = match.getPlayers()
                 .stream()
                 .map(Player::getPlayerID)
                 .collect(Collectors.toList());
-        List<Integer> playerIDsAfter = deserialized.getPlayers()
+        List<Integer> playerIDsAfter = loaded.getPlayers()
                 .stream()
                 .map(Player::getPlayerID)
                 .collect(Collectors.toList());
@@ -45,46 +51,41 @@ public class FileServeTest {
     }
 
     @Test
-    void numberTurns_should_stay_the_same_after_serializing_and_deserializing() {
-        JsonElement serialized = fileServe.serialize(match);
-        Match deserialized = fileServe.deserialize(serialized);
-        assertEquals(match.getNumberTurns(), deserialized.getNumberTurns());
+    void numberTurns_should_stay_the_same_after_saving_and_loading() {
+
+        assertEquals(match.getNumberTurns(), loaded.getNumberTurns());
     }
 
     @Test
-    void numberRounds_should_stay_the_same_after_serializing_and_deserializing() {
-        JsonElement serialized = fileServe.serialize(match);
-        Match deserialized = fileServe.deserialize(serialized);
-        assertEquals(match.getNumberRounds(), deserialized.getNumberRounds());
+    void numberRounds_should_stay_the_same_after_saving_and_loading() {
+
+        assertEquals(match.getNumberRounds(), loaded.getNumberRounds());
     }
 
     @Test
-    void board_entities_should_stay_the_same_after_serializing_and_deserializing() {
-        JsonElement serialized = fileServe.serialize(match);
-        Match deserialized = fileServe.deserialize(serialized);
+    void board_entities_should_stay_the_same_after_saving_and_loading() {
+
         HashMap<Coordinate, String> entitiesBefore = new HashMap<>();
         for (Coordinate c : match.getBoard().boardLayout.keySet()) {
             entitiesBefore.put(c, match.getBoard().boardLayout.get(c).identifier());
         }
         HashMap<Coordinate, String> entitiesAfter = new HashMap<>();
-        for (Coordinate c : deserialized.getBoard().boardLayout.keySet()) {
-            entitiesAfter.put(c, deserialized.getBoard().boardLayout.get(c).identifier());
+        for (Coordinate c : loaded.getBoard().boardLayout.keySet()) {
+            entitiesAfter.put(c, loaded.getBoard().boardLayout.get(c).identifier());
         }
         assertEquals(entitiesBefore, entitiesAfter);
     }
 
     @Test
-    void board_maxLanes_and_maxProgress_should_stay_the_same_after_serializing_and_deserializing() {
-        JsonElement serialized = fileServe.serialize(match);
-        Match deserialized = fileServe.deserialize(serialized);
-        assertEquals(match.getBoard().maxLane, deserialized.getBoard().maxLane);
-        assertEquals(match.getBoard().maxProgress, deserialized.getBoard().maxProgress);
+    void board_maxLanes_and_maxProgress_should_stay_the_same_after_saving_and_loading() {
+
+        assertEquals(match.getBoard().maxLane, loaded.getBoard().maxLane);
+        assertEquals(match.getBoard().maxProgress, loaded.getBoard().maxProgress);
     }
 
     @Test
-    void current_player_loadouts_should_stay_the_same_after_serializing_and_deserializing() {
-        JsonElement serialized = fileServe.serialize(match);
-        Match deserialized = fileServe.deserialize(serialized);
+    void current_player_loadouts_should_stay_the_same_after_saving_and_loading() {
+
         List<String> handBefore = match.getCurrentPlayer().getLoadout().getHand()
                 .stream()
                 .map(Card::identifier)
@@ -97,20 +98,34 @@ public class FileServeTest {
                 .stream()
                 .map(Card::identifier)
                 .toList();
-        List<String> handAfter = deserialized.getCurrentPlayer().getLoadout().getHand()
+        List<String> handAfter = loaded.getCurrentPlayer().getLoadout().getHand()
                 .stream()
                 .map(Card::identifier)
                 .toList();
-        List<String> drawPileAfter = deserialized.getCurrentPlayer().getLoadout().getDrawPile()
+        List<String> drawPileAfter = loaded.getCurrentPlayer().getLoadout().getDrawPile()
                 .stream()
                 .map(Card::identifier)
                 .toList();
-        List<String> discardPileAfter  = deserialized.getCurrentPlayer().getLoadout().getDiscardPile()
+        List<String> discardPileAfter  = loaded.getCurrentPlayer().getLoadout().getDiscardPile()
                 .stream()
                 .map(Card::identifier)
                 .toList();
         assertEquals(handBefore, handAfter);
         assertEquals(drawPileBefore, drawPileAfter);
         assertEquals(discardPileBefore, discardPileAfter);
+    }
+
+    @Test
+    void saving_a_file_and_deleting_it_afterwards_should_return_true_in_both_scenarios(){
+        assertTrue(fileServe.save(FileServe.SAVE_SLOT_DEV, match));
+        assertTrue(fileServe.delete(FileServe.SAVE_SLOT_DEV));
+    }
+
+
+    @Test
+    void saving_a_file_then_deleting_it_and_then_saving_it_again_should_work() {
+        fileServe.save(FileServe.SAVE_SLOT_DEV, match);
+        fileServe.delete(FileServe.SAVE_SLOT_DEV);
+        assertTrue(fileServe.save(FileServe.SAVE_SLOT_DEV, match));
     }
 }

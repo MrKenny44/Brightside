@@ -12,8 +12,8 @@ public interface Persistence {
 
   public boolean save(String fileName, Match match);
 
-  public Match load();
+  public Match load(String fileName);
 
-  public boolean delete(Match match);
+  public boolean delete(String fileName);
 
 }

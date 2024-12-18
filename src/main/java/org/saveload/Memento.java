@@ -5,21 +5,21 @@ import org.model.Match;
 
 public class Memento {
 
-    JsonElement matchState;
+    //JsonElement matchState;
 
     public void saveState(Match match) {
         FileServe fileServe = new FileServe();
-        matchState = fileServe.serialize(match);
-        fileServe.save("autosave.json", match);
+        //matchState = fileServe.serialize(match);
+        fileServe.save(FileServe.SAVE_SLOT_AUTO, match);
     }
 
     public Match restoreState() {
-        if(matchState == null) {
+        /*if(matchState == null) {
             return null;
-        }
+        }*/
         FileServe fileServe = new FileServe();
-        Match match = fileServe.deserialize(matchState);
-        matchState = null;
+        Match match = fileServe.load(FileServe.SAVE_SLOT_AUTO);
+        //matchState = null;
         return match;
     }
 }
