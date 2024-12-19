@@ -69,18 +69,18 @@ public class FieldPanel extends JPanel {
 
     public void updateField()
     {
+
         Coordinate c = new Coordinate(lane, progress);
         this.imgEntity = getEntityImg(matchPanel.getBoard().get(c));
 
         List<Coordinate> possibleTargets = matchPanel.getPossibleTargets();
-        if(possibleTargets != null){
-            if (possibleTargets.contains(c))
-            {
-                markerImage = matchPanel.gallery.markerAtlas.get(2);
-            }else
-            {
-                markerImage = matchPanel.gallery.markerAtlas.get(0);
-            }
+
+        if (possibleTargets != null && possibleTargets.contains(c))
+        {
+            markerImage = matchPanel.gallery.markerAtlas.get(2);
+        }
+        else{
+            markerImage = matchPanel.gallery.markerAtlas.get(0);
         }
     }
 
