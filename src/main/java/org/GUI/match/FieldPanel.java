@@ -16,17 +16,16 @@ import java.util.List;
 public class FieldPanel extends JPanel {
 
     private BufferedImage imgEntity = null;
-    //private Entity entity = null;
 
-    BoardPanel boardPanel;
+    private final BoardPanel boardPanel;
 
-    int lane;
-    int progress;
+    private final int lane;
+    private final int progress;
 
 
-    BufferedImage markerImage;
-    boolean shipOfCurrentPlayer = false;
-    MatchPanel matchPanel;
+    private BufferedImage markerImage;
+    private boolean shipOfCurrentPlayer = false;
+    private final MatchPanel matchPanel;
 
 
     public FieldPanel(MatchPanel matchPanel, int lane, int progress, BoardPanel board) {
@@ -47,8 +46,7 @@ public class FieldPanel extends JPanel {
             public void mousePressed(MouseEvent e) {
                 super.mousePressed(e);
                 System.out.println(progress + "," + lane);
-                matchPanel.controller.setTarget(new Coordinate(lane, progress));
-                matchPanel.updateAll();
+                matchPanel.setTarget(new Coordinate(lane, progress));
             }
 
             @Override
@@ -72,9 +70,9 @@ public class FieldPanel extends JPanel {
     public void updateField()
     {
         Coordinate c = new Coordinate(lane, progress);
-        this.imgEntity = getEntityImg(matchPanel.controller.getBoard().get(c));
+        this.imgEntity = getEntityImg(matchPanel.getBoard().get(c));
 
-        List<Coordinate> possibleTargets = matchPanel.controller.getPossibleTargets();
+        List<Coordinate> possibleTargets = matchPanel.getPossibleTargets();
         if(possibleTargets != null){
             if (possibleTargets.contains(c))
             {
@@ -89,7 +87,7 @@ public class FieldPanel extends JPanel {
     private BufferedImage getEntityImg (Entity entity){
         if (entity instanceof Ship ship){
             int player = ship.playerID();
-            shipOfCurrentPlayer =(player == matchPanel.controller.getCurrentPlayer().getPlayerID());
+            shipOfCurrentPlayer =(player == matchPanel.getCurrentPlayer().getPlayerID());
             return matchPanel.gallery.shipAtlas.get(player);
 
         }

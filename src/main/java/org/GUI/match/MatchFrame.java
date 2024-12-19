@@ -12,7 +12,7 @@ import java.awt.event.WindowEvent;
 public class MatchFrame extends JFrame {
 
 
-    public MatchFrame(WindowManager windowManager, int boardWidth, int boardHeight, int windowWidth, int windowHeight) {
+    public MatchFrame(WindowManager windowManager, int boardWidth, int boardHeight) {
 
         Setup setup = new Setup();
         Match match = setup.withBoard(windowManager.getMaxLane(), windowManager.getMaxProgress())
@@ -21,7 +21,7 @@ public class MatchFrame extends JFrame {
 
         MatchController controller = new MatchController(match);
 
-        MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight, windowWidth, windowHeight);
+        MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight);
 
         addWindowListener(new WindowAdapter() {
             @Override

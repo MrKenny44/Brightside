@@ -7,9 +7,8 @@ import java.util.List;
 
 public class CardsPanel extends JPanel
 {
-    List<Card> playerHand;
 
-    MatchPanel matchPanel;
+    private final MatchPanel matchPanel;
 
     public CardsPanel(MatchPanel matchPanel)
     {
@@ -25,7 +24,7 @@ public class CardsPanel extends JPanel
 
     public void updateCards()
     {
-        playerHand = matchPanel.controller.getCurrentHand();
+        List<Card> playerHand = matchPanel.getCurrentHand();
 
         for(Component c :this.getComponents())
         {
@@ -36,7 +35,8 @@ public class CardsPanel extends JPanel
         {
             this.add(new CardPanel(this.matchPanel, c));
         }
+
+
         this.repaint();
-        this.revalidate();
     }
 }

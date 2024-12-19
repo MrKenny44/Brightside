@@ -10,12 +10,12 @@ import java.awt.event.MouseListener;
 public class CardPanel extends JPanel implements MouseListener {
 
 
-    Card card;
+    private final Card card;
 
     private static final int width = 162;
     private static final int height = 302;
 
-    MatchPanel matchPanel;
+    private final MatchPanel matchPanel;
 
     public CardPanel (MatchPanel matchPanel, Card card){
         this.matchPanel = matchPanel;
@@ -36,8 +36,7 @@ public class CardPanel extends JPanel implements MouseListener {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        matchPanel.controller.chooseCard(card);
-        matchPanel.updateAll();
+        matchPanel.chooseCard(card);
     }
 
     @Override

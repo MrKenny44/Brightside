@@ -7,12 +7,10 @@ import java.awt.*;
 public class SouthPanel extends JPanel {
 
 
-    CardsPanel cardsPanel;
-    MatchPanel matchPanel;
+    private final CardsPanel cardsPanel;
 
     public SouthPanel(MatchPanel matchPanel)
     {
-        this.matchPanel = matchPanel;
 
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
         this.setOpaque(false);

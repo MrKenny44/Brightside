@@ -8,14 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BoardPanel extends JPanel {
-    public int currentWaveTile;
-    public int currentRockTile;
+    int currentWaveTile;
+    int currentRockTile;
 
 
-    int currentLoop = 0;
-    int boardWidth, boardHeight;
-    List<FieldPanel> fields;
-    MatchPanel matchPanel;
+    private int currentLoop = 0;
+    private final int boardWidth, boardHeight;
+    private final MatchPanel matchPanel;
 
     final int TILE_SIZE = 64;
 
@@ -30,7 +29,7 @@ public class BoardPanel extends JPanel {
         this.setOpaque(false);
 
 
-        fields = initFields();
+        List<FieldPanel> fields = initFields();
 
         currentWaveTile = 0;
         currentRockTile = 0;
@@ -64,7 +63,6 @@ public class BoardPanel extends JPanel {
     }
 
     public void updateBoard(){
-        //updateTile();
         for(Component fp: this.getComponents())
         {
             ((FieldPanel) fp).updateField();

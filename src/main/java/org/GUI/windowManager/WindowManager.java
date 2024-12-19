@@ -41,7 +41,7 @@ public class WindowManager {
         final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
         final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
 
-        MatchFrame matchFrame = new MatchFrame(this, this.maxProgress, this.maxLane, windowWidth, windowHeight);
+        MatchFrame matchFrame = new MatchFrame(this, this.maxProgress, this.maxLane);
         this.matchFrame = matchFrame;
         matchFrame.setSize(windowWidth, windowHeight);
         matchFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
