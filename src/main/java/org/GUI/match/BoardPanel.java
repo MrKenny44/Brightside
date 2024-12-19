@@ -59,8 +59,12 @@ public class BoardPanel extends JPanel {
         return fields;
     }
 
-    public void updateBoard(){
+    public void updateBoardAnimation(){
         updateTile();
+    }
+
+    public void updateBoard(){
+        //updateTile();
         for(Component fp: this.getComponents())
         {
             ((FieldPanel) fp).updateField();

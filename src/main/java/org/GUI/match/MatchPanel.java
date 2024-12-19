@@ -100,7 +100,7 @@ public class MatchPanel extends JPanel
         this.add(new JButton(), gbc);*/
 
 
-        tileChangeTimer = new Timer(500, (ActionEvent e) -> updateAll());
+        tileChangeTimer = new Timer(500, (ActionEvent e) -> this.updateBoardAnimation());
         tileChangeTimer.start();
 
     }
@@ -120,7 +120,11 @@ public class MatchPanel extends JPanel
 
     }
 
-    private void updateAll()
+    public void updateBoardAnimation(){
+        boardPanel.updateBoardAnimation();
+    }
+
+    public void updateAll()
     {
         boardPanel.updateBoard();
         southPanel.updateSouthPanel();

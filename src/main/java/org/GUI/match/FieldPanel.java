@@ -48,6 +48,7 @@ public class FieldPanel extends JPanel {
                 super.mousePressed(e);
                 System.out.println(progress + "," + lane);
                 matchPanel.controller.setTarget(new Coordinate(lane, progress));
+                matchPanel.updateAll();
             }
 
             @Override

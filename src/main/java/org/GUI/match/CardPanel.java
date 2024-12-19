@@ -37,6 +37,7 @@ public class CardPanel extends JPanel implements MouseListener {
     @Override
     public void mouseClicked(MouseEvent e) {
         matchPanel.controller.chooseCard(card);
+        matchPanel.updateAll();
     }
 
     @Override

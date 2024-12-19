@@ -47,12 +47,14 @@ public class NavigationPanel extends JPanel
         reverse.addActionListener(e -> {
                 System.out.println("Zug zurücksetzen");
                 matchPanel.controller.resetTurn();
+                matchPanel.updateAll();
                 // DO MEMENTO
         });
         endTurn = createButton("Zug beenden", new Color(255, 255, 255),new Color(255, 255, 255));
         endTurn.addActionListener(e -> {
                 System.out.println("Zug beenden");
                 matchPanel.controller.endTurn();
+                matchPanel.updateAll();
                 // END TURN
         });
         this.add(back);
