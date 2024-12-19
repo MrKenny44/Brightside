@@ -60,7 +60,7 @@ public class FieldPanel extends JPanel {
             @Override
             public void mouseExited(MouseEvent e)
             {
-                markerImage = matchPanel.gallery.markerAtlas.get(0);
+                updateField();
                 repaint();
             }
         });
@@ -87,7 +87,7 @@ public class FieldPanel extends JPanel {
     private BufferedImage getEntityImg (Entity entity){
         if (entity instanceof Ship ship){
             int player = ship.playerID();
-            shipOfCurrentPlayer =(player == matchPanel.getCurrentPlayer().getPlayerID());
+            shipOfCurrentPlayer = (player == matchPanel.getCurrentPlayer().getPlayerID());
             return matchPanel.gallery.shipAtlas.get(player);
 
         }
