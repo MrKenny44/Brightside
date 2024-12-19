@@ -1,6 +1,5 @@
 package org.GUI.match;
 
-import org.controller.MatchController;
 import org.model.Coordinate;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
@@ -26,17 +25,18 @@ public class FieldPanel extends JPanel {
 
 
     BufferedImage markerImage;
-    MatchController controller;
     boolean shipOfCurrentPlayer = false;
+    MatchPanel matchPanel;
 
 
-    public FieldPanel(MatchController controller, int lane, int progress, BoardPanel board) {
+    public FieldPanel(MatchPanel matchPanel, int lane, int progress, BoardPanel board) {
 
+        this.matchPanel = matchPanel;
         this.lane = lane;
         this.progress = progress;
         this.boardPanel = board;
-        this.controller = controller;
-        this.markerImage = boardPanel.gallery.markerAtlas.get(0);
+
+        this.markerImage = matchPanel.gallery.markerAtlas.get(0);
 
         updateField();
         //this.setBorder(BorderFactory.createLineBorder(Color.black));
@@ -47,13 +47,13 @@ public class FieldPanel extends JPanel {
             public void mousePressed(MouseEvent e) {
                 super.mousePressed(e);
                 System.out.println(progress + "," + lane);
-                controller.setTarget(new Coordinate(lane, progress));
+                matchPanel.controller.setTarget(new Coordinate(lane, progress));
             }
 
             @Override
             public void mouseEntered(MouseEvent e)
             {
-                markerImage = boardPanel.gallery.markerAtlas.get(1);
+                markerImage = matchPanel.gallery.markerAtlas.get(1);
                 repaint();
             }
 
@@ -61,7 +61,7 @@ public class FieldPanel extends JPanel {
             @Override
             public void mouseExited(MouseEvent e)
             {
-                markerImage = boardPanel.gallery.markerAtlas.get(0);
+                markerImage = matchPanel.gallery.markerAtlas.get(0);
                 repaint();
             }
         });
@@ -71,16 +71,16 @@ public class FieldPanel extends JPanel {
     public void updateField()
     {
         Coordinate c = new Coordinate(lane, progress);
-        this.imgEntity = getEntityImg(controller.getBoard().get(c));
+        this.imgEntity = getEntityImg(matchPanel.controller.getBoard().get(c));
 
-        List<Coordinate> possibleTargets = controller.getPossibleTargets();
+        List<Coordinate> possibleTargets = matchPanel.controller.getPossibleTargets();
         if(possibleTargets != null){
             if (possibleTargets.contains(c))
             {
-                markerImage = boardPanel.gallery.markerAtlas.get(2);
+                markerImage = matchPanel.gallery.markerAtlas.get(2);
             }else
             {
-                markerImage = boardPanel.gallery.markerAtlas.get(0);
+                markerImage = matchPanel.gallery.markerAtlas.get(0);
             }
         }
     }
@@ -88,15 +88,15 @@ public class FieldPanel extends JPanel {
     private BufferedImage getEntityImg (Entity entity){
         if (entity instanceof Ship ship){
             int player = ship.playerID();
-            shipOfCurrentPlayer =(player == controller.getCurrentPlayer().getPlayerID());
-            return boardPanel.gallery.shipAtlas.get(player);
+            shipOfCurrentPlayer =(player == matchPanel.controller.getCurrentPlayer().getPlayerID());
+            return matchPanel.gallery.shipAtlas.get(player);
 
         }
         else if (entity instanceof Rock){
-            return boardPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
+            return matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
         }
         else if (entity instanceof Mine){
-            return boardPanel.gallery.mineAtlas.get(0);
+            return matchPanel.gallery.mineAtlas.get(0);
         }
 
 
@@ -106,7 +106,7 @@ public class FieldPanel extends JPanel {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        g.drawImage(boardPanel.gallery.waveAtlas.get(boardPanel.currentWaveTile),
+        g.drawImage(matchPanel.gallery.waveAtlas.get(boardPanel.currentWaveTile),
                 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 
         g.drawImage(markerImage,0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
@@ -114,7 +114,7 @@ public class FieldPanel extends JPanel {
         if (this.imgEntity != null){
             if(shipOfCurrentPlayer)
             {
-                g.drawImage(boardPanel.gallery.shipHighlight, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+                g.drawImage(matchPanel.gallery.shipHighlight, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
             }
             g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
         }

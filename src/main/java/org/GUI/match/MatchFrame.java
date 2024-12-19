@@ -14,9 +14,8 @@ public class MatchFrame extends JFrame {
 
     public MatchFrame(WindowManager windowManager, int boardWidth, int boardHeight, int windowWidth, int windowHeight) {
 
-        Match match;
         Setup setup = new Setup();
-        match = setup.withBoard(windowManager.getMaxLane(), windowManager.getMaxProgress())
+        Match match = setup.withBoard(windowManager.getMaxLane(), windowManager.getMaxProgress())
                 .withPlayers(windowManager.getPlayerAmount())
                 .build();
 

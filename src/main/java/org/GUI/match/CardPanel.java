@@ -1,8 +1,5 @@
 package org.GUI.match;
 
-import org.GUI.Gallery;
-import org.controller.MatchController;
-import org.model.Match;
 import org.model.cards.Card;
 
 import javax.swing.*;
@@ -12,17 +9,19 @@ import java.awt.event.MouseListener;
 
 public class CardPanel extends JPanel implements MouseListener {
 
-    Gallery gallery;
+
     Card card;
-    MatchController controller;
 
     private static final int width = 162;
     private static final int height = 302;
 
-    public CardPanel (Gallery gallery, Card card, MatchController controller){
-        this.gallery = gallery;
+    MatchPanel matchPanel;
+
+    public CardPanel (MatchPanel matchPanel, Card card){
+        this.matchPanel = matchPanel;
+
         this.card = card;
-        this.controller = controller;
+
         this.setPreferredSize(new Dimension(width, height));
         this.setOpaque(false);
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -32,12 +31,12 @@ public class CardPanel extends JPanel implements MouseListener {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(gallery.cards.get(card.identifier()), 0,0, 150, 300, null);
+        g.drawImage(matchPanel.gallery.cards.get(card.identifier()), 0,0, 150, 300, null);
     }
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        controller.chooseCard(card);
+        matchPanel.controller.chooseCard(card);
     }
 
     @Override

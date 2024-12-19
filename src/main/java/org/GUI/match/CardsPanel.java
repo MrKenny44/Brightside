@@ -1,7 +1,5 @@
 package org.GUI.match;
 
-import org.GUI.Gallery;
-import org.controller.MatchController;
 import org.model.cards.*;
 import javax.swing.*;
 import java.awt.*;
@@ -11,13 +9,13 @@ public class CardsPanel extends JPanel
 {
     List<Card> playerHand;
 
-    MatchController controller;
-    Gallery gallery;
+    MatchPanel matchPanel;
 
-    public CardsPanel(Gallery gallery, MatchController controller)
+    public CardsPanel(MatchPanel matchPanel)
     {
-        this.controller = controller;
-        this.gallery = gallery;
+        this.matchPanel = matchPanel;
+
+
         this.setLayout(new FlowLayout());
         this.setPreferredSize(new Dimension(1200, 300));
         this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
@@ -27,7 +25,7 @@ public class CardsPanel extends JPanel
 
     public void updateCards()
     {
-        playerHand = controller.getCurrentHand();
+        playerHand = matchPanel.controller.getCurrentHand();
 
         for(Component c :this.getComponents())
         {
@@ -36,7 +34,7 @@ public class CardsPanel extends JPanel
 
         for(Card c: playerHand)
         {
-            this.add(new CardPanel(gallery, c, controller));
+            this.add(new CardPanel(this.matchPanel, c));
         }
         this.repaint();
         this.revalidate();
