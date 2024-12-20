@@ -68,6 +68,5 @@ public class BoardPanel extends JPanel {
             ((FieldPanel) fp).updateField();
         }
         repaint();
-        revalidate();
     }
 }
