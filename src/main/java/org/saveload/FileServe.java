@@ -11,6 +11,7 @@ import org.model.entities.Entity;
 
 import java.io.*;
 import java.util.HashMap;
+import java.util.Random;
 
 
 public class FileServe implements Persistence {
@@ -71,7 +72,7 @@ public class FileServe implements Persistence {
             try (JsonReader reader = new JsonReader(new FileReader(file))) {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                //match.getMemento().saveState(match);
+                match.getBoard().random = new Random();
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

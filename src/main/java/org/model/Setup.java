@@ -2,6 +2,8 @@ package org.model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import org.controller.MatchController;
 import org.model.cards.*;
 
 public class Setup
@@ -53,7 +55,7 @@ public class Setup
         return this;
     }
 
-    public Match build() {
+    public MatchController build() {
         if(currentPlayer == null) {
             currentPlayer = players.getFirst();
         }
@@ -62,7 +64,8 @@ public class Setup
             withPlayers(playerCount);
         }
         board = board.prepared(players.size());
-        return new Match(cardSelection, players, board, currentPlayer);
+        Match match = new Match(cardSelection, players, board, currentPlayer);
+        return new MatchController(match);
     }
 
     private List<Card> getDefaultDeck() {

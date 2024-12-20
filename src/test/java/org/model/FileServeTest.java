@@ -20,7 +20,7 @@ public class FileServeTest {
 
     @BeforeEach
     void setUp() {
-        match = new Setup().build();
+        match = new Setup().build().getMatch();
         fileServe = new FileServe();
         fileServe.save(FileServe.SAVE_SLOT_DEV, match);
         loaded = fileServe.load(FileServe.SAVE_SLOT_DEV);

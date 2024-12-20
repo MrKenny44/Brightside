@@ -19,7 +19,7 @@ public class MatchTest {
 
     @BeforeEach
     void setUp() {
-        match = new Setup().build();
+        match = new Setup().build().getMatch();
     }
 
     /*

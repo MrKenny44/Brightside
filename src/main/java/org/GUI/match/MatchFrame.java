@@ -15,11 +15,10 @@ public class MatchFrame extends JFrame {
     public MatchFrame(WindowManager windowManager, int boardWidth, int boardHeight) {
 
         Setup setup = new Setup();
-        Match match = setup.withBoard(windowManager.getMaxLane(), windowManager.getMaxProgress())
+        MatchController controller = setup.withBoard(windowManager.getMaxLane(), windowManager.getMaxProgress())
                 .withPlayers(windowManager.getPlayerAmount())
                 .build();
 
-        MatchController controller = new MatchController(match);
 
         MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight);
 

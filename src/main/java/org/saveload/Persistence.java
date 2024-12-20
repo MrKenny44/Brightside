@@ -4,10 +4,10 @@ import org.model.Match;
 
 public interface Persistence {
 
-  public boolean save(String identifier, Match match);
+  boolean save(String identifier, Match match);
 
-  public Match load(String identifier);
+  Match load(String identifier);
 
-  public boolean delete(String identifier);
+  boolean delete(String identifier);
 
 }
