@@ -16,6 +16,7 @@ import java.util.List;
 public class FieldPanel extends JPanel {
 
     private BufferedImage imgEntity = null;
+    private Entity entity = null;
 
     private final BoardPanel boardPanel;
 
@@ -85,6 +86,7 @@ public class FieldPanel extends JPanel {
     }
 
     private BufferedImage getEntityImg (Entity entity){
+        this.entity = entity;
         if (entity instanceof Ship ship){
             int player = ship.playerID();
             shipOfCurrentPlayer = (player == matchPanel.getCurrentPlayer().getPlayerID());
@@ -97,8 +99,6 @@ public class FieldPanel extends JPanel {
         else if (entity instanceof Mine){
             return matchPanel.gallery.mineAtlas.get(0);
         }
-
-
         return null;
     }
 
@@ -110,12 +110,16 @@ public class FieldPanel extends JPanel {
 
         g.drawImage(markerImage,0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 
-        if (this.imgEntity != null){
+        if (this.entity instanceof Ship){
             if(shipOfCurrentPlayer)
             {
                 g.drawImage(matchPanel.gallery.shipHighlight, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
             }
-            g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
         }
+        else if(this.entity instanceof Rock)
+        {
+            this.imgEntity = matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
+        }
+        g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
     }
 }
