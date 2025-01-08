@@ -43,7 +43,6 @@ public class WindowManager {
         MatchFrame matchFrame = new MatchFrame(this, this.maxProgress, this.maxLane);
         this.matchFrame = matchFrame;
         matchFrame.setSize(windowWidth, windowHeight);
-        matchFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         showMatch();
     }
 

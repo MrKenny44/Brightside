@@ -21,7 +21,7 @@ public class MatchFrame extends JFrame {
 
 
         MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight);
-
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
