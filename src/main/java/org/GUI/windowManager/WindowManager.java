@@ -12,7 +12,7 @@ import java.awt.*;
 
 //TODO: Start-> Infos mithilfe Setup -> Match -> MatchController
 public class WindowManager {
-
+    //test git push
     MenuFrame menuFrame = null;
     MatchFrame matchFrame = null;
 
