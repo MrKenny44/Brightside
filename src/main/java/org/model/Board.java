@@ -52,25 +52,36 @@ public class Board implements MoveResolver
 
 	public Board prepared()
 	{
-		return this.prepared(maxLane - 2);
+		int numberOfPlayers = maxLane - 2;
+		return this.prepared(numberOfPlayers);
+	}
+
+	public Board prepared(int numberOfPlayers)
+	{
+		int[] shipIDs = new int[numberOfPlayers];
+		for(int i=0; i<numberOfPlayers; i++)
+		{ shipIDs[i] = i; }
+		return this.prepared(shipIDs);
 	}
 
 	/**
 	 * TODO: Parameter muss die Liste der Player sein, damit Player IDs richtig den Schiffen zugeordnet werden können
 	 */
-	public Board prepared(int players)
+	public Board prepared(int[] players)
 	{
-		if(players > maxLane)
+		int numberOfPlayers = players.length;
+		if(numberOfPlayers > maxLane)
 			{ throw new RuntimeException("Not enough space for all players."); }
 
-		int unusedLanes = maxLane - players;
+		int unusedLanes = maxLane - numberOfPlayers;
 		int unusedLanesLeftSide = unusedLanes / 2;
 		int firstLaneWithShip = unusedLanesLeftSide + 1;
 
-		for(int i=0; i<players; i++)
+		for(int i=0; i<numberOfPlayers; i++)
 		{
 			int lane = firstLaneWithShip + i;
-			placeEntity(new Coordinate(lane, 1), new Ship(i));
+			int idOfPlacedShip = players[i];
+			placeEntity(new Coordinate(lane, 1), new Ship(idOfPlacedShip));
 		}
 
 		return this;

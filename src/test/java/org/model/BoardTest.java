@@ -1,9 +1,7 @@
 package org.model;
 
 import org.model.entities.*;
-
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardTest
@@ -19,13 +17,13 @@ public class BoardTest
 	@Test void
 	preparing_a_board_for_play_puts_the_given_number_of_players_on_the_lowest_progress_position()
 	{
-		var boardWith3Ships = new Board().prepared(3);
+		var boardWith3Ships = new Board().prepared(new int[]{0,1,2});
 		assertTrue(boardWith3Ships.at(new Coordinate(2,1)).get().isShip());
 		assertTrue(boardWith3Ships.at(new Coordinate(3,1)).get().isShip());
 		assertTrue(boardWith3Ships.at(new Coordinate(4,1)).get().isShip());
 		assertTrue(boardWith3Ships.at(new Coordinate(2,3)).isEmpty());
 
-		var boardWith5Ships = new Board().prepared(5);
+		var boardWith5Ships = new Board().prepared(new int[]{0,1,2,3,4});
 		assertTrue(boardWith5Ships.at(new Coordinate(1,1)).get().isShip());
 		assertTrue(boardWith5Ships.at(new Coordinate(2,1)).get().isShip());
 		assertTrue(boardWith5Ships.at(new Coordinate(3,1)).get().isShip());
@@ -430,6 +428,17 @@ public class BoardTest
 		assertTrue(boardAfterHook.at(victimPosition).isEmpty());
 		assertTrue(boardAfterHook.at(attackerGoesTo).get().isShip(0));
 		assertTrue(boardAfterHook.at(victimGoesTo).get().isShip(1));
+	}
+
+	@Test void
+	players_are_ranked_by_the_order_in_which_they_reach_the_highest_possible_progress()
+	{
+		/*var boardBeforeWinning = new Board(5,10)
+				.placeEntity(new Coordinate(2,9), new Ship(0))
+				.placeEntity(new Coordinate(3,9), new Ship(1))
+				.placeEntity(new Coordinate(5,9), new Ship(2))
+				.moveShip(0, Direction.FORWARD_LEFT)
+				.moveShip(1, Direction.FORWARD)*/
 	}
 
 }
