@@ -91,7 +91,7 @@ public class Board implements MoveResolver
 
 	public List<Integer> winners()
 	{
-		return Arrays.asList(1,0);
+		return this.winners;
 	}
 
 	public Board makeMove(Move move, int playerID)
@@ -397,55 +397,76 @@ public class Board implements MoveResolver
 
 	public Board placeEntity(Coordinate position, Entity placedEntity)
 	{
-		if(!positionIsInBounds(position))
-			{ return this; }
 
-		if(at(position).isEmpty())
+		if(!positionIsInBounds(position))
 		{
-			boardLayout.put(position, placedEntity);
 			return this;
 		}
-
-		var preexistingEntity = at(position).get();
-
-		var collision = placedEntity.landOn(preexistingEntity);
-
-		switch(collision)
+		else if(at(position).isEmpty())
 		{
-			case ROCK_LANDS_ON_ANYTHING ->
-				{ throw new RuntimeException("Cannot put Rock on non-empty space. This case needs checking."); }
+			boardLayout.put(position, placedEntity);
+		}
+		else
+		{
+			var preexistingEntity = at(position).get();
 
-			case SHIP_LANDS_ON_SHIP ->
-				{ throw new RuntimeException("Cannot put ship on other ship. This case needs checking."); }
+			var collision = placedEntity.landOn(preexistingEntity);
 
-			case MINE_LANDS_ON_MINE ->
-				{ boardLayout.remove(position); }
+			switch (collision) {
+				case ROCK_LANDS_ON_ANYTHING -> {
+					throw new RuntimeException("Cannot put Rock on non-empty space. This case needs checking.");
+				}
 
-			case MINE_LANDS_ON_ROCK ->
-			{
-				boardLayout.remove(position);
-				spawnRock();
+				case SHIP_LANDS_ON_SHIP -> {
+					throw new RuntimeException("Cannot put ship on other ship. This case needs checking.");
+				}
+
+				case MINE_LANDS_ON_MINE -> {
+					boardLayout.remove(position);
+				}
+
+				case MINE_LANDS_ON_ROCK -> {
+					boardLayout.remove(position);
+					spawnRock();
+				}
+
+				case MINE_LANDS_ON_SHIP -> {
+					setBack(((Ship) preexistingEntity).playerID());
+				}
+
+				case SHIP_LANDS_ON_MINE -> {
+					boardLayout.put(position, placedEntity);
+					setBack(((Ship) placedEntity).playerID());
+				}
+
+				case SHIP_LANDS_ON_ROCK -> {
+					boardLayout.put(position, placedEntity);
+					setBack(((Ship) placedEntity).playerID());
+					spawnRock();
+				}
+
 			}
+		}
 
-			case MINE_LANDS_ON_SHIP ->
-				{ setBack(((Ship)preexistingEntity).playerID()); }
+		if (placedEntity.isShip())
+		{
+			var placedShipID = ((Ship) placedEntity).playerID();
 
-			case SHIP_LANDS_ON_MINE ->
+			if (isOnLastProgress(placedShipID) && !winners.contains(placedShipID))
 			{
-				boardLayout.put(position, placedEntity);
-				setBack(((Ship)placedEntity).playerID());
+				winners.add(placedShipID);
+				var shipPosition = findShip(placedShipID).e1();
+				this.clear(shipPosition);
 			}
-
-			case SHIP_LANDS_ON_ROCK ->
-			{
-				boardLayout.put(position, placedEntity);
-				setBack(((Ship)placedEntity).playerID());
-				spawnRock();
-			}
-
 		}
 
 		return this;
+	}
+
+
+	private boolean isOnLastProgress(int playerID)
+	{
+		return findShip(playerID).e1().progress() == this.maxProgress;
 	}
 
 

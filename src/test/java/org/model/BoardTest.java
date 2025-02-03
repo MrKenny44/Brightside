@@ -71,22 +71,14 @@ public class BoardTest
 		var boardWithShipsInCorners =
 				new Board()
 						.placeEntity(new Coordinate(1,1), new Ship(1))
-						.placeEntity(new Coordinate(1,10), new Ship(2))
-						.placeEntity(new Coordinate(5,10), new Ship(3))
-						.placeEntity(new Coordinate(5,1), new Ship(4));
+						.placeEntity(new Coordinate(5,1), new Ship(2));
 
 		var couldMoveThroughLowerLeftCorner = boardWithShipsInCorners
 				.canMoveShip(1, new Direction[]{Direction.BACKWARD_LEFT}).isValid();
-		var couldMoveThroughUpperLeftCorner = boardWithShipsInCorners
-				.canMoveShip(2, new Direction[]{Direction.FORWARD_LEFT}).isValid();
-		var couldMoveThroughUpperRightCorner = boardWithShipsInCorners
-				.canMoveShip(3, new Direction[]{Direction.FORWARD_RIGHT}).isValid();
 		var couldMoveThroughLowerRightCorner = boardWithShipsInCorners
-				.canMoveShip(4, new Direction[]{Direction.BACKWARD_RIGHT}).isValid();
+				.canMoveShip(2, new Direction[]{Direction.BACKWARD_RIGHT}).isValid();
 
 		assertFalse(couldMoveThroughLowerLeftCorner);
-		assertFalse(couldMoveThroughUpperLeftCorner);
-		assertFalse(couldMoveThroughUpperRightCorner);
 		assertFalse(couldMoveThroughLowerRightCorner);
 
 	}
@@ -434,24 +426,42 @@ public class BoardTest
 	}
 
 	@Test void
-	players_are_ranked_by_the_order_in_which_they_reach_the_highest_possible_progress()
+	winning_players_are_ranked_by_the_order_in_which_they_reach_the_highest_possible_progress()
 	{
 		var board = new Board(5,10)
 				.placeEntity(new Coordinate(2,9), new Ship(0))
 				.placeEntity(new Coordinate(3,9), new Ship(1))
-				.placeEntity(new Coordinate(5,9), new Ship(2))
-				.moveShip(1, Direction.FORWARD_LEFT)
+				.placeEntity(new Coordinate(4,9), new Ship(2))
+				.moveShip(1, Direction.FORWARD)
 				.moveShip(0, Direction.FORWARD);
 
 		var expectedWinners = Arrays.asList(1,0);
+		assertEquals(expectedWinners, board.winners());
 
-		assertTrue(board.winners().equals(expectedWinners));
-
-		board = board.moveShip(2, Direction.FORWARD);
-
+		var boardWithExtraWinner = board.moveShip(2, Direction.FORWARD);
 		var newExpectedWinners = Arrays.asList(1,0,2);
+		assertEquals(newExpectedWinners, boardWithExtraWinner.winners());
+	}
 
-		assertTrue(board.winners().equals(newExpectedWinners));
+	@Test void
+	winning_ships_are_removed_from_the_board()
+	{
+		var board = new Board(5,10)
+				.placeEntity(new Coordinate(3,9), new Ship(0))
+				.moveShip(0, Direction.FORWARD);
+
+		assertTrue(board.at(new Coordinate(3,10)).isEmpty());
+	}
+
+	@Test void
+	momentarily_reaching_the_last_progress_but_being_set_back_does_not_count_as_winning()
+	{
+		var board = new Board(5,10)
+				.placeEntity(new Coordinate(3,9), new Ship(0))
+				.placeEntity(new Coordinate(3,10), new Mine())
+				.moveShip(0, Direction.FORWARD);
+
+		assertTrue(board.winners.isEmpty());
 	}
 
 }
