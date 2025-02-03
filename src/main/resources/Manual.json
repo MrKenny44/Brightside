@@ -2,24 +2,24 @@
 {
   "Anleitungsinhalt" : [
     {
-      "Titel": "Deck",
-      "pic": "src/main/resources/waves/waves.png",
-      "Inhalt" : "1 Abschleppen \n 1 Breitseite l \n 1 Breitseite r \n  1 Minen \n 1 Rammen \n 3 Steuern \n 1 Springen/Überholmanöver \n 1 Feld vor \n 2 Felder vor \n"
+      "title": "Mehrere Bilder",
+      "text": "Dies ist ein test für mehrere Bilder",
+      "picPath": ["src/main/resources/rocks/Felsen_oben_1.png", "src/main/resources/rocks/Felsen_oben_1.png"]
     },
     {
-      "Titel": "Deck",
-      "pic": "src/main/resources/waves/waves.png",
-      "Inhalt" : "1 Abschleppen \n 1 Breitseite l \n 1 Breitseite r \n  1 Minen \n 1 Rammen \n 3 Steuern \n 1 Springen/Überholmanöver \n 1 Feld vor \n 2 Felder vor \n"
+      "title": "Karten",
+      "text": "Diese Karten sind im Deck zu finden",
+      "picPath": ["src/main/resources/cards/cards.png"]
     },
     {
-      "Titel": "Deck",
-      "pic": "src/main/resources/waves/waves.png",
-      "Inhalt" : "1 Abschleppen \n 1 Breitseite l \n 1 Breitseite r \n  1 Minen \n 1 Rammen \n 3 Steuern \n 1 Springen/Überholmanöver \n 1 Feld vor \n 2 Felder vor \n"
+      "title": "Mehrere Bilder",
+      "text": "Dies ist ein test für mehrere Bilder",
+      "picPath": ["src/main/resources/rocks/Felsen_oben_1.png", "src/main/resources/rocks/Felsen_oben_1.png"]
     },
     {
-      "Titel": "Deck",
-      "pic": "src/main/resources/waves/waves.png",
-      "Inhalt" : "1 Abschleppen \n 1 Breitseite l \n 1 Breitseite r \n  1 Minen \n 1 Rammen \n 3 Steuern \n 1 Springen/Überholmanöver \n 1 Feld vor \n 2 Felder vor \n"
+      "title": "Deck",
+      "text": "Das Deck besteht aus mehreren Karten. Zu Spielstart hat jeder Spieler x Karten auf der Hand. \n Zu Runden Begin werden y Karten gezogen",
+      "picPath": []
     }
   ]
 }

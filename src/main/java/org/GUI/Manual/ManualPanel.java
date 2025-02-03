@@ -10,7 +10,7 @@ public class ManualPanel extends JPanel
     private final static int border = 10;
     private final static Font manualFont = new Font(Font.DIALOG, Font.PLAIN, 20);
 
-    public ManualPanel(String title, BufferedImage pic, String text){
+    public ManualPanel(String title, String text, BufferedImage... pics){
         this.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
         this.setBackground(Color.LIGHT_GRAY);
 
@@ -26,10 +26,15 @@ public class ManualPanel extends JPanel
         titlePanel.setFont(manualFont);
         innerPanel.add(titlePanel, BorderLayout.NORTH);
 
-        JLabel picLabel = new JLabel();
-        picLabel.setIcon(new ImageIcon(pic));
-        picLabel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
-        innerPanel.add(picLabel, BorderLayout.CENTER);
+        for(BufferedImage pic : pics)
+        {
+            JLabel picLabel = new JLabel();
+            picLabel.setIcon(new ImageIcon(pic));
+            picLabel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
+            innerPanel.add(picLabel);
+        }
+        innerPanel.revalidate();
+        innerPanel.repaint();
 
         JTextArea textArea = new JTextArea();
         textArea.setText(text);
@@ -37,7 +42,6 @@ public class ManualPanel extends JPanel
         //textArea.setLineWrap(true);
         textArea.setFont(manualFont);
         innerPanel.add(textArea, BorderLayout.SOUTH);
-
         this.add(innerPanel);
     }
 }
