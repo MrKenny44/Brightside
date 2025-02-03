@@ -7,7 +7,6 @@ import java.util.List;
 
 public class Match
 {
-
 	private Player currentPlayer;
 	private Board board;
 	private List<Player> players;
@@ -15,7 +14,6 @@ public class Match
 	private int numberTurns;
 	private int numberRounds;
 	private Memento memento;
-	private MatchState matchState;
 
 	public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{
@@ -27,15 +25,11 @@ public class Match
 		memento.saveState(this);
 		numberTurns = 0;
 		numberRounds = 1;
-		matchState = MatchState.RUNNING;
 	}
 
 	public Board executeMove(Move move)
 	{
 		board = board.makeMove(move, currentPlayer.getPlayerID());
-		if(isGameOver()) {
-			setMatchState(MatchState.GAME_OVER);
-		}
 		return board;
 	}
 
@@ -116,18 +110,6 @@ public class Match
 
 	private boolean roundFinished() {
 		return numberTurns == players.size();
-	}
-
-	public boolean isGameOver() {
-		return getCurrentPlayerPosition().lane() == board.maxLane;
-	}
-
-	public void setMatchState(MatchState matchState) {
-		this.matchState = matchState;
-	}
-
-	public MatchState getMatchState() {
-		return matchState;
 	}
 
 }
