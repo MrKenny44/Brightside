@@ -194,5 +194,13 @@ public class MatchController {
     public int getRequiredFields() {
         return requiredFields;
     }
+
+    public boolean isGameOver() {
+        return match.getActivePlayers().size() == 1;
+    }
+
+    public List<Integer> getWinners() {
+        return match.getBoard().winners;
+    }
 }
 
