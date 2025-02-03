@@ -1,8 +1,7 @@
 package org.model.moves;
 
-import org.model.Board;
-import org.model.Direction;
-import org.util.T2;
+import org.model.board.Board;
+import org.model.board.Direction;
 
 import java.util.Arrays;
 

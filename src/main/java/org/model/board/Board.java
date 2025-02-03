@@ -1,5 +1,7 @@
-package org.model;
+package org.model.board;
 
+import org.model.MoveResolver;
+import org.model.MoveResult;
 import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
@@ -27,7 +29,7 @@ public class Board implements MoveResolver
 		this.maxLane = maxLane;
 	}
 
-	Board()
+	public Board()
 	{
 		this(5, 10);
 	}
@@ -504,7 +506,7 @@ public class Board implements MoveResolver
 	}
 
 
-	Board driftMines()
+	public Board driftMines()
 	{
 		var minePositions = boardLayout.entrySet().stream()
 			.filter((entry) -> entry.getValue().isMine())
@@ -532,7 +534,7 @@ public class Board implements MoveResolver
 				&& coordinate.progress() <= maxProgress;
 	}
 
-	Optional<Entity> at(Coordinate coordinate)
+	public Optional<Entity> at(Coordinate coordinate)
 	{
 		return Optional.ofNullable(boardLayout.get(coordinate));
 	}

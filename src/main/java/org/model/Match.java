@@ -1,4 +1,6 @@
 package org.model;
+import org.model.board.Board;
+import org.model.board.Coordinate;
 import org.model.moves.Move;
 import org.model.cards.*;
 import org.saveload.Memento;

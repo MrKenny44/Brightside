@@ -1,6 +1,6 @@
 package org.model.entities;
 
-import org.model.Collision;
+import org.model.board.Collision;
 
 public class Rock implements Entity
 {

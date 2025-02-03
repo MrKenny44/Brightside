@@ -1,5 +1,10 @@
-package org.model;
+package org.model.Board;
 
+import org.junit.jupiter.api.Assertions;
+import org.model.MoveResult;
+import org.model.board.Board;
+import org.model.board.Coordinate;
+import org.model.board.Direction;
 import org.model.entities.*;
 import org.junit.jupiter.api.Test;
 
@@ -297,7 +302,7 @@ public class BoardTest
 				.placeEntity(new Coordinate(3,8), new Ship(0))
 				.canLayMines(0, new Coordinate[]{new Coordinate(2,12), new Coordinate(4,12)});
 
-		assertEquals(MoveResult.OUT_OF_BOUNDS, result);
+		Assertions.assertEquals(MoveResult.OUT_OF_BOUNDS, result);
 	}
 
 	@Test void

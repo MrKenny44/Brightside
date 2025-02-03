@@ -1,8 +1,7 @@
 package org.saveload;
 
 import com.google.gson.*;
-import org.model.Coordinate;
-import org.model.entities.Entity;
+import org.model.board.Coordinate;
 
 import java.lang.reflect.Type;
 

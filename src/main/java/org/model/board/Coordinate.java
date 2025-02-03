@@ -1,10 +1,8 @@
-package org.model;
-
-import java.io.Serializable;
+package org.model.board;
 
 public record Coordinate (int lane, int progress)
 {
-    Coordinate plus(Direction direction)
+    public Coordinate plus(Direction direction)
     {
         return direction.appliedTo(this);
     }

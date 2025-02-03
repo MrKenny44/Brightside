@@ -3,7 +3,7 @@ package org.saveload;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
-import org.model.Coordinate;
+import org.model.board.Coordinate;
 import org.model.Match;
 import org.model.cards.Card;
 import org.model.entities.Entity;

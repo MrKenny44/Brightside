@@ -1,9 +1,9 @@
 package org.model;
 
-import com.google.gson.JsonElement;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.model.board.Coordinate;
 import org.model.cards.Card;
 import org.saveload.FileServe;
 

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.controller.MatchController;
+import org.model.board.Board;
 import org.model.cards.*;
 
 public class Setup

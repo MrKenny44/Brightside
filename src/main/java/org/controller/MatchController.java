@@ -1,6 +1,8 @@
 package org.controller;
 
 import org.model.*;
+import org.model.board.Board;
+import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;

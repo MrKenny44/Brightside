@@ -1,5 +1,7 @@
 package org.model;
 
+import org.model.board.Coordinate;
+import org.model.board.Direction;
 import org.model.moves.Move;
 
 public interface MoveResolver
