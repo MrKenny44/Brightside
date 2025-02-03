@@ -26,7 +26,6 @@ public class BoardTest
 		assertTrue(boardWith3Ships.at(new Coordinate(2,1)).get().isShip());
 		assertTrue(boardWith3Ships.at(new Coordinate(3,1)).get().isShip());
 		assertTrue(boardWith3Ships.at(new Coordinate(4,1)).get().isShip());
-		assertTrue(boardWith3Ships.at(new Coordinate(2,3)).isEmpty());
 
 		var boardWith5Ships = new Board().prepared(new int[]{0,1,2,3,4});
 		assertTrue(boardWith5Ships.at(new Coordinate(1,1)).get().isShip());
@@ -259,23 +258,18 @@ public class BoardTest
 	@Test void
 	the_number_of_rocks_does_not_change_after_a_collision_between_a_rock_and_a_ship()
 	{
-		var boardAfterCollision = new Board()
+		var boardAfterCollision = new Board(5,10)
 			.placeEntity(new Coordinate(3,4), new Rock())
 			.placeEntity(new Coordinate(3,3), new Ship(1))
 			.moveShip(1, Direction.FORWARD);
 
 		assertTrue(boardAfterCollision.at(new Coordinate(3,2)).get().isShip(1));
-		assertTrue(boardAfterCollision.boardLayout()
-			.entrySet()
-			.stream()
-			.filter(ent -> ent.getValue().isRock())
-			.count() == 1);
-	}
-
-	@Test void
-	rocks_will_not_spawn_in_progresses_behind_the_last_ship()
-	{
-		// TBD
+		assertEquals(1,
+			boardAfterCollision.boardLayout()
+				.entrySet()
+				.stream()
+				.filter(ent -> ent.getValue().isRock())
+				.count());
 	}
 
 	@Test void

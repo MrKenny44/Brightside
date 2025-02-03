@@ -6,9 +6,9 @@ import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
 
+
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.random.RandomGenerator;
 
 public class Board implements MoveResolver
 {
@@ -17,11 +17,10 @@ public class Board implements MoveResolver
 	public int maxLane;
 
 	public HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
-	public transient RandomGenerator random = new Random();
 
-	public List<Integer> winners = new ArrayList<Integer>();
+	public List<Integer> winners = new ArrayList<>();
 
-
+	public RockSpawner rockSpawner = new RandomRockSpawner();
 
 	public Board(int maxLane, int maxProgress)
 	{
@@ -87,6 +86,9 @@ public class Board implements MoveResolver
 			int idOfPlacedShip = players[i];
 			placeEntity(new Coordinate(lane, 1), new Ship(idOfPlacedShip));
 		}
+
+		for(int i=0; i<maxLane; i++)
+			{ rockSpawner.spawnRock(this); }
 
 		return this;
 	}
@@ -474,27 +476,7 @@ public class Board implements MoveResolver
 
 	private Board spawnRock()
 	{
-		var lowestProgress
-			= boardLayout.entrySet().stream()
-			.filter((entry) -> entry.getValue().isShip())
-			.map((entry) -> entry.getKey().progress())
-			.min(Integer::compare)
-			.orElse(1);
-
-		Coordinate targetCoordinate;
-
-		do
-		{
-			var targetLane = random.nextInt(maxLane) + 1;
-			var targetProgress = random.nextInt(maxProgress - lowestProgress) + lowestProgress + 1;
-
-			targetCoordinate = new Coordinate(targetLane, targetProgress);
-		}
-		while(at(targetCoordinate).isPresent());
-
-		placeEntity(targetCoordinate, new Rock());
-
-		return this;
+		return rockSpawner.spawnRock(this);
 	}
 
 
