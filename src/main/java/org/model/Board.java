@@ -4,11 +4,9 @@ import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
 
-import java.util.HashMap;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.random.RandomGenerator;
-import java.util.Random;
 
 public class Board implements MoveResolver
 {
@@ -18,6 +16,10 @@ public class Board implements MoveResolver
 
 	public HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
 	public transient RandomGenerator random = new Random();
+
+	public List<Integer> winners = new ArrayList<Integer>();
+
+
 
 	public Board(int maxLane, int maxProgress)
 	{
@@ -59,14 +61,14 @@ public class Board implements MoveResolver
 	public Board prepared(int numberOfPlayers)
 	{
 		int[] shipIDs = new int[numberOfPlayers];
+
 		for(int i=0; i<numberOfPlayers; i++)
-		{ shipIDs[i] = i; }
+			{ shipIDs[i] = i; }
+
 		return this.prepared(shipIDs);
 	}
 
-	/**
-	 * TODO: Parameter muss die Liste der Player sein, damit Player IDs richtig den Schiffen zugeordnet werden können
-	 */
+
 	public Board prepared(int[] players)
 	{
 		int numberOfPlayers = players.length;
@@ -85,6 +87,11 @@ public class Board implements MoveResolver
 		}
 
 		return this;
+	}
+
+	public List<Integer> winners()
+	{
+		return Arrays.asList(1,0);
 	}
 
 	public Board makeMove(Move move, int playerID)

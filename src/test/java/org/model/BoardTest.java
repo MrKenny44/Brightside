@@ -2,6 +2,9 @@ package org.model;
 
 import org.model.entities.*;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardTest
@@ -433,12 +436,22 @@ public class BoardTest
 	@Test void
 	players_are_ranked_by_the_order_in_which_they_reach_the_highest_possible_progress()
 	{
-		/*var boardBeforeWinning = new Board(5,10)
+		var board = new Board(5,10)
 				.placeEntity(new Coordinate(2,9), new Ship(0))
 				.placeEntity(new Coordinate(3,9), new Ship(1))
 				.placeEntity(new Coordinate(5,9), new Ship(2))
-				.moveShip(0, Direction.FORWARD_LEFT)
-				.moveShip(1, Direction.FORWARD)*/
+				.moveShip(1, Direction.FORWARD_LEFT)
+				.moveShip(0, Direction.FORWARD);
+
+		var expectedWinners = Arrays.asList(1,0);
+
+		assertTrue(board.winners().equals(expectedWinners));
+
+		board = board.moveShip(2, Direction.FORWARD);
+
+		var newExpectedWinners = Arrays.asList(1,0,2);
+
+		assertTrue(board.winners().equals(newExpectedWinners));
 	}
 
 }
