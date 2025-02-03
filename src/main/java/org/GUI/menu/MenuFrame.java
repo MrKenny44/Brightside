@@ -40,6 +40,10 @@ public class MenuFrame extends JFrame
         start.setFont(font);
         start.addActionListener(e -> startGame());
 
+        JButton load = new JButton("Laden");
+        load.setPreferredSize(new Dimension(400,200));
+        load.setFont(font);
+        load.addActionListener(e -> loadGame());
 
         JButton close = new JButton("Beenden");
         close.setPreferredSize(new Dimension(400,200));
@@ -55,6 +59,7 @@ public class MenuFrame extends JFrame
 
 
         buttonPanel.add(start, BorderLayout.EAST);
+        buttonPanel.add(load, BorderLayout.CENTER);
         buttonPanel.add(close, BorderLayout.WEST);
 
         this.add(inputPanel, BorderLayout.CENTER);
@@ -174,6 +179,10 @@ public class MenuFrame extends JFrame
     {
         windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress);
         windowManager.showMatch();
+    }
+
+    private void loadGame(){
+        System.out.println("load...");
     }
 
     public void setRunningGame(){
