@@ -18,8 +18,7 @@ public class Match
 	private int numberTurns;
 	private int numberRounds;
 	private Memento memento;
-
-
+	private MatchState matchState;
 
 	public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{
@@ -32,30 +31,42 @@ public class Match
 		memento.saveState(this);
 		numberTurns = 0;
 		numberRounds = 1;
+		matchState = MatchState.RUNNING;
 	}
 
 	public Board executeMove(Move move)
 	{
-		board = board.makeMove(move, currentPlayer.getPlayerID());
-		if(board.winners.contains(currentPlayer.getPlayerID())){
-			endTurn();
+		if(matchState.isRunning()) {
+			board = board.makeMove(move, currentPlayer.getPlayerID());
+			if(board.winners.contains(currentPlayer.getPlayerID())){
+				endTurn();
+			}
 		}
 		return board;
 	}
 
 	public void endTurn()
 	{
-		currentPlayer.getLoadout().drawCards(2);
-		if(!removeWinnersFromActivePlayers()) {
-			setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
-		} else
-			setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
-		numberTurns++;
-		if(roundFinished())
+		if(matchState.isRunning())
 		{
-			endRound();
+			currentPlayer.getLoadout().drawCards(2);
+			if(!removeWinnerFromActivePlayers())
+			{
+				setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
+				numberTurns++;
+			} else
+			{
+				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
+			}
+			if(roundFinished())
+			{
+				endRound();
+			}
+			memento.saveState(this);
+			if(activePlayers.size() == 1) {
+				setMatchState(MatchState.STOPPED);
+			}
 		}
-		memento.saveState(this);
 	}
 
 	private void endRound()
@@ -65,7 +76,7 @@ public class Match
 		numberRounds++;
 	}
 
-	private boolean removeWinnersFromActivePlayers() {
+	private boolean removeWinnerFromActivePlayers() {
 		if (board.winners.contains(currentPlayer.getPlayerID())) {
 			activePlayers.remove(currentPlayer);
 			return true;
@@ -139,6 +150,14 @@ public class Match
 
 	private boolean roundFinished() {
 		return numberTurns == activePlayers.size();
+	}
+
+	private void setMatchState(MatchState matchState) {
+		this.matchState = matchState;
+	}
+
+	public MatchState getMatchState() {
+		return matchState;
 	}
 
 }

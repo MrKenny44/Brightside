@@ -3,6 +3,7 @@ package org.GUI.menu.loadSlots;
 import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.io.File;
@@ -26,9 +27,14 @@ public class LoadSlotsDialog extends JDialog {
         slotsPanel.setLayout(new BoxLayout(slotsPanel, BoxLayout.Y_AXIS));
 
         for (int i = 0; i < this.numOfSlots; i++) {
+            int slotNum = (i+1);
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // nach von Oben
 
-            JButton slotButton = new JButton("Slot " + (i+1) + " (frei)");
+            JButton slotButton = new JButton("Slot " + slotNum);
+            if (isFileMissing(""+slotNum)){
+                slotButton.setEnabled(false);
+            }
+
             slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotButton.addActionListener(e -> loadSlot(e.getSource()));
             slotsPanel.add(slotButton);
@@ -62,13 +68,35 @@ public class LoadSlotsDialog extends JDialog {
 
     private void fileChooserFunction(Object src) {
         int returnVal = fileChooser.showOpenDialog(null);
-        fileChooser.setFileFilter(new FileNameExtensionFilter("JSON-Dateien (*.json)", "json"));
+        //fileChooser.setFileFilter(new FileNameExtensionFilter("JSON-Dateien (*.json)", "json"));
+        fileChooser.setFileFilter(new FileFilter() {
+            @Override
+            public boolean accept(File f) {
+                // Accept directories and JSON files
+                return f.isDirectory() || f.getName().toLowerCase().endsWith(".json");
+            }
+
+            @Override
+            public String getDescription() {
+                return "JSON Files (*.json)";
+            }
+        });
         if (returnVal == JFileChooser.APPROVE_OPTION) {
             File filePath = fileChooser.getSelectedFile();
             if (filePath != null) {
                 windowManager.loadFileGame(filePath.getAbsolutePath());
             }
         }
+    }
+
+    private boolean doesFileExist(String slotDigit){
+        String filename = "saveSlot" + slotDigit + ".json";
+        File file = new File("src/savefiles/"+filename);
+        return file.exists();
+    }
+
+    private boolean isFileMissing(String slotDigit){
+        return !doesFileExist(slotDigit);
     }
 
 }

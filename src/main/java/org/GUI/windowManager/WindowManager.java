@@ -9,7 +9,6 @@ import org.controller.MatchController;
 import org.model.Setup;
 import org.saveload.FileSave;
 import org.saveload.FileServe;
-
 import javax.swing.*;
 import java.awt.*;
 

@@ -43,26 +43,27 @@ public class MatchController {
     }
 
     public void chooseCard(Card chosenCard) {
-        this.lockedCard = chosenCard;
-        possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
+        if(match.getMatchState().isRunning()) {
+            this.lockedCard = chosenCard;
+            possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
 
-        if (possibleTargets.isEmpty()) {
-            requiredFields = -1; //Fehler: "Kein possible Target"
-        }
-        else{
-            switch (chosenCard.identifier()) {
-                case Card.layMines -> {
-                    targets = new Coordinate[2];
-                    requiredFields = targets.length; //Returns the amount of target coordinates needed for the given card
-                }
-                case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
-                    targets = new Coordinate[1];
-                    requiredFields = targets.length;
-                }
-                default -> {
-                    targets = new Coordinate[0];
-                    executeMove();
-                    requiredFields = 0;
+            if (possibleTargets.isEmpty()) {
+                requiredFields = -1; //Fehler: "Kein possible Target"
+            } else {
+                switch (chosenCard.identifier()) {
+                    case Card.layMines -> {
+                        targets = new Coordinate[2];
+                        requiredFields = targets.length; //Returns the amount of target coordinates needed for the given card
+                    }
+                    case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
+                        targets = new Coordinate[1];
+                        requiredFields = targets.length;
+                    }
+                    default -> {
+                        targets = new Coordinate[0];
+                        executeMove();
+                        requiredFields = 0;
+                    }
                 }
             }
         }
@@ -192,6 +193,14 @@ public class MatchController {
 
     public int getRequiredFields() {
         return requiredFields;
+    }
+
+    public boolean isGameOver() {
+        return match.getActivePlayers().size() == 1;
+    }
+
+    public List<Integer> getWinners() {
+        return match.getBoard().winners;
     }
 }
 
