@@ -5,7 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
-import org.model.Coordinate;
+import org.model.board.Coordinate;
 import org.model.Match;
 import org.model.cards.Card;
 import org.model.entities.Entity;

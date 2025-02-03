@@ -2,7 +2,7 @@ package org.GUI.Manual;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
-import org.model.Coordinate;
+import org.model.board.Coordinate;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.saveload.CardAdapter;
@@ -28,7 +28,7 @@ public class Manual extends JDialog
             .registerTypeAdapter(Coordinate.class, new CoordinateAdapter())
             .create();
 
-    private static final File manuelFile  = new File("C:\\Projektgruppe\\brightside\\src\\main\\resources\\Manual.json");
+    private static final File manuelFile  = new File("src/main/resources/Manual.json");
 
     List<ManualElement> manualElements = new ArrayList<>();
     private final static int border = 5;
