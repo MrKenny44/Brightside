@@ -62,7 +62,7 @@ public class WindowManager {
     }
 
     public void showSaveSlots(){
-        SaveSlotsDialog saveSlotsDialog = new SaveSlotsDialog();
+        SaveSlotsDialog saveSlotsDialog = new SaveSlotsDialog(this);
         saveSlotsDialog.setVisible(true);
     }
 
@@ -85,6 +85,13 @@ public class WindowManager {
             createGame();
             matchFrame.setVisible(true);
         }
+    }
+
+    public void saveGame(String slotDigit){
+        if (matchFrame == null){
+            return;
+        }
+        matchFrame.saveGame(slotDigit);
     }
 
     private boolean doesMenuExist (){
