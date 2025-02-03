@@ -156,5 +156,9 @@ public class Match
 		this.matchState = matchState;
 	}
 
+	public MatchState getMatchState() {
+		return matchState;
+	}
+
 }
 
