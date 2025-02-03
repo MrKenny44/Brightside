@@ -6,11 +6,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import org.model.*;
+import org.model.board.Coordinate;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 
 import java.io.*;
-import java.util.HashMap;
 import java.util.Random;
 
 

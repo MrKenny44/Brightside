@@ -1,7 +1,7 @@
 package org.model.moves;
 
-import org.model.Coordinate;
-import org.model.Direction;
+import org.model.board.Coordinate;
+import org.model.board.Direction;
 import org.model.cards.*;
 public class MoveFactory {
 

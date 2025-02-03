@@ -1,6 +1,6 @@
 package org.GUI.match;
 
-import org.model.Coordinate;
+import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Rock;

@@ -3,7 +3,7 @@ package org.GUI.match;
 import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
 import org.controller.MatchController;
-import org.model.Coordinate;
+import org.model.board.Coordinate;
 import org.model.Player;
 import org.model.cards.Card;
 import org.model.entities.Entity;

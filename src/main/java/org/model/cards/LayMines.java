@@ -1,7 +1,7 @@
 package org.model.cards;
 
-import org.model.Coordinate;
-import org.model.Board;
+import org.model.board.Coordinate;
+import org.model.board.Board;
 import org.model.Player;
 
 import java.util.ArrayList;

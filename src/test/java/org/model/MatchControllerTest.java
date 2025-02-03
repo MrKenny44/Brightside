@@ -4,6 +4,7 @@ import org.controller.MatchController;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.model.board.Coordinate;
 import org.model.cards.*;
 import org.model.entities.Mine;
 import org.model.entities.Ship;

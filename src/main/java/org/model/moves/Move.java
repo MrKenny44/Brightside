@@ -1,7 +1,6 @@
 package org.model.moves;
 
-import org.model.Board;
-import org.util.T2;
+import org.model.board.Board;
 
 public interface Move {
 
