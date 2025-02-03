@@ -16,7 +16,7 @@ class MatchControllerTest {
 
     @BeforeEach
     void setUp() {
-        matchController = new MatchController(new Setup().build());
+        matchController = new Setup().build();
     }
 
     //TODO: Choose cards test

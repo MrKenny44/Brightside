@@ -12,18 +12,16 @@ import java.awt.event.WindowEvent;
 public class MatchFrame extends JFrame {
 
 
-    public MatchFrame(WindowManager windowManager, int boardWidth, int boardHeight, int windowWidth, int windowHeight) {
+    public MatchFrame(WindowManager windowManager, int boardWidth, int boardHeight) {
 
-        Match match;
         Setup setup = new Setup();
-        match = setup.withBoard(windowManager.getMaxLane(), windowManager.getMaxProgress())
+        MatchController controller = setup.withBoard(windowManager.getMaxLane(), windowManager.getMaxProgress())
                 .withPlayers(windowManager.getPlayerAmount())
                 .build();
 
-        MatchController controller = new MatchController(match);
 
-        MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight, windowWidth, windowHeight);
-
+        MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {

@@ -86,7 +86,7 @@ public class SetupTest {
 
     @Test
     public void building_with_more_players_than_board_lanes_should_set_player_amount_equal_to_board_lanes(){
-        setup.withPlayers(100).withBoard(5,10).build();
+        setup.withPlayers(100).withBoard(5,10).build().getMatch();
         assertEquals(5, setup.players.size());
     }
 }
