@@ -1,5 +1,6 @@
 package org.GUI.match;
 
+import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
 import org.controller.MatchController;
 import org.model.Match;
@@ -9,11 +10,14 @@ import org.saveload.FileServe;
 import javax.swing.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.File;
 
 public class MatchFrame extends JFrame {
 
     public MatchFrame(WindowManager windowManager, MatchController controller, int boardWidth, int boardHeight) {
 
+        this.setTitle("Brightside");
+        this.setIconImage(Gallery.loadPicture(new File("src/main/resources/ships/Schiff_pink.png")));
         MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {

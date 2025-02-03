@@ -2,9 +2,9 @@
 {
   "Anleitungsinhalt" : [
     {
-      "title": "Mehrere Bilder",
-      "text": "Dies ist ein test für mehrere Bilder",
-      "picPath": ["src/main/resources/rocks/Felsen_oben_1.png", "src/main/resources/mine/Mine.png"]
+      "title": "Hindernisse",
+      "text": "Sollte ein Schiff in ein Hindernis fahren wird es um 2 Felder zurück gesetzt",
+      "picPath": ["src/main/resources/mine/Mine_with_background.png", "src/main/resources/rocks/Felsen_background.png"]
     },
     {
       "title": "Karten",
@@ -12,9 +12,9 @@
       "picPath": ["src/main/resources/cards/cards.png"]
     },
     {
-      "title": "Mehrere Bilder",
-      "text": "Dies ist ein test für mehrere Bilder",
-      "picPath": ["src/main/resources/rocks/Felsen_oben_1.png", "src/main/resources/rocks/Felsen_oben_1.png"]
+      "title": "Schiff",
+      "text": "Jeder Spieler bekommt ein Schiff",
+      "picPath": ["src/main/resources/ships/Schiff_background.png"]
     },
     {
       "title": "Deck",
