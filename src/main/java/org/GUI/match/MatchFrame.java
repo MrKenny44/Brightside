@@ -11,18 +11,8 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 public class MatchFrame extends JFrame {
-    MatchController controller;
-    FileServe fileServe;
 
-    public MatchFrame(WindowManager windowManager, int boardWidth, int boardHeight) {
-        this.fileServe = new FileServe();
-
-
-        Setup setup = new Setup();
-        this.controller = setup.withBoard(windowManager.getMaxLane(), windowManager.getMaxProgress())
-                .withPlayers(windowManager.getPlayerAmount())
-                .build();
-
+    public MatchFrame(WindowManager windowManager, MatchController controller, int boardWidth, int boardHeight) {
 
         MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -44,8 +34,6 @@ public class MatchFrame extends JFrame {
         this.add(matchPanel);
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
-    public void saveGame(String slotDigit){
-        String filename = "saveSlot" + slotDigit + ".json";
-        controller.saveMatch(fileServe, filename);
-    }
+
+
 }

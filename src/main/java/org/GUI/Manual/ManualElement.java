@@ -7,18 +7,34 @@ import java.io.IOException;
 
 public class ManualElement {
 
-    String title, text;
-    BufferedImage pic;
+    public String title, text;
+    public String[] picPath;
 
-    public ManualElement(String title, String pic, String text)
+
+
+    public ManualElement(String title, String text, String... picPath)
     {
+        this.picPath = picPath;
+        this.text = text;
+        this.title = title;
+    }
+
+
+
+    public BufferedImage[] loadImages(){
+        BufferedImage[] pics;
+        int length = picPath.length;
+        pics = new BufferedImage[length];
+
         try{
-            //this.pic = new BufferedImage(400,400, BufferedImage.TYPE_INT_ARGB);
-            this.pic = ImageIO.read(new File(pic));
-            this.text = text;
-            this.title = title;
-        }catch (IOException e) {
-            throw new RuntimeException(e);
+
+            for(int i = 0; i < length; i++){
+                File file = new File(picPath[i]);
+                pics[i] = ImageIO.read(file);
+            }
+        }catch (IOException ioException){
+            System.err.println(ioException.getMessage());
         }
+        return pics;
     }
 }

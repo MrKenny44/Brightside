@@ -4,22 +4,38 @@ import org.GUI.Manual.Manual;
 import org.GUI.match.MatchFrame;
 import org.GUI.match.saveSlots.SaveSlotsDialog;
 import org.GUI.menu.MenuFrame;
+import org.GUI.menu.loadSlots.LoadSlotsDialog;
+import org.controller.MatchController;
+import org.model.Setup;
+import org.saveload.FileServe;
 
 import javax.swing.*;
 import java.awt.*;
 
 
-
 //TODO: Start-> Infos mithilfe Setup -> Match -> MatchController
 public class WindowManager {
+    MatchController controller;
     MenuFrame menuFrame = null;
     MatchFrame matchFrame = null;
+    FileServe fileServe;
 
     Integer playerAmount = 2;
     Integer maxLane = 5;
     Integer maxProgress = 8;
 
+    final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
+    final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
+
+
     public WindowManager(){
+
+        this.fileServe = new FileServe();
+
+        Setup setup = new Setup();
+        this.controller = setup.withBoard(getMaxLane(), getMaxProgress())
+                .withPlayers(getPlayerAmount())
+                .build();
 
     }
 
@@ -37,12 +53,16 @@ public class WindowManager {
         showMenue();
     }
     private void createGame(){
-        final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
-        final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
 
-        MatchFrame matchFrame = new MatchFrame(this, this.maxProgress, this.maxLane);
+        Setup setup = new Setup();
+        this.controller = setup.withBoard(getMaxLane(), getMaxProgress())
+                .withPlayers(getPlayerAmount())
+                .build();
+
+
+        MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
         this.matchFrame = matchFrame;
-        matchFrame.setSize(windowWidth, windowHeight);
+        matchFrame.setSize(this.windowWidth, this.windowHeight);
         showMatch();
     }
 
@@ -64,6 +84,11 @@ public class WindowManager {
     public void showSaveSlots(){
         SaveSlotsDialog saveSlotsDialog = new SaveSlotsDialog(this);
         saveSlotsDialog.setVisible(true);
+    }
+
+    public void showLoadSlots(){
+        LoadSlotsDialog loadSlotsDialog = new LoadSlotsDialog(this);
+        loadSlotsDialog.setVisible(true);
     }
 
     public void showManuel()
@@ -88,10 +113,18 @@ public class WindowManager {
     }
 
     public void saveGame(String slotDigit){
-        if (matchFrame == null){
-            return;
-        }
-        matchFrame.saveGame(slotDigit);
+        String filename = "saveSlot" + slotDigit + ".json";
+        controller.saveMatch(fileServe, filename);
+    }
+    public void loadGame(String slotDigit){
+        String filename = "saveSlot" + slotDigit + ".json";
+        controller.loadMatch(fileServe, filename);
+
+
+        MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
+        this.matchFrame = matchFrame;
+        matchFrame.setSize(this.windowWidth, this.windowHeight);
+        showMatch();
     }
 
     private boolean doesMenuExist (){
