@@ -63,9 +63,18 @@ public class Setup
             int playerCount = board.maxLane; // Illegal Argument = Default Value
             withPlayers(playerCount);
         }
-        board = board.prepared(players.size());
+        int[] ids = getPlayerIds();
+        board = board.prepared(ids);
         Match match = new Match(cardSelection, players, board, currentPlayer);
         return new MatchController(match);
+    }
+
+    private int[] getPlayerIds() {
+        int[] ids = new int[players.size()];
+        for (int i = 0; i < players.size(); i++) {
+            ids[i] = players.get(i).getPlayerID();
+        }
+        return ids;
     }
 
     private List<Card> getDefaultDeck() {

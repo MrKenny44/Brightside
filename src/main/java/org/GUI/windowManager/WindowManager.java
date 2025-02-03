@@ -32,7 +32,7 @@ public class WindowManager {
     private void createMenue(){
         MenuFrame menuFrame = new MenuFrame(this);
         this.menuFrame = menuFrame;
-        menuFrame.setSize(800,500);
+        menuFrame.setSize(1200,600);
         menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         showMenue();
     }

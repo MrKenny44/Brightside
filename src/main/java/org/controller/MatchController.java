@@ -144,7 +144,6 @@ public class MatchController {
             resetGUIParameters();
             return true;
         }
-
     }
 
     public boolean saveMatch(Persistence repo, String fileName) {
