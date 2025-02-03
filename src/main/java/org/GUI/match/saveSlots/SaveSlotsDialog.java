@@ -3,8 +3,8 @@ package org.GUI.match.saveSlots;
 import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
-import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
+import java.io.File;
 
 
 public class SaveSlotsDialog extends JDialog {
@@ -23,9 +23,17 @@ public class SaveSlotsDialog extends JDialog {
         slotsPanel.setLayout(new BoxLayout(slotsPanel, BoxLayout.Y_AXIS));
 
         for (int i = 0; i < this.numOfSlots; i++) {
+            int slotNum = (i+1);
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // nach von Oben
 
-            JButton slotButton = new JButton("Slot " + (i+1) + " (frei)");
+            JButton slotButton = new JButton("Slot " + slotNum);
+            if (doesFileExist(""+slotNum)){
+                slotButton.setText(slotButton.getText() + " (Überschreiben?)");
+            }
+            else{
+                slotButton.setText(slotButton.getText() + " (Frei!)");
+            }
+
             slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotButton.addActionListener(e -> saveSlot(e.getSource()));
             slotsPanel.add(slotButton);
@@ -52,6 +60,14 @@ public class SaveSlotsDialog extends JDialog {
         String digit = determineSaveSlotDigit(button);
         windowManager.saveGame(digit);
     }
+
+    private boolean doesFileExist(String slotDigit){
+        String filename = "saveSlot" + slotDigit + ".json";
+        File file = new File("src/savefiles/"+filename);
+        System.out.println(file.exists());
+        return file.exists();
+    }
+
     private String determineSaveSlotDigit(JButton button){
         return ("" + button.getText().charAt(5));
     }

@@ -26,9 +26,14 @@ public class LoadSlotsDialog extends JDialog {
         slotsPanel.setLayout(new BoxLayout(slotsPanel, BoxLayout.Y_AXIS));
 
         for (int i = 0; i < this.numOfSlots; i++) {
+            int slotNum = (i+1);
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // nach von Oben
 
-            JButton slotButton = new JButton("Slot " + (i+1) + " (frei)");
+            JButton slotButton = new JButton("Slot " + slotNum);
+            if (isFileMissing(""+slotNum)){
+                slotButton.setEnabled(false);
+            }
+
             slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotButton.addActionListener(e -> loadSlot(e.getSource()));
             slotsPanel.add(slotButton);
@@ -69,6 +74,17 @@ public class LoadSlotsDialog extends JDialog {
                 windowManager.loadFileGame(filePath.getAbsolutePath());
             }
         }
+    }
+
+    private boolean doesFileExist(String slotDigit){
+        String filename = "saveSlot" + slotDigit + ".json";
+        File file = new File("src/savefiles/"+filename);
+        System.out.println(file.exists());
+        return file.exists();
+    }
+
+    private boolean isFileMissing(String slotDigit){
+        return !doesFileExist(slotDigit);
     }
 
 }
