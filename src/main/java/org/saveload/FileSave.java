@@ -42,6 +42,9 @@ public class FileSave  implements Persistence{
     @Override
     public boolean save(String path, Match match) {
         JsonElement matchJson = serialize(match);
+        if (!path.toLowerCase().endsWith(".json")) {
+            path += ".json";
+        }
         File fileToSave = new File(path);
         try (FileWriter writer = new FileWriter(fileToSave)) {
             writer.write(gson.toJson(matchJson));
