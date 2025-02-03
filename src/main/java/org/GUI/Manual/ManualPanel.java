@@ -7,7 +7,7 @@ import java.awt.image.BufferedImage;
 
 public class ManualPanel extends JPanel
 {
-    private final static int border = 10;
+    private final static int border = 15;
     private final static Font manualFont = new Font(Font.DIALOG, Font.PLAIN, 20);
 
     public ManualPanel(String title, String text, BufferedImage... pics){
@@ -32,6 +32,7 @@ public class ManualPanel extends JPanel
 
         for(BufferedImage pic : pics)
         {
+            pic = scaleImage(pic);
             JLabel picLabel = new JLabel();
             picLabel.setIcon(new ImageIcon(pic));
             picLabel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
@@ -49,5 +50,29 @@ public class ManualPanel extends JPanel
         textArea.setFont(manualFont);
         innerPanel.add(textArea, BorderLayout.SOUTH);
         this.add(innerPanel);
+    }
+
+    private BufferedImage scaleImage (BufferedImage bufferedImage)
+    {
+        int scaleFactor = 3;
+        int width = bufferedImage.getWidth();
+        int height = bufferedImage.getHeight();
+
+        if (width <= 32 && height <= 32)
+        {
+
+            BufferedImage resizedImage = new BufferedImage(width * scaleFactor, height * scaleFactor, bufferedImage.getType());
+            Graphics2D g2d = resizedImage.createGraphics();
+
+            // Hochwertige Skalierung aktivieren
+            g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+
+            // Bild zeichnen und skalieren
+            g2d.drawImage(bufferedImage, 0, 0, width * scaleFactor, height * scaleFactor, null);
+            g2d.dispose();
+
+            return resizedImage;
+        }
+        return bufferedImage;
     }
 }

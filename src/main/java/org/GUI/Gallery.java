@@ -2,8 +2,10 @@ package org.GUI;
 
 import org.model.cards.Card;
 import org.tiles.TileSheet;
-
+import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -30,6 +32,19 @@ public class Gallery {
     public Map<Integer, BufferedImage> mineAtlas;
     public Map<String, BufferedImage> cards;
     public BufferedImage shipHighlight;
+
+    public static BufferedImage loadPicture(File file)
+    {
+        BufferedImage image = null;
+        try{
+            image =  ImageIO.read(file);
+        }
+        catch (IOException ioException)
+        {
+            System.err.println(ioException.getMessage());
+        }
+        return image;
+    }
 
     public Gallery(){
         waveAtlas = loadFiles(wavesPfad, wavesCount);

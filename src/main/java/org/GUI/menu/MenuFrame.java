@@ -1,9 +1,11 @@
 package org.GUI.menu;
 
+import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.io.File;
 import java.util.ArrayList;
 
 public class MenuFrame extends JFrame
@@ -19,7 +21,9 @@ public class MenuFrame extends JFrame
     ArrayList<JComponent> components = new ArrayList<>();
 
     public MenuFrame(WindowManager windowManager)
-    {       
+    {
+        this.setTitle("Brightside");
+        this.setIconImage(Gallery.loadPicture(new File("src/main/resources/icons/Conf.png")));
         this.windowManager = windowManager;
         this.setLayout(new BorderLayout());
         JPanel inputPanel = new JPanel(new GridLayout(4,1));
