@@ -1,10 +1,7 @@
-package org.model.Board;
+package org.model.board;
 
 import org.junit.jupiter.api.Assertions;
 import org.model.MoveResult;
-import org.model.board.Board;
-import org.model.board.Coordinate;
-import org.model.board.Direction;
 import org.model.entities.*;
 import org.junit.jupiter.api.Test;
 
