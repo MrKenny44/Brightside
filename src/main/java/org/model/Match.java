@@ -37,14 +37,19 @@ public class Match
 	public Board executeMove(Move move)
 	{
 		board = board.makeMove(move, currentPlayer.getPlayerID());
+		if(board.winners.contains(currentPlayer.getPlayerID())){
+			endTurn();
+		}
 		return board;
 	}
 
 	public void endTurn()
 	{
-		removeWinnersFromActivePlayers();
 		currentPlayer.getLoadout().drawCards(2);
-		setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
+		if(!removeWinnersFromActivePlayers()) {
+			setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
+		} else
+			setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
 		numberTurns++;
 		if(roundFinished())
 		{
@@ -60,10 +65,12 @@ public class Match
 		numberRounds++;
 	}
 
-	private void removeWinnersFromActivePlayers() {
+	private boolean removeWinnersFromActivePlayers() {
 		if (board.winners.contains(currentPlayer.getPlayerID())) {
 			activePlayers.remove(currentPlayer);
+			return true;
 		}
+		return false;
 	}
 
 	public Coordinate getCurrentPlayerPosition() {
