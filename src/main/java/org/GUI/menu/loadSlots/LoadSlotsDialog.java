@@ -3,6 +3,7 @@ package org.GUI.menu.loadSlots;
 import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.io.File;
@@ -67,7 +68,19 @@ public class LoadSlotsDialog extends JDialog {
 
     private void fileChooserFunction(Object src) {
         int returnVal = fileChooser.showOpenDialog(null);
-        fileChooser.setFileFilter(new FileNameExtensionFilter("JSON-Dateien (*.json)", "json"));
+        //fileChooser.setFileFilter(new FileNameExtensionFilter("JSON-Dateien (*.json)", "json"));
+        fileChooser.setFileFilter(new FileFilter() {
+            @Override
+            public boolean accept(File f) {
+                // Accept directories and JSON files
+                return f.isDirectory() || f.getName().toLowerCase().endsWith(".json");
+            }
+
+            @Override
+            public String getDescription() {
+                return "JSON Files (*.json)";
+            }
+        });
         if (returnVal == JFileChooser.APPROVE_OPTION) {
             File filePath = fileChooser.getSelectedFile();
             if (filePath != null) {
@@ -79,7 +92,6 @@ public class LoadSlotsDialog extends JDialog {
     private boolean doesFileExist(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
         File file = new File("src/savefiles/"+filename);
-        System.out.println(file.exists());
         return file.exists();
     }
 
