@@ -9,8 +9,6 @@ import org.model.entities.Entity;
 import org.saveload.CardAdapter;
 import org.saveload.CoordinateAdapter;
 import org.saveload.EntityAdapter;
-
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;

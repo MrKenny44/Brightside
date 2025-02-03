@@ -3,10 +3,6 @@ package org.GUI.match;
 import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
 import org.controller.MatchController;
-import org.model.Match;
-import org.model.Setup;
-import org.saveload.FileServe;
-
 import javax.swing.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -38,6 +34,4 @@ public class MatchFrame extends JFrame {
         this.add(matchPanel);
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
-
-
 }

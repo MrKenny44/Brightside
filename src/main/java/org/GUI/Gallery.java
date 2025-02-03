@@ -2,7 +2,6 @@ package org.GUI;
 
 import org.model.cards.Card;
 import org.tiles.TileSheet;
-
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
