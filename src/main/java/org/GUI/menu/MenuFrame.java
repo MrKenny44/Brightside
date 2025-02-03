@@ -182,7 +182,7 @@ public class MenuFrame extends JFrame
     }
 
     private void loadGame(){
-        System.out.println("load...");
+        windowManager.showLoadSlots();
     }
 
     public void setRunningGame(){
