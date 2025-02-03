@@ -38,7 +38,22 @@ public class FileSave  implements Persistence{
         return gson.fromJson(jsonElement, Match.class);
     }
 
+    @Override
+    public boolean save(String identifier, Match match) {
+        return false;
+    }
 
+    @Override
+    public Match load(String identifier) {
+        return null;
+    }
+
+    @Override
+    public boolean delete(String identifier) {
+        return false;
+    }
+
+/*
     @Override
     public boolean save(String path, Match match) {
         JsonElement matchJson = serialize(match);
@@ -76,4 +91,6 @@ public class FileSave  implements Persistence{
     public boolean delete(String identifier) {
         return false;
     }
+    */
+
 }

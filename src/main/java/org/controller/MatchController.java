@@ -176,7 +176,7 @@ public class MatchController {
 
     public HashMap<Integer, Coordinate> playerShipMap(){
         HashMap<Integer, Coordinate> map = new HashMap<>();
-        for (Player p: match.getPlayers()) {
+        for (Player p: match.getActivePlayers()) {
             map.put(p.getPlayerID() , match.getBoard().findShip(p.getPlayerID()).e1());
         }
         return map;

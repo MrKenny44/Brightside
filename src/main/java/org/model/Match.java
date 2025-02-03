@@ -5,22 +5,27 @@ import org.model.moves.Move;
 import org.model.cards.*;
 import org.saveload.Memento;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Match
 {
 	private Player currentPlayer;
 	private Board board;
+	private List<Player> activePlayers;
 	private List<Player> players;
 	private List<Card> cardSelection;
 	private int numberTurns;
 	private int numberRounds;
 	private Memento memento;
 
+
+
 	public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{
 		this.cardSelection = cardSelection;
-		this.players = players;
+		this.activePlayers = players;
+		this.players = (List<Player>) ((ArrayList<Player>) activePlayers).clone();
 		this.board = board;
 		this.currentPlayer = startingPlayer;
 		this.memento = new Memento();
@@ -37,8 +42,9 @@ public class Match
 
 	public void endTurn()
 	{
+		removeWinnersFromActivePlayers();
 		currentPlayer.getLoadout().drawCards(2);
-		setCurrentPlayer(players.get((numberTurns + 1) % players.size()));
+		setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
 		numberTurns++;
 		if(roundFinished())
 		{
@@ -52,6 +58,12 @@ public class Match
 		numberTurns = 0;
 		board = board.driftMines();
 		numberRounds++;
+	}
+
+	private void removeWinnersFromActivePlayers() {
+		if (board.winners.contains(currentPlayer.getPlayerID())) {
+			activePlayers.remove(currentPlayer);
+		}
 	}
 
 	public Coordinate getCurrentPlayerPosition() {
@@ -78,6 +90,10 @@ public class Match
 		return players;
 	}
 
+	public List<Player> getActivePlayers() {
+		return activePlayers;
+	}
+
 	public Memento getMemento() {
 		return memento;
 	}
@@ -90,8 +106,12 @@ public class Match
 		this.board = board;
 	}
 
-	public void setPlayers(List<Player> players) {
-		this.players = players;
+	public void setPlayers(List<Player> activePlayers) {
+		this.players = activePlayers;
+	}
+
+	public void setActivePlayers(List<Player> activePlayers) {
+		this.activePlayers = activePlayers;
 	}
 
 	public List<Card> getCardSelection() {
@@ -111,7 +131,7 @@ public class Match
 	}
 
 	private boolean roundFinished() {
-		return numberTurns == players.size();
+		return numberTurns == activePlayers.size();
 	}
 
 }
