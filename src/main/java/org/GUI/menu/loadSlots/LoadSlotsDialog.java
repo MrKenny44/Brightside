@@ -3,15 +3,21 @@ package org.GUI.menu.loadSlots;
 import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
+import java.io.File;
 
 
 public class LoadSlotsDialog extends JDialog {
     int numOfSlots = 5;
     WindowManager windowManager;
+    JFileChooser fileChooser;
+
 
     public LoadSlotsDialog(WindowManager windowManager){
         this.windowManager = windowManager;
+        fileChooser = new JFileChooser();
+
 
         this.setTitle("Speicherstände");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -31,6 +37,11 @@ public class LoadSlotsDialog extends JDialog {
         }
 
         this.add(slotsPanel);
+        JButton fileChooserButton = new JButton("Speicherstand auswählen");
+        fileChooserButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        fileChooserButton.addActionListener(e -> fileChooserFunction(e.getSource()));
+
+        slotsPanel.add(fileChooserButton);
         this.setVisible(true);
 
     }
@@ -44,9 +55,20 @@ public class LoadSlotsDialog extends JDialog {
         String digit = determineLoadSlotDigit(button);
         windowManager.loadGame(digit);
     }
+
     private String determineLoadSlotDigit(JButton button){
         return ("" + button.getText().charAt(5));
     }
 
+    private void fileChooserFunction(Object src) {
+        int returnVal = fileChooser.showOpenDialog(null);
+        fileChooser.setFileFilter(new FileNameExtensionFilter("JSON-Dateien (*.json)", "json"));
+        if (returnVal == JFileChooser.APPROVE_OPTION) {
+            File filePath = fileChooser.getSelectedFile();
+            if (filePath != null) {
+                windowManager.loadFileGame(filePath.getAbsolutePath());
+            }
+        }
+    }
 
 }

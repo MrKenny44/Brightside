@@ -7,6 +7,7 @@ import org.GUI.menu.MenuFrame;
 import org.GUI.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
 import org.model.Setup;
+import org.saveload.FileSave;
 import org.saveload.FileServe;
 
 import javax.swing.*;
@@ -116,10 +117,24 @@ public class WindowManager {
         String filename = "saveSlot" + slotDigit + ".json";
         controller.saveMatch(fileServe, filename);
     }
+    public void saveFileGame(String filepath){
+        FileSave fileSave = new FileSave();
+        controller.saveMatch(fileSave, filepath);
+    }
+
     public void loadGame(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
         controller.loadMatch(fileServe, filename);
 
+        MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
+        this.matchFrame = matchFrame;
+        matchFrame.setSize(this.windowWidth, this.windowHeight);
+        showMatch();
+    }
+
+    public void loadFileGame(String filepath){
+        FileSave fileSave = new FileSave();
+        controller.loadMatch(fileSave, filepath);
 
         MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
         this.matchFrame = matchFrame;
