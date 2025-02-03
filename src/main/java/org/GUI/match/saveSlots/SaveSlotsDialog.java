@@ -1,12 +1,18 @@
 package org.GUI.match.saveSlots;
 
+import org.GUI.windowManager.WindowManager;
+
 import javax.swing.*;
 import java.awt.*;
 
+
 public class SaveSlotsDialog extends JDialog {
     int numOfSlots = 5;
+    WindowManager windowManager;
 
-    public SaveSlotsDialog(){
+    public SaveSlotsDialog(WindowManager windowManager){
+        this.windowManager = windowManager;
+
         this.setTitle("Speicherstände");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setSize(300, 400);
@@ -16,8 +22,9 @@ public class SaveSlotsDialog extends JDialog {
         for (int i = 0; i < this.numOfSlots; i++) {
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // nach von Oben
 
-            JButton slotButton = new JButton("Slot " + i + " (frei)");
+            JButton slotButton = new JButton("Slot " + (i+1) + " (frei)");
             slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+            slotButton.addActionListener(e -> saveSlot(e.getSource()));
             slotsPanel.add(slotButton);
 
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Abstand zwischen den Slots
@@ -28,8 +35,18 @@ public class SaveSlotsDialog extends JDialog {
 
     }
 
-    public static void main(String[] args) {
+    public void saveSlot(Object buttonObj){
+        if (buttonObj == null){
+            return;
+        }
+        JButton button = (JButton) buttonObj;
 
-        SaveSlotsDialog frame = new SaveSlotsDialog();
+        String digit = determineSaveSlotDigit(button);
+        windowManager.saveGame(digit);
     }
+    private String determineSaveSlotDigit(JButton button){
+        return ("" + button.getText().charAt(5));
+    }
+
+
 }

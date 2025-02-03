@@ -146,8 +146,13 @@ public class MatchController {
         }
     }
 
-    public boolean saveMatch(Persistence repo, String fileName) {
-        return repo.save(fileName, match);
+    public boolean saveMatch(Persistence repo, String matchIdentification) {
+        return repo.save(matchIdentification, match);
+    }
+
+    public Match loadMatch(Persistence repo, String matchIdentification) {
+        match = repo.load(matchIdentification);
+        return match;
     }
 
     public HashMap<Coordinate, Entity> getBoard() {
