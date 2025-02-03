@@ -190,7 +190,7 @@ class MatchControllerTest {
 
     @Test
     void ending_all_turns_should_start_a_new_round() {
-        for(int i = 0; i < matchController.getMatch().getPlayers().size(); i++) {
+        for(int i = 0; i < matchController.getMatch().getActivePlayers().size(); i++) {
             matchController.endTurn();
         }
         assertEquals(2, matchController.rounds());

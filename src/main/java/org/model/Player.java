@@ -5,6 +5,7 @@ public class Player {
   private int playerID;
   private Loadout loadout;
 
+
   public Player(int playerID, Loadout loadout)
   {
     this.loadout = loadout;

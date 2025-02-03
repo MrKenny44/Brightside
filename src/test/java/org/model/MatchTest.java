@@ -4,11 +4,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import org.model.cards.*;
-import org.model.moves.ForwardMove;
-import org.model.moves.Move;
-
-import java.util.ArrayList;
 
 public class MatchTest {
 
@@ -47,7 +42,7 @@ public class MatchTest {
         match.endTurn();
         Player player2 = match.getCurrentPlayer();
         assertNotEquals(player1, player2, "Players should have changed after ending turn");
-        assertEquals(match.getPlayers().get(1), player2, "Player after ending turn should be second player in list.");
+        assertEquals(match.getActivePlayers().get(1), player2, "Player after ending turn should be second player in list.");
     }
 
 

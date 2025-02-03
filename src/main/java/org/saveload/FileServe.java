@@ -45,6 +45,22 @@ public class FileServe implements Persistence {
     }
 
     @Override
+    public boolean save(String identifier, Match match) {
+        return false;
+    }
+
+    @Override
+    public Match load(String identifier) {
+        return null;
+    }
+
+    @Override
+    public boolean delete(String identifier) {
+        return false;
+    }
+
+    /*
+    @Override
     public boolean save(String fileName, Match match) {
         JsonElement matchJson = serialize(match);
         try {
@@ -93,5 +109,5 @@ public class FileServe implements Persistence {
            return false;
         }
     }
-
+*/
 }

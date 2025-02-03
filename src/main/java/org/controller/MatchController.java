@@ -43,26 +43,27 @@ public class MatchController {
     }
 
     public void chooseCard(Card chosenCard) {
-        this.lockedCard = chosenCard;
-        possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
+        if(match.getMatchState().isRunning()) {
+            this.lockedCard = chosenCard;
+            possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
 
-        if (possibleTargets.isEmpty()) {
-            requiredFields = -1; //Fehler: "Kein possible Target"
-        }
-        else{
-            switch (chosenCard.identifier()) {
-                case Card.layMines -> {
-                    targets = new Coordinate[2];
-                    requiredFields = targets.length; //Returns the amount of target coordinates needed for the given card
-                }
-                case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
-                    targets = new Coordinate[1];
-                    requiredFields = targets.length;
-                }
-                default -> {
-                    targets = new Coordinate[0];
-                    executeMove();
-                    requiredFields = 0;
+            if (possibleTargets.isEmpty()) {
+                requiredFields = -1; //Fehler: "Kein possible Target"
+            } else {
+                switch (chosenCard.identifier()) {
+                    case Card.layMines -> {
+                        targets = new Coordinate[2];
+                        requiredFields = targets.length; //Returns the amount of target coordinates needed for the given card
+                    }
+                    case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
+                        targets = new Coordinate[1];
+                        requiredFields = targets.length;
+                    }
+                    default -> {
+                        targets = new Coordinate[0];
+                        executeMove();
+                        requiredFields = 0;
+                    }
                 }
             }
         }
@@ -176,7 +177,7 @@ public class MatchController {
 
     public HashMap<Integer, Coordinate> playerShipMap(){
         HashMap<Integer, Coordinate> map = new HashMap<>();
-        for (Player p: match.getPlayers()) {
+        for (Player p: match.getActivePlayers()) {
             map.put(p.getPlayerID() , match.getBoard().findShip(p.getPlayerID()).e1());
         }
         return map;
