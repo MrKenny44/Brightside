@@ -64,7 +64,6 @@ public class SaveSlotsDialog extends JDialog {
     private boolean doesFileExist(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
         File file = new File("src/savefiles/"+filename);
-        System.out.println(file.exists());
         return file.exists();
     }
 
