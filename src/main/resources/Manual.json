@@ -4,7 +4,7 @@
     {
       "title": "Mehrere Bilder",
       "text": "Dies ist ein test für mehrere Bilder",
-      "picPath": ["src/main/resources/rocks/Felsen_oben_1.png", "src/main/resources/rocks/Felsen_oben_1.png"]
+      "picPath": ["src/main/resources/rocks/Felsen_oben_1.png", "src/main/resources/mine/Mine.png"]
     },
     {
       "title": "Karten",

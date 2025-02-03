@@ -26,15 +26,21 @@ public class ManualPanel extends JPanel
         titlePanel.setFont(manualFont);
         innerPanel.add(titlePanel, BorderLayout.NORTH);
 
+
+        JPanel picturePanel = new JPanel();
+        picturePanel.setLayout(new GridLayout(1, 4));
+
         for(BufferedImage pic : pics)
         {
             JLabel picLabel = new JLabel();
             picLabel.setIcon(new ImageIcon(pic));
             picLabel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
-            innerPanel.add(picLabel);
+            picturePanel.add(picLabel);
         }
-        innerPanel.revalidate();
-        innerPanel.repaint();
+        picturePanel.revalidate();
+        picturePanel.repaint();
+
+        innerPanel.add(picturePanel, BorderLayout.CENTER);
 
         JTextArea textArea = new JTextArea();
         textArea.setText(text);
