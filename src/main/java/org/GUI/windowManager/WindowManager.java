@@ -8,7 +8,7 @@ import org.GUI.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
 import org.model.Setup;
 import org.saveload.FileSave;
-import org.saveload.FileServe;
+import org.saveload.SlotSave;
 import javax.swing.*;
 import java.awt.*;
 
@@ -18,7 +18,7 @@ public class WindowManager {
     MatchController controller;
     MenuFrame menuFrame = null;
     MatchFrame matchFrame = null;
-    FileServe fileServe;
+    SlotSave slotSave;
 
     Integer playerAmount = 2;
     Integer maxLane = 5;
@@ -30,7 +30,7 @@ public class WindowManager {
 
     public WindowManager(){
 
-        this.fileServe = new FileServe();
+        this.slotSave = new SlotSave();
 
         Setup setup = new Setup();
         this.controller = setup.withBoard(getMaxLane(), getMaxProgress())
@@ -114,7 +114,7 @@ public class WindowManager {
 
     public void saveGame(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
-        controller.saveMatch(fileServe, filename);
+        controller.saveMatch(slotSave, filename);
     }
     public void saveFileGame(String filepath){
         FileSave fileSave = new FileSave();
@@ -123,7 +123,7 @@ public class WindowManager {
 
     public void loadGame(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
-        controller.loadMatch(fileServe, filename);
+        controller.loadMatch(slotSave, filename);
 
         MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
         this.matchFrame = matchFrame;

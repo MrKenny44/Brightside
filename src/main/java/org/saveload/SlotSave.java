@@ -7,14 +7,19 @@ import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import org.model.*;
 import org.model.board.Coordinate;
+import org.model.board.RockSpawner;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 
 import java.io.*;
-import java.util.Random;
 
-
-public class FileServe implements Persistence {
+/**
+ * Part of <strong>Dependency Injection Desgin Pattern</strong>.
+ * Concrete Implementation of Persistence Interface, that provides methods for saving and loading matches,
+ * that operate on given saving slots.
+ * This class uses the Gson Library to serialize and store instances of matches in JSON format.
+ */
+public class SlotSave implements Persistence {
 
     public static final String SAVE_SLOT_AUTO = "autosave.json";
     public static final String SAVE_SLOT_1 = "saveSlot1.json";
@@ -26,13 +31,14 @@ public class FileServe implements Persistence {
     private static final String SAVE_FOLDER = "src/savefiles";
     private final Gson gson;
 
-    public FileServe() {
+    public SlotSave() {
         gson = new GsonBuilder()
                 .enableComplexMapKeySerialization()
                 .setPrettyPrinting()
-                .registerTypeAdapter(Card.class, new CardAdapter())
-                .registerTypeAdapter(Entity.class, new EntityAdapter())
-                .registerTypeAdapter(Coordinate.class, new CoordinateAdapter())
+                .registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
+                .registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
+                .registerTypeAdapter(Coordinate.class, new PolymorphicDeSerializer<Coordinate>())
+                .registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
                 .create();
     }
 
@@ -44,22 +50,13 @@ public class FileServe implements Persistence {
         return gson.fromJson(jsonElement, Match.class);
     }
 
-    @Override
-    public boolean save(String identifier, Match match) {
-        return false;
-    }
 
-    @Override
-    public Match load(String identifier) {
-        return null;
-    }
-
-    @Override
-    public boolean delete(String identifier) {
-        return false;
-    }
-
-    /*
+    /**
+     * Store JSON of match on saving slot.
+     * @param fileName selected save slot
+     * @param match match that is to be saved
+     * @return true, if match is successfully saved.
+     */
     @Override
     public boolean save(String fileName, Match match) {
         JsonElement matchJson = serialize(match);
@@ -80,6 +77,11 @@ public class FileServe implements Persistence {
         }
     }
 
+    /**
+     * Load match from save slot.
+     * @param fileName selected save slot
+     * @return Match, converted from JSON format.
+     */
     @Override
     public Match load(String fileName) {
         Match match;
@@ -88,7 +90,7 @@ public class FileServe implements Persistence {
             try (JsonReader reader = new JsonReader(new FileReader(file))) {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                match.getBoard().random = new Random();
+                //match.getBoard().random = new Random();
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -96,7 +98,11 @@ public class FileServe implements Persistence {
         return match;
     }
 
-    @Override
+    /**
+     * Delete match from save slot.
+     * @param fileName selected save slot
+     * @return true, if match is successfully deleted.
+     */
     public boolean delete(String fileName) {
         try {
             File directory = new File(SAVE_FOLDER);
@@ -109,5 +115,5 @@ public class FileServe implements Persistence {
            return false;
         }
     }
-*/
+
 }

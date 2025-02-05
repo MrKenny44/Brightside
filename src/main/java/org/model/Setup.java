@@ -7,6 +7,13 @@ import org.controller.MatchController;
 import org.model.board.Board;
 import org.model.cards.*;
 
+/**
+ * This class is used for implementing the <strong>Builder Desgin Pattern</strong>.
+ * In this case, builder is used to dynamically generate a new match and hand it to the MatchController.
+ * With builder, it can be avoided to directly have to interact with the complex constructor of Match that contains many parameters.
+ * Therefore, it allows to not set all fields of the constructor, so that a valid match can be created with individually set parameters
+ * and preset values.
+ */
 public class Setup
 {
 

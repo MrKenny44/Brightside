@@ -4,7 +4,7 @@ import org.model.entities.Rock;
 
 import java.util.random.RandomGenerator;
 
-interface RockSpawner
+public interface RockSpawner
 {
 	Board spawnRock(Board board);
 
