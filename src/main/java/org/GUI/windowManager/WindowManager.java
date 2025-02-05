@@ -11,6 +11,7 @@ import org.saveload.FileSave;
 import org.saveload.SlotSave;
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 
 
 //TODO: Start-> Infos mithilfe Setup -> Match -> MatchController
@@ -116,7 +117,7 @@ public class WindowManager {
         String filename = "saveSlot" + slotDigit + ".json";
         controller.saveMatch(slotSave, filename);
     }
-    public void saveFileGame(String filepath){
+    public void saveGameFile(String filepath){
         FileSave fileSave = new FileSave();
         controller.saveMatch(fileSave, filepath);
     }
@@ -131,7 +132,7 @@ public class WindowManager {
         showMatch();
     }
 
-    public void loadFileGame(String filepath){
+    public void loadGameFile(String filepath){
         FileSave fileSave = new FileSave();
         controller.loadMatch(fileSave, filepath);
 
@@ -139,6 +140,12 @@ public class WindowManager {
         this.matchFrame = matchFrame;
         matchFrame.setSize(this.windowWidth, this.windowHeight);
         showMatch();
+    }
+
+    public boolean deleteGameFile(String slotDigit){
+        String filename = "saveSlot" + slotDigit + ".json";
+        File file = new File("src/savefiles/"+filename);
+        return file.delete();
     }
 
     private boolean doesMenuExist (){

@@ -24,20 +24,25 @@ public class SaveSlotsDialog extends JDialog {
 
         for (int i = 0; i < this.numOfSlots; i++) {
             int slotNum = (i+1);
+            JPanel slotPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // nach von Oben
 
             JButton slotButton = new JButton("Slot " + slotNum);
+
+
+            slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+            slotButton.addActionListener(e -> saveSlot(e.getSource()));
+            slotPanel.add(slotButton);
             if (doesFileExist(""+slotNum)){
                 slotButton.setText(slotButton.getText() + " (Überschreiben?)");
+                JButton deleteButton = new JButton("Delete");
+                deleteButton.addActionListener(e -> deleteFile(e.getSource()));
+                slotPanel.add(deleteButton);
             }
             else{
                 slotButton.setText(slotButton.getText() + " (Frei!)");
             }
-
-            slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-            slotButton.addActionListener(e -> saveSlot(e.getSource()));
-            slotsPanel.add(slotButton);
-
+            slotsPanel.add(slotPanel);
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Abstand zwischen den Slots
         }
 
@@ -59,12 +64,27 @@ public class SaveSlotsDialog extends JDialog {
 
         String digit = determineSaveSlotDigit(button);
         windowManager.saveGame(digit);
+        this.dispose();
     }
 
     private boolean doesFileExist(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
         File file = new File("src/savefiles/"+filename);
         return file.exists();
+    }
+
+    private  void deleteFile(Object buttonObj){
+        if (buttonObj == null){
+            return;
+        }
+        JButton button = (JButton) buttonObj;
+        Container panel = button.getParent();
+        if (panel instanceof JPanel){
+            JButton saveButton = (JButton) panel.getComponent(0);
+            String digit = determineSaveSlotDigit(saveButton);
+            windowManager.deleteGameFile(digit);
+        }
+        this.dispose();
     }
 
     private String determineSaveSlotDigit(JButton button){
@@ -74,9 +94,7 @@ public class SaveSlotsDialog extends JDialog {
     private void fileChooserFunction(Object src){
         int returnVal = fileChooser.showSaveDialog(null);
         if(returnVal == JFileChooser.APPROVE_OPTION) {
-            windowManager.saveFileGame(fileChooser.getSelectedFile().getAbsolutePath());
+            windowManager.saveGameFile(fileChooser.getSelectedFile().getAbsolutePath());
         }
     }
-
-
 }

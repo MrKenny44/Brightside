@@ -4,7 +4,6 @@ import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileFilter;
-import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.io.File;
 
@@ -28,16 +27,24 @@ public class LoadSlotsDialog extends JDialog {
 
         for (int i = 0; i < this.numOfSlots; i++) {
             int slotNum = (i+1);
+            JPanel slotPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // nach von Oben
 
             JButton slotButton = new JButton("Slot " + slotNum);
-            if (isFileMissing(""+slotNum)){
-                slotButton.setEnabled(false);
-            }
+
 
             slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotButton.addActionListener(e -> loadSlot(e.getSource()));
-            slotsPanel.add(slotButton);
+            slotPanel.add(slotButton);
+            if (isFileMissing(""+slotNum)){
+                slotButton.setEnabled(false);
+            }
+            else{
+                JButton deleteButton = new JButton("Delete");
+                deleteButton.addActionListener(e -> deleteFile(e.getSource()));
+                slotPanel.add(deleteButton);
+            }
+            slotsPanel.add(slotPanel);
 
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Abstand zwischen den Slots
         }
@@ -60,6 +67,21 @@ public class LoadSlotsDialog extends JDialog {
 
         String digit = determineLoadSlotDigit(button);
         windowManager.loadGame(digit);
+        this.dispose();
+    }
+
+    private  void deleteFile(Object buttonObj){
+        if (buttonObj == null){
+            return;
+        }
+        JButton button = (JButton) buttonObj;
+        Container panel = button.getParent();
+        if (panel instanceof JPanel){
+            JButton loadButton = (JButton) panel.getComponent(0);
+            String digit = determineLoadSlotDigit(loadButton);
+            windowManager.deleteGameFile(digit);
+        }
+        this.dispose();
     }
 
     private String determineLoadSlotDigit(JButton button){
@@ -84,7 +106,7 @@ public class LoadSlotsDialog extends JDialog {
         if (returnVal == JFileChooser.APPROVE_OPTION) {
             File filePath = fileChooser.getSelectedFile();
             if (filePath != null) {
-                windowManager.loadFileGame(filePath.getAbsolutePath());
+                windowManager.loadGameFile(filePath.getAbsolutePath());
             }
         }
     }
