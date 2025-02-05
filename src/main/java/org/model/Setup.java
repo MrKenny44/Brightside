@@ -51,7 +51,7 @@ public class Setup
             playerCount = board.maxLane(); // Illegal Argument = Default Value
         }
         List<Player> players = new ArrayList<>();
-        for (int i = 0; i < playerCount; i++)
+        for (int i = 1; i <= playerCount; i++)
         {
             Player p;
             Loadout loadout = new Loadout(cardSelection);

@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
+import org.controller.MatchController;
 import org.model.*;
 import org.model.board.Coordinate;
 import org.model.board.RockSpawner;
@@ -37,13 +38,13 @@ public class SlotSave implements Persistence {
                 .setPrettyPrinting()
                 .registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
                 .registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
-                .registerTypeAdapter(Coordinate.class, new PolymorphicDeSerializer<Coordinate>())
+                //.registerTypeAdapter(Coordinate.class, new PolymorphicDeSerializer<Coordinate>())
                 .registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
                 .create();
     }
 
-    public JsonElement serialize(Match match) {
-        return gson.toJsonTree(match);
+    public String serialize(Match match) {
+        return gson.toJson(match, Match.class);
     }
 
     public Match deserialize(JsonElement jsonElement) {
@@ -59,7 +60,8 @@ public class SlotSave implements Persistence {
      */
     @Override
     public boolean save(String fileName, Match match) {
-        JsonElement matchJson = serialize(match);
+        String matchJson = serialize(match);
+
         try {
             File directory = new File(SAVE_FOLDER);
             if (!directory.exists()) {
@@ -68,7 +70,7 @@ public class SlotSave implements Persistence {
 
             File file = new File(SAVE_FOLDER, fileName);
             try (FileWriter writer = new FileWriter(file)) {
-                writer.write(gson.toJson(matchJson));
+                writer.write(matchJson);
             }
             return true;
         } catch (IOException e) {
@@ -116,4 +118,12 @@ public class SlotSave implements Persistence {
         }
     }
 
+    public static void main(String[] args) {
+        MatchController matchController = new Setup().build();
+        Match m = matchController.getMatch();
+        SlotSave saver = new SlotSave();
+        String json = saver.serialize(m);
+        System.out.println(json);
+
+    }
 }

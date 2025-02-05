@@ -63,7 +63,8 @@ public class Match
 				endRound();
 			}
 			memento.saveState(this);
-			if(activePlayers.size() == 1) {
+			if(activePlayers.size() == 1)
+			{
 				setMatchState(MatchState.STOPPED);
 			}
 		}
