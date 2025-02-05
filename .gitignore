@@ -13,7 +13,7 @@ build/
 *.iml
 *.ipr
 out/
-src/main/savefiles/
+src/savefiles/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
