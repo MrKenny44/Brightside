@@ -457,7 +457,7 @@ public class BoardTest
 				.placeEntity(new Coordinate(3,10), new Mine())
 				.moveShip(0, Direction.FORWARD);
 
-		assertTrue(board.winners.isEmpty());
+		assertTrue(board.winners().isEmpty());
 	}
 
 }

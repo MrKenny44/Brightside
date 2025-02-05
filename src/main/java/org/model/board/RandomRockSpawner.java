@@ -1,6 +1,5 @@
 package org.model.board;
 
-import org.model.entities.Rock;
 
 import java.util.Random;
 import java.util.random.RandomGenerator;

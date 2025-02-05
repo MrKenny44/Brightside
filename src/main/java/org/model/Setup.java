@@ -41,7 +41,7 @@ public class Setup
     public Setup withPlayers(int playerCount)
     {
         if(playerCount <= 0) {
-            playerCount = board.maxLane; // Illegal Argument = Default Value
+            playerCount = board.maxLane(); // Illegal Argument = Default Value
         }
         List<Player> players = new ArrayList<>();
         for (int i = 0; i < playerCount; i++)
@@ -60,8 +60,8 @@ public class Setup
         if(currentPlayer == null) {
             currentPlayer = players.getFirst();
         }
-        if(players.isEmpty() || players.size() > board.maxLane) {
-            int playerCount = board.maxLane; // Illegal Argument = Default Value
+        if(players.isEmpty() || players.size() > board.maxLane()) {
+            int playerCount = board.maxLane(); // Illegal Argument = Default Value
             withPlayers(playerCount);
         }
         int[] ids = getPlayerIds();

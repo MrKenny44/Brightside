@@ -33,8 +33,8 @@ public class SetupTest {
     @DisplayName("withBoard should return Board size")
     public void withBoard_should_return_correct_board_size(){
         setup.withBoard(5,8);
-        assertEquals(8, setup.board.maxProgress, "Board width should be 8");
-        assertEquals(5, setup.board.maxLane, "Board length should be 5");
+        assertEquals(8, setup.board.maxProgress(), "Board width should be 8");
+        assertEquals(5, setup.board.maxLane(), "Board length should be 5");
     }
 
     @Test
@@ -70,7 +70,7 @@ public class SetupTest {
     @DisplayName("When negative playercount value is given, players list should be default")
     public void given_negative_playercount_should_create_default_playerlist(){
         setup.withPlayers(-1).build();
-        assertEquals(setup.board.maxLane, setup.players.size(), "Players list should contain 4 players");
+        assertEquals(setup.board.maxLane(), setup.players.size(), "Players list should contain 4 players");
     }
 
     @Test

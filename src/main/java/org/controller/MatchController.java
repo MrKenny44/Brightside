@@ -172,7 +172,7 @@ public class MatchController {
      * @return Breite, Höhe
      */
     public Dimension getBoardDimension(){
-        return new Dimension(match.getBoard().length(), match.getBoard().width());
+        return new Dimension(match.getBoard().maxProgress(), match.getBoard().maxLane());
     }
 
     public HashMap<Integer, Coordinate> playerShipMap(){
@@ -200,7 +200,7 @@ public class MatchController {
     }
 
     public List<Integer> getWinners() {
-        return match.getBoard().winners;
+        return match.getBoard().winners();
     }
 }
 

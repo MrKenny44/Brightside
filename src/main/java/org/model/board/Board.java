@@ -13,14 +13,14 @@ import java.util.stream.Collectors;
 public class Board implements MoveResolver
 {
 
-	public int maxProgress;
-	public int maxLane;
+	private int maxProgress;
+	private int maxLane;
 
-	public HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
+	private HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
 
-	public List<Integer> winners = new ArrayList<>();
+	private List<Integer> winners = new ArrayList<>();
 
-	public RockSpawner rockSpawner = new RandomRockSpawner();
+	private RockSpawner rockSpawner = new RandomRockSpawner();
 
 	public Board(int maxLane, int maxProgress)
 	{
@@ -33,12 +33,12 @@ public class Board implements MoveResolver
 		this(5, 10);
 	}
 
-	public int width()
+	public int maxLane()
 	{
 		return maxLane;
 	}
 
-	public int length()
+	public int maxProgress()
 	{
 		return maxProgress;
 	}

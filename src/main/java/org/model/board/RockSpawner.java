@@ -10,8 +10,8 @@ interface RockSpawner
 
     default Board spawnAhead(Board board, int minProgress, RandomGenerator random)
     {
-        var maxLane = board.width();
-        var maxProgress = board.length();
+        var maxLane = board.maxLane();
+        var maxProgress = board.maxProgress();
 
         Coordinate targetCoordinate;
 

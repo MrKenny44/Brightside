@@ -38,7 +38,7 @@ public class Match
 	{
 		if(matchState.isRunning()) {
 			board = board.makeMove(move, currentPlayer.getPlayerID());
-			if(board.winners.contains(currentPlayer.getPlayerID())){
+			if(board.winners().contains(currentPlayer.getPlayerID())){
 				endTurn();
 			}
 		}
@@ -77,7 +77,7 @@ public class Match
 	}
 
 	private boolean removeWinnerFromActivePlayers() {
-		if (board.winners.contains(currentPlayer.getPlayerID())) {
+		if (board.winners().contains(currentPlayer.getPlayerID())) {
 			activePlayers.remove(currentPlayer);
 			return true;
 		}
