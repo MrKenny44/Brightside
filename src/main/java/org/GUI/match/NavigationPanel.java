@@ -20,7 +20,7 @@ public class NavigationPanel extends JPanel
 
         this.setOpaque(false);
         JButton back = createButton("Zurück ins Hauptmenü", new Color(255, 213, 213), new Color(255, 51, 51));
-        //back.setIcon(new ImageIcon(Gallery.loadPicture(new File("src/main/resources/icons/Conf.png"))));
+        back.setIcon(new ImageIcon(Gallery.loadPicture(new File("src/main/resources/icons/Conf.png"))));
         back.addActionListener(e -> {
             System.out.println("zurück ins Menu");
             matchPanel.windowManager.lockMenue();
@@ -35,7 +35,7 @@ public class NavigationPanel extends JPanel
         });
 
         JButton rules = createButton("Spielregeln", new Color(255, 255, 255), new Color(255, 255, 255));
-        //rules.setIcon(new ImageIcon(Gallery.loadPicture(new File("src/main/resources/icons/Manual.png"))));
+        rules.setIcon(new ImageIcon(Gallery.loadPicture(new File("src/main/resources/icons/Manual.png"))));
         rules.addActionListener(e -> {
                 System.out.println("Spielregeln");
                 matchPanel.windowManager.showManuel();

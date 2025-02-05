@@ -27,11 +27,12 @@ public class Match
 		this.activePlayers = players.stream().map(Player::getPlayerID).toList();
 		this.board = board;
 		this.currentPlayer = startingPlayer;
+		running = true;
 		this.memento = new Memento();
 		memento.saveState(this);
 		numberTurns = 0;
 		numberRounds = 1;
-		running = true;
+
 	}
 
 	public Board executeMove(Move move)
