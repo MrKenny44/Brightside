@@ -1,11 +1,13 @@
 package org.model.board;
 
 import org.junit.jupiter.api.Assertions;
-import org.model.MoveResult;
 import org.model.entities.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -457,7 +459,27 @@ public class BoardTest
 				.placeEntity(new Coordinate(3,10), new Mine())
 				.moveShip(0, Direction.FORWARD);
 
-		assertTrue(board.winners.isEmpty());
+		assertTrue(board.winners().isEmpty());
+	}
+
+	@Test void
+	mean_rock_respawning_tries_to_select_the_positions_diagonally_or_cardinally_in_front_of_the_ships_with_the_highest_achieved_progress()
+	{
+		var board = new Board(5,10)
+				.placeEntity(new Coordinate(1,7), new Ship(0))
+				.placeEntity(new Coordinate(2,7), new Ship(1))
+				.placeEntity(new Coordinate(3,5), new Ship(2));
+
+		var spawner = new MeanRockSpawner();
+		var selectedPositions = new HashSet<>(spawner.positionsInFrontOfFurthestShips(board));
+
+		var expectedPositions = Stream.of(
+				new Coordinate(1,8),
+				new Coordinate(2,8),
+				new Coordinate(3,8)
+		).collect(Collectors.toSet());
+
+		assertEquals(expectedPositions, selectedPositions);
 	}
 
 }

@@ -7,6 +7,13 @@ import org.controller.MatchController;
 import org.model.board.Board;
 import org.model.cards.*;
 
+/**
+ * This class is used for implementing the <strong>Builder Desgin Pattern</strong>.
+ * In this case, builder is used to dynamically generate a new match and hand it to the MatchController.
+ * With builder, it can be avoided to directly have to interact with the complex constructor of Match that contains many parameters.
+ * Therefore, it allows to not set all fields of the constructor, so that a valid match can be created with individually set parameters
+ * and preset values.
+ */
 public class Setup
 {
 
@@ -41,14 +48,13 @@ public class Setup
     public Setup withPlayers(int playerCount)
     {
         if(playerCount <= 0) {
-            playerCount = board.maxLane; // Illegal Argument = Default Value
+            playerCount = board.maxLane(); // Illegal Argument = Default Value
         }
         List<Player> players = new ArrayList<>();
-        for (int i = 0; i < playerCount; i++)
+        for (int i = 1; i <= playerCount; i++)
         {
-            Player p;
             Loadout loadout = new Loadout(cardSelection);
-            p = new Player(i, loadout);
+            Player p = new Player(i, loadout);
             players.add(p);
         }
         this.players = players;
@@ -60,8 +66,8 @@ public class Setup
         if(currentPlayer == null) {
             currentPlayer = players.getFirst();
         }
-        if(players.isEmpty() || players.size() > board.maxLane) {
-            int playerCount = board.maxLane; // Illegal Argument = Default Value
+        if(players.isEmpty() || players.size() > board.maxLane()) {
+            int playerCount = board.maxLane(); // Illegal Argument = Default Value
             withPlayers(playerCount);
         }
         int[] ids = getPlayerIds();
@@ -97,10 +103,10 @@ public class Setup
 
     private List<Player> getDefaultPlayers() {
         List<Player> players = new ArrayList<>();
-        players.add(new Player(0, new Loadout(getDefaultDeck())));
         players.add(new Player(1, new Loadout(getDefaultDeck())));
         players.add(new Player(2, new Loadout(getDefaultDeck())));
         players.add(new Player(3, new Loadout(getDefaultDeck())));
+        players.add(new Player(4, new Loadout(getDefaultDeck())));
         return players;
     }
 

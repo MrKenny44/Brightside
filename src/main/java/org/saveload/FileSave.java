@@ -16,18 +16,18 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Random;
 
+/**
+ * Part of <strong>Dependency Injection Desgin Pattern</strong>.
+ * Concrete Implementation of Persistence Interface, that provides methods for saving and loading matches,
+ * that operate on individual file locations.
+ * This class uses the Gson Library to serialize and store instances of matches in JSON format.
+ */
 public class FileSave  implements Persistence{
 
     private final Gson gson;
 
     public FileSave() {
-        gson = new GsonBuilder()
-                .enableComplexMapKeySerialization()
-                .setPrettyPrinting()
-                .registerTypeAdapter(Card.class, new CardAdapter())
-                .registerTypeAdapter(Entity.class, new EntityAdapter())
-                .registerTypeAdapter(Coordinate.class, new CoordinateAdapter())
-                .create();
+        gson = getGson();
     }
 
     public JsonElement serialize(Match match) {
@@ -38,24 +38,18 @@ public class FileSave  implements Persistence{
         return gson.fromJson(jsonElement, Match.class);
     }
 
-    @Override
-    public boolean save(String identifier, Match match) {
-        return false;
-    }
-
-    @Override
-    public Match load(String identifier) {
-        return null;
-    }
-
-    @Override
-    public boolean delete(String identifier) {
-        return false;
-    }
-
-/*
+    /**
+     * Writes JSON of match to location of a JSON file.
+     * @param path Absolute path where save file is to be stored
+     * @param match Match that is to be saved
+     * @return true, if match is successfully saved.
+     */
     @Override
     public boolean save(String path, Match match) {
+        if(!match.isRunning()){
+            System.err.println("Match is not running. Cant save finished match.");
+            return false;
+        }
         JsonElement matchJson = serialize(match);
         if (!path.toLowerCase().endsWith(".json")) {
             path += ".json";
@@ -63,14 +57,17 @@ public class FileSave  implements Persistence{
         File fileToSave = new File(path);
         try (FileWriter writer = new FileWriter(fileToSave)) {
             writer.write(gson.toJson(matchJson));
-            System.out.println("Datei gespeichert: " + fileToSave.getAbsolutePath());
         } catch (IOException e) {
-            System.err.println("Fehler beim Speichern: " + e.getMessage());
             return false;
         }
         return true;
     }
 
+    /**
+     * Loads Match from users save file.
+     * @param path Absolute path where save file is stored.
+     * @return Match, converted from JSON format.
+     */
     @Override
     public Match load(String path) {
         Match match;
@@ -79,7 +76,7 @@ public class FileSave  implements Persistence{
             try (JsonReader reader = new JsonReader(new FileReader(file))) {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                match.getBoard().random = new Random();
+                match.getMemento().saveState(match);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -87,10 +84,5 @@ public class FileSave  implements Persistence{
         return match;
     }
 
-    @Override
-    public boolean delete(String identifier) {
-        return false;
-    }
-    */
 
 }

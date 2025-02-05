@@ -1,7 +1,5 @@
-package org.model;
+package org.model.board;
 
-import org.model.board.Coordinate;
-import org.model.board.Direction;
 import org.model.moves.Move;
 
 public interface MoveResolver
@@ -39,4 +37,5 @@ public interface MoveResolver
     public MoveResult canHook(int id, Coordinate target);
 
     public MoveResolver hook(int id, Coordinate target);
+
 }

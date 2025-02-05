@@ -1,4 +1,4 @@
-package org.model;
+ package org.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -9,24 +9,10 @@ public class MatchTest {
 
     Match match;
 
-    //TODO: endturn tests
-    //TODO: endround tests
-
     @BeforeEach
     void setUp() {
         match = new Setup().build().getMatch();
     }
-
-    /*
-    @Test
-    @DisplayName("Execute Move changes board")
-    void test_If_ExecuteMove_Changes_Board() {
-        Move move = new ForwardMove(1);
-        match.executeMove(move);
-        Coordinate afterMove = match.getBoard().findShip(match.getCurrentPlayer().getPlayerID());
-        assertEquals(2, afterMove.progress());
-    }
-    */
 
     @Test
     @DisplayName("End turn increases numberTurns ")
@@ -42,7 +28,7 @@ public class MatchTest {
         match.endTurn();
         Player player2 = match.getCurrentPlayer();
         assertNotEquals(player1, player2, "Players should have changed after ending turn");
-        assertEquals(match.getActivePlayers().get(1), player2, "Player after ending turn should be second player in list.");
+        assertEquals(match.findPlayerInActives(match.getActivePlayers().get(1)), player2, "Player after ending turn should be second player in list.");
     }
 
 
