@@ -20,6 +20,11 @@
       "title": "Deck",
       "text": "Das Deck besteht aus mehreren Karten. Zu Spielstart hat jeder Spieler x Karten auf der Hand. \n Zu Runden Begin werden y Karten gezogen",
       "picPath": []
+    },
+    {
+      "title": "Test123",
+      "text": "Jeder Spieler bekommt ein Schiff",
+      "picPath": ["src/main/resources/ships/Schiff_background.png"]
     }
   ]
 }
