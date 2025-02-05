@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class FileServeTest {
+public class SlotSaveTest {
     SlotSave fileServe;
     Match match;
     Match loaded;
@@ -40,11 +40,11 @@ public class FileServeTest {
     @Test
     void player_list_should_stay_the_same_after_saving_and_loading() {
 
-        List<Integer> playerIDsBefore = match.getActivePlayers()
+        List<Integer> playerIDsBefore = match.getPlayers()
                 .stream()
                 .map(Player::getPlayerID)
                 .collect(Collectors.toList());
-        List<Integer> playerIDsAfter = loaded.getActivePlayers()
+        List<Integer> playerIDsAfter = loaded.getPlayers()
                 .stream()
                 .map(Player::getPlayerID)
                 .collect(Collectors.toList());

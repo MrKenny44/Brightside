@@ -27,13 +27,7 @@ public class FileSave  implements Persistence{
     private final Gson gson;
 
     public FileSave() {
-        gson = new GsonBuilder()
-                .enableComplexMapKeySerialization()
-                .setPrettyPrinting()
-                .registerTypeAdapter(Card.class, new CardAdapter())
-                .registerTypeAdapter(Entity.class, new EntityAdapter())
-                .registerTypeAdapter(Coordinate.class, new CoordinateAdapter())
-                .create();
+        gson = getGson();
     }
 
     public JsonElement serialize(Match match) {
@@ -43,22 +37,6 @@ public class FileSave  implements Persistence{
     public Match deserialize(JsonElement jsonElement) {
         return gson.fromJson(jsonElement, Match.class);
     }
-/*
-    @Override
-    public boolean save(String identifier, Match match) {
-        return false;
-    }
-
-    @Override
-    public Match load(String identifier) {
-        return null;
-    }
-
-    @Override
-    public boolean delete(String identifier) {
-        return false;
-    }
-*/
 
     /**
      * Writes JSON of match to location of a JSON file.
@@ -68,6 +46,10 @@ public class FileSave  implements Persistence{
      */
     @Override
     public boolean save(String path, Match match) {
+        if(!match.isRunning()){
+            System.err.println("Match is not running. Cant save finished match.");
+            return false;
+        }
         JsonElement matchJson = serialize(match);
         if (!path.toLowerCase().endsWith(".json")) {
             path += ".json";
@@ -94,7 +76,7 @@ public class FileSave  implements Persistence{
             try (JsonReader reader = new JsonReader(new FileReader(file))) {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                //match.getBoard().random = new Random();
+                match.getMemento().saveState(match);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

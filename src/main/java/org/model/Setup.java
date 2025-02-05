@@ -53,9 +53,8 @@ public class Setup
         List<Player> players = new ArrayList<>();
         for (int i = 1; i <= playerCount; i++)
         {
-            Player p;
             Loadout loadout = new Loadout(cardSelection);
-            p = new Player(i, loadout);
+            Player p = new Player(i, loadout);
             players.add(p);
         }
         this.players = players;
@@ -104,10 +103,10 @@ public class Setup
 
     private List<Player> getDefaultPlayers() {
         List<Player> players = new ArrayList<>();
-        players.add(new Player(0, new Loadout(getDefaultDeck())));
         players.add(new Player(1, new Loadout(getDefaultDeck())));
         players.add(new Player(2, new Loadout(getDefaultDeck())));
         players.add(new Player(3, new Loadout(getDefaultDeck())));
+        players.add(new Player(4, new Loadout(getDefaultDeck())));
         return players;
     }
 

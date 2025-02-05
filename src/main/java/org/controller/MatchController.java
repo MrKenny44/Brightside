@@ -43,7 +43,7 @@ public class MatchController {
     }
 
     public void chooseCard(Card chosenCard) {
-        if(match.getMatchState().isRunning()) {
+        if(match.isRunning()) {
             this.lockedCard = chosenCard;
             possibleTargets = chosenCard.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
 
@@ -175,13 +175,13 @@ public class MatchController {
         return new Dimension(match.getBoard().maxProgress(), match.getBoard().maxLane());
     }
 
-    public HashMap<Integer, Coordinate> playerShipMap(){
+    /*public HashMap<Integer, Coordinate> playerShipMap(){
         HashMap<Integer, Coordinate> map = new HashMap<>();
         for (Player p: match.getActivePlayers()) {
             map.put(p.getPlayerID() , match.getBoard().findShip(p.getPlayerID()).e1());
         }
         return map;
-    }
+    }*/
 
     public Match getMatch() {
         return match;
@@ -202,5 +202,6 @@ public class MatchController {
     public List<Integer> getWinners() {
         return match.getBoard().winners();
     }
+
 }
 

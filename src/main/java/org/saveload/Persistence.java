@@ -1,6 +1,11 @@
 package org.saveload;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import org.model.Match;
+import org.model.board.RockSpawner;
+import org.model.cards.Card;
+import org.model.entities.Entity;
 
 /**
  * Interface for <strong>Dependency Injection Design Pattern</strong>.
@@ -13,5 +18,15 @@ public interface Persistence {
   boolean save(String identifier, Match match);
 
   Match load(String identifier);
+
+  default Gson getGson() {
+      return new GsonBuilder()
+              .enableComplexMapKeySerialization()
+              .setPrettyPrinting()
+              .registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
+              .registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
+              .registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
+              .create();
+  }
 
 }

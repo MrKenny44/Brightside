@@ -33,14 +33,7 @@ public class SlotSave implements Persistence {
     private final Gson gson;
 
     public SlotSave() {
-        gson = new GsonBuilder()
-                .enableComplexMapKeySerialization()
-                .setPrettyPrinting()
-                .registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
-                .registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
-                //.registerTypeAdapter(Coordinate.class, new PolymorphicDeSerializer<Coordinate>())
-                .registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
-                .create();
+        gson = getGson();
     }
 
     public String serialize(Match match) {
@@ -54,21 +47,24 @@ public class SlotSave implements Persistence {
 
     /**
      * Store JSON of match on saving slot.
-     * @param fileName selected save slot
+     * @param slot selected save slot
      * @param match match that is to be saved
      * @return true, if match is successfully saved.
      */
     @Override
-    public boolean save(String fileName, Match match) {
+    public boolean save(String slot, Match match) {
+        if(!match.isRunning()){
+            System.err.println("Match is not running. Cant save finished match.");
+            return false;
+        }
         String matchJson = serialize(match);
-
         try {
             File directory = new File(SAVE_FOLDER);
             if (!directory.exists()) {
                 directory.mkdirs();
             }
 
-            File file = new File(SAVE_FOLDER, fileName);
+            File file = new File(SAVE_FOLDER, slot);
             try (FileWriter writer = new FileWriter(file)) {
                 writer.write(matchJson);
             }
@@ -81,18 +77,18 @@ public class SlotSave implements Persistence {
 
     /**
      * Load match from save slot.
-     * @param fileName selected save slot
+     * @param slot selected save slot
      * @return Match, converted from JSON format.
      */
     @Override
-    public Match load(String fileName) {
+    public Match load(String slot) {
         Match match;
         try {
-            File file = new File(SAVE_FOLDER, fileName);
+            File file = new File(SAVE_FOLDER, slot);
             try (JsonReader reader = new JsonReader(new FileReader(file))) {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                //match.getBoard().random = new Random();
+                match.getMemento().saveState(match);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -102,28 +98,20 @@ public class SlotSave implements Persistence {
 
     /**
      * Delete match from save slot.
-     * @param fileName selected save slot
+     * @param slot selected save slot
      * @return true, if match is successfully deleted.
      */
-    public boolean delete(String fileName) {
+    public boolean delete(String slot) {
         try {
             File directory = new File(SAVE_FOLDER);
             if (!directory.exists()) {
                 throw new FileNotFoundException();
             }
-            File file = new File(SAVE_FOLDER, fileName);
+            File file = new File(SAVE_FOLDER, slot);
             return file.delete();
         } catch (IOException e) {
            return false;
         }
     }
 
-    public static void main(String[] args) {
-        MatchController matchController = new Setup().build();
-        Match m = matchController.getMatch();
-        SlotSave saver = new SlotSave();
-        String json = saver.serialize(m);
-        System.out.println(json);
-
-    }
 }
