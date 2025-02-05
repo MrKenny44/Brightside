@@ -1,14 +1,52 @@
 package org.model.board;
 
+import org.model.entities.Rock;
+
+import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.random.RandomGenerator;
+import java.util.stream.Stream;
+
+import static org.model.board.Direction.*;
 
 public class MeanRockSpawner implements RockSpawner
 {
-    public transient RandomGenerator random = new Random();
+	public transient RandomGenerator random = new Random();
 
-    public Board spawnRock(Board board)
-    {
-        throw new RuntimeException("Under construction.");
-    }
+	public Board spawnRock(Board board)
+	{
+		var positionsInFrontOfFurthestShips = positionsInFrontOfFurthestShips(board);
+
+		if(positionsInFrontOfFurthestShips.isEmpty())
+			{ return spawnRockAhead(board, highestProgress(board), random); }
+		else
+		{
+			var randomIndex = random.nextInt(0, positionsInFrontOfFurthestShips.size());
+			var randomPosition = positionsInFrontOfFurthestShips.get(randomIndex);
+			return board.placeEntity(randomPosition, new Rock());
+		}
+	}
+
+	List<Coordinate> positionsInFrontOfFurthestShips(Board board)
+	{
+		var boardLayout = board.boardLayout();
+
+		var highestProgress
+				= boardLayout.entrySet().stream()
+				.filter((entry) -> entry.getValue().isShip())
+				.map((entry) -> entry.getKey().progress())
+				.max(Integer::compare)
+				.orElse(1);
+
+		return boardLayout.entrySet().stream()
+				.filter((entry) -> entry.getValue().isShip())
+				.map(Map.Entry::getKey)
+				.filter((position) -> position.progress() == highestProgress)
+				.flatMap((position) -> Stream.of(position.plus(FORWARD_LEFT), position.plus(FORWARD), position.plus(FORWARD_RIGHT)))
+				.filter(board::positionIsInBounds)
+				.filter((position) -> board.at(position).isEmpty())
+				.distinct()
+				.toList();
+	}
 }

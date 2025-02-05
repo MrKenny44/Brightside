@@ -1,7 +1,5 @@
 package org.model.board;
 
-import org.model.MoveResolver;
-import org.model.MoveResult;
 import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
@@ -129,7 +127,7 @@ public class Board implements MoveResolver
 
 		var result = this;
 
-		for (Direction direction:movements)
+		for (Direction direction : movements)
 		{
 			var target = direction.appliedTo(origin);
 
@@ -480,7 +478,7 @@ public class Board implements MoveResolver
 	}
 
 
-	private Board setBack(int playerID)
+	public Board setBack(int playerID)
 	{
 		var movements = new Direction[]{Direction.BACKWARD, Direction.BACKWARD};
 
@@ -495,20 +493,20 @@ public class Board implements MoveResolver
 			.map((entry) -> entry.getKey())
 			.collect(Collectors.toList());
 
-		minePositions.sort((coord1, coord2) -> coord1.progress() - coord2.progress());
+		minePositions.sort(Comparator.comparingInt(Coordinate::progress));
 
 		minePositions.stream()
 			.forEach( (coord) -> {clear(coord);} );
 
 		minePositions.stream()
 			.map((coord) -> Direction.BACKWARD.appliedTo(coord))
-			.forEach( (coord) -> {placeEntity(coord, new Mine());} );
+			.forEach( (coord) -> placeEntity(coord, new Mine()));
 
 		return this;
 	}
 
 
-	private boolean positionIsInBounds(Coordinate coordinate)
+	boolean positionIsInBounds(Coordinate coordinate)
 	{
 		return coordinate.lane() >= 1
 				&& coordinate.lane() <= maxLane

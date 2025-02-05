@@ -14,8 +14,8 @@ public enum Direction
 	LEFT(-1, 0),
 	FORWARD_LEFT(-1, 1);
 
-	public final int laneDelta;
-	public final int progressDelta;
+	private final int laneDelta;
+	private final int progressDelta;
 
 	private Direction(int laneDelta, int progressDelta)
 	{
