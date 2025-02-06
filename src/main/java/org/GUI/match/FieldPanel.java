@@ -39,8 +39,9 @@ public class FieldPanel extends JPanel {
         this.markerImage = matchPanel.gallery.markerAtlas.get(0);
 
         updateField();
-        //this.setBorder(BorderFactory.createLineBorder(Color.black));
         this.setPreferredSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
+        this.setMinimumSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
+        this.setMaximumSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
         this.setOpaque(false);
         this.addMouseListener(new MouseAdapter() {
             @Override

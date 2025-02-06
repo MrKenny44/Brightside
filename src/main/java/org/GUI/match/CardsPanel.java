@@ -16,7 +16,6 @@ public class CardsPanel extends JPanel
 
 
         this.setLayout(new FlowLayout());
-        this.setPreferredSize(new Dimension(1200, 300));
         this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         this.setOpaque(false);
         updateCards();

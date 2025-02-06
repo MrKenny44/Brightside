@@ -16,7 +16,7 @@ public class BoardPanel extends JPanel {
     private final int boardWidth, boardHeight;
     private final MatchPanel matchPanel;
 
-    final int TILE_SIZE = 64;
+    final int TILE_SIZE = 48;
 
 
     public BoardPanel(MatchPanel matchPanel, int boardWidth, int boardHeight) {
@@ -24,9 +24,12 @@ public class BoardPanel extends JPanel {
         this.boardWidth = boardWidth;
         this.boardHeight = boardHeight;
 
+
         this.setLayout(new GridLayout(boardHeight, boardWidth));
         this.setBorder(new LineBorder(Color.WHITE));
         this.setOpaque(false);
+        this.setPreferredSize(new Dimension(boardWidth*TILE_SIZE, boardHeight*TILE_SIZE));
+        this.setBounds(0, 0, boardWidth*TILE_SIZE, boardHeight*TILE_SIZE);
 
 
         List<FieldPanel> fields = initFields();
