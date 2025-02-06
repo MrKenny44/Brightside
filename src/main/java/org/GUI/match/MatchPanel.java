@@ -28,7 +28,6 @@ public class MatchPanel extends JPanel
     BoardPanel boardPanel;
     SouthPanel southPanel;
 
-
     Timer tileChangeTimer;
     /*
      * TODO: https://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html
@@ -60,6 +59,7 @@ public class MatchPanel extends JPanel
         Center Container hält BoardPanel, damit die Größe vom Board nicht über den gesamten
         Bildschirm gestretched wird.
          */
+
         JPanel centerContainer = new JPanel(new FlowLayout(FlowLayout.CENTER));
         centerContainer.setPreferredSize(new Dimension(boardWidth*boardPanel.TILE_SIZE, boardHeight*boardPanel.TILE_SIZE));
         centerContainer.setOpaque(false);

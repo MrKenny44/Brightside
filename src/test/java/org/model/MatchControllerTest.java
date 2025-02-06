@@ -20,8 +20,6 @@ class MatchControllerTest {
         matchController = new Setup().build();
     }
 
-    //TODO: Choose cards test
-    //TODO: current player schiff finden und daraus targets berechnen
 
     @Test
     @DisplayName("Variables should be null on setup")
@@ -37,12 +35,12 @@ class MatchControllerTest {
         matchController.chooseCard(new LayMines());
         int targetCount = matchController.getRequiredFields();
         assertEquals(2, targetCount, "LAY_MINES should require 2 target coordinates");
-        assertEquals(Card.layMines, matchController.getLockedCard().identifier(), "LockedCard should be set to LAY_MINES");
+        assertEquals(LayMines.class, matchController.getLockedCard().getClass(), "LockedCard should be set to LAY_MINES");
 
         matchController.chooseCard(new Steer());
         targetCount = matchController.getRequiredFields();
         assertEquals(1, targetCount, "RAM should require 1 target coordinate");
-        assertEquals(Card.steer, matchController.getLockedCard().identifier(), "LockedCard should be set to RAM");
+        assertEquals(Steer.class, matchController.getLockedCard().getClass(), "LockedCard should be set to RAM");
 
         matchController.chooseCard(new ForwardOne());
         targetCount = matchController.getRequiredFields();

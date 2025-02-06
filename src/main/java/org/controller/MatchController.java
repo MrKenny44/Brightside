@@ -50,16 +50,13 @@ public class MatchController {
             if (possibleTargets.isEmpty()) {
                 requiredFields = -1; //Fehler: "Kein possible Target"
             } else {
-                switch (chosenCard.identifier()) {
-                    case Card.layMines -> {
-                        targets = new Coordinate[2];
-                        requiredFields = targets.length; //Returns the amount of target coordinates needed for the given card
-                    }
-                    case Card.ram, Card.steer, Card.hook, Card.maneuver -> {
-                        targets = new Coordinate[1];
-                        requiredFields = targets.length;
-                    }
-                    default -> {
+                switch (chosenCard) {
+                    case LayMines l -> setAmountOfTargets(2);
+                    case Ram r -> setAmountOfTargets(1);
+                    case Steer s -> setAmountOfTargets(1);
+                    case Hook h-> setAmountOfTargets(1);
+                    case Maneuver m -> setAmountOfTargets(1);
+                    default -> { // F, F2, BL, BR
                         targets = new Coordinate[0];
                         executeMove();
                         requiredFields = 0;
@@ -67,6 +64,11 @@ public class MatchController {
                 }
             }
         }
+    }
+
+    private void setAmountOfTargets(int amount) {
+        targets = new Coordinate[amount];
+        requiredFields = targets.length;
     }
 
     public int setTarget(Coordinate target) {

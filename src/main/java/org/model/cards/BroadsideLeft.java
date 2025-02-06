@@ -10,10 +10,6 @@ import java.util.List;
 
 public class BroadsideLeft implements Card{
 
-    @Override
-    public String identifier() {
-        return Card.broadsideLeft;
-    }
 
     @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {

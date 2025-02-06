@@ -60,7 +60,6 @@ public class WindowManager {
                 .withPlayers(getPlayerAmount())
                 .build();
 
-
         MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
         this.matchFrame = matchFrame;
         matchFrame.setSize(this.windowWidth, this.windowHeight);

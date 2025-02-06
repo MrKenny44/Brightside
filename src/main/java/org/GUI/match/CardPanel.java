@@ -31,7 +31,7 @@ public class CardPanel extends JPanel implements MouseListener {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(matchPanel.gallery.cards.get(card.identifier()), 0,0, 150/2, 300/2, null);
+        g.drawImage(matchPanel.gallery.cards.get(card.getClass().toString()), 0,0, 150/2, 300/2, null);
     }
 
     @Override

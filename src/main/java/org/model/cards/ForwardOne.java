@@ -9,12 +9,7 @@ import org.model.board.Direction;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ForwardOne  implements Card{
-
-    @Override
-    public String identifier() {
-        return Card.forwardOne;
-    }
+public class ForwardOne implements Card{
 
     @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {

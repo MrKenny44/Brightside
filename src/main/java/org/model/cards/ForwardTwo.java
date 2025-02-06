@@ -11,11 +11,6 @@ import java.util.List;
 public class ForwardTwo  implements Card{
 
     @Override
-    public String identifier() {
-        return Card.forwardTwo;
-    }
-
-    @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
         List<Coordinate> possibleTargets = new ArrayList<>();
         Direction[] dirs = new Direction[]{Direction.FORWARD, Direction.FORWARD};

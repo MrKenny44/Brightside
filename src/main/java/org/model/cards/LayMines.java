@@ -10,11 +10,6 @@ import java.util.List;
 public class LayMines  implements Card{
 
     @Override
-    public String identifier() {
-        return Card.layMines;
-    }
-
-    @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
         List<Coordinate> possibleTargets = new ArrayList<>();
         for(int i = 1; i <= board.maxLane(); i++){

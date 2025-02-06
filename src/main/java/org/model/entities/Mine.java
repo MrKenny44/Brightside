@@ -12,10 +12,6 @@ import org.model.board.Collision;
 
 public class Mine implements Entity
 {
-	@Override
-	public String identifier() {
-		return Entity.mine;
-	}
 
 	@Override
 	public boolean isShip()

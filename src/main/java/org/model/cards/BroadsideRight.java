@@ -11,11 +11,6 @@ import java.util.List;
 public class BroadsideRight  implements Card{
 
     @Override
-    public String identifier() {
-        return Card.broadsideRight;
-    }
-
-    @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
         List<Coordinate> possibleTargets = new ArrayList<>();
         Direction dir = Direction.RIGHT;

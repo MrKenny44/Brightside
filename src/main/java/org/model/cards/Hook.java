@@ -10,11 +10,6 @@ import java.util.List;
 public class Hook  implements Card{
 
     @Override
-    public String identifier() {
-        return Card.hook;
-    }
-
-    @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
         List<Coordinate> possibleTargets = new ArrayList<>();
         possibleTargets.add(new Coordinate(playerPosition.lane() - 1, playerPosition.progress() + 2));//Left1

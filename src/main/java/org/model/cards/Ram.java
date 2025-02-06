@@ -10,11 +10,6 @@ import java.util.List;
 public class Ram  implements Card{
 
     @Override
-    public String identifier() {
-        return Card.ram;
-    }
-
-    @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
         List<Coordinate> possibleTargets = new ArrayList<>();
         possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1));//Up
