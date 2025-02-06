@@ -10,10 +10,7 @@ import org.model.Match;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.Random;
 
 /**
@@ -50,17 +47,18 @@ public class FileSave  implements Persistence{
             System.err.println("Match is not running. Cant save finished match.");
             return false;
         }
-        JsonElement matchJson = serialize(match);
         if (!path.toLowerCase().endsWith(".json")) {
             path += ".json";
         }
-        File fileToSave = new File(path);
-        try (FileWriter writer = new FileWriter(fileToSave)) {
-            writer.write(gson.toJson(matchJson));
-        } catch (IOException e) {
-            return false;
+        File file = new File(path);
+        try (FileWriter writer = new FileWriter(file)) {
+            SlotSave slotSave = new SlotSave();
+            writer.write(slotSave.loadAutoSaveJson());
+            return true;
         }
-        return true;
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -73,10 +71,14 @@ public class FileSave  implements Persistence{
         Match match;
         try {
             File file = new File(path);
+            /*SaveFileValidator validator = new SaveFileValidator();
+            if(!validator.validate(file)){
+                throw new RuntimeException("Savefile might be corrupted");
+            }*/
             try (JsonReader reader = new JsonReader(new FileReader(file))) {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                match.getMemento().saveState(match);
+                //match.getMemento().saveState(match);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

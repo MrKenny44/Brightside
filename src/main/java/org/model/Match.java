@@ -1,5 +1,4 @@
 package org.model;
-import org.controller.MatchController;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.moves.Move;
@@ -15,12 +14,16 @@ public class Match
 	private List<Integer> activePlayers;
 	private List<Player> players;
 	private List<Card> cardSelection;
-	private int numberTurns;
-	private int numberRounds;
+	private int numberTurns = 0;
+	private int numberRounds = 1;
 	private Memento memento;
 	private boolean running;
 
-	public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
+    public Match() {
+
+    }
+
+    public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{
 		this.cardSelection = cardSelection;
 		this.players = players;
@@ -30,14 +33,12 @@ public class Match
 		running = true;
 		this.memento = new Memento();
 		memento.saveState(this);
-		numberTurns = 0;
-		numberRounds = 1;
-
 	}
 
 	public Board executeMove(Move move)
 	{
-		if(isRunning()) {
+		if(isRunning())
+		{
 			board = board.makeMove(move, currentPlayer.getPlayerID());
 			if(board.winners().contains(currentPlayer.getPlayerID())){
 				endTurn();
@@ -63,7 +64,9 @@ public class Match
 			{
 				endRound();
 			}
+			System.out.println("asdasdasd");
 			memento.saveState(this);
+			System.out.println("loooolk");
 			if(activePlayers.size() <= 1)
 			{
 				setRunning(false);
@@ -72,8 +75,10 @@ public class Match
 	}
 
 	public Player findPlayerInActives(int id) {
-		for(Player player : players){
-			if(player.getPlayerID() == id) {
+		for(Player player : players)
+		{
+			if(player.getPlayerID() == id)
+			{
 				return player;
 			}
 		}
@@ -88,86 +93,106 @@ public class Match
 	}
 
 	private boolean removeWinnerFromActivePlayers() {
-		if (board.winners().contains(currentPlayer.getPlayerID())) {
+		if (board.winners().contains(currentPlayer.getPlayerID()))
+		{
 			activePlayers.remove(Integer.valueOf(currentPlayer.getPlayerID()));
 			return true;
 		}
 		return false;
 	}
 
-	public Coordinate getCurrentPlayerPosition() {
+	public Coordinate getCurrentPlayerPosition()
+	{
 		return board.findShip(currentPlayer.getPlayerID()).e1();
 	}
 
-	public Player getCurrentPlayer() {
+	public Player getCurrentPlayer()
+	{
 		return currentPlayer;
 	}
 
-	public Board getBoard() {
+	public Board getBoard()
+	{
 		return board;
 	}
 
-	public int getNumberTurns() {
+	public int getNumberTurns()
+	{
 		return numberTurns;
 	}
 
-	public int getNumberRounds() {
+	public int getNumberRounds()
+	{
 		return numberRounds;
 	}
 
-	public List<Player> getPlayers() {
+	public List<Player> getPlayers()
+	{
 		return players;
 	}
 
-	public List<Integer> getActivePlayers() {
+	public List<Integer> getActivePlayers()
+	{
 		return activePlayers;
 	}
 
-	public Memento getMemento() {
+	public Memento getMemento()
+	{
 		return memento;
 	}
 
-	public void setCurrentPlayer(Player currentPlayer) {
+	public void setCurrentPlayer(Player currentPlayer)
+	{
 		this.currentPlayer = currentPlayer;
 	}
 
-	public void setBoard(Board board) {
+	public void setBoard(Board board)
+	{
 		this.board = board;
 	}
 
-	public void setPlayers(List<Player> activePlayers) {
+	public void setPlayers(List<Player> activePlayers)
+	{
 		this.players = activePlayers;
 	}
 
-	public void setActivePlayers(List<Integer> activePlayers) {
+	public void setActivePlayers(List<Integer> activePlayers)
+	{
 		this.activePlayers = activePlayers;
 	}
 
-	public List<Card> getCardSelection() {
+	public List<Card> getCardSelection()
+	{
 		return cardSelection;
 	}
 
-	public void setCardSelection(List<Card> cardSelection) {
+	public void setCardSelection(List<Card> cardSelection)
+	{
 		this.cardSelection = cardSelection;
 	}
 
-	public void setNumberTurns(int numberTurns) {
+	public void setNumberTurns(int numberTurns)
+	{
 		this.numberTurns = numberTurns;
 	}
 
-	public void setNumberRounds(int numberRounds) {
+	public void setNumberRounds(int numberRounds)
+	{
 		this.numberRounds = numberRounds;
 	}
 
-	private boolean roundFinished() {
+	private boolean roundFinished()
+	{
 		return numberTurns == activePlayers.size();
 	}
 
-	private void setRunning(boolean running) {
+	private void setRunning(boolean running)
+	{
 		this.running = running;
 	}
 
-	public boolean isRunning() {
+	public boolean isRunning()
+	{
 		return running;
 	}
 

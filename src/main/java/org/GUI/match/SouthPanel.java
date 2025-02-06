@@ -12,7 +12,7 @@ public class SouthPanel extends JPanel {
     public SouthPanel(MatchPanel matchPanel)
     {
 
-        this.setLayout(new FlowLayout(FlowLayout.LEFT));
+        this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.setOpaque(false);
 
         this.cardsPanel = new CardsPanel(matchPanel);

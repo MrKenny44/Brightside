@@ -30,6 +30,8 @@ public class SlotSaveTest {
     @AfterEach
     void tearDown() {
         fileServe.delete(SlotSave.SAVE_SLOT_DEV);
+        match = null;
+        loaded = null;
     }
 
     @Test
@@ -59,7 +61,6 @@ public class SlotSaveTest {
 
     @Test
     void numberRounds_should_stay_the_same_after_saving_and_loading() {
-
         assertEquals(match.getNumberRounds(), loaded.getNumberRounds());
     }
 
