@@ -4,10 +4,20 @@ import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
 
-
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * <p>Board repräsentiert das Spielbrett, d.h. die Anordnung aller Entitäten einschließlich der spielbaren Schiffe.</p>
+ *
+ * <p>Diese Klasse ist Teil des Command Patterns: Das 'Command' ist hier der {@link Move} (Spielzug eines Spielers),
+ * der dem Spielbrett übergeben und ausgewertet und dürchgeführt wird.</p>
+ *
+ * <p>Diese Klasse ist Teil des Strategy Patterns: Es gibt verschiedene Möglichkeiten, zu bestimmen,
+ * wo ein Felsen respawnt wird.
+ * Diese Entscheidung trifft das Spielbrett nicht selbst, sondern delegiert dies an einen internen {@link RockSpawner}.
+ * Wie die neue Position eines Felsens bestimmt wird hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
+ */
 public class Board implements MoveResolver
 {
 

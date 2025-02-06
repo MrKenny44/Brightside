@@ -10,6 +10,12 @@ import java.util.stream.Stream;
 
 import static org.model.board.Direction.*;
 
+/**
+ * Diese Klasse ist Teil des Strategy Patterns: Sie repräsentiert eine konkrete Strategie, ein Feld zum Respawnen
+ * eines Felsens auszuwählen. Das gewählte Feld muss diagonal oder direkt vor dem vordersten Spieler liegen
+ * (oder einem von ihnen, wenn es mehrere sind). Sollte das nicht möglich sein, gilt: Das Feld muss
+ * vor oder auf der Höhe des vordersten Spielers liegen.
+ */
 public class MeanRockSpawner implements RockSpawner
 {
 	public transient RandomGenerator random = new Random();

@@ -4,6 +4,12 @@ import org.model.entities.Rock;
 
 import java.util.random.RandomGenerator;
 
+
+/**
+ * Diese Klasse ist Teil des Strategy Patterns: Sie repräsentiert die Strategie, die ein Spielbrett verwendet,
+ * um einen Felsen an einer neuen Stelle zu respawnen. Je nachdem, welche Klasse sich dahinter verbirgt,
+ * wird diese Entscheidung auf unterschiedliche Weise getroffen.
+ */
 public interface RockSpawner
 {
 	Board spawnRock(Board board);
