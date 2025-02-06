@@ -22,7 +22,7 @@ public class CardPanel extends JPanel implements MouseListener {
 
         this.card = card;
 
-        this.setPreferredSize(new Dimension(width, height));
+        this.setPreferredSize(new Dimension(width/2, height/2));
         this.setOpaque(false);
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.addMouseListener(this);
@@ -31,7 +31,7 @@ public class CardPanel extends JPanel implements MouseListener {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(matchPanel.gallery.cards.get(card.identifier()), 0,0, 150, 300, null);
+        g.drawImage(matchPanel.gallery.cards.get(card.identifier()), 0,0, 150/2, 300/2, null);
     }
 
     @Override

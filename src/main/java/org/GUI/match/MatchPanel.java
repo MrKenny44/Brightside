@@ -46,42 +46,30 @@ public class MatchPanel extends JPanel
         boardPanel = new BoardPanel(this, boardWidth, boardHeight);
         southPanel = new SouthPanel(this);
 
-        this.setLayout(new GridBagLayout());
+        this.setLayout(new BorderLayout());
         background = new BufferedImage(1200, 800, BufferedImage.TYPE_INT_ARGB);
         getTextures();
 
-        GridBagConstraints gbc = new GridBagConstraints();
+        //east und west erstmal Platzhalter für richtige Panel
+        JButton east = new JButton("East");
+        east.setPreferredSize(new Dimension(200, 0));
+        JButton west = new JButton("West");
+        west.setPreferredSize(new Dimension(100, 0));
 
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.gridwidth = 4;
-        gbc.weightx = 1;
-        gbc.weighty = 1;
-        gbc.fill = GridBagConstraints.BOTH;
-        gbc.anchor = GridBagConstraints.WEST;
-        this.add(navPanel, gbc);
+        /*
+        Center Container hält BoardPanel, damit die Größe vom Board nicht über den gesamten
+        Bildschirm gestretched wird.
+         */
+        JPanel centerContainer = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        centerContainer.setPreferredSize(new Dimension(boardWidth*boardPanel.TILE_SIZE, boardHeight*boardPanel.TILE_SIZE));
+        centerContainer.setOpaque(false);
+        centerContainer.add(boardPanel);
 
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.gridwidth = 4;
-        gbc.gridheight = 3;
-        gbc.weightx = 0.5;
-        gbc.weighty = 0.5;
-        gbc.fill = GridBagConstraints.NONE;
-        gbc.anchor = GridBagConstraints.CENTER;
-        this.add(boardPanel, gbc);
-
-
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        gbc.gridwidth = 4;
-        gbc.gridheight = 1;
-        gbc.weightx = 1;
-        gbc.weighty = 1;
-        gbc.fill = GridBagConstraints.BOTH;
-        gbc.insets = new Insets(10,10,10,10);
-        gbc.anchor = GridBagConstraints.CENTER;
-        this.add(southPanel, gbc);
+        this.add(navPanel, BorderLayout.NORTH);
+        this.add(centerContainer, BorderLayout.CENTER);
+        this.add(southPanel, BorderLayout.SOUTH);
+        this.add(east, BorderLayout.EAST);
+        this.add(west, BorderLayout.WEST);
 
         tileChangeTimer = new Timer(500, (ActionEvent e) -> this.updateBoardAnimation());
         tileChangeTimer.start();
