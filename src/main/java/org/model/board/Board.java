@@ -95,7 +95,8 @@ public class Board implements MoveResolver
 			placeEntity(new Coordinate(lane, 1), new Ship(idOfPlacedShip));
 		}
 
-		for(int i=0; i<maxLane; i++)
+		var numberOfRocks = (maxLane * maxProgress) / 18;
+		for(int i=0; i<numberOfRocks; i++)
 			{ rockSpawner.spawnRock(this); }
 
 		return this;
