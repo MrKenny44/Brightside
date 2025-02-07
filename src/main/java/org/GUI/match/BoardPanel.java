@@ -2,9 +2,6 @@ package org.GUI.match;
 
 import org.GUI.Gallery;
 import javax.swing.*;
-import javax.swing.border.BevelBorder;
-import javax.swing.border.LineBorder;
-import javax.swing.border.MatteBorder;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,10 +25,6 @@ public class BoardPanel extends JPanel {
 
 
         this.setLayout(new GridLayout(boardHeight, boardWidth));
-        this.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(10,0,10,0,Color.BLUE),
-                BorderFactory.createEmptyBorder(0, 0, 0, 0)
-        ));
         this.setOpaque(false);
         this.setPreferredSize(new Dimension(boardWidth*TILE_SIZE, boardHeight*TILE_SIZE));
         this.setBounds(0, 0, boardWidth*TILE_SIZE, boardHeight*TILE_SIZE);
