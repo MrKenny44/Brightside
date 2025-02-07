@@ -27,6 +27,10 @@ public class WindowManager {
     final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
     final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
 
+    JDialog saveSlotsDialog;
+    JDialog loadSlotsDialog;
+    JDialog manualDialog;
+
 
     public WindowManager(){
 
@@ -81,19 +85,25 @@ public class WindowManager {
     }
 
     public void showSaveSlots(){
-        SaveSlotsDialog saveSlotsDialog = new SaveSlotsDialog(this);
-        saveSlotsDialog.setVisible(true);
+        if (saveSlotsDialog == null) {
+            saveSlotsDialog = new SaveSlotsDialog(this);
+            saveSlotsDialog.setVisible(true);
+        }
     }
 
     public void showLoadSlots(){
-        LoadSlotsDialog loadSlotsDialog = new LoadSlotsDialog(this);
+        if (loadSlotsDialog == null){
+        loadSlotsDialog = new LoadSlotsDialog(this);
         loadSlotsDialog.setVisible(true);
+        }
     }
 
     public void showManuel()
     {
-        Manual manual = new Manual();
-        manual.setVisible(true);
+        if (manualDialog == null) {
+            manualDialog = new Manual(this);
+            manualDialog.setVisible(true);
+        }
     }
 
     public void showMatch(){
@@ -173,5 +183,26 @@ public class WindowManager {
         this.playerAmount = playerAmount;
         this.maxLane = maxLane;
         this.maxProgress = maxProgress;
+    }
+
+    public void closeSaveSlotsDialog(){
+        if(saveSlotsDialog != null){
+            saveSlotsDialog.dispose();
+            saveSlotsDialog = null;
+        }
+    }
+
+    public void closeLoadSlotsDialog(){
+        if(loadSlotsDialog != null){
+            loadSlotsDialog.dispose();
+            loadSlotsDialog = null;
+        }
+    }
+
+    public void closeManualDialog(){
+        if (manualDialog != null){
+            manualDialog.dispose();
+            manualDialog = null;
+        }
     }
 }

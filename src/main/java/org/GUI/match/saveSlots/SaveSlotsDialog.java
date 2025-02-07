@@ -1,9 +1,12 @@
 package org.GUI.match.saveSlots;
 
+import org.GUI.match.MatchFrame;
 import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 
 
@@ -14,6 +17,15 @@ public class SaveSlotsDialog extends JDialog {
 
     public SaveSlotsDialog(WindowManager windowManager){
         this.windowManager = windowManager;
+
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                windowManager.closeSaveSlotsDialog();
+            }
+        });
+
         fileChooser = new JFileChooser();
 
         this.setTitle("Speicherstände");
@@ -64,7 +76,7 @@ public class SaveSlotsDialog extends JDialog {
 
         String digit = determineSaveSlotDigit(button);
         windowManager.saveGame(digit);
-        this.dispose();
+        windowManager.closeSaveSlotsDialog();
     }
 
     private boolean doesFileExist(String slotDigit){
@@ -84,7 +96,7 @@ public class SaveSlotsDialog extends JDialog {
             String digit = determineSaveSlotDigit(saveButton);
             windowManager.deleteGameFile(digit);
         }
-        this.dispose();
+        windowManager.closeSaveSlotsDialog();
     }
 
     private String determineSaveSlotDigit(JButton button){
@@ -96,5 +108,8 @@ public class SaveSlotsDialog extends JDialog {
         if(returnVal == JFileChooser.APPROVE_OPTION) {
             windowManager.saveGameFile(fileChooser.getSelectedFile().getAbsolutePath());
         }
+        windowManager.closeSaveSlotsDialog();
     }
+
+
 }

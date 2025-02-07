@@ -3,9 +3,12 @@ package org.GUI.Manual;
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
 import org.GUI.Gallery;
+import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileReader;
@@ -15,6 +18,7 @@ import java.util.List;
 
 public class Manual extends JDialog
 {
+    WindowManager windowManager;
 
     private static final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
@@ -25,7 +29,17 @@ public class Manual extends JDialog
     List<ManualElement> manualElements = new ArrayList<>();
     private final static int border = 5;
 
-    public Manual(){
+    public Manual(WindowManager windowManager){
+        this.windowManager = windowManager;
+
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                windowManager.closeManualDialog();
+            }
+        });
+
         this.setSize(new Dimension(1500, 700));
         this.setTitle("Spieleanleitung");
         BufferedImage image = Gallery.loadPicture(new File("src/main/resources/icons/Manual.png"));

@@ -5,6 +5,8 @@ import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
 import javax.swing.filechooser.FileFilter;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 
 
@@ -16,6 +18,15 @@ public class LoadSlotsDialog extends JDialog {
 
     public LoadSlotsDialog(WindowManager windowManager){
         this.windowManager = windowManager;
+
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                windowManager.closeLoadSlotsDialog();
+            }
+        });
+
         fileChooser = new JFileChooser();
 
 
@@ -73,7 +84,7 @@ public class LoadSlotsDialog extends JDialog {
 
         String digit = determineLoadSlotDigit(button);
         windowManager.loadGame(digit);
-        this.dispose();
+        windowManager.closeLoadSlotsDialog();
     }
 
     private  void deleteFile(Object buttonObj){
@@ -87,7 +98,7 @@ public class LoadSlotsDialog extends JDialog {
             String digit = determineLoadSlotDigit(loadButton);
             windowManager.deleteGameFile(digit);
         }
-        this.dispose();
+        windowManager.closeLoadSlotsDialog();
     }
 
     private String determineLoadSlotDigit(JButton button){
@@ -113,12 +124,15 @@ public class LoadSlotsDialog extends JDialog {
             File filePath = fileChooser.getSelectedFile();
             if (filePath != null) {
                 windowManager.loadGameFile(filePath.getAbsolutePath());
+                windowManager.closeLoadSlotsDialog();
             }
         }
     }
 
     private void autoLoad(){
         windowManager.loadGameFile("src/savefiles/autosave.json");
+        windowManager.closeLoadSlotsDialog();
+
     }
 
     private boolean doesFileExist(String slotDigit){
