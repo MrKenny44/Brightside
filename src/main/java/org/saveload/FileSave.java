@@ -1,17 +1,13 @@
 package org.saveload;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
-import org.model.board.Coordinate;
 import org.model.Match;
-import org.model.cards.Card;
-import org.model.entities.Entity;
 
 import java.io.*;
-import java.util.Random;
+
 
 /**
  * Part of <strong>Dependency Injection Desgin Pattern</strong>.
@@ -23,15 +19,18 @@ public class FileSave  implements Persistence{
 
     private final Gson gson;
 
-    public FileSave() {
-        gson = getGson();
+    public FileSave()
+    {
+        this.gson = getGson();
     }
 
-    public JsonElement serialize(Match match) {
+    public JsonElement serialize(Match match)
+    {
         return gson.toJsonTree(match);
     }
 
-    public Match deserialize(JsonElement jsonElement) {
+    public Match deserialize(JsonElement jsonElement)
+    {
         return gson.fromJson(jsonElement, Match.class);
     }
 
@@ -42,21 +41,26 @@ public class FileSave  implements Persistence{
      * @return true, if match is successfully saved.
      */
     @Override
-    public boolean save(String path, Match match) {
-        if(!match.isRunning()){
+    public boolean save(String path, Match match)
+    {
+        if(!match.isRunning())
+        {
             System.err.println("Match is not running. Cant save finished match.");
             return false;
         }
-        if (!path.toLowerCase().endsWith(".json")) {
+        if (!path.toLowerCase().endsWith(".json"))
+        {
             path += ".json";
         }
         File file = new File(path);
-        try (FileWriter writer = new FileWriter(file)) {
+        try (FileWriter writer = new FileWriter(file))
+        {
             SlotSave slotSave = new SlotSave();
             writer.write(slotSave.loadAutoSaveJson());
             return true;
         }
-        catch (IOException e) {
+        catch (IOException e)
+        {
             throw new RuntimeException(e);
         }
     }
@@ -67,20 +71,25 @@ public class FileSave  implements Persistence{
      * @return Match, converted from JSON format.
      */
     @Override
-    public Match load(String path) {
+    public Match load(String path)
+    {
         Match match;
-        try {
+        try
+        {
             File file = new File(path);
             /*SaveFileValidator validator = new SaveFileValidator();
-            if(!validator.validate(file)){
+            if(!validator.validate(file))
+            {
                 throw new RuntimeException("Savefile might be corrupted");
             }*/
-            try (JsonReader reader = new JsonReader(new FileReader(file))) {
+            try (JsonReader reader = new JsonReader(new FileReader(file)))
+            {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
                 //match.getMemento().saveState(match);
             }
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
             throw new RuntimeException(e);
         }
         return match;

@@ -18,37 +18,47 @@ import java.util.stream.IntStream;
 
 public class SaveFileValidator {
 
-    boolean validate(File saveData) {
-        if(!saveData.exists()) {
+    boolean validate(File saveData)
+    {
+        if(!saveData.exists())
+        {
             return false;
         }
-        if(!fileIsJSON(saveData.toString())){
+        if(!fileIsJSON(saveData.toString()))
+        {
             return false;
         }
-        if(!isValidJSON(saveData)){
+        if(!isValidJSON(saveData))
+        {
             return false;
         }
-        if(!isValidMatch(saveData)){
+        if(!isValidMatch(saveData))
+        {
             return false;
         }
 
         return true;
     }
 
-    private boolean fileIsJSON(String fileName) {
+    private boolean fileIsJSON(String fileName)
+    {
         return fileName.endsWith(".json");
     }
 
-    private boolean isValidJSON(File file) {
-        try (JsonReader reader = new JsonReader(new FileReader(file))) {
+    private boolean isValidJSON(File file)
+    {
+        try (JsonReader reader = new JsonReader(new FileReader(file)))
+        {
             JsonElement jsonElement = JsonParser.parseReader(reader);
             return jsonElement.isJsonObject();
-        } catch (IOException | JsonSyntaxException e) {
+        } catch (IOException | JsonSyntaxException e)
+        {
             return false;
         }
     }
 
-    private boolean isValidMatch(File file) {
+    private boolean isValidMatch(File file)
+    {
 
         SlotSave slotSave = new SlotSave();
         Match match = new Match();
@@ -56,10 +66,12 @@ public class SaveFileValidator {
         JsonObject referenceObj = jsonElement.getAsJsonObject();
 
         JsonObject jsonObj;
-        try (JsonReader reader = new JsonReader(new FileReader(file))) {
+        try (JsonReader reader = new JsonReader(new FileReader(file)))
+        {
             JsonElement element = JsonParser.parseReader(reader);
             jsonObj = element.getAsJsonObject();
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
             throw new RuntimeException(e);
         }
 
@@ -68,16 +80,19 @@ public class SaveFileValidator {
 
         System.out.println(entries);
         System.out.println(referenceEntries);
-        if(!hasValidKeys(referenceEntries, entries)){
+        if(!hasValidKeys(referenceEntries, entries))
+        {
             return false;
         }
         return true;
     }
 
     private boolean hasValidKeys(Set<Map.Entry<String, JsonElement>> entries,
-                                 Set<Map.Entry<String, JsonElement>> referenceEntries ) {
+                                 Set<Map.Entry<String, JsonElement>> referenceEntries )
+    {
 
-        if(entries.size() != referenceEntries.size()){
+        if(entries.size() != referenceEntries.size())
+        {
             return false;
         }
 

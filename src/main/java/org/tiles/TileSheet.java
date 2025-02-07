@@ -21,19 +21,24 @@ public class TileSheet {
     }
 
 
-    private TileSheet(String path) {
-        try {
+    private TileSheet(String path)
+    {
+        try
+        {
             //tileSheet = ImageIO.read(Objects.requireNonNull(getClass().getResource(path)));
             tileSheet = ImageIO.read(getClass().getResourceAsStream(path));
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
             e.printStackTrace();
         }
     }
 
-    public BufferedImage getTile(int col, int row) {
+    public BufferedImage getTile(int col, int row)
+    {
         return tileSheet.getSubimage(col * tileWidth, row * tileHeight, tileWidth, tileHeight);
     }
-    public BufferedImage getCard(int col, int row) {
+    public BufferedImage getCard(int col, int row)
+    {
         return tileSheet.getSubimage(col * cardWidth, row * cardHeight, cardWidth, cardHeight);
     }
 

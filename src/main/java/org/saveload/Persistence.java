@@ -2,15 +2,12 @@ package org.saveload;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonParser;
-import com.google.gson.stream.JsonReader;
+
 import org.model.Match;
 import org.model.board.RockSpawner;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 
-import java.io.*;
 
 /**
  * Interface for <strong>Dependency Injection Design Pattern</strong>.
@@ -24,7 +21,8 @@ public interface Persistence {
 
   Match load(String identifier);
 
-  default Gson getGson() {
+  default Gson getGson()
+  {
       return new GsonBuilder()
               .enableComplexMapKeySerialization()
               .setPrettyPrinting()

@@ -12,7 +12,8 @@ public class BroadsideLeft implements Card{
 
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player)
+    {
         List<Coordinate> possibleTargets = new ArrayList<>();
         Direction dir = Direction.LEFT;
         if(board.canShoot(player.getPlayerID(), dir).isValid())

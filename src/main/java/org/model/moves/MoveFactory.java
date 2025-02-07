@@ -5,37 +5,48 @@ import org.model.board.Direction;
 import org.model.cards.*;
 public class MoveFactory {
 
-    public Move makeMove(Card card, Coordinate[] targets) {
-        if (card == null) {
+    public Move makeMove(Card card, Coordinate[] targets)
+    {
+        if (card == null)
+        {
             throw new NullPointerException("card is null");
         }
 
         switch(card) {
-            case Hook h -> {
+            case Hook h ->
+            {
                 return createHookMove(targets[0]);
             }
-            case ForwardOne fo -> {
+            case ForwardOne fo ->
+            {
                 return  createForwardMove(1);
             }
-            case ForwardTwo ft-> {
+            case ForwardTwo ft ->
+            {
                 return createForwardMove(2);
             }
-            case Ram r-> {
+            case Ram r ->
+            {
                 return createRamMove(targets[0]);
             }
-            case Maneuver m -> {
+            case Maneuver m ->
+            {
                 return createManeuverMove(targets[0]);
             }
-            case Steer s -> {
+            case Steer s ->
+            {
                 return createSteerMove(targets[0]);
             }
-            case BroadsideRight br -> {
+            case BroadsideRight br ->
+            {
                 return createBroadsideMove(Direction.RIGHT);
             }
-            case BroadsideLeft bl -> {
+            case BroadsideLeft bl ->
+            {
                 return createBroadsideMove(Direction.LEFT);
             }
-            case LayMines l -> {
+            case LayMines l ->
+            {
                 return createLayMinesMove(targets);
             }
             default -> throw new RuntimeException("Unknown Card.");

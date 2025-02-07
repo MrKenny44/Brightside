@@ -10,7 +10,8 @@ import java.util.List;
 public class Ram  implements Card{
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player)
+    {
         List<Coordinate> possibleTargets = new ArrayList<>();
         possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1));//Up
         possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress() + 1));//RightUp
@@ -21,8 +22,10 @@ public class Ram  implements Card{
         possibleTargets.add(new Coordinate(playerPosition.lane() - 1, playerPosition.progress() - 1));//LeftDown
         possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() - 1));//Down
         List<Coordinate> realPossibleTargets = new ArrayList<>();
-        for (Coordinate c: possibleTargets) {
-            if (board.canRam(player.getPlayerID(), c).isValid()){
+        for (Coordinate c: possibleTargets)
+        {
+            if (board.canRam(player.getPlayerID(), c).isValid())
+            {
                 realPossibleTargets.add(c);
             }
         }

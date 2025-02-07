@@ -30,7 +30,7 @@ public class Match
 		this.activePlayers = players.stream().map(Player::getPlayerID).toList();
 		this.board = board;
 		this.currentPlayer = startingPlayer;
-		running = true;
+		this.running = true;
 		this.memento = new Memento();
 		memento.saveState(this);
 	}

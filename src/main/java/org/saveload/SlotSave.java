@@ -27,15 +27,18 @@ public class SlotSave implements Persistence {
     public static final String SAVE_FOLDER = "src/savefiles";
     private final Gson gson;
 
-    public SlotSave() {
+    public SlotSave()
+    {
         gson = getGson();
     }
 
-    public String serialize(Match match) {
+    public String serialize(Match match)
+    {
         return gson.toJson(match, Match.class);
     }
 
-    public Match deserialize(JsonElement jsonElement) {
+    public Match deserialize(JsonElement jsonElement)
+    {
         return gson.fromJson(jsonElement, Match.class);
     }
 
@@ -47,18 +50,23 @@ public class SlotSave implements Persistence {
      * @return true, if match is successfully saved.
      */
     @Override
-    public boolean save(String slot, Match match) {
-        if(!match.isRunning()) {
+    public boolean save(String slot, Match match)
+    {
+        if(!match.isRunning())
+        {
             System.err.println("Match is not running. Cant save finished match.");
             return false;
         }
-        try {
+        try
+        {
             File file = new File(SAVE_FOLDER, slot);
-            try (FileWriter writer = new FileWriter(file)) {
+            try (FileWriter writer = new FileWriter(file))
+            {
                 writer.write(loadAutoSaveJson());
             }
             return true;
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
             throw new RuntimeException(e);
         }
     }
@@ -69,21 +77,25 @@ public class SlotSave implements Persistence {
      * @return Match, converted from JSON format.
      */
     @Override
-    public Match load(String slot) {
+    public Match load(String slot)
+    {
         Match match;
-        try {
+        try
+        {
             File file = new File(SAVE_FOLDER, slot);
             /*
             SaveFileValidator validator = new SaveFileValidator();
             if(!validator.validate(file)){
                 throw new RuntimeException("Savefile might be corrupted");
             }*/
-            try (JsonReader reader = new JsonReader(new FileReader(file))) {
+            try (JsonReader reader = new JsonReader(new FileReader(file)))
+            {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
                 //match.getMemento().saveState(match);
             }
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
             throw new RuntimeException(e);
         }
         return match;
@@ -95,35 +107,45 @@ public class SlotSave implements Persistence {
      * @param slot selected save slot
      * @return true, if match is successfully deleted.
      */
-    public boolean delete(String slot) {
-        try {
+    public boolean delete(String slot)
+    {
+        try
+        {
             File directory = new File(SAVE_FOLDER);
-            if (!directory.exists()) {
+            if (!directory.exists())
+            {
                 throw new FileNotFoundException();
             }
             File file = new File(SAVE_FOLDER, slot);
             return file.delete();
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
            return false;
         }
     }
 
-    String loadAutoSaveJson() {
-        try {
+    String loadAutoSaveJson()
+    {
+        try
+        {
             File autoSave = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
-            if(!autoSave.exists()){
+            if(!autoSave.exists())
+            {
                 throw new FileNotFoundException("Auto save file not found.");
             }
             File directory = new File(SlotSave.SAVE_FOLDER);
-            if (!directory.exists()) {
+            if (!directory.exists())
+            {
                 throw new IOException("directory does not exist.");
             }
-            try (JsonReader reader = new JsonReader(new FileReader(autoSave))) {
+            try (JsonReader reader = new JsonReader(new FileReader(autoSave)))
+            {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 Match matchAuto = deserialize(jsonElement);
                 return gson.toJson(matchAuto, Match.class);
             }
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
             throw new RuntimeException(e);
         }
     }

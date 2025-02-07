@@ -10,9 +10,11 @@ import java.util.List;
 public class LayMines  implements Card{
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player)
+    {
         List<Coordinate> possibleTargets = new ArrayList<>();
-        for(int i = 1; i <= board.maxLane(); i++){
+        for(int i = 1; i <= board.maxLane(); i++)
+        {
             Coordinate possible = new Coordinate(i, playerPosition.progress() + 4);
             if(board.canLayMine(player.getPlayerID(), possible).isValid())
                 possibleTargets.add(possible);

@@ -11,7 +11,8 @@ import java.util.List;
 public class ForwardTwo  implements Card{
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player)
+    {
         List<Coordinate> possibleTargets = new ArrayList<>();
         Direction[] dirs = new Direction[]{Direction.FORWARD, Direction.FORWARD};
         if(board.canMoveShip(player.getPlayerID(), dirs).isValid())

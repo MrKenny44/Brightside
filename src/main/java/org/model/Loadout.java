@@ -43,7 +43,7 @@ public class Loadout
             return this;
         if(drawPile.isEmpty())
             resetPiles();
-        Card draw = drawPile.get(drawPile.size() - 1);
+        Card draw = drawPile.getLast();
         hand.add(draw);
         drawPile.remove(draw);
         howMany--;

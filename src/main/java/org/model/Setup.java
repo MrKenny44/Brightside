@@ -63,10 +63,12 @@ public class Setup
     }
 
     public MatchController build() {
-        if(currentPlayer == null) {
+        if(currentPlayer == null)
+        {
             currentPlayer = players.getFirst();
         }
-        if(players.isEmpty() || players.size() > board.maxLane()) {
+        if(players.isEmpty() || players.size() > board.maxLane())
+        {
             int playerCount = board.maxLane(); // Illegal Argument = Default Value
             withPlayers(playerCount);
         }
@@ -76,15 +78,18 @@ public class Setup
         return new MatchController(match);
     }
 
-    private int[] getPlayerIds() {
+    private int[] getPlayerIds()
+    {
         int[] ids = new int[players.size()];
-        for (int i = 0; i < players.size(); i++) {
+        for (int i = 0; i < players.size(); i++)
+        {
             ids[i] = players.get(i).getPlayerID();
         }
         return ids;
     }
 
-    private List<Card> getDefaultDeck() {
+    private List<Card> getDefaultDeck()
+    {
         List<Card> cards = new ArrayList<>();
         cards.add(new BroadsideLeft());
         cards.add(new BroadsideRight());
@@ -101,7 +106,8 @@ public class Setup
         return cards;
     }
 
-    private List<Player> getDefaultPlayers() {
+    private List<Player> getDefaultPlayers()
+    {
         List<Player> players = new ArrayList<>();
         players.add(new Player(1, new Loadout(getDefaultDeck())));
         players.add(new Player(2, new Loadout(getDefaultDeck())));
@@ -110,7 +116,8 @@ public class Setup
         return players;
     }
 
-    private Board getDefaultBoard() {
+    private Board getDefaultBoard()
+    {
         return new Board(5,10);
     }
 

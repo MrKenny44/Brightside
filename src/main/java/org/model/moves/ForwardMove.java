@@ -9,7 +9,8 @@ public class ForwardMove  implements Move {
 
     Direction[] directions;
 
-    public ForwardMove(int howMany) {
+    public ForwardMove(int howMany)
+    {
         directions = new Direction[howMany];
         Arrays.fill(directions, Direction.FORWARD);
     }

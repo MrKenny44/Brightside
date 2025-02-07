@@ -19,21 +19,24 @@ public class Memento {
      * Saves match state in the autosave slot.
      * @param match Match state to be saved
      */
-    public void saveState(Match match) {
+    public void saveState(Match match)
+    {
         SlotSave slotSave = new SlotSave();
         String matchJson = slotSave.serialize(match);
-        try {
+        try
+        {
             File directory = new File(SlotSave.SAVE_FOLDER);
-            if (!directory.exists()) {
-                if (!directory.mkdirs()) {
-                    throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER);
-                }
+            if (!directory.exists() && !directory.mkdirs())
+            {
+                throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER);
             }
             File file = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
-            try (FileWriter writer = new FileWriter(file)) {
+            try (FileWriter writer = new FileWriter(file))
+            {
                 writer.write(matchJson);
             }
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
             throw new RuntimeException(e);
         }
     }
@@ -42,7 +45,8 @@ public class Memento {
      * Load match state from autosave slot.
      * @return Match state at beginning of players turn.
      */
-    public Match restoreState() {
+    public Match restoreState()
+    {
         SlotSave slotSave = new SlotSave();
         return slotSave.load(SlotSave.SAVE_SLOT_AUTO);
     }
