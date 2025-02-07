@@ -1,6 +1,7 @@
 package org.GUI.match;
 
 import org.GUI.Gallery;
+import org.GUI.scoreboard.Scoreboard;
 import org.GUI.windowManager.WindowManager;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
@@ -27,6 +28,7 @@ public class MatchPanel extends JPanel
     NavigationPanel navPanel;
     BoardPanel boardPanel;
     SouthPanel southPanel;
+    Scoreboard scoreboard;
 
     Timer tileChangeTimer;
 
@@ -47,8 +49,13 @@ public class MatchPanel extends JPanel
         getTextures();
 
         //east und west erstmal Platzhalter für richtige Panel
-        JButton east = new JButton("East");
-        east.setPreferredSize(new Dimension(200, 0));
+        //JButton east = new JButton("East");
+        //east.setPreferredSize(new Dimension(200, 0));
+
+        scoreboard = new Scoreboard(controller);
+        scoreboard.setPreferredSize(new Dimension(300,100));
+
+
         JButton west = new JButton("West");
         west.setPreferredSize(new Dimension(100, 0));
 
@@ -74,7 +81,7 @@ public class MatchPanel extends JPanel
         this.add(navPanel, BorderLayout.NORTH);
         this.add(centerContainer, BorderLayout.CENTER);
         this.add(southPanel, BorderLayout.SOUTH);
-        this.add(east, BorderLayout.EAST);
+        this.add(scoreboard, BorderLayout.EAST);
         this.add(west, BorderLayout.WEST);
 
         tileChangeTimer = new Timer(500, (ActionEvent e) -> this.updateBoardAnimation());
@@ -141,6 +148,7 @@ public class MatchPanel extends JPanel
     {
         boardPanel.updateBoard();
         southPanel.updateSouthPanel();
+        scoreboard.update();
     }
 
 }
