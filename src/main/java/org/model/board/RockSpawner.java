@@ -2,6 +2,7 @@ package org.model.board;
 
 import org.model.entities.Rock;
 
+import java.util.Random;
 import java.util.random.RandomGenerator;
 
 
@@ -13,6 +14,18 @@ import java.util.random.RandomGenerator;
 public interface RockSpawner
 {
 	Board spawnRock(Board board);
+
+	default Board prepareRocks(Board board)
+	{
+		var random = new Random();
+		var numberOfRocks = (board.maxLane() * board.maxProgress()) / 18;
+		for(int i=0; i<numberOfRocks; i++)
+			{ board = spawnRockAhead(board, 1, random); }
+
+		return board;
+	}
+
+
 
 	default Board spawnRockAhead(Board board, int minProgress, RandomGenerator random)
 	{
