@@ -30,6 +30,13 @@ public class Board implements MoveResolver
 
 	private RockSpawner rockSpawner = new RandomRockSpawner();
 
+	public Board(int maxLane, int maxProgress, RockSpawner rockSpawningStrategy)
+	{
+		this.rockSpawner = rockSpawningStrategy;
+		this.maxProgress = maxProgress;
+		this.maxLane = maxLane;
+	}
+
 	public Board(int maxLane, int maxProgress)
 	{
 		this.maxProgress = maxProgress;
