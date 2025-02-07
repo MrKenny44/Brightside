@@ -43,7 +43,7 @@ public class Board implements MoveResolver
 		this.maxLane = maxLane;
 	}
 
-	public Board()
+	Board()
 	{
 		this(5, 10);
 	}
@@ -63,18 +63,18 @@ public class Board implements MoveResolver
 		return this.boardLayout;
 	}
 
-	public boolean isEmpty()
+	boolean isEmpty()
 	{
 		return boardLayout.isEmpty();
 	}
 
-	public Board prepared()
+	Board prepared()
 	{
 		int numberOfPlayers = maxLane - 2;
 		return this.prepared(numberOfPlayers);
 	}
 
-	public Board prepared(int numberOfPlayers)
+	Board prepared(int numberOfPlayers)
 	{
 		int[] shipIDs = new int[numberOfPlayers];
 
@@ -494,7 +494,7 @@ public class Board implements MoveResolver
 	}
 
 
-	public Board setBack(int playerID)
+	Board setBack(int playerID)
 	{
 		var movements = new Direction[]{Direction.BACKWARD, Direction.BACKWARD};
 
@@ -530,7 +530,7 @@ public class Board implements MoveResolver
 				&& coordinate.progress() <= maxProgress;
 	}
 
-	public Optional<Entity> at(Coordinate coordinate)
+	Optional<Entity> at(Coordinate coordinate)
 	{
 		return Optional.ofNullable(boardLayout.get(coordinate));
 	}
