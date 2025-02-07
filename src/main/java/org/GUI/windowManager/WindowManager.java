@@ -14,7 +14,6 @@ import java.awt.*;
 import java.io.File;
 
 
-//TODO: Start-> Infos mithilfe Setup -> Match -> MatchController
 public class WindowManager {
     MatchController controller;
     MenuFrame menuFrame = null;

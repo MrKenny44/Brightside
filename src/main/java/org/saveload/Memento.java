@@ -22,7 +22,6 @@ public class Memento {
     public void saveState(Match match) {
         SlotSave slotSave = new SlotSave();
         String matchJson = slotSave.serialize(match);
-        System.out.println(matchJson);
         try {
             File directory = new File(SlotSave.SAVE_FOLDER);
             if (!directory.exists()) {

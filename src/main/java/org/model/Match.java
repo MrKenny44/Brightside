@@ -64,9 +64,7 @@ public class Match
 			{
 				endRound();
 			}
-			System.out.println("asdasdasd");
 			memento.saveState(this);
-			System.out.println("loooolk");
 			if(activePlayers.size() <= 1)
 			{
 				setRunning(false);

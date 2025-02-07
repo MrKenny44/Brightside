@@ -51,11 +51,11 @@ public class CardPanel extends JPanel implements MouseListener {
 
     @Override
     public void mouseEntered(MouseEvent e) {
-
+        this.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
     @Override
     public void mouseExited(MouseEvent e) {
-
+        this.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     }
 }

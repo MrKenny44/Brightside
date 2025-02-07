@@ -47,7 +47,6 @@ public class FieldPanel extends JPanel {
             @Override
             public void mousePressed(MouseEvent e) {
                 super.mousePressed(e);
-                System.out.println(progress + "," + lane);
                 matchPanel.setTarget(new Coordinate(lane, progress));
             }
 
@@ -80,9 +79,11 @@ public class FieldPanel extends JPanel {
         if (possibleTargets != null && possibleTargets.contains(c))
         {
             markerImage = matchPanel.gallery.markerAtlas.get(2);
+            this.setCursor(new Cursor(Cursor.HAND_CURSOR));
         }
         else{
             markerImage = matchPanel.gallery.markerAtlas.get(0);
+            this.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
         }
     }
 
