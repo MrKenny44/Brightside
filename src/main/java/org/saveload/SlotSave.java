@@ -92,7 +92,7 @@ public class SlotSave implements Persistence {
             {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                //match.getMemento().saveState(match);
+                match.getMemento().saveState(match);
             }
         } catch (IOException e)
         {

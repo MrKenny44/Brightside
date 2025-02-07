@@ -18,6 +18,12 @@ import java.io.IOException;
  */
 public class Memento {
 
+    private final String saveSlot;
+
+    public Memento(String saveSlot) {
+        this.saveSlot = saveSlot;
+    }
+
     /**
      * Speichert den Match Zustand in den Autosave slot.
      * @param match Match Zustand, der gesichert werden soll.
@@ -33,7 +39,7 @@ public class Memento {
             {
                 throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER);
             }
-            File file = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
+            File file = new File(SlotSave.SAVE_FOLDER, saveSlot);
             try (FileWriter writer = new FileWriter(file))
             {
                 writer.write(matchJson);
@@ -51,6 +57,6 @@ public class Memento {
     public Match restoreState()
     {
         SlotSave slotSave = new SlotSave();
-        return slotSave.load(SlotSave.SAVE_SLOT_AUTO);
+        return slotSave.load(saveSlot);
     }
 }

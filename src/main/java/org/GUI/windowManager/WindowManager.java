@@ -31,7 +31,6 @@ public class WindowManager {
     JDialog loadSlotsDialog;
     JDialog manualDialog;
 
-
     public WindowManager(){
 
         this.slotSave = new SlotSave();

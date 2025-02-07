@@ -6,6 +6,7 @@ import java.util.List;
 import org.controller.MatchController;
 import org.model.board.Board;
 import org.model.cards.*;
+import org.saveload.SlotSave;
 
 /**
  * This class is used for implementing the <strong>Builder Desgin Pattern</strong>.
@@ -21,6 +22,7 @@ public class Setup
     Board board = getDefaultBoard();
     List<Player> players = getDefaultPlayers();
     List<Card> cardSelection = getDefaultDeck();
+    String mementoSaveSlot = SlotSave.SAVE_SLOT_AUTO;
 
     public Setup withCards(List<Card> cards)
     {
@@ -62,6 +64,16 @@ public class Setup
         return this;
     }
 
+    /**
+     * Developer purpose only
+     * @return setup builderComponent
+     */
+    public Setup withDevSave()
+    {
+        this.mementoSaveSlot = SlotSave.SAVE_SLOT_DEV;
+        return this;
+    }
+
     public MatchController build() {
         if(currentPlayer == null)
         {
@@ -74,7 +86,7 @@ public class Setup
         }
         int[] ids = getPlayerIds();
         board = board.prepared(ids);
-        Match match = new Match(cardSelection, players, board, currentPlayer);
+        Match match = new Match(cardSelection, players, board, currentPlayer, mementoSaveSlot);
         return new MatchController(match);
     }
 

@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.stream.JsonReader;
 import org.model.Match;
+import org.model.Setup;
 
 
 import java.io.File;
@@ -61,7 +62,7 @@ public class SaveFileValidator {
     {
 
         SlotSave slotSave = new SlotSave();
-        Match match = new Match();
+        Match match = new Setup().withDevSave().build().getMatch();
         JsonElement jsonElement = slotSave.getGson().toJsonTree(match);
         JsonObject referenceObj = jsonElement.getAsJsonObject();
 

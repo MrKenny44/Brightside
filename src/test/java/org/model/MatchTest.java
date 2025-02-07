@@ -1,8 +1,13 @@
  package org.model;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
+import org.model.board.Board;
+import org.model.board.Coordinate;
+import org.model.entities.Ship;
+import org.model.moves.ForwardMove;
+
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MatchTest {
@@ -11,7 +16,13 @@ public class MatchTest {
 
     @BeforeEach
     void setUp() {
-        match = new Setup().build().getMatch();
+        match = new Setup().withDevSave().build().getMatch();
+    }
+
+    @AfterEach
+    void tearDown()
+    {
+        this.match = null;
     }
 
     @Test

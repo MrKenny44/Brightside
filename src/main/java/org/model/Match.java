@@ -5,6 +5,7 @@ import org.model.moves.Move;
 import org.model.cards.*;
 import org.saveload.Memento;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Match
@@ -23,15 +24,18 @@ public class Match
 
     }
 
-    public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
+    public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer, String mementoSaveSlot)
 	{
 		this.cardSelection = cardSelection;
 		this.players = players;
-		this.activePlayers = players.stream().map(Player::getPlayerID).toList();
+		this.activePlayers = new ArrayList<Integer>();
+		for(Player p : players) {
+			activePlayers.add(p.getPlayerID());
+		}
 		this.board = board;
 		this.currentPlayer = startingPlayer;
 		this.running = true;
-		this.memento = new Memento();
+		this.memento = new Memento(mementoSaveSlot);
 		memento.saveState(this);
 	}
 
@@ -49,16 +53,17 @@ public class Match
 
 	public void endTurn()
 	{
+		System.out.println(numberTurns);
 		if(isRunning())
 		{
 			currentPlayer.getLoadout().drawCards(2);
-			if(!removeWinnerFromActivePlayers())
+			if(removeWinnerFromActivePlayers())
+			{
+				setCurrentPlayer(findPlayerInActives(activePlayers.get((numberTurns) % activePlayers.size())));
+			} else
 			{
 				setCurrentPlayer(findPlayerInActives(activePlayers.get((numberTurns + 1) % activePlayers.size())));
 				numberTurns++;
-			} else
-			{
-				setCurrentPlayer(findPlayerInActives(activePlayers.get((numberTurns) % activePlayers.size())));
 			}
 			if(roundFinished())
 			{
@@ -93,7 +98,7 @@ public class Match
 	private boolean removeWinnerFromActivePlayers() {
 		if (board.winners().contains(currentPlayer.getPlayerID()))
 		{
-			activePlayers.remove(Integer.valueOf(currentPlayer.getPlayerID()));
+			activePlayers.remove(numberTurns);
 			return true;
 		}
 		return false;
