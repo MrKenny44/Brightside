@@ -83,11 +83,11 @@ public class SlotSave implements Persistence {
         try
         {
             File file = new File(SAVE_FOLDER, slot);
-            /*
+
             SaveFileValidator validator = new SaveFileValidator();
             if(!validator.validate(file)){
                 throw new RuntimeException("Savefile might be corrupted");
-            }*/
+            }
             try (JsonReader reader = new JsonReader(new FileReader(file)))
             {
                 JsonElement jsonElement = JsonParser.parseReader(reader);

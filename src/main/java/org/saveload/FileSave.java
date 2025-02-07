@@ -78,11 +78,11 @@ public class FileSave  implements Persistence{
         try
         {
             File file = new File(path);
-            /*SaveFileValidator validator = new SaveFileValidator();
+            SaveFileValidator validator = new SaveFileValidator();
             if(!validator.validate(file))
             {
                 throw new RuntimeException("Savefile might be corrupted");
-            }*/
+            }
             try (JsonReader reader = new JsonReader(new FileReader(file)))
             {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
