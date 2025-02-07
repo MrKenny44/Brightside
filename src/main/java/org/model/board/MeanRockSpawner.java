@@ -11,15 +11,34 @@ import java.util.stream.Stream;
 import static org.model.board.Direction.*;
 
 /**
- * Diese Klasse ist Teil des Strategy Patterns: Sie repräsentiert eine konkrete Strategie, ein Feld zum Respawnen
+ * Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Sie repräsentiert eine konkrete Strategie, ein Feld zum Respawnen
  * eines Felsens auszuwählen. Das gewählte Feld muss diagonal oder direkt vor dem vordersten Spieler liegen
  * (oder einem von ihnen, wenn es mehrere sind). Sollte das nicht möglich sein, gilt: Das Feld muss
  * vor oder auf der Höhe des vordersten Spielers liegen.
  */
 public class MeanRockSpawner implements RockSpawner
 {
-	public transient RandomGenerator random = new Random();
+	public transient RandomGenerator random;
 
+	//GSON uses the default constructor, so the transient random generator has to be instantiated here.
+	public MeanRockSpawner()
+	{
+		this.random = new Random();
+	}
+
+
+	/**
+	 * <p>Legt einen neuen Stein auf einem zufälligen Feld eines Spielbrettes ab.
+	 * Das gewählte Feld muss diagonal oder direkt vor dem vordersten Spieler liegen
+	 * (oder einem von ihnen, wenn es mehrere sind). Sollte das nicht möglich sein, gilt: Das Feld muss
+	 * vor oder auf der Höhe des vordersten Spielers liegen.</p>
+	 *
+	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Unterschiedliche Klassen des Interfaces
+	 * {@link RockSpawner} wählen die neue Position des Felsens unterschiedlich aus.</p>
+	 *
+	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen ist
+	 * @return Das veränderte Spielbrett
+	 */
 	public Board spawnRock(Board board)
 	{
 		var positionsInFrontOfFurthestShips = positionsInFrontOfFurthestShips(board);
