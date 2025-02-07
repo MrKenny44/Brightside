@@ -8,12 +8,12 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * <p>Board repräsentiert das Spielbrett, d.h. die Anordnung aller Entitäten einschließlich der spielbaren Schiffe.</p>
+ * <p>Board repräsentiert das Spielbrett, das heißt die Anordnung aller Entitäten einschließlich der spielbaren Schiffe.</p>
  *
- * <p>Diese Klasse ist Teil des Command Patterns: Das 'Command' ist hier der {@link Move} (Spielzug eines Spielers),
+ * <p>Diese Klasse ist Teil des <strong>Command Patterns</strong>: Das 'Command' ist hier der {@link Move} (Spielzug eines Spielers),
  * der dem Spielbrett übergeben und ausgewertet und dürchgeführt wird.</p>
  *
- * <p>Diese Klasse ist Teil des Strategy Patterns: Es gibt verschiedene Möglichkeiten, zu bestimmen,
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene Möglichkeiten, zu bestimmen,
  * wo ein Felsen respawnt wird.
  * Diese Entscheidung trifft das Spielbrett nicht selbst, sondern delegiert dies an einen internen {@link RockSpawner}.
  * Wie die neue Position eines Felsens bestimmt wird hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
@@ -112,6 +112,17 @@ public class Board implements MoveResolver
 		return this.winners;
 	}
 
+	/**
+	 * <p>Führt einen Spielzug aus, wenn dieser regelkonform ist.</p>
+	 *
+	 * <p>Diese Methode ist Teil des <strong>Command Patterns</strong>: Der Spielzug ({@link Move}) ist hier das "Command",
+	 * das die Entscheidung repräsentiert, wie genau der Zug aussehen soll, das heißt welche weitere Methode
+	 * auf dem Spielbrett aufzurufen ist und mit welchen Parametern.</p>
+	 *
+	 * @param move Der durchzuführende Spielzug
+	 * @param playerID Die ID des Spielers, der den Zug macht
+	 * @return Das ggf. veränderte Spielbrett
+	 */
 	public Board makeMove(Move move, int playerID)
 	{
 		return move.playOn(this, playerID);
@@ -488,6 +499,15 @@ public class Board implements MoveResolver
 	}
 
 
+	/**
+	 * <p>Erzeugt einen neuen Felsen auf einem zufällig ausgewählten Feld.</p>
+	 *
+	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird an den internen {@link RockSpawner} delegiert.
+	 * Je nachdem, welche Klasse dort hinterlegt ist, wird unterschiedlich entschieden, wo ein zerstörter Felsen
+	 * wieder auftauchen soll.</p>
+	 *
+	 * @return Das veränderte Spielbrett
+	 */
 	private Board spawnRock()
 	{
 		return rockSpawner.spawnRock(this);
