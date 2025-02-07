@@ -6,7 +6,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.stream.JsonReader;
 import org.model.Match;
-import org.model.Setup;
+
 
 import java.io.File;
 import java.io.FileReader;

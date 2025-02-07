@@ -5,15 +5,15 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import org.model.*;
-
+import org.controller.MatchController;
 
 import java.io.*;
 
 /**
- * Part of <strong>Dependency Injection Desgin Pattern</strong>.
- * Concrete Implementation of Persistence Interface, that provides methods for saving and loading matches,
- * that operate on given saving slots.
- * This class uses the Gson Library to serialize and store instances of matches in JSON format.
+ * <p>SlotSave wird zum Speichern und Laden von Spielständen auf den gegebenen Speicherslots verwendet.</p>
+ *
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Agiert als Injektor für {@link Persistence} Interface Parameter
+ * in Speicher-, und Lade-Methoden vom {@link MatchController}.</p>
  */
 public class SlotSave implements Persistence {
 
@@ -44,10 +44,10 @@ public class SlotSave implements Persistence {
 
 
     /**
-     * Store JSON of match on saving slot.
-     * @param slot selected save slot
-     * @param match match that is to be saved
-     * @return true, if match is successfully saved.
+     * Sichert JSON-Format eines Matches in einen Speicherslot.
+     * @param slot ausgewählter Speicherslot
+     * @param match Match Zustand, der gesichert werden soll.
+     * @return true, wenn Match erfolgreich gespeichert wurde.
      */
     @Override
     public boolean save(String slot, Match match)
@@ -72,9 +72,9 @@ public class SlotSave implements Persistence {
     }
 
     /**
-     * Load match from save slot.
-     * @param slot selected save slot
-     * @return Match, converted from JSON format.
+     * Lädt Match aus einem Speicherslot.
+     * @param slot ausgewählter Speicherslot.
+     * @return Match, konvertiert aus JSON Format.
      */
     @Override
     public Match load(String slot)
@@ -103,9 +103,9 @@ public class SlotSave implements Persistence {
 
 
     /**
-     * Delete match from save slot.
-     * @param slot selected save slot
-     * @return true, if match is successfully deleted.
+     * Löscht den Inhalt eines Speicherslots.
+     * @param slot ausgewählter Speicherslot.
+     * @return true, wenn Speicherinhalt erfolgreich gelöscht wurde.
      */
     public boolean delete(String slot)
     {

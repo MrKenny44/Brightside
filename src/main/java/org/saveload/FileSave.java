@@ -5,15 +5,16 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import org.model.Match;
+import org.controller.MatchController;
 
 import java.io.*;
 
 
 /**
- * Part of <strong>Dependency Injection Desgin Pattern</strong>.
- * Concrete Implementation of Persistence Interface, that provides methods for saving and loading matches,
- * that operate on individual file locations.
- * This class uses the Gson Library to serialize and store instances of matches in JSON format.
+ * <p>FileSave wird zum Speichern und Laden von Matches aus externen Speicherdateien verwendet.</p>
+ *
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Agiert als Injektor für {@link Persistence} Interface Parameter
+ * in Speicher-, und Lade-Methoden vom {@link MatchController}.</p>
  */
 public class FileSave  implements Persistence{
 
@@ -35,10 +36,10 @@ public class FileSave  implements Persistence{
     }
 
     /**
-     * Writes JSON of match to location of a JSON file.
-     * @param path Absolute path where save file is to be stored
-     * @param match Match that is to be saved
-     * @return true, if match is successfully saved.
+     * Sichert JSON-Format eines Matches in eine externe Datei.
+     * @param path Absoluter Pfad, an dem die Datei gespeichert werden soll.
+     * @param match Match, das gesichert werden soll.
+     * @return true, wenn das Match erfolgreich gespeichert wurde.
      */
     @Override
     public boolean save(String path, Match match)
@@ -66,9 +67,9 @@ public class FileSave  implements Persistence{
     }
 
     /**
-     * Loads Match from users save file.
-     * @param path Absolute path where save file is stored.
-     * @return Match, converted from JSON format.
+     * Lädt Match aus einer Speicherdatei.
+     * @param path Absoluter Pfad der Datei.
+     * @return Match, konvertiert aus JSON-Format.
      */
     @Override
     public Match load(String path)

@@ -8,16 +8,19 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 /**
- * This class is used to implement the <strong>Memento Design Pattern</strong>, which is used
- * to save and restore a previous state of the Match.
- * In this case, memento is exclusively used to store the Match state at the beginning of each player turn.
- * That allows the player to take back all of his moves at any given time regarding his turn and start it from the beginning.
+ * <p>Die Memento Klasse wird verwendet, um einen vorherigen Match Zustand zu speichern und diesen wieder herzustellen.</p>
+ *
+ * <p>Dafür nutzt die Klasse das <strong>Memento Entwurfsmuster</strong>.</p>
+ *
+ * <p>In diesem Fall wird der {@link Match} Zustand einmalig am Anfang eines jeden Spielzugs gespeichert. Die Wiederherstellung dieses
+ * Zustandes kann innerhalb des dazugehörigen Spielzugs beliebig zu jedem Zeitpunkt erfolgen und ermöglicht es dem Spieler seinen
+ * Zug von vorne zu beginnen.</p>
  */
 public class Memento {
 
     /**
-     * Saves match state in the autosave slot.
-     * @param match Match state to be saved
+     * Speichert den Match Zustand in den Autosave slot.
+     * @param match Match Zustand, der gesichert werden soll.
      */
     public void saveState(Match match)
     {
@@ -42,8 +45,8 @@ public class Memento {
     }
 
     /**
-     * Load match state from autosave slot.
-     * @return Match state at beginning of players turn.
+     * Lädt ein gespeichertes Match aus dem Autosave slot.
+     * @return Match Zustand zu Beginn des Spielzugs.
      */
     public Match restoreState()
     {

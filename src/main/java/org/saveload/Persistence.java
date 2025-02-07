@@ -10,10 +10,16 @@ import org.model.entities.Entity;
 
 
 /**
- * Interface for <strong>Dependency Injection Design Pattern</strong>.
- * Used for implementing different persistent saving techniques for ongoing matches.
- * This Interface helps to abstract method calls for saving and loading. That means, the
- * same method calls can be used with different Persistence implementations.
+ * <p>Dieses Interface wird zur Implementierung von persistenten Speicherungstechniken für die {@link Match} Speicherung verwendet.</p>
+ *
+ * <p>Dieses Interface ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Methodenaufrufe zum Laden
+ * und Speichern ("Clients") geschehen durch Übergabe eines beliebigen Objekts ("Injector"), das dieses Interface implementiert. Somit
+ * ist das Speichern und Laden nicht an die eigentliche Implementierung dieser Funktionen gekoppelt und kann
+ * durch beliebige Konfigurationen umgesetzt werden.</p>
+ *
+ * <p>Zur Veranschaulichung sind hier zwei konkrete Injektoren implementiert: <br>
+ * {@link SlotSave} - Speichern und Laden aus voreingestellten Speicherslots <br>
+ * {@link FileSave} - Speichern und Laden aus einer externen Datei</p>
  */
 public interface Persistence {
 
@@ -21,6 +27,9 @@ public interface Persistence {
 
   Match load(String identifier);
 
+    /**
+     * @return GSON-Objekt für das Handling von JSON-Speicherdateien
+     */
   default Gson getGson()
   {
       return new GsonBuilder()
