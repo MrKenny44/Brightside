@@ -5,7 +5,7 @@ import org.GUI.scoreboard.Scoreboard;
 import org.GUI.windowManager.WindowManager;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
-import org.model.Player;
+import org.model.matchConfig.Player;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import javax.imageio.ImageIO;

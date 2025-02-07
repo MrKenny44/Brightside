@@ -6,7 +6,7 @@ import org.GUI.match.saveSlots.SaveSlotsDialog;
 import org.GUI.menu.MenuFrame;
 import org.GUI.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
-import org.model.Setup;
+import org.model.matchConfig.Setup;
 import org.saveload.FileSave;
 import org.saveload.SlotSave;
 import javax.swing.*;

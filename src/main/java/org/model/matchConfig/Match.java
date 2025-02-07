@@ -1,4 +1,4 @@
-package org.model;
+package org.model.matchConfig;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.moves.Move;
@@ -53,7 +53,6 @@ public class Match
 
 	public void endTurn()
 	{
-		System.out.println(numberTurns);
 		if(isRunning())
 		{
 			currentPlayer.getLoadout().drawCards(2);

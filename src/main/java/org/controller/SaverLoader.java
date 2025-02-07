@@ -1,6 +1,6 @@
 package org.controller;
 
-import org.model.Match;
+import org.model.matchConfig.Match;
 import org.saveload.Persistence;
 
 public interface SaverLoader {

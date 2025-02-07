@@ -1,6 +1,5 @@
-package org.model;
+package org.model.matchConfig;
 
-import org.model.*;
 import org.model.cards.*;
 import java.util.ArrayList;
 import java.util.Collections;

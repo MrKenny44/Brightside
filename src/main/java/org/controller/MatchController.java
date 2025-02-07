@@ -1,12 +1,12 @@
 package org.controller;
 
-import org.model.*;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
+import org.model.matchConfig.Match;
+import org.model.matchConfig.Player;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
-import org.saveload.Memento;
 import org.saveload.Persistence;
 
 import java.awt.*;

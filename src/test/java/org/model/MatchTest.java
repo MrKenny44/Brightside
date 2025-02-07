@@ -1,12 +1,9 @@
  package org.model;
 
 import org.junit.jupiter.api.*;
-import org.model.board.Board;
-import org.model.board.Coordinate;
-import org.model.entities.Ship;
-import org.model.moves.ForwardMove;
-
-import java.util.List;
+import org.model.matchConfig.Match;
+import org.model.matchConfig.Player;
+import org.model.matchConfig.Setup;
 
 import static org.junit.jupiter.api.Assertions.*;
 

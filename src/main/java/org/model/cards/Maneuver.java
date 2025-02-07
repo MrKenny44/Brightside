@@ -2,7 +2,7 @@ package org.model.cards;
 
 import org.model.board.Coordinate;
 import org.model.board.Board;
-import org.model.Player;
+import org.model.matchConfig.Player;
 
 import java.util.ArrayList;
 import java.util.List;

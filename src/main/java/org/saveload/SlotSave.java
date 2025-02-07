@@ -4,8 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
-import org.model.*;
 import org.controller.MatchController;
+import org.model.matchConfig.Match;
 
 import java.io.*;
 

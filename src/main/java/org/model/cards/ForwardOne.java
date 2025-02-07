@@ -1,10 +1,10 @@
 package org.model.cards;
 
 
-import org.model.*;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
+import org.model.matchConfig.Player;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -3,8 +3,8 @@ package org.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.model.*;
 import org.model.cards.*;
+import org.model.matchConfig.Loadout;
 
 import java.util.ArrayList;
 import java.util.List;

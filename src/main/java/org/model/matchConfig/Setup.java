@@ -1,4 +1,4 @@
-package org.model;
+package org.model.matchConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,21 +9,30 @@ import org.model.cards.*;
 import org.saveload.SlotSave;
 
 /**
- * This class is used for implementing the <strong>Builder Desgin Pattern</strong>.
- * In this case, builder is used to dynamically generate a new match and hand it to the MatchController.
- * With builder, it can be avoided to directly have to interact with the complex constructor of Match that contains many parameters.
- * Therefore, it allows to not set all fields of the constructor, so that a valid match can be created with individually set parameters
- * and preset values.
+ * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den {@link MatchController} einzubetten.</p>
+ *
+ * <p>Dafür verwendet diese Klasse das <strong>Builder Entwurfsmuster</strong>.
+ * Das ermöglicht zum einen, dass bestimmte Felder des Matches individuell gesetzt werden können und andere auf ihrem Default Wert
+ * verbleiben können. Zum Anderen wird durch das Builder Pattern verhindert, dass mit dem Konstruktor des Matches,
+ * der viele Parameter enthält, direkt interagiert werden muss.</p>
+ *
+ * <p>Durch die "with"-Methoden kann der Builder verkettet aufgebaut werden und so gezielte Änderungen an der Standardspezifikation eines
+ * Matches vorgenommen werden.</p>
  */
 public class Setup
 {
 
-    Player currentPlayer;
-    Board board = getDefaultBoard();
-    List<Player> players = getDefaultPlayers();
-    List<Card> cardSelection = getDefaultDeck();
+    public Player currentPlayer;
+    public Board board = getDefaultBoard();
+    public List<Player> players = getDefaultPlayers();
+    public List<Card> cardSelection = getDefaultDeck();
     String mementoSaveSlot = SlotSave.SAVE_SLOT_AUTO;
 
+    /**
+     * Setzen von einem Kartensatz.
+     * @param cards Liste an Karten, die verwendet werden sollen.
+     * @return Setup Build Komponente
+     */
     public Setup withCards(List<Card> cards)
     {
         this.cardSelection = cards;
@@ -35,18 +44,34 @@ public class Setup
         return this;
     }
 
+    /**
+     * Setzen von dem startenden Spieler
+     * @param player Spieler, der als Erstes am Zug ist.
+     * @return Setup Build Komponente
+     */
     public Setup withStartingPlayer(Player player)
     {
         this.currentPlayer = player;
         return this;
     }
 
+    /**
+     * Board mit gewünschter Größe erzeugen.
+     * @param maxLane Lane Dimension
+     * @param maxProgress Progress Dimension
+     * @return Setup Build Komponente
+     */
     public Setup withBoard(int maxLane, int maxProgress)
     {
         this.board = new Board(maxLane, maxProgress);
         return this;
     }
 
+    /**
+     * Gewünschte Anzahl Mitspieler
+     * @param playerCount Anzahl an mitspielenden Spieler
+     * @return Setup Build Komponente
+     */
     public Setup withPlayers(int playerCount)
     {
         if(playerCount <= 0) {
@@ -65,8 +90,9 @@ public class Setup
     }
 
     /**
-     * Developer purpose only
-     * @return setup builderComponent
+     * Nur für Entwicklungszwecke benötigt.
+     * Memento agiert auf separaten DevSaveSlot.
+     * @return Setup Build Komponente
      */
     public Setup withDevSave()
     {
@@ -74,6 +100,10 @@ public class Setup
         return this;
     }
 
+    /**
+     * Erstellung eines MatchControllers, der das neu erstellte Match enthält, finaler Aufruf der Build-Verkettung.
+     * @return MatchController, der User Interaktionen auf dem Match weiterleitet.
+     */
     public MatchController build() {
         if(currentPlayer == null)
         {
