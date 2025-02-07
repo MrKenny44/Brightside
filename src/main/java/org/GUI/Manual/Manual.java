@@ -3,12 +3,7 @@ package org.GUI.Manual;
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
 import org.GUI.Gallery;
-import org.model.board.Coordinate;
-import org.model.cards.Card;
-import org.model.entities.Entity;
-import org.saveload.CardAdapter;
-import org.saveload.CoordinateAdapter;
-import org.saveload.EntityAdapter;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -22,11 +17,7 @@ public class Manual extends JDialog
 {
 
     private static final Gson gson = new GsonBuilder()
-            .enableComplexMapKeySerialization()
             .setPrettyPrinting()
-            .registerTypeAdapter(Card.class, new CardAdapter())
-            .registerTypeAdapter(Entity.class, new EntityAdapter())
-            .registerTypeAdapter(Coordinate.class, new CoordinateAdapter())
             .create();
 
     private static final File manuelFile  = new File("src/main/resources/Manual.json");

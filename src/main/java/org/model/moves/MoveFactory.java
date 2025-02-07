@@ -10,32 +10,32 @@ public class MoveFactory {
             throw new NullPointerException("card is null");
         }
 
-        switch(card.identifier()) {
-            case Card.hook -> {
+        switch(card) {
+            case Hook h -> {
                 return createHookMove(targets[0]);
             }
-            case Card.forwardOne -> {
+            case ForwardOne fo -> {
                 return  createForwardMove(1);
             }
-            case Card.forwardTwo -> {
+            case ForwardTwo ft-> {
                 return createForwardMove(2);
             }
-            case Card.ram -> {
+            case Ram r-> {
                 return createRamMove(targets[0]);
             }
-            case Card.maneuver -> {
+            case Maneuver m -> {
                 return createManeuverMove(targets[0]);
             }
-            case Card.steer -> {
+            case Steer s -> {
                 return createSteerMove(targets[0]);
             }
-            case Card.broadsideRight -> {
+            case BroadsideRight br -> {
                 return createBroadsideMove(Direction.RIGHT);
             }
-            case Card.broadsideLeft -> {
+            case BroadsideLeft bl -> {
                 return createBroadsideMove(Direction.LEFT);
             }
-            case Card.layMines-> {
+            case LayMines l -> {
                 return createLayMinesMove(targets);
             }
             default -> throw new RuntimeException("Unknown Card.");

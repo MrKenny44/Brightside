@@ -28,11 +28,7 @@ public class MatchPanel extends JPanel
     BoardPanel boardPanel;
     SouthPanel southPanel;
 
-
     Timer tileChangeTimer;
-    /*
-     * TODO: https://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html
-     */
 
     public MatchPanel(MatchController controller ,WindowManager windowManager, int boardWidth, int boardHeight)
     {
@@ -56,14 +52,24 @@ public class MatchPanel extends JPanel
         JButton west = new JButton("West");
         west.setPreferredSize(new Dimension(100, 0));
 
+
+
+        JPanel centerContainer = new JPanel();
+        centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS)); // Vertikale Anordnung
+        centerContainer.setOpaque(false);
+
         /*
-        Center Container hält BoardPanel, damit die Größe vom Board nicht über den gesamten
+        Wrapper Panel hält BoardPanel, damit die Größe vom Board nicht über den gesamten
         Bildschirm gestretched wird.
          */
-        JPanel centerContainer = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        centerContainer.setPreferredSize(new Dimension(boardWidth*boardPanel.TILE_SIZE, boardHeight*boardPanel.TILE_SIZE));
-        centerContainer.setOpaque(false);
-        centerContainer.add(boardPanel);
+        JPanel wrapperPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        //centerContainer.setPreferredSize(new Dimension(boardWidth*boardPanel.TILE_SIZE, boardHeight*boardPanel.TILE_SIZE));
+        wrapperPanel.setOpaque(false);
+        wrapperPanel.add(boardPanel);
+
+        centerContainer.add(Box.createVerticalGlue()); // Oben Platzhalter für Zentrierung
+        centerContainer.add(wrapperPanel);             // GridPanel einfügen
+        centerContainer.add(Box.createVerticalGlue()); // Unten Platzhalter für Zentrierung
 
         this.add(navPanel, BorderLayout.NORTH);
         this.add(centerContainer, BorderLayout.CENTER);

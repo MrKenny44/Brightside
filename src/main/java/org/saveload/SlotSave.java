@@ -1,16 +1,11 @@
 package org.saveload;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
-import org.controller.MatchController;
 import org.model.*;
-import org.model.board.Coordinate;
-import org.model.board.RockSpawner;
-import org.model.cards.Card;
-import org.model.entities.Entity;
+
 
 import java.io.*;
 
@@ -29,7 +24,7 @@ public class SlotSave implements Persistence {
     public static final String SAVE_SLOT_4 = "saveSlot4.json";
     public static final String SAVE_SLOT_5 = "saveSlot5.json";
     public static final String SAVE_SLOT_DEV = "saveSlotDev.json";
-    private static final String SAVE_FOLDER = "src/savefiles";
+    public static final String SAVE_FOLDER = "src/savefiles";
     private final Gson gson;
 
     public SlotSave() {
@@ -53,25 +48,18 @@ public class SlotSave implements Persistence {
      */
     @Override
     public boolean save(String slot, Match match) {
-        if(!match.isRunning()){
+        if(!match.isRunning()) {
             System.err.println("Match is not running. Cant save finished match.");
             return false;
         }
-        String matchJson = serialize(match);
         try {
-            File directory = new File(SAVE_FOLDER);
-            if (!directory.exists()) {
-                directory.mkdirs();
-            }
-
             File file = new File(SAVE_FOLDER, slot);
             try (FileWriter writer = new FileWriter(file)) {
-                writer.write(matchJson);
+                writer.write(loadAutoSaveJson());
             }
             return true;
         } catch (IOException e) {
-            e.printStackTrace();
-            return false;
+            throw new RuntimeException(e);
         }
     }
 
@@ -85,16 +73,22 @@ public class SlotSave implements Persistence {
         Match match;
         try {
             File file = new File(SAVE_FOLDER, slot);
+            /*
+            SaveFileValidator validator = new SaveFileValidator();
+            if(!validator.validate(file)){
+                throw new RuntimeException("Savefile might be corrupted");
+            }*/
             try (JsonReader reader = new JsonReader(new FileReader(file))) {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                match.getMemento().saveState(match);
+                //match.getMemento().saveState(match);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
         return match;
     }
+
 
     /**
      * Delete match from save slot.
@@ -111,6 +105,26 @@ public class SlotSave implements Persistence {
             return file.delete();
         } catch (IOException e) {
            return false;
+        }
+    }
+
+    String loadAutoSaveJson() {
+        try {
+            File autoSave = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
+            if(!autoSave.exists()){
+                throw new FileNotFoundException("Auto save file not found.");
+            }
+            File directory = new File(SlotSave.SAVE_FOLDER);
+            if (!directory.exists()) {
+                throw new IOException("directory does not exist.");
+            }
+            try (JsonReader reader = new JsonReader(new FileReader(autoSave))) {
+                JsonElement jsonElement = JsonParser.parseReader(reader);
+                Match matchAuto = deserialize(jsonElement);
+                return gson.toJson(matchAuto, Match.class);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 

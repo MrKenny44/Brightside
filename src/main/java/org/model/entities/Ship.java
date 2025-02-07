@@ -20,10 +20,6 @@ public class Ship implements Entity
 		this.playerID = playerID;
 	}
 
-	@Override
-	public String identifier() {
-		return Entity.ship;
-	}
 
 	@Override
 	public boolean isShip()

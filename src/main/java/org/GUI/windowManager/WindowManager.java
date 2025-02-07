@@ -14,7 +14,6 @@ import java.awt.*;
 import java.io.File;
 
 
-//TODO: Start-> Infos mithilfe Setup -> Match -> MatchController
 public class WindowManager {
     MatchController controller;
     MenuFrame menuFrame = null;
@@ -59,7 +58,6 @@ public class WindowManager {
         this.controller = setup.withBoard(getMaxLane(), getMaxProgress())
                 .withPlayers(getPlayerAmount())
                 .build();
-
 
         MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
         this.matchFrame = matchFrame;

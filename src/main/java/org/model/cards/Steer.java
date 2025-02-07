@@ -10,11 +10,6 @@ import java.util.List;
 public class Steer  implements Card {
 
     @Override
-    public String identifier() {
-        return Card.steer;
-    }
-
-    @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
         List<Coordinate> possibleTargets = new ArrayList<>();
         Coordinate right = new Coordinate(playerPosition.lane() + 1, playerPosition.progress() + 1);

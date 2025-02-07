@@ -1,6 +1,6 @@
 package org.GUI;
 
-import org.model.cards.Card;
+import org.model.cards.*;
 import org.tiles.TileSheet;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -69,15 +69,15 @@ public class Gallery {
     private Map<String, BufferedImage> loadCards(){
         TileSheet cardSheet = TileSheet.getCards(cardPfad);
         Map<String, BufferedImage> cards = new HashMap<>();
-        cards.put(Card.broadsideLeft, cardSheet.getCard(0, 0));
-        cards.put(Card.broadsideRight, cardSheet.getCard(1, 0));
-        cards.put(Card.ram, cardSheet.getCard(2, 0));
-        cards.put(Card.maneuver, cardSheet.getCard(3, 0));
-        cards.put(Card.hook, cardSheet.getCard(4, 0));
-        cards.put(Card.steer, cardSheet.getCard(5, 0));
-        cards.put(Card.layMines, cardSheet.getCard(6, 0));
-        cards.put(Card.forwardOne, cardSheet.getCard(7, 0));
-        cards.put(Card.forwardTwo, cardSheet.getCard(8, 0));
+        cards.put(String.valueOf(BroadsideLeft.class), cardSheet.getCard(0, 0));
+        cards.put(String.valueOf(BroadsideRight.class), cardSheet.getCard(1, 0));
+        cards.put(String.valueOf(Ram.class), cardSheet.getCard(2, 0));
+        cards.put(String.valueOf(Maneuver.class), cardSheet.getCard(3, 0));
+        cards.put(String.valueOf(Hook.class), cardSheet.getCard(4, 0));
+        cards.put(String.valueOf(Steer.class), cardSheet.getCard(5, 0));
+        cards.put(String.valueOf(LayMines.class), cardSheet.getCard(6, 0));
+        cards.put(String.valueOf(ForwardOne.class), cardSheet.getCard(7, 0));
+        cards.put(String.valueOf(ForwardTwo.class), cardSheet.getCard(8, 0));
         return cards;
     }
 

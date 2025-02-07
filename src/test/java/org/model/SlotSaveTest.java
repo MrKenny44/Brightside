@@ -30,6 +30,8 @@ public class SlotSaveTest {
     @AfterEach
     void tearDown() {
         fileServe.delete(SlotSave.SAVE_SLOT_DEV);
+        match = null;
+        loaded = null;
     }
 
     @Test
@@ -59,7 +61,6 @@ public class SlotSaveTest {
 
     @Test
     void numberRounds_should_stay_the_same_after_saving_and_loading() {
-
         assertEquals(match.getNumberRounds(), loaded.getNumberRounds());
     }
 
@@ -68,11 +69,11 @@ public class SlotSaveTest {
 
         HashMap<Coordinate, String> entitiesBefore = new HashMap<>();
         for (Coordinate c : match.getBoard().boardLayout().keySet()) {
-            entitiesBefore.put(c, match.getBoard().boardLayout().get(c).identifier());
+            entitiesBefore.put(c, match.getBoard().boardLayout().get(c).getClass().getSimpleName());
         }
         HashMap<Coordinate, String> entitiesAfter = new HashMap<>();
         for (Coordinate c : loaded.getBoard().boardLayout().keySet()) {
-            entitiesAfter.put(c, loaded.getBoard().boardLayout().get(c).identifier());
+            entitiesAfter.put(c, loaded.getBoard().boardLayout().get(c).getClass().getSimpleName());
         }
         assertEquals(entitiesBefore, entitiesAfter);
     }
@@ -89,27 +90,27 @@ public class SlotSaveTest {
 
         List<String> handBefore = match.getCurrentPlayer().getLoadout().getHand()
                 .stream()
-                .map(Card::identifier)
+                .map(card -> card.getClass().getSimpleName())
                 .toList();
         List<String> drawPileBefore = match.getCurrentPlayer().getLoadout().getDrawPile()
                 .stream()
-                .map(Card::identifier)
+                .map(card -> card.getClass().getSimpleName())
                 .toList();
         List<String> discardPileBefore = match.getCurrentPlayer().getLoadout().getDiscardPile()
                 .stream()
-                .map(Card::identifier)
+                .map(card -> card.getClass().getSimpleName())
                 .toList();
         List<String> handAfter = loaded.getCurrentPlayer().getLoadout().getHand()
                 .stream()
-                .map(Card::identifier)
+                .map(card -> card.getClass().getSimpleName())
                 .toList();
         List<String> drawPileAfter = loaded.getCurrentPlayer().getLoadout().getDrawPile()
                 .stream()
-                .map(Card::identifier)
+                .map(card -> card.getClass().getSimpleName())
                 .toList();
         List<String> discardPileAfter  = loaded.getCurrentPlayer().getLoadout().getDiscardPile()
                 .stream()
-                .map(Card::identifier)
+                .map(card -> card.getClass().getSimpleName())
                 .toList();
         assertEquals(handBefore, handAfter);
         assertEquals(drawPileBefore, drawPileAfter);

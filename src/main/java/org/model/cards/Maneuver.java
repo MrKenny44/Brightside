@@ -10,11 +10,6 @@ import java.util.List;
 public class Maneuver  implements Card{
 
     @Override
-    public String identifier() {
-        return Card.maneuver;
-    }
-
-    @Override
     public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player) {
 
         List<Coordinate> possibleTargets = new ArrayList<>();
