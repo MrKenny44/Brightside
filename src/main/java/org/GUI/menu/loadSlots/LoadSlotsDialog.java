@@ -50,6 +50,12 @@ public class LoadSlotsDialog extends JDialog {
         }
 
         this.add(slotsPanel);
+
+        JButton loadAutoSave = new JButton("Auto Laden");
+        loadAutoSave.setAlignmentX(Component.CENTER_ALIGNMENT);
+        loadAutoSave.addActionListener(e -> autoLoad());
+        slotsPanel.add(loadAutoSave);
+
         JButton fileChooserButton = new JButton("Speicherstand auswählen");
         fileChooserButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         fileChooserButton.addActionListener(e -> fileChooserFunction(e.getSource()));
@@ -109,6 +115,10 @@ public class LoadSlotsDialog extends JDialog {
                 windowManager.loadGameFile(filePath.getAbsolutePath());
             }
         }
+    }
+
+    private void autoLoad(){
+        windowManager.loadGameFile("src/savefiles/autosave.json");
     }
 
     private boolean doesFileExist(String slotDigit){
