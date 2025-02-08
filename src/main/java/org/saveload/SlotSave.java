@@ -2,6 +2,7 @@ package org.saveload;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import org.controller.MatchController;
@@ -34,7 +35,11 @@ public class SlotSave implements Persistence {
 
     public String serialize(Match match)
     {
-        return gson.toJson(match, Match.class);
+        String json = gson.toJson(match, Match.class);
+        JsonObject jsonObject = JsonParser.parseString(json).getAsJsonObject();
+        SHA256 sha256 = new SHA256();
+        jsonObject.addProperty("hash", sha256.encodeText(json));
+        return gson.toJson(jsonObject);
     }
 
     public Match deserialize(JsonElement jsonElement)
@@ -142,7 +147,7 @@ public class SlotSave implements Persistence {
             {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 Match matchAuto = deserialize(jsonElement);
-                return gson.toJson(matchAuto, Match.class);
+                return serialize(matchAuto);
             }
         } catch (IOException e)
         {

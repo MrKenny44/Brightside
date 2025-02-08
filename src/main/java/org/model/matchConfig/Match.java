@@ -20,9 +20,6 @@ public class Match
 	private Memento memento;
 	private boolean running;
 
-    public Match() {
-
-    }
 
     public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer, String mementoSaveSlot)
 	{
