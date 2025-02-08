@@ -20,6 +20,8 @@ public class MenuFrame extends JFrame
 
     ArrayList<JComponent> components = new ArrayList<>();
 
+    JPanel buttonPanel = new JPanel(new BorderLayout());
+
     public MenuFrame(WindowManager windowManager)
     {
         this.setTitle("Brightside");
@@ -27,7 +29,6 @@ public class MenuFrame extends JFrame
         this.windowManager = windowManager;
         this.setLayout(new BorderLayout());
         JPanel inputPanel = new JPanel(new GridLayout(4,1));
-        JPanel buttonPanel = new JPanel(new BorderLayout());
 
         inputPanel.setPreferredSize(new Dimension(400,400));
         inputPanel.setMaximumSize(new Dimension(500,400));
@@ -184,6 +185,10 @@ public class MenuFrame extends JFrame
         windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress);
         windowManager.showMatch();
     }
+    private void startNewGame(){
+        windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress);
+        windowManager.createGame();
+    }
 
     private void loadGame(){
         windowManager.showLoadSlots();
@@ -191,7 +196,6 @@ public class MenuFrame extends JFrame
 
     public void setRunningGame(){
         for (Component component : components) {
-            component.setEnabled(false);
             if (component instanceof JButton button) {
                 if (button.getText().equals("Start") || button.getText().equals("Weiter")) {
                     button.setText("Weiter");
@@ -199,6 +203,14 @@ public class MenuFrame extends JFrame
                 button.setEnabled(true);
             }
         }
+
+        JButton newGame = new JButton("Neues Spiel");
+        newGame.setPreferredSize(new Dimension(400,200));
+        newGame.setFont(font);
+        newGame.addActionListener(e -> startNewGame());
+
+        buttonPanel.add(newGame, BorderLayout.AFTER_LAST_LINE);
+
 
     }
 }

@@ -51,11 +51,11 @@ public class WindowManager {
     private void createMenue(){
         MenuFrame menuFrame = new MenuFrame(this);
         this.menuFrame = menuFrame;
-        menuFrame.setSize(1200,600);
+        menuFrame.setSize(1200,650);
         menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         showMenue();
     }
-    private void createGame(){
+    public void createGame(){
 
         Setup setup = new Setup();
         this.controller = setup.withBoard(getMaxLane(), getMaxProgress())
