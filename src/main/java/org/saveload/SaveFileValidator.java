@@ -6,13 +6,15 @@ import com.google.gson.stream.JsonReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
 
 public class SaveFileValidator {
 
     public boolean validate(File saveData) {
-        if (!isValidFile(saveData)) {
+        if (!isValidFile(saveData) || isEmpty(saveData)) {
             return false;
         }
+
 
         JsonObject jsonObj = parseJsonFile(saveData);
         if (jsonObj == null) {
@@ -30,10 +32,29 @@ public class SaveFileValidator {
 
     private boolean isValidFile(File file) {
         if (file == null || !file.exists() || !file.canRead() || !file.getName().endsWith(".json")) {
-            System.out.println("Invalid file: does not exist, unreadable, or incorrect format.");
+            System.out.println("Invalid file: null, does not exist, unreadable, or not json format.");
             return false;
         }
         return true;
+    }
+
+    private boolean isEmpty(File file)
+    {
+        if(file.length() == 0)
+        {
+            System.out.println("File content is empty");
+            return true;
+        }
+        try {
+            String content = new String(Files.readAllBytes(file.toPath())).trim(); // Inhalt lesen und Leerzeichen entfernen
+            if (content.equals("\"\"") || content.equals("{}") || content.equals("[]")) {
+                System.out.println("File content is empty");
+                return true;
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return false;
     }
 
     private JsonObject parseJsonFile(File file) {
