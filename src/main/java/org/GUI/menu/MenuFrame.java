@@ -31,7 +31,7 @@ public class MenuFrame extends JFrame
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                g.drawImage(background, 0, 0, this);
+                g.drawImage(background, 0, 0,this.getWidth(), this.getHeight(), this);
             }
         };
         menuPanel.setLayout(new BorderLayout());
