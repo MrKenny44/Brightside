@@ -31,7 +31,7 @@ public class Scoreboard extends JPanel
         for(int i: players)
         {
             values[row][0] = ""+i;
-            values[row][2] = "" +rank;
+            values[row][1] = "" +rank;
             rank ++;
             row ++;
         }
