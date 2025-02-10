@@ -1,11 +1,16 @@
 plugins {
-    id("java")
-    id("jacoco")
+    application
+    java
+    jacoco
 }
 
 group = "org.example"
 version = "1.0-SNAPSHOT"
 
+
+application {
+    mainClass = "org.GUI.windowManager.WindowManager"
+}
 
 repositories {
     mavenCentral()
