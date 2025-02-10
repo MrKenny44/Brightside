@@ -21,7 +21,7 @@ public class Match
 	private boolean running;
 
 
-    public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer, String mementoSaveSlot)
+    public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
 	{
 		this.cardSelection = cardSelection;
 		this.players = players;
@@ -32,7 +32,7 @@ public class Match
 		this.board = board;
 		this.currentPlayer = startingPlayer;
 		this.running = true;
-		this.memento = new Memento(mementoSaveSlot);
+		this.memento = new Memento();
 		memento.saveState(this);
 	}
 

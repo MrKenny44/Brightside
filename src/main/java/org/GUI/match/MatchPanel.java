@@ -56,8 +56,8 @@ public class MatchPanel extends JPanel
         scoreboard.setPreferredSize(new Dimension(300,100));
 
 
-        JButton west = new JButton("West");
-        west.setPreferredSize(new Dimension(100, 0));
+        //JButton west = new JButton("West");
+        //west.setPreferredSize(new Dimension(100, 0));
 
 
 
@@ -82,7 +82,7 @@ public class MatchPanel extends JPanel
         this.add(centerContainer, BorderLayout.CENTER);
         this.add(southPanel, BorderLayout.SOUTH);
         this.add(scoreboard, BorderLayout.EAST);
-        this.add(west, BorderLayout.WEST);
+        //this.add(west, BorderLayout.WEST);
 
         tileChangeTimer = new Timer(500, (ActionEvent e) -> this.updateBoardAnimation());
         tileChangeTimer.start();

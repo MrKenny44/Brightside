@@ -26,7 +26,6 @@ public class Setup
     public Board board = getDefaultBoard();
     public List<Player> players = getDefaultPlayers();
     public List<Card> cardSelection = getDefaultDeck();
-    String mementoSaveSlot = SlotSave.SAVE_SLOT_AUTO;
 
     /**
      * Setzen von einem Kartensatz.
@@ -90,17 +89,6 @@ public class Setup
     }
 
     /**
-     * Nur für Entwicklungszwecke benötigt.
-     * Memento agiert auf separaten DevSaveSlot.
-     * @return Setup Build Komponente
-     */
-    public Setup withDevSave()
-    {
-        this.mementoSaveSlot = SlotSave.SAVE_SLOT_DEV;
-        return this;
-    }
-
-    /**
      * Erstellung eines MatchControllers, der das neu erstellte Match enthält, finaler Aufruf der Build-Verkettung.
      * @return MatchController, der User Interaktionen auf dem Match weiterleitet.
      */
@@ -116,7 +104,7 @@ public class Setup
         }
         int[] ids = getPlayerIds();
         board = board.prepared(ids);
-        Match match = new Match(cardSelection, players, board, currentPlayer, mementoSaveSlot);
+        Match match = new Match(cardSelection, players, board, currentPlayer);
         return new MatchController(match);
     }
 
