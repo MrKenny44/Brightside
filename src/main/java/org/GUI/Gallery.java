@@ -3,6 +3,7 @@ package org.GUI;
 import org.model.cards.*;
 import org.tiles.TileSheet;
 import javax.imageio.ImageIO;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -32,6 +33,10 @@ public class Gallery {
     public Map<Integer, BufferedImage> mineAtlas;
     public Map<String, BufferedImage> cards;
     public BufferedImage shipHighlight;
+
+    public static final Font menuFont = new Font("Dialog", Font.BOLD, 50);
+    public static final Font scoreboardFont = new Font("Dialog", Font.BOLD, 25);
+    public static final Font scoreboardHeaderFont = new Font("Dialog", Font.BOLD, 30);
 
     public static BufferedImage loadPicture(File file)
     {

@@ -1,5 +1,4 @@
 package org.GUI.menu;
-
 import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
@@ -16,7 +15,7 @@ public class MenuFrame extends JFrame
 
     WindowManager windowManager;
 
-    Font font = new Font("Dialog", Font.BOLD, 50);
+    Font font = Gallery.menuFont;
 
     ArrayList<JComponent> components = new ArrayList<>();
 

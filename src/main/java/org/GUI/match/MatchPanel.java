@@ -52,7 +52,7 @@ public class MatchPanel extends JPanel
         //JButton east = new JButton("East");
         //east.setPreferredSize(new Dimension(200, 0));
 
-        scoreboard = new Scoreboard(controller);
+        scoreboard = new Scoreboard(controller, gallery);
         scoreboard.setPreferredSize(new Dimension(300,100));
 
 
