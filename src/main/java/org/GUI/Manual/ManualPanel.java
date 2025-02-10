@@ -13,6 +13,7 @@ public class ManualPanel extends JPanel
     public ManualPanel(String title, String text, BufferedImage... pics){
         this.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
         this.setBackground(Color.LIGHT_GRAY);
+        this.setPreferredSize(new Dimension(1200, 500));
 
         JPanel innerPanel = new JPanel();
         innerPanel.setLayout(new BorderLayout());
@@ -46,7 +47,6 @@ public class ManualPanel extends JPanel
         JTextArea textArea = new JTextArea();
         textArea.setText(text);
         textArea.setEditable(false);
-        //textArea.setLineWrap(true);
         textArea.setFont(manualFont);
         innerPanel.add(textArea, BorderLayout.SOUTH);
         this.add(innerPanel);
