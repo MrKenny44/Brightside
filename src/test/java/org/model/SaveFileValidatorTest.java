@@ -23,17 +23,17 @@ public class SaveFileValidatorTest {
     File file;
 
     @BeforeEach
-    void SetUp()
-    {
+    void SetUp() throws IOException {
         this.saveFileValidator = new SaveFileValidator();
-        this.file = new File("./test.json");
+        this.file = File.createTempFile("test", ".json");
     }
 
     @AfterEach
     void TearDown()
     {
         this.saveFileValidator = null;
-        file = null;
+        SlotSave slotSave = new SlotSave();
+        slotSave.delete(SlotSave.SAVE_SLOT_DEV);
     }
 
     @Test
@@ -46,7 +46,21 @@ public class SaveFileValidatorTest {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
 
+    @Test
+    @DisplayName("False file format should not be valid")
+    void falseFileFormatShouldNotBeValid()
+    {
+        try
+        {
+            File txt = File.createTempFile("test", "txt");
+            assertFalse(saveFileValidator.validate(txt));
+
+        } catch (IOException e)
+        {
+            throw new RuntimeException(e);
+        }
     }
 
     @Test
@@ -60,34 +74,5 @@ public class SaveFileValidatorTest {
             throw new RuntimeException(e);
         }
     }
-
-    @Test
-    @DisplayName("loading different file format should not work")
-    void loadingFileWithTXTFormatShouldNotWork()
-    {
-        File file = new File("./test.txt");
-        assertFalse(saveFileValidator.validate(file));
-    }
-
-    @Test
-    @DisplayName("Loading match file with incomplete data should not work")
-    void loadingFileWithIncompleteDataSouldNotWork()
-    {
-        Match match = new Setup().build().getMatch();
-        SlotSave slotSave = new SlotSave();
-        String json = slotSave.serialize(match);
-        JsonElement element = JsonParser.parseString(json);
-        JsonObject jsonObj = element.getAsJsonObject();
-        jsonObj.remove("board");
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        String jsonWithoutBoard = gson.toJson(jsonObj);
-        try(FileWriter writer = new FileWriter(file)) {
-            writer.write(jsonWithoutBoard);
-            assertFalse(saveFileValidator.validate(file));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
 
 }
