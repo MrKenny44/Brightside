@@ -8,7 +8,7 @@ import org.model.matchConfig.Setup;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MatchTest {
-/*
+
     Match match;
 
     @BeforeEach
@@ -32,11 +32,11 @@ public class MatchTest {
     @Test
     @DisplayName("End turn goes to next player")
     void end_Turn_Should_Go_To_Next_Player() {
-        Player player1 = match.getCurrentPlayer();
+        int player1 = match.getCurrentPlayer();
         match.endTurn();
-        Player player2 = match.getCurrentPlayer();
+        int player2 = match.getCurrentPlayer();
         assertNotEquals(player1, player2, "Players should have changed after ending turn");
-        assertEquals(match.findPlayerInActives(match.getActivePlayers().get(1)), player2, "Player after ending turn should be second player in list.");
+        assertEquals(match.getActivePlayers().get(1), player2, "Player after ending turn should be second player in list.");
     }
 
 
@@ -49,5 +49,5 @@ public class MatchTest {
         match.endTurn();
         assertEquals(2,match.getNumberRounds());
     }
-*/
+
 }

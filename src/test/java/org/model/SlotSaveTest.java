@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SlotSaveTest {
-    /*SlotSave fileServe;
+    SlotSave fileServe;
     Match match;
     Match loaded;
 
@@ -38,7 +38,7 @@ public class SlotSaveTest {
 
     @Test
     void current_player_should_stay_the_same_after_saving_and_loading() {
-        assertEquals(match.getCurrentPlayer().getPlayerID(), loaded.getCurrentPlayer().getPlayerID());
+        assertEquals(match.getCurrentPlayer(), loaded.getCurrentPlayer());
     }
 
     @Test
@@ -90,27 +90,27 @@ public class SlotSaveTest {
     @Test
     void current_player_loadouts_should_stay_the_same_after_saving_and_loading() {
 
-        List<String> handBefore = match.getCurrentPlayer().getLoadout().getHand()
+        List<String> handBefore = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> drawPileBefore = match.getCurrentPlayer().getLoadout().getDrawPile()
+        List<String> drawPileBefore = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getDrawPile()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> discardPileBefore = match.getCurrentPlayer().getLoadout().getDiscardPile()
+        List<String> discardPileBefore = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getDiscardPile()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> handAfter = loaded.getCurrentPlayer().getLoadout().getHand()
+        List<String> handAfter = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> drawPileAfter = loaded.getCurrentPlayer().getLoadout().getDrawPile()
+        List<String> drawPileAfter = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getDrawPile()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> discardPileAfter  = loaded.getCurrentPlayer().getLoadout().getDiscardPile()
+        List<String> discardPileAfter  = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getDiscardPile()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
@@ -133,5 +133,5 @@ public class SlotSaveTest {
         assertTrue(fileServe.save(SlotSave.SAVE_SLOT_DEV, match));
     }
 
-*/
+
 }

@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.controller.MatchController;
 import org.model.board.Board;
+import org.model.board.RandomRockSpawner;
+import org.model.board.RockSpawner;
 import org.model.cards.*;
 import org.saveload.SlotSave;
 
@@ -26,6 +28,7 @@ public class Setup
     public Board board = getDefaultBoard();
     public List<Player> players = getDefaultPlayers();
     public List<Card> cardSelection = getDefaultDeck();
+    public RockSpawner rockSpawner = new RandomRockSpawner();
 
     /**
      * Setzen von einem Kartensatz.
@@ -66,6 +69,12 @@ public class Setup
         return this;
     }
 
+    public Setup withRockSpawner(RockSpawner rockSpawner)
+    {
+        this.rockSpawner = rockSpawner;
+        return this;
+    }
+
     /**
      * Gewünschte Anzahl Mitspieler
      * @param playerCount Anzahl an mitspielenden Spieler
@@ -103,6 +112,7 @@ public class Setup
             withPlayers(playerCount);
         }
         int[] ids = getPlayerIds();
+        board = new Board(board.maxLane(), board.maxProgress(), rockSpawner);
         board = board.prepared(ids);
         Match match = new Match(cardSelection, players, board, currentPlayer);
         return new MatchController(match);

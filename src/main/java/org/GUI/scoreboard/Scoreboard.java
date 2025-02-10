@@ -1,60 +1,91 @@
 package org.GUI.scoreboard;
 
+import org.GUI.Gallery;
 import org.controller.MatchController;
+
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
 import javax.swing.JTable;
 import java.awt.*;
 import java.util.List;
 
-public class Scoreboard extends JPanel
-{
+public class Scoreboard extends JPanel {
     int border = 15;
     JTable scoreboard;
     MatchController controller;
-    String[] columnNames = {"Spieler", "Platz"};
+    Gallery gallery;
+    String[] columnNames = {"Platz", "Spieler"};
     String[][] values;
 
-    public Scoreboard(MatchController controller)
-    {
+    public Scoreboard(MatchController controller, Gallery gallery) {
         this.controller = controller;
+        this.gallery = gallery;
         this.setLayout(new BorderLayout());
         update();
     }
 
-    private void fillScoreboard()
-    {
-        List<Integer> players = controller.getWinners();
-        values = new String[players.size()][columnNames.length];
-        int row  = 0;
+    private void fillScoreboard() {
+        List<Integer> winners = controller.getWinners();
+        values = new String[winners.size()][columnNames.length];
         int rank = 1;
-        for(int i: players)
-        {
-            values[row][0] = ""+i;
-            values[row][1] = "" +rank;
-            rank ++;
-            row ++;
-        }
 
-        DefaultTableModel model = new DefaultTableModel(values, columnNames) {
+        DefaultTableModel model = new DefaultTableModel(columnNames, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false; // Alle Zellen sind nicht editierbar
+                return false;
+            }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                if (columnIndex == 1) {
+                    return ImageIcon.class;
+                }
+                return String.class;
             }
         };
 
+        for (int i : winners) {
+            ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(i));
+            model.addRow(new Object[]{String.valueOf(rank), playerIcon});
+            rank ++;
+        }
         this.scoreboard = new JTable(model);
-        System.out.println(scoreboard.getColumnName(1));
     }
 
-    public void update()
-    {
+    public void update() {
+
+        if(controller.getWinners().isEmpty())
+        {
+            this.setVisible(false);
+            return;
+        }
+        this.setVisible(true);
+        this.setOpaque(false);
         this.removeAll();
         this.fillScoreboard();
-        this.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
+        this.setBorder(BorderFactory.createEmptyBorder(border, border, border, border));
+
+        DefaultTableCellRenderer dtcr = new DefaultTableCellRenderer();
+        dtcr.setHorizontalAlignment(JLabel.CENTER);
+        scoreboard.getColumnModel().getColumn(0).setCellRenderer(dtcr);
+        scoreboard.setFont(Gallery.scoreboardFont);
+        scoreboard.getTableHeader().setFont(Gallery.scoreboardHeaderFont);
+
+        // Höhere Zeilen für Bilder
+        this.scoreboard.setRowHeight(50);
+        scoreboard.setOpaque(false);
+        scoreboard.setBackground(new Color(255, 255, 255, 100));
+
         JScrollPane jsp = new JScrollPane(scoreboard);
+        jsp.setOpaque(false);
+        jsp.getViewport().setOpaque(false);
+        jsp.getViewport().setBackground(new Color(255, 255, 255, 100));
         this.add(jsp, BorderLayout.CENTER);
         this.revalidate();
         this.repaint();
     }
 }
+
+

@@ -6,6 +6,7 @@ import org.GUI.match.saveSlots.SaveSlotsDialog;
 import org.GUI.menu.MenuFrame;
 import org.GUI.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
+import org.controller.MenuController;
 import org.model.matchConfig.Setup;
 import org.saveload.FileSave;
 import org.saveload.SlotSave;
@@ -15,6 +16,7 @@ import java.io.File;
 
 
 public class WindowManager {
+    MenuController menuController;
     MatchController controller;
     MenuFrame menuFrame = null;
     MatchFrame matchFrame = null;
@@ -34,12 +36,7 @@ public class WindowManager {
     public WindowManager(){
 
         this.slotSave = new SlotSave();
-
-        Setup setup = new Setup();
-        this.controller = setup.withBoard(getMaxLane(), getMaxProgress())
-                .withPlayers(getPlayerAmount())
-                .build();
-
+        menuController = new MenuController();
     }
 
     public static void main(String[] args)
@@ -106,17 +103,16 @@ public class WindowManager {
     }
 
     public void showMatch(){
-        if (doesMenuExist()){
-            menuFrame.setVisible(false);
-        }
-
-
         if (doesMatchExist()){
             matchFrame.setVisible(true);
         }
         else {
             createGame();
             matchFrame.setVisible(true);
+        }
+
+        if (doesMenuExist()){
+            menuFrame.setVisible(false);
         }
     }
 
@@ -131,7 +127,7 @@ public class WindowManager {
 
     public void loadGame(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
-        controller.loadMatch(slotSave, filename);
+        controller = menuController.loadMatch(slotSave, filename);
 
         int progress = controller.getMatch().getBoard().maxProgress();
         int lane = controller.getMatch().getBoard().maxLane();
@@ -144,7 +140,7 @@ public class WindowManager {
 
     public void loadGameFile(String filepath){
         FileSave fileSave = new FileSave();
-        controller.loadMatch(fileSave, filepath);
+        controller = menuController.loadMatch(fileSave, filepath);
 
         int progress = controller.getMatch().getBoard().maxProgress();
         int lane = controller.getMatch().getBoard().maxLane();
