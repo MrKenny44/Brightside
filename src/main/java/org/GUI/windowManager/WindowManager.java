@@ -133,7 +133,10 @@ public class WindowManager {
         String filename = "saveSlot" + slotDigit + ".json";
         controller.loadMatch(slotSave, filename);
 
-        MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
+        int progress = controller.getMatch().getBoard().maxProgress();
+        int lane = controller.getMatch().getBoard().maxLane();
+
+        MatchFrame matchFrame = new MatchFrame(this, controller, progress, lane);
         this.matchFrame = matchFrame;
         matchFrame.setSize(this.windowWidth, this.windowHeight);
         showMatch();
@@ -143,7 +146,10 @@ public class WindowManager {
         FileSave fileSave = new FileSave();
         controller.loadMatch(fileSave, filepath);
 
-        MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
+        int progress = controller.getMatch().getBoard().maxProgress();
+        int lane = controller.getMatch().getBoard().maxLane();
+
+        MatchFrame matchFrame = new MatchFrame(this, controller, progress, lane);
         this.matchFrame = matchFrame;
         matchFrame.setSize(this.windowWidth, this.windowHeight);
         showMatch();
