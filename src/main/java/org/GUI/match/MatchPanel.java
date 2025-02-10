@@ -48,18 +48,8 @@ public class MatchPanel extends JPanel
         background = new BufferedImage(1200, 800, BufferedImage.TYPE_INT_ARGB);
         getTextures();
 
-        //east und west erstmal Platzhalter für richtige Panel
-        //JButton east = new JButton("East");
-        //east.setPreferredSize(new Dimension(200, 0));
-
         scoreboard = new Scoreboard(controller, gallery);
         scoreboard.setPreferredSize(new Dimension(300,100));
-
-
-        //JButton west = new JButton("West");
-        //west.setPreferredSize(new Dimension(100, 0));
-
-
 
         JPanel centerContainer = new JPanel();
         centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS)); // Vertikale Anordnung

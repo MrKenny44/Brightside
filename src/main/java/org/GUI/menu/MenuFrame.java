@@ -4,6 +4,7 @@ import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.ArrayList;
 
@@ -19,39 +20,46 @@ public class MenuFrame extends JFrame
 
     ArrayList<JComponent> components = new ArrayList<>();
 
-    JPanel buttonPanel = new JPanel(new BorderLayout());
+    JPanel buttonPanel = new JPanel(new FlowLayout());
 
     public MenuFrame(WindowManager windowManager)
     {
         this.setTitle("Brightside");
         this.setIconImage(Gallery.loadPicture(new File("src/main/resources/icons/Conf.png")));
         this.windowManager = windowManager;
-        this.setLayout(new BorderLayout());
+
+
+        BufferedImage background = Gallery.loadPicture(new File("src/main/resources/backgrounds/startscreen.png"));
+
+        JPanel menuPanel = new JPanel(){
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                g.drawImage(background, 0, 0, this);
+            }
+        };
+        menuPanel.setLayout(new BorderLayout());
         JPanel inputPanel = new JPanel(new GridLayout(4,1));
 
         inputPanel.setPreferredSize(new Dimension(400,400));
         inputPanel.setMaximumSize(new Dimension(500,400));
 
-        JLabel playerCountLabel = new JLabel("Spieler Anzahl:", JLabel.CENTER);
+        JLabel playerCountLabel = new JLabel("Spieleranzahl:", JLabel.CENTER);
         playerCountLabel.setFont(font);
+        playerCountLabel.setForeground(Color.BLACK);
 
 
         JLabel mapSizeLabel = new JLabel("Kartengröße:", JLabel.CENTER);
         mapSizeLabel.setFont(font);
+        mapSizeLabel.setForeground(Color.BLACK);
 
-        JButton start = new JButton("Start");
-        start.setPreferredSize(new Dimension(400,200));
-        start.setFont(font);
+        JButton start =  configureButton("Start");
         start.addActionListener(e -> startGame());
 
-        JButton load = new JButton("Laden");
-        load.setPreferredSize(new Dimension(400,200));
-        load.setFont(font);
+        JButton load = configureButton("Laden");
         load.addActionListener(e -> loadGame());
 
-        JButton close = new JButton("Beenden");
-        close.setPreferredSize(new Dimension(400,200));
-        close.setFont(font);
+        JButton close = configureButton("Beenden");
         close.addActionListener(e -> System.exit(0));
 
         inputPanel.add(playerCountLabel);
@@ -60,20 +68,27 @@ public class MenuFrame extends JFrame
         inputPanel.add(mapSizeLabel);
         JPanel mapRadioPanel =  createMapRadioPanel();
         inputPanel.add(mapRadioPanel);
+        inputPanel.setOpaque(false);
+        inputPanel.setBackground(new Color(200,200,200,100));
+        inputPanel.setPreferredSize(new Dimension(600, 900));
 
 
-        buttonPanel.add(start, BorderLayout.EAST);
-        buttonPanel.add(load, BorderLayout.CENTER);
-        buttonPanel.add(close, BorderLayout.WEST);
+        buttonPanel.add(start);
+        buttonPanel.add(load);
+        buttonPanel.add(close);
+        buttonPanel.setOpaque(false);
+        buttonPanel.setBackground(new Color(200,200,200,150));
 
-        this.add(inputPanel, BorderLayout.CENTER);
-        this.add(buttonPanel, BorderLayout.SOUTH);
+        menuPanel.add(inputPanel, BorderLayout.EAST);
+        menuPanel.add(buttonPanel, BorderLayout.SOUTH);
+        menuPanel.setOpaque(false);
+        menuPanel.setForeground(Color.BLACK);
 
-
-        components.add(start);
-        components.add(close);
-
-
+        this.add(menuPanel);
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        this.setUndecorated(true);
+        this.revalidate();
+        this.repaint();
     }
 
     private JPanel createPlayerRadioPanel(){
@@ -81,6 +96,13 @@ public class MenuFrame extends JFrame
         JRadioButton twoPlayer = new JRadioButton("2", true);
         JRadioButton threePlayer = new JRadioButton("3");
         JRadioButton fourPlayer = new JRadioButton("4");
+
+        twoPlayer.setOpaque(false);
+        twoPlayer.setForeground(Color.BLACK);
+        threePlayer.setOpaque(false);
+        threePlayer.setForeground(Color.BLACK);
+        fourPlayer.setOpaque(false);
+        fourPlayer.setForeground(Color.BLACK);
 
         twoPlayer.setSelected(true);
 
@@ -109,6 +131,7 @@ public class MenuFrame extends JFrame
         playerRadioPanel.add(twoPlayer,gbc);
         playerRadioPanel.add(threePlayer,gbc);
         playerRadioPanel.add(fourPlayer,gbc);
+        playerRadioPanel.setOpaque(false);
 
         components.add(twoPlayer);
         components.add(threePlayer);
@@ -123,8 +146,16 @@ public class MenuFrame extends JFrame
         JRadioButton middle = new JRadioButton("6X9");
         JRadioButton big = new JRadioButton("7X20");
 
+        small.setOpaque(false);
+        small.setForeground(Color.BLACK);
+        middle.setOpaque(false);
+        middle.setForeground(Color.BLACK);
+        big.setOpaque(false);
+        big.setForeground(Color.BLACK);
+
 
         JPanel mapRadioPanel = new JPanel(new GridBagLayout());
+        mapRadioPanel.setOpaque(false);
 
         ButtonGroup mapCountGroup = new ButtonGroup();
 
@@ -203,13 +234,17 @@ public class MenuFrame extends JFrame
             }
         }
 
-        JButton newGame = new JButton("Neues Spiel");
-        newGame.setPreferredSize(new Dimension(400,200));
-        newGame.setFont(font);
+        JButton newGame = configureButton("Neues Spiel");
         newGame.addActionListener(e -> startNewGame());
 
         buttonPanel.add(newGame, BorderLayout.AFTER_LAST_LINE);
+    }
 
-
+    private JButton configureButton(String text){
+        JButton b = new JButton(text);
+        b.setPreferredSize(new Dimension(400,100));
+        b.setFont(font);
+        b.setForeground(Color.BLACK);
+        return b;
     }
 }
