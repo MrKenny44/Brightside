@@ -44,6 +44,7 @@ public class Match
 			if(board.winners().contains(currentPlayer)){
 				endTurn();
 			}
+			removeWinners();
 		}
 		return board;
 	}
@@ -91,7 +92,22 @@ public class Match
 		numberRounds++;
 	}
 
-	private boolean removeWinnerFromActivePlayers() {
+	private void removeWinners()
+	{
+		for(int player : board.winners())
+		{
+			if(activePlayers.contains(player))
+			{
+				activePlayers.remove(Integer.valueOf(player));
+			}
+		}
+		if(activePlayers.size() == 1) {
+			setRunning(false);
+		}
+	}
+
+	private boolean removeWinnerFromActivePlayers()
+	{
 		if (board.winners().contains(currentPlayer))
 		{
 			activePlayers.remove(numberTurns);
