@@ -10,22 +10,26 @@ import java.io.IOException;
 
 public class SaveFileValidator {
 
-    boolean validate(File saveData)
+    public boolean validate(File saveData)
     {
         if(!saveData.exists())
         {
+            System.out.println("File does not exist");
             return false;
         }
         if(fileIsNotJSONFormat(saveData.toString()))
         {
+            System.out.println("File is not JSON format");
             return false;
         }
         if(isNotValidJSON(saveData))
         {
+            System.out.println("File is not valid JSON format");
             return false;
         }
         if(!isValidMatch(saveData))
         {
+            System.out.println("MAAAATCH");
             return false;
         }
         return true;
@@ -40,8 +44,8 @@ public class SaveFileValidator {
     {
         try (JsonReader reader = new JsonReader(new FileReader(file)))
         {
-            JsonParser.parseReader(reader);
-
+            JsonElement element = JsonParser.parseReader(reader);
+            element.getAsJsonObject();
         } catch (IOException | JsonSyntaxException e)
         {
             return true;
