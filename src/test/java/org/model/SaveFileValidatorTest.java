@@ -37,6 +37,20 @@ public class SaveFileValidatorTest {
     }
 
     @Test
+    void loadingfilethatisnullshouldnotwork()
+    {
+        assertFalse(saveFileValidator.validate(null));
+    }
+
+    @Test
+    @DisplayName("loading different file format should not work")
+    void loadingFileWithTXTFormatShouldNotWork()
+    {
+        File file = new File("./test.txt");
+        assertFalse(saveFileValidator.validate(file));
+    }
+
+    @Test
     @DisplayName("Loading empty file should not work")
     void loadingEmptyFileShouldNotWork()
     {
@@ -74,5 +88,28 @@ public class SaveFileValidatorTest {
             throw new RuntimeException(e);
         }
     }
+
+
+    /* funkt nicht so wie es soll
+    @Test
+    @DisplayName("Loading match file with incomplete data should not work")
+    void loadingFileWithIncompleteDataSouldNotWork()
+    {
+        Match match = new Setup().build().getMatch();
+        SlotSave slotSave = new SlotSave();
+        String json = slotSave.serialize(match);
+        JsonElement element = JsonParser.parseString(json);
+        JsonObject jsonObj = element.getAsJsonObject();
+        jsonObj.remove("board");
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        String jsonWithoutBoard = gson.toJson(jsonObj);
+        try(FileWriter writer = new FileWriter(file)) {
+            writer.write(jsonWithoutBoard);
+            assertFalse(saveFileValidator.validate(file));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    } */
+
 
 }
