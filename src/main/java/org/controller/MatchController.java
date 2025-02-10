@@ -34,7 +34,7 @@ public class MatchController {
         Coordinate[] t = targets;
         resetGUIParameters();
         MoveFactory moveFactory = new MoveFactory();
-        match.getCurrentPlayer().getLoadout().playCard(locked);
+        match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().playCard(locked);
         return match.executeMove(moveFactory.makeMove(locked, t));
     }
 
@@ -189,10 +189,10 @@ public class MatchController {
 
     public Player getCurrentPlayer()
     {
-        return match.getCurrentPlayer();
+        return match.findPlayerInActives(match.getCurrentPlayer());
     }
 
-    public List<Card> getCurrentHand(){ return match.getCurrentPlayer().getLoadout().getHand(); }
+    public List<Card> getCurrentHand(){ return match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand(); }
 
     public Dimension getBoardDimension()
     {

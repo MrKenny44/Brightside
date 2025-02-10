@@ -10,16 +10,16 @@ import java.util.List;
 public class Steer  implements Card {
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player)
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
         Coordinate right = new Coordinate(playerPosition.lane() + 1, playerPosition.progress() + 1);
         Coordinate left = new Coordinate(playerPosition.lane() - 1, playerPosition.progress() + 1);
-        if(board.canSteerShip(player.getPlayerID(), right).isValid())
+        if(board.canSteerShip(player, right).isValid())
         {
             possibleTargets.add(right);
         }
-        if(board.canSteerShip(player.getPlayerID(), left).isValid())
+        if(board.canSteerShip(player, left).isValid())
         {
             possibleTargets.add(left);
         }

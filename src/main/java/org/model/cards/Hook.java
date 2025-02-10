@@ -10,7 +10,7 @@ import java.util.List;
 public class Hook  implements Card{
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player)
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
         possibleTargets.add(new Coordinate(playerPosition.lane() - 1, playerPosition.progress() + 2));//Left1
@@ -20,7 +20,7 @@ public class Hook  implements Card{
         List<Coordinate> realPossibleTargets = new ArrayList<>();
         for (Coordinate c: possibleTargets)
         {
-            if (board.canHook(player.getPlayerID(), c).isValid()){
+            if (board.canHook(player, c).isValid()){
                 realPossibleTargets.add(c);
             }
         }

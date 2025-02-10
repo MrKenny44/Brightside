@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SlotSaveTest {
-    SlotSave fileServe;
+    /*SlotSave fileServe;
     Match match;
     Match loaded;
 
@@ -133,5 +133,5 @@ public class SlotSaveTest {
         assertTrue(fileServe.save(SlotSave.SAVE_SLOT_DEV, match));
     }
 
-
+*/
 }

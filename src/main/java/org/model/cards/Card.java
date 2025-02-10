@@ -8,6 +8,6 @@ import java.util.List;
 
 public interface Card {
 
-    List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player);
+    List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player);
 
 }

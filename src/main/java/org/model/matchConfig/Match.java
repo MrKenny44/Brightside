@@ -10,7 +10,7 @@ import java.util.List;
 
 public class Match
 {
-	private Player currentPlayer;
+	private int currentPlayer;
 	private Board board;
 	private List<Integer> activePlayers;
 	private List<Player> players;
@@ -30,7 +30,7 @@ public class Match
 			activePlayers.add(p.getPlayerID());
 		}
 		this.board = board;
-		this.currentPlayer = startingPlayer;
+		this.currentPlayer = startingPlayer.getPlayerID();
 		this.running = true;
 		this.memento = new Memento();
 		memento.saveState(this);
@@ -40,8 +40,8 @@ public class Match
 	{
 		if(isRunning())
 		{
-			board = board.makeMove(move, currentPlayer.getPlayerID());
-			if(board.winners().contains(currentPlayer.getPlayerID())){
+			board = board.makeMove(move, currentPlayer);
+			if(board.winners().contains(currentPlayer)){
 				endTurn();
 			}
 		}
@@ -52,13 +52,13 @@ public class Match
 	{
 		if(isRunning())
 		{
-			currentPlayer.getLoadout().drawCards(2);
+			findPlayerInActives(currentPlayer).getLoadout().drawCards(2);
 			if(removeWinnerFromActivePlayers())
 			{
-				setCurrentPlayer(findPlayerInActives(activePlayers.get((numberTurns) % activePlayers.size())));
+				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
 			} else
 			{
-				setCurrentPlayer(findPlayerInActives(activePlayers.get((numberTurns + 1) % activePlayers.size())));
+				setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
 				numberTurns++;
 			}
 			if(roundFinished())
@@ -92,7 +92,7 @@ public class Match
 	}
 
 	private boolean removeWinnerFromActivePlayers() {
-		if (board.winners().contains(currentPlayer.getPlayerID()))
+		if (board.winners().contains(currentPlayer))
 		{
 			activePlayers.remove(numberTurns);
 			return true;
@@ -102,10 +102,10 @@ public class Match
 
 	public Coordinate getCurrentPlayerPosition()
 	{
-		return board.findShip(currentPlayer.getPlayerID()).e1();
+		return board.findShip(currentPlayer).e1();
 	}
 
-	public Player getCurrentPlayer()
+	public int getCurrentPlayer()
 	{
 		return currentPlayer;
 	}
@@ -140,7 +140,7 @@ public class Match
 		return memento;
 	}
 
-	public void setCurrentPlayer(Player currentPlayer)
+	public void setCurrentPlayer(int currentPlayer)
 	{
 		this.currentPlayer = currentPlayer;
 	}

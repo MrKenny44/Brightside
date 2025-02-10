@@ -10,7 +10,7 @@ import java.util.List;
 public class Maneuver  implements Card{
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, Player player)
+    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
         possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 2));//Up
@@ -24,7 +24,7 @@ public class Maneuver  implements Card{
         List<Coordinate> realPossibleTargets = new ArrayList<>();
         for (Coordinate c: possibleTargets)
         {
-            if (board.canManeuverShip(player.getPlayerID(), c).isValid())
+            if (board.canManeuverShip(player, c).isValid())
             {
                 realPossibleTargets.add(c);
             }
