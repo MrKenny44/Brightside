@@ -12,7 +12,7 @@ public class Scoreboard extends JPanel
     int border = 15;
     JTable scoreboard;
     MatchController controller;
-    String[] columnNames = {"Spieler", "Fortschritt", "Platz"};
+    String[] columnNames = {"Spieler", "Platz"};
     String[][] values;
 
     public Scoreboard(MatchController controller)
@@ -27,11 +27,12 @@ public class Scoreboard extends JPanel
         List<Integer> players = controller.getWinners();
         values = new String[players.size()][columnNames.length];
         int row  = 0;
+        int rank = 1;
         for(int i: players)
         {
-            values[row][0] = ""+ i;
-            values[row][1] = "0";
-            values[row][2] = "1";
+            values[row][0] = ""+i;
+            values[row][2] = "" +rank;
+            rank ++;
             row ++;
         }
 
