@@ -37,13 +37,6 @@ public class WindowManager {
 
         this.slotSave = new SlotSave();
         menuController = new MenuController();
-
-        /*
-        Setup setup = new Setup();
-        this.controller = setup.withBoard(getMaxLane(), getMaxProgress())
-                .withPlayers(getPlayerAmount())
-                .build();
-        */
     }
 
     public static void main(String[] args)
@@ -110,17 +103,16 @@ public class WindowManager {
     }
 
     public void showMatch(){
-        if (doesMenuExist()){
-            menuFrame.setVisible(false);
-        }
-
-
         if (doesMatchExist()){
             matchFrame.setVisible(true);
         }
         else {
             createGame();
             matchFrame.setVisible(true);
+        }
+
+        if (doesMenuExist()){
+            menuFrame.setVisible(false);
         }
     }
 

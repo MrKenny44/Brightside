@@ -6,7 +6,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.util.ArrayList;
 
 public class MenuFrame extends JFrame
 {
@@ -17,9 +16,6 @@ public class MenuFrame extends JFrame
     WindowManager windowManager;
 
     Font font = Gallery.menuFont;
-
-    ArrayList<JComponent> components = new ArrayList<>();
-
     JPanel buttonPanel = new JPanel(new FlowLayout());
 
     public MenuFrame(WindowManager windowManager)
@@ -132,11 +128,6 @@ public class MenuFrame extends JFrame
         playerRadioPanel.add(threePlayer,gbc);
         playerRadioPanel.add(fourPlayer,gbc);
         playerRadioPanel.setOpaque(false);
-
-        components.add(twoPlayer);
-        components.add(threePlayer);
-        components.add(fourPlayer);
-
         return playerRadioPanel;
     }
 
@@ -180,11 +171,6 @@ public class MenuFrame extends JFrame
         mapRadioPanel.add(small,gbc);
         mapRadioPanel.add(middle,gbc);
         mapRadioPanel.add(big,gbc);
-
-        components.add(small);
-        components.add(middle);
-        components.add(big);
-
         return mapRadioPanel;
     }
 
@@ -225,7 +211,7 @@ public class MenuFrame extends JFrame
     }
 
     public void setRunningGame(){
-        for (Component component : components) {
+        for (Component component : buttonPanel.getComponents()) {
             if (component instanceof JButton button) {
                 if (button.getText().equals("Start") || button.getText().equals("Weiter")) {
                     button.setText("Weiter");
@@ -233,7 +219,6 @@ public class MenuFrame extends JFrame
                 button.setEnabled(true);
             }
         }
-
         JButton newGame = configureButton("Neues Spiel");
         newGame.addActionListener(e -> startNewGame());
 
