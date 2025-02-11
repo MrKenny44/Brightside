@@ -1,5 +1,6 @@
 package org.model.board;
 
+import org.model.entities.Entity;
 import org.model.moves.Move;
 
 public class TranscribingBoard implements MoveResolver
@@ -11,6 +12,7 @@ public class TranscribingBoard implements MoveResolver
 	public TranscribingBoard(MoveResolver toDecorate)
 	{
 		this.delegate = toDecorate;
+		this.transcript = new LiveTranscript();
 	}
 
 	public LiveTranscript getTranscript()
@@ -25,5 +27,13 @@ public class TranscribingBoard implements MoveResolver
 		delegate.makeMove(move, playerID);
 		return this;
 	}
+
+	@Override
+	public MoveResolver placeEntity(Coordinate position, Entity placedEntity)
+	{
+		delegate.placeEntity(position, placedEntity);
+		return this;
+	}
+
 
 }

@@ -29,7 +29,7 @@ public class ForwardMove  implements Move {
     {
         return Arrays.stream(directions)
                 .map(Direction::transcribe)
-                .collect(Collectors.joining(",","Bewegung nach [","]"));
+                .collect(Collectors.joining(",","Bewegen nach [","]"));
     }
 
     public Direction[] getDirections() {

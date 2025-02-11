@@ -424,6 +424,7 @@ public class Board implements MoveResolver
 		return shipAt(target).isEmpty()&& positionIsInBounds(target);
 	}
 
+	@Override
 	public Board placeEntity(Coordinate position, Entity placedEntity)
 	{
 

@@ -19,7 +19,7 @@ public class RamMove  implements Move {
     @Override
     public String transcribe()
     {
-        return "Ramme Ziel auf %s".formatted(target.transcribe());
+        return "Rammen gegen Ziel auf %s".formatted(target.transcribe());
     }
 
     public Coordinate getTarget() {
