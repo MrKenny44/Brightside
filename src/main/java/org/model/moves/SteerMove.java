@@ -2,6 +2,7 @@ package org.model.moves;
 
 import org.model.board.Board;
 import org.model.board.Coordinate;
+import org.model.board.MoveResult;
 
 public class SteerMove implements Move {
 
@@ -14,6 +15,12 @@ public class SteerMove implements Move {
     @Override
     public Board playOn(Board board, int playerID) {
         return board.steerShip(playerID, target);
+    }
+
+    @Override
+    public MoveResult canPlayOn(Board board, int playerID)
+    {
+        return board.canSteerShip(playerID, target);
     }
 
     @Override

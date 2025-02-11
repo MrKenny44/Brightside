@@ -144,4 +144,20 @@ public class TranscriptionTest
 				&& transcriptString.contains("Bewegen")
 				&& transcriptString.contains("Breitseite"));
 	}
+
+
+	@Test void
+	invalid_moves_are_not_transcribed()
+	{
+		TranscribingBoard board = new TranscribingBoard(new Board(5,10));
+		LiveTranscript liveTranscript = board.getTranscript();
+		MoveResolver decoratedBoard = (MoveResolver) board;
+
+		decoratedBoard.placeEntity(new Coordinate(4,4), new Ship(0))
+				.placeEntity(new Coordinate(4,5), new Ship(1))
+				.makeMove(new ForwardMove(1), 0);
+
+		assertTrue(liveTranscript.isEmpty());
+	}
+
 }

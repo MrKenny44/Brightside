@@ -2,6 +2,7 @@ package org.model.moves;
 
 import org.model.board.Board;
 import org.model.board.Direction;
+import org.model.board.MoveResult;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -22,6 +23,12 @@ public class ForwardMove  implements Move {
     public Board playOn(Board board, int playerID)
     {
         return board.moveShip(playerID, directions);
+    }
+
+    @Override
+    public MoveResult canPlayOn(Board board, int playerID)
+    {
+        return board.canMoveShip(playerID, directions);
     }
 
     @Override

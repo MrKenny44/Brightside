@@ -7,5 +7,7 @@ public interface MoveResolver
 {
     public MoveResolver makeMove(Move move, int playerID);
 
+    public MoveResult canMakeMove(Move move, int playerID);
+
     MoveResolver placeEntity(Coordinate position, Entity placedEntity);
 }

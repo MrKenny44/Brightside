@@ -16,6 +16,11 @@ public class LiveTranscript
 		return this;
 	}
 
+	boolean isEmpty()
+	{
+		return transcript.isEmpty();
+	}
+
 	@Override
 	public String toString()
 	{

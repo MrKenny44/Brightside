@@ -2,6 +2,7 @@ package org.model.moves;
 
 import org.model.board.Board;
 import org.model.board.Coordinate;
+import org.model.board.MoveResult;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -21,10 +22,18 @@ public class HookMove  implements Move {
     }
 
     @Override
+    public MoveResult canPlayOn(Board board, int playerID)
+    {
+        return board.canHook(playerID, target);
+    }
+
+    @Override
     public String transcribe()
     {
         return "Haken werfen auf %s".formatted(target.transcribe());
     }
+
+
 
     public Coordinate getTarget() {
         return target;
