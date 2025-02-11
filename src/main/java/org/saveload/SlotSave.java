@@ -61,7 +61,7 @@ public class SlotSave implements Persistence {
         {
             System.err.println("Match is not running. Cant save finished match.");
             return false;
-        }
+        }/*
         try
         {
             File file = new File(SAVE_FOLDER, slot);
@@ -70,6 +70,24 @@ public class SlotSave implements Persistence {
                 writer.write(loadAutoSaveJson());
             }
             return true;
+        } catch (IOException e)
+        {
+            throw new RuntimeException(e);
+        }*/
+        String matchJson = serialize(match);
+        try
+        {
+            File directory = new File(SlotSave.SAVE_FOLDER);
+            if (!directory.exists() && !directory.mkdirs())
+            {
+                throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER);
+            }
+            File file = new File(SlotSave.SAVE_FOLDER, slot);
+            try (FileWriter writer = new FileWriter(file))
+            {
+                writer.write(loadAutoSaveJson());
+                return true;
+            }
         } catch (IOException e)
         {
             throw new RuntimeException(e);

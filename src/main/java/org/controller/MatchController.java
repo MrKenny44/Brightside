@@ -1,5 +1,6 @@
 package org.controller;
 
+import org.memento.IMemento;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
@@ -7,13 +8,23 @@ import org.model.matchConfig.Match;
 import org.model.matchConfig.Player;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
+import org.saveload.Memento;
 import org.saveload.Persistence;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
+/**
+ * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne Informationen an die grafische Oberfläche.</p>
+ *
+ * <p>Diese Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Aufbewahrer des {@link IMemento} Interfaces. Der Aufbewahrer
+ * hat die Aufgabe das aktuelle Memento Objekt zu halten. Dabei ist wichtig dass hier lediglich das Interface gehalten wird. Somit ist ausgeschlossen, dass
+ * diese Klasse den internen Speicherstand des Mementos manipulieren kann. Zudem bedient sich der Aufbewahrer an die Methoden des {@link org.memento.Originator},
+ * die hier durch das {@link Match} implementiert sind, um das Sichern und Wiederherstellen des internen Match Zustandes zu steuern.</p>
+ */
 public class MatchController {
 
     private Match match;
@@ -22,20 +33,34 @@ public class MatchController {
     int targetIndex = 0;
     List<Coordinate> possibleTargets;
     int requiredFields;
+    IMemento memento;
+
 
     public MatchController(Match match)
     {
         this.match = match;
+        memento = match.stateInMemento();
     }
 
-    public Board executeMove()
+
+    public void executeMove()
     {
         Card locked = lockedCard;
         Coordinate[] t = targets;
         resetGUIParameters();
         MoveFactory moveFactory = new MoveFactory();
         match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().playCard(locked);
-        return match.executeMove(moveFactory.makeMove(locked, t));
+        int numberPlayersBefore = match.getActivePlayers().size();
+        match.executeMove(moveFactory.makeMove(locked, t));
+        if(wasWinningMove(numberPlayersBefore))
+        {
+            memento = match.stateInMemento();
+        }
+    }
+
+    private boolean wasWinningMove(int numberPlayersBefore)
+    {
+        return match.getActivePlayers().size() != numberPlayersBefore;
     }
 
     public void chooseCard(Card chosenCard)
@@ -155,8 +180,17 @@ public class MatchController {
     {
         match.endTurn();
         resetGUIParameters();
+        memento = match.stateInMemento();
     }
 
+    public boolean resetTurn()
+    {
+        match.stateFromMemento(memento);
+        resetGUIParameters();
+        return true;
+    }
+
+    /*
     public boolean resetTurn()
     {
         Match restored = match.getMemento().restoreState();
@@ -170,16 +204,23 @@ public class MatchController {
             return true;
         }
     }
+    */
 
     public boolean saveMatch(Persistence repo, String matchIdentification)
     {
         return repo.save(matchIdentification, match);
     }
 
-    public Match loadMatch(Persistence repo, String matchIdentification)
+
+    public boolean loadMatch(Persistence repo, String matchIdentification)
     {
-        match = repo.load(matchIdentification);
-        return match;
+        try
+        {
+            match = repo.load(matchIdentification);
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     public HashMap<Coordinate, Entity> getBoard()
@@ -212,7 +253,7 @@ public class MatchController {
     }
 
     public boolean isGameOver() {
-        return match.getActivePlayers().size() == 1;
+        return !match.isRunning();
     }
 
     public List<Integer> getWinners() {

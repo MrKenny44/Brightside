@@ -22,7 +22,7 @@ public class Memento {
      * Speichert den Match Zustand in den Autosave slot.
      * @param match Match Zustand, der gesichert werden soll.
      */
-    public void saveState(Match match)
+    public void autoSave(Match match)
     {
         SlotSave slotSave = new SlotSave();
         String matchJson = slotSave.serialize(match);

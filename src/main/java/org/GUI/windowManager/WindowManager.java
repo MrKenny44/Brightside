@@ -127,7 +127,14 @@ public class WindowManager {
 
     public void loadGame(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
-        controller = menuController.loadMatch(slotSave, filename);
+        try
+        {
+            controller = menuController.loadMatch(slotSave, filename);
+        } catch (RuntimeException e)
+        {
+            JOptionPane.showMessageDialog(null, "Speicherstand ist beschädigt.");
+            return;
+        }
 
         int progress = controller.getMatch().getBoard().maxProgress();
         int lane = controller.getMatch().getBoard().maxLane();
@@ -140,8 +147,14 @@ public class WindowManager {
 
     public void loadGameFile(String filepath){
         FileSave fileSave = new FileSave();
-        controller = menuController.loadMatch(fileSave, filepath);
-
+        try
+        {
+            controller = menuController.loadMatch(fileSave, filepath);
+        } catch (RuntimeException e)
+        {
+            JOptionPane.showMessageDialog(null, "Speicherstand ist beschädigt.");
+            return;
+        }
         int progress = controller.getMatch().getBoard().maxProgress();
         int lane = controller.getMatch().getBoard().maxLane();
 

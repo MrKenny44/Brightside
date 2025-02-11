@@ -3,6 +3,8 @@ package org.saveload;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import org.memento.IMemento;
+import org.memento.Originator;
 import org.model.matchConfig.Match;
 import org.model.board.RockSpawner;
 import org.model.cards.Card;
