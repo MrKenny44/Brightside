@@ -7,7 +7,8 @@ import org.model.board.Board;
  *
  * <p>Teil des <strong>Command Entwurfsmusters</strong>: Produkte sind Commands an das {@link Board}</p>
  */
-public interface Move {
+public interface Move
+{
 
     /**
      * Ruft eine passende Routine auf dem {@link Board} auf, die den übergebenen Command (Spielzug) bedient.
@@ -17,4 +18,5 @@ public interface Move {
      */
     Board playOn(Board board, int playerID);
 
+    String transcribe();
 }

@@ -4,6 +4,9 @@ import org.model.board.Board;
 import org.model.board.Direction;
 
 import java.util.Arrays;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class ForwardMove  implements Move {
 
@@ -16,8 +19,17 @@ public class ForwardMove  implements Move {
     }
 
     @Override
-    public Board playOn(Board board, int playerID) {
+    public Board playOn(Board board, int playerID)
+    {
         return board.moveShip(playerID, directions);
+    }
+
+    @Override
+    public String transcribe()
+    {
+        return Arrays.stream(directions)
+                .map(Direction::transcribe)
+                .collect(Collectors.joining(",","Bewegung nach [","]"));
     }
 
     public Direction[] getDirections() {

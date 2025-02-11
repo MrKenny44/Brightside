@@ -16,6 +16,12 @@ public class RamMove  implements Move {
         return board.ram(playerID, target);
     }
 
+    @Override
+    public String transcribe()
+    {
+        return "Ramme Ziel auf %s".formatted(target.transcribe());
+    }
+
     public Coordinate getTarget() {
         return target;
     }

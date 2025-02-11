@@ -11,4 +11,9 @@ public record Coordinate (int lane, int progress)
     {
         return Math.abs(this.lane() - other.lane()) <= 1 && Math.abs(this.progress() - other.progress()) <= 1;
     }
+
+	public String transcribe()
+	{
+		return "[%d %d]".formatted(lane, progress);
+	}
 }

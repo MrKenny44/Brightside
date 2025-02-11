@@ -3,6 +3,10 @@ package org.model.moves;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
 public class HookMove  implements Move {
 
     Coordinate target;
@@ -16,7 +20,14 @@ public class HookMove  implements Move {
         return board.hook(playerID, target);
     }
 
+    @Override
+    public String transcribe()
+    {
+        return "Haken werfen auf %s".formatted(target.transcribe());
+    }
+
     public Coordinate getTarget() {
         return target;
     }
+
 }

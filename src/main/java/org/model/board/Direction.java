@@ -60,4 +60,20 @@ public enum Direction
 		});
 	}
 
+	public String transcribe()
+	{
+		return
+				switch(this)
+				{
+					case FORWARD -> "vorne";
+					case FORWARD_RIGHT -> "vorne rechts";
+					case RIGHT -> "rechts";
+					case BACKWARD_RIGHT -> "hinten rechts";
+					case BACKWARD -> "hinten";
+					case BACKWARD_LEFT -> "hinten links";
+					case LEFT -> "links";
+					case FORWARD_LEFT -> "vorne links";
+				};
+	}
+
 }

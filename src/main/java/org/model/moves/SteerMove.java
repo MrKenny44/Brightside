@@ -16,6 +16,12 @@ public class SteerMove implements Move {
         return board.steerShip(playerID, target);
     }
 
+    @Override
+    public String transcribe()
+    {
+        return "Steuern nach %s".formatted(target.transcribe());
+    }
+
     public Coordinate getTarget() {
         return target;
     }
