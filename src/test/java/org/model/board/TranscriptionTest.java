@@ -1,6 +1,5 @@
 package org.model.board;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.model.entities.Ship;
 import org.model.moves.*;
@@ -125,5 +124,24 @@ public class TranscriptionTest
 		assertTrue(transcriptString.contains("Steuern")
 				&& transcriptString.contains("C5"));
 
+	}
+
+	@Test void
+	every_move_done_on_a_transcribing_board_is_transcribed()
+	{
+		TranscribingBoard board = new TranscribingBoard(new Board(5,10));
+		LiveTranscript liveTranscript = board.getTranscript();
+		MoveResolver decoratedBoard = (MoveResolver) board;
+
+		decoratedBoard.placeEntity(new Coordinate(3,3), new Ship(0))
+				.makeMove(new SteerMove(new Coordinate(4,4)), 0)
+				.makeMove(new ForwardMove(1), 0)
+				.makeMove(new BroadsideMove(Direction.LEFT), 0);
+
+		var transcriptString = liveTranscript.toString();
+
+		assertTrue(transcriptString.contains("Steuern")
+				&& transcriptString.contains("Bewegen")
+				&& transcriptString.contains("Breitseite"));
 	}
 }
