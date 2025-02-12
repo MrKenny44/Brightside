@@ -8,6 +8,7 @@ import org.model.matchConfig.Loadout;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 
 public class SouthPanel extends JPanel {
 
@@ -16,6 +17,7 @@ public class SouthPanel extends JPanel {
     private final Gallery gallery = Gallery.galleryInstance();
     private final JLabel drawPileNumber = new JLabel();
     private final JLabel discardPileNumber = new JLabel();
+    private final BufferedImage cardBack = Gallery.loadPicture("/cards/CardBack.png");
 
     private final MatchController controller;
 
@@ -25,8 +27,9 @@ public class SouthPanel extends JPanel {
         this.controller = controller;
         this.setLayout(new BorderLayout());
         this.setOpaque(false);
-
         this.cardsPanel = new CardsPanel(matchPanel);
+
+        setupPiles();
 
         JPanel right = new JPanel();
         right.setBackground(Color.WHITE);
@@ -41,9 +44,14 @@ public class SouthPanel extends JPanel {
         JPanel pile = pilePanel(text);
         JPanel innerPanel = new JPanel();
         innerPanel.setOpaque(false);
-        JPanel drawPile = new JPanel();
+        JPanel drawPile = new JPanel(){
+            @Override
+            public void paintComponent(Graphics g){
+                g.drawImage(cardBack,0, 0, null);
+            }
+        };
         drawPile.setPreferredSize(new Dimension(
-                gallery.scaleWidth(80),
+                gallery.scaleWidth(75),
                 gallery.scaleHeight(150)
         ));
 
@@ -57,6 +65,8 @@ public class SouthPanel extends JPanel {
         drawPile.add(label);
         innerPanel.add(drawPile);
         pile.add(innerPanel, BorderLayout.CENTER);
+
+
         return pile;
     }
 
@@ -78,6 +88,17 @@ public class SouthPanel extends JPanel {
         textPanel.add(textLabel);
         pile.add(textPanel, BorderLayout.NORTH);
         return pile;
+    }
+
+    private void setupPiles()
+    {
+        int border = gallery.scaleWidth(5);
+        drawPileNumber.setBorder(new EmptyBorder(border,border,border,border));
+        discardPileNumber.setBorder(new EmptyBorder(border,border,border,border));
+        drawPileNumber.setForeground(Color.WHITE);
+        discardPileNumber.setForeground(Color.WHITE);
+        drawPileNumber.setFont(gallery.getFont("manualFont"));
+        discardPileNumber.setFont(gallery.getFont("manualFont"));
     }
 
     private void updatePiles()
