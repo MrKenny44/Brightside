@@ -1,5 +1,6 @@
 package org.GUI.match.saveSlots;
 
+import org.GUI.Gallery;
 import org.GUI.match.MatchFrame;
 import org.GUI.windowManager.WindowManager;
 
@@ -7,6 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.image.BufferedImage;
 import java.io.File;
 
 
@@ -29,6 +31,8 @@ public class SaveSlotsDialog extends JDialog {
 
         fileChooser = new JFileChooser();
 
+        BufferedImage image = Gallery.loadPicture("/icons/Safe.png");
+        this.setIconImage(image);
         this.setTitle("Speicherstände");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setSize(300, 400);
