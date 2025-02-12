@@ -68,7 +68,7 @@ public class Match implements Originator
 		if(isRunning())
 		{
 			findPlayerInActives(currentPlayer).getLoadout().drawCards(2);
-			if(removeWinnerFromActivePlayers())
+			if(removeWinnerCurrentPlayer())
 			{
 				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
 			} else
@@ -80,11 +80,11 @@ public class Match implements Originator
 			{
 				endRound();
 			}
-			autoSaving.autoSave(this);
 			if(activePlayers.size() <= 1)
 			{
 				setRunning(false);
-			}
+			} else
+				autoSaving.autoSave(this);
 		}
 	}
 
@@ -120,7 +120,7 @@ public class Match implements Originator
 		}
 	}
 
-	private boolean removeWinnerFromActivePlayers()
+	private boolean removeWinnerCurrentPlayer()
 	{
 		if (board.winners().contains(currentPlayer))
 		{
