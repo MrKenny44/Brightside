@@ -8,14 +8,11 @@ import org.model.board.Coordinate;
 import org.model.matchConfig.Player;
 import org.model.cards.Card;
 import org.model.entities.Entity;
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
 import java.util.HashMap;
-import java.util.Objects;
 import java.util.List;
 
 public class MatchPanel extends JPanel
@@ -45,9 +42,6 @@ public class MatchPanel extends JPanel
         southPanel = new SouthPanel(this);
 
         this.setLayout(new BorderLayout());
-        background = new BufferedImage(1200, 800, BufferedImage.TYPE_INT_ARGB);
-        getTextures();
-
         scoreboard = new Scoreboard(controller);
         scoreboard.setPreferredSize(new Dimension(300,100));
 
@@ -82,16 +76,8 @@ public class MatchPanel extends JPanel
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        background = Gallery.loadPicture("/backgrounds/matchbackground.jpg");
         g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
-    }
-
-    private void getTextures() {
-       try {
-           background = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream("/backgrounds/matchbackground.jpg")));
-       } catch (IOException e) {
-           throw new RuntimeException(e);
-       }
-
     }
 
     public Player getCurrentPlayer(){
