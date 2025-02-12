@@ -8,7 +8,7 @@ import org.model.board.Coordinate;
 import org.model.board.MoveResolver;
 import org.model.moves.Move;
 import org.model.cards.*;
-import org.saveload.Memento;
+import org.saveload.AutoSaving;
 import org.saveload.SlotSave;
 
 import java.util.ArrayList;
@@ -31,8 +31,7 @@ public class Match implements Originator
 	private List<Card> cardSelection;
 	private int numberTurns = 0;
 	private int numberRounds = 1;
-	private Memento memento;
-	//private SlotSave autoSaver;
+	private final AutoSaving autoSaving;
 	private boolean running;
 
 
@@ -47,10 +46,8 @@ public class Match implements Originator
 		this.board = board;
 		this.currentPlayer = startingPlayer.getPlayerID();
 		this.running = true;
-		this.memento = new Memento();
-		memento.autoSave(this);
-		//SlotSave autoSaver = new SlotSave();
-		//autoSaver.save(SlotSave.SAVE_SLOT_AUTO, this);
+		this.autoSaving = new AutoSaving();
+		autoSaving.autoSave(this);
 
 	}
 
@@ -72,7 +69,7 @@ public class Match implements Originator
 		if(isRunning())
 		{
 			findPlayerInActives(currentPlayer).getLoadout().drawCards(2);
-			if(removeWinnerFromActivePlayers())
+			if(removeWinnerCurrentPlayer())
 			{
 				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
 			} else
@@ -84,13 +81,11 @@ public class Match implements Originator
 			{
 				endRound();
 			}
-			//SlotSave autoSaver = new SlotSave();
-			//autoSaver.save(SlotSave.SAVE_SLOT_AUTO, this);
-			memento.autoSave(this);
 			if(activePlayers.size() <= 1)
 			{
 				setRunning(false);
-			}
+			} else
+				autoSaving.autoSave(this);
 		}
 	}
 
@@ -126,7 +121,7 @@ public class Match implements Originator
 		}
 	}
 
-	private boolean removeWinnerFromActivePlayers()
+	private boolean removeWinnerCurrentPlayer()
 	{
 		if (board.winners().contains(currentPlayer))
 		{
@@ -226,12 +221,18 @@ public class Match implements Originator
 		return running;
 	}
 
+	public AutoSaving getAutoSaving()
+	{
+		return autoSaving;
+	}
+
 	/**
 	 * Erstellt ein neues Memento Objekt und speichert seinen aktuellen Match Zustand in diesem.
 	 * @return {@link MatchMemento} Objekt.
 	 */
 	@Override
-	public IMemento stateInMemento() {
+	public IMemento stateInMemento()
+	{
 		SlotSave slotSave = new SlotSave();
 		String matchJson = slotSave.serialize(this);
 		MatchMemento memento = new MatchMemento();
@@ -244,14 +245,15 @@ public class Match implements Originator
 	 * @param memento Früherer Match Zustand.
 	 */
 	@Override
-	public void stateFromMemento(IMemento memento) {
+	public void stateFromMemento(IMemento memento)
+	{
 		MatchMemento matchMemento = (MatchMemento) memento;
 		SlotSave slotSave = new SlotSave();
 		Match matchState = slotSave.deserialize(JsonParser.parseString(matchMemento.getState()));
 		this.setCurrentPlayer(matchState.getCurrentPlayer());
 		this.setBoard(matchState.getBoard());
-		this.setActivePlayers(new ArrayList<>(matchState.getActivePlayers()));
 		this.setPlayers(new ArrayList<>(matchState.getPlayers()));
+		this.setActivePlayers(new ArrayList<>(matchState.getActivePlayers()));
 		this.setCardSelection(new ArrayList<>(matchState.getCardSelection()));
 		this.setNumberTurns(matchState.getNumberTurns());
 		this.setNumberRounds(matchState.getNumberRounds());

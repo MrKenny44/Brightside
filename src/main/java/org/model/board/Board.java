@@ -58,6 +58,8 @@ public class Board implements MoveResolver
 		return maxProgress;
 	}
 
+	public RockSpawner rockSpawner() { return rockSpawner; }
+
 	public HashMap<Coordinate, Entity> boardLayout()
 	{
 		return this.boardLayout;

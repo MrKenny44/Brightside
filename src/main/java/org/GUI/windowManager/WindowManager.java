@@ -118,11 +118,31 @@ public class WindowManager {
 
     public void saveGame(String slotDigit){
         String filename = "saveSlot" + slotDigit + ".json";
-        controller.saveMatch(slotSave, filename);
+        if(!controller.saveMatch(slotSave, filename))
+        {
+            JOptionPane.showMessageDialog(null,
+                    "Abgeschlossene Spiele können nicht gespeichert werden.",
+                    "Fehler",
+                    JOptionPane.ERROR_MESSAGE);
+        } else
+            JOptionPane.showMessageDialog(null,
+                    "Speichern erfolgreich!",
+                    "Erfolg",
+                    JOptionPane.INFORMATION_MESSAGE);
     }
     public void saveGameFile(String filepath){
         FileSave fileSave = new FileSave();
-        controller.saveMatch(fileSave, filepath);
+        if(!controller.saveMatch(fileSave, filepath))
+        {
+            JOptionPane.showMessageDialog(null,
+                    "Abgeschlossene Spiele können nicht gespeichert werden.",
+                    "Fehler",
+                    JOptionPane.ERROR_MESSAGE);
+        } else
+            JOptionPane.showMessageDialog(null,
+                    "Speichern erfolgreich!",
+                    "Erfolg",
+                    JOptionPane.INFORMATION_MESSAGE);
     }
 
     public void loadGame(String slotDigit){
@@ -132,7 +152,10 @@ public class WindowManager {
             controller = menuController.loadMatch(slotSave, filename);
         } catch (RuntimeException e)
         {
-            JOptionPane.showMessageDialog(null, "Speicherstand ist beschädigt.");
+            JOptionPane.showMessageDialog(null,
+                    "Speicherstand ist beschädigt.",
+                    "Fehler",
+                    JOptionPane.ERROR_MESSAGE);
             return;
         }
 

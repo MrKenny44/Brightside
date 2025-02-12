@@ -87,7 +87,10 @@ public class FileSave  implements Persistence{
             {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
-                //match.getMemento().saveState(match);
+                MatchValidator matchValidator = new MatchValidator();
+                if(!matchValidator.validate(match)){
+                    throw new RuntimeException("Savefile might be corrupted");
+                }
             }
         } catch (IOException e)
         {

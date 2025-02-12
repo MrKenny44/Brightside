@@ -11,18 +11,20 @@ import java.nio.file.Files;
 public class SaveFileValidator {
 
     public boolean validate(File saveData) {
-        if (!isValidFile(saveData) || isEmpty(saveData)) {
+        if (!isValidFile(saveData) || isEmpty(saveData))
+        {
             return false;
         }
 
-
         JsonObject jsonObj = parseJsonFile(saveData);
-        if (jsonObj == null) {
+        if (jsonObj == null)
+        {
             System.out.println("File is not valid JSON format");
             return false;
         }
 
-        if (!isValidMatch(jsonObj)) {
+        if (!isValidMatch(jsonObj))
+        {
             System.out.println("Invalid match data");
             return false;
         }
@@ -42,33 +44,40 @@ public class SaveFileValidator {
     {
         if(file.length() == 0)
         {
-            System.out.println("File content is empty");
+            System.out.println("File content is empty1");
             return true;
         }
-        try {
+        try
+        {
             String content = new String(Files.readAllBytes(file.toPath())).trim(); // Inhalt lesen und Leerzeichen entfernen
-            if (content.equals("\"\"") || content.equals("{}") || content.equals("[]")) {
-                System.out.println("File content is empty");
+            if (content.equals("\"\"") || content.equals("{}") || content.equals("[]"))
+            {
+                System.out.println("File content is empty2");
                 return true;
             }
-        } catch (IOException e) {
+        } catch (IOException e)
+        {
             throw new RuntimeException(e);
         }
         return false;
     }
 
     private JsonObject parseJsonFile(File file) {
-        try (JsonReader reader = new JsonReader(new FileReader(file))) {
+        try (JsonReader reader = new JsonReader(new FileReader(file)))
+        {
             JsonElement element = JsonParser.parseReader(reader);
             return element.isJsonObject() ? element.getAsJsonObject() : null;
-        } catch (IOException | JsonSyntaxException e) {
+        } catch (IOException | JsonSyntaxException e)
+        {
             return null;
         }
     }
 
-    private boolean isValidMatch(JsonObject jsonObj) {
+    private boolean isValidMatch(JsonObject jsonObj)
+    {
         JsonElement hash = jsonObj.remove("hash");
-        if (hash == null || !hash.isJsonPrimitive()) {
+        if (hash == null || !hash.isJsonPrimitive())
+        {
             return false;
         }
 
@@ -78,4 +87,9 @@ public class SaveFileValidator {
         SHA256 sha256 = new SHA256();
         return sha256.verifyHash(fileJson, hash.getAsString());
     }
+
+
+
+
+
 }

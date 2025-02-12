@@ -1,21 +1,17 @@
 package org.controller;
 
 import org.memento.IMemento;
-import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.matchConfig.Match;
 import org.model.matchConfig.Player;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
-import org.saveload.Memento;
 import org.saveload.Persistence;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne Informationen an die grafische Oberfläche.</p>
@@ -183,28 +179,11 @@ public class MatchController {
         memento = match.stateInMemento();
     }
 
-    public boolean resetTurn()
+    public void resetTurn()
     {
         match.stateFromMemento(memento);
         resetGUIParameters();
-        return true;
     }
-
-    /*
-    public boolean resetTurn()
-    {
-        Match restored = match.getMemento().restoreState();
-        if (restored == null)
-        {
-            return false;
-        } else
-        {
-            this.match = restored;
-            resetGUIParameters();
-            return true;
-        }
-    }
-    */
 
     public boolean saveMatch(Persistence repo, String matchIdentification)
     {
@@ -234,11 +213,6 @@ public class MatchController {
     }
 
     public List<Card> getCurrentHand(){ return match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand(); }
-
-    public Dimension getBoardDimension()
-    {
-        return new Dimension(match.getBoard().maxProgress(), match.getBoard().maxLane());
-    }
 
     public Match getMatch() {
         return match;
