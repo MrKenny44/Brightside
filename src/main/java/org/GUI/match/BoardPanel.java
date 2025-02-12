@@ -3,8 +3,6 @@ package org.GUI.match;
 import org.GUI.Gallery;
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
 
 public class BoardPanel extends JPanel {
     int currentWaveTile;
@@ -14,8 +12,8 @@ public class BoardPanel extends JPanel {
     private int currentLoop = 0;
     private final int boardWidth, boardHeight;
     private final MatchPanel matchPanel;
-
-    final int TILE_SIZE = 48;
+    private final Gallery gallery = Gallery.galleryInstance();
+    final int TILE_SIZE = gallery.scaleWidth(64);
 
 
     public BoardPanel(MatchPanel matchPanel, int boardWidth, int boardHeight) {
@@ -30,7 +28,7 @@ public class BoardPanel extends JPanel {
         this.setBounds(0, 0, boardWidth*TILE_SIZE, boardHeight*TILE_SIZE);
 
 
-        List<FieldPanel> fields = initFields();
+        initFields();
 
         currentWaveTile = 0;
         currentRockTile = 0;
@@ -47,16 +45,13 @@ public class BoardPanel extends JPanel {
         revalidate();
     }
 
-    private List<FieldPanel> initFields() {
-        List<FieldPanel> fields = new ArrayList<>();
+    private void initFields() {
         for(int lane = 1; lane <= boardHeight; lane++) {
             for(int progress = 1; progress <= boardWidth; progress++) {
                 FieldPanel field = new FieldPanel(matchPanel, lane,progress,this);
                 this.add(field);
-                fields.add(field);
             }
         }
-        return fields;
     }
 
     public void updateBoardAnimation(){

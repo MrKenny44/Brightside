@@ -42,7 +42,7 @@ public class MatchPanel extends JPanel
 
         this.setLayout(new BorderLayout());
         scoreboard = new Scoreboard(controller);
-        scoreboard.setPreferredSize(new Dimension(300,100));
+        scoreboard.setPreferredSize(new Dimension(gallery.scaleWidth(300),gallery.scaleHeight(100)));
 
         centerContainer = new JPanel();
         centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS)); // Vertikale Anordnung
@@ -67,7 +67,7 @@ public class MatchPanel extends JPanel
         this.add(scoreboard, BorderLayout.EAST);
         //this.add(west, BorderLayout.WEST);
 
-        tileChangeTimer = new Timer(500, (ActionEvent e) -> this.updateBoardAnimation());
+        tileChangeTimer = new Timer(500, (ActionEvent _) -> this.updateBoardAnimation());
         tileChangeTimer.start();
 
     }
@@ -75,7 +75,7 @@ public class MatchPanel extends JPanel
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(gallery.backgrounds.get(0), 0, 0, getWidth(), getHeight(), this);
+        g.drawImage(gallery.backgrounds.getFirst(), 0, 0, getWidth(), getHeight(), this);
     }
 
     public Player getCurrentPlayer(){
