@@ -71,12 +71,14 @@ public class Gallery {
 
     public int scaleWidth(int width){
         float temp = ((float) width / (float) defaultWindowWidth * (float) gd.getDisplayMode().getWidth());
-        return (int) (temp *transform.getScaleX());
+        double scaleX = 1 + (1 - transform.getScaleX());
+        return (int) (temp *scaleX);
     }
 
     public int scaleHeight(int height){
         float temp = ((float) height / (float) defaultWindowHeight * (float) gd.getDisplayMode().getHeight());
-        return (int) (temp * transform.getScaleY());
+        double scaleY = 1 +(1 - transform.getScaleY());
+        return (int) (temp * scaleY);
     }
 
     private Gallery(){
@@ -137,6 +139,7 @@ public class Gallery {
 
     private int calcFontSizes(int defaultSize){
         float temp =  ((float)defaultSize / (float)defaultWindowHeight * (float)gd.getDisplayMode().getHeight());
-        return (int) (temp* transform.getScaleX());
+        double scaleX = 1 + (1 - transform.getScaleX());
+        return (int) (temp* scaleX);
     }
 }

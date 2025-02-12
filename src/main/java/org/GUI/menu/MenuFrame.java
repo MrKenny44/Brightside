@@ -35,8 +35,8 @@ public class MenuFrame extends JFrame
         menuPanel.setLayout(new BorderLayout());
         JPanel inputPanel = new JPanel(new GridLayout(4,1));
 
-        inputPanel.setPreferredSize(new Dimension(400,400));
-        inputPanel.setMaximumSize(new Dimension(500,400));
+        inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(400),gallery.scaleHeight(400)));
+        inputPanel.setMaximumSize(new Dimension(gallery.scaleWidth(500),gallery.scaleHeight(400)));
 
         JLabel playerCountLabel = new JLabel("Spieleranzahl:", JLabel.CENTER);
         playerCountLabel.setFont(font);
@@ -64,7 +64,7 @@ public class MenuFrame extends JFrame
         inputPanel.add(mapRadioPanel);
         inputPanel.setOpaque(false);
         inputPanel.setBackground(new Color(200,200,200,100));
-        inputPanel.setPreferredSize(new Dimension(600, 900));
+        inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(900)));
 
 
         buttonPanel.add(start);
@@ -120,7 +120,7 @@ public class MenuFrame extends JFrame
         
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.CENTER;
-        gbc.insets = new Insets(0,50,0,50);
+        gbc.insets = new Insets(0,gallery.scaleWidth(50),0,gallery.scaleWidth(50));
 
         playerRadioPanel.add(twoPlayer,gbc);
         playerRadioPanel.add(threePlayer,gbc);
@@ -164,7 +164,7 @@ public class MenuFrame extends JFrame
         
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.CENTER;
-        gbc.insets = new Insets(0,50,0,50);
+        gbc.insets = new Insets(0,gallery.scaleWidth(50),0,gallery.scaleWidth(50));
 
         mapRadioPanel.add(small,gbc);
         mapRadioPanel.add(middle,gbc);
