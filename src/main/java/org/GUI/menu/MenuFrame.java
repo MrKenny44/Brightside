@@ -7,14 +7,16 @@ import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 public class MenuFrame extends JFrame
 {
-    Integer playerAmount = 2;
-    Integer maxLane = 5;
-    Integer maxProgress = 8;
+    private static final Gallery gallery = Gallery.galleryInstance();
 
-    WindowManager windowManager;
-    Gallery gallery = Gallery.galleryInstance();
-    Font font = gallery.getFont("menuFont");
-    JPanel buttonPanel = new JPanel(new FlowLayout());
+    private final Font font = gallery.getFont("menuFont");
+    private final JPanel buttonPanel = new JPanel(new FlowLayout());
+    private final WindowManager windowManager;
+
+    private Integer playerAmount = 2;
+    private Integer maxLane = 5;
+    private Integer maxProgress = 8;
+    private JButton newGame = null;
 
     public MenuFrame(WindowManager windowManager)
     {
@@ -32,9 +34,6 @@ public class MenuFrame extends JFrame
         };
         menuPanel.setLayout(new BorderLayout());
         JPanel inputPanel = new JPanel(new GridLayout(4,1));
-
-        inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(400),gallery.scaleHeight(400)));
-        inputPanel.setMaximumSize(new Dimension(gallery.scaleWidth(500),gallery.scaleHeight(400)));
 
         JLabel playerCountLabel = new JLabel("Spieleranzahl:", JLabel.CENTER);
         playerCountLabel.setFont(font);
@@ -62,7 +61,7 @@ public class MenuFrame extends JFrame
         inputPanel.add(mapRadioPanel);
         inputPanel.setOpaque(false);
         inputPanel.setBackground(new Color(200,200,200,100));
-        inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(900)));
+        inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(800), gallery.scaleHeight(900)));
 
 
         buttonPanel.add(start);
@@ -215,10 +214,11 @@ public class MenuFrame extends JFrame
                 button.setEnabled(true);
             }
         }
-        JButton newGame = configureButton("Neues Spiel");
-        newGame.addActionListener(e -> startNewGame());
-
-        buttonPanel.add(newGame, BorderLayout.AFTER_LAST_LINE);
+        if(newGame == null){
+            newGame = configureButton("Neues Spiel");
+            newGame.addActionListener(e -> startNewGame());
+            buttonPanel.add(newGame, BorderLayout.AFTER_LAST_LINE);
+        }
     }
 
     private JButton configureButton(String text){
