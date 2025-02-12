@@ -31,6 +31,7 @@ public class Manual extends JDialog
 
     public Manual(WindowManager windowManager){
         this.windowManager = windowManager;
+        this.setAlwaysOnTop(true);
 
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
