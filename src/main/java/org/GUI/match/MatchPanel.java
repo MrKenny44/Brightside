@@ -38,7 +38,7 @@ public class MatchPanel extends JPanel
 
         navPanel = new NavigationPanel(this);
         boardPanel = new BoardPanel(this, boardWidth, boardHeight);
-        southPanel = new SouthPanel(this);
+        southPanel = new SouthPanel(this, controller);
 
         this.setLayout(new BorderLayout());
         scoreboard = new Scoreboard(controller);
