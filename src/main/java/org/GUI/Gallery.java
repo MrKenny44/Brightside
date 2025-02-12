@@ -130,6 +130,7 @@ public class Gallery {
         return cards;
     }
 
+    @SuppressWarnings("SameParameterValue")
     private BufferedImage loadFile(String path){
         TileSheet ts = TileSheet.getTiles(path);
         return ts.getTile(0,0);

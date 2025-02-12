@@ -18,7 +18,7 @@ public class NavigationPanel extends JPanel
         this.setOpaque(false);
         JButton back = createButton("Zurück ins Hauptmenü", new Color(255, 255, 255), new Color(255, 255, 255));
         back.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Conf.png")));
-        back.addActionListener(e -> {
+        back.addActionListener(_ -> {
             System.out.println("zurück ins Menu");
             matchPanel.windowManager.lockMenue();
             matchPanel.windowManager.showMenue();
@@ -26,7 +26,7 @@ public class NavigationPanel extends JPanel
 
         JButton save = createButton("Spiel speichern", new Color(255, 255, 255), new Color(255, 255, 255));
         save.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Safe.png")));
-        save.addActionListener(e -> {
+        save.addActionListener(_ -> {
                 System.out.println("Spiel speichern");
                 // GOTO Speichern View
                 matchPanel.windowManager.showSaveSlots();
@@ -34,20 +34,20 @@ public class NavigationPanel extends JPanel
 
         JButton rules = createButton("Spielregeln", new Color(255, 255, 255), new Color(255, 255, 255));
         rules.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Manual.png")));
-        rules.addActionListener(e -> {
+        rules.addActionListener(_ -> {
                 System.out.println("Spielregeln");
                 matchPanel.windowManager.showManuel();
         });
         JButton reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255), new Color(255, 255, 255));
         reverse.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Back.png")));
-        reverse.addActionListener(e -> {
+        reverse.addActionListener(_ -> {
                 System.out.println("Zug zurücksetzen");
                 matchPanel.resetTurn();
                 // DO MEMENTO
         });
         JButton endTurn = createButton("Zug beenden", new Color(255, 255, 255), new Color(255, 255, 255));
         endTurn.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Next.png")));
-        endTurn.addActionListener(e -> {
+        endTurn.addActionListener(_ -> {
                 System.out.println("Zug beenden");
                 matchPanel.endTurn();
                 // END TURN

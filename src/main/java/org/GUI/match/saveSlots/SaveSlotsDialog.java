@@ -1,7 +1,6 @@
 package org.GUI.match.saveSlots;
 
 import org.GUI.Gallery;
-import org.GUI.match.MatchFrame;
 import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
@@ -99,7 +98,10 @@ public class SaveSlotsDialog extends JDialog {
         if (panel instanceof JPanel){
             JButton saveButton = (JButton) panel.getComponent(0);
             String digit = determineSaveSlotDigit(saveButton);
-            windowManager.deleteGameFile(digit);
+            if(!windowManager.deleteGameFile(digit))
+            {
+                System.err.println("File konnte nicht gelöscht werden");
+            }
         }
         windowManager.closeSaveSlotsDialog();
     }
@@ -108,7 +110,7 @@ public class SaveSlotsDialog extends JDialog {
         return ("" + button.getText().charAt(5));
     }
 
-    private void fileChooserFunction(Object src){
+    private void fileChooserFunction(Object ignoredSrc){
         int returnVal = fileChooser.showSaveDialog(null);
         if(returnVal == JFileChooser.APPROVE_OPTION) {
             windowManager.saveGameFile(fileChooser.getSelectedFile().getAbsolutePath());

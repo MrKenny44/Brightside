@@ -68,9 +68,7 @@ public class Manual extends JDialog
         vertical.setUnitIncrement(30);
         this.add(jspPane);
 
-        SwingUtilities.invokeLater(() -> {
-            vertical.setValue(vertical.getMinimum());
-        });
+        SwingUtilities.invokeLater(() -> vertical.setValue(vertical.getMinimum()));
     }
 
     private ManualElement deserialize(JsonElement jsonElement) {

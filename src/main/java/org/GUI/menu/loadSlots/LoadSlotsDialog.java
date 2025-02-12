@@ -65,7 +65,7 @@ public class LoadSlotsDialog extends JDialog {
 
         JButton loadAutoSave = new JButton("Auto Laden");
         loadAutoSave.setAlignmentX(Component.CENTER_ALIGNMENT);
-        loadAutoSave.addActionListener(e -> autoLoad());
+        loadAutoSave.addActionListener(_ -> autoLoad());
         slotsPanel.add(loadAutoSave);
 
         JButton fileChooserButton = new JButton("Speicherstand auswählen");
@@ -106,7 +106,7 @@ public class LoadSlotsDialog extends JDialog {
         return ("" + button.getText().charAt(5));
     }
 
-    private void fileChooserFunction(Object src) {
+    private void fileChooserFunction(Object ignoredSrc) {
         int returnVal = fileChooser.showOpenDialog(null);
         //fileChooser.setFileFilter(new FileNameExtensionFilter("JSON-Dateien (*.json)", "json"));
         fileChooser.setFileFilter(new FileFilter() {

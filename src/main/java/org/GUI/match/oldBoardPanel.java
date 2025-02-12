@@ -27,8 +27,6 @@ public class oldBoardPanel extends JPanel implements MouseListener
 
     public oldBoardPanel(int width, int height, int windowWidth, int windowHeight)
     {
-        //this.setPreferredSize(new Dimension(1200, getHeight()));
-        //this.setBackground(new Color(38, 52, 59));
         this.setOpaque(false);
         this.widthInFields = width;
         this.heightInFields = height;
@@ -49,7 +47,7 @@ public class oldBoardPanel extends JPanel implements MouseListener
         getTextures();
 
         currentTile = 0;
-        tileChangeTimer = new Timer(200, (ActionEvent e) -> updateTile());
+        tileChangeTimer = new Timer(200, (ActionEvent _) -> updateTile());
         tileChangeTimer.start();
     }
 
@@ -66,7 +64,7 @@ public class oldBoardPanel extends JPanel implements MouseListener
             standardMarker = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream("/marker/standardmarker.png")));
         } catch (IOException e)
         {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
 
         for (int i = 0; i < waves.length; i++)
@@ -77,7 +75,7 @@ public class oldBoardPanel extends JPanel implements MouseListener
             }
             catch(IOException e)
             {
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         }
     }

@@ -3,8 +3,6 @@ import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.LineBorder;
-import javax.swing.border.MatteBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
@@ -63,13 +61,13 @@ public class MenuFrame extends JFrame
         inputPanel.add(mapSizePanel);
 
         JButton start =  configureButton("Start");
-        start.addActionListener(e -> startGame());
+        start.addActionListener(_ -> startGame());
 
         JButton load = configureButton("Laden");
-        load.addActionListener(e -> loadGame());
+        load.addActionListener(_ -> loadGame());
 
         JButton close = configureButton("Beenden");
-        close.addActionListener(e -> System.exit(0));
+        close.addActionListener(_ -> System.exit(0));
 
 
         inputPanel.setOpaque(false);
@@ -229,7 +227,7 @@ public class MenuFrame extends JFrame
         }
         if(newGame == null){
             newGame = configureButton("Neues Spiel");
-            newGame.addActionListener(e -> startNewGame());
+            newGame.addActionListener(_ -> startNewGame());
             buttonPanel.add(newGame, BorderLayout.AFTER_LAST_LINE);
         }
     }
