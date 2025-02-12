@@ -36,7 +36,7 @@ public class FieldPanel extends JPanel {
         this.progress = progress;
         this.boardPanel = board;
 
-        this.markerImage = matchPanel.gallery.markerAtlas.get(0);
+        this.markerImage = matchPanel.gallery.markerAtlas.getFirst();
 
         updateField();
         this.setPreferredSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
@@ -82,7 +82,7 @@ public class FieldPanel extends JPanel {
             this.setCursor(new Cursor(Cursor.HAND_CURSOR));
         }
         else{
-            markerImage = matchPanel.gallery.markerAtlas.get(0);
+            markerImage = matchPanel.gallery.markerAtlas.getFirst();
             this.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
         }
     }
@@ -99,7 +99,7 @@ public class FieldPanel extends JPanel {
             return matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
         }
         else if (entity instanceof Mine){
-            return matchPanel.gallery.mineAtlas.get(0);
+            return matchPanel.gallery.mineAtlas.getFirst();
         }
         return null;
     }
