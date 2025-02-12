@@ -128,6 +128,12 @@ public class Board implements MoveResolver
 		return move.playOn(this, playerID);
 	}
 
+	@Override
+	public MoveResult canMakeMove(Move move, int playerID)
+	{
+		return move.canPlayOn(this, playerID);
+	}
+
 	private MoveResult canMoveShip(int playerID, Direction direction)
 	{
 		Coordinate currentPosition = findShip(playerID).e1();
@@ -424,6 +430,7 @@ public class Board implements MoveResolver
 		return shipAt(target).isEmpty()&& positionIsInBounds(target);
 	}
 
+	@Override
 	public Board placeEntity(Coordinate position, Entity placedEntity)
 	{
 

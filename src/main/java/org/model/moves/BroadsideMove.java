@@ -2,6 +2,8 @@ package org.model.moves;
 
 import org.model.board.Board;
 import org.model.board.Direction;
+import org.model.board.MoveResolver;
+import org.model.board.MoveResult;
 
 public class BroadsideMove implements Move {
 
@@ -12,9 +14,15 @@ public class BroadsideMove implements Move {
     }
 
     @Override
-    public Board playOn(Board board, int playerID)
+    public  Board playOn(Board board, int playerID)
     {
         return board.shoot(playerID, direction);
+    }
+
+    @Override
+    public MoveResult canPlayOn(Board board, int playerID)
+    {
+        return board.canShoot(playerID, direction);
     }
 
     @Override
@@ -22,7 +30,6 @@ public class BroadsideMove implements Move {
     {
         return "Breitseite nach %s".formatted(direction.transcribe());
     }
-
 
     public Direction getDirection() {
         return direction;
