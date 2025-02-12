@@ -18,6 +18,7 @@ public class LoadSlotsDialog extends JDialog {
 
     public LoadSlotsDialog(WindowManager windowManager){
         this.windowManager = windowManager;
+        this.setAlwaysOnTop(true);
 
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
