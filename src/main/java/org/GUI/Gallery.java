@@ -141,6 +141,7 @@ public class Gallery {
         fontMap.put("scoreboardFont",new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardFontSize)));
         fontMap.put("scoreboardHeaderFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardHeaderFontSize)));
         fontMap.put("manualFont",new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
+        fontMap.put("gameOverFont",new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
     }
 
     private int calcFontSizes(int defaultSize){

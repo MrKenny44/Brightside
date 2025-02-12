@@ -24,6 +24,7 @@ public class MatchPanel extends JPanel
     BoardPanel boardPanel;
     SouthPanel southPanel;
     Scoreboard scoreboard;
+    JPanel centerContainer;
 
     Timer tileChangeTimer;
 
@@ -43,7 +44,7 @@ public class MatchPanel extends JPanel
         scoreboard = new Scoreboard(controller);
         scoreboard.setPreferredSize(new Dimension(300,100));
 
-        JPanel centerContainer = new JPanel();
+        centerContainer = new JPanel();
         centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS)); // Vertikale Anordnung
         centerContainer.setOpaque(false);
 
@@ -122,5 +123,21 @@ public class MatchPanel extends JPanel
         boardPanel.updateBoard();
         southPanel.updateSouthPanel();
         scoreboard.update();
+
+        if(controller.getMatch().getActivePlayers().size() == 1){
+            gameOver();
+        }
+    }
+
+    public void gameOver(){
+        centerContainer.removeAll();
+        southPanel.removeAll();
+        centerContainer.setLayout(new BorderLayout());
+        JLabel winnerText = new JLabel("Game Over");
+        winnerText.setHorizontalAlignment(SwingConstants.CENTER);
+        winnerText.setVerticalAlignment(SwingConstants.CENTER);
+        winnerText.setFont(gallery.getFont("gameOverFont"));
+        winnerText.setForeground(Color.BLACK);
+        centerContainer.add(winnerText, BorderLayout.CENTER);
     }
 }

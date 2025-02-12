@@ -16,7 +16,7 @@ public class NavigationPanel extends JPanel
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
 
         this.setOpaque(false);
-        JButton back = createButton("Zurück ins Hauptmenü", new Color(255, 213, 213), new Color(255, 51, 51));
+        JButton back = createButton("Zurück ins Hauptmenü", new Color(255, 255, 255), new Color(255, 255, 255));
         back.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Conf.png")));
         back.addActionListener(e -> {
             System.out.println("zurück ins Menu");
@@ -25,6 +25,7 @@ public class NavigationPanel extends JPanel
         });
 
         JButton save = createButton("Spiel speichern", new Color(255, 255, 255), new Color(255, 255, 255));
+        save.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Safe.png")));
         save.addActionListener(e -> {
                 System.out.println("Spiel speichern");
                 // GOTO Speichern View
@@ -38,12 +39,14 @@ public class NavigationPanel extends JPanel
                 matchPanel.windowManager.showManuel();
         });
         JButton reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255), new Color(255, 255, 255));
+        reverse.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Back.png")));
         reverse.addActionListener(e -> {
                 System.out.println("Zug zurücksetzen");
                 matchPanel.resetTurn();
                 // DO MEMENTO
         });
         JButton endTurn = createButton("Zug beenden", new Color(255, 255, 255), new Color(255, 255, 255));
+        endTurn.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Next.png")));
         endTurn.addActionListener(e -> {
                 System.out.println("Zug beenden");
                 matchPanel.endTurn();
