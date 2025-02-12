@@ -36,7 +36,7 @@ public class Manual extends JDialog
                 windowManager.closeManualDialog();
             }
         });
-
+        this.setAlwaysOnTop(true);
         this.setSize(new Dimension(gallery.scaleWidth(1700), gallery.scaleHeight(700)));
         this.setTitle("Spieleanleitung");
         BufferedImage image = Gallery.loadPicture("/icons/Manual.png");
