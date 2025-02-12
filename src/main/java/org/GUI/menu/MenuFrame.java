@@ -2,6 +2,9 @@ package org.GUI.menu;
 import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.border.MatteBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
@@ -32,17 +35,32 @@ public class MenuFrame extends JFrame
                 g.drawImage(background, 0, 0,this.getWidth(), this.getHeight(), this);
             }
         };
+
         menuPanel.setLayout(new BorderLayout());
-        JPanel inputPanel = new JPanel(new GridLayout(4,1));
+        JPanel inputPanel = new JPanel(new GridLayout(2,1));
+        inputPanel.setBorder(new EmptyBorder(
+                gallery.scaleHeight(500),
+                gallery.scaleWidth(0),
+                gallery.scaleHeight(100),
+                gallery.scaleWidth(0)));
 
-        JLabel playerCountLabel = new JLabel("Spieleranzahl:", JLabel.CENTER);
-        playerCountLabel.setFont(font);
-        playerCountLabel.setForeground(Color.BLACK);
+        JPanel playerCountPanel = new JPanel();
+        playerCountPanel.setOpaque(false);
+        JLabel playerCountLabel = configureLabel("Spieleranzahl");
+        playerCountLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        JPanel playerRadioPanel = createPlayerRadioPanel();
+        playerCountPanel.add(playerCountLabel);
+        playerCountPanel.add(playerRadioPanel);
 
+        JPanel mapSizePanel = new JPanel();
+        mapSizePanel.setOpaque(false);
+        JLabel mapSizeLabel = configureLabel("Kartengröße");
+        JPanel mapRadioPanel =  createMapRadioPanel();
+        mapSizePanel.add(mapSizeLabel);
+        mapSizePanel.add(mapRadioPanel);
 
-        JLabel mapSizeLabel = new JLabel("Kartengröße:", JLabel.CENTER);
-        mapSizeLabel.setFont(font);
-        mapSizeLabel.setForeground(Color.BLACK);
+        inputPanel.add(playerCountPanel);
+        inputPanel.add(mapSizePanel);
 
         JButton start =  configureButton("Start");
         start.addActionListener(e -> startGame());
@@ -53,15 +71,10 @@ public class MenuFrame extends JFrame
         JButton close = configureButton("Beenden");
         close.addActionListener(e -> System.exit(0));
 
-        inputPanel.add(playerCountLabel);
-        JPanel playerRadioPanel = createPlayerRadioPanel();
-        inputPanel.add(playerRadioPanel);
-        inputPanel.add(mapSizeLabel);
-        JPanel mapRadioPanel =  createMapRadioPanel();
-        inputPanel.add(mapRadioPanel);
+
         inputPanel.setOpaque(false);
         inputPanel.setBackground(new Color(200,200,200,100));
-        inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(800), gallery.scaleHeight(900)));
+        inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(900)));
 
 
         buttonPanel.add(start);
@@ -117,7 +130,7 @@ public class MenuFrame extends JFrame
         
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.CENTER;
-        gbc.insets = new Insets(0,gallery.scaleWidth(50),0,gallery.scaleWidth(50));
+        gbc.insets = new Insets(0,gallery.scaleWidth(20),0,gallery.scaleWidth(20));
 
         playerRadioPanel.add(twoPlayer,gbc);
         playerRadioPanel.add(threePlayer,gbc);
@@ -161,7 +174,7 @@ public class MenuFrame extends JFrame
         
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.CENTER;
-        gbc.insets = new Insets(0,gallery.scaleWidth(50),0,gallery.scaleWidth(50));
+        gbc.insets = new Insets(0,gallery.scaleWidth(20),0,gallery.scaleWidth(20));
 
         mapRadioPanel.add(small,gbc);
         mapRadioPanel.add(middle,gbc);
@@ -230,6 +243,14 @@ public class MenuFrame extends JFrame
         b.setFont(font);
         b.setForeground(Color.BLACK);
         return b;
+    }
+
+    private JLabel configureLabel(String text)
+    {
+        JLabel label = new JLabel(text, JLabel.CENTER);
+        label.setFont(font);
+        label.setForeground(Color.BLACK);
+        return label;
     }
 
 }
