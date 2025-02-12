@@ -37,7 +37,7 @@ public class MatchPanel extends JPanel
         this.controller = controller;
         this.windowManager = windowManager;
 
-        gallery = new Gallery();
+        gallery = Gallery.galleryInstance();
 
 
         navPanel = new NavigationPanel(this);
@@ -48,7 +48,7 @@ public class MatchPanel extends JPanel
         background = new BufferedImage(1200, 800, BufferedImage.TYPE_INT_ARGB);
         getTextures();
 
-        scoreboard = new Scoreboard(controller, gallery);
+        scoreboard = new Scoreboard(controller);
         scoreboard.setPreferredSize(new Dimension(300,100));
 
         JPanel centerContainer = new JPanel();
@@ -140,5 +140,4 @@ public class MatchPanel extends JPanel
         southPanel.updateSouthPanel();
         scoreboard.update();
     }
-
 }

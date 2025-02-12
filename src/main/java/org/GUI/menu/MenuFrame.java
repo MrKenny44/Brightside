@@ -14,8 +14,8 @@ public class MenuFrame extends JFrame
     Integer maxProgress = 8;
 
     WindowManager windowManager;
-
-    Font font = Gallery.menuFont;
+    Gallery gallery = Gallery.galleryInstance();
+    Font font = gallery.getFont("menuFont");
     JPanel buttonPanel = new JPanel(new FlowLayout());
 
     public MenuFrame(WindowManager windowManager)
@@ -226,10 +226,14 @@ public class MenuFrame extends JFrame
     }
 
     private JButton configureButton(String text){
+        int defaultWidth = 400;
+        int defaultHeight = 100;
+
         JButton b = new JButton(text);
-        b.setPreferredSize(new Dimension(400,100));
+        b.setPreferredSize(new Dimension(gallery.scaleWidth(defaultWidth), gallery.scaleHeight(defaultHeight)));
         b.setFont(font);
         b.setForeground(Color.BLACK);
         return b;
     }
+
 }

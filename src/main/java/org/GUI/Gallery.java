@@ -12,6 +12,15 @@ import java.util.Map;
 
 public class Gallery {
 
+    private static Gallery INSTANCE;
+
+    private static final int defaultMenuFontSize = 50;
+    private static final int defaultScoreboardFontSize = 25;
+    private static final int defaultScoreboardHeaderFontSize = 25;
+
+    private static final int defaultWindowHeight = 1080;
+    private static final int defaultWindowWidth = 1920;
+
     public static final int wavesCount = 6;
     public static final int rockCount = 6;
     public static final int shipCount = 6;
@@ -34,9 +43,9 @@ public class Gallery {
     public Map<String, BufferedImage> cards;
     public BufferedImage shipHighlight;
 
-    public static final Font menuFont = new Font("Dialog", Font.BOLD, 50);
-    public static final Font scoreboardFont = new Font("Dialog", Font.BOLD, 25);
-    public static final Font scoreboardHeaderFont = new Font("Dialog", Font.BOLD, 30);
+    public GraphicsDevice gd;
+
+    private Map<String, Font> fontMap = new HashMap<>();
 
     public static BufferedImage loadPicture(File file)
     {
@@ -51,7 +60,20 @@ public class Gallery {
         return image;
     }
 
-    public Gallery(){
+    public Font getFont(String fontName)
+    {
+        return fontMap.get(fontName);
+    }
+
+    public int scaleWidth(int width){
+        return (int) ((float) width / (float) defaultWindowWidth * (float) gd.getDisplayMode().getWidth());
+    }
+
+    public int scaleHeight(int height){
+        return (int) ((float) height / (float) defaultWindowHeight * (float) gd.getDisplayMode().getHeight());
+    }
+
+    private Gallery(){
         waveAtlas = loadFiles(wavesPfad, wavesCount);
         rockAtlas = loadFiles(rockPfad, rockCount);
         shipAtlas = loadFiles(shipPfad, shipCount);
@@ -59,7 +81,18 @@ public class Gallery {
         mineAtlas = loadFiles(minePfad, mineCount);
         shipHighlight = loadFile(shipHighlightPfad);
         cards = loadCards();
+        this.gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        fillFontMap();
     }
+
+    public static Gallery galleryInstance(){
+        if(INSTANCE == null)
+        {
+            INSTANCE = new Gallery();
+        }
+        return INSTANCE;
+    }
+
 
     private Map<Integer, BufferedImage> loadFiles(String path, int count){
         TileSheet ts = TileSheet.getTiles(path);
@@ -91,4 +124,14 @@ public class Gallery {
         return ts.getTile(0,0);
     }
 
+    private void fillFontMap(){
+        fontMap.put("menuFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultMenuFontSize)));
+        fontMap.put("scoreboardFont",new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardFontSize)));
+        fontMap.put("scoreboardHeaderFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardHeaderFontSize)));
+    }
+
+    private int calcFontSizes(int defaultSize){
+        float temp =  ((float)defaultSize / (float)defaultWindowHeight * (float)gd.getDisplayMode().getHeight());
+        return (int) temp;
+    }
 }

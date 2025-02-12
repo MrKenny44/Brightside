@@ -2,8 +2,6 @@ package org.GUI.scoreboard;
 
 import org.GUI.Gallery;
 import org.controller.MatchController;
-
-import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
@@ -19,9 +17,9 @@ public class Scoreboard extends JPanel {
     String[] columnNames = {"Platz", "Spieler"};
     String[][] values;
 
-    public Scoreboard(MatchController controller, Gallery gallery) {
+    public Scoreboard(MatchController controller) {
         this.controller = controller;
-        this.gallery = gallery;
+        this.gallery = Gallery.galleryInstance();
         this.setLayout(new BorderLayout());
         update();
     }
@@ -70,8 +68,8 @@ public class Scoreboard extends JPanel {
         DefaultTableCellRenderer dtcr = new DefaultTableCellRenderer();
         dtcr.setHorizontalAlignment(JLabel.CENTER);
         scoreboard.getColumnModel().getColumn(0).setCellRenderer(dtcr);
-        scoreboard.setFont(Gallery.scoreboardFont);
-        scoreboard.getTableHeader().setFont(Gallery.scoreboardHeaderFont);
+        scoreboard.setFont(gallery.getFont("scoreboardFont"));
+        scoreboard.getTableHeader().setFont(gallery.getFont("scoreboardHeaderFont"));
 
         // Höhere Zeilen für Bilder
         this.scoreboard.setRowHeight(50);
