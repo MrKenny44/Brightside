@@ -8,7 +8,6 @@ import org.model.board.Board;
 import org.model.board.RandomRockSpawner;
 import org.model.board.RockSpawner;
 import org.model.cards.*;
-import org.saveload.SlotSave;
 
 /**
  * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den {@link MatchController} einzubetten.</p>
@@ -23,6 +22,9 @@ import org.saveload.SlotSave;
  */
 public class Setup
 {
+
+    public static final int minimumBoardLane = 5;
+    public static final int minimumBoardProgress = 8;
 
     public Player currentPlayer;
     public Board board = getDefaultBoard();
@@ -65,10 +67,20 @@ public class Setup
      */
     public Setup withBoard(int maxLane, int maxProgress)
     {
+        if(maxLane < minimumBoardLane)
+            maxLane = minimumBoardLane;
+        if(maxProgress < minimumBoardProgress)
+            maxProgress = minimumBoardProgress;
+
         this.board = new Board(maxLane, maxProgress);
         return this;
     }
 
+    /**
+     * Auswahl eine Rock Spawning Strategie
+     * @param rockSpawner Strategie fürs Spawnen von Rocks
+     * @return Setup Build Komponente
+     */
     public Setup withRockSpawner(RockSpawner rockSpawner)
     {
         this.rockSpawner = rockSpawner;
@@ -99,7 +111,7 @@ public class Setup
 
     /**
      * Erstellung eines MatchControllers, der das neu erstellte Match enthält, finaler Aufruf der Build-Verkettung.
-     * @return MatchController, der User Interaktionen auf dem Match weiterleitet.
+     * @return MatchController, Bindeglied zwischen GUI und Match
      */
     public MatchController build() {
         if(currentPlayer == null)
@@ -158,7 +170,7 @@ public class Setup
 
     private Board getDefaultBoard()
     {
-        return new Board(5,10);
+        return new Board(minimumBoardLane,minimumBoardProgress);
     }
 
 }

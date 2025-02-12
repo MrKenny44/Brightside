@@ -2,7 +2,7 @@ package org.model.matchConfig;
 
 public class Player {
 
-  private int playerID;
+  private final int playerID;
   private Loadout loadout;
 
 

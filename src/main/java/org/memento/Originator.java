@@ -2,7 +2,8 @@ package org.memento;
 
 /**
  * <p>Teil des <strong>Memento Entwurfsmusters</strong>: Originator stellt Methoden bereit, die der Urheber nutzt,
- * um seinen Zustand in ein Memento Objekt zu überführungen oder einen früheren Zustand aus einem Memento Objekt zu überschreiben.</p>
+ * um seinen Zustand in ein Memento Objekt zu überführen oder einen früheren Zustand aus einem Memento Objekt zu überschreiben.
+ * Siehe {@link org.model.matchConfig.Match}</p>
  */
 public interface Originator {
 

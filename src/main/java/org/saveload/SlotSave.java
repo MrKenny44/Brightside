@@ -115,6 +115,10 @@ public class SlotSave implements Persistence {
             {
                 JsonElement jsonElement = JsonParser.parseReader(reader);
                 match = deserialize(jsonElement);
+                MatchValidator matchValidator = new MatchValidator();
+                if(!matchValidator.validate(match)){
+                    throw new RuntimeException("Savefile might be corrupted");
+                }
             }
         } catch (IOException e)
         {

@@ -63,8 +63,6 @@ public class Loadout
         return this;
     }
 
-
-
     public List<Card> getDrawPile() {
         return drawPile;
     }
