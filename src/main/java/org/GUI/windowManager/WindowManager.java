@@ -100,6 +100,10 @@ public class WindowManager {
             manualDialog = new Manual(this);
             manualDialog.setVisible(true);
         }
+        else
+        {
+         manualDialog.setVisible(true);
+        }
     }
 
     public void showMatch(){
