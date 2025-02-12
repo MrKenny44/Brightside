@@ -1,7 +1,11 @@
 package org.model.board;
 
 import org.model.entities.Entity;
+import org.model.entities.Ship;
 import org.model.moves.Move;
+import org.util.T2;
+
+import java.util.List;
 
 public class TranscribingBoard implements MoveResolver
 {
@@ -42,6 +46,25 @@ public class TranscribingBoard implements MoveResolver
 	public MoveResolver placeEntity(Coordinate position, Entity placedEntity)
 	{
 		delegate.placeEntity(position, placedEntity);
+		return this;
+	}
+
+	@Override
+	public List<Integer> winners()
+	{
+		return delegate.winners();
+	}
+
+	@Override
+	public T2<Coordinate, Ship> findShip(int playerID)
+	{
+		return delegate.findShip(playerID);
+	}
+
+	@Override
+	public MoveResolver driftMines()
+	{
+		delegate.driftMines();
 		return this;
 	}
 

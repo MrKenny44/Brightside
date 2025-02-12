@@ -5,6 +5,7 @@ import org.memento.MatchMemento;
 import org.memento.Originator;
 import org.model.board.Board;
 import org.model.board.Coordinate;
+import org.model.board.MoveResolver;
 import org.model.moves.Move;
 import org.model.cards.*;
 import org.saveload.Memento;

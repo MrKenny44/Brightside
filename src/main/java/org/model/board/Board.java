@@ -107,6 +107,7 @@ public class Board implements MoveResolver
 		return this;
 	}
 
+	@Override
 	public List<Integer> winners()
 	{
 		return this.winners;
@@ -528,7 +529,7 @@ public class Board implements MoveResolver
 		return moveShip(playerID, movements);
 	}
 
-
+	@Override
 	public Board driftMines()
 	{
 		var minePositions = boardLayout.entrySet().stream()
@@ -568,6 +569,7 @@ public class Board implements MoveResolver
 		return this;
 	}
 
+	@Override
 	public T2<Coordinate, Ship> findShip(int playerID)
 	{
 		for(var entry : boardLayout.entrySet())

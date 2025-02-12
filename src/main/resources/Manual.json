@@ -3,7 +3,7 @@
   "Anleitungsinhalt" : [
     {
       "title": "Spielziel",
-      "text": "Jeder Spieler versucht, mit seinem Schiff die letzte Reihe des Spielfelds zu erreichen. Um ein Schiff über das Spielfeld zu bewegen, werden Karten eingesetzt.",
+      "text": "Jeder Spieler versucht, mit seinem Schiff die letzte Reihe des Spielfeldes zu erreichen. Um ein Schiff über das Spielfeld zu bewegen, werden Karten eingesetzt.",
       "picPath": []
     },
     {
@@ -19,22 +19,22 @@
 
     {
       "title": "Rammen",
-      "text": "Ein Schiff rammt ein angrenzendes Schiff. Beide Schiffe bewegen sich um ein Feld in entgegengesetzte Richtung.",
+      "text": "Ein Schiff rammt ein angrenzendes Schiff. Beide Schiffe bewegen sich um ein Feld in entgegengesetzte Richtungen.",
       "picPath": ["src/main/resources/manual_pictures/before_ram.png", "src/main/resources/manual_pictures/after_ram.png"]
     },
     {
       "title": "Breitseite rechts/links",
-      "text": "Ein Schiff feuert eine Kanone, je nach Karte nach rechts oder links. Das Schiff wird um ein Feld in linke bzw. rechte Richtung verschoben.\n Befindet sich ein anderes Schiff in der Schussbahn wird es getroffen und um zwei Felder zurückgeworfen.",
+      "text": "Ein Schiff feuert eine Kanone, je nach Karte nach rechts oder links. Der Rückstoß verschiebt das schießende Schiff in die entgegengesetzte Richtung. \n Befindet sich ein anderes Schiff in der Schussbahn wird es getroffen und um zwei Felder zurückgeworfen. Der Schuss überwindet Minen und Felsen.",
       "picPath": ["src/main/resources/manual_pictures/before_broad_side.png", "src/main/resources/manual_pictures/after_broad_side.png"]
     },
     {
       "title": "Minen legen",
-      "text": "In der Reihe vier Felder vor einen Schiff werden zwei Minen durch den Spieler platziert.",
+      "text": "Der Spieler darf vier Minen in der Reihe vier Felder vor seinem Schiff platzieren.",
       "picPath": ["src/main/resources/manual_pictures/before_mines.png", "src/main/resources/manual_pictures/after_mines.png"]
     },
     {
       "title": "Haken",
-      "text": "Ein Schiff wirft einen Haken auf ein anderes Schiff und zieht sich an ihm vorwärts. Das getroffene Schiff wird um ein Feld zurückgeworfen.\n Die Abbildung zeigt die beiden validen Ziele auf der rechten Seite des Schiffs. Schiffe auf der linken Seite können nach dem gleichen Muster erreicht werden. ",
+      "text": "Ein Schiff wirft einen Haken auf ein anderes Schiff und zieht sich an ihm zwei Felder vorwärts. Das getroffene Schiff wird um ein Feld zurückgeworfen.\n Die Abbildung zeigt, welche Felder als Ziel infrage kommen. ",
       "picPath": ["src/main/resources/manual_pictures/before_hook.png", "src/main/resources/manual_pictures/after_hook.png"]
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "title": "Steuern",
-      "text": "Fährt ein Schiff diagonal vorwärts in rechte oder linke Richtung.",
+      "text": "Fährt ein Schiff diagonal vorwärts, also nach vorne rechts oder nach vorne links.",
       "picPath": ["src/main/resources/manual_pictures/before_steer.png", "src/main/resources/manual_pictures/after_steer.png"]
     },
     {
