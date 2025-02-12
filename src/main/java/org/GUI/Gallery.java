@@ -140,6 +140,7 @@ public class Gallery {
         fontMap.put("menuFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultMenuFontSize)));
         fontMap.put("scoreboardFont",new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardFontSize)));
         fontMap.put("scoreboardHeaderFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardHeaderFontSize)));
+        fontMap.put("manualFont",new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
     }
 
     private int calcFontSizes(int defaultSize){

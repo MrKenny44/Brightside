@@ -1,5 +1,6 @@
 package org.GUI.Manual;
 
+import org.GUI.Gallery;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
@@ -7,24 +8,31 @@ import java.awt.image.BufferedImage;
 
 public class ManualPanel extends JPanel
 {
-    private final static int border = 15;
-    private final static Font manualFont = new Font(Font.DIALOG, Font.PLAIN, 20);
+
+    private static final Gallery gallery = Gallery.galleryInstance();
+    private static final int defaultBorder =  gallery.scaleWidth(5);
+    private static final int titleBorder =  gallery.scaleWidth(2);
 
     public ManualPanel(String title, String text, BufferedImage... pics){
-        this.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
+        this.setBorder(BorderFactory.createEmptyBorder(defaultBorder, defaultBorder, defaultBorder, defaultBorder));
         this.setBackground(Color.LIGHT_GRAY);
-        this.setPreferredSize(new Dimension(1200, 500));
+
+        JPanel widthPanel = new JPanel();
+        widthPanel.setPreferredSize(new Dimension(gallery.scaleWidth(1500), gallery.scaleHeight(1)));
+        widthPanel.setVisible(true);
 
         JPanel innerPanel = new JPanel();
         innerPanel.setLayout(new BorderLayout());
-        innerPanel.setBorder(new LineBorder(Color.DARK_GRAY, 5));
+        innerPanel.setBorder(new LineBorder(Color.DARK_GRAY, defaultBorder));
 
         JPanel titlePanel = new JPanel();
+        titlePanel.setLayout(new BorderLayout());
         JLabel titleLabel = new JLabel(title);
-        titleLabel.setFont(manualFont);
-        titlePanel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
-        titlePanel.add(titleLabel);
-        titlePanel.setFont(manualFont);
+        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        titleLabel.setFont(gallery.getFont("scoreboardHeaderFont"));
+        titlePanel.setBorder(BorderFactory.createMatteBorder(0,0, titleBorder,0, Color.DARK_GRAY));
+        titlePanel.add(titleLabel, BorderLayout.NORTH);
+        titlePanel.add(widthPanel, BorderLayout.CENTER);
         innerPanel.add(titlePanel, BorderLayout.NORTH);
 
 
@@ -36,7 +44,7 @@ public class ManualPanel extends JPanel
             pic = scaleImage(pic);
             JLabel picLabel = new JLabel();
             picLabel.setIcon(new ImageIcon(pic));
-            picLabel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
+            picLabel.setBorder(BorderFactory.createEmptyBorder(defaultBorder, defaultBorder, defaultBorder, defaultBorder));
             picturePanel.add(picLabel);
         }
         picturePanel.revalidate();
@@ -47,8 +55,10 @@ public class ManualPanel extends JPanel
         JTextArea textArea = new JTextArea();
         textArea.setText(text);
         textArea.setEditable(false);
-        textArea.setFont(manualFont);
+        textArea.setFont(gallery.getFont("manualFont"));
         innerPanel.add(textArea, BorderLayout.SOUTH);
+
+        innerPanel.setAlignmentX(Label.LEFT);
         this.add(innerPanel);
     }
 

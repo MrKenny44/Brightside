@@ -18,19 +18,16 @@ import java.util.Objects;
 
 public class Manual extends JDialog
 {
-    WindowManager windowManager;
 
     private static final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .create();
 
     private static final String manuelFile  = "/Manual.json";
-
-    List<ManualElement> manualElements = new ArrayList<>();
-    private final static int border = 5;
+    private static final Gallery gallery = Gallery.galleryInstance();
+    private static final int border = gallery.scaleWidth(5);
 
     public Manual(WindowManager windowManager){
-        this.windowManager = windowManager;
 
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
@@ -40,7 +37,7 @@ public class Manual extends JDialog
             }
         });
 
-        this.setSize(new Dimension(1500, 700));
+        this.setSize(new Dimension(gallery.scaleWidth(1700), gallery.scaleHeight(700)));
         this.setTitle("Spieleanleitung");
         BufferedImage image = Gallery.loadPicture("/icons/Manual.png");
         this.setIconImage(image);
@@ -56,7 +53,7 @@ public class Manual extends JDialog
         JPanel scrollPanel = new JPanel();
         scrollPanel.setLayout(new BoxLayout(scrollPanel, BoxLayout.Y_AXIS));
         scrollPanel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
-        manualElements = getManuel();
+        List<ManualElement> manualElements = getManuel();
 
         for(ManualElement me: manualElements)
         {
