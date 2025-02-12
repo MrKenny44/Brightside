@@ -1,8 +1,6 @@
 package org.GUI.Manual;
 import org.GUI.Gallery;
 import java.awt.image.BufferedImage;
-import java.io.File;
-
 public class ManualElement {
 
     public String title, text;
@@ -21,7 +19,7 @@ public class ManualElement {
         pics = new BufferedImage[length];
 
         for(int i = 0; i < length; i++){
-            pics[i] = Gallery.loadPicture(new File(picPath[i]));
+            pics[i] = Gallery.loadPicture(picPath[i]);
         }
         return pics;
     }

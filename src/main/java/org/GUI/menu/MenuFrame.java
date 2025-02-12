@@ -5,8 +5,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
-import java.io.File;
-
 public class MenuFrame extends JFrame
 {
     Integer playerAmount = 2;
@@ -21,11 +19,11 @@ public class MenuFrame extends JFrame
     public MenuFrame(WindowManager windowManager)
     {
         this.setTitle("Brightside");
-        this.setIconImage(Gallery.loadPicture(new File("src/main/resources/icons/Conf.png")));
+        this.setIconImage(Gallery.loadPicture("/icons/Conf.png"));
         this.windowManager = windowManager;
 
 
-        BufferedImage background = Gallery.loadPicture(new File("src/main/resources/backgrounds/startscreen.png"));
+        BufferedImage background = Gallery.loadPicture("/backgrounds/startscreen.png");
 
         JPanel menuPanel = new JPanel(){
             @Override

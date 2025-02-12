@@ -10,11 +10,11 @@ import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Manual extends JDialog
 {
@@ -24,7 +24,7 @@ public class Manual extends JDialog
             .setPrettyPrinting()
             .create();
 
-    private static final File manuelFile  = new File("src/main/resources/Manual.json");
+    private static final String manuelFile  = "/Manual.json";
 
     List<ManualElement> manualElements = new ArrayList<>();
     private final static int border = 5;
@@ -42,7 +42,7 @@ public class Manual extends JDialog
 
         this.setSize(new Dimension(1500, 700));
         this.setTitle("Spieleanleitung");
-        BufferedImage image = Gallery.loadPicture(new File("src/main/resources/icons/Manual.png"));
+        BufferedImage image = Gallery.loadPicture("/icons/Manual.png");
         this.setIconImage(image);
         setup();
         this.pack();
@@ -84,7 +84,9 @@ public class Manual extends JDialog
     {
         List<ManualElement> manualElements = new ArrayList<>();
 
-        try (JsonReader reader = new JsonReader(new FileReader(manuelFile))) {
+        try (
+            InputStream inputStream = getClass().getResourceAsStream(manuelFile);
+            JsonReader reader = new JsonReader(new InputStreamReader(Objects.requireNonNull(inputStream), StandardCharsets.UTF_8))) {
             JsonElement jsonElement = JsonParser.parseReader(reader);
             JsonArray jsonArray = jsonElement.getAsJsonObject().getAsJsonArray("Anleitungsinhalt");
             for(JsonElement jm: jsonArray)

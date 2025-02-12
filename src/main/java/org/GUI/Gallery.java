@@ -4,11 +4,12 @@ import org.model.cards.*;
 import org.tiles.TileSheet;
 import javax.imageio.ImageIO;
 import java.awt.*;
+import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class Gallery {
 
@@ -43,15 +44,18 @@ public class Gallery {
     public Map<String, BufferedImage> cards;
     public BufferedImage shipHighlight;
 
-    public GraphicsDevice gd;
+    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+    GraphicsDevice gd = ge.getDefaultScreenDevice();
+    GraphicsConfiguration gc = gd.getDefaultConfiguration();
+    AffineTransform transform = gc.getDefaultTransform();
 
-    private Map<String, Font> fontMap = new HashMap<>();
+    private final Map<String, Font> fontMap = new HashMap<>();
 
-    public static BufferedImage loadPicture(File file)
+    public static BufferedImage loadPicture(String file)
     {
         BufferedImage image = null;
         try{
-            image =  ImageIO.read(file);
+            image = ImageIO.read(Objects.requireNonNull(Gallery.class.getResourceAsStream(file)));
         }
         catch (IOException ioException)
         {
@@ -66,11 +70,13 @@ public class Gallery {
     }
 
     public int scaleWidth(int width){
-        return (int) ((float) width / (float) defaultWindowWidth * (float) gd.getDisplayMode().getWidth());
+        float temp = ((float) width / (float) defaultWindowWidth * (float) gd.getDisplayMode().getWidth());
+        return (int) (temp *transform.getScaleX());
     }
 
     public int scaleHeight(int height){
-        return (int) ((float) height / (float) defaultWindowHeight * (float) gd.getDisplayMode().getHeight());
+        float temp = ((float) height / (float) defaultWindowHeight * (float) gd.getDisplayMode().getHeight());
+        return (int) (temp * transform.getScaleY());
     }
 
     private Gallery(){
@@ -81,7 +87,6 @@ public class Gallery {
         mineAtlas = loadFiles(minePfad, mineCount);
         shipHighlight = loadFile(shipHighlightPfad);
         cards = loadCards();
-        this.gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         fillFontMap();
     }
 
@@ -132,6 +137,6 @@ public class Gallery {
 
     private int calcFontSizes(int defaultSize){
         float temp =  ((float)defaultSize / (float)defaultWindowHeight * (float)gd.getDisplayMode().getHeight());
-        return (int) temp;
+        return (int) (temp* transform.getScaleX());
     }
 }
