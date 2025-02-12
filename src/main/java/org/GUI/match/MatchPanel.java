@@ -11,7 +11,6 @@ import org.model.entities.Entity;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.List;
 
@@ -21,7 +20,6 @@ public class MatchPanel extends JPanel
     public WindowManager windowManager;
     public Gallery gallery;
 
-    BufferedImage background;
     NavigationPanel navPanel;
     BoardPanel boardPanel;
     SouthPanel southPanel;
@@ -76,8 +74,7 @@ public class MatchPanel extends JPanel
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        background = Gallery.loadPicture("/backgrounds/matchbackground.jpg");
-        g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
+        g.drawImage(gallery.backgrounds.get(0), 0, 0, getWidth(), getHeight(), this);
     }
 
     public Player getCurrentPlayer(){

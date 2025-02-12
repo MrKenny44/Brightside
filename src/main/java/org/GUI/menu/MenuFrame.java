@@ -21,9 +21,7 @@ public class MenuFrame extends JFrame
         this.setTitle("Brightside");
         this.setIconImage(Gallery.loadPicture("/icons/Conf.png"));
         this.windowManager = windowManager;
-
-
-        BufferedImage background = Gallery.loadPicture("/backgrounds/startscreen.png");
+        BufferedImage background = gallery.backgrounds.get(1);
 
         JPanel menuPanel = new JPanel(){
             @Override

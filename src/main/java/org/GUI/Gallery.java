@@ -7,10 +7,7 @@ import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-
+import java.util.*;
 public class Gallery {
 
     private static Gallery INSTANCE;
@@ -36,11 +33,12 @@ public class Gallery {
     private static final String minePfad = "/mine/Mine.png";
     private static final String shipHighlightPfad = "/ships/Schiff_ausgewaehlt.png";
 
-    public Map<Integer, BufferedImage> waveAtlas;
-    public Map<Integer, BufferedImage> rockAtlas;
-    public Map<Integer, BufferedImage> shipAtlas;
-    public Map<Integer, BufferedImage> markerAtlas;
-    public Map<Integer, BufferedImage> mineAtlas;
+    public ArrayList<BufferedImage> backgrounds = new ArrayList<>();
+    public ArrayList<BufferedImage> waveAtlas;
+    public ArrayList<BufferedImage> rockAtlas;
+    public ArrayList<BufferedImage> shipAtlas;
+    public ArrayList<BufferedImage> markerAtlas;
+    public ArrayList<BufferedImage> mineAtlas;
     public Map<String, BufferedImage> cards;
     public BufferedImage shipHighlight;
 
@@ -89,6 +87,7 @@ public class Gallery {
         mineAtlas = loadFiles(minePfad, mineCount);
         shipHighlight = loadFile(shipHighlightPfad);
         cards = loadCards();
+        loadBackgrounds();
         fillFontMap();
     }
 
@@ -101,14 +100,19 @@ public class Gallery {
     }
 
 
-    private Map<Integer, BufferedImage> loadFiles(String path, int count){
+    private ArrayList<BufferedImage> loadFiles(String path, int count){
         TileSheet ts = TileSheet.getTiles(path);
-        Map<Integer, BufferedImage> atlas = new HashMap<>();
+        ArrayList<BufferedImage> atlas = new ArrayList<>();
         for (int i = 0; i < count; i++)
         {
-            atlas.put(i, ts.getTile(i, 0));
+            atlas.add(ts.getTile(i, 0));
         }
         return atlas;
+    }
+
+    private void loadBackgrounds(){
+        backgrounds.add(loadPicture("/backgrounds/matchbackground.jpg"));
+        backgrounds.add(loadPicture("/backgrounds/startscreen.png"));
     }
 
     private Map<String, BufferedImage> loadCards(){
@@ -130,6 +134,7 @@ public class Gallery {
         TileSheet ts = TileSheet.getTiles(path);
         return ts.getTile(0,0);
     }
+
 
     private void fillFontMap(){
         fontMap.put("menuFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultMenuFontSize)));
