@@ -18,7 +18,7 @@ public class NavigationPanel extends JPanel
         this.setOpaque(false);
         JButton back = createButton("Zurück ins Hauptmenü", new Color(255, 255, 255), new Color(255, 255, 255));
         back.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Conf.png")));
-        back.addActionListener(e -> {
+        back.addActionListener(_ -> {
             matchPanel.windowManager.closeSaveSlotsDialog();
             matchPanel.windowManager.closeManualDialog();
             matchPanel.windowManager.lockMenue();
@@ -27,25 +27,17 @@ public class NavigationPanel extends JPanel
 
         JButton save = createButton("Spiel speichern", new Color(255, 255, 255), new Color(255, 255, 255));
         save.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Safe.png")));
-        save.addActionListener(e -> {
-                matchPanel.windowManager.showSaveSlots();
-        });
+        save.addActionListener(_ -> matchPanel.windowManager.showSaveSlots());
 
         JButton rules = createButton("Spielregeln", new Color(255, 255, 255), new Color(255, 255, 255));
         rules.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Manual.png")));
-        rules.addActionListener(e -> {
-                matchPanel.windowManager.showManuel();
-        });
+        rules.addActionListener(_ -> matchPanel.windowManager.showManuel());
         JButton reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255), new Color(255, 255, 255));
         reverse.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Back.png")));
-        reverse.addActionListener(e -> {
-                matchPanel.resetTurn();
-        });
+        reverse.addActionListener(_ -> matchPanel.resetTurn());
         JButton endTurn = createButton("Zug beenden", new Color(255, 255, 255), new Color(255, 255, 255));
         endTurn.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Next.png")));
-        endTurn.addActionListener(e -> {
-                matchPanel.endTurn();
-        });
+        endTurn.addActionListener(_ -> matchPanel.endTurn());
         this.add(back);
         this.add(save);
         this.add(rules);
