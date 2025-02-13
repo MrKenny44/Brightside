@@ -65,6 +65,7 @@ public class Settings extends JDialog {
     public void startGame(){
         this.windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress);
         this.windowManager.showMatch();
+        this.windowManager.closeGameSettings();
     }
 
     private JLabel configureLabel(String text)

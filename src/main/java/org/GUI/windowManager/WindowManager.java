@@ -215,7 +215,7 @@ public class WindowManager {
         return menuFrame != null;
     }
 
-    private boolean doesMatchExist (){
+    public boolean doesMatchExist (){
         return matchFrame != null;
     }
 
@@ -265,6 +265,13 @@ public class WindowManager {
         if (settings != null){
             settings.dispose();
             settings = null;
+        }
+    }
+
+    public void closeMatch(){
+        if (matchFrame != null){
+            matchFrame.dispose();
+            matchFrame = null;
         }
     }
 }
