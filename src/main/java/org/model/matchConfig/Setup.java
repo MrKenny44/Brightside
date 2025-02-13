@@ -4,9 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.controller.MatchController;
-import org.model.board.Board;
-import org.model.board.RandomRockSpawner;
-import org.model.board.RockSpawner;
+import org.model.board.*;
 import org.model.cards.*;
 
 /**
@@ -31,6 +29,7 @@ public class Setup
     public List<Player> players = getDefaultPlayers();
     public List<Card> cardSelection = getDefaultDeck();
     public RockSpawner rockSpawner = new RandomRockSpawner();
+    public boolean transcribe;
 
     /**
      * Setzen von einem Kartensatz.
@@ -110,6 +109,16 @@ public class Setup
     }
 
     /**
+     * Setzt Transkriptionsflag, sodass Spielzüge mit aufgezeichnet werden sollen.
+     * @return Setup Build Komponente
+     */
+    public Setup withTranscription()
+    {
+        this.transcribe = true;
+        return this;
+    }
+
+    /**
      * Erstellung eines MatchControllers, der das neu erstellte Match enthält, finaler Aufruf der Build-Verkettung.
      * @return MatchController, Bindeglied zwischen GUI und Match
      */
@@ -126,7 +135,7 @@ public class Setup
         int[] ids = getPlayerIds();
         board = new Board(board.maxLane(), board.maxProgress(), rockSpawner);
         board = board.prepared(ids);
-        Match match = new Match(cardSelection, players, board, currentPlayer);
+        Match match = new Match(cardSelection, players, board, currentPlayer, transcribe);
         return new MatchController(match);
     }
 

@@ -3,9 +3,7 @@ import com.google.gson.JsonParser;
 import org.memento.IMemento;
 import org.memento.MatchMemento;
 import org.memento.Originator;
-import org.model.board.Board;
-import org.model.board.Coordinate;
-import org.model.board.MoveResolver;
+import org.model.board.*;
 import org.model.moves.Move;
 import org.model.cards.*;
 import org.saveload.AutoSaving;
@@ -25,7 +23,7 @@ import java.util.List;
 public class Match implements Originator
 {
 	private int currentPlayer;
-	private Board board;
+	private MoveResolver board;
 	private List<Integer> activePlayers;
 	private List<Player> players;
 	private List<Card> cardSelection;
@@ -33,9 +31,10 @@ public class Match implements Originator
 	private int numberRounds = 1;
 	private final AutoSaving autoSaving;
 	private boolean running;
+	private LiveTranscript liveTranscript;
 
-
-    public Match(List<Card> cardSelection, List<Player> players, Board board, Player startingPlayer)
+    public Match(List<Card> cardSelection, List<Player> players,
+				 MoveResolver board, Player startingPlayer, boolean transcribe)
 	{
 		this.cardSelection = cardSelection;
 		this.players = players;
@@ -43,7 +42,13 @@ public class Match implements Originator
 		for(Player p : players) {
 			activePlayers.add(p.getPlayerID());
 		}
-		this.board = board;
+		// decorate if transcriptionflag is set
+		if(transcribe) {
+			TranscribingBoard transcribingBoard = new TranscribingBoard(board);
+			this.liveTranscript = transcribingBoard.getTranscript();
+			this.board = transcribingBoard;
+		} else
+			this.board = board;
 		this.currentPlayer = startingPlayer.getPlayerID();
 		this.running = true;
 		this.autoSaving = new AutoSaving();
@@ -51,7 +56,7 @@ public class Match implements Originator
 
 	}
 
-	public Board executeMove(Move move)
+	public MoveResolver executeMove(Move move)
 	{
 		if(isRunning())
 		{
@@ -143,8 +148,18 @@ public class Match implements Originator
 
 	public Board getBoard()
 	{
-		return board;
+		return (Board) board;
 	}
+
+	public String getTranscript()
+	{
+		if(liveTranscript == null)
+		{
+			throw new IllegalStateException("Transcript has not been initialized");
+		}
+		return this.liveTranscript.toString();
+	}
+
 
 	public int getNumberTurns()
 	{
@@ -171,7 +186,7 @@ public class Match implements Originator
 		this.currentPlayer = currentPlayer;
 	}
 
-	public void setBoard(Board board)
+	public void setBoard(MoveResolver board)
 	{
 		this.board = board;
 	}
@@ -259,5 +274,8 @@ public class Match implements Originator
 		this.setNumberRounds(matchState.getNumberRounds());
 		this.setRunning(matchState.isRunning());
 	}
+
+
+
 }
 

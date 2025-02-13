@@ -85,8 +85,18 @@ public class SetupTest {
     }
 
     @Test
+    @DisplayName("More players than board lanes should set player amount equal to board lanes")
     public void building_with_more_players_than_board_lanes_should_set_player_amount_equal_to_board_lanes(){
         setup.withPlayers(100).withBoard(5,10).build().getMatch();
         assertEquals(5, setup.players.size());
     }
+
+    @Test
+    @DisplayName("Building with transcription should initialize transcriber")
+    public void building_with_transcription_should_initialize_transcription(){
+        Match match = setup.withTranscription().build().getMatch();
+        assertNotNull(match.getTranscript());
+    }
+
+
 }
