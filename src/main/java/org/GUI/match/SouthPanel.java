@@ -47,7 +47,10 @@ public class SouthPanel extends JPanel {
         JPanel drawPile = new JPanel(){
             @Override
             public void paintComponent(Graphics g){
-                g.drawImage(cardBack,0, 0, null);
+                g.drawImage(cardBack,0, 0,
+                        gallery.scaleWidth(75),
+                        gallery.scaleHeight(150),
+                        null);
             }
         };
         drawPile.setPreferredSize(new Dimension(

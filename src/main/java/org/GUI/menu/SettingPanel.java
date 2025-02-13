@@ -6,6 +6,8 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class SettingPanel extends JPanel
 {
@@ -59,50 +61,6 @@ public class SettingPanel extends JPanel
         }
     }
 
-    private JPanel createMapRadioPanel(){
-
-        JRadioButton small = new JRadioButton("5X8", true);
-        JRadioButton middle = new JRadioButton("6X9");
-        JRadioButton big = new JRadioButton("7X20");
-
-        small.setOpaque(false);
-        small.setForeground(Color.BLACK);
-        middle.setOpaque(false);
-        middle.setForeground(Color.BLACK);
-        big.setOpaque(false);
-        big.setForeground(Color.BLACK);
-
-
-        JPanel mapRadioPanel = new JPanel(new GridBagLayout());
-        mapRadioPanel.setOpaque(false);
-
-
-        ButtonGroup mapCountGroup = new ButtonGroup();
-
-        GridBagConstraints gbc = new GridBagConstraints();
-
-        small.addActionListener(this::mapRadioButtonSelected);
-        middle.addActionListener(this::mapRadioButtonSelected);
-        big.addActionListener(this::mapRadioButtonSelected);
-
-        mapCountGroup.add(small);
-        mapCountGroup.add(middle);
-        mapCountGroup.add(big);
-
-        small.setFont(font);
-        middle.setFont(font);
-        big.setFont(font);
-
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.anchor = GridBagConstraints.CENTER;
-        gbc.insets = new Insets(0,gallery.scaleWidth(20),0,gallery.scaleWidth(20));
-
-        mapRadioPanel.add(small,gbc);
-        mapRadioPanel.add(middle,gbc);
-        mapRadioPanel.add(big,gbc);
-        return mapRadioPanel;
-    }
-
     private void setupInputPanel(){
         JPanel inputPanel = new JPanel(new GridLayout(3,1));
         inputPanel.setBorder(new EmptyBorder(
@@ -130,7 +88,7 @@ public class SettingPanel extends JPanel
         rockSpawnPanel.setOpaque(true);
         JLabel rockSpawnLabel = MenuFrame.configureLabel("Rock Spawner");
         rockSpawnLabel.setHorizontalAlignment(SwingConstants.LEFT);
-        JPanel rockRadioPanel = createPlayerRadioPanel();
+        JPanel rockRadioPanel = createRockRadioPanel();
         rockSpawnPanel.add(rockSpawnLabel);
         rockSpawnPanel.add(rockRadioPanel);
 
@@ -145,50 +103,6 @@ public class SettingPanel extends JPanel
         this.add(inputPanel, BorderLayout.CENTER);
     }
 
-    private JPanel createPlayerRadioPanel(){
-
-        JRadioButton twoPlayer = new JRadioButton("2", true);
-        JRadioButton threePlayer = new JRadioButton("3");
-        JRadioButton fourPlayer = new JRadioButton("4");
-
-        twoPlayer.setOpaque(false);
-        twoPlayer.setForeground(Color.BLACK);
-        threePlayer.setOpaque(false);
-        threePlayer.setForeground(Color.BLACK);
-        fourPlayer.setOpaque(false);
-        fourPlayer.setForeground(Color.BLACK);
-
-        twoPlayer.setSelected(true);
-
-        JPanel playerRadioPanel = new JPanel(new GridBagLayout());
-
-        ButtonGroup playerCountGroup = new ButtonGroup();
-
-        GridBagConstraints gbc = new GridBagConstraints();
-
-        twoPlayer.addActionListener(this::playerRadioButtonSelected);
-        threePlayer.addActionListener(this::playerRadioButtonSelected);
-        fourPlayer.addActionListener(this::playerRadioButtonSelected);
-
-        playerCountGroup.add(twoPlayer);
-        playerCountGroup.add(threePlayer);
-        playerCountGroup.add(fourPlayer);
-
-        twoPlayer.setFont(font);
-        threePlayer.setFont(font);
-        fourPlayer.setFont(font);
-
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.anchor = GridBagConstraints.CENTER;
-        gbc.insets = new Insets(0,gallery.scaleWidth(20),0,gallery.scaleWidth(20));
-
-        playerRadioPanel.add(twoPlayer,gbc);
-        playerRadioPanel.add(threePlayer,gbc);
-        playerRadioPanel.add(fourPlayer,gbc);
-        playerRadioPanel.setOpaque(false);
-        return playerRadioPanel;
-    }
-
     private void playerRadioButtonSelected(ActionEvent e){
 
         Object source = e.getSource();
@@ -196,6 +110,76 @@ public class SettingPanel extends JPanel
         if (source instanceof JRadioButton radioButton){
             this.playerAmount = Integer.parseInt(radioButton.getText());
         }
+    }
+
+    private void rockRadioButtonSelected(ActionEvent e){
+
+        //Muss noch bearbeitet werden
+        Object source = e.getSource();
+
+        if (source instanceof JRadioButton radioButton){
+            this.playerAmount = Integer.parseInt(radioButton.getText());
+        }
+    }
+
+    private JPanel createRockRadioPanel(){
+        java.util.List<String> radioTexts = new ArrayList<>();
+        radioTexts.add("Standard");
+        radioTexts.add("Balanced");
+        radioTexts.add("Mean");
+
+        return createRadioPanel(radioTexts, this::playerRadioButtonSelected);
+    }
+
+    private JPanel createPlayerRadioPanel(){
+        java.util.List<String> radioTexts = new ArrayList<>();
+        radioTexts.add("2");
+        radioTexts.add("3");
+        radioTexts.add("4");
+
+        return createRadioPanel(radioTexts, this::playerRadioButtonSelected);
+    }
+
+    private JPanel createMapRadioPanel(){
+        java.util.List<String> radioTexts = new ArrayList<>();
+        radioTexts.add("5X8");
+        radioTexts.add("6X9");
+        radioTexts.add("7X20");
+
+        return createRadioPanel(radioTexts, this::mapRadioButtonSelected);
+    }
+
+    private JPanel createRadioPanel(java.util.List<String> radioTexts, ActionListener eventFunction) {
+
+        JPanel mapRadioPanel = new JPanel(new GridBagLayout());
+
+        ButtonGroup buttonGroup = new ButtonGroup();
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.insets = new Insets(0,gallery.scaleWidth(20),0,gallery.scaleWidth(20));
+
+        for (int textNum = 0; textNum < radioTexts.size(); textNum++){
+
+            JRadioButton radioButton  = new JRadioButton(radioTexts.get(textNum));
+            if (textNum == 0){
+                radioButton.setSelected(true);
+            }
+
+            radioButton.setOpaque(false);
+            radioButton.setForeground(Color.BLACK);
+            radioButton.addActionListener(eventFunction);
+            radioButton.setFont(font);
+
+            buttonGroup.add(radioButton);
+
+            mapRadioPanel.add(radioButton,gbc);
+        }
+
+        mapRadioPanel.setOpaque(false);
+
+        return mapRadioPanel;
     }
 
     public void startGame(){
