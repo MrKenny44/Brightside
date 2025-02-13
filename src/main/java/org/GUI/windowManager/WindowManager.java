@@ -4,6 +4,7 @@ import org.GUI.Manual.Manual;
 import org.GUI.match.MatchFrame;
 import org.GUI.match.saveSlots.SaveSlotsDialog;
 import org.GUI.menu.MenuFrame;
+import org.GUI.menu.Settings;
 import org.GUI.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
 import org.controller.MenuController;
@@ -32,6 +33,8 @@ public class WindowManager {
     JDialog saveSlotsDialog;
     JDialog loadSlotsDialog;
     JDialog manualDialog;
+    JDialog settings;
+
 
     public WindowManager(){
 
@@ -105,7 +108,6 @@ public class WindowManager {
          manualDialog.setVisible(true);
         }
     }
-
     public void showMatch(){
         if (doesMatchExist()){
             matchFrame.setVisible(true);
@@ -117,6 +119,18 @@ public class WindowManager {
 
         if (doesMenuExist()){
             menuFrame.setVisible(false);
+        }
+    }
+
+    public void showGameSettings(){
+
+        if (settings == null) {
+            settings = new Settings(this);
+            settings.setVisible(true);
+        }
+        else
+        {
+            settings.setVisible(true);
         }
     }
 
@@ -244,6 +258,13 @@ public class WindowManager {
         if (manualDialog != null){
             manualDialog.dispose();
             manualDialog = null;
+        }
+    }
+
+    public void closeGameSettings(){
+        if (settings != null){
+            settings.dispose();
+            settings = null;
         }
     }
 }
