@@ -29,15 +29,6 @@ public class LayMines  implements Card{
                 }
             }
         }
-
-/*
-        for(int i = 1; i <= board.maxLane(); i++)
-        {
-            Coordinate possible = new Coordinate(i, playerPosition.progress() + 4);
-            LayMinesMove move = new LayMinesMove(new Coordinate[] {possible, null});
-            if(board.canMakeMove(move, player).isValid())
-                possibleTargets.add(possible);
-        }*/
         return possibleTargets;
     }
 }

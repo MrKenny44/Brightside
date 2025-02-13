@@ -48,7 +48,7 @@ public class MatchController {
         MoveFactory moveFactory = new MoveFactory();
         match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().playCard(locked);
         int numberPlayersBefore = match.getActivePlayers().size();
-        match.executeMove(moveFactory.makeMove(locked, t));
+        match.executeMove(moveFactory.produceMove(locked, t));
         if(wasWinningMove(numberPlayersBefore))
         {
             memento = match.stateInMemento();

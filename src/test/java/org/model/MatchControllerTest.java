@@ -153,7 +153,6 @@ class MatchControllerTest {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
         matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(46));
         matchController.chooseCard(new Ram());
-        System.out.println(matchController.getPossibleTargets());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1));
 
         assertNull(matchController.getLockedCard(), "LockedCard should be null after move execution");

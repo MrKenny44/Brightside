@@ -23,7 +23,7 @@ class MoveFactoryTest {
     @DisplayName("Create HookMove")
     void testCreateHookMove() {
         Coordinate target = new Coordinate(2, 3);
-        Move move = moveFactory.makeMove(new Hook(), new Coordinate[]{target});
+        Move move = moveFactory.produceMove(new Hook(), new Coordinate[]{target});
         assertInstanceOf(HookMove.class, move, "Move should be an instance of HookMove");
         assertEquals(target, ((HookMove) move).getTarget(), "Target should be the same as provided");
     }
@@ -31,7 +31,7 @@ class MoveFactoryTest {
     @Test
     @DisplayName("Create ForwardOneMove")
     void testCreateForwardOneMove() {
-        Move move = moveFactory.makeMove(new ForwardOne(), null);
+        Move move = moveFactory.produceMove(new ForwardOne(), null);
         assertInstanceOf(ForwardMove.class, move, "Move should be an instance of ForwardMove");
         assertEquals(Direction.FORWARD, ((ForwardMove) move).getDirections()[0], "Move distance should be FORWARD_ONE");
         assertEquals(1, ((ForwardMove) move).getDirections().length, "Move should have one direction");
@@ -40,7 +40,7 @@ class MoveFactoryTest {
     @Test
     @DisplayName("Create ForwardTwoMove")
     void testCreateForwardTwoMove() {
-        Move move = moveFactory.makeMove(new ForwardTwo(), null);
+        Move move = moveFactory.produceMove(new ForwardTwo(), null);
         assertInstanceOf(ForwardMove.class, move, "Move should be an instance of ForwardMove");
         assertEquals(Direction.FORWARD, ((ForwardMove) move).getDirections()[0], "First Move distance should be FORWARD_ONE");
         assertEquals(Direction.FORWARD, ((ForwardMove) move).getDirections()[1], "Second Move distance should be FORWARD_ONE");
@@ -51,7 +51,7 @@ class MoveFactoryTest {
     @DisplayName("Create RamMove")
     void testCreateRamMove() {
         Coordinate target = new Coordinate(1, 1);
-        Move move = moveFactory.makeMove(new Ram(), new Coordinate[]{target});
+        Move move = moveFactory.produceMove(new Ram(), new Coordinate[]{target});
 
         assertInstanceOf(RamMove.class, move, "Move should be an instance of RamMove");
         assertEquals(new Coordinate(1, 1),((RamMove)move).getTarget() , "Direction should be FORWARD_RIGHT");
@@ -61,7 +61,7 @@ class MoveFactoryTest {
     @DisplayName("Create ManeuverMove")
     void testCreateManeuverMove() {
         Coordinate target = new Coordinate(1, 3);
-        Move move = moveFactory.makeMove(new Maneuver(), new Coordinate[]{target});
+        Move move = moveFactory.produceMove(new Maneuver(), new Coordinate[]{target});
 
         assertInstanceOf(ManeuverMove.class, move, "Move should be an instance of ManeuverMove");
         assertEquals(target, ((ManeuverMove) move).getTarget(), "Target should be the same as provided");
@@ -71,7 +71,7 @@ class MoveFactoryTest {
     @DisplayName("Create SteerMove-Right")
     void testCreateSteerMoveRight() {
         Coordinate target = new Coordinate(1, 1);
-        Move move = moveFactory.makeMove(new Steer(), new Coordinate[]{target});
+        Move move = moveFactory.produceMove(new Steer(), new Coordinate[]{target});
         assertInstanceOf(SteerMove.class, move, "Move should be an instance of SteerMove");
         assertEquals(target, ((SteerMove) move).getTarget(), "Target should be the same as provided");
     }
@@ -79,7 +79,7 @@ class MoveFactoryTest {
     @DisplayName("Create SteerMove-Left")
     void testCreateSteerMoveLeft() {
         Coordinate target = new Coordinate(0, 1);
-        Move move = moveFactory.makeMove(new Steer(), new Coordinate[]{target});
+        Move move = moveFactory.produceMove(new Steer(), new Coordinate[]{target});
         assertInstanceOf(SteerMove.class, move, "Move should be an instance of SteerMove");
         assertEquals(target, ((SteerMove) move).getTarget(), "Target should be the same as provided");
     }
@@ -87,7 +87,7 @@ class MoveFactoryTest {
     @Test
     @DisplayName("Create BroadsideMove-Left")
     void testCreateBroadsideMoveLeft() {
-        Move move = moveFactory.makeMove(new BroadsideLeft(), null);
+        Move move = moveFactory.produceMove(new BroadsideLeft(), null);
         assertInstanceOf(BroadsideMove.class, move, "Move should be an instance of BroadsideMove");
         assertEquals(Direction.LEFT, ((BroadsideMove) move).getDirection(), "Direction should be LEFT");
     }
@@ -95,7 +95,7 @@ class MoveFactoryTest {
     @Test
     @DisplayName("Create BroadsideMove-Right")
     void testCreateBroadsideMoveRight() {
-        Move move = moveFactory.makeMove(new BroadsideRight(), null);
+        Move move = moveFactory.produceMove(new BroadsideRight(), null);
         assertInstanceOf(BroadsideMove.class, move, "Move should be an instance of BroadsideMove");
         assertEquals(Direction.RIGHT, ((BroadsideMove) move).getDirection(), "Direction should be RIGHT");
     }
@@ -104,7 +104,7 @@ class MoveFactoryTest {
     @DisplayName("Create LayMinesMove")
     void testCreateLayMinesMove() {
         Coordinate[] targets = {new Coordinate(1, 4), new Coordinate(2, 4)};
-        Move move = moveFactory.makeMove(new LayMines(), targets);
+        Move move = moveFactory.produceMove(new LayMines(), targets);
 
         assertInstanceOf(LayMinesMove.class, move, "Move should be an instance of LayMinesMove");
         assertArrayEquals(targets, ((LayMinesMove) move).getTargets(), "Targets should match the provided array");
@@ -114,7 +114,7 @@ class MoveFactoryTest {
     @DisplayName("Null as Card should throw exception")
     void testNullCardThrowsException() {
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-            moveFactory.makeMove(null, null);
+            moveFactory.produceMove(null, null);
         }, "Making a move with no card should throw RuntimeException");
 
         assertEquals("card is null", exception.getMessage(), "Exception message should indicate unknown card");

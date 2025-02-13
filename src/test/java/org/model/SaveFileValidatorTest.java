@@ -66,7 +66,7 @@ public class SaveFileValidatorTest {
     }
 
     @Test
-    @DisplayName("False file format should not be valid")
+    @DisplayName("Loading false file format should not work")
     void falseFileFormatShouldNotBeValid()
     {
         try
