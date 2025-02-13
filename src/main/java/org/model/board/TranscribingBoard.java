@@ -5,6 +5,7 @@ import org.model.entities.Ship;
 import org.model.moves.Move;
 import org.util.T2;
 
+import java.util.HashMap;
 import java.util.List;
 
 public class TranscribingBoard implements MoveResolver
@@ -68,5 +69,22 @@ public class TranscribingBoard implements MoveResolver
 		return this;
 	}
 
+	@Override
+	public int maxLane()
+	{
+		return delegate.maxLane();
+	}
+
+	@Override
+	public int maxProgress()
+	{
+		return delegate.maxProgress();
+	}
+
+	@Override
+	public HashMap<Coordinate, Entity> boardLayout()
+	{
+		return delegate.boardLayout();
+	}
 
 }

@@ -1,6 +1,7 @@
 package org.controller;
 
 import org.memento.IMemento;
+import org.memento.MementoOriginator;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.matchConfig.Match;
@@ -18,7 +19,7 @@ import java.util.List;
  *
  * <p>Diese Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Aufbewahrer des {@link IMemento} Interfaces. Der Aufbewahrer
  * hat die Aufgabe das aktuelle Memento Objekt zu halten. Dabei ist wichtig dass hier lediglich das Interface gehalten wird. Somit ist ausgeschlossen, dass
- * diese Klasse den internen Speicherstand des Mementos manipulieren kann. Zudem bedient sich der Aufbewahrer an die Methoden des {@link org.memento.Originator},
+ * diese Klasse den internen Speicherstand des Mementos manipulieren kann. Zudem bedient sich der Aufbewahrer an die Methoden des {@link MementoOriginator},
  * die hier durch das {@link Match} implementiert sind, um das Sichern und Wiederherstellen des internen Match Zustandes zu steuern.</p>
  */
 public class MatchController {

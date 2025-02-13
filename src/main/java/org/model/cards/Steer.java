@@ -2,7 +2,9 @@ package org.model.cards;
 
 import org.model.board.Coordinate;
 import org.model.board.Board;
+import org.model.board.MoveResolver;
 import org.model.matchConfig.Player;
+import org.model.moves.SteerMove;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,16 +12,18 @@ import java.util.List;
 public class Steer  implements Card {
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player)
+    public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
         Coordinate right = new Coordinate(playerPosition.lane() + 1, playerPosition.progress() + 1);
+        SteerMove moveRight = new SteerMove(right);
         Coordinate left = new Coordinate(playerPosition.lane() - 1, playerPosition.progress() + 1);
-        if(board.canSteerShip(player, right).isValid())
+        SteerMove moveLeft = new SteerMove(left);
+        if(board.canMakeMove(moveRight, player).isValid())
         {
             possibleTargets.add(right);
         }
-        if(board.canSteerShip(player, left).isValid())
+        if(board.canMakeMove(moveLeft, player).isValid())
         {
             possibleTargets.add(left);
         }

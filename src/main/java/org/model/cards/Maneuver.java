@@ -2,7 +2,9 @@ package org.model.cards;
 
 import org.model.board.Coordinate;
 import org.model.board.Board;
+import org.model.board.MoveResolver;
 import org.model.matchConfig.Player;
+import org.model.moves.ManeuverMove;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +12,7 @@ import java.util.List;
 public class Maneuver  implements Card{
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player)
+    public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
         possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 2));//Up
@@ -24,7 +26,8 @@ public class Maneuver  implements Card{
         List<Coordinate> realPossibleTargets = new ArrayList<>();
         for (Coordinate c: possibleTargets)
         {
-            if (board.canManeuverShip(player, c).isValid())
+            ManeuverMove move = new ManeuverMove(c);
+            if (board.canMakeMove(move, player).isValid())
             {
                 realPossibleTargets.add(c);
             }

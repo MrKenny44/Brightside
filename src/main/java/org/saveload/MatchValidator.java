@@ -2,6 +2,7 @@ package org.saveload;
 
 import org.model.board.Board;
 import org.model.board.Coordinate;
+import org.model.board.MoveResolver;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.matchConfig.Match;
@@ -81,7 +82,7 @@ public class MatchValidator {
     }
 
     private boolean boardIsValid(Match match) {
-        Board board = match.getBoard();
+        MoveResolver board = match.getBoard();
         if(board == null)
         {
             System.out.println("Board is null");
@@ -128,18 +129,18 @@ public class MatchValidator {
             {
             }
         }
-
+/*
         if(board.rockSpawner() == null)
         {
             System.out.println("Rock Spawner");
             return false;
-        }
+        }*/
         return true;
     }
 
     private boolean activePlayersAreValid(Match match)
     {
-        Board board = match.getBoard();
+        MoveResolver board = match.getBoard();
 
         for (int player : match.getActivePlayers()) {
             try
