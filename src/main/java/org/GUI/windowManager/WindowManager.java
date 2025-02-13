@@ -4,7 +4,6 @@ import org.GUI.Manual.Manual;
 import org.GUI.match.MatchFrame;
 import org.GUI.match.saveSlots.SaveSlotsDialog;
 import org.GUI.menu.MenuFrame;
-import org.GUI.menu.Settings;
 import org.GUI.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
 import org.controller.MenuController;
@@ -53,6 +52,7 @@ public class WindowManager {
         this.menuFrame = menuFrame;
         menuFrame.setSize(1200,650);
         menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        menuFrame.setupMenu();
         showMenue();
     }
     public void createGame(){
@@ -74,7 +74,7 @@ public class WindowManager {
         }
 
         if (doesMenuExist()){
-
+            menuFrame.setupMenu();
             menuFrame.setVisible(true);
         }
         else{
@@ -123,15 +123,7 @@ public class WindowManager {
     }
 
     public void showGameSettings(){
-
-        if (settings == null) {
-            settings = new Settings(this);
-            settings.setVisible(true);
-        }
-        else
-        {
-            settings.setVisible(true);
-        }
+        menuFrame.setupSettings();
     }
 
     public void saveGame(String slotDigit){
@@ -220,7 +212,6 @@ public class WindowManager {
     }
 
     public void lockMenue(){
-
        menuFrame.setRunningGame();
     }
 
