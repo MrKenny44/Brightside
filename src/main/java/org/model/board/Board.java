@@ -48,11 +48,13 @@ public class Board implements MoveResolver
 		this(5, 10);
 	}
 
+	@Override
 	public int maxLane()
 	{
 		return maxLane;
 	}
 
+	@Override
 	public int maxProgress()
 	{
 		return maxProgress;
@@ -60,6 +62,7 @@ public class Board implements MoveResolver
 
 	public RockSpawner rockSpawner() { return rockSpawner; }
 
+	@Override
 	public HashMap<Coordinate, Entity> boardLayout()
 	{
 		return this.boardLayout;
