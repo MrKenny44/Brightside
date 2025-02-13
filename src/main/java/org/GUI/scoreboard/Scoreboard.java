@@ -45,7 +45,7 @@ public class Scoreboard extends JPanel {
         };
 
         for (int i : winners) {
-            ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(i));
+            ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(i-1));
             model.addRow(new Object[]{String.valueOf(rank), playerIcon});
             rank ++;
         }

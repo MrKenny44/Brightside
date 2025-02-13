@@ -92,7 +92,7 @@ public class FieldPanel extends JPanel {
         if (entity instanceof Ship ship){
             int player = ship.playerID();
             shipOfCurrentPlayer = (player == matchPanel.getCurrentPlayer().getPlayerID());
-            return matchPanel.gallery.shipAtlas.get(player);
+            return matchPanel.gallery.shipAtlas.get(player-1);
 
         }
         else if (entity instanceof Rock){
