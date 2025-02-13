@@ -146,13 +146,9 @@ public class Match implements MementoOriginator
 		return currentPlayer;
 	}
 
-	public Board getBoard()
+	public MoveResolver getBoard()
 	{
-		if(board instanceof TranscribingBoard)
-		{
-			return ((TranscribingBoard) board).board();
-		}
-		return (Board) board;
+		return board;
 	}
 
 	public String getTranscript()

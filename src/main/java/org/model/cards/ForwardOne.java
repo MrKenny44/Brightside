@@ -4,7 +4,9 @@ package org.model.cards;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
+import org.model.board.MoveResolver;
 import org.model.matchConfig.Player;
+import org.model.moves.ForwardMove;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,11 +14,12 @@ import java.util.List;
 public class ForwardOne implements Card{
 
     @Override
-    public List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player)
+    public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
         Direction[] dirs = new Direction[]{Direction.FORWARD};
-        if(board.canMoveShip(player, dirs).isValid())
+        ForwardMove move = new ForwardMove(1);
+        if(board.canMakeMove(move ,player).isValid())
             possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1));
         return possibleTargets;
     }
