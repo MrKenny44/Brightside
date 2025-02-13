@@ -5,7 +5,7 @@ package org.memento;
  * um seinen Zustand in ein Memento Objekt zu überführen oder einen früheren Zustand aus einem Memento Objekt zu überschreiben.
  * Siehe {@link org.model.matchConfig.Match}</p>
  */
-public interface Originator {
+public interface MementoOriginator {
 
     IMemento stateInMemento();
     void stateFromMemento(IMemento memento);

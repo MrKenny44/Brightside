@@ -2,7 +2,7 @@ package org.model.matchConfig;
 import com.google.gson.JsonParser;
 import org.memento.IMemento;
 import org.memento.MatchMemento;
-import org.memento.Originator;
+import org.memento.MementoOriginator;
 import org.model.board.*;
 import org.model.moves.Move;
 import org.model.cards.*;
@@ -18,9 +18,9 @@ import java.util.List;
  *
  * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist somit dafür verantwortlich
  * neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand an diese zu übergeben sowie den Zustand aus diesen
- * Objekten zu überschreiben. Dafür implementiert Match das {@link Originator} Interface.</p>
+ * Objekten zu überschreiben. Dafür implementiert Match das {@link MementoOriginator} Interface.</p>
  */
-public class Match implements Originator
+public class Match implements MementoOriginator
 {
 	private int currentPlayer;
 	private MoveResolver board;
