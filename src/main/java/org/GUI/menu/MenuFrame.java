@@ -205,15 +205,22 @@ public class MenuFrame extends JFrame
     private void startGame()
     {
         windowManager.closeLoadSlotsDialog();
-        windowManager.showGameSettings();
+        if (windowManager.doesMatchExist()){
+            windowManager.showMatch();
+        }
+        else{
+            windowManager.showGameSettings();
+        }
     }
     private void startNewGame(){
         windowManager.closeLoadSlotsDialog();
-        windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress);
-        windowManager.createGame();
+        windowManager.closeMatch();
+        windowManager.showGameSettings();
+        //windowManager.createGame();
     }
 
     private void loadGame(){
+        windowManager.closeGameSettings();
         windowManager.showLoadSlots();
     }
 
