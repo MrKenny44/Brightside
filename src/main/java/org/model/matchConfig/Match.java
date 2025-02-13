@@ -148,6 +148,10 @@ public class Match implements Originator
 
 	public Board getBoard()
 	{
+		if(board instanceof TranscribingBoard)
+		{
+			return ((TranscribingBoard) board).board();
+		}
 		return (Board) board;
 	}
 

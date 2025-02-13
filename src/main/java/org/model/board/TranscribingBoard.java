@@ -68,5 +68,10 @@ public class TranscribingBoard implements MoveResolver
 		return this;
 	}
 
+	public Board board()
+	{
+		return (Board) delegate;
+	}
+
 
 }
