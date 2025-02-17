@@ -111,7 +111,7 @@ public class Gallery {
     }
 
     private void loadBackgrounds(){
-        backgrounds.add(loadPicture("/backgrounds/matchbackground.jpg"));
+        backgrounds.add(loadPicture("/backgrounds/background.png"));
         backgrounds.add(loadPicture("/backgrounds/startscreen.png"));
     }
 
