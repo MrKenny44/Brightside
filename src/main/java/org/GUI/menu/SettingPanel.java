@@ -11,12 +11,29 @@ import java.util.ArrayList;
 
 public class SettingPanel extends JPanel
 {
+
+    //Enum Klasse um Konstante auf String-Text abzubilden.
+    public enum RockSpawnerEnums {
+        DEFAULT("Standard"),
+        BALANCED("Balanced"),
+        MEAN("Mean");
+
+        private final String text;
+        RockSpawnerEnums(String text) {
+            this.text = text;
+        }
+        public String getText() {
+            return text;
+        }
+    }
+
     private static final Gallery gallery = Gallery.galleryInstance();
     private static final Font font = gallery.getFont("menuFont");
     private final WindowManager windowManager;
     private Integer playerAmount = 2;
     private Integer maxLane = 5;
     private Integer maxProgress = 8;
+    private RockSpawnerEnums rockSpawnerEnum;
 
     public SettingPanel(WindowManager windowManager)
     {
@@ -113,22 +130,25 @@ public class SettingPanel extends JPanel
     }
 
     private void rockRadioButtonSelected(ActionEvent e){
-
-        //Muss noch bearbeitet werden
         Object source = e.getSource();
 
         if (source instanceof JRadioButton radioButton){
-            this.playerAmount = Integer.parseInt(radioButton.getText());
+            for (RockSpawnerEnums rockSpawner : RockSpawnerEnums.values()){
+                if(rockSpawner.getText().equals(radioButton.getText())){
+                    this.rockSpawnerEnum = rockSpawner;
+                    return;
+                }
+            }
         }
     }
 
     private JPanel createRockRadioPanel(){
         java.util.List<String> radioTexts = new ArrayList<>();
-        radioTexts.add("Standard");
-        radioTexts.add("Balanced");
-        radioTexts.add("Mean");
+        radioTexts.add(RockSpawnerEnums.DEFAULT.getText());
+        radioTexts.add(RockSpawnerEnums.BALANCED.getText());
+        radioTexts.add(RockSpawnerEnums.MEAN.getText());
 
-        return createRadioPanel(radioTexts, this::playerRadioButtonSelected);
+        return createRadioPanel(radioTexts, this::rockRadioButtonSelected);
     }
 
     private JPanel createPlayerRadioPanel(){
@@ -183,7 +203,7 @@ public class SettingPanel extends JPanel
     }
 
     public void startGame(){
-        this.windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress);
+        this.windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress, this.rockSpawnerEnum);
         this.windowManager.showMatch();
         this.windowManager.closeGameSettings();
     }
