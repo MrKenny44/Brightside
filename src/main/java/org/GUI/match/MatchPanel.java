@@ -11,6 +11,9 @@ import org.model.entities.Entity;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -94,6 +97,16 @@ public class MatchPanel extends JPanel
         return this.controller.getCurrentHand();
     }
 
+    public MatchController getController()
+    {
+        return this.controller;
+    }
+
+    public List<Coordinate> getHoverTargets()
+    {
+        return this.controller.getHoverTargets();
+    }
+
     public void chooseCard(Card card){
         this.controller.chooseCard(card);
         this.updateAll();
@@ -120,11 +133,11 @@ public class MatchPanel extends JPanel
 
     public void updateAll()
     {
+        controller.setHoverTargets(null);
         boardPanel.updateBoard();
         southPanel.updateSouthPanel();
         scoreboard.update();
-
-        if(controller.getMatch().getActivePlayers().size() == 1){
+        if(controller.isGameOver()){
             gameOver();
         }
     }
@@ -140,4 +153,5 @@ public class MatchPanel extends JPanel
         winnerText.setForeground(Color.BLACK);
         centerContainer.add(winnerText, BorderLayout.CENTER);
     }
+
 }

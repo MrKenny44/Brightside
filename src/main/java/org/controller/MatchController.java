@@ -28,7 +28,8 @@ public class MatchController {
     Card lockedCard = null;
     Coordinate[] targets = null;
     int targetIndex = 0;
-    List<Coordinate> possibleTargets;
+    List<Coordinate> possibleTargets = new ArrayList<>();
+    List<Coordinate> hoverTargets = new ArrayList<>();
     int requiredFields;
     IMemento memento;
 
@@ -64,6 +65,7 @@ public class MatchController {
     {
         if(match.isRunning())
         {
+            resetGUIParameters();
             this.lockedCard = chosenCard;
             possibleTargets = chosenCard.possibleTargets(
                     match.getBoard(),
@@ -162,7 +164,8 @@ public class MatchController {
         targets = null;
         targetIndex = 0;
         requiredFields = -1;
-        possibleTargets = new ArrayList<>();
+        possibleTargets.clear();
+        hoverTargets.clear();
     }
 
     public boolean newRoundStarted() {
@@ -234,6 +237,31 @@ public class MatchController {
     public List<Integer> getWinners() {
         return match.getBoard().winners();
     }
+
+    public void setHoverTargets(Card card)
+    {
+
+        if(lockedCard != null && card != null && !lockedCard.equals(card))
+        {
+            resetGUIParameters();
+        }
+
+        if(card != null)
+        {
+            this.hoverTargets = card.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
+        } else
+        {
+            this.hoverTargets.clear();
+        }
+    }
+
+    public List<Coordinate> getHoverTargets()
+    {
+        return hoverTargets;
+    }
+
+
+
 
 }
 

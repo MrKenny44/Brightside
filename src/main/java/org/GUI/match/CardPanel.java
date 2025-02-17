@@ -1,10 +1,12 @@
 package org.GUI.match;
 
 import org.GUI.Gallery;
+import org.model.board.Coordinate;
 import org.model.cards.Card;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
@@ -19,6 +21,9 @@ public class CardPanel extends JPanel implements MouseListener {
     private final MatchPanel matchPanel;
     private final Gallery gallery = Gallery.galleryInstance();
 
+    private Timer hoverTimer;
+    private boolean hovered = false;
+
     public CardPanel (MatchPanel matchPanel, Card card){
         this.matchPanel = matchPanel;
 
@@ -28,6 +33,17 @@ public class CardPanel extends JPanel implements MouseListener {
         this.setOpaque(false);
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.addMouseListener(this);
+
+        // Method Call Trigger Timer when hovering over card
+        hoverTimer = new Timer(500, e -> {
+            if(hovered && card != null && cardIsStillInHand())
+            {
+                matchPanel.getController().setHoverTargets(card);
+                matchPanel.boardPanel.updateBoard();
+            }
+        });
+        hoverTimer.setRepeats(false);
+
     }
 
     @Override
@@ -54,10 +70,24 @@ public class CardPanel extends JPanel implements MouseListener {
     @Override
     public void mouseEntered(MouseEvent e) {
         this.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        hovered = true;
+        hoverTimer.restart();
     }
 
     @Override
     public void mouseExited(MouseEvent e) {
         this.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+        hovered = false;
+        hoverTimer.stop();
+        if(!matchPanel.getHoverTargets().isEmpty())
+        {
+            matchPanel.getController().setHoverTargets(null);
+            matchPanel.boardPanel.updateBoard();
+        }
+
+    }
+
+    private boolean cardIsStillInHand() {
+        return matchPanel.getController().getCurrentHand().contains(card);
     }
 }
