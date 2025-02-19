@@ -9,7 +9,6 @@ import java.awt.event.MouseEvent;
 
 public class NavigationPanel extends JPanel
 {
-
     public NavigationPanel(MatchPanel matchPanel)
     {
 
@@ -21,21 +20,24 @@ public class NavigationPanel extends JPanel
         back.addActionListener(_ -> {
             matchPanel.windowManager.closeSaveSlotsDialog();
             matchPanel.windowManager.closeManualDialog();
-            matchPanel.windowManager.lockMenue();
-            matchPanel.windowManager.showMenue();
+            matchPanel.windowManager.lockMenu();
+            matchPanel.windowManager.showMenu();
         });
 
-        JButton save = createButton("Spiel speichern", new Color(255, 255, 255), new Color(255, 255, 255));
+        JButton save = createButton("Spiel speichern", new Color(255, 255, 255),
+                new Color(255, 255, 255));
         save.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Safe.png")));
         save.addActionListener(_ -> matchPanel.windowManager.showSaveSlots());
-
-        JButton rules = createButton("Spielregeln", new Color(255, 255, 255), new Color(255, 255, 255));
+        JButton rules = createButton("Spielregeln", new Color(255, 255, 255),
+                new Color(255, 255, 255));
         rules.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Manual.png")));
         rules.addActionListener(_ -> matchPanel.windowManager.showManuel());
-        JButton reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255), new Color(255, 255, 255));
+        JButton reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255),
+                new Color(255, 255, 255));
         reverse.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Back.png")));
         reverse.addActionListener(_ -> matchPanel.resetTurn());
-        JButton endTurn = createButton("Zug beenden", new Color(255, 255, 255), new Color(255, 255, 255));
+        JButton endTurn = createButton("Zug beenden", new Color(255, 255, 255),
+                new Color(255, 255, 255));
         endTurn.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Next.png")));
         endTurn.addActionListener(_ -> matchPanel.endTurn());
         this.add(back);
@@ -52,23 +54,23 @@ public class NavigationPanel extends JPanel
         button.setBorder(new LineBorder(borderColor));
         button.setPreferredSize(new Dimension(180,40));
         button.setFocusPainted(false);
-        button.addMouseListener(new MouseAdapter() {
-            public void mouseEntered(MouseEvent e) {
+        button.addMouseListener(new MouseAdapter()
+        {
+            public void mouseEntered(MouseEvent e)
+            {
                 button.setBorder(new LineBorder(new Color(255, 255, 255)));
                 button.setCursor(new Cursor(Cursor.HAND_CURSOR));
                 button.setBackground(new Color(0, 76, 108));
                 button.setForeground(Color.WHITE);
             }
-            public void mouseExited(MouseEvent e) {
+            public void mouseExited(MouseEvent e)
+            {
                 button.setBorder(new LineBorder(borderColor));
                 button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
                 button.setBackground(backgroundColor);
                 button.setForeground(Color.BLACK);
             }
         });
-
         return button;
     }
-
-
 }

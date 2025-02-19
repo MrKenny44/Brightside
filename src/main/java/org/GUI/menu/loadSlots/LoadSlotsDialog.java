@@ -10,18 +10,21 @@ import java.awt.event.WindowEvent;
 import java.io.File;
 
 
-public class LoadSlotsDialog extends JDialog {
+public class LoadSlotsDialog extends JDialog
+{
     int numOfSlots = 5;
     WindowManager windowManager;
     JFileChooser fileChooser;
 
 
-    public LoadSlotsDialog(WindowManager windowManager){
+    public LoadSlotsDialog(WindowManager windowManager)
+    {
         this.windowManager = windowManager;
         this.setAlwaysOnTop(true);
 
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        addWindowListener(new WindowAdapter() {
+        addWindowListener(new WindowAdapter()
+        {
             @Override
             public void windowClosing(WindowEvent e) {
                 windowManager.closeLoadSlotsDialog();
@@ -29,29 +32,29 @@ public class LoadSlotsDialog extends JDialog {
         });
 
         fileChooser = new JFileChooser();
-
-
         this.setTitle("Speicherstände");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setSize(300, 400);
         JPanel slotsPanel = new JPanel();
         slotsPanel.setLayout(new BoxLayout(slotsPanel, BoxLayout.Y_AXIS));
 
-        for (int i = 0; i < this.numOfSlots; i++) {
+        for (int i = 0; i < this.numOfSlots; i++)
+        {
             int slotNum = (i+1);
             JPanel slotPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
             slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // nach von Oben
 
             JButton slotButton = new JButton("Slot " + slotNum);
 
-
             slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
             slotButton.addActionListener(e -> loadSlot(e.getSource()));
             slotPanel.add(slotButton);
-            if (isFileMissing(""+slotNum)){
+            if (isFileMissing(""+slotNum))
+            {
                 slotButton.setEnabled(false);
             }
-            else{
+            else
+            {
                 JButton deleteButton = new JButton("Delete");
                 deleteButton.addActionListener(e -> deleteFile(e.getSource()));
                 slotPanel.add(deleteButton);
@@ -62,7 +65,6 @@ public class LoadSlotsDialog extends JDialog {
         }
 
         this.add(slotsPanel);
-
         JButton loadAutoSave = new JButton("Auto Laden");
         loadAutoSave.setAlignmentX(Component.CENTER_ALIGNMENT);
         loadAutoSave.addActionListener(_ -> autoLoad());
@@ -74,11 +76,12 @@ public class LoadSlotsDialog extends JDialog {
 
         slotsPanel.add(fileChooserButton);
         this.setVisible(true);
-
     }
 
-    public void loadSlot(Object buttonObj){
-        if (buttonObj == null){
+    public void loadSlot(Object buttonObj)
+    {
+        if (buttonObj == null)
+        {
             return;
         }
         JButton button = (JButton) buttonObj;
@@ -88,13 +91,16 @@ public class LoadSlotsDialog extends JDialog {
         windowManager.closeLoadSlotsDialog();
     }
 
-    private  void deleteFile(Object buttonObj){
-        if (buttonObj == null){
+    private  void deleteFile(Object buttonObj)
+    {
+        if (buttonObj == null)
+        {
             return;
         }
         JButton button = (JButton) buttonObj;
         Container panel = button.getParent();
-        if (panel instanceof JPanel){
+        if (panel instanceof JPanel)
+        {
             JButton loadButton = (JButton) panel.getComponent(0);
             String digit = determineLoadSlotDigit(loadButton);
             windowManager.deleteGameFile(digit);
@@ -106,12 +112,15 @@ public class LoadSlotsDialog extends JDialog {
         return ("" + button.getText().charAt(5));
     }
 
-    private void fileChooserFunction(Object ignoredSrc) {
+    private void fileChooserFunction(Object ignoredSrc)
+    {
         int returnVal = fileChooser.showOpenDialog(null);
         //fileChooser.setFileFilter(new FileNameExtensionFilter("JSON-Dateien (*.json)", "json"));
-        fileChooser.setFileFilter(new FileFilter() {
+        fileChooser.setFileFilter(new FileFilter()
+        {
             @Override
-            public boolean accept(File f) {
+            public boolean accept(File f)
+            {
                 // Accept directories and JSON files
                 return f.isDirectory() || f.getName().toLowerCase().endsWith(".json");
             }
@@ -121,22 +130,26 @@ public class LoadSlotsDialog extends JDialog {
                 return "JSON Files (*.json)";
             }
         });
-        if (returnVal == JFileChooser.APPROVE_OPTION) {
+        if (returnVal == JFileChooser.APPROVE_OPTION)
+        {
             File filePath = fileChooser.getSelectedFile();
-            if (filePath != null) {
+            if (filePath != null)
+            {
                 windowManager.loadGameFile(filePath.getAbsolutePath());
                 windowManager.closeLoadSlotsDialog();
             }
         }
     }
 
-    private void autoLoad(){
+    private void autoLoad()
+    {
         windowManager.loadGameFile("src/savefiles/autosave.json");
         windowManager.closeLoadSlotsDialog();
 
     }
 
-    private boolean doesFileExist(String slotDigit){
+    private boolean doesFileExist(String slotDigit)
+    {
         String filename = "saveSlot" + slotDigit + ".json";
         File file = new File("src/savefiles/"+filename);
         return file.exists();
@@ -145,5 +158,4 @@ public class LoadSlotsDialog extends JDialog {
     private boolean isFileMissing(String slotDigit){
         return !doesFileExist(slotDigit);
     }
-
 }

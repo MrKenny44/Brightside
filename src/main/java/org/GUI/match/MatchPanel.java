@@ -11,9 +11,6 @@ import org.model.entities.Entity;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -35,10 +32,7 @@ public class MatchPanel extends JPanel
     {
         this.controller = controller;
         this.windowManager = windowManager;
-
         gallery = Gallery.galleryInstance();
-
-
         navPanel = new NavigationPanel(this);
         boardPanel = new BoardPanel(this, boardWidth, boardHeight);
         southPanel = new SouthPanel(this, controller);
@@ -56,7 +50,6 @@ public class MatchPanel extends JPanel
         Bildschirm gestretched wird.
          */
         JPanel wrapperPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        //centerContainer.setPreferredSize(new Dimension(boardWidth*boardPanel.TILE_SIZE, boardHeight*boardPanel.TILE_SIZE));
         wrapperPanel.setOpaque(false);
         wrapperPanel.add(boardPanel);
 
@@ -68,7 +61,6 @@ public class MatchPanel extends JPanel
         this.add(centerContainer, BorderLayout.CENTER);
         this.add(southPanel, BorderLayout.SOUTH);
         this.add(scoreboard, BorderLayout.EAST);
-        //this.add(west, BorderLayout.WEST);
 
         tileChangeTimer = new Timer(500, (ActionEvent _) -> this.updateBoardAnimation());
         tileChangeTimer.start();
@@ -76,7 +68,8 @@ public class MatchPanel extends JPanel
     }
 
     @Override
-    protected void paintComponent(Graphics g) {
+    protected void paintComponent(Graphics g)
+    {
         super.paintComponent(g);
         g.drawImage(gallery.backgrounds.getFirst(), 0, 0, getWidth(), getHeight(), this);
     }
@@ -107,22 +100,26 @@ public class MatchPanel extends JPanel
         return this.controller.getHoverTargets();
     }
 
-    public void chooseCard(Card card){
+    public void chooseCard(Card card)
+    {
         this.controller.chooseCard(card);
         this.updateAll();
     }
 
-    public void setTarget (Coordinate target) {
+    public void setTarget (Coordinate target)
+    {
         controller.setTarget(target);
         this.updateAll();
     }
 
-    public void resetTurn(){
+    public void resetTurn()
+    {
         this.controller.resetTurn();
         this.updateAll();
     }
 
-    public void endTurn(){
+    public void endTurn()
+    {
         this.controller.endTurn();
         this.updateAll();
     }
@@ -142,7 +139,8 @@ public class MatchPanel extends JPanel
         }
     }
 
-    public void gameOver(){
+    public void gameOver()
+    {
         centerContainer.removeAll();
         southPanel.removeAll();
         centerContainer.setLayout(new BorderLayout());
@@ -153,5 +151,4 @@ public class MatchPanel extends JPanel
         winnerText.setForeground(Color.BLACK);
         centerContainer.add(winnerText, BorderLayout.CENTER);
     }
-
 }

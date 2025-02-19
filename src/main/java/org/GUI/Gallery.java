@@ -8,8 +8,8 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.*;
-public class Gallery {
-
+public class Gallery
+{
     private static Gallery INSTANCE;
 
     private static final int defaultMenuFontSize = 50;
@@ -67,19 +67,22 @@ public class Gallery {
         return fontMap.get(fontName);
     }
 
-    public int scaleWidth(int width){
+    public int scaleWidth(int width)
+    {
         float temp = ((float) width / (float) defaultWindowWidth * (float) gd.getDisplayMode().getWidth());
         double scaleX = 1 + (1 - transform.getScaleX());
         return (int) (temp *scaleX);
     }
 
-    public int scaleHeight(int height){
+    public int scaleHeight(int height)
+    {
         float temp = ((float) height / (float) defaultWindowHeight * (float) gd.getDisplayMode().getHeight());
         double scaleY = 1 +(1 - transform.getScaleY());
         return (int) (temp * scaleY);
     }
 
-    private Gallery(){
+    private Gallery()
+    {
         waveAtlas = loadFiles(wavesPfad, wavesCount);
         rockAtlas = loadFiles(rockPfad, rockCount);
         shipAtlas = loadFiles(shipPfad, shipCount);
@@ -91,7 +94,8 @@ public class Gallery {
         fillFontMap();
     }
 
-    public static Gallery galleryInstance(){
+    public static Gallery galleryInstance()
+    {
         if(INSTANCE == null)
         {
             INSTANCE = new Gallery();
@@ -100,7 +104,8 @@ public class Gallery {
     }
 
 
-    private ArrayList<BufferedImage> loadFiles(String path, int count){
+    private ArrayList<BufferedImage> loadFiles(String path, int count)
+    {
         TileSheet ts = TileSheet.getTiles(path);
         ArrayList<BufferedImage> atlas = new ArrayList<>();
         for (int i = 0; i < count; i++)
@@ -110,12 +115,14 @@ public class Gallery {
         return atlas;
     }
 
-    private void loadBackgrounds(){
+    private void loadBackgrounds()
+    {
         backgrounds.add(loadPicture("/backgrounds/background.png"));
         backgrounds.add(loadPicture("/backgrounds/startscreen.png"));
     }
 
-    private Map<String, BufferedImage> loadCards(){
+    private Map<String, BufferedImage> loadCards()
+    {
         TileSheet cardSheet = TileSheet.getCards(cardPfad);
         Map<String, BufferedImage> cards = new HashMap<>();
         cards.put(String.valueOf(BroadsideLeft.class), cardSheet.getCard(0, 0));
@@ -131,13 +138,15 @@ public class Gallery {
     }
 
     @SuppressWarnings("SameParameterValue")
-    private BufferedImage loadFile(String path){
+    private BufferedImage loadFile(String path)
+    {
         TileSheet ts = TileSheet.getTiles(path);
         return ts.getTile(0,0);
     }
 
 
-    private void fillFontMap(){
+    private void fillFontMap()
+    {
         fontMap.put("menuFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultMenuFontSize)));
         fontMap.put("scoreboardFont",new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardFontSize)));
         fontMap.put("scoreboardHeaderFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardHeaderFontSize)));
@@ -145,7 +154,8 @@ public class Gallery {
         fontMap.put("gameOverFont",new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
     }
 
-    private int calcFontSizes(int defaultSize){
+    private int calcFontSizes(int defaultSize)
+    {
         float temp =  ((float)defaultSize / (float)defaultWindowHeight * (float)gd.getDisplayMode().getHeight());
         double scaleX = 1 + (1 - transform.getScaleX());
         return (int) (temp* scaleX);

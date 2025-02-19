@@ -1,6 +1,6 @@
 package org.GUI.windowManager;
 
-import org.GUI.Manual.Manual;
+import org.GUI.manual.Manual;
 import org.GUI.match.MatchFrame;
 import org.GUI.match.saveSlots.SaveSlotsDialog;
 import org.GUI.menu.MenuFrame;
@@ -19,8 +19,8 @@ import java.awt.*;
 import java.io.File;
 import org.GUI.menu.SettingPanel.RockSpawnerEnums;
 
-
-public class WindowManager {
+public class WindowManager
+{
     private final MenuController menuController;
     private MatchController controller;
     private MenuFrame menuFrame = null;
@@ -37,8 +37,8 @@ public class WindowManager {
     JDialog settings;
 
 
-    public WindowManager(){
-
+    public WindowManager()
+    {
         this.slotSave = new SlotSave();
         menuController = new MenuController();
     }
@@ -46,19 +46,20 @@ public class WindowManager {
     public static void main(String[] args)
     {
         WindowManager win = new WindowManager();
-        win.showMenue();
+        win.showMenu();
     }
 
-    private void createMenue(){
+    private void createMenu()
+    {
         MenuFrame menuFrame = new MenuFrame(this);
         this.menuFrame = menuFrame;
         menuFrame.setSize(1200,650);
         menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         menuFrame.setupMenu();
-        showMenue();
+        showMenu();
     }
-    public void createGame(){
-
+    public void createGame()
+    {
         int progress = this.controller.getMatch().getBoard().maxProgress();
         int lane = this.controller.getMatch().getBoard().maxLane();
 
@@ -67,30 +68,38 @@ public class WindowManager {
         showMatch();
     }
 
-    public void showMenue(){
-        if (doesMatchExist()){
+    public void showMenu()
+    {
+        if (doesMatchExist())
+        {
             matchFrame.setVisible(false);
         }
 
-        if (doesMenuExist()){
+        if (doesMenuExist())
+        {
             menuFrame.setupMenu();
             menuFrame.setVisible(true);
         }
-        else{
-            createMenue();
+        else
+        {
+            createMenu();
             menuFrame.setVisible(true);
         }
     }
 
-    public void showSaveSlots(){
-        if (saveSlotsDialog == null) {
+    public void showSaveSlots()
+    {
+        if (saveSlotsDialog == null)
+        {
             saveSlotsDialog = new SaveSlotsDialog(this);
             saveSlotsDialog.setVisible(true);
         }
     }
 
-    public void showLoadSlots(){
-        if (loadSlotsDialog == null){
+    public void showLoadSlots()
+    {
+        if (loadSlotsDialog == null)
+        {
         loadSlotsDialog = new LoadSlotsDialog(this);
         loadSlotsDialog.setVisible(true);
         }
@@ -98,7 +107,8 @@ public class WindowManager {
 
     public void showManuel()
     {
-        if (manualDialog == null) {
+        if (manualDialog == null)
+        {
             manualDialog = new Manual(this);
             manualDialog.setVisible(true);
         }
@@ -107,25 +117,31 @@ public class WindowManager {
          manualDialog.setVisible(true);
         }
     }
-    public void showMatch(){
-        if (doesMatchExist()){
+    public void showMatch()
+    {
+        if (doesMatchExist())
+        {
             matchFrame.setVisible(true);
         }
-        else {
+        else
+        {
             createGame();
             matchFrame.setVisible(true);
         }
 
-        if (doesMenuExist()){
+        if (doesMenuExist())
+        {
             menuFrame.setVisible(false);
         }
     }
 
-    public void showGameSettings(){
+    public void showGameSettings()
+    {
         menuFrame.setupSettings();
     }
 
-    public void saveGame(String slotDigit){
+    public void saveGame(String slotDigit)
+    {
         String filename = "saveSlot" + slotDigit + ".json";
         if(!controller.saveMatch(slotSave, filename))
         {
@@ -133,13 +149,17 @@ public class WindowManager {
                     "Abgeschlossene Spiele können nicht gespeichert werden.",
                     "Fehler",
                     JOptionPane.ERROR_MESSAGE);
-        } else
+        }
+        else
+        {
             JOptionPane.showMessageDialog(null,
                     "Speichern erfolgreich!",
                     "Erfolg",
                     JOptionPane.INFORMATION_MESSAGE);
+        }
     }
-    public void saveGameFile(String filepath){
+    public void saveGameFile(String filepath)
+    {
         FileSave fileSave = new FileSave();
         if(!controller.saveMatch(fileSave, filepath))
         {
@@ -147,19 +167,24 @@ public class WindowManager {
                     "Abgeschlossene Spiele können nicht gespeichert werden.",
                     "Fehler",
                     JOptionPane.ERROR_MESSAGE);
-        } else
+        }
+        else
+        {
             JOptionPane.showMessageDialog(null,
-                    "Speichern erfolgreich!",
-                    "Erfolg",
-                    JOptionPane.INFORMATION_MESSAGE);
+                "Speichern erfolgreich!",
+                "Erfolg",
+                JOptionPane.INFORMATION_MESSAGE);
+        }
     }
 
-    public void loadGame(String slotDigit){
+    public void loadGame(String slotDigit)
+    {
         String filename = "saveSlot" + slotDigit + ".json";
         try
         {
             this.controller = menuController.loadMatch(slotSave, filename);
-        } catch (RuntimeException e)
+        }
+        catch (RuntimeException e)
         {
             JOptionPane.showMessageDialog(null,
                     "Speicherstand ist beschädigt.",
@@ -167,106 +192,124 @@ public class WindowManager {
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
-
-
         createGame();
     }
 
-    public void loadGameFile(String filepath){
+    public void loadGameFile(String filepath)
+    {
         FileSave fileSave = new FileSave();
         try
         {
             this.controller = menuController.loadMatch(fileSave, filepath);
-        } catch (RuntimeException e)
+        }
+        catch (RuntimeException e)
         {
             JOptionPane.showMessageDialog(null, "Speicherstand ist beschädigt.");
             return;
         }
-
         createGame();
     }
 
-    public boolean deleteGameFile(String slotDigit){
+    public boolean deleteGameFile(String slotDigit)
+    {
         String filename = "saveSlot" + slotDigit + ".json";
         File file = new File("src/savefiles/"+filename);
         return file.delete();
     }
 
-    private boolean doesMenuExist (){
+    private boolean doesMenuExist ()
+    {
         return menuFrame != null;
     }
 
-    public boolean doesMatchExist (){
+    public boolean doesMatchExist ()
+    {
         return matchFrame != null;
     }
 
-    public void lockMenue(){
+    public void lockMenu()
+    {
        menuFrame.setRunningGame();
     }
 
-
-
-    public void gameSettings(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerEnums rockSpawnerEnum){
+    public void gameSettings(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerEnums rockSpawnerEnum)
+    {
         this.createController(playerAmount, maxLane, maxProgress, rockSpawnerEnum);
     }
 
-    public void closeSaveSlotsDialog(){
-        if(saveSlotsDialog != null){
+    public void closeSaveSlotsDialog()
+    {
+        if(saveSlotsDialog != null)
+        {
             saveSlotsDialog.dispose();
             saveSlotsDialog = null;
         }
     }
 
-    public void closeLoadSlotsDialog(){
-        if(loadSlotsDialog != null){
+    public void closeLoadSlotsDialog()
+    {
+        if(loadSlotsDialog != null)
+        {
             loadSlotsDialog.dispose();
             loadSlotsDialog = null;
         }
     }
 
-    public void closeManualDialog(){
-        if (manualDialog != null){
+    public void closeManualDialog()
+    {
+        if (manualDialog != null)
+        {
             manualDialog.dispose();
             manualDialog = null;
         }
     }
 
-    public void closeGameSettings(){
-        if (settings != null){
+    public void closeGameSettings()
+    {
+        if (settings != null)
+        {
             settings.dispose();
             settings = null;
         }
     }
 
-    public void closeMatch(){
-        if (matchFrame != null){
+    public void closeMatch()
+    {
+        if (matchFrame != null)
+        {
             matchFrame.dispose();
             matchFrame = null;
         }
     }
 
-    private RockSpawner getRockSpawner(RockSpawnerEnums rockSpawnerEnum){
+    private RockSpawner getRockSpawner(RockSpawnerEnums rockSpawnerEnum)
+    {
         RockSpawner rockSpawner;
-        if (rockSpawnerEnum == RockSpawnerEnums.DEFAULT){
+        if (rockSpawnerEnum == RockSpawnerEnums.DEFAULT)
+        {
             rockSpawner = new RandomRockSpawner();
-        } else if (rockSpawnerEnum == RockSpawnerEnums.BALANCED) {
+        }
+        else if (rockSpawnerEnum == RockSpawnerEnums.BALANCED)
+        {
             rockSpawner = new BalancedRockSpawner();
-        } else if (rockSpawnerEnum == RockSpawnerEnums.MEAN) {
+        }
+        else if (rockSpawnerEnum == RockSpawnerEnums.MEAN)
+        {
             rockSpawner = new MeanRockSpawner();
         }
-        else{
+        else
+        {
             rockSpawner = new RandomRockSpawner();
         }
-        System.out.println(rockSpawner);
         return rockSpawner;
     }
 
-    private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerEnums rockSpawnerEnum){
+    private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerEnums rockSpawnerEnum)
+    {
         RockSpawner rockSpawner = getRockSpawner(rockSpawnerEnum);
         Setup setup = new Setup();
         this.controller = setup.withBoard(maxLane, maxProgress)
                 .withPlayers(playerAmount).withRockSpawner(rockSpawner)
                 .build();
-
     }
 }

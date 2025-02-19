@@ -1,4 +1,4 @@
-package org.GUI.Manual;
+package org.GUI.manual;
 
 import org.GUI.Gallery;
 import javax.swing.*;

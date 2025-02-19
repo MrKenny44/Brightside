@@ -1,10 +1,9 @@
-package org.GUI.Manual;
+package org.GUI.manual;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
 import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
@@ -18,7 +17,6 @@ import java.util.Objects;
 
 public class Manual extends JDialog
 {
-
     private static final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .create();
@@ -27,8 +25,8 @@ public class Manual extends JDialog
     private static final Gallery gallery = Gallery.galleryInstance();
     private static final int border = gallery.scaleWidth(5);
 
-    public Manual(WindowManager windowManager){
-
+    public Manual(WindowManager windowManager)
+    {
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
             @Override

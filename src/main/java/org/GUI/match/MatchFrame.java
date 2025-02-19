@@ -7,10 +7,10 @@ import javax.swing.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
-public class MatchFrame extends JFrame {
-
-    public MatchFrame(WindowManager windowManager, MatchController controller, int boardWidth, int boardHeight) {
-
+public class MatchFrame extends JFrame
+{
+    public MatchFrame(WindowManager windowManager, MatchController controller, int boardWidth, int boardHeight)
+    {
         this.setTitle("Brightside");
         this.setIconImage(Gallery.loadPicture("/ships/Schiff_pink.png"));
         MatchPanel matchPanel = new MatchPanel(controller, windowManager, boardWidth, boardHeight);
@@ -29,7 +29,6 @@ public class MatchFrame extends JFrame {
                 }
             }
         });
-
         this.add(matchPanel);
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setUndecorated(true);
