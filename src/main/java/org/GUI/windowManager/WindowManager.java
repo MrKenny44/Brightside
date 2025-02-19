@@ -7,24 +7,26 @@ import org.GUI.menu.MenuFrame;
 import org.GUI.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
 import org.controller.MenuController;
+import org.model.board.BalancedRockSpawner;
+import org.model.board.MeanRockSpawner;
+import org.model.board.RandomRockSpawner;
+import org.model.board.RockSpawner;
 import org.model.matchConfig.Setup;
 import org.saveload.FileSave;
 import org.saveload.SlotSave;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
+import org.GUI.menu.SettingPanel.RockSpawnerEnums;
 
 
 public class WindowManager {
-    MenuController menuController;
-    MatchController controller;
-    MenuFrame menuFrame = null;
-    MatchFrame matchFrame = null;
-    SlotSave slotSave;
+    private final MenuController menuController;
+    private MatchController controller;
+    private MenuFrame menuFrame = null;
+    private MatchFrame matchFrame = null;
+    private final SlotSave slotSave;
 
-    Integer playerAmount = 2;
-    Integer maxLane = 5;
-    Integer maxProgress = 8;
 
     final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
     final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
@@ -57,14 +59,11 @@ public class WindowManager {
     }
     public void createGame(){
 
-        Setup setup = new Setup();
-        this.controller = setup.withBoard(getMaxLane(), getMaxProgress())
-                .withPlayers(getPlayerAmount())
-                .build();
+        int progress = this.controller.getMatch().getBoard().maxProgress();
+        int lane = this.controller.getMatch().getBoard().maxLane();
 
-        MatchFrame matchFrame = new MatchFrame(this, controller, this.maxProgress, this.maxLane);
-        this.matchFrame = matchFrame;
-        matchFrame.setSize(this.windowWidth, this.windowHeight);
+        this.matchFrame = new MatchFrame(this, this.controller, progress, lane);
+        this.matchFrame.setSize(this.windowWidth, this.windowHeight);
         showMatch();
     }
 
@@ -159,7 +158,7 @@ public class WindowManager {
         String filename = "saveSlot" + slotDigit + ".json";
         try
         {
-            controller = menuController.loadMatch(slotSave, filename);
+            this.controller = menuController.loadMatch(slotSave, filename);
         } catch (RuntimeException e)
         {
             JOptionPane.showMessageDialog(null,
@@ -169,32 +168,22 @@ public class WindowManager {
             return;
         }
 
-        int progress = controller.getMatch().getBoard().maxProgress();
-        int lane = controller.getMatch().getBoard().maxLane();
 
-        MatchFrame matchFrame = new MatchFrame(this, controller, progress, lane);
-        this.matchFrame = matchFrame;
-        matchFrame.setSize(this.windowWidth, this.windowHeight);
-        showMatch();
+        createGame();
     }
 
     public void loadGameFile(String filepath){
         FileSave fileSave = new FileSave();
         try
         {
-            controller = menuController.loadMatch(fileSave, filepath);
+            this.controller = menuController.loadMatch(fileSave, filepath);
         } catch (RuntimeException e)
         {
             JOptionPane.showMessageDialog(null, "Speicherstand ist beschädigt.");
             return;
         }
-        int progress = controller.getMatch().getBoard().maxProgress();
-        int lane = controller.getMatch().getBoard().maxLane();
 
-        MatchFrame matchFrame = new MatchFrame(this, controller, progress, lane);
-        this.matchFrame = matchFrame;
-        matchFrame.setSize(this.windowWidth, this.windowHeight);
-        showMatch();
+        createGame();
     }
 
     public boolean deleteGameFile(String slotDigit){
@@ -215,20 +204,10 @@ public class WindowManager {
        menuFrame.setRunningGame();
     }
 
-    public Integer getPlayerAmount(){
-        return playerAmount;
-    }
-    public Integer getMaxLane(){
-        return maxLane;
-    }
-    public Integer getMaxProgress(){
-        return maxProgress;
-    }
 
-    public void gameSettings(Integer playerAmount, Integer maxLane, Integer maxProgress){
-        this.playerAmount = playerAmount;
-        this.maxLane = maxLane;
-        this.maxProgress = maxProgress;
+
+    public void gameSettings(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerEnums rockSpawnerEnum){
+        this.createController(playerAmount, maxLane, maxProgress, rockSpawnerEnum);
     }
 
     public void closeSaveSlotsDialog(){
@@ -264,5 +243,30 @@ public class WindowManager {
             matchFrame.dispose();
             matchFrame = null;
         }
+    }
+
+    private RockSpawner getRockSpawner(RockSpawnerEnums rockSpawnerEnum){
+        RockSpawner rockSpawner;
+        if (rockSpawnerEnum == RockSpawnerEnums.DEFAULT){
+            rockSpawner = new RandomRockSpawner();
+        } else if (rockSpawnerEnum == RockSpawnerEnums.BALANCED) {
+            rockSpawner = new BalancedRockSpawner();
+        } else if (rockSpawnerEnum == RockSpawnerEnums.MEAN) {
+            rockSpawner = new MeanRockSpawner();
+        }
+        else{
+            rockSpawner = new RandomRockSpawner();
+        }
+        System.out.println(rockSpawner);
+        return rockSpawner;
+    }
+
+    private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerEnums rockSpawnerEnum){
+        RockSpawner rockSpawner = getRockSpawner(rockSpawnerEnum);
+        Setup setup = new Setup();
+        this.controller = setup.withBoard(maxLane, maxProgress)
+                .withPlayers(playerAmount).withRockSpawner(rockSpawner)
+                .build();
+
     }
 }
