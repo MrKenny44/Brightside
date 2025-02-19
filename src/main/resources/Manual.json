@@ -29,7 +29,7 @@
     },
     {
       "title": "Minen legen",
-      "text": "Der Spieler darf vier Minen in der Reihe vier Felder vor seinem Schiff platzieren.",
+      "text": "Der Spieler darf zwei Minen in der Reihe vier Felder vor seinem Schiff platzieren.",
       "picPath": ["/manual_pictures/before_mines.png", "/manual_pictures/after_mines.png"]
     },
     {
