@@ -28,7 +28,8 @@ public class CardPanel extends JPanel implements MouseListener {
         this.matchPanel = matchPanel;
 
         this.card = card;
-
+        this.setFocusable(true);
+        this.requestFocusInWindow();
         this.setPreferredSize(new Dimension(gallery.scaleWidth(width/2), gallery.scaleHeight(height/2)));
         this.setOpaque(false);
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -54,12 +55,12 @@ public class CardPanel extends JPanel implements MouseListener {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        matchPanel.chooseCard(card);
+
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
-
+        matchPanel.chooseCard(card);
     }
 
     @Override
