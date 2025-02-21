@@ -39,7 +39,7 @@
     },
     {
       "title": "Manöver",
-      "text": "Ein Schiff überspringt ein angrenzendes Schiff oder eine Mine.",
+      "text": "Ein Schiff überspringt ein gerade oder diagonal angrenzendes Schiff oder eine Mine.",
       "picPath": ["/manual_pictures/before_maneuver.png", "/manual_pictures/after_maneuver.png"]
     },
     {
