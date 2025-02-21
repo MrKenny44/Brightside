@@ -1,8 +1,9 @@
-package org.GUI.Manual;
+package org.GUI.manual;
 import org.GUI.Gallery;
 import java.awt.image.BufferedImage;
-public class ManualElement {
 
+public class ManualElement
+{
     public String title, text;
     public String[] picPath;
 
@@ -13,7 +14,8 @@ public class ManualElement {
         this.title = title;
     }
 
-    public BufferedImage[] loadImages(){
+    public BufferedImage[] loadImages()
+    {
         BufferedImage[] pics;
         int length = picPath.length;
         pics = new BufferedImage[length];

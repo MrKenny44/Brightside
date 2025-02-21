@@ -9,7 +9,8 @@ import javax.swing.JTable;
 import java.awt.*;
 import java.util.List;
 
-public class Scoreboard extends JPanel {
+public class Scoreboard extends JPanel
+{
     int border = 15;
     JTable scoreboard;
     MatchController controller;
@@ -17,26 +18,31 @@ public class Scoreboard extends JPanel {
     String[] columnNames = {"Platz", "Spieler"};
     String[][] values;
 
-    public Scoreboard(MatchController controller) {
+    public Scoreboard(MatchController controller)
+    {
         this.controller = controller;
         this.gallery = Gallery.galleryInstance();
         this.setLayout(new BorderLayout());
         update();
     }
 
-    private void fillScoreboard() {
+    private void fillScoreboard()
+    {
         List<Integer> winners = controller.getWinners();
         values = new String[winners.size()][columnNames.length];
         int rank = 1;
 
-        DefaultTableModel model = new DefaultTableModel(columnNames, 0) {
+        DefaultTableModel model = new DefaultTableModel(columnNames, 0)
+        {
             @Override
-            public boolean isCellEditable(int row, int column) {
+            public boolean isCellEditable(int row, int column)
+            {
                 return false;
             }
 
             @Override
-            public Class<?> getColumnClass(int columnIndex) {
+            public Class<?> getColumnClass(int columnIndex)
+            {
                 if (columnIndex == 1) {
                     return ImageIcon.class;
                 }
@@ -44,7 +50,8 @@ public class Scoreboard extends JPanel {
             }
         };
 
-        for (int i : winners) {
+        for (int i : winners)
+        {
             ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(i-1));
             model.addRow(new Object[]{String.valueOf(rank), playerIcon});
             rank ++;
@@ -52,8 +59,8 @@ public class Scoreboard extends JPanel {
         this.scoreboard = new JTable(model);
     }
 
-    public void update() {
-
+    public void update()
+    {
         if(controller.getWinners().isEmpty())
         {
             this.setVisible(false);
@@ -65,9 +72,9 @@ public class Scoreboard extends JPanel {
         this.fillScoreboard();
         this.setBorder(BorderFactory.createEmptyBorder(border, border, border, border));
 
-        DefaultTableCellRenderer dtcr = new DefaultTableCellRenderer();
-        dtcr.setHorizontalAlignment(JLabel.CENTER);
-        scoreboard.getColumnModel().getColumn(0).setCellRenderer(dtcr);
+        DefaultTableCellRenderer defaultTableCellRenderer = new DefaultTableCellRenderer();
+        defaultTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
+        scoreboard.getColumnModel().getColumn(0).setCellRenderer(defaultTableCellRenderer);
         scoreboard.setFont(gallery.getFont("scoreboardFont"));
         scoreboard.getTableHeader().setFont(gallery.getFont("scoreboardHeaderFont"));
 

@@ -10,17 +10,14 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class SouthPanel extends JPanel {
-
-
+public class SouthPanel extends JPanel
+{
     private final CardsPanel cardsPanel;
     private final Gallery gallery = Gallery.galleryInstance();
     private final JLabel drawPileNumber = new JLabel();
     private final JLabel discardPileNumber = new JLabel();
     private final BufferedImage cardBack = Gallery.loadPicture("/cards/CardBack.png");
-
     private final MatchController controller;
-
 
     public SouthPanel(MatchPanel matchPanel, MatchController controller)
     {
@@ -46,7 +43,8 @@ public class SouthPanel extends JPanel {
         innerPanel.setOpaque(false);
         JPanel drawPile = new JPanel(){
             @Override
-            public void paintComponent(Graphics g){
+            public void paintComponent(Graphics g)
+            {
                 g.drawImage(cardBack,0, 0,
                         gallery.scaleWidth(75),
                         gallery.scaleHeight(150),

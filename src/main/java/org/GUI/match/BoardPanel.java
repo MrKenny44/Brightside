@@ -4,7 +4,8 @@ import org.GUI.Gallery;
 import javax.swing.*;
 import java.awt.*;
 
-public class BoardPanel extends JPanel {
+public class BoardPanel extends JPanel
+{
     int currentWaveTile;
     int currentRockTile;
 
@@ -16,7 +17,8 @@ public class BoardPanel extends JPanel {
     final int TILE_SIZE = gallery.scaleWidth(64);
 
 
-    public BoardPanel(MatchPanel matchPanel, int boardWidth, int boardHeight) {
+    public BoardPanel(MatchPanel matchPanel, int boardWidth, int boardHeight)
+    {
         this.matchPanel = matchPanel;
         this.boardWidth = boardWidth;
         this.boardHeight = boardHeight;
@@ -34,8 +36,10 @@ public class BoardPanel extends JPanel {
         currentRockTile = 0;
     }
 
-    private void updateTile() {
-        if (currentLoop >= 0){
+    private void updateTile()
+    {
+        if (currentLoop >= 0)
+        {
             currentWaveTile = (currentWaveTile + 1) % (Gallery.wavesCount);
             currentRockTile = (currentRockTile + 1) % (Gallery.rockCount);
             currentLoop = 0;
@@ -45,20 +49,25 @@ public class BoardPanel extends JPanel {
         revalidate();
     }
 
-    private void initFields() {
-        for(int lane = 1; lane <= boardHeight; lane++) {
-            for(int progress = 1; progress <= boardWidth; progress++) {
+    private void initFields()
+    {
+        for(int lane = 1; lane <= boardHeight; lane++)
+        {
+            for(int progress = 1; progress <= boardWidth; progress++)
+            {
                 FieldPanel field = new FieldPanel(matchPanel, lane,progress,this);
                 this.add(field);
             }
         }
     }
 
-    public void updateBoardAnimation(){
+    public void updateBoardAnimation()
+    {
         updateTile();
     }
 
-    public void updateBoard(){
+    public void updateBoard()
+    {
         for(Component fp: this.getComponents())
         {
             ((FieldPanel) fp).updateField();

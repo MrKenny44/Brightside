@@ -5,7 +5,6 @@ import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -13,7 +12,8 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.util.List;
 
-public class FieldPanel extends JPanel {
+public class FieldPanel extends JPanel
+{
 
     private BufferedImage imgEntity = null;
     private Entity entity = null;
@@ -23,14 +23,13 @@ public class FieldPanel extends JPanel {
     private final int lane;
     private final int progress;
 
-
     private BufferedImage markerImage;
     private boolean shipOfCurrentPlayer = false;
     private final MatchPanel matchPanel;
 
 
-    public FieldPanel(MatchPanel matchPanel, int lane, int progress, BoardPanel board) {
-
+    public FieldPanel(MatchPanel matchPanel, int lane, int progress, BoardPanel board)
+    {
         this.matchPanel = matchPanel;
         this.lane = lane;
         this.progress = progress;
@@ -43,9 +42,11 @@ public class FieldPanel extends JPanel {
         this.setMinimumSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
         this.setMaximumSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
         this.setOpaque(false);
-        this.addMouseListener(new MouseAdapter() {
+        this.addMouseListener(new MouseAdapter()
+        {
             @Override
-            public void mousePressed(MouseEvent e) {
+            public void mousePressed(MouseEvent e)
+            {
                 super.mousePressed(e);
                 matchPanel.setTarget(new Coordinate(lane, progress));
             }
@@ -88,24 +89,29 @@ public class FieldPanel extends JPanel {
         }
     }
 
-    private BufferedImage getEntityImg (Entity entity){
+    private BufferedImage getEntityImg (Entity entity)
+    {
         this.entity = entity;
-        if (entity instanceof Ship ship){
+        if (entity instanceof Ship ship)
+        {
             int player = ship.playerID();
             shipOfCurrentPlayer = (player == matchPanel.getCurrentPlayer().getPlayerID());
             return matchPanel.gallery.shipAtlas.get(player-1);
 
         }
-        else if (entity instanceof Rock){
+        else if (entity instanceof Rock)
+        {
             return matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
         }
-        else if (entity instanceof Mine){
+        else if (entity instanceof Mine)
+        {
             return matchPanel.gallery.mineAtlas.getFirst();
         }
         return null;
     }
 
-    public void paintComponent(Graphics g) {
+    public void paintComponent(Graphics g)
+    {
         super.paintComponent(g);
 
         g.drawImage(matchPanel.gallery.waveAtlas.get(boardPanel.currentWaveTile),
@@ -113,7 +119,8 @@ public class FieldPanel extends JPanel {
 
         g.drawImage(markerImage,0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 
-        if (this.entity instanceof Ship){
+        if (this.entity instanceof Ship)
+        {
             if(shipOfCurrentPlayer)
             {
                 g.drawImage(matchPanel.gallery.shipHighlight, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);

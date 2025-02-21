@@ -7,14 +7,11 @@ import java.util.List;
 
 public class CardsPanel extends JPanel
 {
-
     private final MatchPanel matchPanel;
 
     public CardsPanel(MatchPanel matchPanel)
     {
         this.matchPanel = matchPanel;
-
-
         this.setLayout(new FlowLayout());
         this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         this.setOpaque(false);
@@ -34,7 +31,6 @@ public class CardsPanel extends JPanel
         {
             this.add(new CardPanel(this.matchPanel, c));
         }
-
 
         this.repaint();
     }

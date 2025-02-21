@@ -1,7 +1,6 @@
 package org.GUI.menu;
 
 import org.GUI.windowManager.WindowManager;
-
 import javax.swing.*;
 import java.awt.*;
 
@@ -31,27 +30,34 @@ public class MenuPanel extends JPanel
         }
         update();
     }
-    private void startNewGame(){
+    private void startNewGame()
+    {
         windowManager.closeLoadSlotsDialog();
         windowManager.closeMatch();
         windowManager.showGameSettings();
     }
 
-    private void loadGame(){
+    private void loadGame()
+    {
         windowManager.closeGameSettings();
         windowManager.showLoadSlots();
     }
 
-    public void setRunningGame(){
-        for (Component component : buttonPanel.getComponents()) {
-            if (component instanceof JButton button) {
-                if (button.getText().equals("Start") || button.getText().equals("Weiter")) {
+    public void setRunningGame()
+    {
+        for (Component component : buttonPanel.getComponents())
+        {
+            if (component instanceof JButton button)
+            {
+                if (button.getText().equals("Start") || button.getText().equals("Weiter"))
+                {
                     button.setText("Weiter");
                 }
                 button.setEnabled(true);
             }
         }
-        if(newGame == null){
+        if(newGame == null)
+        {
             newGame = MenuFrame.configureButton("Neues Spiel");
             newGame.addActionListener(_ -> startNewGame());
             buttonPanel.add(newGame, BorderLayout.AFTER_LAST_LINE);
@@ -60,7 +66,6 @@ public class MenuPanel extends JPanel
 
     private void setupButtonPanel()
     {
-
         JButton start =  MenuFrame.configureButton("Start");
         start.addActionListener(_ -> startGame());
 

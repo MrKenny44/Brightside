@@ -1,10 +1,9 @@
-package org.GUI.Manual;
+package org.GUI.manual;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
 import org.GUI.Gallery;
 import org.GUI.windowManager.WindowManager;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
@@ -18,7 +17,6 @@ import java.util.Objects;
 
 public class Manual extends JDialog
 {
-
     private static final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .create();
@@ -27,12 +25,14 @@ public class Manual extends JDialog
     private static final Gallery gallery = Gallery.galleryInstance();
     private static final int border = gallery.scaleWidth(5);
 
-    public Manual(WindowManager windowManager){
-
+    public Manual(WindowManager windowManager)
+    {
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        addWindowListener(new WindowAdapter() {
+        addWindowListener(new WindowAdapter()
+        {
             @Override
-            public void windowClosing(WindowEvent e) {
+            public void windowClosing(WindowEvent e)
+            {
                 windowManager.closeManualDialog();
             }
         });
@@ -60,18 +60,17 @@ public class Manual extends JDialog
             scrollPanel.add(new ManualPanel(me.title, me.text, me.loadImages()));
         }
 
-
         JScrollPane jspPane = new JScrollPane(scrollPanel);
         jspPane.createVerticalScrollBar();
         jspPane.setVisible(true);
         JScrollBar vertical = jspPane.getVerticalScrollBar();
         vertical.setUnitIncrement(30);
         this.add(jspPane);
-
         SwingUtilities.invokeLater(() -> vertical.setValue(vertical.getMinimum()));
     }
 
-    private ManualElement deserialize(JsonElement jsonElement) {
+    private ManualElement deserialize(JsonElement jsonElement)
+    {
         return gson.fromJson(jsonElement, ManualElement.class);
     }
 
@@ -81,14 +80,16 @@ public class Manual extends JDialog
 
         try (
             InputStream inputStream = getClass().getResourceAsStream(manuelFile);
-            JsonReader reader = new JsonReader(new InputStreamReader(Objects.requireNonNull(inputStream), StandardCharsets.UTF_8))) {
+            JsonReader reader = new JsonReader(new InputStreamReader(Objects.requireNonNull(inputStream), StandardCharsets.UTF_8)))
+        {
             JsonElement jsonElement = JsonParser.parseReader(reader);
             JsonArray jsonArray = jsonElement.getAsJsonObject().getAsJsonArray("Anleitungsinhalt");
             for(JsonElement jm: jsonArray)
             {
                 manualElements.add(deserialize(jm));
             }
-        }catch (IOException ioException)
+        }
+        catch (IOException ioException)
         {
             System.err.println(ioException.getMessage());
         }
