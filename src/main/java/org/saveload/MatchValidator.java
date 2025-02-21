@@ -1,13 +1,12 @@
 package org.saveload;
 
-import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.MoveResolver;
 import org.model.cards.Card;
 import org.model.entities.Entity;
-import org.model.matchConfig.Match;
-import org.model.matchConfig.Player;
-import org.model.matchConfig.Setup;
+import org.model.match.Match;
+import org.model.match.Player;
+import org.model.match.Setup;
 
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -1,4 +1,4 @@
-package org.model.matchConfig;
+package org.model.match;
 
 public class Player {
 

@@ -1,4 +1,4 @@
-package org.model.matchConfig;
+package org.model.match;
 
 import org.model.cards.*;
 import java.util.ArrayList;

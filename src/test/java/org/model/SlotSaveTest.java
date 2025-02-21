@@ -4,9 +4,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
-import org.model.matchConfig.Match;
-import org.model.matchConfig.Player;
-import org.model.matchConfig.Setup;
+import org.model.match.Match;
+import org.model.match.Player;
+import org.model.match.Setup;
 import org.saveload.SlotSave;
 
 import java.util.HashMap;

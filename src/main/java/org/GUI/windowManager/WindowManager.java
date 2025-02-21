@@ -11,7 +11,7 @@ import org.model.board.BalancedRockSpawner;
 import org.model.board.MeanRockSpawner;
 import org.model.board.RandomRockSpawner;
 import org.model.board.RockSpawner;
-import org.model.matchConfig.Setup;
+import org.model.match.Setup;
 import org.saveload.FileSave;
 import org.saveload.SlotSave;
 import javax.swing.*;
