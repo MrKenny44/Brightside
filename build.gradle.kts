@@ -14,7 +14,7 @@ java {
 }
 
 application {
-    mainClass = "org.GUI.windowManager.WindowManager"
+    mainClass = "org.main.Main"
 }
 
 repositories {

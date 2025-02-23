@@ -43,12 +43,6 @@ public class WindowManager
         menuController = new MenuController();
     }
 
-    public static void main(String[] args)
-    {
-        WindowManager win = new WindowManager();
-        win.showMenu();
-    }
-
     private void createMenu()
     {
         MenuFrame menuFrame = new MenuFrame(this);
