@@ -9,8 +9,8 @@ import java.awt.event.MouseListener;
 
 public class CardPanel extends JPanel implements MouseListener
 {
-    private static final int width = 162;
-    private static final int height = 302;
+    private static final int width = 162/2;
+    private static final int height = 302/2;
     private final Card card;
     private final MatchPanel matchPanel;
     private final Gallery gallery = Gallery.galleryInstance();
@@ -23,8 +23,8 @@ public class CardPanel extends JPanel implements MouseListener
         this.card = card;
         this.setFocusable(true);
         this.requestFocusInWindow();
-        this.setPreferredSize(new Dimension(gallery.scaleWidth((int) (width*0.75)), gallery.scaleHeight((int) (height * 0.75))));
-        //this.setOpaque(false);
+        this.setPreferredSize(new Dimension(gallery.scaleWidth((width)), gallery.scaleHeight(height)));
+        this.setOpaque(false);
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.addMouseListener(this);
 
@@ -45,7 +45,7 @@ public class CardPanel extends JPanel implements MouseListener
     public void paintComponent(Graphics g)
     {
         super.paintComponent(g);
-        g.drawImage(matchPanel.gallery.cards.get(card.getClass().toString()), 0,0, gallery.scaleWidth(150/2), gallery.scaleHeight(300/2), null);
+        g.drawImage(matchPanel.gallery.cards.get(card.getClass().toString()), 0,0, gallery.scaleWidth(width), gallery.scaleHeight(height), null);
     }
 
     @Override
