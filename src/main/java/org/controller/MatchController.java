@@ -33,7 +33,6 @@ public class MatchController {
     int requiredFields;
     IMemento memento;
 
-
     public MatchController(Match match)
     {
         this.match = match;
@@ -168,10 +167,6 @@ public class MatchController {
         hoverTargets.clear();
     }
 
-    public boolean newRoundStarted() {
-        return match.getNumberTurns() == 0;
-    }
-
     public int rounds() {
         return match.getNumberRounds();
     }
@@ -192,18 +187,6 @@ public class MatchController {
     public boolean saveMatch(Persistence repo, String matchIdentification)
     {
         return repo.save(matchIdentification, match);
-    }
-
-
-    public boolean loadMatch(Persistence repo, String matchIdentification)
-    {
-        try
-        {
-            match = repo.load(matchIdentification);
-            return true;
-        } catch (RuntimeException e) {
-            return false;
-        }
     }
 
     public HashMap<Coordinate, Entity> getBoard()
