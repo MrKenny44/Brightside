@@ -1,6 +1,6 @@
 package org.saveload;
 
-import org.model.matchConfig.Match;
+import org.model.match.Match;
 
 import java.io.File;
 import java.io.FileNotFoundException;

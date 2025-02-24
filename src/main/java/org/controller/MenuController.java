@@ -1,8 +1,7 @@
 package org.controller;
 
-import org.model.matchConfig.Match;
+import org.model.match.Match;
 import org.saveload.Persistence;
-import org.util.T2;
 
 public class MenuController {
 

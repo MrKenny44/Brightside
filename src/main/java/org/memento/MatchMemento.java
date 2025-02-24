@@ -1,6 +1,6 @@
 package org.memento;
 
-import org.model.matchConfig.Match;
+import org.model.match.Match;
 
 /**
  * MatchMemento speichert einen früheren Match Zustand im JSON Format.

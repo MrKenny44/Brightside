@@ -9,7 +9,7 @@ import org.model.board.Coordinate;
 import org.model.cards.*;
 import org.model.entities.Mine;
 import org.model.entities.Ship;
-import org.model.matchConfig.Setup;
+import org.model.match.Setup;
 
 import static org.junit.jupiter.api.Assertions.*;
 

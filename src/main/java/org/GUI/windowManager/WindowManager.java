@@ -11,7 +11,7 @@ import org.model.board.BalancedRockSpawner;
 import org.model.board.MeanRockSpawner;
 import org.model.board.RandomRockSpawner;
 import org.model.board.RockSpawner;
-import org.model.matchConfig.Setup;
+import org.model.match.Setup;
 import org.saveload.FileSave;
 import org.saveload.SlotSave;
 import javax.swing.*;
@@ -41,12 +41,6 @@ public class WindowManager
     {
         this.slotSave = new SlotSave();
         menuController = new MenuController();
-    }
-
-    public static void main(String[] args)
-    {
-        WindowManager win = new WindowManager();
-        win.showMenu();
     }
 
     private void createMenu()

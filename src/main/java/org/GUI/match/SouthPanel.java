@@ -3,7 +3,7 @@ package org.GUI.match;
 
 import org.GUI.Gallery;
 import org.controller.MatchController;
-import org.model.matchConfig.Loadout;
+import org.model.match.Loadout;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

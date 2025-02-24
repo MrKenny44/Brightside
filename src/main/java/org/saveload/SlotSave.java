@@ -6,7 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import org.controller.MatchController;
-import org.model.matchConfig.Match;
+import org.model.match.Match;
 
 import java.io.*;
 

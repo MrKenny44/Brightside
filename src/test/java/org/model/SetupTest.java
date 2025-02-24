@@ -5,7 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import org.model.cards.*;
-import org.model.matchConfig.*;
+import org.model.match.*;
 
 import java.util.ArrayList;
 import java.util.List;

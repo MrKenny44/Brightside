@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 import org.model.board.MoveResolver;
-import org.model.matchConfig.Match;
+import org.model.match.Match;
 import org.model.board.RockSpawner;
 import org.model.cards.Card;
 import org.model.entities.Entity;

@@ -1,9 +1,8 @@
  package org.model;
 
 import org.junit.jupiter.api.*;
-import org.model.matchConfig.Match;
-import org.model.matchConfig.Player;
-import org.model.matchConfig.Setup;
+import org.model.match.Match;
+import org.model.match.Setup;
 import org.model.moves.ForwardMove;
 
 import static org.junit.jupiter.api.Assertions.*;
