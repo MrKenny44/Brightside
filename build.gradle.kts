@@ -4,7 +4,7 @@ plugins {
     jacoco
 }
 
-group = "org.example"
+group = "org.modellierung-gamification"
 version = "1.0-SNAPSHOT"
 
 java {
