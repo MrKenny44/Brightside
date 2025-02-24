@@ -9,5 +9,4 @@ public class Main
         WindowManager win = new WindowManager();
         win.showMenu();
     }
-
 }

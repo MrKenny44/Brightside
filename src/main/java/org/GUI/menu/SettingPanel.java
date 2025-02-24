@@ -19,10 +19,12 @@ public class SettingPanel extends JPanel
         MEAN("Fies");
 
         private final String text;
-        RockSpawnerEnums(String text) {
+        RockSpawnerEnums(String text)
+        {
             this.text = text;
         }
-        public String getText() {
+        public String getText()
+        {
             return text;
         }
     }
