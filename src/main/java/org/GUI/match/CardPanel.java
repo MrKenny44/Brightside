@@ -9,8 +9,8 @@ import java.awt.event.MouseListener;
 
 public class CardPanel extends JPanel implements MouseListener
 {
-    private static final int width = 162/2;
-    private static final int height = 302/2;
+    private static final int width = (int) (162*0.6);
+    private static final int height = (int) (302 *0.6);
     private final Card card;
     private final MatchPanel matchPanel;
     private final Gallery gallery = Gallery.galleryInstance();
