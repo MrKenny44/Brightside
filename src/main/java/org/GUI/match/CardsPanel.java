@@ -13,7 +13,7 @@ public class CardsPanel extends JPanel
     {
         this.matchPanel = matchPanel;
         this.setLayout(new FlowLayout());
-        this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        //this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         this.setOpaque(false);
         updateCards();
     }

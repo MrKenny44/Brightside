@@ -11,6 +11,8 @@ import org.model.entities.Mine;
 import org.model.entities.Ship;
 import org.model.match.Setup;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class MatchControllerTest {
@@ -199,5 +201,42 @@ class MatchControllerTest {
         }
         assertEquals(2, matchController.rounds());
     }
+
+    @Test
+    void setting_hover_targets_should_set_hover_targets()
+    {
+        Card c = new ForwardOne();
+        matchController.setHoverTargets(c);
+        List<Coordinate> hoverTargets = matchController.getHoverTargets();
+        List<Coordinate> possibleTargets = c.possibleTargets(matchController.getMatch().getBoard(),
+                matchController.getMatch().getCurrentPlayerPosition(),
+                matchController.getCurrentPlayer().getPlayerID());
+
+        assertEquals(hoverTargets.size(), possibleTargets.size());
+        assertEquals(hoverTargets.getFirst(), possibleTargets.getFirst());
+    }
+
+    @Test
+    void hovering_over_nothing_should_remove_hover_targets()
+    {
+        Card c = new LayMines();
+        matchController.chooseCard(c);
+        matchController.setHoverTargets(null);
+        assertEquals(0, matchController.getHoverTargets().size());
+    }
+
+    @Test
+    void hovering_over_different_card_than_locked_should_reset_gui_parameters()
+    {
+        Card c = new LayMines();
+        matchController.chooseCard(c);
+        matchController.setHoverTargets(new ForwardOne());
+        assertEquals(-1, matchController.getRequiredFields());
+        assertEquals(0, matchController.getTargetIndex());
+        assertEquals(0 , matchController.getPossibleTargets().size());
+        assertNull(matchController.getLockedCard());
+        assertNull(matchController.getTargets());
+    }
+
 
 }

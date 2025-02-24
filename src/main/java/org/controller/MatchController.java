@@ -223,7 +223,6 @@ public class MatchController {
 
     public void setHoverTargets(Card card)
     {
-
         if(lockedCard != null && card != null && !lockedCard.equals(card))
         {
             resetGUIParameters();

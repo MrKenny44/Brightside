@@ -23,8 +23,8 @@ public class CardPanel extends JPanel implements MouseListener
         this.card = card;
         this.setFocusable(true);
         this.requestFocusInWindow();
-        this.setPreferredSize(new Dimension(gallery.scaleWidth(width/2), gallery.scaleHeight(height/2)));
-        this.setOpaque(false);
+        this.setPreferredSize(new Dimension(gallery.scaleWidth((int) (width*0.75)), gallery.scaleHeight((int) (height * 0.75))));
+        //this.setOpaque(false);
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.addMouseListener(this);
 
