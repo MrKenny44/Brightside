@@ -1,6 +1,8 @@
  package org.model;
 
 import org.junit.jupiter.api.*;
+import org.memento.IMemento;
+import org.memento.MatchMemento;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
@@ -63,7 +65,18 @@ public class MatchTest {
         assertNotEquals("", match.getTranscript());
     }
 
+    @Test
+    @DisplayName("Loading a memento should return correct state")
+    public void loading_memento_returns_correct_state()
+    {
+        MatchMemento matchMemento = (MatchMemento) match.stateInMemento();
+        String json = matchMemento.getState();
+        match.stateFromMemento(matchMemento);
+        MatchMemento matchMemento2 = (MatchMemento) match.stateInMemento();
+        String json2 = matchMemento2.getState();
+        assertEquals(json, json2);
 
+    }
 
 
 
