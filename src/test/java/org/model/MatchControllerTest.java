@@ -179,9 +179,9 @@ class MatchControllerTest {
     void choosing_the_same_Coordinate_for_laymines_twice_should_remove_it_from_targets() {
         matchController.chooseCard(new LayMines());
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.setTarget(new Coordinate(0, currentPlayerPosition.progress() + 4));
+        matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
         // Remove the first target
-        matchController.setTarget(new Coordinate(0, currentPlayerPosition.progress() + 4));
+        matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
         matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress() + 4));
 
         assertEquals(new Coordinate(1, currentPlayerPosition.progress() + 4), matchController.getTargets()[0], "Remaining target should be (1,currentPlayerposition.progress() + 4)");
