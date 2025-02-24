@@ -46,7 +46,7 @@ tasks.test {
     finalizedBy(tasks.jacocoTestReport) //Ruft funktion auf, wenn "./gradlew test" im Terminal eingegeben wird.
 }
 
-tasks.jacocoTestReport { //Der Bericht wird immer nach dem Testlauf generiert. Findet man in "/build/reports/tests/test/index.html"
+tasks.jacocoTestReport { //Der Bericht wird immer nach dem Testlauf generiert. Findet man in "/build/reports/tests/test/index.html", coverage unter "/build/reports/jacoco/test/html/index.html"
     dependsOn(tasks.test) // Die Tests müssen vor dem Bericht ausgeführt werden
     reports {
         xml.required.set(false)
