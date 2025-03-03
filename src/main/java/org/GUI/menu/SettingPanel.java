@@ -75,7 +75,7 @@ public class SettingPanel extends JPanel
         if (source instanceof JRadioButton radioButton)
         {
             String radioText = radioButton.getText();
-            String[] splitedText = radioText.split("X");
+            String[] splitedText = radioText.split("×");
 
             this.maxLane = Integer.parseInt(splitedText[0]);
             this.maxProgress = Integer.parseInt(splitedText[1]);
