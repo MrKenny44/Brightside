@@ -1,5 +1,6 @@
 package org.controller;
 
+import org.memento.Caretaker;
 import org.memento.IMemento;
 import org.memento.MementoOriginator;
 import org.model.board.Coordinate;
@@ -31,12 +32,12 @@ public class MatchController {
     List<Coordinate> possibleTargets = new ArrayList<>();
     List<Coordinate> hoverTargets = new ArrayList<>();
     int requiredFields;
-    IMemento memento;
+    Caretaker matchCaretaker;
 
     public MatchController(Match match)
     {
         this.match = match;
-        memento = match.stateInMemento();
+        this.matchCaretaker = new Caretaker(match);
     }
 
 
@@ -51,7 +52,7 @@ public class MatchController {
         match.executeMove(moveFactory.produceMove(locked, t));
         if(wasWinningMove(numberPlayersBefore))
         {
-            memento = match.stateInMemento();
+            matchCaretaker.saveState(match);
         }
     }
 
@@ -175,12 +176,12 @@ public class MatchController {
     {
         match.endTurn();
         resetGUIParameters();
-        memento = match.stateInMemento();
+        matchCaretaker.saveState(match);
     }
 
     public void resetTurn()
     {
-        match.stateFromMemento(memento);
+        matchCaretaker.restoreState(match);
         resetGUIParameters();
     }
 
@@ -241,9 +242,6 @@ public class MatchController {
     {
         return hoverTargets;
     }
-
-
-
 
 }
 
