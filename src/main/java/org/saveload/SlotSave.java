@@ -13,8 +13,8 @@ import java.io.*;
 /**
  * <p>SlotSave wird zum Speichern und Laden von Spielständen auf den gegebenen Speicherslots verwendet.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Agiert als Injektor für {@link Persistence} Interface Parameter
- * in Speicher-, und Lade-Methoden vom {@link MatchController}.</p>
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Implementierung des {@link Persistence} Interfaces; wird als Parameter
+ * in Speicher-, und Lade-Methoden vom {@link MatchController} injiziert.</p>
  */
 public class SlotSave implements Persistence {
 
