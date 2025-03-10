@@ -61,20 +61,7 @@ public class SlotSave implements Persistence {
         {
             System.err.println("Match is not running. Cant save finished match.");
             return false;
-        }/*
-        try
-        {
-            File file = new File(SAVE_FOLDER, slot);
-            try (FileWriter writer = new FileWriter(file))
-            {
-                writer.write(loadAutoSaveJson());
-            }
-            return true;
-        } catch (IOException e)
-        {
-            throw new RuntimeException(e);
-        }*/
-        String matchJson = serialize(match);
+        }
         try
         {
             File directory = new File(SlotSave.SAVE_FOLDER);

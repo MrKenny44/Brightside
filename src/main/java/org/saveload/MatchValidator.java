@@ -14,7 +14,8 @@ import java.util.List;
 
 public class MatchValidator {
 
-    public boolean validate(Match match) {
+    public boolean validate(Match match)
+    {
         if(!currentPlayerIsValid(match))
         {
             System.out.println("Current Player is not valid");
@@ -64,7 +65,8 @@ public class MatchValidator {
     }
 
 
-    private boolean currentPlayerIsValid(Match match) {
+    private boolean currentPlayerIsValid(Match match)
+    {
         int currentPlayer = match.getCurrentPlayer();
         if(!match.getActivePlayers().contains(currentPlayer))
         {
@@ -80,7 +82,8 @@ public class MatchValidator {
         return false;
     }
 
-    private boolean boardIsValid(Match match) {
+    private boolean boardIsValid(Match match)
+    {
         MoveResolver board = match.getBoard();
         if(board == null)
         {
@@ -117,7 +120,8 @@ public class MatchValidator {
 
         }
 
-        for (int player : board.winners()) {
+        for (int player : board.winners())
+        {
             try
             {
                 System.out.println("Player " + player + " has won");
@@ -128,12 +132,6 @@ public class MatchValidator {
             {
             }
         }
-/*
-        if(board.rockSpawner() == null)
-        {
-            System.out.println("Rock Spawner");
-            return false;
-        }*/
         return true;
     }
 
@@ -141,7 +139,8 @@ public class MatchValidator {
     {
         MoveResolver board = match.getBoard();
 
-        for (int player : match.getActivePlayers()) {
+        for (int player : match.getActivePlayers())
+        {
             try
             {
                 board.findShip(player);
@@ -174,7 +173,8 @@ public class MatchValidator {
     private boolean cardsAreValid(Match match)
     {
 
-        for (Player player : match.getPlayers()) {
+        for (Player player : match.getPlayers())
+        {
             List<String> cards = new ArrayList<>();
             for (Card c : match.getCardSelection())
             {
