@@ -3,7 +3,6 @@ package org.GUI.match;
 import org.GUI.Gallery;
 import org.model.cards.Card;
 import org.tiles.TileSheet;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
