@@ -55,14 +55,9 @@ public class MeanRockSpawner implements RockSpawner
 
 	List<Coordinate> positionsInFrontOfFurthestShips(Board board)
 	{
-		var boardLayout = board.boardLayout();
+		var highestProgress = highestProgress(board);
 
-		var highestProgress
-				= boardLayout.entrySet().stream()
-				.filter((entry) -> entry.getValue().isShip())
-				.map((entry) -> entry.getKey().progress())
-				.max(Integer::compare)
-				.orElse(1);
+		var boardLayout = board.boardLayout();
 
 		return boardLayout.entrySet().stream()
 				.filter((entry) -> entry.getValue().isShip())
