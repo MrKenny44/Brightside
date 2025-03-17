@@ -13,11 +13,26 @@ public class InactiveRockSpawner implements RockSpawner
 	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Unterschiedliche Klassen des Interfaces
 	 * {@link RockSpawner} wählen die neue Position des Felsens unterschiedlich aus.</p>
 	 *
-	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen ist
+	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen wäre
 	 * @return Das unveränderte Spielbrett
 	 */
 	@Override
 	public Board spawnRock(Board board)
+	{
+		return board;
+	}
+
+	/**
+	 * <p>Tut nichts. Das übergebene Spielbrett wird unverändert zurückgegeben.</p>
+	 *
+	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Unterschiedliche Klassen des Interfaces
+	 * {@link RockSpawner} wählen die neue Position des Felsens unterschiedlich aus.</p>
+	 *
+	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen wäre
+	 * @return Das unveränderte Spielbrett
+	 */
+	@Override
+	public Board prepareRocks(Board board)
 	{
 		return board;
 	}
