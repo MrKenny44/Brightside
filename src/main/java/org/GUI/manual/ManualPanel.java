@@ -28,7 +28,7 @@ public class ManualPanel extends JPanel
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(new BorderLayout());
         JLabel titleLabel = new JLabel(title);
-        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        //titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
         titleLabel.setFont(gallery.getFont("scoreboardHeaderFont"));
         titlePanel.setBorder(BorderFactory.createMatteBorder(0,0, titleBorder,0, Color.DARK_GRAY));
         titlePanel.add(titleLabel, BorderLayout.NORTH);

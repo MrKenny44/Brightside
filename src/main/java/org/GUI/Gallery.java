@@ -28,7 +28,7 @@ public class Gallery
     private static final String wavesPfad = "/waves/waves.png";
     private static final String rockPfad = "/rocks/Felsen_oben.png";
     private static final String shipPfad = "/ships/Schiffe.png";
-    private static final String cardPfad = "/cards/cards.png";
+    private static final String cardPfad = "/cards/cards_ger.png";
     private static final String markerPfad = "/marker/Fieldmarker_64x32.png";
     private static final String minePfad = "/mine/Mine.png";
     private static final String shipHighlightPfad = "/ships/Schiff_ausgewaehlt.png";

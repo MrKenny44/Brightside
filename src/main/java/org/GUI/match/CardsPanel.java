@@ -8,30 +8,46 @@ import java.util.List;
 public class CardsPanel extends JPanel
 {
     private final MatchPanel matchPanel;
+    private JPanel innerPanel;
 
     public CardsPanel(MatchPanel matchPanel)
     {
         this.matchPanel = matchPanel;
-        this.setLayout(new FlowLayout());
-        this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        this.setLayout(new BorderLayout());
         this.setOpaque(false);
+        setup();
         updateCards();
+    }
+
+    private void setup()
+    {
+        innerPanel = new JPanel();
+        innerPanel.setOpaque(false);
+
+        JScrollPane jspPane = new JScrollPane(innerPanel);
+        jspPane.setOpaque(false);
+
+        jspPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        jspPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+        jspPane.getViewport().setOpaque(false);
+        JScrollBar horizontal = jspPane.getHorizontalScrollBar();
+        horizontal.setVisible(false);
+        horizontal.setUnitIncrement(30);
+        horizontal.setOpaque(false);
+        this.add(jspPane);
     }
 
     public void updateCards()
     {
         List<Card> playerHand = matchPanel.getCurrentHand();
 
-        for(Component c :this.getComponents())
-        {
-            this.remove(c);
-        }
+        innerPanel.removeAll();
 
         for(Card c: playerHand)
         {
-            this.add(new CardPanel(this.matchPanel, c));
+            innerPanel.add(new CardPanel(this.matchPanel, c));
         }
-
+        this.revalidate();
         this.repaint();
     }
 }
