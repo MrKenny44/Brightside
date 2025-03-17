@@ -43,12 +43,11 @@ public class Match implements MementoOriginator
 			activePlayers.add(p.getPlayerID());
 		}
 		// decorate if transcriptionflag is set
-		if(transcribe) {
-			TranscribingBoard transcribingBoard = new TranscribingBoard(board);
-			this.liveTranscript = transcribingBoard.getTranscript();
-			this.board = transcribingBoard;
-		} else
-			this.board = board;
+
+		TranscribingBoard transcribingBoard = new TranscribingBoard(board);
+		this.liveTranscript = transcribingBoard.getTranscript();
+		this.board = transcribingBoard;
+
 		this.currentPlayer = startingPlayer.getPlayerID();
 		this.running = true;
 		this.autoSaving = new AutoSaving();
@@ -66,6 +65,8 @@ public class Match implements MementoOriginator
 			}
 			removeWinners();
 		}
+		System.out.println(get);
+		System.out.println(liveTranscript.toString());
 		return board;
 	}
 

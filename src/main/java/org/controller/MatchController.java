@@ -237,5 +237,9 @@ public class MatchController {
         return hoverTargets;
     }
 
+    public String getTranscript()
+    {
+        return match.getTranscript();
+    }
 }
 
