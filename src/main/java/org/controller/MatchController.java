@@ -1,8 +1,6 @@
 package org.controller;
 
 import org.memento.Caretaker;
-import org.memento.IMemento;
-import org.memento.MementoOriginator;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.match.Match;
