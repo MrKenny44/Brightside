@@ -7,14 +7,14 @@ import org.model.board.Coordinate;
 import org.model.match.Match;
 import org.model.match.Player;
 import org.model.match.Setup;
+import org.model.moves.ForwardMove;
 import org.saveload.SlotSave;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class SlotSaveTest {
     SlotSave slotSave;
@@ -131,6 +131,14 @@ public class SlotSaveTest {
         slotSave.save(SlotSave.SAVE_SLOT_DEV, match);
         slotSave.delete(SlotSave.SAVE_SLOT_DEV);
         assertTrue(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
+    }
+
+    @Test
+    void saving_finished_match_should_return_false()
+    {
+        while(match.getActivePlayers().size()!=1)
+            match.executeMove(new ForwardMove(match.getBoard().maxProgress()));
+        assertFalse(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
     }
 
 
