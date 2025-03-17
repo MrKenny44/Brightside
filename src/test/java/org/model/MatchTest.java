@@ -87,9 +87,7 @@ public class MatchTest {
     public void winning_player_should_be_removed_from_active_players()
     {
         int activePLayer = match.getCurrentPlayer();
-        for (int i = 1; i <= match.getBoard().maxProgress(); i++) {
-            match.executeMove(new ForwardMove(1));
-        }
+        match.executeMove(new ForwardMove(match.getBoard().maxProgress()));
         assertFalse(match.getActivePlayers().contains(activePLayer));
     }
 
@@ -98,14 +96,10 @@ public class MatchTest {
     public void ramming_another_player_into_goal_lets_them_win()
     {
         int player = match.getCurrentPlayer();
-        for (int i = 1; i <= match.getBoard().maxProgress()-1; i++) {
-            match.executeMove(new ForwardMove(1));
-        }
+        match.executeMove(new ForwardMove(match.getBoard().maxProgress()-1));
         Coordinate player1 = match.getCurrentPlayerPosition();
         match.endTurn();
-        for (int i = 1; i <= match.getBoard().maxProgress()-2; i++) {
-            match.executeMove(new ForwardMove(1));
-        }
+        match.executeMove(new ForwardMove(match.getBoard().maxProgress()-2));
         match.executeMove(new RamMove(player1));
         assertFalse(match.getActivePlayers().contains(player));
     }

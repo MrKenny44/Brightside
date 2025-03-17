@@ -17,21 +17,21 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SlotSaveTest {
-    SlotSave fileServe;
+    SlotSave slotSave;
     Match match;
     Match loaded;
 
     @BeforeEach
     void setUp() {
         match = new Setup().withTranscription().build().getMatch();
-        fileServe = new SlotSave();
-        fileServe.save(SlotSave.SAVE_SLOT_DEV, match);
-        loaded = fileServe.load(SlotSave.SAVE_SLOT_DEV);
+        slotSave = new SlotSave();
+        slotSave.save(SlotSave.SAVE_SLOT_DEV, match);
+        loaded = slotSave.load(SlotSave.SAVE_SLOT_DEV);
     }
 
     @AfterEach
     void tearDown() {
-        fileServe.delete(SlotSave.SAVE_SLOT_DEV);
+        slotSave.delete(SlotSave.SAVE_SLOT_DEV);
         match = null;
         loaded = null;
     }
@@ -121,16 +121,16 @@ public class SlotSaveTest {
 
     @Test
     void saving_a_file_and_deleting_it_afterwards_should_return_true_in_both_scenarios(){
-        assertTrue(fileServe.save(SlotSave.SAVE_SLOT_DEV, match));
-        assertTrue(fileServe.delete(SlotSave.SAVE_SLOT_DEV));
+        assertTrue(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
+        assertTrue(slotSave.delete(SlotSave.SAVE_SLOT_DEV));
     }
 
 
     @Test
     void saving_a_file_then_deleting_it_and_then_saving_it_again_should_work() {
-        fileServe.save(SlotSave.SAVE_SLOT_DEV, match);
-        fileServe.delete(SlotSave.SAVE_SLOT_DEV);
-        assertTrue(fileServe.save(SlotSave.SAVE_SLOT_DEV, match));
+        slotSave.save(SlotSave.SAVE_SLOT_DEV, match);
+        slotSave.delete(SlotSave.SAVE_SLOT_DEV);
+        assertTrue(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
     }
 
 
