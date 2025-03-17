@@ -3,9 +3,14 @@
 import org.junit.jupiter.api.*;
 import org.memento.IMemento;
 import org.memento.MatchMemento;
+import org.model.board.Coordinate;
+import org.model.board.InactiveRockSpawner;
+import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,7 +21,7 @@ public class MatchTest {
     @BeforeEach
     void setUp()
     {
-        match = new Setup().build().getMatch();
+        match = new Setup().withRockSpawner(new InactiveRockSpawner()).build().getMatch();
     }
 
     @AfterEach
@@ -75,8 +80,18 @@ public class MatchTest {
         MatchMemento matchMemento2 = (MatchMemento) match.stateInMemento();
         String json2 = matchMemento2.getState();
         assertEquals(json, json2);
-
     }
+
+    @Test
+    public void winning_player_should_be_removed_from_active_players()
+    {
+        int activePLayer = match.getCurrentPlayer();
+        for (int i = 1; i <= match.getBoard().maxProgress(); i++) {
+            match.executeMove(new ForwardMove(1));
+        }
+        assertFalse(match.getActivePlayers().contains(activePLayer));
+    }
+
 
 
 
