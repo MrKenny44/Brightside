@@ -3,9 +3,15 @@
 import org.junit.jupiter.api.*;
 import org.memento.IMemento;
 import org.memento.MatchMemento;
+import org.model.board.Coordinate;
+import org.model.board.InactiveRockSpawner;
+import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
+import org.model.moves.RamMove;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,7 +22,7 @@ public class MatchTest {
     @BeforeEach
     void setUp()
     {
-        match = new Setup().build().getMatch();
+        match = new Setup().withRockSpawner(new InactiveRockSpawner()).build().getMatch();
     }
 
     @AfterEach
@@ -60,7 +66,7 @@ public class MatchTest {
     @DisplayName("Transcription, when enabled, should not be empty after move")
     public void transcription_when_enabled_should_be_available_after_move()
     {
-        match = new Setup().withTranscription().build().getMatch();
+        match = new Setup().build().getMatch();
         match.executeMove(new ForwardMove(2));
         assertNotEquals("", match.getTranscript());
     }
@@ -75,7 +81,35 @@ public class MatchTest {
         MatchMemento matchMemento2 = (MatchMemento) match.stateInMemento();
         String json2 = matchMemento2.getState();
         assertEquals(json, json2);
+    }
 
+    @Test
+    public void winning_player_should_be_removed_from_active_players()
+    {
+        int activePLayer = match.getCurrentPlayer();
+        match.executeMove(new ForwardMove(match.getBoard().maxProgress()));
+        assertFalse(match.getActivePlayers().contains(activePLayer));
+    }
+
+    @Test
+    public void when_all_players_but_one_become_winners_the_match_ends()
+    {
+        while(match.getActivePlayers().size()!=1)
+            match.executeMove(new ForwardMove(match.getBoard().maxProgress()));
+        assertFalse(match.isRunning());
+    }
+
+
+    @Test
+    public void ramming_another_player_into_goal_lets_them_win()
+    {
+        int player = match.getCurrentPlayer();
+        match.executeMove(new ForwardMove(match.getBoard().maxProgress()-1));
+        Coordinate player1 = match.getCurrentPlayerPosition();
+        match.endTurn();
+        match.executeMove(new ForwardMove(match.getBoard().maxProgress()-2));
+        match.executeMove(new RamMove(player1));
+        assertFalse(match.getActivePlayers().contains(player));
     }
 
 

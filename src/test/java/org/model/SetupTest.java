@@ -94,7 +94,7 @@ public class SetupTest {
     @Test
     @DisplayName("Building with transcription should initialize transcriber")
     public void building_with_transcription_should_initialize_transcription(){
-        Match match = setup.withTranscription().build().getMatch();
+        Match match = setup.build().getMatch();
         assertNotNull(match.getTranscript());
     }
 

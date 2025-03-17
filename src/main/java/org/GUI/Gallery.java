@@ -3,6 +3,7 @@ package org.GUI;
 import org.model.cards.*;
 import org.tiles.TileSheet;
 import javax.imageio.ImageIO;
+import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
@@ -39,6 +40,7 @@ public class Gallery
     public ArrayList<BufferedImage> shipAtlas;
     public ArrayList<BufferedImage> markerAtlas;
     public ArrayList<BufferedImage> mineAtlas;
+    public ArrayList<BufferedImage> icons;
     public Map<String, BufferedImage> cards;
     public BufferedImage shipHighlight;
 
@@ -67,6 +69,17 @@ public class Gallery
         return fontMap.get(fontName);
     }
 
+    public ImageIcon getIcon(int number)
+    {
+        BufferedImage image = icons.get(number);
+      return new ImageIcon(image
+              .getScaledInstance(
+                  scaleWidth(image.getWidth()),
+                  scaleHeight(image.getHeight()),
+                  0)
+          );
+    }
+
     public int scaleWidth(int width)
     {
         float temp = ((float) width / (float) defaultWindowWidth * (float) gd.getDisplayMode().getWidth());
@@ -92,6 +105,7 @@ public class Gallery
         cards = loadCards();
         loadBackgrounds();
         fillFontMap();
+        fillIcons();
     }
 
     public static Gallery galleryInstance()
@@ -102,6 +116,7 @@ public class Gallery
         }
         return INSTANCE;
     }
+
 
 
     private ArrayList<BufferedImage> loadFiles(String path, int count)
@@ -147,11 +162,23 @@ public class Gallery
 
     private void fillFontMap()
     {
+        icons = new ArrayList<>();
         fontMap.put("menuFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultMenuFontSize)));
         fontMap.put("scoreboardFont",new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardFontSize)));
         fontMap.put("scoreboardHeaderFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardHeaderFontSize)));
+        fontMap.put("ButtonFont",new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
         fontMap.put("manualFont",new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
         fontMap.put("gameOverFont",new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
+
+    }
+
+    private void fillIcons()
+    {
+        icons.add(loadPicture("/icons/Back.png"));
+        icons.add(loadPicture("/icons/Conf.png"));
+        icons.add(loadPicture("/icons/Manual.png"));
+        icons.add(loadPicture("/icons/Next.png"));
+        icons.add(loadPicture("/icons/Safe.png"));
     }
 
     private int calcFontSizes(int defaultSize)

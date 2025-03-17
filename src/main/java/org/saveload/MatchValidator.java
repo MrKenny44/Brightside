@@ -18,47 +18,38 @@ public class MatchValidator {
     {
         if(!currentPlayerIsValid(match))
         {
-            System.out.println("Current Player is not valid");
             return false;
         }
         if(!boardIsValid(match))
         {
-            System.out.println("Board is not valid");
             return false;
         }
         if(!activePlayersAreValid(match))
         {
-            System.out.println("Active players are not valid");
             return false;
         }
         if(!playersAreValid(match))
         {
-            System.out.println("ALL Players are not valid");
             return false;
         }
         if(!cardsAreValid(match))
         {
-            System.out.println("Cards are not valid");
             return false;
         }
         if(!numberTurnsIsValid(match))
         {
-            System.out.println("Number Turns are not valid");
             return false;
         }
         if(!numberRoundsIsValid(match))
         {
-            System.out.println("Number Rounds are not valid");
             return false;
         }
         if(!autoSavingIsValid(match))
         {
-            System.out.println("Auto saving is not valid");
             return false;
         }
         if(!matchIsRunning(match))
         {
-            System.out.println("Match isn't running");
             return false;
         }
         return true;
@@ -87,12 +78,10 @@ public class MatchValidator {
         MoveResolver board = match.getBoard();
         if(board == null)
         {
-            System.out.println("Board is null");
             return false;
         }
         if(board.maxLane() < Setup.minimumBoardLane || board.maxProgress() < Setup.minimumBoardProgress)
         {
-            System.out.println("Board is too small");
             return false;
         }
         HashMap<Coordinate, Entity> boardLayout = match.getBoard().boardLayout();
@@ -103,11 +92,9 @@ public class MatchValidator {
                     || coordinate.progress() > board.maxProgress()
                     || coordinate.progress() < 1)
             {
-                System.out.println("Invalid coordinate" + coordinate);
                 return false;
             }
             if (boardLayout.get(coordinate) == null) {
-                System.out.println("Invalid entity");
                 return false;
             }
             if(boardLayout.get(coordinate).isShip())

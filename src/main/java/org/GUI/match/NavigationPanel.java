@@ -16,8 +16,8 @@ public class NavigationPanel extends JPanel
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
 
         this.setOpaque(false);
-        JButton back = createButton("Zurück ins Hauptmenü", new Color(255, 255, 255), new Color(255, 255, 255));
-        back.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Conf.png")));
+        JButton back = createButton("Hauptmenü", new Color(255, 255, 255), new Color(255, 255, 255));
+        back.setIcon(gallery.getIcon(1));
         back.addActionListener(_ -> {
             matchPanel.windowManager.closeSaveSlotsDialog();
             matchPanel.windowManager.closeManualDialog();
@@ -27,19 +27,19 @@ public class NavigationPanel extends JPanel
 
         JButton save = createButton("Spiel speichern", new Color(255, 255, 255),
                 new Color(255, 255, 255));
-        save.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Safe.png")));
+        save.setIcon(gallery.getIcon(4));
         save.addActionListener(_ -> matchPanel.windowManager.showSaveSlots());
         JButton rules = createButton("Spielregeln", new Color(255, 255, 255),
                 new Color(255, 255, 255));
-        rules.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Manual.png")));
+        rules.setIcon(gallery.getIcon(2));
         rules.addActionListener(_ -> matchPanel.windowManager.showManuel());
         JButton reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255),
                 new Color(255, 255, 255));
-        reverse.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Back.png")));
+        reverse.setIcon(gallery.getIcon(0));
         reverse.addActionListener(_ -> matchPanel.resetTurn());
         JButton endTurn = createButton("Zug beenden", new Color(255, 255, 255),
                 new Color(255, 255, 255));
-        endTurn.setIcon(new ImageIcon(Gallery.loadPicture("/icons/Next.png")));
+        endTurn.setIcon(gallery.getIcon(3));
         endTurn.addActionListener(_ -> matchPanel.endTurn());
         this.add(back);
         this.add(save);
@@ -52,9 +52,10 @@ public class NavigationPanel extends JPanel
     {
         JButton button = new JButton(buttonTxt);
         button.setBackground(backgroundColor);
+        button.setFont(gallery.getFont("ButtonFont"));
         button.setBorder(new LineBorder(borderColor));
         button.setPreferredSize(new Dimension(
-                gallery.scaleWidth(180),
+                gallery.scaleWidth(200),
                 gallery.scaleHeight(40)));
         button.setFocusPainted(false);
         button.addMouseListener(new MouseAdapter()

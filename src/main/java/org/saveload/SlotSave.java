@@ -59,7 +59,6 @@ public class SlotSave implements Persistence {
     {
         if(!match.isRunning())
         {
-            System.err.println("Match is not running. Cant save finished match.");
             return false;
         }
         try
