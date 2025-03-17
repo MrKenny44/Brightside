@@ -16,7 +16,7 @@ public class NavigationPanel extends JPanel
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
 
         this.setOpaque(false);
-        JButton back = createButton("Zurück ins Hauptmenü", new Color(255, 255, 255), new Color(255, 255, 255));
+        JButton back = createButton("Hauptmenü", new Color(255, 255, 255), new Color(255, 255, 255));
         back.setIcon(gallery.getIcon(1));
         back.addActionListener(_ -> {
             matchPanel.windowManager.closeSaveSlotsDialog();

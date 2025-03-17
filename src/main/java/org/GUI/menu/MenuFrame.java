@@ -43,6 +43,7 @@ public class MenuFrame extends JFrame
         this.backgroundPanel.removeAll();
         this.backgroundPanel.add(getMenuPanel(), BorderLayout.CENTER);
         update();
+        revalidate();
     }
 
     public void setupSettings()
