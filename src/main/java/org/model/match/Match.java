@@ -64,8 +64,6 @@ public class Match implements MementoOriginator
 			}
 			removeWinners();
 		}
-		System.out.println(get);
-		System.out.println(liveTranscript.toString());
 		return board;
 	}
 
