@@ -77,6 +77,7 @@ public class WindowManager
         else
         {
             createMenu();
+            menuFrame.setupMenu();
             menuFrame.setVisible(true);
         }
     }
