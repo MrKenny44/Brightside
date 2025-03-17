@@ -9,6 +9,7 @@ import java.awt.event.MouseEvent;
 
 public class NavigationPanel extends JPanel
 {
+    Gallery gallery = Gallery.galleryInstance();
     public NavigationPanel(MatchPanel matchPanel)
     {
 
@@ -52,7 +53,9 @@ public class NavigationPanel extends JPanel
         JButton button = new JButton(buttonTxt);
         button.setBackground(backgroundColor);
         button.setBorder(new LineBorder(borderColor));
-        button.setPreferredSize(new Dimension(180,40));
+        button.setPreferredSize(new Dimension(
+                gallery.scaleWidth(180),
+                gallery.scaleHeight(40)));
         button.setFocusPainted(false);
         button.addMouseListener(new MouseAdapter()
         {
