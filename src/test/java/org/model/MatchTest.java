@@ -91,6 +91,14 @@ public class MatchTest {
         assertFalse(match.getActivePlayers().contains(activePLayer));
     }
 
+    @Test
+    public void when_all_players_but_one_become_winners_the_match_ends()
+    {
+        while(match.getActivePlayers().size()!=1)
+            match.executeMove(new ForwardMove(match.getBoard().maxProgress()));
+        assertFalse(match.isRunning());
+    }
+
 
     @Test
     public void ramming_another_player_into_goal_lets_them_win()
