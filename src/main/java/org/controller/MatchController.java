@@ -1,5 +1,6 @@
 package org.controller;
 
+import org.memento.Caretaker;
 import org.memento.IMemento;
 import org.memento.MementoOriginator;
 import org.model.board.Coordinate;
@@ -17,10 +18,6 @@ import java.util.List;
 /**
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne Informationen an die grafische Oberfläche.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Aufbewahrer des {@link IMemento} Interfaces. Der Aufbewahrer
- * hat die Aufgabe das aktuelle Memento Objekt zu halten. Dabei ist wichtig dass hier lediglich das Interface gehalten wird. Somit ist ausgeschlossen, dass
- * diese Klasse den internen Speicherstand des Mementos manipulieren kann. Zudem bedient sich der Aufbewahrer an die Methoden des {@link MementoOriginator},
- * die hier durch das {@link Match} implementiert sind, um das Sichern und Wiederherstellen des internen Match Zustandes zu steuern.</p>
  */
 public class MatchController {
 
@@ -31,13 +28,12 @@ public class MatchController {
     List<Coordinate> possibleTargets = new ArrayList<>();
     List<Coordinate> hoverTargets = new ArrayList<>();
     int requiredFields;
-    IMemento memento;
-
+    Caretaker matchCaretaker;
 
     public MatchController(Match match)
     {
         this.match = match;
-        memento = match.stateInMemento();
+        this.matchCaretaker = new Caretaker(match);
     }
 
 
@@ -52,7 +48,7 @@ public class MatchController {
         match.executeMove(moveFactory.produceMove(locked, t));
         if(wasWinningMove(numberPlayersBefore))
         {
-            memento = match.stateInMemento();
+            matchCaretaker.saveState(match);
         }
     }
 
@@ -168,10 +164,6 @@ public class MatchController {
         hoverTargets.clear();
     }
 
-    public boolean newRoundStarted() {
-        return match.getNumberTurns() == 0;
-    }
-
     public int rounds() {
         return match.getNumberRounds();
     }
@@ -180,30 +172,18 @@ public class MatchController {
     {
         match.endTurn();
         resetGUIParameters();
-        memento = match.stateInMemento();
+        matchCaretaker.saveState(match);
     }
 
     public void resetTurn()
     {
-        match.stateFromMemento(memento);
+        matchCaretaker.restoreState(match);
         resetGUIParameters();
     }
 
     public boolean saveMatch(Persistence repo, String matchIdentification)
     {
         return repo.save(matchIdentification, match);
-    }
-
-
-    public boolean loadMatch(Persistence repo, String matchIdentification)
-    {
-        try
-        {
-            match = repo.load(matchIdentification);
-            return true;
-        } catch (RuntimeException e) {
-            return false;
-        }
     }
 
     public HashMap<Coordinate, Entity> getBoard()
@@ -240,7 +220,6 @@ public class MatchController {
 
     public void setHoverTargets(Card card)
     {
-
         if(lockedCard != null && card != null && !lockedCard.equals(card))
         {
             resetGUIParameters();
@@ -259,9 +238,6 @@ public class MatchController {
     {
         return hoverTargets;
     }
-
-
-
 
 }
 

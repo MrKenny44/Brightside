@@ -11,6 +11,8 @@ import org.model.entities.Mine;
 import org.model.entities.Ship;
 import org.model.match.Setup;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class MatchControllerTest {
@@ -177,9 +179,9 @@ class MatchControllerTest {
     void choosing_the_same_Coordinate_for_laymines_twice_should_remove_it_from_targets() {
         matchController.chooseCard(new LayMines());
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.setTarget(new Coordinate(0, currentPlayerPosition.progress() + 4));
+        matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
         // Remove the first target
-        matchController.setTarget(new Coordinate(0, currentPlayerPosition.progress() + 4));
+        matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
         matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress() + 4));
 
         assertEquals(new Coordinate(1, currentPlayerPosition.progress() + 4), matchController.getTargets()[0], "Remaining target should be (1,currentPlayerposition.progress() + 4)");
@@ -199,5 +201,42 @@ class MatchControllerTest {
         }
         assertEquals(2, matchController.rounds());
     }
+
+    @Test
+    void setting_hover_targets_should_set_hover_targets()
+    {
+        Card c = new ForwardOne();
+        matchController.setHoverTargets(c);
+        List<Coordinate> hoverTargets = matchController.getHoverTargets();
+        List<Coordinate> possibleTargets = c.possibleTargets(matchController.getMatch().getBoard(),
+                matchController.getMatch().getCurrentPlayerPosition(),
+                matchController.getCurrentPlayer().getPlayerID());
+
+        assertEquals(hoverTargets.size(), possibleTargets.size());
+        assertEquals(hoverTargets.getFirst(), possibleTargets.getFirst());
+    }
+
+    @Test
+    void hovering_over_nothing_should_remove_hover_targets()
+    {
+        Card c = new LayMines();
+        matchController.chooseCard(c);
+        matchController.setHoverTargets(null);
+        assertEquals(0, matchController.getHoverTargets().size());
+    }
+
+    @Test
+    void hovering_over_different_card_than_locked_should_reset_gui_parameters()
+    {
+        Card c = new LayMines();
+        matchController.chooseCard(c);
+        matchController.setHoverTargets(new ForwardOne());
+        assertEquals(-1, matchController.getRequiredFields());
+        assertEquals(0, matchController.getTargetIndex());
+        assertEquals(0 , matchController.getPossibleTargets().size());
+        assertNull(matchController.getLockedCard());
+        assertNull(matchController.getTargets());
+    }
+
 
 }

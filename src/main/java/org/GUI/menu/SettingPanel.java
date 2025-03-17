@@ -15,14 +15,16 @@ public class SettingPanel extends JPanel
     public enum RockSpawnerEnums
     {
         DEFAULT("Standard"),
-        BALANCED("Balanced"),
-        MEAN("Mean");
+        BALANCED("Ausgeglichen"),
+        MEAN("Fies");
 
         private final String text;
-        RockSpawnerEnums(String text) {
+        RockSpawnerEnums(String text)
+        {
             this.text = text;
         }
-        public String getText() {
+        public String getText()
+        {
             return text;
         }
     }
@@ -73,7 +75,7 @@ public class SettingPanel extends JPanel
         if (source instanceof JRadioButton radioButton)
         {
             String radioText = radioButton.getText();
-            String[] splitedText = radioText.split("X");
+            String[] splitedText = radioText.split("×");
 
             this.maxLane = Integer.parseInt(splitedText[0]);
             this.maxProgress = Integer.parseInt(splitedText[1]);
@@ -99,14 +101,14 @@ public class SettingPanel extends JPanel
 
         JPanel mapSizePanel = new JPanel();
         mapSizePanel.setOpaque(true);
-        JLabel mapSizeLabel = MenuFrame.configureLabel("Kartengröße");
+        JLabel mapSizeLabel = MenuFrame.configureLabel("Spielfeldgöße");
         JPanel mapRadioPanel =  createMapRadioPanel();
         mapSizePanel.add(mapSizeLabel);
         mapSizePanel.add(mapRadioPanel);
 
         JPanel rockSpawnPanel = new JPanel();
         rockSpawnPanel.setOpaque(true);
-        JLabel rockSpawnLabel = MenuFrame.configureLabel("Rock Spawner");
+        JLabel rockSpawnLabel = MenuFrame.configureLabel("Felsen Spawner");
         rockSpawnLabel.setHorizontalAlignment(SwingConstants.LEFT);
         JPanel rockRadioPanel = createRockRadioPanel();
         rockSpawnPanel.add(rockSpawnLabel);
@@ -172,9 +174,9 @@ public class SettingPanel extends JPanel
     private JPanel createMapRadioPanel()
     {
         java.util.List<String> radioTexts = new ArrayList<>();
-        radioTexts.add("5X8");
-        radioTexts.add("6X9");
-        radioTexts.add("7X20");
+        radioTexts.add("5×8");
+        radioTexts.add("6×9");
+        radioTexts.add("7×20");
         return createRadioPanel(radioTexts, this::mapRadioButtonSelected);
     }
 

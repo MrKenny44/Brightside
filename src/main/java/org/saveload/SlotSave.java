@@ -13,8 +13,8 @@ import java.io.*;
 /**
  * <p>SlotSave wird zum Speichern und Laden von Spielständen auf den gegebenen Speicherslots verwendet.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Agiert als Injektor für {@link Persistence} Interface Parameter
- * in Speicher-, und Lade-Methoden vom {@link MatchController}.</p>
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Implementierung des {@link Persistence} Interfaces; wird als Parameter
+ * in Speicher-, und Lade-Methoden vom {@link MatchController} injiziert.</p>
  */
 public class SlotSave implements Persistence {
 
@@ -61,20 +61,7 @@ public class SlotSave implements Persistence {
         {
             System.err.println("Match is not running. Cant save finished match.");
             return false;
-        }/*
-        try
-        {
-            File file = new File(SAVE_FOLDER, slot);
-            try (FileWriter writer = new FileWriter(file))
-            {
-                writer.write(loadAutoSaveJson());
-            }
-            return true;
-        } catch (IOException e)
-        {
-            throw new RuntimeException(e);
-        }*/
-        String matchJson = serialize(match);
+        }
         try
         {
             File directory = new File(SlotSave.SAVE_FOLDER);

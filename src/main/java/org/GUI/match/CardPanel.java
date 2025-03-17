@@ -2,6 +2,8 @@ package org.GUI.match;
 
 import org.GUI.Gallery;
 import org.model.cards.Card;
+import org.tiles.TileSheet;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
@@ -9,8 +11,8 @@ import java.awt.event.MouseListener;
 
 public class CardPanel extends JPanel implements MouseListener
 {
-    private static final int width = 162;
-    private static final int height = 302;
+    private static final int width = (int) (TileSheet.cardWidth *0.55); //(int) (162*0.6);
+    private static final int height =(int) (TileSheet.cardHeight *0.55); //(int) (302 *0.6);
     private final Card card;
     private final MatchPanel matchPanel;
     private final Gallery gallery = Gallery.galleryInstance();
@@ -23,7 +25,7 @@ public class CardPanel extends JPanel implements MouseListener
         this.card = card;
         this.setFocusable(true);
         this.requestFocusInWindow();
-        this.setPreferredSize(new Dimension(gallery.scaleWidth(width/2), gallery.scaleHeight(height/2)));
+        this.setPreferredSize(new Dimension(gallery.scaleWidth((width)), gallery.scaleHeight(height)));
         this.setOpaque(false);
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.addMouseListener(this);
@@ -45,7 +47,7 @@ public class CardPanel extends JPanel implements MouseListener
     public void paintComponent(Graphics g)
     {
         super.paintComponent(g);
-        g.drawImage(matchPanel.gallery.cards.get(card.getClass().toString()), 0,0, gallery.scaleWidth(150/2), gallery.scaleHeight(300/2), null);
+        g.drawImage(matchPanel.gallery.cards.get(card.getClass().toString()), 0,0, gallery.scaleWidth(width), gallery.scaleHeight(height), null);
     }
 
     @Override

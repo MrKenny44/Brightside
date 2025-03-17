@@ -13,12 +13,12 @@ import org.model.entities.Entity;
 /**
  * <p>Dieses Interface wird zur Implementierung von persistenten Speicherungstechniken für die {@link Match} Speicherung verwendet.</p>
  *
- * <p>Dieses Interface ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Methodenaufrufe zum Laden
- * und Speichern ("Clients") geschehen durch Übergabe eines beliebigen Objekts ("Injector"), das dieses Interface implementiert. Somit
+ * <p>Dieses Interface ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Methodenaufrufe des Clients zum Laden
+ * und Speichern geschehen durch Injektion eines beliebigen Objekts, das dieses Interface implementiert. Somit
  * ist das Speichern und Laden nicht an die eigentliche Implementierung dieser Funktionen gekoppelt und kann
  * durch beliebige Konfigurationen umgesetzt werden.</p>
  *
- * <p>Zur Veranschaulichung sind hier zwei konkrete Injektoren implementiert: <br>
+ * <p>Zur Veranschaulichung sind hier zwei konkrete Klassen implementiert: <br>
  * {@link SlotSave} - Speichern und Laden aus voreingestellten Speicherslots <br>
  * {@link FileSave} - Speichern und Laden aus einer externen Datei</p>
  */

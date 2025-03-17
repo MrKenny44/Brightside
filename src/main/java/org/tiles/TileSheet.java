@@ -7,10 +7,10 @@ import java.io.IOException;
 public class TileSheet {
 
     private BufferedImage tileSheet;
-    private static final int tileWidth = 32;
-    private static final int tileHeight = 32;
-    private static final int cardHeight = 302;
-    private static final int cardWidth = 162;
+    public static final int tileWidth = 32;
+    public static final int tileHeight = 32;
+    public static final int cardHeight = 332; //332
+    public static final int cardWidth = 182; //182
 
     public static TileSheet getTiles(String path){
         return new TileSheet(path);
