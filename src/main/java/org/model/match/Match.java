@@ -34,7 +34,7 @@ public class Match implements MementoOriginator
 	private LiveTranscript liveTranscript;
 
     public Match(List<Card> cardSelection, List<Player> players,
-				 MoveResolver board, Player startingPlayer, boolean transcribe)
+				 MoveResolver board, Player startingPlayer)
 	{
 		this.cardSelection = cardSelection;
 		this.players = players;
@@ -42,7 +42,6 @@ public class Match implements MementoOriginator
 		for(Player p : players) {
 			activePlayers.add(p.getPlayerID());
 		}
-		// decorate if transcriptionflag is set
 
 		TranscribingBoard transcribingBoard = new TranscribingBoard(board);
 		this.liveTranscript = transcribingBoard.getTranscript();
