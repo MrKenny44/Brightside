@@ -66,7 +66,7 @@ public class MatchTest {
     @DisplayName("Transcription, when enabled, should not be empty after move")
     public void transcription_when_enabled_should_be_available_after_move()
     {
-        match = new Setup().withTranscription().build().getMatch();
+        match = new Setup().build().getMatch();
         match.executeMove(new ForwardMove(2));
         assertNotEquals("", match.getTranscript());
     }
