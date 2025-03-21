@@ -41,11 +41,19 @@ public class NavigationPanel extends JPanel
                 new Color(255, 255, 255));
         endTurn.setIcon(gallery.getIcon(3));
         endTurn.addActionListener(_ -> matchPanel.endTurn());
+
+        JButton transcriptToClipboard = createButton("Transkript", new Color(255, 255, 255),
+                new Color(255, 255, 255));
+        endTurn.setIcon(gallery.getIcon(3));
+        endTurn.addActionListener(_ -> matchPanel.transcriptToClipboard());
+
+
         this.add(back);
         this.add(save);
         this.add(rules);
         this.add(reverse);
         this.add(endTurn);
+        this.add(transcriptToClipboard);
     }
 
     JButton createButton(String buttonTxt, Color backgroundColor, Color borderColor)

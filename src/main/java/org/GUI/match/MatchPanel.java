@@ -10,6 +10,8 @@ import org.model.cards.Card;
 import org.model.entities.Entity;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
 import java.awt.event.ActionEvent;
 import java.util.HashMap;
 import java.util.List;
@@ -122,6 +124,14 @@ public class MatchPanel extends JPanel
     {
         this.controller.endTurn();
         this.updateAll();
+    }
+
+    public void transcriptToClipboard()
+    {
+        String transkript = controller.getTranscript();
+        StringSelection stringSelection = new StringSelection(transkript);
+        Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+        clipboard.setContents(stringSelection, null);
     }
 
     public void updateBoardAnimation(){
