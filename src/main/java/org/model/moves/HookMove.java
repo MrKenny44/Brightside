@@ -4,9 +4,6 @@ import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.MoveResult;
 
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 public class HookMove  implements Move {
 

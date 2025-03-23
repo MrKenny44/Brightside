@@ -25,7 +25,6 @@ public class TileSheet {
     {
         try
         {
-            //tileSheet = ImageIO.read(Objects.requireNonNull(getClass().getResource(path)));
             tileSheet = ImageIO.read(getClass().getResourceAsStream(path));
         } catch (IOException e)
         {

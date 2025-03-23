@@ -1,7 +1,6 @@
 package org.model.moves;
 
 import org.model.board.Board;
-import org.model.board.MoveResolver;
 import org.model.board.MoveResult;
 
 /**

@@ -1,4 +1,5 @@
 package org.model.match;
+
 import com.google.gson.JsonParser;
 import org.memento.IMemento;
 import org.memento.MatchMemento;

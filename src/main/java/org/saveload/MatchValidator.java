@@ -111,7 +111,6 @@ public class MatchValidator {
         {
             try
             {
-                System.out.println("Player " + player + " has won");
                 board.findShip(player);
                 return false;
 

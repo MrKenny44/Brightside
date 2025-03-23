@@ -25,11 +25,6 @@ public class FileSave  implements Persistence{
         this.gson = getGson();
     }
 
-    public JsonElement serialize(Match match)
-    {
-        return gson.toJsonTree(match);
-    }
-
     public Match deserialize(JsonElement jsonElement)
     {
         return gson.fromJson(jsonElement, Match.class);

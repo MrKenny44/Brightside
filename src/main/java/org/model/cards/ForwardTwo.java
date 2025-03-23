@@ -14,7 +14,6 @@ public class ForwardTwo  implements Card{
     public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
-        Direction[] dirs = new Direction[]{Direction.FORWARD, Direction.FORWARD};
         ForwardMove move = new ForwardMove(2);
         if(board.canMakeMove(move, player).isValid())
             possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 2));

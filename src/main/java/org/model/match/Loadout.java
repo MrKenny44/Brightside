@@ -30,10 +30,9 @@ public class Loadout
         return hand.get(cardNumber);
     }
 
-    public Loadout shuffleDrawPile()
+    public void shuffleDrawPile()
     {
         Collections.shuffle(drawPile);
-        return this;
     }
 
     public Loadout drawCards(int howMany)
@@ -56,11 +55,10 @@ public class Loadout
         shuffleDrawPile();
     }
 
-    public Loadout playCard(Card card)
+    public void playCard(Card card)
     {
         discardPile.add(card);
         hand.remove(card);
-        return this;
     }
 
     public List<Card> getDrawPile() {
