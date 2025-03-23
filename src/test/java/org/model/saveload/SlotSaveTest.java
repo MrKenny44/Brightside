@@ -1,4 +1,4 @@
-package org.model;
+package org.model.saveload;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

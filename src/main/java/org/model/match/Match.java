@@ -27,11 +27,11 @@ public class Match implements MementoOriginator
 	private List<Integer> activePlayers;
 	private List<Player> players;
 	private List<Card> cardSelection;
-	private int numberTurns = 0;
+	private int numberTurns;
 	private int numberRounds = 1;
 	private final AutoSaving autoSaving;
 	private boolean running;
-	private LiveTranscript liveTranscript;
+	private final LiveTranscript liveTranscript;
 
     public Match(List<Card> cardSelection, List<Player> players,
 				 MoveResolver board, Player startingPlayer)
@@ -48,6 +48,8 @@ public class Match implements MementoOriginator
 		this.board = transcribingBoard;
 
 		this.currentPlayer = startingPlayer.getPlayerID();
+		numberTurns = activePlayers.indexOf(currentPlayer);
+
 		this.running = true;
 		this.autoSaving = new AutoSaving();
 		autoSaving.autoSave(this);

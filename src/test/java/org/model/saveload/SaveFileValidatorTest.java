@@ -1,9 +1,8 @@
-package org.model;
+package org.model.saveload;
 
 import com.google.gson.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import org.model.match.Match;
@@ -38,23 +37,20 @@ public class SaveFileValidatorTest {
     }
 
     @Test
-    @DisplayName("Loading non existing file should not work")
-    void loadingfilethatisnullshouldnotwork()
+    void loading_file_that_is_null_should_return_false()
     {
         assertFalse(saveFileValidator.validate(null));
     }
 
     @Test
-    @DisplayName("loading different file format should not work")
-    void loadingFileWithTXTFormatShouldNotWork()
+    void loading_file_with_TXT_format_should_return_false()
     {
         File file = new File("./test.txt");
         assertFalse(saveFileValidator.validate(file));
     }
 
     @Test
-    @DisplayName("Loading empty file should not work")
-    void loadingEmptyFileShouldNotWork()
+    void loading_empty_file_should_return_false()
     {
         try(FileWriter writer = new FileWriter(file)) {
             writer.write("");
@@ -66,8 +62,7 @@ public class SaveFileValidatorTest {
     }
 
     @Test
-    @DisplayName("Loading false file format should not work")
-    void falseFileFormatShouldNotBeValid()
+    void false_file_format_should_return_false()
     {
         try
         {
@@ -81,8 +76,7 @@ public class SaveFileValidatorTest {
     }
 
     @Test
-    @DisplayName("Loading a file without context should not work")
-    void loadingFileWithoutContextShouldNotWork()
+    void loading_file_without_context_should_return_false()
     {
         try(FileWriter writer = new FileWriter(file)) {
             writer.write("{}");
@@ -96,8 +90,7 @@ public class SaveFileValidatorTest {
 
 
     @Test
-    @DisplayName("Loading match file with incomplete data should not work")
-    void loadingFileWithIncompleteDataShouldNotWork()
+    void loading_file_with_incomplete_data_should_return_false()
     {
         Match match = new Setup().build().getMatch();
         SlotSave slotSave = new SlotSave();
@@ -119,8 +112,7 @@ public class SaveFileValidatorTest {
     }
 
     @Test
-    @DisplayName("Loading match with manipulated data should not work")
-    void loadingFileWithManipulatedDataShouldNotWork()
+    void loading_file_with_manipulated_data_should_return_false()
     {
         Match match = new Setup().build().getMatch();
         SlotSave slotSave = new SlotSave();
