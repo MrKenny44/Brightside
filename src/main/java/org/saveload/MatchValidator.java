@@ -16,45 +16,16 @@ public class MatchValidator {
 
     public boolean validate(Match match)
     {
-        if(!currentPlayerIsValid(match))
-        {
-            return false;
-        }
-        if(!boardIsValid(match))
-        {
-            return false;
-        }
-        if(!activePlayersAreValid(match))
-        {
-            return false;
-        }
-        if(!playersAreValid(match))
-        {
-            return false;
-        }
-        if(!cardsAreValid(match))
-        {
-            return false;
-        }
-        if(!numberTurnsIsValid(match))
-        {
-            return false;
-        }
-        if(!numberRoundsIsValid(match))
-        {
-            return false;
-        }
-        if(!autoSavingIsValid(match))
-        {
-            return false;
-        }
-        if(!matchIsRunning(match))
-        {
-            return false;
-        }
-        return true;
+        return currentPlayerIsValid(match)
+                && boardIsValid(match)
+                && activePlayersAreValid(match)
+                && playersAreValid(match)
+                && cardsAreValid(match)
+                && numberTurnsIsValid(match)
+                && numberRoundsIsValid(match)
+                && autoSavingIsValid(match)
+                && matchIsRunning(match);
     }
-
 
     private boolean currentPlayerIsValid(Match match)
     {
@@ -76,49 +47,59 @@ public class MatchValidator {
     private boolean boardIsValid(Match match)
     {
         MoveResolver board = match.getBoard();
-        if(board == null)
+        return boardIsNotNull(board)
+                && boardHasMinimumDimensions(board)
+                && boardLayoutIsValid(board)
+                && !boardHasWinnerShip(board);
+
+    }
+
+    private boolean boardIsNotNull(MoveResolver board) {
+        return board != null;
+    }
+
+    private boolean boardHasMinimumDimensions(MoveResolver board) {
+        return board.maxLane() >= Setup.minimumBoardLane
+                && board.maxProgress() >= Setup.minimumBoardProgress;
+    }
+
+    private boolean boardLayoutIsValid(MoveResolver board) {
+        HashMap<Coordinate, Entity> boardLayout = board.boardLayout();
+        if(boardLayout == null)
         {
             return false;
         }
-        if(board.maxLane() < Setup.minimumBoardLane || board.maxProgress() < Setup.minimumBoardProgress)
+        for (Coordinate coordinate : boardLayout.keySet())
         {
-            return false;
-        }
-        HashMap<Coordinate, Entity> boardLayout = match.getBoard().boardLayout();
-        for (Coordinate coordinate : boardLayout.keySet()) {
             if(coordinate == null
-                    || coordinate.lane() > board.maxLane()
-                    || coordinate.lane() < 1
-                    || coordinate.progress() > board.maxProgress()
-                    || coordinate.progress() < 1)
+                    || coordinateOutOfBounds(coordinate, board)
+                    || boardLayout.get(coordinate) == null
+                    || (boardLayout.get(coordinate).isShip() && coordinate.progress() > board.maxProgress()-1))
             {
                 return false;
-            }
-            if (boardLayout.get(coordinate) == null) {
-                return false;
-            }
-            if(boardLayout.get(coordinate).isShip())
-            {
-                if(coordinate.progress() > board.maxProgress()-1)
-                {
-                    return false;
-                }
-            }
-
-        }
-
-        for (int player : board.winners())
-        {
-            try
-            {
-                board.findShip(player);
-                return false;
-
-            }catch(RuntimeException _)
-            {
             }
         }
         return true;
+    }
+
+    private boolean coordinateOutOfBounds(Coordinate coordinate, MoveResolver board) {
+        return coordinate.lane() > board.maxLane()
+                || coordinate.lane() < 1
+                || coordinate.progress() > board.maxProgress()
+                || coordinate.progress() < 1;
+    }
+
+    private boolean boardHasWinnerShip(MoveResolver board) {
+        for (int player : board.winners())
+        {
+            try {
+                board.findShip(player);
+                return true;
+            } catch (RuntimeException _) {
+                return false;
+            }
+        }
+        return false;
     }
 
     private boolean activePlayersAreValid(Match match)

@@ -32,7 +32,7 @@ public class Match implements MementoOriginator
 	private int numberRounds = 1;
 	private final AutoSaving autoSaving;
 	private boolean running;
-	private final LiveTranscript liveTranscript;
+	private LiveTranscript liveTranscript;
 
     public Match(List<Card> cardSelection, List<Player> players,
 				 MoveResolver board, Player startingPlayer)
