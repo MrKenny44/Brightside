@@ -25,7 +25,6 @@ public class SetupTest {
         cards.add(new ForwardOne());
         cards.add(new Maneuver());
         cards.add(new Hook());
-
     }
 
 
@@ -87,6 +86,24 @@ public class SetupTest {
     public void building_with_transcription_should_initialize_transcription(){
         Match match = setup.build().getMatch();
         assertNotNull(match.getTranscript());
+    }
+
+    @Test
+    public void board_with_maxLane_smaller_than_minimum_should_set_minimum(){
+        int maxLane = 1;
+        int maxProgress = 10;
+        Match match = setup.withBoard(maxLane,maxProgress).build().getMatch();
+        assertEquals(match.getBoard().maxLane(), Setup.minimumBoardLane);
+        assertEquals(match.getBoard().maxProgress(), maxProgress);
+    }
+
+    @Test
+    public void board_with_maxProgress_smaller_than_minimum_should_set_minimum(){
+        int maxLane = 10;
+        int maxProgress = 1;
+        Match match = setup.withBoard(maxLane,maxProgress).build().getMatch();
+        assertEquals(match.getBoard().maxLane(), maxLane);
+        assertEquals(match.getBoard().maxProgress(), Setup.minimumBoardProgress);
     }
 
     @Test
