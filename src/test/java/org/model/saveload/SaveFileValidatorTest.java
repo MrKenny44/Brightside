@@ -23,7 +23,8 @@ public class SaveFileValidatorTest {
     File file;
 
     @BeforeEach
-    void SetUp() throws IOException {
+    void SetUp() throws IOException
+    {
         this.saveFileValidator = new SaveFileValidator();
         this.file = File.createTempFile("test", ".json");
     }

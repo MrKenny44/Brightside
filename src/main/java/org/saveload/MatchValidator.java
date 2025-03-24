@@ -54,16 +54,19 @@ public class MatchValidator {
 
     }
 
-    private boolean boardIsNotNull(MoveResolver board) {
+    private boolean boardIsNotNull(MoveResolver board)
+    {
         return board != null;
     }
 
-    private boolean boardHasMinimumDimensions(MoveResolver board) {
+    private boolean boardHasMinimumDimensions(MoveResolver board)
+    {
         return board.maxLane() >= Setup.minimumBoardLane
                 && board.maxProgress() >= Setup.minimumBoardProgress;
     }
 
-    private boolean boardLayoutIsValid(MoveResolver board) {
+    private boolean boardLayoutIsValid(MoveResolver board)
+    {
         HashMap<Coordinate, Entity> boardLayout = board.boardLayout();
         if(boardLayout == null)
         {
@@ -82,14 +85,16 @@ public class MatchValidator {
         return true;
     }
 
-    private boolean coordinateOutOfBounds(Coordinate coordinate, MoveResolver board) {
+    private boolean coordinateOutOfBounds(Coordinate coordinate, MoveResolver board)
+    {
         return coordinate.lane() > board.maxLane()
                 || coordinate.lane() < 1
                 || coordinate.progress() > board.maxProgress()
                 || coordinate.progress() < 1;
     }
 
-    private boolean boardHasWinnerShip(MoveResolver board) {
+    private boolean boardHasWinnerShip(MoveResolver board)
+    {
         for (int player : board.winners())
         {
             try {
