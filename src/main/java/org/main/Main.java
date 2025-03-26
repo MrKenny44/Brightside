@@ -21,11 +21,6 @@ public class Main
         {
             System.setProperty("apple.awt.application.name", "Brightside");
             System.setProperty("apple.laf.useScreenMenuBar", "false");
-            System.out.println("MAC");
-        }
-        else if(os.startsWith("Windows"))
-        {
-            System.out.println(getOS());
         }
     }
 }
