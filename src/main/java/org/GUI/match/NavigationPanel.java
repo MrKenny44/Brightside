@@ -9,6 +9,8 @@ import java.awt.event.MouseEvent;
 
 public class NavigationPanel extends JPanel
 {
+    private static final Color backgroundButton = new Color(255, 255, 255);
+    private static final Color boarderButton = new Color(255, 255, 255);
     Gallery gallery = Gallery.galleryInstance();
     public NavigationPanel(MatchPanel matchPanel)
     {
@@ -16,7 +18,7 @@ public class NavigationPanel extends JPanel
         this.setLayout(new FlowLayout(FlowLayout.LEFT));
 
         this.setOpaque(false);
-        JButton back = createButton("Hauptmenü", new Color(255, 255, 255), new Color(255, 255, 255));
+        JButton back = createButton("Hauptmenü");
         back.setIcon(gallery.getIcon(1));
         back.addActionListener(_ -> {
             matchPanel.windowManager.closeSaveSlotsDialog();
@@ -25,25 +27,25 @@ public class NavigationPanel extends JPanel
             matchPanel.windowManager.showMenu();
         });
 
-        JButton save = createButton("Spiel speichern", new Color(255, 255, 255),
-                new Color(255, 255, 255));
+        JButton save = createButton("Spiel speichern"
+        );
         save.setIcon(gallery.getIcon(4));
         save.addActionListener(_ -> matchPanel.windowManager.showSaveSlots());
-        JButton rules = createButton("Spielregeln", new Color(255, 255, 255),
-                new Color(255, 255, 255));
+        JButton rules = createButton("Spielregeln"
+        );
         rules.setIcon(gallery.getIcon(2));
         rules.addActionListener(_ -> matchPanel.windowManager.showManuel());
-        JButton reverse = createButton("Zug zurücksetzen", new Color(255, 255, 255),
-                new Color(255, 255, 255));
+        JButton reverse = createButton("Zug zurücksetzen"
+        );
         reverse.setIcon(gallery.getIcon(0));
         reverse.addActionListener(_ -> matchPanel.resetTurn());
-        JButton endTurn = createButton("Zug beenden", new Color(255, 255, 255),
-                new Color(255, 255, 255));
+        JButton endTurn = createButton("Zug beenden"
+        );
         endTurn.setIcon(gallery.getIcon(3));
         endTurn.addActionListener(_ -> matchPanel.endTurn());
 
-        JButton transcriptToClipboard = createButton("Transkript", new Color(255, 255, 255),
-                new Color(255, 255, 255));
+        JButton transcriptToClipboard = createButton("Transkript"
+        );
         endTurn.setIcon(gallery.getIcon(3));
         endTurn.addActionListener(_ -> matchPanel.transcriptToClipboard());
 
@@ -56,12 +58,12 @@ public class NavigationPanel extends JPanel
         this.add(transcriptToClipboard);
     }
 
-    JButton createButton(String buttonTxt, Color backgroundColor, Color borderColor)
+    JButton createButton(String buttonTxt)
     {
         JButton button = new JButton(buttonTxt);
-        button.setBackground(backgroundColor);
+        button.setBackground(NavigationPanel.backgroundButton);
         button.setFont(gallery.getFont("ButtonFont"));
-        button.setBorder(new LineBorder(borderColor));
+        button.setBorder(new LineBorder(NavigationPanel.boarderButton));
         button.setPreferredSize(new Dimension(
                 gallery.scaleWidth(200),
                 gallery.scaleHeight(40)));
@@ -77,9 +79,9 @@ public class NavigationPanel extends JPanel
             }
             public void mouseExited(MouseEvent e)
             {
-                button.setBorder(new LineBorder(borderColor));
+                button.setBorder(new LineBorder(NavigationPanel.boarderButton));
                 button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-                button.setBackground(backgroundColor);
+                button.setBackground(NavigationPanel.backgroundButton);
                 button.setForeground(Color.BLACK);
             }
         });
