@@ -9,8 +9,12 @@ import java.awt.event.MouseEvent;
 
 public class NavigationPanel extends JPanel
 {
-    private static final Color backgroundButton = new Color(255, 255, 255);
-    private static final Color boarderButton = new Color(255, 255, 255);
+    private static final Color backgroundButtonColor = new Color(255, 255, 255);
+    private static final Color boarderButtonColor = new Color(255, 255, 255);
+    private static final Color mouseEnteredButtonColor = new Color(0, 76, 108);
+    private static final int ButtonWidth = 200;
+    private static final int ButtonHeight = 40;
+
     Gallery gallery = Gallery.galleryInstance();
     public NavigationPanel(MatchPanel matchPanel)
     {
@@ -61,27 +65,27 @@ public class NavigationPanel extends JPanel
     JButton createButton(String buttonTxt)
     {
         JButton button = new JButton(buttonTxt);
-        button.setBackground(NavigationPanel.backgroundButton);
+        button.setBackground(NavigationPanel.backgroundButtonColor);
         button.setFont(gallery.getFont("ButtonFont"));
-        button.setBorder(new LineBorder(NavigationPanel.boarderButton));
+        button.setBorder(new LineBorder(NavigationPanel.boarderButtonColor));
         button.setPreferredSize(new Dimension(
-                gallery.scaleWidth(200),
-                gallery.scaleHeight(40)));
+                gallery.scaleWidth(ButtonWidth),
+                gallery.scaleHeight(ButtonHeight)));
         button.setFocusPainted(false);
         button.addMouseListener(new MouseAdapter()
         {
             public void mouseEntered(MouseEvent e)
             {
-                button.setBorder(new LineBorder(new Color(255, 255, 255)));
+                button.setBorder(new LineBorder(boarderButtonColor));
                 button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                button.setBackground(new Color(0, 76, 108));
+                button.setBackground(mouseEnteredButtonColor);
                 button.setForeground(Color.WHITE);
             }
             public void mouseExited(MouseEvent e)
             {
-                button.setBorder(new LineBorder(NavigationPanel.boarderButton));
+                button.setBorder(new LineBorder(NavigationPanel.boarderButtonColor));
                 button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-                button.setBackground(NavigationPanel.backgroundButton);
+                button.setBackground(NavigationPanel.backgroundButtonColor);
                 button.setForeground(Color.BLACK);
             }
         });
