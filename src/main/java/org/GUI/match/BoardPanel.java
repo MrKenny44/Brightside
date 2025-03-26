@@ -40,8 +40,8 @@ public class BoardPanel extends JPanel
     {
         if (currentLoop >= 0)
         {
-            currentWaveTile = (currentWaveTile + 1) % (Gallery.wavesCount);
-            currentRockTile = (currentRockTile + 1) % (Gallery.rockCount);
+            currentWaveTile = (currentWaveTile + 1) % (Gallery.WAVES_COUNT);
+            currentRockTile = (currentRockTile + 1) % (Gallery.ROCK_COUNT);
             currentLoop = 0;
         }
         currentLoop ++;

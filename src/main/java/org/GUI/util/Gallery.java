@@ -13,18 +13,18 @@ public class Gallery
 {
     private static Gallery INSTANCE;
 
-    private static final int defaultMenuFontSize = 50;
-    private static final int defaultScoreboardFontSize = 25;
-    private static final int defaultScoreboardHeaderFontSize = 25;
+    private static final int DEFAULT_MENU_FONT_SIZE = 50;
+    private static final int DEFAULT_SCOREBOARD_FONT_SIZE = 25;
+    private static final int DEFAULT_SCOREBOARD_HEADER_FONT_SIZE = 25;
 
-    private static final int defaultWindowHeight = 1080;
-    private static final int defaultWindowWidth = 1920;
+    private static final int DEFAULT_WINDOW_HEIGHT = 1080;
+    private static final int DEFAULT_WINDOW_WIDTH = 1920;
 
-    public static final int wavesCount = 6;
-    public static final int rockCount = 6;
-    public static final int shipCount = 6;
-    public static final int markerCount = 3;
-    public static final int mineCount = 1;
+    public static final int WAVES_COUNT = 6;
+    public static final int ROCK_COUNT = 6;
+    public static final int SHIP_COUNT = 6;
+    public static final int MARKER_COUNT = 3;
+    public static final int MINE_COUNT = 1;
 
     private static final String wavesPfad = "/waves/waves.png";
     private static final String rockPfad = "/rocks/Felsen_oben.png";
@@ -82,25 +82,25 @@ public class Gallery
 
     public int scaleWidth(int width)
     {
-        float temp = ((float) width / (float) defaultWindowWidth * (float) gd.getDisplayMode().getWidth());
+        float temp = ((float) width / (float) DEFAULT_WINDOW_WIDTH * (float) gd.getDisplayMode().getWidth());
         double scaleX = 1 + (1 - transform.getScaleX());
         return (int) (temp *scaleX);
     }
 
     public int scaleHeight(int height)
     {
-        float temp = ((float) height / (float) defaultWindowHeight * (float) gd.getDisplayMode().getHeight());
+        float temp = ((float) height / (float) DEFAULT_WINDOW_HEIGHT * (float) gd.getDisplayMode().getHeight());
         double scaleY = 1 +(1 - transform.getScaleY());
         return (int) (temp * scaleY);
     }
 
     private Gallery()
     {
-        waveAtlas = loadFiles(wavesPfad, wavesCount);
-        rockAtlas = loadFiles(rockPfad, rockCount);
-        shipAtlas = loadFiles(shipPfad, shipCount);
-        markerAtlas = loadFiles(markerPfad, markerCount);
-        mineAtlas = loadFiles(minePfad, mineCount);
+        waveAtlas = loadFiles(wavesPfad, WAVES_COUNT);
+        rockAtlas = loadFiles(rockPfad, ROCK_COUNT);
+        shipAtlas = loadFiles(shipPfad, SHIP_COUNT);
+        markerAtlas = loadFiles(markerPfad, MARKER_COUNT);
+        mineAtlas = loadFiles(minePfad, MINE_COUNT);
         shipHighlight = loadFile(shipHighlightPfad);
         cards = loadCards();
         loadBackgrounds();
@@ -162,9 +162,9 @@ public class Gallery
 
     private void fillFontMap()
     {
-        fontMap.put(GameFonts.MENU_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(defaultMenuFontSize)));
-        fontMap.put(GameFonts.SCOREBOARD_FONT,new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardFontSize)));
-        fontMap.put(GameFonts.SCOREBOARD_HEADER_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardHeaderFontSize)));
+        fontMap.put(GameFonts.MENU_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_MENU_FONT_SIZE)));
+        fontMap.put(GameFonts.SCOREBOARD_FONT,new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_FONT_SIZE)));
+        fontMap.put(GameFonts.SCOREBOARD_HEADER_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_HEADER_FONT_SIZE)));
         fontMap.put(GameFonts.BUTTON_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
         fontMap.put(GameFonts.MANUAL_FONT,new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
         fontMap.put(GameFonts.GAME_OVER_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
@@ -183,7 +183,7 @@ public class Gallery
 
     private int calcFontSizes(int defaultSize)
     {
-        float temp =  ((float)defaultSize / (float)defaultWindowHeight * (float)gd.getDisplayMode().getHeight());
+        float temp =  ((float)defaultSize / (float) DEFAULT_WINDOW_HEIGHT * (float)gd.getDisplayMode().getHeight());
         double scaleX = 1 + (1 - transform.getScaleX());
         return (int) (temp* scaleX);
     }
