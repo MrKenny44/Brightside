@@ -7,6 +7,9 @@ import java.util.List;
 
 public class CardsPanel extends JPanel
 {
+
+    private static final int SCROLL_INCREMENT = 30;
+
     private final MatchPanel matchPanel;
     private JPanel innerPanel;
 
@@ -32,7 +35,7 @@ public class CardsPanel extends JPanel
         jspPane.getViewport().setOpaque(false);
         JScrollBar horizontal = jspPane.getHorizontalScrollBar();
         horizontal.setVisible(false);
-        horizontal.setUnitIncrement(30);
+        horizontal.setUnitIncrement(SCROLL_INCREMENT);
         horizontal.setOpaque(false);
         this.add(jspPane);
     }

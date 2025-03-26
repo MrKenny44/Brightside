@@ -24,6 +24,10 @@ public class Manual extends JDialog
     private static final String manuelFile  = "/Manual.json";
     private static final Gallery gallery = Gallery.galleryInstance();
     private static final int border = gallery.scaleWidth(5);
+    private static final int MANUAL_WIDTH = 1700;
+    private static final int MANUAL_HEIGHT = 700;
+    private static final int TASKBAR_SIZE = 20;
+    private static final int SCROLL_INCREMENT = 30;
 
     public Manual(WindowManager windowManager)
     {
@@ -37,13 +41,13 @@ public class Manual extends JDialog
             }
         });
         this.setAlwaysOnTop(true);
-        this.setSize(new Dimension(gallery.scaleWidth(1700), gallery.scaleHeight(700)));
+        this.setSize(new Dimension(gallery.scaleWidth(MANUAL_WIDTH), gallery.scaleHeight(MANUAL_HEIGHT)));
         this.setTitle("Spieleanleitung");
         BufferedImage image = Gallery.loadPicture("/icons/Manual.png");
         this.setIconImage(image);
         setup();
         this.pack();
-        this.setSize(this.getWidth(), this.getHeight() -20);
+        this.setSize(this.getWidth(), this.getHeight() -TASKBAR_SIZE); // Taskbar rausrechnen
         this.setVisible(true);
         this.setLocationRelativeTo(null);
     }
@@ -64,7 +68,7 @@ public class Manual extends JDialog
         jspPane.createVerticalScrollBar();
         jspPane.setVisible(true);
         JScrollBar vertical = jspPane.getVerticalScrollBar();
-        vertical.setUnitIncrement(30);
+        vertical.setUnitIncrement(SCROLL_INCREMENT);
         this.add(jspPane);
         SwingUtilities.invokeLater(() -> vertical.setValue(vertical.getMinimum()));
     }

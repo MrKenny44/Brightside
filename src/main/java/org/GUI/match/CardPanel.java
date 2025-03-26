@@ -10,8 +10,10 @@ import java.awt.event.MouseListener;
 
 public class CardPanel extends JPanel implements MouseListener
 {
-    private static final int width = (int) (TileSheet.cardWidth *0.55); //(int) (162*0.6);
-    private static final int height =(int) (TileSheet.cardHeight *0.55); //(int) (302 *0.6);
+    private static final int CARD_WIDTH = (int) (TileSheet.CARD_WIDTH *0.55);
+    private static final int CARD_HEIGHT =(int) (TileSheet.CARD_HEIGHT *0.55);
+    private static final int LOAD_DELAY = 500;
+
     private final Card card;
     private final MatchPanel matchPanel;
     private final Gallery gallery = Gallery.galleryInstance();
@@ -24,13 +26,13 @@ public class CardPanel extends JPanel implements MouseListener
         this.card = card;
         this.setFocusable(true);
         this.requestFocusInWindow();
-        this.setPreferredSize(new Dimension(gallery.scaleWidth((width)), gallery.scaleHeight(height)));
+        this.setPreferredSize(new Dimension(gallery.scaleWidth((CARD_WIDTH)), gallery.scaleHeight(CARD_HEIGHT)));
         this.setOpaque(false);
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.addMouseListener(this);
 
         // Method Call Trigger Timer when hovering over card
-        hoverTimer = new Timer(500, _ ->
+        hoverTimer = new Timer(LOAD_DELAY, _ ->
         {
             if(hovered && card != null && cardIsStillInHand())
             {
@@ -46,7 +48,7 @@ public class CardPanel extends JPanel implements MouseListener
     public void paintComponent(Graphics g)
     {
         super.paintComponent(g);
-        g.drawImage(matchPanel.gallery.cards.get(card.getClass().toString()), 0,0, gallery.scaleWidth(width), gallery.scaleHeight(height), null);
+        g.drawImage(matchPanel.gallery.cards.get(card.getClass().toString()), 0,0, gallery.scaleWidth(CARD_WIDTH), gallery.scaleHeight(CARD_HEIGHT), null);
     }
 
     @Override

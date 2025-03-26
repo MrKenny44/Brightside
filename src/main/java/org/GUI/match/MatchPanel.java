@@ -18,6 +18,10 @@ import java.util.List;
 
 public class MatchPanel extends JPanel
 {
+    private final static int SCOREBOARD_WIDTH = 300;
+    private final static int SCOREBOARD_HEIGHT = 100;
+    private static final int LOAD_DELAY = 500;
+
     private final MatchController controller;
     public WindowManager windowManager;
     public Gallery gallery;
@@ -41,7 +45,8 @@ public class MatchPanel extends JPanel
 
         this.setLayout(new BorderLayout());
         scoreboard = new Scoreboard(controller);
-        scoreboard.setPreferredSize(new Dimension(gallery.scaleWidth(300),gallery.scaleHeight(100)));
+        scoreboard.setPreferredSize(new Dimension(gallery.scaleWidth(SCOREBOARD_WIDTH),
+                gallery.scaleHeight(SCOREBOARD_HEIGHT)));
 
         centerContainer = new JPanel();
         centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS)); // Vertikale Anordnung
@@ -64,7 +69,7 @@ public class MatchPanel extends JPanel
         this.add(southPanel, BorderLayout.SOUTH);
         this.add(scoreboard, BorderLayout.EAST);
 
-        tileChangeTimer = new Timer(500, (ActionEvent _) -> this.updateBoardAnimation());
+        tileChangeTimer = new Timer(LOAD_DELAY, (ActionEvent _) -> this.updateBoardAnimation());
         tileChangeTimer.start();
 
     }

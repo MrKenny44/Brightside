@@ -1,9 +1,9 @@
 package org.GUI.match;
 
-
 import org.GUI.Gallery;
 import org.controller.MatchController;
 import org.model.match.Loadout;
+import org.tiles.TileSheet;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -12,6 +12,14 @@ import java.awt.image.BufferedImage;
 
 public class SouthPanel extends JPanel
 {
+    private static final double SCALAR = 0.55;
+    private static final int CARD_WIDTH = (int) (TileSheet.CARD_WIDTH * SCALAR);
+    private static final int CARD_HEIGHT =(int) (TileSheet.CARD_HEIGHT * SCALAR);
+    private static final int HORIZONTAL_BOARDER_DRAW_PILES = 100;
+    private static final int VERTICAL_BOARDER_DRAW_PILES = 0;
+    private static final int DRAW_PANEL_WIDTH = 400;
+    private static final int DRAW_PANEL_HEIGHT = 250;
+
     private final CardsPanel cardsPanel;
     private final Gallery gallery = Gallery.galleryInstance();
     private final JLabel drawPileNumber = new JLabel();
@@ -46,28 +54,26 @@ public class SouthPanel extends JPanel
             public void paintComponent(Graphics g)
             {
                 g.drawImage(cardBack,0, 0,
-                        gallery.scaleWidth(75),
-                        gallery.scaleHeight(150),
+                        gallery.scaleWidth(CARD_WIDTH),
+                        gallery.scaleHeight(CARD_HEIGHT),
                         null);
             }
         };
         drawPile.setPreferredSize(new Dimension(
-                gallery.scaleWidth(75),
-                gallery.scaleHeight(150)
+                gallery.scaleWidth(CARD_WIDTH),
+                gallery.scaleHeight(CARD_HEIGHT)
         ));
 
         drawPile.setBorder(new EmptyBorder(
-                gallery.scaleHeight(0),
-                gallery.scaleWidth(100),
-                gallery.scaleHeight(0),
-                gallery.scaleWidth(100)
+                gallery.scaleHeight(VERTICAL_BOARDER_DRAW_PILES),
+                gallery.scaleWidth(HORIZONTAL_BOARDER_DRAW_PILES),
+                gallery.scaleHeight(VERTICAL_BOARDER_DRAW_PILES),
+                gallery.scaleWidth(HORIZONTAL_BOARDER_DRAW_PILES)
         ));
         drawPile.setBackground(Color.GRAY);
         drawPile.add(label);
         innerPanel.add(drawPile);
         pile.add(innerPanel, BorderLayout.CENTER);
-
-
         return pile;
     }
 
@@ -77,8 +83,8 @@ public class SouthPanel extends JPanel
         pile.setLayout(new BorderLayout());
         pile.setOpaque(false);
         pile.setPreferredSize(new Dimension(
-                gallery.scaleWidth(400),
-                gallery.scaleHeight(250)
+                gallery.scaleWidth(DRAW_PANEL_WIDTH),
+                gallery.scaleHeight(DRAW_PANEL_HEIGHT)
         ));
         JPanel textPanel = new JPanel();
         textPanel.setOpaque(false);
