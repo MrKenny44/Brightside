@@ -1,6 +1,6 @@
 package org.GUI.match.saveSlots;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
 import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;

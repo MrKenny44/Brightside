@@ -1,6 +1,7 @@
 package org.GUI.match;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
+import org.GUI.util.GameFonts;
 import org.controller.MatchController;
 import org.model.match.Loadout;
 import org.tiles.TileSheet;
@@ -89,7 +90,7 @@ public class SouthPanel extends JPanel
         JPanel textPanel = new JPanel();
         textPanel.setOpaque(false);
         JLabel textLabel = new JLabel(text);
-        textLabel.setFont(gallery.getFont("scoreboardHeaderFont"));
+        textLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
         textLabel.setForeground(Color.BLACK);
         textLabel.setHorizontalAlignment(JLabel.CENTER);
         textPanel.add(textLabel);
@@ -104,8 +105,8 @@ public class SouthPanel extends JPanel
         discardPileNumber.setBorder(new EmptyBorder(border,border,border,border));
         drawPileNumber.setForeground(Color.WHITE);
         discardPileNumber.setForeground(Color.WHITE);
-        drawPileNumber.setFont(gallery.getFont("manualFont"));
-        discardPileNumber.setFont(gallery.getFont("manualFont"));
+        drawPileNumber.setFont(gallery.getFont(GameFonts.MANUAL_FONT));
+        discardPileNumber.setFont(gallery.getFont(GameFonts.MANUAL_FONT));
     }
 
     private void updatePiles()

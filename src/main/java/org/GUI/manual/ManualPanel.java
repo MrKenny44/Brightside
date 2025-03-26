@@ -1,6 +1,7 @@
 package org.GUI.manual;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
+import org.GUI.util.GameFonts;
 import org.tiles.TileSheet;
 
 import javax.swing.*;
@@ -33,7 +34,7 @@ public class ManualPanel extends JPanel
         titlePanel.setLayout(new BorderLayout());
         JLabel titleLabel = new JLabel(title);
         //titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        titleLabel.setFont(gallery.getFont("scoreboardHeaderFont"));
+        titleLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
         titlePanel.setBorder(BorderFactory.createMatteBorder(0,0, TITLE_BORDER,0, Color.DARK_GRAY));
         titlePanel.add(titleLabel, BorderLayout.NORTH);
         titlePanel.add(widthPanel, BorderLayout.CENTER);
@@ -59,7 +60,7 @@ public class ManualPanel extends JPanel
         JTextArea textArea = new JTextArea();
         textArea.setText(text);
         textArea.setEditable(false);
-        textArea.setFont(gallery.getFont("manualFont"));
+        textArea.setFont(gallery.getFont(GameFonts.MANUAL_FONT));
         innerPanel.add(textArea, BorderLayout.SOUTH);
 
         innerPanel.setAlignmentX(Label.LEFT);

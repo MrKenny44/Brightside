@@ -1,4 +1,4 @@
-package org.GUI;
+package org.GUI.util;
 
 import org.model.cards.*;
 import org.tiles.TileSheet;
@@ -49,7 +49,7 @@ public class Gallery
     GraphicsConfiguration gc = gd.getDefaultConfiguration();
     AffineTransform transform = gc.getDefaultTransform();
 
-    private final Map<String, Font> fontMap = new HashMap<>();
+    private final Map<GameFonts, Font> fontMap = new HashMap<>();
 
     public static BufferedImage loadPicture(String file)
     {
@@ -64,7 +64,7 @@ public class Gallery
         return image;
     }
 
-    public Font getFont(String fontName)
+    public Font getFont(GameFonts fontName)
     {
         return fontMap.get(fontName);
     }
@@ -162,18 +162,18 @@ public class Gallery
 
     private void fillFontMap()
     {
-        icons = new ArrayList<>();
-        fontMap.put("menuFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultMenuFontSize)));
-        fontMap.put("scoreboardFont",new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardFontSize)));
-        fontMap.put("scoreboardHeaderFont", new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardHeaderFontSize)));
-        fontMap.put("ButtonFont",new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
-        fontMap.put("manualFont",new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
-        fontMap.put("gameOverFont",new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
+        fontMap.put(GameFonts.MENU_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(defaultMenuFontSize)));
+        fontMap.put(GameFonts.SCOREBOARD_FONT,new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardFontSize)));
+        fontMap.put(GameFonts.SCOREBOARD_HEADER_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(defaultScoreboardHeaderFontSize)));
+        fontMap.put(GameFonts.BUTTON_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
+        fontMap.put(GameFonts.MANUAL_FONT,new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
+        fontMap.put(GameFonts.GAME_OVER_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
 
     }
 
     private void fillIcons()
     {
+        icons = new ArrayList<>();
         icons.add(loadPicture("/icons/Back.png"));
         icons.add(loadPicture("/icons/Conf.png"));
         icons.add(loadPicture("/icons/Manual.png"));

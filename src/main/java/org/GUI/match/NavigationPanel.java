@@ -1,6 +1,8 @@
 package org.GUI.match;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
+import org.GUI.util.GameFonts;
+
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
@@ -66,7 +68,7 @@ public class NavigationPanel extends JPanel
     {
         JButton button = new JButton(buttonTxt);
         button.setBackground(NavigationPanel.BACKGROUND_BUTTON_COLOR);
-        button.setFont(gallery.getFont("ButtonFont"));
+        button.setFont(gallery.getFont(GameFonts.BUTTON_FONT));
         button.setBorder(new LineBorder(NavigationPanel.BOARDER_BUTTON_COLOR));
         button.setPreferredSize(new Dimension(
                 gallery.scaleWidth(BUTTON_WIDTH),

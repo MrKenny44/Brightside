@@ -1,6 +1,7 @@
 package org.GUI.menu;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
+import org.GUI.util.GameFonts;
 import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
@@ -9,7 +10,7 @@ import java.awt.image.BufferedImage;
 public class MenuFrame extends JFrame
 {
     private static final Gallery gallery = Gallery.galleryInstance();
-    private static final Font font = gallery.getFont("menuFont");
+    private static final Font font = gallery.getFont(GameFonts.MENU_FONT);
     private final WindowManager windowManager;
     private final JPanel backgroundPanel;
     private MenuPanel menuPanel;

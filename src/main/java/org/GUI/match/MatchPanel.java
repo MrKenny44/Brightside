@@ -1,7 +1,8 @@
 package org.GUI.match;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
 import org.GUI.scoreboard.Scoreboard;
+import org.GUI.util.GameFonts;
 import org.GUI.windowManager.WindowManager;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
@@ -162,7 +163,7 @@ public class MatchPanel extends JPanel
         JLabel winnerText = new JLabel("Game Over");
         winnerText.setHorizontalAlignment(SwingConstants.CENTER);
         winnerText.setVerticalAlignment(SwingConstants.CENTER);
-        winnerText.setFont(gallery.getFont("gameOverFont"));
+        winnerText.setFont(gallery.getFont(GameFonts.GAME_OVER_FONT));
         winnerText.setForeground(Color.BLACK);
         centerContainer.add(winnerText, BorderLayout.CENTER);
     }

@@ -1,6 +1,7 @@
 package org.GUI.scoreboard;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
+import org.GUI.util.GameFonts;
 import org.controller.MatchController;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -75,8 +76,8 @@ public class Scoreboard extends JPanel
         DefaultTableCellRenderer defaultTableCellRenderer = new DefaultTableCellRenderer();
         defaultTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
         scoreboard.getColumnModel().getColumn(0).setCellRenderer(defaultTableCellRenderer);
-        scoreboard.setFont(gallery.getFont("scoreboardFont"));
-        scoreboard.getTableHeader().setFont(gallery.getFont("scoreboardHeaderFont"));
+        scoreboard.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
+        scoreboard.getTableHeader().setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
 
         // Höhere Zeilen für Bilder
         this.scoreboard.setRowHeight(50);

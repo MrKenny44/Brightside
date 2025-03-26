@@ -1,6 +1,6 @@
 package org.GUI.match;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
 import org.GUI.windowManager.WindowManager;
 import org.controller.MatchController;
 import javax.swing.*;

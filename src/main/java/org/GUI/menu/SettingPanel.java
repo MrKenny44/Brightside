@@ -1,6 +1,7 @@
 package org.GUI.menu;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
+import org.GUI.util.GameFonts;
 import org.GUI.windowManager.WindowManager;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -30,7 +31,7 @@ public class SettingPanel extends JPanel
     }
 
     private static final Gallery gallery = Gallery.galleryInstance();
-    private static final Font font = gallery.getFont("menuFont");
+    private static final Font font = gallery.getFont(GameFonts.MENU_FONT);
     private final WindowManager windowManager;
     private Integer playerAmount = 2;
     private Integer maxLane = 5;

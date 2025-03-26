@@ -1,6 +1,6 @@
 package org.GUI.match;
 
-import org.GUI.Gallery;
+import org.GUI.util.Gallery;
 import org.model.cards.Card;
 import org.tiles.TileSheet;
 import javax.swing.*;
