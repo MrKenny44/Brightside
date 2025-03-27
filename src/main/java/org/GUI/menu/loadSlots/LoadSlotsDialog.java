@@ -1,5 +1,6 @@
 package org.GUI.menu.loadSlots;
 
+import org.GUI.util.Gallery;
 import org.GUI.windowManager.WindowManager;
 
 import javax.swing.*;
@@ -7,15 +8,20 @@ import javax.swing.filechooser.FileFilter;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.image.BufferedImage;
 import java.io.File;
 
 
 public class LoadSlotsDialog extends JDialog
 {
+    private static final int WINDOW_WIDTH = 300;
+    private static final int WINDOW_HEIGHT = 400;
+    private static final int BOX_WIDTH = 0;
+    private static final int BOX_HEIGHT = 10;
+
     int numOfSlots = 5;
     WindowManager windowManager;
     JFileChooser fileChooser;
-
 
     public LoadSlotsDialog(WindowManager windowManager)
     {
@@ -32,9 +38,11 @@ public class LoadSlotsDialog extends JDialog
         });
 
         fileChooser = new JFileChooser();
+        BufferedImage image = Gallery.loadPicture("/icons/Safe.png");
+        this.setIconImage(image);
         this.setTitle("Speicherstände");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        this.setSize(300, 400);
+        this.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
         JPanel slotsPanel = new JPanel();
         slotsPanel.setLayout(new BoxLayout(slotsPanel, BoxLayout.Y_AXIS));
 
@@ -42,7 +50,7 @@ public class LoadSlotsDialog extends JDialog
         {
             int slotNum = (i+1);
             JPanel slotPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-            slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // nach von Oben
+            slotsPanel.add(Box.createRigidArea(new Dimension(BOX_WIDTH, BOX_HEIGHT))); // nach von Oben
 
             JButton slotButton = new JButton("Slot " + slotNum);
 
@@ -61,7 +69,7 @@ public class LoadSlotsDialog extends JDialog
             }
             slotsPanel.add(slotPanel);
 
-            slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Abstand zwischen den Slots
+            slotsPanel.add(Box.createRigidArea(new Dimension(BOX_WIDTH, BOX_HEIGHT))); // Abstand zwischen den Slots
         }
 
         this.add(slotsPanel);

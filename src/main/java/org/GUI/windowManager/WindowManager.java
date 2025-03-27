@@ -69,17 +69,11 @@ public class WindowManager
             matchFrame.setVisible(false);
         }
 
-        if (doesMenuExist())
-        {
-            menuFrame.setupMenu();
-            menuFrame.setVisible(true);
-        }
-        else
-        {
+        if (!doesMenuExist()) {
             createMenu();
-            menuFrame.setupMenu();
-            menuFrame.setVisible(true);
         }
+        menuFrame.setupMenu();
+        menuFrame.setVisible(true);
     }
 
     public void showSaveSlots()
