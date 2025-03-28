@@ -82,16 +82,28 @@ public class Gallery
 
     public int scaleWidth(int width)
     {
+        int scaled = 0;
         float temp = ((float) width / (float) DEFAULT_WINDOW_WIDTH * (float) gd.getDisplayMode().getWidth());
         double scaleX = 1 + (1 - transform.getScaleX());
-        return (int) (temp *scaleX);
+        scaled = (int) (temp *scaleX);
+        if(scaled <= 0)
+        {
+            return width;
+        }
+        return scaled;
     }
 
     public int scaleHeight(int height)
     {
+        int scaled = 0;
         float temp = ((float) height / (float) DEFAULT_WINDOW_HEIGHT * (float) gd.getDisplayMode().getHeight());
         double scaleY = 1 +(1 - transform.getScaleY());
-        return (int) (temp * scaleY);
+        scaled = (int) (temp * scaleY);
+        if (scaled <= 0)
+        {
+            return height;
+        }
+        return scaled;
     }
 
     private Gallery()
