@@ -19,8 +19,8 @@ public class Main
         String os = getOS();
         if(os.startsWith("macOS"))
         {
-            //System.setProperty("apple.awt.application.name", "Brightside");
-            //System.setProperty("apple.laf.useScreenMenuBar", "false");
+            System.setProperty("apple.awt.application.name", "Brightside");
+            System.setProperty("apple.laf.useScreenMenuBar", "false");
         }
     }
 }
