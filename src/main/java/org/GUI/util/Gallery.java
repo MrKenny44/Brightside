@@ -82,7 +82,7 @@ public class Gallery
 
     public int scaleWidth(int width)
     {
-        int scaled = 0;
+        int scaled;
         float temp = ((float) width / (float) DEFAULT_WINDOW_WIDTH * (float) gd.getDisplayMode().getWidth());
         double scaleX = 1 + (1 - transform.getScaleX());
         scaled = (int) (temp *scaleX);
@@ -95,7 +95,7 @@ public class Gallery
 
     public int scaleHeight(int height)
     {
-        int scaled = 0;
+        int scaled;
         float temp = ((float) height / (float) DEFAULT_WINDOW_HEIGHT * (float) gd.getDisplayMode().getHeight());
         double scaleY = 1 +(1 - transform.getScaleY());
         scaled = (int) (temp * scaleY);
@@ -195,8 +195,14 @@ public class Gallery
 
     private int calcFontSizes(int defaultSize)
     {
+        int scale;
         float temp =  ((float)defaultSize / (float) DEFAULT_WINDOW_HEIGHT * (float)gd.getDisplayMode().getHeight());
         double scaleX = 1 + (1 - transform.getScaleX());
-        return (int) (temp* scaleX);
+        scale =  (int) (temp* scaleX);
+        if(scale <= 0)
+        {
+            return defaultSize;
+        }
+        return scale;
     }
 }
