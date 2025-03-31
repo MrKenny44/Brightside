@@ -54,10 +54,16 @@ public class MaximizeGain implements BotStrategy {
         Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
         int progressDelta = currentPosition.progress() - previousPosition.progress();
+        int costofCard = 0;
+        if(progressDelta <= 0)
+        {
+            costofCard = ((ForwardMove) move).getDirections().length * progressFactor;
+            System.out.println("Cost:" + costofCard);
+        }
         System.out.println("Progress:" + progressDelta);
         System.out.println("Previous:" + previousPosition);
         System.out.println("Current: " + currentPosition);
-        return progressDelta * progressFactor + cardPlayedFactor;
+        return progressDelta * progressFactor + cardPlayedFactor - costofCard;
     }
 
 

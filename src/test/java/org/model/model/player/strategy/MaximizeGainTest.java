@@ -1,5 +1,6 @@
 package org.model.model.player.strategy;
 
+import org.GUI.match.SouthPanel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
@@ -8,6 +9,7 @@ import org.model.cards.Card;
 import org.model.cards.ForwardOne;
 import org.model.cards.ForwardTwo;
 import org.model.cards.LayMines;
+import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
