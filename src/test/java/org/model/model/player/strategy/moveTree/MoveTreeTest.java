@@ -15,6 +15,7 @@ import org.model.player.strategy.moveTree.MoveTreeNode;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class MoveTreeTest {
 
@@ -31,10 +32,20 @@ public class MoveTreeTest {
     }
 
     @Test
+    void print_tree()
+    {
+        Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
+        matchSim.createSimulation(match);
+        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
+        moveTree.printTree(moveTree.getRoot(), "");
+        assertTrue(true);
+    }
+
+    @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively() {
         Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTree(matchSim);
+        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         assertEquals(3, moveTree.getTreeHeight(moveTree.getRoot()));
     }
 
@@ -43,7 +54,7 @@ public class MoveTreeTest {
     {
         Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTree(matchSim);
+        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         moveTree.printTree(moveTree.getRoot(), "");
         assertEquals(12, moveTree.getRoot().getChildren().size()); // possible LayMinesMoves: 12 13 14 15 23 24 25 34 35 45 = 10
     }
@@ -51,13 +62,7 @@ public class MoveTreeTest {
     @Test
     void when_constructing_tree_number_of_child_node_children_is_equal_to_possible_moves_in_that_state()
     {
-        Match match = new Setup()
-                .withPlayers(2)
-                .withCards(List.of(new ForwardOne(), new ForwardTwo()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new ForwardOne(), new ForwardTwo());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         MoveTreeNode child = moveTree.getRoot().getChildren().getFirst();

@@ -46,6 +46,11 @@ public class MoveTreeNode {
         this.score = score;
     }
 
+    public int getScore()
+    {
+        return score;
+    }
+
     @Override
     public String toString() {
         if (move == null) {

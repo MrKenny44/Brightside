@@ -31,6 +31,7 @@ public class MatchSimulation {
             simulation.executeMove(move);
             simulation.findPlayerInActives(simulation.getCurrentPlayer()).getLoadout().playCard(actualCard);
         }
+        //else System.err.println("Cant find equivalent card");
     }
 
     private List<Coordinate> getPossibleTargets(Card c)

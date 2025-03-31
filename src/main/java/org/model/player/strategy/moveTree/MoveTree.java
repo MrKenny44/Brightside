@@ -75,7 +75,7 @@ public class MoveTree {
             System.out.println("ROOOT");
         } else
         {
-            System.out.println(prefix + "└─ " + node);
+            System.out.println(prefix + "└─ " + node + " " + node.getScore());
         }
 
         for (MoveTreeNode child : node.getChildren())

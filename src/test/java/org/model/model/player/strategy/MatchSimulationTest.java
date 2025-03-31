@@ -27,7 +27,7 @@ public class MatchSimulationTest {
     @Test
     void if_match_is_simulated_simulation_is_not_a_reference_of_match()
     {
-        Match match = new Setup().build().getMatch();
+        Match match = createMatch();
         matchSimulation.createSimulation(match);
         Match simulation = matchSimulation.getSimulation();
         assertNotEquals(match, simulation);
@@ -45,14 +45,7 @@ public class MatchSimulationTest {
     @Test
     void when_calculating_all_possible_moves_having_ram_maneuver_broadsideLeft_createMoveList_returns_four_moves()
     {
-        Match match = new Setup()
-                .withBoard(7,20)
-                .withPlayers(2)
-                .withCards(List.of(new Ram(), new Maneuver(), new BroadsideLeft()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new Ram(), new Maneuver(), new BroadsideLeft());
         matchSimulation.createSimulation(match);
         List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
         assertEquals(3, moves.size());
@@ -73,14 +66,7 @@ public class MatchSimulationTest {
     @Test
     void when_calculating_all_possible_moves_having_lay_mines_createMoveList_returns_all_possible_moves()
     {
-        Match match = new Setup()
-                .withBoard(5,10)
-                .withPlayers(1)
-                .withCards(List.of(new LayMines()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new LayMines());
         matchSimulation.createSimulation(match);
         List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
         assertEquals(10, moves.size());
@@ -98,14 +84,7 @@ public class MatchSimulationTest {
     @Test
     void when_playing_a_card_matchSimulation_finds_equivalent_and_removes_card_from_player_hand()
     {
-        Match match = new Setup()
-                .withBoard(7,20)
-                .withPlayers(1)
-                .withCards(List.of(new ForwardOne()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new ForwardOne());
         matchSimulation.createSimulation(match);
         ForwardMove forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
@@ -119,14 +98,7 @@ public class MatchSimulationTest {
     @Test
     void if_played_card_is_not_in_hand_of_player_matchSimulation_does_not_execute_move_and_no_card_is_removed()
     {
-        Match match = new Setup()
-                .withBoard(7,20)
-                .withPlayers(1)
-                .withCards(List.of(new ForwardOne()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new ForwardOne());
         matchSimulation.createSimulation(match);
         ForwardMove forwardMove = new ForwardMove(2);
         matchSimulation.executeMove(new ForwardTwo(), forwardMove);
