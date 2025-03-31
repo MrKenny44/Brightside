@@ -37,11 +37,12 @@ public class Setup
      */
     public Setup withCards(List<Card> cards)
     {
-        this.cardSelection = cards;
-        for (Player player : players)
-        {
-            Loadout loadout = new Loadout(cards);
-            player.setLoadout(loadout);
+        if(cards != null && !cards.isEmpty()) {
+            this.cardSelection = cards;
+            for (Player player : players) {
+                Loadout loadout = new Loadout(cards);
+                player.setLoadout(loadout);
+            }
         }
         return this;
     }

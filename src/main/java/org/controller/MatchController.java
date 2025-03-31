@@ -5,6 +5,7 @@ import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.match.Match;
 import org.model.match.Player;
+import org.model.moves.Move;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
 import org.saveload.Persistence;
@@ -41,9 +42,10 @@ public class MatchController {
         Coordinate[] t = targets;
         resetGUIParameters();
         MoveFactory moveFactory = new MoveFactory();
+        Move produced = moveFactory.produceMove(locked, t);
         match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().playCard(locked);
         int numberPlayersBefore = match.getActivePlayers().size();
-        match.executeMove(moveFactory.produceMove(locked, t));
+        match.executeMove(produced);
         if(wasWinningMove(numberPlayersBefore))
         {
             matchCaretaker.saveState(match);
