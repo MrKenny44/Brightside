@@ -9,6 +9,6 @@ public interface BotStrategy {
 
     List<Move> evaluate(Match match);
 
-
+    int calculateScore(Move move, MatchSimulation previous, MatchSimulation current);
 
 }

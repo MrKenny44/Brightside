@@ -6,7 +6,9 @@ import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.match.Match;
 import org.model.match.Setup;
+import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.MatchSimulation;
+import org.model.player.strategy.MaximizeGain;
 import org.model.player.strategy.moveTree.MoveTree;
 import org.model.player.strategy.moveTree.MoveTreeNode;
 
@@ -17,10 +19,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class MoveTreeTest {
 
     MatchSimulation matchSim;
+    BotStrategy botStrategy;
 
     @BeforeEach
     void setUp() {
         matchSim = new MatchSimulation();
+        botStrategy = new MaximizeGain();
         // 8 Handkarten ist die absolute  Obergrenze (6-10sek Runtime für Aufbau des Baums)
         //matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().drawCards(5);
         //moveTree.printTree(moveTree.getRoot(), "");
@@ -28,13 +32,7 @@ public class MoveTreeTest {
 
     @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively() {
-        Match match = new Setup()
-                .withPlayers(2)
-                .withCards(List.of(new ForwardOne(), new ForwardTwo(), new LayMines()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim);
         assertEquals(3, moveTree.getTreeHeight(moveTree.getRoot()));
@@ -43,13 +41,7 @@ public class MoveTreeTest {
     @Test
     void when_constructing_tree_number_of_root_children_is_equal_to_possible_moves_regarding_players_hand()
     {
-        Match match = new Setup()
-                .withPlayers(2)
-                .withCards(List.of(new ForwardOne(), new ForwardTwo(), new LayMines()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim);
         moveTree.printTree(moveTree.getRoot(), "");
@@ -67,7 +59,7 @@ public class MoveTreeTest {
                 .getMatch();
 
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTree(matchSim);
+        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         MoveTreeNode child = moveTree.getRoot().getChildren().getFirst();
         assertEquals(1, child.getChildren().size());
     }
@@ -75,14 +67,10 @@ public class MoveTreeTest {
     @Test
     void when_no_moves_are_available_tree_height_should_be_zero()
     {
-        Match match = new Setup()
-                .withPlayers(2)
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
+        Match match = createMatch();
         matchSim.createSimulation(match);
         matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().setHand(null);
-        MoveTree moveTree = new MoveTree(matchSim);
+        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         moveTree.printTree(moveTree.getRoot(), "");
         assertEquals(0, moveTree.getTreeHeight(moveTree.getRoot()));
     }
@@ -90,20 +78,20 @@ public class MoveTreeTest {
     @Test
     void if_root_is_null_tree_height_is_negative_one()
     {
-        Match match = new Setup()
-                .withPlayers(2)
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
+        Match match = createMatch();
         matchSim.createSimulation(match);
         matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().setHand(null);
-        MoveTree moveTree = new MoveTree(matchSim);
+        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         assertEquals(-1, moveTree.getTreeHeight(null));
     }
 
-
-
-
-
+    private Match createMatch(Card... cards) {
+        return new Setup()
+                .withPlayers(2)
+                .withCards(List.of(cards))
+                .withRockSpawner(new InactiveRockSpawner())
+                .build()
+                .getMatch();
+    }
 
 }

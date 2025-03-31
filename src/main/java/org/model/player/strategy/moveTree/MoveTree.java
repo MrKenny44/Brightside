@@ -2,6 +2,7 @@ package org.model.player.strategy.moveTree;
 
 import org.model.cards.Card;
 import org.model.moves.Move;
+import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.MatchSimulation;
 
 import java.util.List;
@@ -10,11 +11,13 @@ import java.util.Map;
 public class MoveTree {
 
     MoveTreeNode root;
+    BotStrategy strategy;
 
-    public MoveTree(MatchSimulation matchSimulation)
+    public MoveTree(MatchSimulation matchSimulation, BotStrategy botStrategy)
     {
         this.root = new MoveTreeNode(null);
-
+        this.root.setScore(0);
+        this.strategy = botStrategy;
         buildTree(root, matchSimulation);
     }
 
@@ -42,6 +45,8 @@ public class MoveTree {
                 MatchSimulation nextSimulation = new MatchSimulation();
                 nextSimulation.createSimulation(matchSimulation.getSimulation());
                 nextSimulation.executeMove(card, move);
+                int childScore = node.getScore() + strategy.calculateScore(move, matchSimulation, nextSimulation);
+                child.setScore(childScore);
                 buildTree(child, nextSimulation);
             }
         }

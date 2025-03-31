@@ -36,13 +36,7 @@ public class MatchSimulationTest {
     @Test
     void when_calculating_all_possible_moves_having_fwd1_fwd2_steer_createMoveList_returns_four_moves()
     {
-        Match match = new Setup()
-                .withBoard(7,20)
-                .withCards(List.of(new ForwardOne(), new Steer(), new ForwardTwo()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new ForwardOne(), new Steer(), new ForwardTwo());
         matchSimulation.createSimulation(match);
         List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
         assertEquals(4, moves.size());
@@ -67,14 +61,7 @@ public class MatchSimulationTest {
     @Test
     void when_calculating_all_possible_moves_having_boardsideRight_and_valid_hook_createMoveList_returns_two_moves()
     {
-        Match match = new Setup()
-                .withBoard(7,20)
-                .withPlayers(2)
-                .withCards(List.of(new BroadsideRight(), new Hook()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new BroadsideRight(), new Hook());
         match.executeMove(new ForwardMove(2));
         match.endTurn();
 
@@ -102,14 +89,7 @@ public class MatchSimulationTest {
     @Test
     void if_no_move_is_possible_createMoveList_returns_empty_list()
     {
-        Match match = new Setup()
-                .withBoard(7,20)
-                .withPlayers(1)
-                .withCards(List.of(new Ram(), new Maneuver(), new Hook()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
-
+        Match match = createMatch(new Hook(), new Hook());
         matchSimulation.createSimulation(match);
         List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
         assertTrue(moves.isEmpty());
@@ -155,6 +135,15 @@ public class MatchSimulationTest {
         Player currentPlayer = sim.findPlayerInActives(matchSimulation.getSimulation().getCurrentPlayer());
         List<Card> hand = currentPlayer.getLoadout().getHand();
         assertFalse(hand.isEmpty());
+    }
+
+    private Match createMatch(Card... cards) {
+        return new Setup()
+                .withPlayers(2)
+                .withCards(List.of(cards))
+                .withRockSpawner(new InactiveRockSpawner())
+                .build()
+                .getMatch();
     }
 
 }
