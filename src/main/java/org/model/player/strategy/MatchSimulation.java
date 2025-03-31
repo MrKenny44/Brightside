@@ -48,7 +48,11 @@ public class MatchSimulation {
     {
         Map<Card, List<Move>> moveMap = new HashMap<>();
         MoveFactory mf = new MoveFactory();
-        for (Card c : simulation.findPlayerInActives(simulation.getCurrentPlayer()).getLoadout().getHand()) {
+        List<Card> hand = simulation.findPlayerInActives(simulation.getCurrentPlayer()).getLoadout().getHand();
+        if(hand == null || hand.isEmpty()) {
+            return moveMap;
+        }
+        for (Card c : hand) {
             List<Move> moves = new ArrayList<>();
             List<Coordinate> possibleTargets = getPossibleTargets(c);
             if(c.getClass().equals(LayMines.class))

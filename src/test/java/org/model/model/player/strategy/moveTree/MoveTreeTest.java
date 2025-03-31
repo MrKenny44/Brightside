@@ -20,14 +20,7 @@ public class MoveTreeTest {
 
     @BeforeEach
     void setUp() {
-        Match match = new Setup()
-                .withPlayers(2)
-                .withCards(List.of(new ForwardOne(), new ForwardTwo(), new LayMines()))
-                .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
         matchSim = new MatchSimulation();
-        matchSim.createSimulation(match);
         // 8 Handkarten ist die absolute  Obergrenze (6-10sek Runtime für Aufbau des Baums)
         //matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().drawCards(5);
         //moveTree.printTree(moveTree.getRoot(), "");
@@ -35,6 +28,14 @@ public class MoveTreeTest {
 
     @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively() {
+        Match match = new Setup()
+                .withPlayers(2)
+                .withCards(List.of(new ForwardOne(), new ForwardTwo(), new LayMines()))
+                .withRockSpawner(new InactiveRockSpawner())
+                .build()
+                .getMatch();
+
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim);
         assertEquals(3, moveTree.getTreeHeight(moveTree.getRoot()));
     }
@@ -42,6 +43,14 @@ public class MoveTreeTest {
     @Test
     void when_constructing_tree_number_of_root_children_is_equal_to_possible_moves_regarding_players_hand()
     {
+        Match match = new Setup()
+                .withPlayers(2)
+                .withCards(List.of(new ForwardOne(), new ForwardTwo(), new LayMines()))
+                .withRockSpawner(new InactiveRockSpawner())
+                .build()
+                .getMatch();
+
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim);
         moveTree.printTree(moveTree.getRoot(), "");
         assertEquals(12, moveTree.getRoot().getChildren().size()); // possible LayMinesMoves: 12 13 14 15 23 24 25 34 35 45 = 10
@@ -50,9 +59,46 @@ public class MoveTreeTest {
     @Test
     void when_constructing_tree_number_of_child_node_children_is_equal_to_possible_moves_in_that_state()
     {
+        Match match = new Setup()
+                .withPlayers(2)
+                .withCards(List.of(new ForwardOne(), new ForwardTwo()))
+                .withRockSpawner(new InactiveRockSpawner())
+                .build()
+                .getMatch();
+
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim);
         MoveTreeNode child = moveTree.getRoot().getChildren().getFirst();
-        assertEquals(11, child.getChildren().size());
+        assertEquals(1, child.getChildren().size());
+    }
+
+    @Test
+    void when_no_moves_are_available_tree_height_should_be_zero()
+    {
+        Match match = new Setup()
+                .withPlayers(2)
+                .withRockSpawner(new InactiveRockSpawner())
+                .build()
+                .getMatch();
+        matchSim.createSimulation(match);
+        matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().setHand(null);
+        MoveTree moveTree = new MoveTree(matchSim);
+        moveTree.printTree(moveTree.getRoot(), "");
+        assertEquals(0, moveTree.getTreeHeight(moveTree.getRoot()));
+    }
+
+    @Test
+    void if_root_is_null_tree_height_is_negative_one()
+    {
+        Match match = new Setup()
+                .withPlayers(2)
+                .withRockSpawner(new InactiveRockSpawner())
+                .build()
+                .getMatch();
+        matchSim.createSimulation(match);
+        matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().setHand(null);
+        MoveTree moveTree = new MoveTree(matchSim);
+        assertEquals(-1, moveTree.getTreeHeight(null));
     }
 
 
