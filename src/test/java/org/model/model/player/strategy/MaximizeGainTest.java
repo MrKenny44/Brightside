@@ -11,7 +11,6 @@ import org.model.cards.LayMines;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
-import org.model.moves.LayMinesMove;
 import org.model.moves.Move;
 import org.model.moves.MoveFactory;
 import org.model.player.strategy.MatchSimulation;
@@ -57,6 +56,78 @@ public class MaximizeGainTest {
         assertTrue(maximizeGain.calculateScore(new ForwardMove(1), previousSim, matchSimulation) < 0);
     }
 
+    @Test
+    void forward_with_collision_that_ends_on_mine_is_evaluated_negative_and_takes_cost_of_card_into_account()
+    {
+        Match match1 = createMatch(new ForwardTwo(),new ForwardTwo(), new LayMines());
+        this.matchSimulation.createSimulation(match1);
+        placeMines();
+        matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
+        MatchSimulation previousSim1 = new MatchSimulation();
+        previousSim1.createSimulation(matchSimulation.getSimulation());
+        matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
+        int lowCost = maximizeGain.calculateScore(new ForwardMove(2), previousSim1, matchSimulation);
+        System.out.println("L" + lowCost);
+
+
+        Match match2 = createMatch(new ForwardTwo(),new ForwardOne(), new ForwardTwo(), new LayMines());
+        matchSimulation = new MatchSimulation();
+        matchSimulation.createSimulation(match2);
+        matchSimulation.getSimulation()
+                .findPlayerInActives(matchSimulation.getSimulation().getCurrentPlayer())
+                .getLoadout()
+                .drawCards(1);
+        placeMines();
+        matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
+        matchSimulation.executeMove(new ForwardOne(), new ForwardMove(1));
+        MatchSimulation previousSim2 = new MatchSimulation();
+        previousSim2.createSimulation(matchSimulation.getSimulation());
+        matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
+        int highCost = maximizeGain.calculateScore(new ForwardMove(2), previousSim2, matchSimulation);
+        System.out.println("H" + highCost);
+        assertTrue(highCost < lowCost);
+    }
+
+    @Test
+    void forward_with_collision_on_ship_is_punished_according_to_cost_of_card()
+    {
+        Match match1 = createMatch(new ForwardOne(),new ForwardTwo(), new LayMines());
+        this.matchSimulation.createSimulation(match1);
+        placeShip();
+        MatchSimulation previousSim1 = new MatchSimulation();
+        previousSim1.createSimulation(matchSimulation.getSimulation());
+        matchSimulation.executeMove(new ForwardOne(), new ForwardMove(1));
+        int a = maximizeGain.calculateScore(new ForwardMove(1), previousSim1, matchSimulation);
+        System.out.println("L" + a);
+
+        Match match2 = createMatch(new ForwardTwo(), new ForwardTwo(), new LayMines());
+        matchSimulation = new MatchSimulation();
+        matchSimulation.createSimulation(match2);
+        placeShip();
+        MatchSimulation previousSim2 = new MatchSimulation();
+        previousSim2.createSimulation(matchSimulation.getSimulation());
+        matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
+        int b = maximizeGain.calculateScore(new ForwardMove(2), previousSim2, matchSimulation);
+        System.out.println("H" + b);
+        assertTrue(b < a);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private Match createMatch(Card... cards) {
         return new Setup()
                 .withPlayers(2)
@@ -64,6 +135,13 @@ public class MaximizeGainTest {
                 .withRockSpawner(new InactiveRockSpawner())
                 .build()
                 .getMatch();
+    }
+
+    private void placeShip()
+    {
+        Coordinate playerPos = matchSimulation.getSimulation().getCurrentPlayerPosition();
+        Coordinate ship = new Coordinate(playerPos.lane(), playerPos.progress()+1);
+        matchSimulation.getSimulation().getBoard().placeEntity(ship, new Ship(10));
     }
 
     private void placeMines() {

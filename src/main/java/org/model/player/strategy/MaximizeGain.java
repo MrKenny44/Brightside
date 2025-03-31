@@ -29,7 +29,7 @@ public class MaximizeGain implements BotStrategy {
         int score = 0;
         switch (move) {
             case ForwardMove _:
-                score = evaluateForwardMove(previous, current);
+                score = evaluateForwardMove(move, previous, current);
                 break;
             case BroadsideMove _:
                 break;
@@ -50,7 +50,7 @@ public class MaximizeGain implements BotStrategy {
         return score;
     }
 
-    private int evaluateForwardMove(MatchSimulation previous, MatchSimulation current) {
+    private int evaluateForwardMove(Move move, MatchSimulation previous, MatchSimulation current) {
         Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
         int progressDelta = currentPosition.progress() - previousPosition.progress();
