@@ -1,7 +1,6 @@
 package org.model.player.strategy;
 
 import org.model.board.Coordinate;
-import org.model.cards.Card;
 import org.model.match.Match;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
@@ -17,7 +16,7 @@ public class MaximizeGain implements BotStrategy {
 
 
     @Override
-    public List<Move> evaluate(Match match)
+    public List<Move> findOptimalMoveSequence(Match match)
     {   //creatematchsim
         //new movetree(matchsim)
         //match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand();
@@ -25,7 +24,7 @@ public class MaximizeGain implements BotStrategy {
     }
 
     @Override
-    public int calculateScore(Move move, MatchSimulation previous, MatchSimulation current) {
+    public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current) {
         int score = 0;
         switch (move) {
             case ForwardMove _:
@@ -46,7 +45,6 @@ public class MaximizeGain implements BotStrategy {
           default:
             throw new IllegalStateException("Unexpected value: " + move);
         }
-
         return score;
     }
 
@@ -58,11 +56,7 @@ public class MaximizeGain implements BotStrategy {
         if(progressDelta <= 0)
         {
             costofCard = ((ForwardMove) move).getDirections().length * progressFactor;
-            System.out.println("Cost:" + costofCard);
         }
-        System.out.println("Progress:" + progressDelta);
-        System.out.println("Previous:" + previousPosition);
-        System.out.println("Current: " + currentPosition);
         return progressDelta * progressFactor + cardPlayedFactor - costofCard;
     }
 

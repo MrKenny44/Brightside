@@ -36,6 +36,6 @@ public class ClosedBot implements ComputerPlayer{
 
     @Override
     public List<Move> getOptimalMoves(Match match) {
-        return strategy.evaluate(match);
+        return strategy.findOptimalMoveSequence(match);
     }
 }

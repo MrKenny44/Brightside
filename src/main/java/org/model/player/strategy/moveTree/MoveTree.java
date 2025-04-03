@@ -45,7 +45,7 @@ public class MoveTree {
                 MatchSimulation nextSimulation = new MatchSimulation();
                 nextSimulation.createSimulation(matchSimulation.getSimulation());
                 nextSimulation.executeMove(card, move);
-                int childScore = node.getScore() + strategy.calculateScore(move, matchSimulation, nextSimulation);
+                int childScore = node.getScore() + strategy.evaluateMove(move, matchSimulation, nextSimulation);
                 child.setScore(childScore);
                 buildTree(child, nextSimulation);
             }
