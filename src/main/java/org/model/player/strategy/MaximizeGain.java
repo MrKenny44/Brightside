@@ -14,10 +14,12 @@ public class MaximizeGain implements BotStrategy {
 
     private final int progressFactor = 5;
     private final int cardPlayedFactor = -1;
+    private final int enemyHitFactor = 2;
+    private final int avoidedObstacleFactor = 3;
 
 
     @Override
-    public List<Move> evaluate(Match match)
+    public List<Move> findOptimalMoveSequence(Match match)
     {
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
@@ -26,9 +28,11 @@ public class MaximizeGain implements BotStrategy {
     }
 
     @Override
-    public int calculateScore(Move move, MatchSimulation previous, MatchSimulation current) {
+    public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
+    {
         int score = 0;
-        switch (move) {
+        switch (move)
+        {
             case ForwardMove _:
                 score = evaluateForwardMove(move, previous, current);
                 break;
@@ -47,11 +51,12 @@ public class MaximizeGain implements BotStrategy {
           default:
             throw new IllegalStateException("Unexpected value: " + move);
         }
-
+        System.out.println("Score: " + score);
         return score;
     }
 
-    private int evaluateForwardMove(Move move, MatchSimulation previous, MatchSimulation current) {
+    private int evaluateForwardMove(Move move, MatchSimulation previous, MatchSimulation current)
+    {
         Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
         int progressDelta = currentPosition.progress() - previousPosition.progress();
@@ -65,6 +70,16 @@ public class MaximizeGain implements BotStrategy {
         System.out.println("Previous:" + previousPosition);
         System.out.println("Current: " + currentPosition);
         return progressDelta * progressFactor + cardPlayedFactor - costofCard;
+    }
+
+    private int evaluateBroadsideMove(Move move, MatchSimulation previous, MatchSimulation current)
+    {
+
+        return 0;
+    }
+
+    private boolean hasObstacleInLane(int lane) {
+        return false;
     }
 
 

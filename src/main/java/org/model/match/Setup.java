@@ -93,7 +93,7 @@ public class Setup
      */
     public Setup withPlayers(int playerCount)
     {
-        if(playerCount <= 0) {
+        if(playerCount <= 1) {
             playerCount = board.maxLane(); // Illegal Argument = Default Value
         }
         List<Player> players = new ArrayList<>();

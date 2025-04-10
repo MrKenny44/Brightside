@@ -2,6 +2,7 @@ package org.model.player.strategy;
 
 import com.google.gson.JsonParser;
 import org.model.board.Coordinate;
+import org.model.board.MoveResolver;
 import org.model.cards.Card;
 import org.model.cards.LayMines;
 import org.model.match.Match;
@@ -45,6 +46,9 @@ public class MatchSimulation {
     public Match getSimulation() {
         return simulation;
     }
+
+
+
 
     public Map<Card, List<Move>> createMoveMap()
     {
@@ -99,5 +103,13 @@ public class MatchSimulation {
             }
         }
         return null;
+    }
+
+    public Coordinate getCurrentPlayerPosition() {
+        return simulation.getCurrentPlayerPosition();
+    }
+
+    public MoveResolver getBoard() {
+        return simulation.getBoard();
     }
 }
