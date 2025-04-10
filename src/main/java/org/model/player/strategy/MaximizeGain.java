@@ -18,9 +18,10 @@ public class MaximizeGain implements BotStrategy {
 
     @Override
     public List<Move> evaluate(Match match)
-    {   //creatematchsim
-        //new movetree(matchsim)
-        //match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand();
+    {
+        MatchSimulation matchSimulation = new MatchSimulation();
+        matchSimulation.createSimulation(match);
+        moveTree = new MoveTree(matchSimulation, this);
         return List.of();
     }
 
