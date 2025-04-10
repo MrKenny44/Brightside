@@ -29,9 +29,10 @@ public class MatchSimulation {
         Card actualCard = findEquivalentCard(played);
         if(actualCard != null) {
             simulation.executeMove(move);
-            simulation.findPlayerInActives(simulation.getCurrentPlayer()).getLoadout().playCard(actualCard);
+            simulation.findPlayerInActives(simulation.getCurrentPlayer())
+                    .getLoadout()
+                    .playCard(actualCard);
         }
-        //else System.err.println("Cant find equivalent card");
     }
 
     private List<Coordinate> getPossibleTargets(Card c)
@@ -49,7 +50,9 @@ public class MatchSimulation {
     {
         Map<Card, List<Move>> moveMap = new HashMap<>();
         MoveFactory mf = new MoveFactory();
-        List<Card> hand = simulation.findPlayerInActives(simulation.getCurrentPlayer()).getLoadout().getHand();
+        List<Card> hand = simulation.findPlayerInActives(simulation.getCurrentPlayer())
+                .getLoadout()
+                .getHand();
         if(hand == null || hand.isEmpty()) {
             return moveMap;
         }
@@ -86,7 +89,9 @@ public class MatchSimulation {
     }
 
     private Card findEquivalentCard(Card played) {
-        for (Card c : simulation.findPlayerInActives(simulation.getCurrentPlayer()).getLoadout().getHand())
+        for (Card c : simulation.findPlayerInActives(simulation.getCurrentPlayer())
+                .getLoadout()
+                .getHand())
         {
             if(c.getClass().equals(played.getClass()))
             {
