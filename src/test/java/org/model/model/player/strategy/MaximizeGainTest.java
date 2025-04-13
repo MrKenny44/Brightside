@@ -2,6 +2,7 @@ package org.model.model.player.strategy;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestClassOrder;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.board.InactiveRockSpawner;
@@ -140,6 +141,29 @@ public class MaximizeGainTest {
     }
 
     @Test
+    void broadside_that_decreases_progress_is_evaluated_negative()
+    {
+        MatchSimulation previousSim1 = new SimulationSzenario(2, new BroadsideRight(),new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer()
+                .forwardCurrentPlayer()
+                .withRockCloseBy(-1,0)
+                .build();
+        this.matchSimulation.createSimulation(previousSim1.getSimulation());
+        matchSimulation.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
+        int lowScore = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), previousSim1, matchSimulation);
+
+
+        MatchSimulation previousSim2 = new SimulationSzenario(2, new BroadsideRight(),new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer()
+                .forwardCurrentPlayer()
+                .build();
+        this.matchSimulation.createSimulation(previousSim2.getSimulation());
+        matchSimulation.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
+        int highScore = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), previousSim2, matchSimulation);
+        assertTrue(highScore > lowScore);
+    }
+
+    @Test
     void hook_that_moves_you_forward_is_evaluated_as_positive()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Hook())
@@ -194,76 +218,241 @@ public class MaximizeGainTest {
     }
 
     @Test
-    void laying_a_mine_that_removes_a_rock_in_the_same_lane_without_another_player_before_it_is_evaluated_as_positive()
+    void laying_a_mine_that_removes_a_rock_in_the_same_lane_is_evaluated_as_positive()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .withRockCloseBy(0,4)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate target1 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane(),
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        Coordinate target2 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane()+1,
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        LayMinesMove move = new LayMinesMove(new Coordinate[]{target1,target2});
+        LayMinesMove move = createLayMinesMove(0,1);
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
         assertTrue(score > 0);
     }
 
     @Test
-    void laying_a_mine_that_removes_a_mine_in_the_same_lane_without_another_player_before_it_is_evaluated_as_positive()
+    void laying_a_mine_that_removes_a_mine_in_the_same_lane_it_is_evaluated_as_positive()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .withMineCloseBy(0,4)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate target1 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane(),
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        Coordinate target2 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane()+1,
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        LayMinesMove move = new LayMinesMove(new Coordinate[]{target1,target2});
+        LayMinesMove move = createLayMinesMove(0,1);
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
         assertTrue(score > 0);
     }
 
     @Test
-    void laying_a_mine_that_hits_a_player_without_another_player_before_it_is_evaluated_as_positive()
+    void laying_a_mine_that_hits_a_player_is_evaluated_as_positive()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .withShipCloseBy(0,4)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate target1 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane(),
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        Coordinate target2 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane()+1,
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        LayMinesMove move = new LayMinesMove(new Coordinate[]{target1,target2});
+        LayMinesMove move = createLayMinesMove(0,1);
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
         assertTrue(score > 0);
     }
 
     @Test
-    void laying_a_mine_in_the_same_lane_without_another_entity_before_it_is_evaluated_as_negative()
+    void laying_a_mine_that_blocks_own_way_is_evaluated_as_negative()
     {
-        MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
+        MatchSimulation previousSim1 = new SimulationSzenario(2, new LayMines())
+                .build();
+        this.matchSimulation.createSimulation(previousSim1.getSimulation());
+        LayMinesMove move = createLayMinesMove(0,1);
+        matchSimulation.executeMove(new LayMines(), move);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim1, matchSimulation);
+
+        MatchSimulation previousSim2 = new SimulationSzenario(2, new LayMines())
+                .build();
+        this.matchSimulation.createSimulation(previousSim2.getSimulation());
+        move = createLayMinesMove(1,2);
+        matchSimulation.executeMove(new LayMines(), move);
+        int baseScore = maximizeGain.evaluateMove(move, previousSim2, matchSimulation);
+        assertTrue(baseScore > lowScore);
+    }
+
+
+    @Test
+    void maneuver_that_progresses_player_is_evaluated_as_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver())
+                .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate target1 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane(),
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        Coordinate target2 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane()+1,
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        LayMinesMove move = new LayMinesMove(new Coordinate[]{target1,target2});
-        matchSimulation.executeMove(new LayMines(), move);
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()+2);
+        Move move = new ManeuverMove(target);
+        matchSimulation.executeMove(new Maneuver(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score > 0);
+    }
+
+    @Test
+    void maneuver_that_decreases_progress_of_player_is_evaluated_as_negative()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer()
+                .forwardCurrentPlayer()
+                .withShipCloseBy(0,-1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()-2);
+        Move move = new ManeuverMove(target);
+        matchSimulation.executeMove(new Maneuver(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
         assertTrue(score < 0);
     }
 
+    @Test
+    void maneuver_that_does_not_change_progress_but_avoids_obstacle_is_evaluated_slightly_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne())
+                .withShipCloseBy(1,1)
+                .forwardCurrentPlayer()
+                .withRockCloseBy(0,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane()+2, playerPos.progress());
+        Move move = new ManeuverMove(target);
+        matchSimulation.executeMove(new Maneuver(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score > 0);
+    }
 
-    //TODO: Tests for evaluating lay_mines
-    // same lane Nothing at +4 -> 1. ship before +4, 2. rock before +4, 3. mine before +4
-    // same lane Rock/Mine at +4 -> Ship before +4
-    // same lane Ship at +4 -> Ship before +4
+    @Test
+    void ram_that_progresses_player_is_evaluated_as_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
+                .forwardCurrentPlayer()
+                .withShipCloseBy(0,-1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()-1);
+        Move move = new RamMove(target);
+        matchSimulation.executeMove(new Ram(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score > 0);
+    }
+
+    @Test
+    void ram_that_decreases_progress_of_player_is_evaluated_as_negative()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
+                .forwardCurrentPlayer()
+                .withShipCloseBy(0,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()+1);
+        Move move = new RamMove(target);
+        matchSimulation.executeMove(new Ram(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score < 0);
+    }
+
+    @Test
+    void ram_that_does_not_change_progress_but_avoids_obstacle_is_evaluated_slightly_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
+                .forwardCurrentPlayer()
+                .withShipCloseBy(-1,0)
+                .withRockCloseBy(0,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane()-1, playerPos.progress());
+        Move move = new RamMove(target);
+        matchSimulation.executeMove(new Ram(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score > 0);
+    }
+
+    @Test
+    void steer_that_progresses_player_is_evaluated_as_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer())
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
+        Move move = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score > 0);
+    }
+
+    @Test
+    void steer_that_decreases_progress_by_one_is_evaluated_as_negative()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer(),new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer()
+                .forwardCurrentPlayer()
+                .withRockCloseBy(-1,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
+        Move move = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score < 0);
+    }
+
+    @Test
+    void steer_that_does_not_change_progress_decreases_evaluation_score_by_more_than_just_card_played_factor()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer(),new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer()
+                .forwardCurrentPlayer()
+                .withRockCloseBy(-1,1)
+                .withShipCloseBy(-1,-1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
+        Move move = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score < -maximizeGain.cardPlayedFactor);
+    }
+
+    @Test
+    void steer_that_avoids_obstacle_takes_positive_impact_on_evaluation_score()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer())
+                .withRockCloseBy(0,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
+        Move move = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), move);
+        int highScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+
+        MatchSimulation previousSim2 = new SimulationSzenario(2, new Steer())
+                .build();
+        this.matchSimulation.createSimulation(previousSim2.getSimulation());
+        matchSimulation.executeMove(new Steer(), move);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim2, matchSimulation);
+        assertTrue(lowScore < highScore);
+
+    }
+
+    private LayMinesMove createLayMinesMove(int relativeLaneFirst, int relativeLaneSecond)
+    {
+        Coordinate target1 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane() + relativeLaneFirst,
+                matchSimulation.getCurrentPlayerPosition().progress()+4);
+        Coordinate target2 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane() + relativeLaneSecond,
+                matchSimulation.getCurrentPlayerPosition().progress()+4);
+        return new LayMinesMove(new Coordinate[]{target1,target2});
+    }
+
 
 }
