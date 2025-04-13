@@ -135,9 +135,19 @@ public class MatchPanel extends JPanel
     public void transcriptToClipboard()
     {
         String transkript = controller.getTranscript();
+        if (transkript.isEmpty()){
+            transkript = "Bitte beenden Sie zuerst den Zug, bevor Sie das Transkript kopieren";
+        }
         StringSelection stringSelection = new StringSelection(transkript);
         Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
         clipboard.setContents(stringSelection, null);
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Das Transkript befindet sich nun in der Zwischenablage",
+                "Transkript",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
 
     public void updateBoardAnimation(){

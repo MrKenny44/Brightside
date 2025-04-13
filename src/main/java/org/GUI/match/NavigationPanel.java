@@ -52,8 +52,8 @@ public class NavigationPanel extends JPanel
 
         JButton transcriptToClipboard = createButton("Transkript"
         );
-        endTurn.setIcon(gallery.getIcon(3));
-        endTurn.addActionListener(_ -> matchPanel.transcriptToClipboard());
+        //transcriptToClipboard.setIcon(gallery.getIcon(3)); // choose your icon
+        transcriptToClipboard.addActionListener(_ -> matchPanel.transcriptToClipboard());
 
 
         this.add(back);
