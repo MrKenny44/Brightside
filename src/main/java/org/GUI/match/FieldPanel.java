@@ -72,10 +72,10 @@ public class FieldPanel extends JPanel
 	{
 
 		Coordinate c = new Coordinate(lane, progress);
-		this.imgEntity = getEntityImg(matchPanel.getBoard().get(c));
+		this.imgEntity = getEntityImg(matchPanel.board().get(c));
 
-		List<Coordinate> possibleTargets = matchPanel.getPossibleTargets();
-		List<Coordinate> hoverTargets = matchPanel.getHoverTargets();
+		List<Coordinate> possibleTargets = matchPanel.possibleTargets();
+		List<Coordinate> hoverTargets = matchPanel.hoverTargets();
 
 		if ((possibleTargets != null && possibleTargets.contains(c)) ||
 				(hoverTargets != null && hoverTargets.contains(c)))
@@ -98,7 +98,7 @@ public class FieldPanel extends JPanel
 			case Ship ship ->
 			{
 				int player = ship.playerID();
-				showsShipOfCurrentPlayer = (player == matchPanel.getCurrentPlayer().getPlayerID());
+				showsShipOfCurrentPlayer = (player == matchPanel.currentPlayer().getPlayerID());
 				return matchPanel.gallery.shipAtlas.get(player - 1);
 			}
 			case Rock rock ->

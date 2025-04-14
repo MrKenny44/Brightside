@@ -42,7 +42,7 @@ public class CardsPanel extends JPanel
 
 	public void updateCards()
 	{
-		List<Card> playerHand = matchPanel.getCurrentHand();
+		List<Card> playerHand = matchPanel.currentHand();
 
 		innerPanel.removeAll();
 
