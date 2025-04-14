@@ -78,17 +78,17 @@ public class Loadout
 		return hand;
 	}
 
-	public void setDrawPile(List<Card> drawPile)
+	void setDrawPile(List<Card> drawPile)
 	{
 		this.drawPile = drawPile;
 	}
 
-	public void setHand(List<Card> hand)
+	void setHand(List<Card> hand)
 	{
 		this.hand = hand;
 	}
 
-	public void setDiscardPile(List<Card> discardPile)
+	void setDiscardPile(List<Card> discardPile)
 	{
 		this.discardPile = discardPile;
 	}
