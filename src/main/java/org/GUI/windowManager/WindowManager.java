@@ -273,13 +273,24 @@ public class WindowManager
 
 	private RockSpawner rockSpawner(RockSpawnerSetting rockSpawnerSetting)
 	{
-		return switch(rockSpawnerSetting)
+		RockSpawner rockSpawner;
+		if (rockSpawnerSetting == RockSpawnerSetting.DEFAULT)
 		{
-			case RockSpawnerSetting.DEFAULT -> new RandomRockSpawner();
-			case RockSpawnerSetting.BALANCED -> new BalancedRockSpawner();
-			case RockSpawnerSetting.MEAN -> new MeanRockSpawner();
-			default -> new RandomRockSpawner();
-		};
+			rockSpawner = new RandomRockSpawner();
+		}
+		else if (rockSpawnerSetting == RockSpawnerSetting.BALANCED)
+		{
+			rockSpawner = new BalancedRockSpawner();
+		}
+		else if (rockSpawnerSetting == RockSpawnerSetting.MEAN)
+		{
+			rockSpawner = new MeanRockSpawner();
+		}
+		else
+		{
+			rockSpawner = new RandomRockSpawner();
+		}
+		return rockSpawner;
 	}
 
 	private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerSetting rockSpawnerSetting)
