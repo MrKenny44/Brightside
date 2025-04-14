@@ -1,11 +1,10 @@
-package org.model.model.match;
+package org.model.match;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.model.cards.*;
-import org.model.match.Match;
-import org.model.match.Setup;
+
 import java.util.ArrayList;
 import java.util.List;
 

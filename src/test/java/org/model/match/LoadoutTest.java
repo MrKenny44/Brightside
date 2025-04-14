@@ -1,9 +1,8 @@
-package org.model.model.match;
+package org.model.match;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.cards.*;
-import org.model.match.Loadout;
 
 import java.util.ArrayList;
 import java.util.List;

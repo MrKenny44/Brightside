@@ -1,11 +1,9 @@
- package org.model.model.match;
+ package org.model.match;
 
 import org.junit.jupiter.api.*;
 import org.memento.MatchMemento;
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
-import org.model.match.Match;
-import org.model.match.Setup;
 import org.model.moves.ForwardMove;
 import org.model.moves.RamMove;
 

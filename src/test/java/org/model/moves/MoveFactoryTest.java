@@ -1,4 +1,4 @@
-package org.model.model.moves;
+package org.model.moves;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
