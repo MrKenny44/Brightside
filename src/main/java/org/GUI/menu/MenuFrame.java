@@ -9,95 +9,95 @@ import java.awt.image.BufferedImage;
 
 public class MenuFrame extends JFrame
 {
-    private static final Gallery gallery = Gallery.galleryInstance();
-    private static final int BUTTON_WIDTH = 400;
-    private static final int BUTTON_HEIGHT = 100;
-    private final WindowManager windowManager;
-    private final JPanel backgroundPanel;
-    private MenuPanel menuPanel;
-    private SettingPanel settingPanel;
+	private static final Gallery gallery = Gallery.galleryInstance();
+	private static final int BUTTON_WIDTH = 400;
+	private static final int BUTTON_HEIGHT = 100;
 
-    public MenuFrame(WindowManager windowManager)
-    {
-        this.setTitle("Brightside");
-        this.setIconImage(Gallery.loadPicture("/icons/Conf.png"));
-        this.windowManager = windowManager;
-        BufferedImage background = gallery.backgrounds.get(1);
+	private final WindowManager windowManager;
+	private final JPanel backgroundPanel;
+	private MenuPanel menuPanel;
+	private SettingPanel settingPanel;
 
-        backgroundPanel = new JPanel()
-        {
-            @Override
-            protected void paintComponent(Graphics g)
-            {
-                super.paintComponent(g);
-                g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
-            }
-        };
-        backgroundPanel.setOpaque(false);
-        backgroundPanel.setLayout(new BorderLayout());
-        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
-        this.setUndecorated(true);
-        this.add(backgroundPanel);
-    }
+	public MenuFrame(WindowManager windowManager)
+	{
+		this.setTitle("Brightside");
+		this.setIconImage(Gallery.loadPicture("/icons/Conf.png"));
+		this.windowManager = windowManager;
+		BufferedImage background = gallery.backgrounds.get(1);
 
-    public void setupMenu()
-    {
-        this.backgroundPanel.removeAll();
-        revalidate();
-        repaint();
-        this.backgroundPanel.add(getMenuPanel(), BorderLayout.CENTER);
-        update();
-    }
+		backgroundPanel = new JPanel()
+		{
+			@Override
+			protected void paintComponent(Graphics g)
+			{
+				super.paintComponent(g);
+				g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
+			}
+		};
+		backgroundPanel.setOpaque(false);
+		backgroundPanel.setLayout(new BorderLayout());
+		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setUndecorated(true);
+		this.add(backgroundPanel);
+	}
 
-    public void setupSettings()
-    {
-        this.backgroundPanel.removeAll();
-        this.backgroundPanel.add(getSettingPanel(), BorderLayout.CENTER);
-        update();
-    }
+	public void setupMenu()
+	{
+		this.backgroundPanel.removeAll();
+		revalidate();
+		repaint();
+		this.backgroundPanel.add(getMenuPanel(), BorderLayout.CENTER);
+		update();
+	}
 
-    public static JButton configureButton(String text)
-    {
-        JButton b = new JButton(text);
-        b.setPreferredSize(new Dimension(gallery.scaleWidth(BUTTON_WIDTH), gallery.scaleHeight(BUTTON_HEIGHT)));
-        b.setFont(gallery.getFont(GameFonts.MENU_FONT));
-        b.setForeground(Color.BLACK);
-        return b;
-    }
+	public void setupSettings()
+	{
+		this.backgroundPanel.removeAll();
+		this.backgroundPanel.add(getSettingPanel(), BorderLayout.CENTER);
+		update();
+	}
 
-    public static JLabel configureLabel(String text)
-    {
-        JLabel label = new JLabel(text, JLabel.CENTER);
-        label.setFont(gallery.getFont(GameFonts.MENU_FONT));
-        label.setForeground(Color.BLACK);
-        return label;
-    }
+	public static JButton configureButton(String text)
+	{
+		JButton b = new JButton(text);
+		b.setPreferredSize(new Dimension(gallery.scaleWidth(BUTTON_WIDTH), gallery.scaleHeight(BUTTON_HEIGHT)));
+		b.setFont(gallery.getFont(GameFonts.MENU_FONT));
+		b.setForeground(Color.BLACK);
+		return b;
+	}
 
-    public void update()
-    {
-        this.revalidate();
-        this.repaint();
-    }
+	public static JLabel configureLabel(String text)
+	{
+		JLabel label = new JLabel(text, JLabel.CENTER);
+		label.setFont(gallery.getFont(GameFonts.MENU_FONT));
+		label.setForeground(Color.BLACK);
+		return label;
+	}
 
-    public void setRunningGame(){
-        getMenuPanel().setRunningGame();
-    }
+	public void update()
+	{
+		this.revalidate();
+		this.repaint();
+	}
 
-    private MenuPanel getMenuPanel()
-    {
-        if(menuPanel == null)
-        {
-            menuPanel = new MenuPanel(windowManager);
-        }
-        return menuPanel;
-    }
+	public void setRunningGame()
+	{
+		getMenuPanel().setRunningGame();
+	}
 
-    private SettingPanel getSettingPanel()
-    {
-        if(settingPanel == null)
-        {
-            settingPanel = new SettingPanel(windowManager);
-        }
-        return settingPanel;
-    }
+	private MenuPanel getMenuPanel()
+	{
+		if(menuPanel == null)
+			{ menuPanel = new MenuPanel(windowManager); }
+
+		return menuPanel;
+	}
+
+	private SettingPanel getSettingPanel()
+	{
+		if(settingPanel == null)
+			{ settingPanel = new SettingPanel(windowManager); }
+
+		return settingPanel;
+	}
 }
