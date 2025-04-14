@@ -12,212 +12,212 @@ import java.util.ArrayList;
 
 public class SettingPanel extends JPanel
 {
-    //Enum Klasse um Konstante auf String-Text abzubilden.
-    public enum RockSpawnerEnums
-    {
-        DEFAULT("Standard"),
-        BALANCED("Ausgeglichen"),
-        MEAN("Fies");
+	public enum RockSpawnerSetting
+	{
+		DEFAULT("Standard"),
+		BALANCED("Ausgeglichen"),
+		MEAN("Fies");
 
-        private final String text;
-        RockSpawnerEnums(String text)
-        {
-            this.text = text;
-        }
-        public String getText()
-        {
-            return text;
-        }
-    }
+		private final String text;
 
-    private static final Gallery gallery = Gallery.galleryInstance();
-    private static final Font font = gallery.getFont(GameFonts.MENU_FONT);
-    private final WindowManager windowManager;
-    private Integer playerAmount = 2;
-    private Integer maxLane = 5;
-    private Integer maxProgress = 8;
-    private RockSpawnerEnums rockSpawnerEnum;
+		RockSpawnerSetting(String text)
+		{
+			this.text = text;
+		}
 
-    public SettingPanel(WindowManager windowManager)
-    {
-        this.windowManager = windowManager;
-        setup();
-    }
+		public String getText()
+		{
+			return text;
+		}
+	}
 
-    private void setup()
-    {
-        this.setLayout(new BorderLayout());
-        this.setOpaque(false);
-        setupButtonPanel();
-        setupInputPanel();
-    }
+	private static final Gallery gallery = Gallery.galleryInstance();
+	private static final Font font = gallery.getFont(GameFonts.MENU_FONT);
+	private final WindowManager windowManager;
+	private Integer playerAmount = 2;
+	private Integer maxLane = 5;
+	private Integer maxProgress = 8;
+	private RockSpawnerSetting rockSpawnerEnum;
 
-    private void setupButtonPanel()
-    {
-        JPanel buttonPanel = new JPanel();
-        JButton startGame =  MenuFrame.configureButton("Spiel starten");
-        startGame.addActionListener(_ -> startGame());
+	public SettingPanel(WindowManager windowManager)
+	{
+		this.windowManager = windowManager;
+		setup();
+	}
 
-        JButton goBack = MenuFrame.configureButton("Zurück");
-        goBack.addActionListener(_ -> goBack());
+	private void setup()
+	{
+		this.setLayout(new BorderLayout());
+		this.setOpaque(false);
+		setupButtonPanel();
+		setupInputPanel();
+	}
 
-        buttonPanel.add(startGame);
-        buttonPanel.add(goBack);
-        buttonPanel.setOpaque(true);
-        buttonPanel.setBackground(new Color(200,200,200,150));
+	private void setupButtonPanel()
+	{
+		JPanel buttonPanel = new JPanel();
+		JButton startGame =  MenuFrame.configureButton("Spiel starten");
+		startGame.addActionListener(_ -> startGame());
 
-        this.add(buttonPanel, BorderLayout.SOUTH);
-    }
+		JButton goBack = MenuFrame.configureButton("Zurück");
+		goBack.addActionListener(_ -> goBack());
 
-    private void mapRadioButtonSelected(ActionEvent e)
-    {
-        Object source = e.getSource();
+		buttonPanel.add(startGame);
+		buttonPanel.add(goBack);
+		buttonPanel.setOpaque(true);
+		buttonPanel.setBackground(new Color(200,200,200,150));
 
-        if (source instanceof JRadioButton radioButton)
-        {
-            String radioText = radioButton.getText();
-            String[] splitedText = radioText.split("×");
+		this.add(buttonPanel, BorderLayout.SOUTH);
+	}
 
-            this.maxLane = Integer.parseInt(splitedText[0]);
-            this.maxProgress = Integer.parseInt(splitedText[1]);
-        }
-    }
+	private void mapRadioButtonSelected(ActionEvent e)
+	{
+		Object source = e.getSource();
 
-    private void setupInputPanel()
-    {
-        JPanel inputPanel = new JPanel(new GridLayout(3,1));
-        inputPanel.setBorder(new EmptyBorder(
-                gallery.scaleHeight(500),
-                gallery.scaleWidth(0),
-                gallery.scaleHeight(100),
-                gallery.scaleWidth(0)));
+		if (source instanceof JRadioButton radioButton)
+		{
+			String radioText = radioButton.getText();
+			String[] splitedText = radioText.split("×");
 
-        JPanel playerCountPanel = new JPanel();
-        playerCountPanel.setOpaque(true);
-        JLabel playerCountLabel = MenuFrame.configureLabel("Spieleranzahl");
-        playerCountLabel.setHorizontalAlignment(SwingConstants.LEFT);
-        JPanel playerRadioPanel = createPlayerRadioPanel();
-        playerCountPanel.add(playerCountLabel);
-        playerCountPanel.add(playerRadioPanel);
+			this.maxLane = Integer.parseInt(splitedText[0]);
+			this.maxProgress = Integer.parseInt(splitedText[1]);
+		}
+	}
 
-        JPanel mapSizePanel = new JPanel();
-        mapSizePanel.setOpaque(true);
-        JLabel mapSizeLabel = MenuFrame.configureLabel("Spielfeldgöße");
-        JPanel mapRadioPanel =  createMapRadioPanel();
-        mapSizePanel.add(mapSizeLabel);
-        mapSizePanel.add(mapRadioPanel);
+	private void setupInputPanel()
+	{
+		JPanel inputPanel = new JPanel(new GridLayout(3,1));
+		inputPanel.setBorder(new EmptyBorder(
+				gallery.scaleHeight(500),
+				gallery.scaleWidth(0),
+				gallery.scaleHeight(100),
+				gallery.scaleWidth(0)));
 
-        JPanel rockSpawnPanel = new JPanel();
-        rockSpawnPanel.setOpaque(true);
-        JLabel rockSpawnLabel = MenuFrame.configureLabel("Felsen Spawner");
-        rockSpawnLabel.setHorizontalAlignment(SwingConstants.LEFT);
-        JPanel rockRadioPanel = createRockRadioPanel();
-        rockSpawnPanel.add(rockSpawnLabel);
-        rockSpawnPanel.add(rockRadioPanel);
+		JPanel playerCountPanel = new JPanel();
+		playerCountPanel.setOpaque(true);
+		JLabel playerCountLabel = MenuFrame.configureLabel("Spieleranzahl");
+		playerCountLabel.setHorizontalAlignment(SwingConstants.LEFT);
+		JPanel playerRadioPanel = createPlayerRadioPanel();
+		playerCountPanel.add(playerCountLabel);
+		playerCountPanel.add(playerRadioPanel);
 
-        inputPanel.add(playerCountPanel);
-        inputPanel.add(mapSizePanel);
-        inputPanel.add(rockSpawnPanel);
+		JPanel mapSizePanel = new JPanel();
+		mapSizePanel.setOpaque(true);
+		JLabel mapSizeLabel = MenuFrame.configureLabel("Spielfeldgöße");
+		JPanel mapRadioPanel =  createMapRadioPanel();
+		mapSizePanel.add(mapSizeLabel);
+		mapSizePanel.add(mapRadioPanel);
 
-        inputPanel.setOpaque(false);
-        inputPanel.setBackground(new Color(200,200,200,100));
-        inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(900)));
+		JPanel rockSpawnPanel = new JPanel();
+		rockSpawnPanel.setOpaque(true);
+		JLabel rockSpawnLabel = MenuFrame.configureLabel("Felsen Spawner");
+		rockSpawnLabel.setHorizontalAlignment(SwingConstants.LEFT);
+		JPanel rockRadioPanel = createRockRadioPanel();
+		rockSpawnPanel.add(rockSpawnLabel);
+		rockSpawnPanel.add(rockRadioPanel);
 
-        this.add(inputPanel, BorderLayout.CENTER);
-    }
+		inputPanel.add(playerCountPanel);
+		inputPanel.add(mapSizePanel);
+		inputPanel.add(rockSpawnPanel);
 
-    private void playerRadioButtonSelected(ActionEvent e)
-    {
-        Object source = e.getSource();
+		inputPanel.setOpaque(false);
+		inputPanel.setBackground(new Color(200,200,200,100));
+		inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(900)));
 
-        if (source instanceof JRadioButton radioButton)
-        {
-            this.playerAmount = Integer.parseInt(radioButton.getText());
-        }
-    }
+		this.add(inputPanel, BorderLayout.CENTER);
+	}
 
-    private void rockRadioButtonSelected(ActionEvent e)
-    {
-        Object source = e.getSource();
+	private void playerRadioButtonSelected(ActionEvent e)
+	{
+		Object source = e.getSource();
 
-        if (source instanceof JRadioButton radioButton)
-        {
-            for (RockSpawnerEnums rockSpawner : RockSpawnerEnums.values())
-            {
-                if(rockSpawner.getText().equals(radioButton.getText()))
-                {
-                    this.rockSpawnerEnum = rockSpawner;
-                    return;
-                }
-            }
-        }
-    }
+		if (source instanceof JRadioButton radioButton)
+			{ this.playerAmount = Integer.parseInt(radioButton.getText()); }
+	}
 
-    private JPanel createRockRadioPanel()
-    {
-        java.util.List<String> radioTexts = new ArrayList<>();
-        radioTexts.add(RockSpawnerEnums.DEFAULT.getText());
-        radioTexts.add(RockSpawnerEnums.BALANCED.getText());
-        radioTexts.add(RockSpawnerEnums.MEAN.getText());
+	private void rockRadioButtonSelected(ActionEvent e)
+	{
+		Object source = e.getSource();
 
-        return createRadioPanel(radioTexts, this::rockRadioButtonSelected);
-    }
+		if (source instanceof JRadioButton radioButton)
+		{
+			for (RockSpawnerSetting rockSpawner : RockSpawnerSetting.values())
+			{
+				if(rockSpawner.getText().equals(radioButton.getText()))
+				{
+					this.rockSpawnerEnum = rockSpawner;
+					return;
+				}
+			}
+		}
+	}
 
-    private JPanel createPlayerRadioPanel()
-    {
-        java.util.List<String> radioTexts = new ArrayList<>();
-        radioTexts.add("2");
-        radioTexts.add("3");
-        radioTexts.add("4");
-        return createRadioPanel(radioTexts, this::playerRadioButtonSelected);
-    }
+	private JPanel createRockRadioPanel()
+	{
+		java.util.List<String> radioTexts = new ArrayList<>();
+		radioTexts.add(RockSpawnerSetting.DEFAULT.getText());
+		radioTexts.add(RockSpawnerSetting.BALANCED.getText());
+		radioTexts.add(RockSpawnerSetting.MEAN.getText());
 
-    private JPanel createMapRadioPanel()
-    {
-        java.util.List<String> radioTexts = new ArrayList<>();
-        radioTexts.add("5×8");
-        radioTexts.add("6×9");
-        radioTexts.add("7×20");
-        return createRadioPanel(radioTexts, this::mapRadioButtonSelected);
-    }
+		return createRadioPanel(radioTexts, this::rockRadioButtonSelected);
+	}
 
-    private JPanel createRadioPanel(java.util.List<String> radioTexts, ActionListener eventFunction)
-    {
-        JPanel mapRadioPanel = new JPanel(new GridBagLayout());
-        ButtonGroup buttonGroup = new ButtonGroup();
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.anchor = GridBagConstraints.CENTER;
-        gbc.insets = new Insets(0,gallery.scaleWidth(20),0,gallery.scaleWidth(20));
+	private JPanel createPlayerRadioPanel()
+	{
+		java.util.List<String> radioTexts = new ArrayList<>();
+		radioTexts.add("2");
+		radioTexts.add("3");
+		radioTexts.add("4");
+		return createRadioPanel(radioTexts, this::playerRadioButtonSelected);
+	}
 
-        for (int textNum = 0; textNum < radioTexts.size(); textNum++)
-        {
-            JRadioButton radioButton  = new JRadioButton(radioTexts.get(textNum));
-            if (textNum == 0)
-            {
-                radioButton.setSelected(true);
-            }
-            radioButton.setOpaque(false);
-            radioButton.setForeground(Color.BLACK);
-            radioButton.addActionListener(eventFunction);
-            radioButton.setFont(font);
-            buttonGroup.add(radioButton);
-            mapRadioPanel.add(radioButton,gbc);
-        }
-        mapRadioPanel.setOpaque(false);
-        return mapRadioPanel;
-    }
+	private JPanel createMapRadioPanel()
+	{
+		java.util.List<String> radioTexts = new ArrayList<>();
+		radioTexts.add("5×8");
+		radioTexts.add("6×9");
+		radioTexts.add("7×20");
+		return createRadioPanel(radioTexts, this::mapRadioButtonSelected);
+	}
 
-    public void startGame()
-    {
-        this.windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress, this.rockSpawnerEnum);
-        this.windowManager.showMatch();
-        this.windowManager.closeGameSettings();
-    }
+	private JPanel createRadioPanel(java.util.List<String> radioTexts, ActionListener eventFunction)
+	{
+		JPanel mapRadioPanel = new JPanel(new GridBagLayout());
+		ButtonGroup buttonGroup = new ButtonGroup();
+		GridBagConstraints gbc = new GridBagConstraints();
+		gbc.fill = GridBagConstraints.HORIZONTAL;
+		gbc.anchor = GridBagConstraints.CENTER;
+		gbc.insets = new Insets(0,gallery.scaleWidth(20),0,gallery.scaleWidth(20));
 
-    public void goBack()
-    {
-        this.windowManager.showMenu();
-    }
+		for (int textNum = 0; textNum < radioTexts.size(); textNum++)
+		{
+			JRadioButton radioButton  = new JRadioButton(radioTexts.get(textNum));
+
+			if (textNum == 0)
+				{ radioButton.setSelected(true); }
+
+			radioButton.setOpaque(false);
+			radioButton.setForeground(Color.BLACK);
+			radioButton.addActionListener(eventFunction);
+			radioButton.setFont(font);
+			buttonGroup.add(radioButton);
+			mapRadioPanel.add(radioButton,gbc);
+		}
+
+		mapRadioPanel.setOpaque(false);
+		return mapRadioPanel;
+	}
+
+	public void startGame()
+	{
+		this.windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress, this.rockSpawnerEnum);
+		this.windowManager.showMatch();
+		this.windowManager.closeGameSettings();
+	}
+
+	public void goBack()
+	{
+		this.windowManager.showMenu();
+	}
 
 }

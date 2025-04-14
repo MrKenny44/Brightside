@@ -17,7 +17,7 @@ import org.saveload.SlotSave;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
-import org.GUI.menu.SettingPanel.RockSpawnerEnums;
+import org.GUI.menu.SettingPanel.RockSpawnerSetting;
 
 public class WindowManager
 {
@@ -227,7 +227,7 @@ public class WindowManager
        menuFrame.setRunningGame();
     }
 
-    public void gameSettings(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerEnums rockSpawnerEnum)
+    public void gameSettings(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerSetting rockSpawnerEnum)
     {
         this.createController(playerAmount, maxLane, maxProgress, rockSpawnerEnum);
     }
@@ -277,18 +277,18 @@ public class WindowManager
         }
     }
 
-    private RockSpawner getRockSpawner(RockSpawnerEnums rockSpawnerEnum)
+    private RockSpawner getRockSpawner(RockSpawnerSetting rockSpawnerEnum)
     {
         RockSpawner rockSpawner;
-        if (rockSpawnerEnum == RockSpawnerEnums.DEFAULT)
+        if (rockSpawnerEnum == RockSpawnerSetting.DEFAULT)
         {
             rockSpawner = new RandomRockSpawner();
         }
-        else if (rockSpawnerEnum == RockSpawnerEnums.BALANCED)
+        else if (rockSpawnerEnum == RockSpawnerSetting.BALANCED)
         {
             rockSpawner = new BalancedRockSpawner();
         }
-        else if (rockSpawnerEnum == RockSpawnerEnums.MEAN)
+        else if (rockSpawnerEnum == RockSpawnerSetting.MEAN)
         {
             rockSpawner = new MeanRockSpawner();
         }
@@ -299,7 +299,7 @@ public class WindowManager
         return rockSpawner;
     }
 
-    private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerEnums rockSpawnerEnum)
+    private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerSetting rockSpawnerEnum)
     {
         RockSpawner rockSpawner = getRockSpawner(rockSpawnerEnum);
         Setup setup = new Setup();
