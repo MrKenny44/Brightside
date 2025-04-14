@@ -13,7 +13,8 @@ public class MoveTreeNode {
     private Move move;
     private int score;
 
-    public MoveTreeNode(MoveTreeNode parent) {
+    public MoveTreeNode(MoveTreeNode parent)
+    {
         this.parent = parent;
         this.children = new ArrayList<>();
     }
@@ -26,8 +27,9 @@ public class MoveTreeNode {
         return children;
     }
 
-    public boolean hasChildren() {
-        return children != null && !children.isEmpty();
+    public boolean hasChildren()
+    {
+        return  !children.isEmpty();
     }
 
     public Move getMove() {
@@ -42,6 +44,8 @@ public class MoveTreeNode {
         return parent;
     }
 
+    public boolean hasParent() { return parent != null; }
+
     public void setScore(int score) {
         this.score = score;
     }
@@ -52,11 +56,14 @@ public class MoveTreeNode {
     }
 
     @Override
-    public String toString() {
-        if (move == null) {
+    public String toString()
+    {
+        if (move == null)
+        {
             return "empty";
-        } else
-            return move.getClass().getSimpleName();
+        }
+        else
+            return move.getClass().getSimpleName() + " " + score;
 
     }
 

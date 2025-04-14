@@ -89,6 +89,16 @@ public class SimulationSzenario {
         return this;
     }
 
+    public SimulationSzenario draw(int howMany)
+    {
+        matchSimulation
+                .getSimulation()
+                .findPlayerInActives(matchSimulation.getSimulation().getCurrentPlayer())
+                .getLoadout()
+                .drawCards(howMany);
+        return this;
+    }
+
 
     public MatchSimulation build() {
         return matchSimulation;
@@ -98,6 +108,7 @@ public class SimulationSzenario {
     private Match createMatch(int playerCount, Card... cards)
     {
         return new Setup()
+                .withBoard(5,8)
                 .withPlayers(playerCount)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())

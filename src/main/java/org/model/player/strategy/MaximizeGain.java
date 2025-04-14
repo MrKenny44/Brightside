@@ -6,18 +6,21 @@ import org.model.match.Match;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MaximizeGain implements BotStrategy {
 
-    MoveTree moveTree;
+    private MoveTree moveTree;
 
-    // negative influences
+    // negative influences on score
     public final int cardPlayedFactor = 1;
     private final int createdObstacleFactor = 5;
 
-    // positive influences
+    // influences score based on gained progress
     private final int progressFactor = 5;
+
+    // positive influences on score
     private final int avoidedObstacleFactor = 3;
     private final int mineHitFactor = 2;
 
@@ -27,15 +30,19 @@ public class MaximizeGain implements BotStrategy {
     {
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
-        moveTree = new MoveTree(matchSimulation, this);
-
-
-        return List.of();
+        this.moveTree = new MoveTree(matchSimulation, this);
+        System.out.println(moveTree.findSmartestMoves());
+        return moveTree.findSmartestMoves();
     }
 
     @Override
     public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
+        if(isWinningMove(previous, current))
+        {
+            return BotStrategy.winningScore;
+        }
+
         int score = switch (move) {
             case ForwardMove _ -> evaluateForwardMove(move, previous, current);
             case BroadsideMove _ -> evaluateBroadsideMove(previous, current);
@@ -46,29 +53,55 @@ public class MaximizeGain implements BotStrategy {
             case SteerMove _ -> evaluateSteerMove(previous, current);
             default -> throw new IllegalStateException("Unexpected value: " + move);
         };
-        System.out.println("Score: " + score);
+        //System.out.println("Score: " + score);
         return score;
+    }
+
+    @Override
+    public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
+    {
+        List<Move> shortenedLayMinesMoves = new ArrayList<>();
+        for (Move move : all) {
+            for (Coordinate target : ((LayMinesMove) move).getTargets())
+            {
+                if(target.lane() == simulation.getCurrentPlayerPosition().lane()) {
+                    shortenedLayMinesMoves.add(move);
+                    break;
+                }
+            }
+        }
+        return shortenedLayMinesMoves;
+    }
+
+    private boolean isWinningMove(MatchSimulation previous, MatchSimulation current)
+    {
+        return previous.getCurrentPlayer() != current.getCurrentPlayer();
     }
 
     private int evaluateForwardMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
         int progressDelta = calculateProgressDelta(previous, current);
-        int costofCard = 0;
+        int score = (progressDelta * progressFactor) - cardPlayedFactor;
+        //System.out.println("PreCostofCard" + score);
+        //System.out.println("ProgressDelta" + progressDelta);
+        //System.out.println("ProgressDelta * factor" + (progressDelta * progressFactor));
+        //System.out.println("-1 " + -cardPlayedFactor);
         if(progressDelta <= 0)
         {
-            costofCard = ((ForwardMove) move).getDirections().length * progressFactor;
-            System.out.println("Cost:" + costofCard);
+            int costOfCard = ((ForwardMove) move).getDirections().length * progressFactor;
+            score -= costOfCard;
         }
-        System.out.println("Progress:" + progressDelta);
-        System.out.println("Previous:" + previous.getSimulation().getCurrentPlayerPosition());
-        System.out.println("Current: " + current.getSimulation().getCurrentPlayerPosition());
-        return progressDelta * progressFactor - cardPlayedFactor - costofCard;
+        //System.out.println("Progress:" + progressDelta);
+        //System.out.println("Previous:" + previous.getSimulation().getCurrentPlayerPosition());
+        //System.out.println("Current: " + current.getSimulation().getCurrentPlayerPosition());
+        return score;
     }
 
     private int calculateProgressDelta(MatchSimulation previous, MatchSimulation current)
     {
         Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
+        //System.out.println(currentPosition.progress() +"-"+ previousPosition.progress());
         return currentPosition.progress() - previousPosition.progress();
 
     }
@@ -111,15 +144,16 @@ public class MaximizeGain implements BotStrategy {
         Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
         int progressDelta = calculateProgressDelta(previous,current);
-        int costofCard = 0;
+        int score = (progressDelta * progressFactor) - cardPlayedFactor;
         if(progressDelta <= 0)
         {
-            costofCard = 2 * progressFactor;
+            int costofCard = 2 * progressFactor;
+            score *= costofCard;
         }
-        System.out.println("Progress:" + progressDelta);
-        System.out.println("Previous:" + previousPosition);
-        System.out.println("Current: " + currentPosition);
-        return progressDelta * progressFactor - cardPlayedFactor - costofCard;
+        //System.out.println("Progress:" + progressDelta);
+        //System.out.println("Previous:" + previousPosition);
+        //System.out.println("Current: " + currentPosition);
+        return score;
     }
 
     private int evaluateLayMinesMove(Move move, MatchSimulation previous)
@@ -129,34 +163,18 @@ public class MaximizeGain implements BotStrategy {
         if(entityHitOnSameLane(targets,previous))
         {
             score += mineHitFactor;
-        } else if (placedMineOnSameLaneNoEntity(targets, previous))
+        } else
         {
             score -= createdObstacleFactor;
         }
         return score;
     }
 
-    private boolean entityHitOnSameLane(Coordinate[] coordinates, MatchSimulation previous)
+    private boolean entityHitOnSameLane(Coordinate[] targets, MatchSimulation previous)
     {
-        Coordinate position = previous.getCurrentPlayerPosition();
-        for (Coordinate coordinate : coordinates)
+        for (Coordinate coordinate : targets)
         {
-            if (previous.getBoard().boardLayout().get(coordinate) != null
-                    && position.lane() == coordinate.lane())
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private boolean placedMineOnSameLaneNoEntity(Coordinate[] coordinates, MatchSimulation previous)
-    {
-        Coordinate position = previous.getCurrentPlayerPosition();
-        for (Coordinate coordinate : coordinates)
-        {
-            if (previous.getBoard().boardLayout().get(coordinate) == null
-                    && position.lane() == coordinate.lane())
+            if (previous.getBoard().boardLayout().get(coordinate) != null)
             {
                 return true;
             }
@@ -169,11 +187,18 @@ public class MaximizeGain implements BotStrategy {
         int progressDelta = calculateProgressDelta(previous, current);
         Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
-        int score = progressDelta * progressFactor - cardPlayedFactor;
-        if (progressDelta == 0
-                && avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 4))
+        int score = (progressDelta * progressFactor) - cardPlayedFactor;
+        if (progressDelta == 0)
         {
-            score += avoidedObstacleFactor;
+            if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 4))
+            {
+                score += avoidedObstacleFactor;
+            }
+            else
+            {
+                int costOfCard = 2 * progressFactor;
+                score -= costOfCard;
+            }
         }
         return score;
     }
@@ -183,11 +208,18 @@ public class MaximizeGain implements BotStrategy {
         int progressDelta = calculateProgressDelta(previous, current);
         Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
-        int score = progressDelta * progressFactor - cardPlayedFactor;
-        if (progressDelta == 0
-                && avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 2))
+        int score = (progressDelta * progressFactor) - cardPlayedFactor;
+        if (progressDelta == 0)
         {
-            score += avoidedObstacleFactor;
+            if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 2))
+            {
+                score += avoidedObstacleFactor;
+            }
+            else
+            {
+                int costOfCard = progressFactor;
+                score -= costOfCard;
+            }
         }
         return score;
     }
@@ -199,7 +231,7 @@ public class MaximizeGain implements BotStrategy {
         if(progressDelta == 0) {
             costOfCard = progressFactor;
         }
-        int score = progressDelta * progressFactor - cardPlayedFactor - costOfCard;
+        int score = (progressDelta * progressFactor) - cardPlayedFactor - costOfCard;
         Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
         if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 1))

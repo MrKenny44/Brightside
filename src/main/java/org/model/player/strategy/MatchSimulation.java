@@ -105,11 +105,18 @@ public class MatchSimulation {
         return null;
     }
 
-    public Coordinate getCurrentPlayerPosition() {
+    public int getCurrentPlayer()
+    {
+        return simulation.getCurrentPlayer();
+    }
+
+    public Coordinate getCurrentPlayerPosition()
+    {
         return simulation.getCurrentPlayerPosition();
     }
 
-    public MoveResolver getBoard() {
+    public MoveResolver getBoard()
+    {
         return simulation.getBoard();
     }
 }
