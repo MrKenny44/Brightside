@@ -29,7 +29,7 @@ public class MatchTest {
     void end_Turn_should_increase_NumberTurns()
     {
         match.endTurn();
-        assertEquals(1,match.getNumberTurns());
+        assertEquals(1,match.numberTurns());
     }
 
     @Test
@@ -39,7 +39,7 @@ public class MatchTest {
         match.endTurn();
         int player2 = match.currentPlayer();
         assertNotEquals(player1, player2);
-        assertEquals(match.getActivePlayers().get(1), player2);
+        assertEquals(match.activePlayers().get(1), player2);
     }
 
 
@@ -77,13 +77,13 @@ public class MatchTest {
     {
         int activePLayer = match.currentPlayer();
         match.executeMove(new ForwardMove(match.board().maxProgress()));
-        assertFalse(match.getActivePlayers().contains(activePLayer));
+        assertFalse(match.activePlayers().contains(activePLayer));
     }
 
     @Test
     public void when_all_players_but_one_become_winners_the_match_should_end()
     {
-        while(match.getActivePlayers().size()!=1)
+        while(match.activePlayers().size()!=1)
             match.executeMove(new ForwardMove(match.board().maxProgress()));
         assertFalse(match.isRunning());
     }
@@ -94,11 +94,11 @@ public class MatchTest {
     {
         int player = match.currentPlayer();
         match.executeMove(new ForwardMove(match.board().maxProgress()-1));
-        Coordinate player1 = match.getCurrentPlayerPosition();
+        Coordinate player1 = match.currentPlayerPosition();
         match.endTurn();
         match.executeMove(new ForwardMove(match.board().maxProgress()-2));
         match.executeMove(new RamMove(player1));
-        assertFalse(match.getActivePlayers().contains(player));
+        assertFalse(match.activePlayers().contains(player));
     }
 
 

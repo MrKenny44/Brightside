@@ -43,7 +43,7 @@ public class MatchController
 		resetGUIParameters();
 		MoveFactory moveFactory = new MoveFactory();
 		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
-		int numberPlayersBefore = match.getActivePlayers().size();
+		int numberPlayersBefore = match.activePlayers().size();
 		match.executeMove(moveFactory.produceMove(locked, t));
 
 		if(wasWinningMove(numberPlayersBefore))
@@ -52,7 +52,7 @@ public class MatchController
 
 	private boolean wasWinningMove(int numberPlayersBefore)
 	{
-		return match.getActivePlayers().size() != numberPlayersBefore;
+		return match.activePlayers().size() != numberPlayersBefore;
 	}
 
 	public void chooseCard(Card chosenCard)
@@ -63,7 +63,7 @@ public class MatchController
 			this.lockedCard = chosenCard;
 			possibleTargets = chosenCard.possibleTargets(
 					match.board(),
-					match.getCurrentPlayerPosition(),
+					match.currentPlayerPosition(),
 					match.currentPlayer()
 			);
 
@@ -232,7 +232,7 @@ public class MatchController
 		if(card != null)
 		{
 			this.hoverTargets
-					= card.possibleTargets(match.board(), match.getCurrentPlayerPosition(), match.currentPlayer());
+					= card.possibleTargets(match.board(), match.currentPlayerPosition(), match.currentPlayer());
 		}
 		else
 			{ this.hoverTargets.clear(); }

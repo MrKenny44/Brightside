@@ -1,4 +1,4 @@
-package org.model.saveload;
+package org.saveload;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,11 +44,11 @@ public class SlotSaveTest {
     @Test
     void player_list_should_stay_the_same_after_saving_and_loading() {
 
-        List<Integer> playerIDsBefore = match.getPlayers()
+        List<Integer> playerIDsBefore = match.players()
                 .stream()
                 .map(Player::getPlayerID)
                 .collect(Collectors.toList());
-        List<Integer> playerIDsAfter = loaded.getPlayers()
+        List<Integer> playerIDsAfter = loaded.players()
                 .stream()
                 .map(Player::getPlayerID)
                 .collect(Collectors.toList());
@@ -58,7 +58,7 @@ public class SlotSaveTest {
     @Test
     void numberTurns_should_stay_the_same_after_saving_and_loading() {
 
-        assertEquals(match.getNumberTurns(), loaded.getNumberTurns());
+        assertEquals(match.numberTurns(), loaded.numberTurns());
     }
 
     @Test
@@ -136,7 +136,7 @@ public class SlotSaveTest {
     @Test
     void saving_finished_match_should_return_false()
     {
-        while(match.getActivePlayers().size()!=1)
+        while(match.activePlayers().size()!=1)
             match.executeMove(new ForwardMove(match.board().maxProgress()));
         assertFalse(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
     }

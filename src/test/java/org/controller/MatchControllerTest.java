@@ -92,7 +92,7 @@ class MatchControllerTest {
 
     @Test
     void choosing_target_after_playing_hook_should_execute_move_and_restore_gui_params_to_default() {
-        Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
+        Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
         matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2), new Ship(67));
         matchController.chooseCard(new Hook());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2));
@@ -105,7 +105,7 @@ class MatchControllerTest {
     @Test
     void choosing_two_targets_after_playing_lay_mines_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new LayMines());
-        Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
+        Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
         matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress() + 4));
         matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
 
@@ -116,7 +116,7 @@ class MatchControllerTest {
 
     @Test
     void choosing_target_that_is_a_ship_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default() {
-        Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
+        Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
         matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(98));
         matchController.chooseCard(new Maneuver());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
@@ -128,7 +128,7 @@ class MatchControllerTest {
 
     @Test
     void choosing_target_that_is_a_mine_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default() {
-        Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
+        Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
         matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine());
         matchController.chooseCard(new Maneuver());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
@@ -140,7 +140,7 @@ class MatchControllerTest {
 
     @Test
     void choosing_target_after_playing_ram_should_execute_move_and_restore_gui_params_to_default() {
-        Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
+        Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
         matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(46));
         matchController.chooseCard(new Ram());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1));
@@ -164,7 +164,7 @@ class MatchControllerTest {
     @Test
     void choosing_the_same_Coordinate_for_laymines_twice_should_remove_it_from_targets() {
         matchController.chooseCard(new LayMines());
-        Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
+        Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
         matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
         // Remove the first target
         matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
@@ -183,7 +183,7 @@ class MatchControllerTest {
 
     @Test
     void ending_all_turns_should_start_a_new_round() {
-        for(int i = 0; i < matchController.getMatch().getActivePlayers().size(); i++) {
+        for(int i = 0; i < matchController.getMatch().activePlayers().size(); i++) {
             matchController.endTurn();
         }
         assertEquals(2, matchController.rounds());
@@ -196,7 +196,7 @@ class MatchControllerTest {
         matchController.setHoverTargets(c);
         List<Coordinate> hoverTargets = matchController.hoverTargets();
         List<Coordinate> possibleTargets = c.possibleTargets(matchController.getMatch().board(),
-                matchController.getMatch().getCurrentPlayerPosition(),
+                matchController.getMatch().currentPlayerPosition(),
                 matchController.currentPlayer().getPlayerID());
 
         assertEquals(hoverTargets.size(), possibleTargets.size());

@@ -119,7 +119,7 @@ public class SetupTest {
     public void multiple_calls_of_with_players_should_set_amount_of_last_call()
     {
         Match match = setup.withPlayers(3).withPlayers(4).build().getMatch();
-        assertEquals(4, match.getPlayers().size());
+        assertEquals(4, match.players().size());
     }
 
     @Test
@@ -128,7 +128,7 @@ public class SetupTest {
         List<Card> cards1= List.of(new BroadsideLeft(), new Ram(), new ForwardOne(), new Maneuver(), new Hook());
         List<Card> cards2= List.of(new Steer(), new ForwardOne());
         Match match = setup.withCards(cards1).withCards(cards2).build().getMatch();
-        assertEquals(cards2, match.getCardSelection());
+        assertEquals(cards2, match.cardSelection());
     }
 
     @Test

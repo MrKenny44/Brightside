@@ -1,4 +1,4 @@
-package org.model.saveload;
+package org.saveload;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
@@ -47,7 +47,7 @@ public class MatchValidatorTest {
         do
         {
             player = (int)(Math.random() * 5000 + 10);
-        } while (match.getActivePlayers().contains(player));
+        } while (match.activePlayers().contains(player));
 
         match.setCurrentPlayer(player);
         assertFalse(validator.validate(match));
@@ -71,7 +71,7 @@ public class MatchValidatorTest {
     @Test
     public void if_currentPlayer_is_not_in_players_list_validate_should_return_false()
     {
-        match.getPlayers().remove(match.findPlayerInActives(match.currentPlayer()));
+        match.players().remove(match.findPlayerInActives(match.currentPlayer()));
         assertFalse(validator.validate(match));
     }
 
@@ -145,7 +145,7 @@ public class MatchValidatorTest {
     @Test
     public void if_player_is_not_active_and_not_in_winners_validate_should_return_false()
     {
-        match.getActivePlayers().removeLast();
+        match.activePlayers().removeLast();
         assertFalse(validator.validate(match));
     }
 
@@ -225,14 +225,14 @@ public class MatchValidatorTest {
     @Test
     public void if_numberTurns_is_not_equals_to_current_player_index_validate_should_return_false()
     {
-        match.setNumberTurns(match.getActivePlayers().indexOf(match.currentPlayer())+1);
+        match.setNumberTurns(match.activePlayers().indexOf(match.currentPlayer())+1);
         assertFalse(validator.validate(match));
     }
 
     @Test
     public void if_numberTurns_is_greater_than_active_player_amount_validate_should_return_false()
     {
-        match.setNumberTurns(match.getActivePlayers().size());
+        match.setNumberTurns(match.activePlayers().size());
         assertFalse(validator.validate(match));
     }
 
@@ -267,10 +267,10 @@ public class MatchValidatorTest {
     public void if_cardselection_cards_are_not_equal_to_loadouts_validate_should_return_false()
     {
         List<Card> cards = new ArrayList<>();
-        for (int i = 0; i < match.getCardSelection().size()-1; i++) {
-            cards.add(match.getCardSelection().get(i));
+        for (int i = 0; i < match.cardSelection().size()-1; i++) {
+            cards.add(match.cardSelection().get(i));
         }
-        cards.add(match.getCardSelection().getFirst());
+        cards.add(match.cardSelection().getFirst());
         match.setCardSelection(cards);
         assertFalse(validator.validate(match));
     }
