@@ -12,7 +12,8 @@ public class Rock implements Entity
 	}
 
 	@Override
-	public boolean isShip(int playerID) {
+	public boolean isShip(int playerID)
+	{
 		return false;
 	}
 
