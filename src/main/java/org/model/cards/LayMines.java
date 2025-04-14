@@ -7,7 +7,7 @@ import org.model.moves.LayMinesMove;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LayMines  implements Card
+public class LayMines implements Card
 {
 
 	@Override
@@ -30,6 +30,7 @@ public class LayMines  implements Card
 				}
 			}
 		}
+
 		return possibleTargets;
 	}
 }
