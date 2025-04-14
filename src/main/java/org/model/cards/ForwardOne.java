@@ -9,7 +9,8 @@ import org.model.moves.ForwardMove;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ForwardOne implements Card{
+public class ForwardOne implements Card
+{
 
     @Override
     public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
@@ -17,7 +18,7 @@ public class ForwardOne implements Card{
         List<Coordinate> possibleTargets = new ArrayList<>();
         ForwardMove move = new ForwardMove(1);
         if(board.canMakeMove(move ,player).isValid())
-            possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1));
+            { possibleTargets.add(new Coordinate(playerPosition.lane(), playerPosition.progress() + 1)); }
         return possibleTargets;
     }
 }
