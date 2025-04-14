@@ -18,12 +18,13 @@ public class MoveTree {
 
     BotStrategy strategy;
 
+    // tree optimization parameters
     private final int minimumScore = -10;
     public final int decisionThreshold = 1;
+    private int maxNumberOfSequentialMoves = 7;
 
     boolean containsWinningMove = false;
 
-    private int maxNumberOfSequentialMoves = 7;
 
     public MoveTree(MatchSimulation matchSimulation, BotStrategy botStrategy)
     {

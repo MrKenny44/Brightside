@@ -120,9 +120,4 @@ public class SimulationSzenario {
         return matchSimulation.getBoard().boardLayout().get(coordinate) != null;
     }
 
-
-
-
-    // random game state + show + showtree
-
 }
