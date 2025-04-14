@@ -13,8 +13,8 @@ import org.model.entities.Entity;
 /**
  * <p>Dieses Interface wird zur Implementierung von persistenten Speicherungstechniken für die {@link Match} Speicherung verwendet.</p>
  *
- * <p>Dieses Interface ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Methodenaufrufe des Clients zum Laden
- * und Speichern geschehen durch Injektion eines beliebigen Objekts, das dieses Interface implementiert. Somit
+ * <p>Dieses Interface ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Methodenaufrufe des Clients
+ * zum Laden und Speichern geschehen durch Injektion eines beliebigen Objekts, das dieses Interface implementiert. Somit
  * ist das Speichern und Laden nicht an die eigentliche Implementierung dieser Funktionen gekoppelt und kann
  * durch beliebige Konfigurationen umgesetzt werden.</p>
  *
@@ -22,27 +22,25 @@ import org.model.entities.Entity;
  * {@link SlotSave} - Speichern und Laden aus voreingestellten Speicherslots <br>
  * {@link FileSave} - Speichern und Laden aus einer externen Datei</p>
  */
-public interface Persistence {
+public interface Persistence
+{
 
-  boolean save(String identifier, Match match);
+	boolean save(String identifier, Match match);
 
-  Match load(String identifier);
+	Match load(String identifier);
 
-    /**
-     * @return GSON-Objekt für das Handling von JSON-Speicherdateien
-     */
-  default Gson getGson()
-  {
-      return new GsonBuilder()
-              .enableComplexMapKeySerialization()
-              .setPrettyPrinting()
-              .registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
-              .registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
-              .registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
-              .registerTypeAdapter(MoveResolver.class, new PolymorphicDeSerializer<MoveResolver>())
-              .create();
-  }
-
-
-
+	/**
+	 * @return GSON-Objekt für das Handling von JSON-Speicherdateien
+	 */
+	default Gson getGson()
+	{
+		return new GsonBuilder()
+				.enableComplexMapKeySerialization()
+				.setPrettyPrinting()
+				.registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
+				.registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
+				.registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
+				.registerTypeAdapter(MoveResolver.class, new PolymorphicDeSerializer<MoveResolver>())
+				.create();
+	}
 }

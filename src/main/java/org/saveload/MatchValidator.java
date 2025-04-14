@@ -12,188 +12,182 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class MatchValidator {
+public class MatchValidator
+{
 
-    public boolean validate(Match match)
-    {
-        return currentPlayerIsValid(match)
-                && boardIsValid(match)
-                && activePlayersAreValid(match)
-                && playersAreValid(match)
-                && cardsAreValid(match)
-                && numberTurnsIsValid(match)
-                && numberRoundsIsValid(match)
-                && autoSavingIsValid(match)
-                && matchIsRunning(match);
-    }
+	public boolean validate(Match match)
+	{
+		return currentPlayerIsValid(match)
+				&& boardIsValid(match)
+				&& activePlayersAreValid(match)
+				&& playersAreValid(match)
+				&& cardsAreValid(match)
+				&& numberTurnsIsValid(match)
+				&& numberRoundsIsValid(match)
+				&& autoSavingIsValid(match)
+				&& matchIsRunning(match);
+	}
 
-    private boolean currentPlayerIsValid(Match match)
-    {
-        int currentPlayer = match.currentPlayer();
-        if(!match.activePlayers().contains(currentPlayer))
-        {
-            return false;
-        }
-        for(Player player : match.players())
-        {
-            if(player.getPlayerID() == currentPlayer)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
+	private boolean currentPlayerIsValid(Match match)
+	{
+		int currentPlayer = match.currentPlayer();
+		if(!match.activePlayers().contains(currentPlayer))
+			{ return false; }
 
-    private boolean boardIsValid(Match match)
-    {
-        MoveResolver board = match.board();
-        return boardIsNotNull(board)
-                && boardHasMinimumDimensions(board)
-                && boardLayoutIsValid(board)
-                && !boardHasWinnerShip(board);
+		for(Player player : match.players())
+		{
+			if(player.getPlayerID() == currentPlayer)
+				{ return true; }
+		}
 
-    }
+		return false;
+	}
 
-    private boolean boardIsNotNull(MoveResolver board)
-    {
-        return board != null;
-    }
+	private boolean boardIsValid(Match match)
+	{
+		MoveResolver board = match.board();
+		return boardIsNotNull(board)
+				&& boardHasMinimumDimensions(board)
+				&& boardLayoutIsValid(board)
+				&& !boardHasWinnerShip(board);
 
-    private boolean boardHasMinimumDimensions(MoveResolver board)
-    {
-        return board.maxLane() >= Setup.minimumBoardLane
-                && board.maxProgress() >= Setup.minimumBoardProgress;
-    }
+	}
 
-    private boolean boardLayoutIsValid(MoveResolver board)
-    {
-        HashMap<Coordinate, Entity> boardLayout = board.boardLayout();
-        if(boardLayout == null)
-        {
-            return false;
-        }
-        for (Coordinate coordinate : boardLayout.keySet())
-        {
-            if(coordinate == null
-                    || coordinateOutOfBounds(coordinate, board)
-                    || boardLayout.get(coordinate) == null
-                    || (boardLayout.get(coordinate).isShip() && coordinate.progress() > board.maxProgress()-1))
-            {
-                return false;
-            }
-        }
-        return true;
-    }
+	private boolean boardIsNotNull(MoveResolver board)
+	{
+		return board != null;
+	}
 
-    private boolean coordinateOutOfBounds(Coordinate coordinate, MoveResolver board)
-    {
-        return coordinate.lane() > board.maxLane()
-                || coordinate.lane() < 1
-                || coordinate.progress() > board.maxProgress()
-                || coordinate.progress() < 1;
-    }
+	private boolean boardHasMinimumDimensions(MoveResolver board)
+	{
+		return board.maxLane() >= Setup.minimumBoardLane
+				&& board.maxProgress() >= Setup.minimumBoardProgress;
+	}
 
-    private boolean boardHasWinnerShip(MoveResolver board)
-    {
-        for (int player : board.winners())
-        {
-            try {
-                board.findShip(player);
-                return true;
-            } catch (RuntimeException _) {
-                return false;
-            }
-        }
-        return false;
-    }
+	private boolean boardLayoutIsValid(MoveResolver board)
+	{
+		HashMap<Coordinate, Entity> boardLayout = board.boardLayout();
+		if(boardLayout == null)
+			{ return false; }
+		for (Coordinate coordinate : boardLayout.keySet())
+		{
+			if(coordinate == null
+					|| coordinateOutOfBounds(coordinate, board)
+					|| boardLayout.get(coordinate) == null
+					|| (boardLayout.get(coordinate).isShip() && coordinate.progress() > board.maxProgress()-1))
+			{
+				return false;
+			}
+		}
 
-    private boolean activePlayersAreValid(Match match)
-    {
-        MoveResolver board = match.board();
+		return true;
+	}
 
-        for (int player : match.activePlayers())
-        {
-            try
-            {
-                board.findShip(player);
+	private boolean coordinateOutOfBounds(Coordinate coordinate, MoveResolver board)
+	{
+		return coordinate.lane() > board.maxLane()
+				|| coordinate.lane() < 1
+				|| coordinate.progress() > board.maxProgress()
+				|| coordinate.progress() < 1;
+	}
 
-            }catch(RuntimeException e)
-            {
-                return false;
-            }
-        }
-        return true;
-    }
+	private boolean boardHasWinnerShip(MoveResolver board)
+	{
+		for (int player : board.winners())
+		{
+			try
+			{
+				board.findShip(player);
+				return true;
+			}
+			catch (RuntimeException _)
+				{ return false; }
+		}
+
+		return false;
+	}
+
+	private boolean activePlayersAreValid(Match match)
+	{
+		MoveResolver board = match.board();
+
+		for (int player : match.activePlayers())
+		{
+			try
+				{ board.findShip(player); }
+			catch(RuntimeException e)
+				{ return false; }
+		}
+
+		return true;
+	}
 
 
-    private boolean playersAreValid(Match match)
-    {
-        List<Player> players = match.players();
-        List<Integer> winners = match.board().winners();
-        List<Integer> activePlayers = match.activePlayers();
-        for(Player player : players)
-        {
-            if((!activePlayers.contains(player.getPlayerID()) && !winners.contains(player.getPlayerID()))
-                    || (activePlayers.contains(player.getPlayerID()) && winners.contains(player.getPlayerID())))
-            {
-                return false;
-            }
-        }
-        return true;
-    }
+	private boolean playersAreValid(Match match)
+	{
+		List<Player> players = match.players();
+		List<Integer> winners = match.board().winners();
+		List<Integer> activePlayers = match.activePlayers();
+		for(Player player : players)
+		{
+			if((!activePlayers.contains(player.getPlayerID()) && !winners.contains(player.getPlayerID()))
+					|| (activePlayers.contains(player.getPlayerID()) && winners.contains(player.getPlayerID())))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
 
-    private boolean cardsAreValid(Match match)
-    {
+	private boolean cardsAreValid(Match match)
+	{
 
-        for (Player player : match.players())
-        {
-            List<String> cards = new ArrayList<>();
-            for (Card c : match.cardSelection())
-            {
-                cards.add(c.getClass().getSimpleName());
-            }
-            List<Card> loadout = new ArrayList<>();
-            loadout.addAll(player.loadout().hand());
-            loadout.addAll(player.loadout().getDrawPile());
-            loadout.addAll(player.loadout().getDiscardPile());
+		for (Player player : match.players())
+		{
+			List<String> cards = new ArrayList<>();
+			for (Card c : match.cardSelection())
+				{ cards.add(c.getClass().getSimpleName()); }
 
-            if(cards.size() != loadout.size())
-            {
-                return false;
-            }
-            loadout.forEach(card -> cards.remove(card.getClass().getSimpleName()));
-            if(!cards.isEmpty())
-            {
-                return false;
-            }
+			List<Card> loadout = new ArrayList<>();
+			loadout.addAll(player.loadout().hand());
+			loadout.addAll(player.loadout().getDrawPile());
+			loadout.addAll(player.loadout().getDiscardPile());
 
-        }
-        return true;
-    }
+			if(cards.size() != loadout.size())
+				{ return false; }
 
-    private boolean numberTurnsIsValid(Match match)
-    {
-        int numberTurns = match.numberTurns();
-        int currentPlayerIndex = match.activePlayers().indexOf(match.currentPlayer());
-        return numberTurns >= 0
-                && numberTurns < match.activePlayers().size()
-                && numberTurns == currentPlayerIndex;
-    }
+			loadout.forEach(card -> cards.remove(card.getClass().getSimpleName()));
+			if(!cards.isEmpty())
+				{ return false; }
 
-    private boolean numberRoundsIsValid(Match match)
-    {
-        int numberRounds = match.numberRounds();
-        return numberRounds > 0;
-    }
+		}
 
-    private boolean autoSavingIsValid(Match match)
-    {
-        return match.autoSaving() != null;
-    }
+		return true;
+	}
 
-    private boolean matchIsRunning(Match match)
-    {
-        return match.isRunning();
-    }
+	private boolean numberTurnsIsValid(Match match)
+	{
+		int numberTurns = match.numberTurns();
+		int currentPlayerIndex = match.activePlayers().indexOf(match.currentPlayer());
+		return numberTurns >= 0
+				&& numberTurns < match.activePlayers().size()
+				&& numberTurns == currentPlayerIndex;
+	}
+
+	private boolean numberRoundsIsValid(Match match)
+	{
+		int numberRounds = match.numberRounds();
+		return numberRounds > 0;
+	}
+
+	private boolean autoSavingIsValid(Match match)
+	{
+		return match.autoSaving() != null;
+	}
+
+	private boolean matchIsRunning(Match match)
+	{
+		return match.isRunning();
+	}
 
 }
