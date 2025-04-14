@@ -1,6 +1,7 @@
 package org.GUI.util;
 
-public enum GameFonts {
+public enum GameFonts
+{
     MENU_FONT,
     SCOREBOARD_FONT,
     SCOREBOARD_HEADER_FONT,
