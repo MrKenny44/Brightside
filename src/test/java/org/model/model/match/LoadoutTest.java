@@ -33,13 +33,13 @@ class LoadoutTest {
     @Test
     void test_init_loadout() {
         assertNotNull(loadoutInit.getDrawPile());
-        assertNotNull(loadoutInit.getHand());
+        assertNotNull(loadoutInit.hand());
         assertNotNull(loadoutInit.getDiscardPile());
     }
 
     @Test
     void cards_should_go_to_hand_after_init() {
-        assertEquals(3, loadoutInit.getHand().size());
+        assertEquals(3, loadoutInit.hand().size());
         assertEquals(4, loadoutInit.getDrawPile().size());
         assertEquals(0, loadoutInit.getDiscardPile().size());
     }
@@ -47,13 +47,13 @@ class LoadoutTest {
     @Test
     void drawCards_with_neg_values_should_not_change_hand_size() {
         loadoutInit.drawCards(-1);
-        assertEquals(3, loadoutInit.getHand().size());
+        assertEquals(3, loadoutInit.hand().size());
     }
 
     @Test
     void drawCards_should_increase_hand_size(){
         loadoutInit.drawCards(2);
-        assertEquals(5, loadoutInit.getHand().size());
+        assertEquals(5, loadoutInit.hand().size());
         assertEquals(2, loadoutInit.getDrawPile().size());
         assertEquals(0, loadoutInit.getDiscardPile().size());
     }
@@ -67,7 +67,7 @@ class LoadoutTest {
         loadoutInit.drawCards(2);
         assertEquals(5, loadoutInit.getDrawPile().size());
         assertEquals(0, loadoutInit.getDiscardPile().size());
-        assertEquals(2, loadoutInit.getHand().size());
+        assertEquals(2, loadoutInit.hand().size());
 
     }
 
@@ -76,15 +76,15 @@ class LoadoutTest {
         Card c = loadoutInit.chooseCard(0);
         loadoutInit.playCard(c);
         assertEquals(c, loadoutInit.getDiscardPile().getLast());
-        assertEquals(2, loadoutInit.getHand().size());
+        assertEquals(2, loadoutInit.hand().size());
         assertEquals(1, loadoutInit.getDiscardPile().size());
         assertEquals(4, loadoutInit.getDrawPile().size());
-        assertFalse(loadoutInit.getHand().remove(c));
+        assertFalse(loadoutInit.hand().remove(c));
     }
 
     @Test
     void choosing_card_out_of_bounds_return_null() {
-        assertNull(loadoutInit.chooseCard(loadoutInit.getHand().size()));
+        assertNull(loadoutInit.chooseCard(loadoutInit.hand().size()));
         assertNull(loadoutInit.chooseCard(-1));
         loadoutInit.setHand(new ArrayList<>());
         assertNull(loadoutInit.chooseCard(1));

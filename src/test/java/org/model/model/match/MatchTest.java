@@ -37,9 +37,9 @@ public class MatchTest {
     @Test
     void end_Turn_Should_Go_To_Next_Player()
     {
-        int player1 = match.getCurrentPlayer();
+        int player1 = match.currentPlayer();
         match.endTurn();
-        int player2 = match.getCurrentPlayer();
+        int player2 = match.currentPlayer();
         assertNotEquals(player1, player2);
         assertEquals(match.getActivePlayers().get(1), player2);
     }
@@ -52,7 +52,7 @@ public class MatchTest {
         match.endTurn();
         match.endTurn();
         match.endTurn();
-        assertEquals(2,match.getNumberRounds());
+        assertEquals(2,match.numberRounds());
     }
 
     @Test
@@ -77,8 +77,8 @@ public class MatchTest {
     @Test
     public void winning_player_should_be_removed_from_active_players()
     {
-        int activePLayer = match.getCurrentPlayer();
-        match.executeMove(new ForwardMove(match.getBoard().maxProgress()));
+        int activePLayer = match.currentPlayer();
+        match.executeMove(new ForwardMove(match.board().maxProgress()));
         assertFalse(match.getActivePlayers().contains(activePLayer));
     }
 
@@ -86,7 +86,7 @@ public class MatchTest {
     public void when_all_players_but_one_become_winners_the_match_should_end()
     {
         while(match.getActivePlayers().size()!=1)
-            match.executeMove(new ForwardMove(match.getBoard().maxProgress()));
+            match.executeMove(new ForwardMove(match.board().maxProgress()));
         assertFalse(match.isRunning());
     }
 
@@ -94,11 +94,11 @@ public class MatchTest {
     @Test
     public void ramming_another_player_into_goal_should_let_them_win()
     {
-        int player = match.getCurrentPlayer();
-        match.executeMove(new ForwardMove(match.getBoard().maxProgress()-1));
+        int player = match.currentPlayer();
+        match.executeMove(new ForwardMove(match.board().maxProgress()-1));
         Coordinate player1 = match.getCurrentPlayerPosition();
         match.endTurn();
-        match.executeMove(new ForwardMove(match.getBoard().maxProgress()-2));
+        match.executeMove(new ForwardMove(match.board().maxProgress()-2));
         match.executeMove(new RamMove(player1));
         assertFalse(match.getActivePlayers().contains(player));
     }

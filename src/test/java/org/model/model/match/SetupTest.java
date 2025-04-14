@@ -54,9 +54,9 @@ public class SetupTest {
     public void withCards_should_return_correct_card_set()
     {
         setup.withCards(cards);
-        assertEquals(5, setup.players.getFirst().getLoadout().getDiscardPile().size()
-                + setup.players.getFirst().getLoadout().getHand().size()
-                + setup.players.getFirst().getLoadout().getDrawPile().size());
+        assertEquals(5, setup.players.getFirst().loadout().getDiscardPile().size()
+                + setup.players.getFirst().loadout().hand().size()
+                + setup.players.getFirst().loadout().getDrawPile().size());
         assertEquals(BroadsideLeft.class, cards.get(0).getClass());
         assertEquals(Ram.class, cards.get(1).getClass());
         assertEquals(ForwardOne.class, cards.get(2).getClass());
@@ -75,10 +75,10 @@ public class SetupTest {
     public void not_explicitly_calling_loadout_build()
     {
         setup.build();
-        int loadoutSize = setup.currentPlayer.getLoadout().getDiscardPile().size()
-                + setup.currentPlayer.getLoadout().getDrawPile().size()
-                + setup.currentPlayer.getLoadout().getDiscardPile().size()
-                + setup.currentPlayer.getLoadout().getHand().size();
+        int loadoutSize = setup.currentPlayer.loadout().getDiscardPile().size()
+                + setup.currentPlayer.loadout().getDrawPile().size()
+                + setup.currentPlayer.loadout().getDiscardPile().size()
+                + setup.currentPlayer.loadout().hand().size();
         assertEquals(12, loadoutSize);
     }
 
@@ -102,8 +102,8 @@ public class SetupTest {
         int maxLane = 1;
         int maxProgress = 10;
         Match match = setup.withBoard(maxLane,maxProgress).build().getMatch();
-        assertEquals(match.getBoard().maxLane(), Setup.minimumBoardLane);
-        assertEquals(match.getBoard().maxProgress(), maxProgress);
+        assertEquals(match.board().maxLane(), Setup.minimumBoardLane);
+        assertEquals(match.board().maxProgress(), maxProgress);
     }
 
     @Test
@@ -112,8 +112,8 @@ public class SetupTest {
         int maxLane = 10;
         int maxProgress = 1;
         Match match = setup.withBoard(maxLane,maxProgress).build().getMatch();
-        assertEquals(match.getBoard().maxLane(), maxLane);
-        assertEquals(match.getBoard().maxProgress(), Setup.minimumBoardProgress);
+        assertEquals(match.board().maxLane(), maxLane);
+        assertEquals(match.board().maxProgress(), Setup.minimumBoardProgress);
     }
 
     @Test
@@ -136,15 +136,15 @@ public class SetupTest {
     public void multiple_calls_of_with_starting_player_should_set_last_call()
     {
         Match match = setup.withStartingPlayer(setup.players.get(1)).withStartingPlayer(setup.players.get(2)).build().getMatch();
-        assertEquals(setup.players.get(2).getPlayerID(), match.getCurrentPlayer());
+        assertEquals(setup.players.get(2).getPlayerID(), match.currentPlayer());
     }
 
     @Test
     public void multiple_calls_of_with_board_should_set_last_call()
     {
         Match match = setup.withBoard(7,20).withBoard(5,8).build().getMatch();
-        assertEquals(5, match.getBoard().maxLane());
-        assertEquals(8, match.getBoard().maxProgress());
+        assertEquals(5, match.board().maxLane());
+        assertEquals(8, match.board().maxProgress());
     }
 
 }

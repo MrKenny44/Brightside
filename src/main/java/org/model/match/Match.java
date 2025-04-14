@@ -74,7 +74,7 @@ public class Match implements MementoOriginator
 	{
 		if(isRunning())
 		{
-			findPlayerInActives(currentPlayer).getLoadout().drawCards(2);
+			findPlayerInActives(currentPlayer).loadout().drawCards(2);
 			if(removeWinnerCurrentPlayer())
 			{
 				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
@@ -142,12 +142,12 @@ public class Match implements MementoOriginator
 		return board.findShip(currentPlayer).e1();
 	}
 
-	public int getCurrentPlayer()
+	public int currentPlayer()
 	{
 		return currentPlayer;
 	}
 
-	public MoveResolver getBoard()
+	public MoveResolver board()
 	{
 		return board;
 	}
@@ -167,7 +167,7 @@ public class Match implements MementoOriginator
 		return numberTurns;
 	}
 
-	public int getNumberRounds()
+	public int numberRounds()
 	{
 		return numberRounds;
 	}
@@ -266,13 +266,13 @@ public class Match implements MementoOriginator
 		MatchMemento matchMemento = (MatchMemento) memento;
 		SlotSave slotSave = new SlotSave();
 		Match matchState = slotSave.deserialize(JsonParser.parseString(matchMemento.getState()));
-		this.setCurrentPlayer(matchState.getCurrentPlayer());
-		this.setBoard(matchState.getBoard());
+		this.setCurrentPlayer(matchState.currentPlayer());
+		this.setBoard(matchState.board());
 		this.setPlayers(new ArrayList<>(matchState.getPlayers()));
 		this.setActivePlayers(new ArrayList<>(matchState.getActivePlayers()));
 		this.setCardSelection(new ArrayList<>(matchState.getCardSelection()));
 		this.setNumberTurns(matchState.getNumberTurns());
-		this.setNumberRounds(matchState.getNumberRounds());
+		this.setNumberRounds(matchState.numberRounds());
 		this.setRunning(matchState.isRunning());
 	}
 

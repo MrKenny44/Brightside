@@ -54,8 +54,8 @@ public class WindowManager
     }
     public void createGame()
     {
-        int progress = this.controller.getMatch().getBoard().maxProgress();
-        int lane = this.controller.getMatch().getBoard().maxLane();
+        int progress = this.controller.getMatch().board().maxProgress();
+        int lane = this.controller.getMatch().board().maxLane();
 
         this.matchFrame = new MatchFrame(this, this.controller, progress, lane);
         this.matchFrame.setSize(this.windowWidth, this.windowHeight);

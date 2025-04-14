@@ -29,7 +29,7 @@ public class MatchValidator {
 
     private boolean currentPlayerIsValid(Match match)
     {
-        int currentPlayer = match.getCurrentPlayer();
+        int currentPlayer = match.currentPlayer();
         if(!match.getActivePlayers().contains(currentPlayer))
         {
             return false;
@@ -46,7 +46,7 @@ public class MatchValidator {
 
     private boolean boardIsValid(Match match)
     {
-        MoveResolver board = match.getBoard();
+        MoveResolver board = match.board();
         return boardIsNotNull(board)
                 && boardHasMinimumDimensions(board)
                 && boardLayoutIsValid(board)
@@ -109,7 +109,7 @@ public class MatchValidator {
 
     private boolean activePlayersAreValid(Match match)
     {
-        MoveResolver board = match.getBoard();
+        MoveResolver board = match.board();
 
         for (int player : match.getActivePlayers())
         {
@@ -129,7 +129,7 @@ public class MatchValidator {
     private boolean playersAreValid(Match match)
     {
         List<Player> players = match.getPlayers();
-        List<Integer> winners = match.getBoard().winners();
+        List<Integer> winners = match.board().winners();
         List<Integer> activePlayers = match.getActivePlayers();
         for(Player player : players)
         {
@@ -153,9 +153,9 @@ public class MatchValidator {
                 cards.add(c.getClass().getSimpleName());
             }
             List<Card> loadout = new ArrayList<>();
-            loadout.addAll(player.getLoadout().getHand());
-            loadout.addAll(player.getLoadout().getDrawPile());
-            loadout.addAll(player.getLoadout().getDiscardPile());
+            loadout.addAll(player.loadout().hand());
+            loadout.addAll(player.loadout().getDrawPile());
+            loadout.addAll(player.loadout().getDiscardPile());
 
             if(cards.size() != loadout.size())
             {
@@ -174,7 +174,7 @@ public class MatchValidator {
     private boolean numberTurnsIsValid(Match match)
     {
         int numberTurns = match.getNumberTurns();
-        int currentPlayerIndex = match.getActivePlayers().indexOf(match.getCurrentPlayer());
+        int currentPlayerIndex = match.getActivePlayers().indexOf(match.currentPlayer());
         return numberTurns >= 0
                 && numberTurns < match.getActivePlayers().size()
                 && numberTurns == currentPlayerIndex;
@@ -182,7 +182,7 @@ public class MatchValidator {
 
     private boolean numberRoundsIsValid(Match match)
     {
-        int numberRounds = match.getNumberRounds();
+        int numberRounds = match.numberRounds();
         return numberRounds > 0;
     }
 

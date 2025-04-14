@@ -111,7 +111,7 @@ public class SouthPanel extends JPanel
 
     private void updatePiles()
     {
-        Loadout loadout = controller.getCurrentPlayer().getLoadout();
+        Loadout loadout = controller.currentPlayer().loadout();
         int drawPileSize = loadout.getDrawPile().size();
         int discardPileSize = loadout.getDiscardPile().size();
 

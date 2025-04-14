@@ -1,6 +1,5 @@
-package org.model.controller;
+package org.controller;
 
-import org.controller.MatchController;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -32,75 +31,75 @@ class MatchControllerTest {
 
     @Test
     void variables_should_be_null_on_setup() {
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void target_coordinate_amount_should_be_based_on_selected_card() {
         matchController.chooseCard(new LayMines());
-        int targetCount = matchController.getRequiredFields();
+        int targetCount = matchController.requiredFields();
         assertEquals(2, targetCount);
-        assertEquals(LayMines.class, matchController.getLockedCard().getClass());
+        assertEquals(LayMines.class, matchController.lockedCard().getClass());
 
         matchController.chooseCard(new Steer());
-        targetCount = matchController.getRequiredFields();
+        targetCount = matchController.requiredFields();
         assertEquals(1, targetCount);
-        assertEquals(Steer.class, matchController.getLockedCard().getClass());
+        assertEquals(Steer.class, matchController.lockedCard().getClass());
 
         matchController.chooseCard(new ForwardOne());
-        targetCount = matchController.getRequiredFields();
+        targetCount = matchController.requiredFields();
         assertEquals(0, targetCount);
-        assertNull(matchController.getLockedCard());
+        assertNull(matchController.lockedCard());
     }
 
     @Test
     void playing_broadside_left_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new BroadsideLeft());
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void playing_broadside_right_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new BroadsideRight());
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void playing_forward_one_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new ForwardOne());
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void playing_forward_two_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new ForwardTwo());
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void choosing_target_after_playing_hook_should_execute_move_and_restore_gui_params_to_default() {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2), new Ship(67));
+        matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2), new Ship(67));
         matchController.chooseCard(new Hook());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2));
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
@@ -110,55 +109,55 @@ class MatchControllerTest {
         matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress() + 4));
         matchController.setTarget(new Coordinate(2, currentPlayerPosition.progress() + 4));
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void choosing_target_that_is_a_ship_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default() {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(98));
+        matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(98));
         matchController.chooseCard(new Maneuver());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void choosing_target_that_is_a_mine_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default() {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine());
+        matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine());
         matchController.chooseCard(new Maneuver());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void choosing_target_after_playing_ram_should_execute_move_and_restore_gui_params_to_default() {
         Coordinate currentPlayerPosition = matchController.getMatch().getCurrentPlayerPosition();
-        matchController.getMatch().getBoard().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(46));
+        matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(46));
         matchController.chooseCard(new Ram());
         matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1));
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
     @Test
     void choosing_target_after_playing_steer_should_execute_move_and_restore_gui_params_to_default() {
         matchController.chooseCard(new Steer());
-        matchController.setTarget(matchController.getPossibleTargets().getFirst());
+        matchController.setTarget(matchController.possibleTargets().getFirst());
 
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
-        assertEquals(0, matchController.getTargetIndex());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
+        assertEquals(0, matchController.targetIndex());
     }
 
 
@@ -172,14 +171,14 @@ class MatchControllerTest {
 
         matchController.setTarget(new Coordinate(1, currentPlayerPosition.progress() + 4));
 
-        assertEquals(new Coordinate(1, currentPlayerPosition.progress() + 4), matchController.getTargets()[0]);
-        assertNull(matchController.getTargets()[1]);
+        assertEquals(new Coordinate(1, currentPlayerPosition.progress() + 4), matchController.targets()[0]);
+        assertNull(matchController.targets()[1]);
     }
 
     @Test
     void choosing_card_that_is_not_currently_playable_should_set_requiredFields_to_minus_one() {
         matchController.chooseCard(new Hook());
-        assertEquals(-1, matchController.getRequiredFields());
+        assertEquals(-1, matchController.requiredFields());
     }
 
     @Test
@@ -195,10 +194,10 @@ class MatchControllerTest {
     {
         Card c = new ForwardOne();
         matchController.setHoverTargets(c);
-        List<Coordinate> hoverTargets = matchController.getHoverTargets();
-        List<Coordinate> possibleTargets = c.possibleTargets(matchController.getMatch().getBoard(),
+        List<Coordinate> hoverTargets = matchController.hoverTargets();
+        List<Coordinate> possibleTargets = c.possibleTargets(matchController.getMatch().board(),
                 matchController.getMatch().getCurrentPlayerPosition(),
-                matchController.getCurrentPlayer().getPlayerID());
+                matchController.currentPlayer().getPlayerID());
 
         assertEquals(hoverTargets.size(), possibleTargets.size());
         assertEquals(hoverTargets.getFirst(), possibleTargets.getFirst());
@@ -210,7 +209,7 @@ class MatchControllerTest {
         Card c = new LayMines();
         matchController.chooseCard(c);
         matchController.setHoverTargets(null);
-        assertEquals(0, matchController.getHoverTargets().size());
+        assertEquals(0, matchController.hoverTargets().size());
     }
 
     @Test
@@ -219,11 +218,11 @@ class MatchControllerTest {
         Card c = new LayMines();
         matchController.chooseCard(c);
         matchController.setHoverTargets(new ForwardOne());
-        assertEquals(-1, matchController.getRequiredFields());
-        assertEquals(0, matchController.getTargetIndex());
-        assertEquals(0 , matchController.getPossibleTargets().size());
-        assertNull(matchController.getLockedCard());
-        assertNull(matchController.getTargets());
+        assertEquals(-1, matchController.requiredFields());
+        assertEquals(0, matchController.targetIndex());
+        assertEquals(0 , matchController.possibleTargets().size());
+        assertNull(matchController.lockedCard());
+        assertNull(matchController.targets());
     }
 
 

@@ -29,7 +29,7 @@ public class Scoreboard extends JPanel
 
     private void fillScoreboard()
     {
-        List<Integer> winners = controller.getWinners();
+        List<Integer> winners = controller.winners();
         values = new String[winners.size()][columnNames.length];
         int rank = 1;
 
@@ -62,7 +62,7 @@ public class Scoreboard extends JPanel
 
     public void update()
     {
-        if(controller.getWinners().isEmpty())
+        if(controller.winners().isEmpty())
         {
             this.setVisible(false);
             return;

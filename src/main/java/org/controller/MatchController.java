@@ -42,7 +42,7 @@ public class MatchController
 		Coordinate[] t = targets;
 		resetGUIParameters();
 		MoveFactory moveFactory = new MoveFactory();
-		match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().playCard(locked);
+		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
 		int numberPlayersBefore = match.getActivePlayers().size();
 		match.executeMove(moveFactory.produceMove(locked, t));
 
@@ -62,9 +62,9 @@ public class MatchController
 			resetGUIParameters();
 			this.lockedCard = chosenCard;
 			possibleTargets = chosenCard.possibleTargets(
-					match.getBoard(),
+					match.board(),
 					match.getCurrentPlayerPosition(),
-					match.getCurrentPlayer()
+					match.currentPlayer()
 			);
 
 			if (possibleTargets.isEmpty())
@@ -136,17 +136,17 @@ public class MatchController
 		return targetsCpy;
 	}
 
-	public Card getLockedCard()
+	Card lockedCard()
 	{
 		return lockedCard;
 	}
 
-	public Coordinate[] getTargets()
+	Coordinate[] targets()
 	{
 		return targets;
 	}
 
-	public int getTargetIndex()
+	int targetIndex()
 	{
 		return targetIndex;
 	}
@@ -161,9 +161,9 @@ public class MatchController
 		hoverTargets.clear();
 	}
 
-	public int rounds()
+	int rounds()
 	{
-		return match.getNumberRounds();
+		return match.numberRounds();
 	}
 
 	public void endTurn()
@@ -184,19 +184,19 @@ public class MatchController
 		return repo.save(matchIdentification, match);
 	}
 
-	public HashMap<Coordinate, Entity> getBoard()
+	public HashMap<Coordinate, Entity> board()
 	{
-		return match.getBoard().boardLayout();
+		return match.board().boardLayout();
 	}
 
-	public Player getCurrentPlayer()
+	public Player currentPlayer()
 	{
-		return match.findPlayerInActives(match.getCurrentPlayer());
+		return match.findPlayerInActives(match.currentPlayer());
 	}
 
-	public List<Card> getCurrentHand()
+	public List<Card> currentHand()
 	{
-		return match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand();
+		return match.findPlayerInActives(match.currentPlayer()).loadout().hand();
 	}
 
 	public Match getMatch()
@@ -204,12 +204,12 @@ public class MatchController
 		return match;
 	}
 
-	public List<Coordinate> getPossibleTargets()
+	public List<Coordinate> possibleTargets()
 	{
 		return possibleTargets;
 	}
 
-	public int getRequiredFields()
+	public int requiredFields()
 	{
 		return requiredFields;
 	}
@@ -219,9 +219,9 @@ public class MatchController
 		return !match.isRunning();
 	}
 
-	public List<Integer> getWinners()
+	public List<Integer> winners()
 	{
-		return match.getBoard().winners();
+		return match.board().winners();
 	}
 
 	public void setHoverTargets(Card card)
@@ -232,13 +232,13 @@ public class MatchController
 		if(card != null)
 		{
 			this.hoverTargets
-					= card.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
+					= card.possibleTargets(match.board(), match.getCurrentPlayerPosition(), match.currentPlayer());
 		}
 		else
 			{ this.hoverTargets.clear(); }
 	}
 
-	public List<Coordinate> getHoverTargets()
+	public List<Coordinate> hoverTargets()
 	{
 		return hoverTargets;
 	}

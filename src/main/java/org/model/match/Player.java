@@ -16,7 +16,7 @@ public class Player {
     return playerID;
   }
 
-  public Loadout getLoadout() {
+  public Loadout loadout() {
     return loadout;
   }
 

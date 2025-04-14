@@ -69,7 +69,7 @@ public class Loadout
         return discardPile;
     }
 
-    public List<Card> getHand() {
+    public List<Card> hand() {
         return hand;
     }
 

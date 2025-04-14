@@ -83,19 +83,19 @@ public class MatchPanel extends JPanel
     }
 
     public Player getCurrentPlayer(){
-       return this.controller.getCurrentPlayer();
+       return this.controller.currentPlayer();
     }
 
     public List<Coordinate> getPossibleTargets(){
-        return this.controller.getPossibleTargets();
+        return this.controller.possibleTargets();
     }
 
     public HashMap<Coordinate, Entity> getBoard(){
-        return this.controller.getBoard();
+        return this.controller.board();
     }
 
     public List<Card> getCurrentHand(){
-        return this.controller.getCurrentHand();
+        return this.controller.currentHand();
     }
 
     public MatchController getController()
@@ -105,7 +105,7 @@ public class MatchPanel extends JPanel
 
     public List<Coordinate> getHoverTargets()
     {
-        return this.controller.getHoverTargets();
+        return this.controller.hoverTargets();
     }
 
     public void chooseCard(Card card)

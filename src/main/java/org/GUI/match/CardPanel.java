@@ -87,6 +87,6 @@ public class CardPanel extends JPanel implements MouseListener
 
     private boolean cardIsStillInHand()
     {
-        return matchPanel.getController().getCurrentHand().contains(card);
+        return matchPanel.getController().currentHand().contains(card);
     }
 }

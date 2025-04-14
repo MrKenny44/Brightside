@@ -38,7 +38,7 @@ public class SlotSaveTest {
 
     @Test
     void current_player_should_stay_the_same_after_saving_and_loading() {
-        assertEquals(match.getCurrentPlayer(), loaded.getCurrentPlayer());
+        assertEquals(match.currentPlayer(), loaded.currentPlayer());
     }
 
     @Test
@@ -63,19 +63,19 @@ public class SlotSaveTest {
 
     @Test
     void numberRounds_should_stay_the_same_after_saving_and_loading() {
-        assertEquals(match.getNumberRounds(), loaded.getNumberRounds());
+        assertEquals(match.numberRounds(), loaded.numberRounds());
     }
 
     @Test
     void board_entities_should_stay_the_same_after_saving_and_loading() {
 
         HashMap<Coordinate, String> entitiesBefore = new HashMap<>();
-        for (Coordinate c : match.getBoard().boardLayout().keySet()) {
-            entitiesBefore.put(c, match.getBoard().boardLayout().get(c).getClass().getSimpleName());
+        for (Coordinate c : match.board().boardLayout().keySet()) {
+            entitiesBefore.put(c, match.board().boardLayout().get(c).getClass().getSimpleName());
         }
         HashMap<Coordinate, String> entitiesAfter = new HashMap<>();
-        for (Coordinate c : loaded.getBoard().boardLayout().keySet()) {
-            entitiesAfter.put(c, loaded.getBoard().boardLayout().get(c).getClass().getSimpleName());
+        for (Coordinate c : loaded.board().boardLayout().keySet()) {
+            entitiesAfter.put(c, loaded.board().boardLayout().get(c).getClass().getSimpleName());
         }
         assertEquals(entitiesBefore, entitiesAfter);
     }
@@ -83,34 +83,34 @@ public class SlotSaveTest {
     @Test
     void board_maxLanes_and_maxProgress_should_stay_the_same_after_saving_and_loading() {
 
-        assertEquals(match.getBoard().maxLane(), loaded.getBoard().maxLane());
-        assertEquals(match.getBoard().maxProgress(), loaded.getBoard().maxProgress());
+        assertEquals(match.board().maxLane(), loaded.board().maxLane());
+        assertEquals(match.board().maxProgress(), loaded.board().maxProgress());
     }
 
     @Test
     void current_player_loadouts_should_stay_the_same_after_saving_and_loading() {
 
-        List<String> handBefore = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand()
+        List<String> handBefore = match.findPlayerInActives(match.currentPlayer()).loadout().hand()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> drawPileBefore = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getDrawPile()
+        List<String> drawPileBefore = match.findPlayerInActives(match.currentPlayer()).loadout().getDrawPile()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> discardPileBefore = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getDiscardPile()
+        List<String> discardPileBefore = match.findPlayerInActives(match.currentPlayer()).loadout().getDiscardPile()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> handAfter = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand()
+        List<String> handAfter = match.findPlayerInActives(match.currentPlayer()).loadout().hand()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> drawPileAfter = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getDrawPile()
+        List<String> drawPileAfter = match.findPlayerInActives(match.currentPlayer()).loadout().getDrawPile()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
-        List<String> discardPileAfter  = match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getDiscardPile()
+        List<String> discardPileAfter  = match.findPlayerInActives(match.currentPlayer()).loadout().getDiscardPile()
                 .stream()
                 .map(card -> card.getClass().getSimpleName())
                 .toList();
@@ -137,7 +137,7 @@ public class SlotSaveTest {
     void saving_finished_match_should_return_false()
     {
         while(match.getActivePlayers().size()!=1)
-            match.executeMove(new ForwardMove(match.getBoard().maxProgress()));
+            match.executeMove(new ForwardMove(match.board().maxProgress()));
         assertFalse(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
     }
 
