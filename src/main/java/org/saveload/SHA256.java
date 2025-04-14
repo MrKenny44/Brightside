@@ -14,8 +14,8 @@ public class SHA256
 		{
 			MessageDigest digest = MessageDigest.getInstance("SHA-256");
 			byte[] byteOfTextToHash = text.getBytes(StandardCharsets.UTF_8);
-			byte[] hashedByetArray = digest.digest(byteOfTextToHash);
-			String encoded = Base64.getEncoder().encodeToString(hashedByetArray);
+			byte[] hashedByteArray = digest.digest(byteOfTextToHash);
+			String encoded = Base64.getEncoder().encodeToString(hashedByteArray);
 			return encoded;
 		}
 		catch (NoSuchAlgorithmException e)

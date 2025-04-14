@@ -105,7 +105,7 @@ public class MatchController
 
 		for (int i = 0; i < targets.length && targets.length > 1; i++)
 		{
-			// Remove target, if changed mind (e.g taking mine back)
+			// Remove target, if changed mind (e.g. taking mine back)
 			if (targets[i] != null && targets[i].equals(target))
 			{
 				targets[i] = null;
