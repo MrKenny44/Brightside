@@ -1,6 +1,7 @@
 package org.model.cards;
 
 import org.model.board.Coordinate;
+import org.model.board.Direction;
 import org.model.board.MoveResolver;
 import org.model.moves.SteerMove;
 
@@ -14,16 +15,16 @@ public class Steer implements Card
 	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
 	{
 		List<Coordinate> possibleTargets = new ArrayList<>();
-		Coordinate right = new Coordinate(playerPosition.lane() + 1, playerPosition.progress() + 1);
-		SteerMove moveRight = new SteerMove(right);
-		Coordinate left = new Coordinate(playerPosition.lane() - 1, playerPosition.progress() + 1);
-		SteerMove moveLeft = new SteerMove(left);
+		Coordinate forwardRight = playerPosition.plus(Direction.FORWARD).plus(Direction.RIGHT);
+		SteerMove steerRight = new SteerMove(forwardRight);
+		Coordinate forwardLeft = playerPosition.plus(Direction.FORWARD).plus(Direction.LEFT);
+		SteerMove steerLeft = new SteerMove(forwardLeft);
 
-		if(board.canMakeMove(moveRight, player).isValid())
-			{ possibleTargets.add(right); }
+		if(board.canMakeMove(steerRight, player).isValid())
+			{ possibleTargets.add(forwardRight); }
 
-		if(board.canMakeMove(moveLeft, player).isValid())
-			{ possibleTargets.add(left); }
+		if(board.canMakeMove(steerLeft, player).isValid())
+			{ possibleTargets.add(forwardLeft); }
 
 		return possibleTargets;
 	}
