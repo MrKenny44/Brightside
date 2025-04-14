@@ -278,12 +278,13 @@ public class WindowManager
 			case RockSpawnerSetting.DEFAULT -> new RandomRockSpawner();
 			case RockSpawnerSetting.BALANCED -> new BalancedRockSpawner();
 			case RockSpawnerSetting.MEAN -> new MeanRockSpawner();
+			default -> new RandomRockSpawner();
 		};
 	}
 
-	private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerSetting rockSpawnerEnum)
+	private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerSetting rockSpawnerSetting)
 	{
-		RockSpawner rockSpawner = rockSpawner(rockSpawnerEnum);
+		RockSpawner rockSpawner = rockSpawner(rockSpawnerSetting);
 		Setup setup = new Setup();
 		this.controller = setup.withBoard(maxLane, maxProgress)
 				.withPlayers(playerAmount).withRockSpawner(rockSpawner)
