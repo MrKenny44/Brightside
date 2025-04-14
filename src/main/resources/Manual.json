@@ -9,7 +9,7 @@
     {
       "title": "Spielzüge",
       "text": "Jeder Spieler startet mit drei Handkarten. Zu Beginn jedes neuen Zuges werden zwei Karten gezogen. \n Gespielte Karten landen auf dem Ablegestapel. Kann ein Spieler keine neuen Karten mehr ziehen, wird der Nachziehstapel neu gemischt.\n Pro Zug können beliebig viele Karten gespielt werden. \n Spieler können beliebig viele Karten in ihrer Hand halten. \n Auf jedem Feld kann sich nur ein Spieler auf einmal befinden. ",
-      "picPath": ["/rocks/Felsen_background.png"]
+      "picPath": []
     },
     {
       "title": "Hindernisse",
