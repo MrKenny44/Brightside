@@ -15,10 +15,11 @@ public class BroadsideRight  implements Card
 	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
 	{
 		List<Coordinate> possibleTargets = new ArrayList<>();
-		Direction dir = Direction.RIGHT;
-		BroadsideMove move = new BroadsideMove(dir);
+		Direction direction = Direction.RIGHT;
+		BroadsideMove move = new BroadsideMove(direction);
+
 		if(board.canMakeMove(move, player).isValid())
-			{ possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress())); }
+			{ possibleTargets.add(playerPosition.plus(direction)); }
 
 		return possibleTargets;
 	}
