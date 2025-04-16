@@ -198,7 +198,7 @@ public class WindowManager
 	public boolean deleteGameFile(String slotDigit)
 	{
 		String filename = "saveSlot" + slotDigit + ".json";
-		File file = new File("src/savefiles/"+filename);
+		File file = new File(SlotSave.SAVE_FOLDER + "/" + filename);
 		return file.delete();
 	}
 
