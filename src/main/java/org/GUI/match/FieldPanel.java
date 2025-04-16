@@ -101,11 +101,11 @@ public class FieldPanel extends JPanel
 				showsShipOfCurrentPlayer = (player == matchPanel.currentPlayer().getPlayerID());
 				return matchPanel.gallery.shipAtlas.get(player - 1);
 			}
-			case Rock rock ->
+			case Rock _ ->
 			{
 				return matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
 			}
-			case Mine mine ->
+			case Mine _ ->
 			{
 				return matchPanel.gallery.mineAtlas.getFirst();
 			}

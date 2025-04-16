@@ -2,6 +2,8 @@ package org.GUI.match.saveSlots;
 
 import org.GUI.util.Gallery;
 import org.GUI.windowManager.WindowManager;
+import org.saveload.SlotSave;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
@@ -89,7 +91,7 @@ public class SaveSlotsDialog extends JDialog
 	private boolean doesFileExist(String slotDigit)
 	{
 		String filename = "saveSlot" + slotDigit + ".json";
-		File file = new File("src/savefiles/"+filename);
+		File file = new File(SlotSave.SAVE_FOLDER+"/" + filename);
 		return file.exists();
 	}
 
