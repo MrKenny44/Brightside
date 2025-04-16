@@ -3,7 +3,7 @@
  * <p>Der {@link org.memento.Caretaker} bewahrt die Memento Objekte auf und steuert das Match zur Wiederherstellung oder Erstellung
  * von Mementos an.</p>
  * <p>Weiterhin Teil des Entwurfsmusters ist der {@link org.controller.MatchController}, der den Caretaker referenziert
- * und bei User-Input die Memento Funktionalitäten auf dem Caretaker aufruft.. Dazu gehört außerdem das
+ * und bei User-Input die Memento Funktionalitäten auf dem Caretaker aufruft. Dazu gehört außerdem das
  * {@link org.model.match.Match} als {@link org.memento.MementoOriginator},
  * dessen frühere Zustände gespeichert werden.</p>
  */
