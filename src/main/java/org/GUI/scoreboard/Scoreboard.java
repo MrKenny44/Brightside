@@ -6,7 +6,6 @@ import org.controller.MatchController;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
-import javax.swing.JTable;
 import java.awt.*;
 import java.util.List;
 

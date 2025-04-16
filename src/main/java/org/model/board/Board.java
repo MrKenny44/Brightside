@@ -5,7 +5,6 @@ import org.model.moves.Move;
 import org.util.T2;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * <p>Board repräsentiert das Spielbrett, das heißt die Anordnung aller Entitäten
