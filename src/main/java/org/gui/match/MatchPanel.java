@@ -1,9 +1,9 @@
-package org.GUI.match;
+package org.gui.match;
 
-import org.GUI.util.Gallery;
-import org.GUI.scoreboard.Scoreboard;
-import org.GUI.util.GameFonts;
-import org.GUI.windowManager.WindowManager;
+import org.gui.util.Gallery;
+import org.gui.scoreboard.Scoreboard;
+import org.gui.util.GameFonts;
+import org.gui.windowManager.WindowManager;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
 import org.model.match.Player;

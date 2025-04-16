@@ -1,5 +1,5 @@
-package org.GUI.manual;
-import org.GUI.util.Gallery;
+package org.gui.manual;
+import org.gui.util.Gallery;
 import java.awt.image.BufferedImage;
 
 public class ManualElement

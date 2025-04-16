@@ -1,6 +1,6 @@
 package org.main;
 
-import org.GUI.windowManager.WindowManager;
+import org.gui.windowManager.WindowManager;
 
 public class Main
 {

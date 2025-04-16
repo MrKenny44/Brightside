@@ -1,4 +1,4 @@
-package org.GUI.util;
+package org.gui.util;
 
 import org.model.cards.*;
 import org.tiles.TileSheet;

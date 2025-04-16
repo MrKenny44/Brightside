@@ -1,9 +1,9 @@
-package org.GUI.manual;
+package org.gui.manual;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
-import org.GUI.util.Gallery;
-import org.GUI.windowManager.WindowManager;
+import org.gui.util.Gallery;
+import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;

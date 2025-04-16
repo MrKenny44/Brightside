@@ -1,4 +1,4 @@
-package org.GUI.match;
+package org.gui.match;
 
 import org.model.cards.*;
 import javax.swing.*;

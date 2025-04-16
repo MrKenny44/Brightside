@@ -1,7 +1,7 @@
-package org.GUI.match;
+package org.gui.match;
 
-import org.GUI.util.Gallery;
-import org.GUI.windowManager.WindowManager;
+import org.gui.util.Gallery;
+import org.gui.windowManager.WindowManager;
 import org.controller.MatchController;
 import javax.swing.*;
 import java.awt.event.WindowAdapter;

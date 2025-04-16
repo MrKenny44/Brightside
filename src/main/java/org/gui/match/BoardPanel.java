@@ -1,6 +1,6 @@
-package org.GUI.match;
+package org.gui.match;
 
-import org.GUI.util.Gallery;
+import org.gui.util.Gallery;
 import javax.swing.*;
 import java.awt.*;
 

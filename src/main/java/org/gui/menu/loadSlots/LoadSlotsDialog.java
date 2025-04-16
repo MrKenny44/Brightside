@@ -1,7 +1,7 @@
-package org.GUI.menu.loadSlots;
+package org.gui.menu.loadSlots;
 
-import org.GUI.util.Gallery;
-import org.GUI.windowManager.WindowManager;
+import org.gui.util.Gallery;
+import org.gui.windowManager.WindowManager;
 import org.saveload.SlotSave;
 
 import javax.swing.*;

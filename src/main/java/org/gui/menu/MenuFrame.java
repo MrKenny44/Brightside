@@ -1,8 +1,8 @@
-package org.GUI.menu;
+package org.gui.menu;
 
-import org.GUI.util.Gallery;
-import org.GUI.util.GameFonts;
-import org.GUI.windowManager.WindowManager;
+import org.gui.util.Gallery;
+import org.gui.util.GameFonts;
+import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;

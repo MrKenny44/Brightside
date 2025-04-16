@@ -1,7 +1,7 @@
-package org.GUI.match;
+package org.gui.match;
 
-import org.GUI.util.Gallery;
-import org.GUI.util.GameFonts;
+import org.gui.util.Gallery;
+import org.gui.util.GameFonts;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;

@@ -1,10 +1,10 @@
-package org.GUI.windowManager;
+package org.gui.windowManager;
 
-import org.GUI.manual.Manual;
-import org.GUI.match.MatchFrame;
-import org.GUI.match.saveSlots.SaveSlotsDialog;
-import org.GUI.menu.MenuFrame;
-import org.GUI.menu.loadSlots.LoadSlotsDialog;
+import org.gui.manual.Manual;
+import org.gui.match.MatchFrame;
+import org.gui.match.saveSlots.SaveSlotsDialog;
+import org.gui.menu.MenuFrame;
+import org.gui.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
 import org.controller.MenuController;
 import org.model.board.BalancedRockSpawner;
@@ -17,7 +17,7 @@ import org.saveload.SlotSave;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
-import org.GUI.menu.SettingPanel.RockSpawnerSetting;
+import org.gui.menu.SettingPanel.RockSpawnerSetting;
 
 public class WindowManager
 {

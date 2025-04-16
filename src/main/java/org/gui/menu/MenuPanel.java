@@ -1,6 +1,6 @@
-package org.GUI.menu;
+package org.gui.menu;
 
-import org.GUI.windowManager.WindowManager;
+import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 
