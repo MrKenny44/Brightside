@@ -8,7 +8,6 @@ import org.model.match.Match;
 import org.model.match.Player;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
-import org.saveload.SlotSave;
 
 import java.util.HashMap;
 import java.util.List;
@@ -97,7 +96,7 @@ public class SlotSaveTest
 	}
 
 	@Test
-	void current_player_loadouts_should_stay_the_same_after_saving_and_loading()
+	void current_player_loadout_should_stay_the_same_after_saving_and_loading()
 	{
 		List<String> handBefore = match.findPlayerInActives(match.currentPlayer()).loadout().hand()
 				.stream()

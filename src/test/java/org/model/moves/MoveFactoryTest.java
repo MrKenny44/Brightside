@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
-import org.model.moves.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -114,9 +113,7 @@ class MoveFactoryTest
 	@Test
 	void test_null_card_throws_exception()
 	{
-		RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-			moveFactory.produceMove(null, null);
-		});
+		RuntimeException exception = assertThrows(RuntimeException.class, () -> moveFactory.produceMove(null, null));
 		assertEquals("card is null", exception.getMessage());
 	}
 }

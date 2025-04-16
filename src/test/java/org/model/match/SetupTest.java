@@ -48,7 +48,7 @@ public class SetupTest
 	public void withPlayers_should_return_correct_player_amount()
 	{
 		setup.withPlayers(3).build();
-		assertEquals(setup.players.size(),3);
+		assertEquals(3, setup.players.size());
 	}
 
 	@Test
@@ -66,7 +66,7 @@ public class SetupTest
 	}
 
 	@Test
-	public void given_negative_playercount_should_create_default_playerlist()
+	public void given_negative_player_count_should_create_default_player_list()
 	{
 		setup.withPlayers(-1).build();
 		assertEquals(setup.board.maxLane(), setup.players.size());
@@ -103,8 +103,8 @@ public class SetupTest
 		int maxLane = 1;
 		int maxProgress = 10;
 		Match match = setup.withBoard(maxLane,maxProgress).build().getMatch();
-		assertEquals(match.board().maxLane(), Setup.minimumBoardLane);
-		assertEquals(match.board().maxProgress(), maxProgress);
+		assertEquals(Setup.minimumBoardLane, match.board().maxLane());
+		assertEquals(maxProgress, match.board().maxProgress());
 	}
 
 	@Test
@@ -113,8 +113,8 @@ public class SetupTest
 		int maxLane = 10;
 		int maxProgress = 1;
 		Match match = setup.withBoard(maxLane,maxProgress).build().getMatch();
-		assertEquals(match.board().maxLane(), maxLane);
-		assertEquals(match.board().maxProgress(), Setup.minimumBoardProgress);
+		assertEquals(maxLane, match.board().maxLane());
+		assertEquals(Setup.minimumBoardProgress, match.board().maxProgress());
 	}
 
 	@Test

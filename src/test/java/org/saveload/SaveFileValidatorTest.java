@@ -6,9 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.model.match.Match;
-import org.saveload.SaveFileValidator;
 import org.model.match.Setup;
-import org.saveload.SlotSave;
 
 import java.io.File;
 import java.io.FileWriter;

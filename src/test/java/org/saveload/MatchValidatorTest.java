@@ -13,8 +13,6 @@ import org.model.cards.Ram;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
-import org.saveload.MatchValidator;
-import org.saveload.SlotSave;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -259,14 +257,14 @@ public class MatchValidatorTest
 	}
 
 	@Test
-	public void if_cardselection_amount_is_not_equal_to_loadout_amount_validate_should_return_false()
+	public void if_card_selection_amount_is_not_equal_to_loadout_amount_validate_should_return_false()
 	{
 		match.setCardSelection(List.of(new BroadsideLeft(), new Ram()));
 		assertFalse(validator.validate(match));
 	}
 
 	@Test
-	public void if_cardselection_cards_are_not_equal_to_loadouts_validate_should_return_false()
+	public void if_card_selection_cards_are_not_equal_to_loadout_validate_should_return_false()
 	{
 		List<Card> cards = new ArrayList<>();
 		for (int i = 0; i < match.cardSelection().size()-1; i++) {

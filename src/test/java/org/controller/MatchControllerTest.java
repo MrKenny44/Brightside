@@ -102,9 +102,10 @@ class MatchControllerTest {
 	void choosing_target_after_playing_hook_should_execute_move_and_restore_gui_params_to_default()
 	{
 		Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
-		matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2), new Ship(67));
+		Coordinate position = new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2);
+		matchController.getMatch().board().placeEntity(position, new Ship(67));
 		matchController.chooseCard(new Hook());
-		matchController.setTarget(new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2));
+		matchController.setTarget(position);
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
@@ -154,9 +155,10 @@ class MatchControllerTest {
 	void choosing_target_after_playing_ram_should_execute_move_and_restore_gui_params_to_default()
 	{
 		Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
-		matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Ship(46));
+		Coordinate position = new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1);
+		matchController.getMatch().board().placeEntity(position, new Ship(46));
 		matchController.chooseCard(new Ram());
-		matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1));
+		matchController.setTarget(position);
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
@@ -176,7 +178,7 @@ class MatchControllerTest {
 
 
 	@Test
-	void choosing_the_same_Coordinate_for_laymines_twice_should_remove_it_from_targets()
+	void choosing_the_same_Coordinate_for_laying_mines_twice_should_remove_it_from_targets()
 	{
 		matchController.chooseCard(new LayMines());
 		Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
