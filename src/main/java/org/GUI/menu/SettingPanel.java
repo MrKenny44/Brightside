@@ -77,10 +77,10 @@ public class SettingPanel extends JPanel
 		if (source instanceof JRadioButton radioButton)
 		{
 			String radioText = radioButton.getText();
-			String[] splitedText = radioText.split("×");
+			String[] splitText = radioText.split("×");
 
-			this.maxLane = Integer.parseInt(splitedText[0]);
-			this.maxProgress = Integer.parseInt(splitedText[1]);
+			this.maxLane = Integer.parseInt(splitText[0]);
+			this.maxProgress = Integer.parseInt(splitText[1]);
 		}
 	}
 
@@ -103,7 +103,7 @@ public class SettingPanel extends JPanel
 
 		JPanel mapSizePanel = new JPanel();
 		mapSizePanel.setOpaque(true);
-		JLabel mapSizeLabel = MenuFrame.configureLabel("Spielfeldgöße");
+		JLabel mapSizeLabel = MenuFrame.configureLabel("Spielfeldgröße");
 		JPanel mapRadioPanel =  createMapRadioPanel();
 		mapSizePanel.add(mapSizeLabel);
 		mapSizePanel.add(mapRadioPanel);
