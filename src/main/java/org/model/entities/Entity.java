@@ -5,17 +5,17 @@ import org.model.board.Collision;
 public interface Entity
 {
 
-	public boolean isShip();
+	boolean isShip();
 
-	public boolean isRock();
+	boolean isRock();
 
-	public boolean isShip(int playerID);
+	boolean isShip(int playerID);
 
-	public boolean isMine();
+	boolean isMine();
 
-	public boolean isObstacle();
+	boolean isObstacle();
 
-	public Collision landOn(Entity other);
+	Collision landOn(Entity other);
 
-	public boolean canBeManeuveredAround();
+	boolean canBeManeuveredAround();
 }

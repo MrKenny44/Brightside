@@ -11,7 +11,7 @@ import org.model.cards.*;
  * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den {@link MatchController}
  * einzubetten.</p>
  *
- * <p>Dafür verwendet diese Klasse das <strong>Builder Entwurfsmuster</strong>.
+ * <p>Dafür verwendet diese Klasse das <strong>Builder-Entwurfsmuster</strong>.
  * Das ermöglicht zum einen, dass bestimmte Felder des Matches individuell gesetzt werden können und andere auf ihrem
  * Default-Wert verbleiben können. Zum Anderen wird durch das Builder Pattern verhindert,
  * dass mit dem Konstruktor des Matches, der viele Parameter enthält, direkt interagiert werden muss.</p>

@@ -10,7 +10,7 @@ import org.model.cards.*;
  * <p>Dazu verwendet die Klasse das <strong>Factory Entwurfsmuster</strong>. Dabei wird eine Karte an die Factory übergeben,
  * wodurch die Factory einen konkreten Move produziert.</p>
  *
- * <p>In dieser Variante werden Felder, die vom Spieler als Bewegungs-, oder Angriffsziel ausgewählt wurden an den passenden Move
+ * <p>In dieser Variante werden Felder, die vom Spieler als Bewegungs-/, oder Angriffsziel ausgewählt wurden an den passenden Move
  * übergeben oder eine Richtung mitgegeben, die von der Spielfigur angesteuert werden soll.</p>
  */
 public class MoveFactory
@@ -20,7 +20,7 @@ public class MoveFactory
 	 * Produziert die Spielzüge.
 	 * @param card Ausgespielte Karte.
 	 * @param targets Felder, auf die mit den Moves Aktionen ausgeführt werden sollen.
-	 * @return Zu einer Karte zugeöriger Spielzug.
+	 * @return Zu einer Karte zugehöriger Spielzug.
 	 */
 	public Move produceMove(Card card, Coordinate[] targets)
 	{
@@ -31,23 +31,23 @@ public class MoveFactory
 
 		return switch(card)
 		{
-			case Hook h -> new HookMove(targets[0]);
+			case Hook _ -> new HookMove(targets[0]);
 
-			case ForwardOne fo -> new ForwardMove(1);
+			case ForwardOne _ -> new ForwardMove(1);
 
-			case ForwardTwo ft -> new ForwardMove(2);
+			case ForwardTwo _ -> new ForwardMove(2);
 
-			case Ram r -> new RamMove(targets[0]);
+			case Ram _ -> new RamMove(targets[0]);
 
-			case Maneuver m -> new ManeuverMove(targets[0]);
+			case Maneuver _ -> new ManeuverMove(targets[0]);
 
-			case Steer s -> new SteerMove(targets[0]);
+			case Steer _ -> new SteerMove(targets[0]);
 
-			case BroadsideRight br -> new BroadsideMove(Direction.RIGHT);
+			case BroadsideRight _ -> new BroadsideMove(Direction.RIGHT);
 
-			case BroadsideLeft bl -> new BroadsideMove(Direction.LEFT);
+			case BroadsideLeft _ -> new BroadsideMove(Direction.LEFT);
 
-			case LayMines l -> new LayMinesMove(targets);
+			case LayMines _ -> new LayMinesMove(targets);
 
 			default -> throw new RuntimeException("Unknown Card.");
 		};

@@ -17,7 +17,7 @@ public enum Direction
 	private final int laneDelta;
 	private final int progressDelta;
 
-	private Direction(int laneDelta, int progressDelta)
+	Direction(int laneDelta, int progressDelta)
 	{
 		this.laneDelta = laneDelta;
 		this.progressDelta = progressDelta;

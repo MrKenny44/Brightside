@@ -7,14 +7,14 @@ import org.util.T2;
 import java.util.*;
 
 /**
- * <p>Board repräsentiert das Spielbrett, das heißt die Anordnung aller Entitäten
+ * <p>Board repräsentiert das Spielbrett, das heißt die Anordnung aller Entitäten,
  * einschließlich der spielbaren Schiffe.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Command Patterns</strong>: Das 'Command' ist hier der
- * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben und ausgewertet und dürchgeführt wird.</p>
+ * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben und ausgewertet und durchgeführt wird.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene Möglichkeiten, zu bestimmen,
- * wo ein Felsen respawnt wird. Diese Entscheidung trifft das Spielbrett nicht selbst,
+ * wo ein Felsen respawned wird. Diese Entscheidung trifft das Spielbrett nicht selbst,
  * sondern delegiert dies an einen internen {@link RockSpawner}. Wie die neue Position eines Felsens bestimmt wird,
  * hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
  */

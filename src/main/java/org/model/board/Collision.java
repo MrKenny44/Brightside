@@ -14,9 +14,8 @@ public enum Collision
 	{
 		return switch(this)
 		{
-			case ROCK_LANDS_ON_ANYTHING -> true;
-			case SHIP_LANDS_ON_SHIP -> true;
-			default -> false;
+			case ROCK_LANDS_ON_ANYTHING, SHIP_LANDS_ON_SHIP -> true;
+      default -> false;
 		};
 	}
 }

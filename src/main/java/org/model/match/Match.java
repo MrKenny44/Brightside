@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match dafür verantwortlich,
- * anzusagen, wann welcher Spieler dran ist und hält Schritt über die Runden-, und Zuganzahl.</p>
+ * anzusagen, wann welcher Spieler dran ist und hält Schritt über die Runden-/, und Zuganzahl.</p>
  *
  * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist somit dafür
  * verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand an diese zu übergeben
@@ -56,7 +56,7 @@ public class Match implements MementoOriginator
 		autoSaving.autoSave(this);
 	}
 
-	public MoveResolver executeMove(Move move)
+	public void executeMove(Move move)
 	{
 		if(isRunning())
 		{
@@ -66,7 +66,6 @@ public class Match implements MementoOriginator
 			removeWinners();
 		}
 
-		return board;
 	}
 
 	public void endTurn()
