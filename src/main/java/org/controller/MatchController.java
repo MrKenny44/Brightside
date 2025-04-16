@@ -20,7 +20,7 @@ import java.util.List;
 public class MatchController
 {
 
-	private Match match;
+	private final Match match;
 	Card lockedCard = null;
 	Coordinate[] targets = null;
 	int targetIndex = 0;
@@ -92,13 +92,13 @@ public class MatchController
 		requiredFields = targets.length;
 	}
 
-	public int setTarget(Coordinate target)
+	public void setTarget(Coordinate target)
 	{
 		if(lockedCard == null)
-			{ return -1; }
+			{ return; }
 
 		if (!possibleTargets.contains(target))
-			{ return possibleTargets.size(); }
+			{ return; }
 
 		for (int i = 0; i < targets.length && targets.length > 1; i++)
 		{
@@ -108,7 +108,7 @@ public class MatchController
 				targets[i] = null;
 				targets = removeEmptyElements();
 				targetIndex--;
-				return possibleTargets.size();
+				return;
 			}
 		}
 
@@ -118,7 +118,6 @@ public class MatchController
 		else
 			{ targetIndex++; }
 
-		return possibleTargets.size();
 	}
 
 	private Coordinate[] removeEmptyElements()
