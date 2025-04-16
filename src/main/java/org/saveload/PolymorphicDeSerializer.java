@@ -26,7 +26,7 @@ public class PolymorphicDeSerializer<T> implements JsonSerializer<T>, JsonDeseri
 
 		try
 		{
-			Class encodedClass = Class.forName(className);
+			Class<?> encodedClass = Class.forName(className);
 			return context.deserialize(jsonObject.get(DATA), encodedClass);
 		}
 		catch(ClassNotFoundException e)
