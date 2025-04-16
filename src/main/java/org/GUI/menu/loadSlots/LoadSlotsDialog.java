@@ -2,6 +2,7 @@ package org.GUI.menu.loadSlots;
 
 import org.GUI.util.Gallery;
 import org.GUI.windowManager.WindowManager;
+import org.saveload.SlotSave;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileFilter;
@@ -64,7 +65,7 @@ public class LoadSlotsDialog extends JDialog
 			}
 			else
 			{
-				JButton deleteButton = new JButton("Delete");
+				JButton deleteButton = new JButton("Löschen");
 				deleteButton.addActionListener(e -> deleteFile(e.getSource()));
 				slotPanel.add(deleteButton);
 			}
@@ -74,7 +75,7 @@ public class LoadSlotsDialog extends JDialog
 		}
 
 		this.add(slotsPanel);
-		JButton loadAutoSave = new JButton("Auto Laden");
+		JButton loadAutoSave = new JButton("Sitzung wiederherstellen");
 		loadAutoSave.setAlignmentX(Component.CENTER_ALIGNMENT);
 		loadAutoSave.addActionListener(_ -> autoLoad());
 		slotsPanel.add(loadAutoSave);
@@ -153,14 +154,14 @@ public class LoadSlotsDialog extends JDialog
 
 	private void autoLoad()
 	{
-		windowManager.loadGameFile("src/savefiles/autosave.json");
+		windowManager.loadGameFile(SlotSave.SAVE_FOLDER + "/" + SlotSave.SAVE_SLOT_AUTO);
 		windowManager.closeLoadSlotsDialog();
 	}
 
 	private boolean doesFileExist(String slotDigit)
 	{
 		String filename = "saveSlot" + slotDigit + ".json";
-		File file = new File("src/savefiles/"+filename);
+		File file = new File(SlotSave.SAVE_FOLDER + "/" + filename);
 		return file.exists();
 	}
 
