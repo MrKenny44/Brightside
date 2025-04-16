@@ -20,15 +20,19 @@ import java.io.*;
 public class SlotSave implements Persistence
 {
 
+	/**
+	 * Dateikennung der json Datei der automatischen Speicherung.
+	 */
 	public static final String SAVE_SLOT_AUTO = "autosave.json";
-	// TODO: Why is this unused? What does this mean for the dependency injection pattern?
-	public static final String SAVE_SLOT_1 = "saveSlot1.json";
-	public static final String SAVE_SLOT_2 = "saveSlot2.json";
-	public static final String SAVE_SLOT_3 = "saveSlot3.json";
-	public static final String SAVE_SLOT_4 = "saveSlot4.json";
-	public static final String SAVE_SLOT_5 = "saveSlot5.json";
+	/**
+	 * Dateikennung für json Datei der Speicherung für Entwicklungszwecke.
+	 */
 	public static final String SAVE_SLOT_DEV = "saveSlotDev.json";
+	/**
+	 * Ort, an denen sich die mit den Saveslots verbundenen Speicherdateien befinden.
+	 */
 	public static final String SAVE_FOLDER = "src/savefiles";
+
 	private final Gson gson;
 
 	public SlotSave()
@@ -36,6 +40,11 @@ public class SlotSave implements Persistence
 		gson = getGson();
 	}
 
+	/**
+	 * Umwandlung von Match in Json
+	 * @param match - soll serialisiert werden
+	 * @return Json String vom Match
+	 */
 	public String serialize(Match match)
 	{
 		String json = gson.toJson(match, Match.class);
@@ -45,6 +54,11 @@ public class SlotSave implements Persistence
 		return gson.toJson(jsonObject);
 	}
 
+	/**
+	 * Umwandlung von Json zu Match
+	 * @param jsonElement Match Json
+	 * @return Match Objekt
+	 */
 	public Match deserialize(JsonElement jsonElement)
 	{
 		return gson.fromJson(jsonElement, Match.class);
