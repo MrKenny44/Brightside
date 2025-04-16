@@ -73,12 +73,9 @@ public class MatchController
 			{
 				switch (chosenCard)
 				{
-					case LayMines l -> setAmountOfTargets(2);
-					case Ram r -> setAmountOfTargets(1);
-					case Steer s -> setAmountOfTargets(1);
-					case Hook h -> setAmountOfTargets(1);
-					case Maneuver m -> setAmountOfTargets(1);
-					default ->
+					case LayMines _ -> setAmountOfTargets(2);
+					case Ram _, Steer _, Hook _, Maneuver _ -> setAmountOfTargets(1);
+          default ->
 					{ // Forward, Forward2, Broadside L, Broadside R
 						targets = new Coordinate[0];
 						executeMove();
