@@ -14,7 +14,7 @@ import java.io.*;
  * <p>SlotSave wird zum Speichern und Laden von Spielständen auf den gegebenen Speicherslots verwendet.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Implementierung des
- * {@link Persistence}-Interfaces; wird als Parameter in Speicher-, und Lade-Methoden vom
+ * {@link Persistence}-Interfaces; wird als Parameter in Speicher- und Lade-Methoden vom
  * {@link MatchController} injiziert.</p>
  */
 public class SlotSave implements Persistence
@@ -29,7 +29,7 @@ public class SlotSave implements Persistence
 	 */
 	public static final String SAVE_SLOT_DEV = "saveSlotDev.json";
 	/**
-	 * Ort, an denen sich die mit den Saveslots verbundenen Speicherdateien befinden.
+	 * Ort, an denen sich die mit den Save-Slots verbundenen Speicherdateien befinden.
 	 */
 	public static final String SAVE_FOLDER = "src/savefiles";
 
@@ -109,7 +109,7 @@ public class SlotSave implements Persistence
 
 			SaveFileValidator validator = new SaveFileValidator();
 			if(!validator.validate(file))
-				{ throw new RuntimeException("Savefile might be corrupted"); }
+				{ throw new RuntimeException("save slot might be corrupted"); }
 
 			try (JsonReader reader = new JsonReader(new FileReader(file)))
 			{
@@ -117,7 +117,7 @@ public class SlotSave implements Persistence
 				match = deserialize(jsonElement);
 				MatchValidator matchValidator = new MatchValidator();
 				if(!matchValidator.validate(match))
-					{ throw new RuntimeException("Savefile might be corrupted"); }
+					{ throw new RuntimeException("save slot might be corrupted"); }
 			}
 		}
 		catch (IOException e)
