@@ -8,81 +8,89 @@ import java.util.List;
 public class Loadout
 {
 
-    private List<Card> drawPile;
-    private List<Card> hand;
-    private List<Card> discardPile;
+	private List<Card> drawPile;
+	private List<Card> hand;
+	private List<Card> discardPile;
 
-    public Loadout(List<Card> cardSelection)
-    {
-        this.hand = new ArrayList<>();
-        this.discardPile = new ArrayList<>();
-        this.drawPile = new ArrayList<>(cardSelection);
-        this.shuffleDrawPile();
-        this.drawCards(Math.min(cardSelection.size(), 3));
-    }
+	public Loadout(List<Card> cardSelection)
+	{
+		this.hand = new ArrayList<>();
+		this.discardPile = new ArrayList<>();
+		this.drawPile = new ArrayList<>(cardSelection);
+		this.shuffleDrawPile();
+		this.drawCards(Math.min(cardSelection.size(), 3));
+	}
 
-    public Card chooseCard(int cardNumber)
-    {
-        if(hand.isEmpty() ||cardNumber < 0 || cardNumber >= hand.size())
-        {
-            return null;
-        }
-        return hand.get(cardNumber);
-    }
+	public Card chooseCard(int cardNumber)
+	{
+		if(hand.isEmpty() ||cardNumber < 0 || cardNumber >= hand.size())
+			{ return null; }
+		else
+			{ return hand.get(cardNumber); }
+	}
 
-    public void shuffleDrawPile()
-    {
-        Collections.shuffle(drawPile);
-    }
+	public void shuffleDrawPile()
+	{
+		Collections.shuffle(drawPile);
+	}
 
-    public Loadout drawCards(int howMany)
-    {
-        if(howMany <= 0 || (drawPile.isEmpty() && discardPile.isEmpty()))
-            return this;
-        if(drawPile.isEmpty())
-            resetPiles();
-        Card draw = drawPile.getLast();
-        hand.add(draw);
-        drawPile.remove(draw);
-        howMany--;
-        return drawCards(howMany);
-    }
+	public Loadout drawCards(int howMany)
+	{
+		if(howMany <= 0 || (drawPile.isEmpty() && discardPile.isEmpty()))
+			{ return this; }
 
-    private void resetPiles()
-    {
-        drawPile = discardPile;
-        discardPile = new ArrayList<>();
-        shuffleDrawPile();
-    }
+		if(drawPile.isEmpty())
+			{ resetPiles(); }
 
-    public void playCard(Card card)
-    {
-        discardPile.add(card);
-        hand.remove(card);
-    }
+		Card draw = drawPile.getLast();
+		hand.add(draw);
+		drawPile.remove(draw);
+		howMany--;
 
-    public List<Card> getDrawPile() {
-        return drawPile;
-    }
+		return drawCards(howMany);
+	}
 
-    public List<Card> getDiscardPile() {
-        return discardPile;
-    }
+	private void resetPiles()
+	{
+		drawPile = discardPile;
+		discardPile = new ArrayList<>();
+		shuffleDrawPile();
+	}
 
-    public List<Card> getHand() {
-        return hand;
-    }
+	public void playCard(Card card)
+	{
+		discardPile.add(card);
+		hand.remove(card);
+	}
 
-    public void setDrawPile(List<Card> drawPile) {
-        this.drawPile = drawPile;
-    }
+	public List<Card> getDrawPile()
+	{
+		return drawPile;
+	}
 
-    public void setHand(List<Card> hand) {
-        this.hand = hand;
-    }
+	public List<Card> getDiscardPile()
+	{
+		return discardPile;
+	}
 
-    public void setDiscardPile(List<Card> discardPile) {
-        this.discardPile = discardPile;
-    }
+	public List<Card> hand()
+	{
+		return hand;
+	}
+
+	void setDrawPile(List<Card> drawPile)
+	{
+		this.drawPile = drawPile;
+	}
+
+	void setHand(List<Card> hand)
+	{
+		this.hand = hand;
+	}
+
+	void setDiscardPile(List<Card> discardPile)
+	{
+		this.discardPile = discardPile;
+	}
 
 }

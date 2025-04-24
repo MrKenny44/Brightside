@@ -17,7 +17,7 @@ public enum Direction
 	private final int laneDelta;
 	private final int progressDelta;
 
-	private Direction(int laneDelta, int progressDelta)
+	Direction(int laneDelta, int progressDelta)
 	{
 		this.laneDelta = laneDelta;
 		this.progressDelta = progressDelta;
@@ -47,17 +47,7 @@ public enum Direction
 
 	static Stream<Direction> streamAll()
 	{
-		return Arrays.stream(new Direction[]
-		{
-			FORWARD,
-			FORWARD_RIGHT,
-			RIGHT,
-			BACKWARD_RIGHT,
-			BACKWARD,
-			BACKWARD_LEFT,
-			LEFT,
-			FORWARD_LEFT
-		});
+		return Arrays.stream(Direction.values());
 	}
 
 	public String transcribe()

@@ -12,7 +12,7 @@ public class LiveTranscript
 
 	LiveTranscript appendLine(String line)
 	{
-		transcript.append(line + "\n");
+		transcript.append(line).append("\n");
 		return this;
 	}
 

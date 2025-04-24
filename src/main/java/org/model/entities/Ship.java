@@ -2,14 +2,6 @@ package org.model.entities;
 
 import org.model.board.Collision;
 
-/**
- *
- * Description
- *
- * @version 1.0 from 22.10.2024
- * @author
- */
-
 public class Ship implements Entity
 {
 
@@ -28,12 +20,15 @@ public class Ship implements Entity
 	}
 
 	@Override
-	public boolean isShip(int playerID) {
+	public boolean isShip(int playerID)
+	{
 		return playerID == this.playerID;
 	}
 
 	public int playerID()
-		{ return this.playerID; }
+	{
+		return this.playerID;
+	}
 
 	@Override
 	public boolean isMine()

@@ -7,38 +7,41 @@ import org.model.board.MoveResult;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-public class LayMinesMove  implements Move {
+public class LayMinesMove implements Move
+{
 
-    Coordinate[] targets;
+	Coordinate[] targets;
 
-    public LayMinesMove(Coordinate[] targets) {
-        this.targets = targets;
-    }
-
-
-    @Override
-    public Board playOn(Board board, int playerID)
-    {
-        return board.layMines(playerID, targets);
-    }
-
-    @Override
-    public MoveResult canPlayOn(Board board, int playerID)
-    {
-        return board.canLayMines(playerID, targets);
-    }
-
-    @Override
-    public String transcribe()
-    {
-        return Arrays.stream(targets)
-                .map(Coordinate::transcribe)
-                .collect(Collectors.joining(",","Minen legen auf [","]"));
-    }
+	public LayMinesMove(Coordinate[] targets)
+	{
+		this.targets = targets;
+	}
 
 
+	@Override
+	public Board playOn(Board board, int playerID)
+	{
+		return board.layMines(playerID, targets);
+	}
 
-    public Coordinate[] getTargets() {
-        return targets;
-    }
+	@Override
+	public MoveResult canPlayOn(Board board, int playerID)
+	{
+		return board.canLayMines(playerID, targets);
+	}
+
+	@Override
+	public String transcribe()
+	{
+		return Arrays.stream(targets)
+				.map(Coordinate::transcribe)
+				.collect(Collectors.joining(",","Minen legen auf [","]"));
+	}
+
+
+
+	public Coordinate[] getTargets()
+	{
+		return targets;
+	}
 }

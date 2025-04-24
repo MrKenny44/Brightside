@@ -1,0 +1,154 @@
+package org.saveload;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.model.board.Coordinate;
+import org.model.match.Match;
+import org.model.match.Player;
+import org.model.match.Setup;
+import org.model.moves.ForwardMove;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class SlotSaveTest
+{
+	SlotSave slotSave;
+	Match match;
+	Match loaded;
+
+	@BeforeEach
+	void setUp()
+	{
+		match = new Setup().build().getMatch();
+		slotSave = new SlotSave();
+		slotSave.save(SlotSave.SAVE_SLOT_DEV, match);
+		loaded = slotSave.load(SlotSave.SAVE_SLOT_DEV);
+	}
+
+	@AfterEach
+	void tearDown()
+	{
+		slotSave.delete(SlotSave.SAVE_SLOT_DEV);
+		match = null;
+		loaded = null;
+	}
+
+	@Test
+	void current_player_should_stay_the_same_after_saving_and_loading()
+	{
+		assertEquals(match.currentPlayer(), loaded.currentPlayer());
+	}
+
+	@Test
+	void player_list_should_stay_the_same_after_saving_and_loading()
+	{
+		List<Integer> playerIDsBefore = match.players()
+				.stream()
+				.map(Player::getPlayerID)
+				.collect(Collectors.toList());
+		List<Integer> playerIDsAfter = loaded.players()
+				.stream()
+				.map(Player::getPlayerID)
+				.collect(Collectors.toList());
+		assertEquals(playerIDsBefore, playerIDsAfter);
+	}
+
+	@Test
+	void numberTurns_should_stay_the_same_after_saving_and_loading()
+	{
+		assertEquals(match.numberTurns(), loaded.numberTurns());
+	}
+
+	@Test
+	void numberRounds_should_stay_the_same_after_saving_and_loading()
+	{
+		assertEquals(match.numberRounds(), loaded.numberRounds());
+	}
+
+	@Test
+	void board_entities_should_stay_the_same_after_saving_and_loading()
+	{
+		HashMap<Coordinate, String> entitiesBefore = new HashMap<>();
+		for (Coordinate c : match.board().boardLayout().keySet())
+		{
+			entitiesBefore.put(c, match.board().boardLayout().get(c).getClass().getSimpleName());
+		}
+		HashMap<Coordinate, String> entitiesAfter = new HashMap<>();
+
+		for (Coordinate c : loaded.board().boardLayout().keySet())
+		{
+			entitiesAfter.put(c, loaded.board().boardLayout().get(c).getClass().getSimpleName());
+		}
+
+		assertEquals(entitiesBefore, entitiesAfter);
+	}
+
+	@Test
+	void board_maxLanes_and_maxProgress_should_stay_the_same_after_saving_and_loading()
+	{
+		assertEquals(match.board().maxLane(), loaded.board().maxLane());
+		assertEquals(match.board().maxProgress(), loaded.board().maxProgress());
+	}
+
+	@Test
+	void current_player_loadout_should_stay_the_same_after_saving_and_loading()
+	{
+		List<String> handBefore = match.findPlayerInActives(match.currentPlayer()).loadout().hand()
+				.stream()
+				.map(card -> card.getClass().getSimpleName())
+				.toList();
+		List<String> drawPileBefore = match.findPlayerInActives(match.currentPlayer()).loadout().getDrawPile()
+				.stream()
+				.map(card -> card.getClass().getSimpleName())
+				.toList();
+		List<String> discardPileBefore = match.findPlayerInActives(match.currentPlayer()).loadout().getDiscardPile()
+				.stream()
+				.map(card -> card.getClass().getSimpleName())
+				.toList();
+		List<String> handAfter = match.findPlayerInActives(match.currentPlayer()).loadout().hand()
+				.stream()
+				.map(card -> card.getClass().getSimpleName())
+				.toList();
+		List<String> drawPileAfter = match.findPlayerInActives(match.currentPlayer()).loadout().getDrawPile()
+				.stream()
+				.map(card -> card.getClass().getSimpleName())
+				.toList();
+		List<String> discardPileAfter  = match.findPlayerInActives(match.currentPlayer()).loadout().getDiscardPile()
+				.stream()
+				.map(card -> card.getClass().getSimpleName())
+				.toList();
+		assertEquals(handBefore, handAfter);
+		assertEquals(drawPileBefore, drawPileAfter);
+		assertEquals(discardPileBefore, discardPileAfter);
+	}
+
+	@Test
+	void saving_a_file_and_deleting_it_afterwards_should_return_true_in_both_scenarios()
+	{
+		assertTrue(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
+		assertTrue(slotSave.delete(SlotSave.SAVE_SLOT_DEV));
+	}
+
+
+	@Test
+	void saving_a_file_then_deleting_it_and_then_saving_it_again_should_work()
+	{
+		slotSave.save(SlotSave.SAVE_SLOT_DEV, match);
+		slotSave.delete(SlotSave.SAVE_SLOT_DEV);
+		assertTrue(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
+	}
+
+	@Test
+	void saving_finished_match_should_return_false()
+	{
+		while(match.activePlayers().size()!=1)
+			match.executeMove(new ForwardMove(match.board().maxProgress()));
+		assertFalse(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
+	}
+
+}

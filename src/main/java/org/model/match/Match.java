@@ -15,11 +15,12 @@ import java.util.List;
 
 /**
  * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match dafür verantwortlich,
- * anzusagen, wann welcher Spieler dran ist und hält Schritt über die Runden-, und Zuganzahl.</p>
+ * anzusagen, wann welcher Spieler dran ist und hält Schritt über die Runden-/, und Zuganzahl.</p>
  *
- * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist somit dafür verantwortlich
- * neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand an diese zu übergeben sowie den Zustand aus diesen
- * Objekten zu überschreiben. Dafür implementiert Match das {@link MementoOriginator} Interface.</p>
+ * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist somit dafür
+ * verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand an diese zu übergeben
+ * sowie den Zustand aus diesen Objekten zu überschreiben. Dafür implementiert Match
+ * das {@link MementoOriginator} Interface.</p>
  */
 public class Match implements MementoOriginator
 {
@@ -32,7 +33,7 @@ public class Match implements MementoOriginator
 	private int numberRounds = 1;
 	private final AutoSaving autoSaving;
 	private boolean running;
-	private LiveTranscript liveTranscript;
+	private final LiveTranscript liveTranscript;
 
     public Match(List<Card> cardSelection, List<Player> players,
 				 MoveResolver board, Player startingPlayer)
@@ -40,9 +41,8 @@ public class Match implements MementoOriginator
 		this.cardSelection = cardSelection;
 		this.players = players;
 		this.activePlayers = new ArrayList<>();
-		for(Player p : players) {
-			activePlayers.add(p.getPlayerID());
-		}
+		for(Player p : players)
+			{ activePlayers.add(p.getPlayerID()); }
 
 		TranscribingBoard transcribingBoard = new TranscribingBoard(board);
 		this.liveTranscript = transcribingBoard.getTranscript();
@@ -54,54 +54,48 @@ public class Match implements MementoOriginator
 		this.running = true;
 		this.autoSaving = new AutoSaving();
 		autoSaving.autoSave(this);
-
 	}
 
-	public MoveResolver executeMove(Move move)
+	public void executeMove(Move move)
 	{
 		if(isRunning())
 		{
 			board = board.makeMove(move, currentPlayer);
-			if(board.winners().contains(currentPlayer)){
-				endTurn();
-			}
+			if(board.winners().contains(currentPlayer))
+				{ endTurn(); }
 			removeWinners();
 		}
-		return board;
+
 	}
 
 	public void endTurn()
 	{
 		if(isRunning())
 		{
-			findPlayerInActives(currentPlayer).getLoadout().drawCards(2);
+			findPlayerInActives(currentPlayer).loadout().drawCards(2);
 			if(removeWinnerCurrentPlayer())
-			{
-				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
-			} else
+				{ setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size())); }
+			else
 			{
 				setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
 				numberTurns++;
 			}
 			if(roundFinished())
-			{
-				endRound();
-			}
+				{ endRound(); }
+
 			if(activePlayers.size() <= 1)
-			{
-				setRunning(false);
-			} else
-				autoSaving.autoSave(this);
+				{ setRunning(false); }
+			else
+				{ autoSaving.autoSave(this);}
 		}
 	}
 
-	public Player findPlayerInActives(int id) {
+	public Player findPlayerInActives(int id)
+	{
 		for(Player player : players)
 		{
 			if(player.getPlayerID() == id)
-			{
-				return player;
-			}
+				{ return player; }
 		}
 		return null;
 	}
@@ -118,13 +112,11 @@ public class Match implements MementoOriginator
 		for(int player : board.winners())
 		{
 			if(activePlayers.contains(player))
-			{
-				activePlayers.remove(Integer.valueOf(player));
-			}
+				{ activePlayers.remove(Integer.valueOf(player)); }
 		}
-		if(activePlayers.size() == 1) {
-			setRunning(false);
-		}
+
+		if(activePlayers.size() == 1)
+			{ setRunning(false); }
 	}
 
 	private boolean removeWinnerCurrentPlayer()
@@ -137,17 +129,17 @@ public class Match implements MementoOriginator
 		return false;
 	}
 
-	public Coordinate getCurrentPlayerPosition()
+	public Coordinate currentPlayerPosition()
 	{
 		return board.findShip(currentPlayer).e1();
 	}
 
-	public int getCurrentPlayer()
+	public int currentPlayer()
 	{
 		return currentPlayer;
 	}
 
-	public MoveResolver getBoard()
+	public MoveResolver board()
 	{
 		return board;
 	}
@@ -155,29 +147,27 @@ public class Match implements MementoOriginator
 	public String getTranscript()
 	{
 		if(liveTranscript == null)
-		{
-			throw new IllegalStateException("Transcript has not been initialized");
-		}
+			{ throw new IllegalStateException("Transcript has not been initialized"); }
 		return this.liveTranscript.toString();
 	}
 
 
-	public int getNumberTurns()
+	public int numberTurns()
 	{
 		return numberTurns;
 	}
 
-	public int getNumberRounds()
+	public int numberRounds()
 	{
 		return numberRounds;
 	}
 
-	public List<Player> getPlayers()
+	public List<Player> players()
 	{
 		return players;
 	}
 
-	public List<Integer> getActivePlayers()
+	public List<Integer> activePlayers()
 	{
 		return activePlayers;
 	}
@@ -202,7 +192,7 @@ public class Match implements MementoOriginator
 		this.activePlayers = activePlayers;
 	}
 
-	public List<Card> getCardSelection()
+	public List<Card> cardSelection()
 	{
 		return cardSelection;
 	}
@@ -237,7 +227,7 @@ public class Match implements MementoOriginator
 		return running;
 	}
 
-	public AutoSaving getAutoSaving()
+	public AutoSaving autoSaving()
 	{
 		return autoSaving;
 	}
@@ -266,17 +256,13 @@ public class Match implements MementoOriginator
 		MatchMemento matchMemento = (MatchMemento) memento;
 		SlotSave slotSave = new SlotSave();
 		Match matchState = slotSave.deserialize(JsonParser.parseString(matchMemento.getState()));
-		this.setCurrentPlayer(matchState.getCurrentPlayer());
-		this.setBoard(matchState.getBoard());
-		this.setPlayers(new ArrayList<>(matchState.getPlayers()));
-		this.setActivePlayers(new ArrayList<>(matchState.getActivePlayers()));
-		this.setCardSelection(new ArrayList<>(matchState.getCardSelection()));
-		this.setNumberTurns(matchState.getNumberTurns());
-		this.setNumberRounds(matchState.getNumberRounds());
+		this.setCurrentPlayer(matchState.currentPlayer());
+		this.setBoard(matchState.board());
+		this.setPlayers(new ArrayList<>(matchState.players()));
+		this.setActivePlayers(new ArrayList<>(matchState.activePlayers()));
+		this.setCardSelection(new ArrayList<>(matchState.cardSelection()));
+		this.setNumberTurns(matchState.numberTurns());
+		this.setNumberRounds(matchState.numberRounds());
 		this.setRunning(matchState.isRunning());
 	}
-
-
-
 }
-

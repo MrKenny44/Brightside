@@ -5,28 +5,28 @@ import org.model.moves.Move;
 import org.util.T2;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
- * <p>Board repräsentiert das Spielbrett, das heißt die Anordnung aller Entitäten einschließlich der spielbaren Schiffe.</p>
+ * <p>Board repräsentiert das Spielbrett, das heißt die Anordnung aller Entitäten,
+ * einschließlich der spielbaren Schiffe.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Command Patterns</strong>: Das 'Command' ist hier der {@link Move} (Spielzug eines Spielers),
- * der dem Spielbrett übergeben und ausgewertet und dürchgeführt wird.</p>
+ * <p>Diese Klasse ist Teil des <strong>Command Patterns</strong>: Das 'Command' ist hier der
+ * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben und ausgewertet und durchgeführt wird.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene Möglichkeiten, zu bestimmen,
- * wo ein Felsen respawnt wird.
- * Diese Entscheidung trifft das Spielbrett nicht selbst, sondern delegiert dies an einen internen {@link RockSpawner}.
- * Wie die neue Position eines Felsens bestimmt wird hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
+ * wo ein Felsen respawned wird. Diese Entscheidung trifft das Spielbrett nicht selbst,
+ * sondern delegiert dies an einen internen {@link RockSpawner}. Wie die neue Position eines Felsens bestimmt wird,
+ * hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
  */
 public class Board implements MoveResolver
 {
 
-	private int maxProgress;
-	private int maxLane;
+	private final int maxProgress;
+	private final int maxLane;
 
-	private HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
+	private final HashMap<Coordinate, Entity> boardLayout = new HashMap<>();
 
-	private List<Integer> winners = new ArrayList<>();
+	private final List<Integer> winners = new ArrayList<>();
 
 	private RockSpawner rockSpawner = new RandomRockSpawner();
 
@@ -60,7 +60,10 @@ public class Board implements MoveResolver
 		return maxProgress;
 	}
 
-	public RockSpawner rockSpawner() { return rockSpawner; }
+	public RockSpawner rockSpawner()
+	{
+		return rockSpawner;
+	}
 
 	@Override
 	public HashMap<Coordinate, Entity> boardLayout()
@@ -121,9 +124,9 @@ public class Board implements MoveResolver
 	/**
 	 * <p>Führt einen Spielzug aus, wenn dieser regelkonform ist.</p>
 	 *
-	 * <p>Diese Methode ist Teil des <strong>Command Patterns</strong>: Der Spielzug ({@link Move}) ist hier das "Command",
-	 * das die Entscheidung repräsentiert, wie genau der Zug aussehen soll, das heißt welche weitere Methode
-	 * auf dem Spielbrett aufzurufen ist und mit welchen Parametern.</p>
+	 * <p>Diese Methode ist Teil des <strong>Command Patterns</strong>: Der Spielzug ({@link Move})
+	 * ist hier das "Command", das die Entscheidung repräsentiert, wie genau der Zug aussehen soll,
+	 * das heißt welche weitere Methode auf dem Spielbrett aufzurufen ist und mit welchen Parametern.</p>
 	 *
 	 * @param move Der durchzuführende Spielzug
 	 * @param playerID Die ID des Spielers, der den Zug macht
@@ -265,7 +268,7 @@ public class Board implements MoveResolver
 			}
 		}
 
-		hitShipId.ifPresent((hit) -> setBack(hit));
+		hitShipId.ifPresent(this::setBack);
 
 		moveShip(id, direction.opposite());
 
@@ -455,38 +458,38 @@ public class Board implements MoveResolver
 			var collision = placedEntity.landOn(preexistingEntity);
 
 			switch (collision) {
-				case ROCK_LANDS_ON_ANYTHING -> {
+				case ROCK_LANDS_ON_ANYTHING ->
+				{
 					throw new RuntimeException("Cannot put Rock on non-empty space. This case needs checking.");
 				}
-
-				case SHIP_LANDS_ON_SHIP -> {
+				case SHIP_LANDS_ON_SHIP ->
+				{
 					throw new RuntimeException("Cannot put ship on other ship. This case needs checking.");
 				}
-
-				case MINE_LANDS_ON_MINE -> {
+				case MINE_LANDS_ON_MINE ->
+				{
 					boardLayout.remove(position);
 				}
-
-				case MINE_LANDS_ON_ROCK -> {
+				case MINE_LANDS_ON_ROCK ->
+				{
 					boardLayout.remove(position);
 					spawnRock();
 				}
-
-				case MINE_LANDS_ON_SHIP -> {
+				case MINE_LANDS_ON_SHIP ->
+				{
 					setBack(((Ship) preexistingEntity).playerID());
 				}
-
-				case SHIP_LANDS_ON_MINE -> {
+				case SHIP_LANDS_ON_MINE ->
+				{
 					boardLayout.put(position, placedEntity);
 					setBack(((Ship) placedEntity).playerID());
 				}
-
-				case SHIP_LANDS_ON_ROCK -> {
+				case SHIP_LANDS_ON_ROCK ->
+				{
 					boardLayout.put(position, placedEntity);
 					setBack(((Ship) placedEntity).playerID());
 					spawnRock();
 				}
-
 			}
 		}
 
@@ -538,18 +541,17 @@ public class Board implements MoveResolver
 	public Board driftMines()
 	{
 		var minePositions = boardLayout.entrySet().stream()
-			.filter((entry) -> entry.getValue().isMine())
-			.map((entry) -> entry.getKey())
-			.collect(Collectors.toList());
+				.filter((entry) -> entry.getValue().isMine())
+				.map(Map.Entry::getKey)
+				.sorted(Comparator.comparingInt(Coordinate::progress))
+				.toList();
 
-		minePositions.sort(Comparator.comparingInt(Coordinate::progress));
+		minePositions
+			.forEach(this::clear);
 
 		minePositions.stream()
-			.forEach( (coord) -> {clear(coord);} );
-
-		minePositions.stream()
-			.map((coord) -> Direction.BACKWARD.appliedTo(coord))
-			.forEach( (coord) -> placeEntity(coord, new Mine()));
+			.map(Direction.BACKWARD::appliedTo)
+			.forEach( (coord) -> placeEntity(coord, new Mine()) );
 
 		return this;
 	}

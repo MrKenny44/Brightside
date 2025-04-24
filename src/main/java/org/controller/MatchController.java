@@ -18,230 +18,231 @@ import java.util.List;
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne Informationen an die grafische Oberfläche.</p>
  *
  */
-public class MatchController {
+public class MatchController
+{
 
-    private Match match;
-    Card lockedCard = null;
-    Coordinate[] targets = null;
-    int targetIndex = 0;
-    List<Coordinate> possibleTargets = new ArrayList<>();
-    List<Coordinate> hoverTargets = new ArrayList<>();
-    int requiredFields;
-    Caretaker matchCaretaker;
-
-    public MatchController(Match match)
-    {
-        this.match = match;
-        this.matchCaretaker = new Caretaker(match);
-    }
+	private final Match match;
+	Card lockedCard = null;
+	Coordinate[] targets = null;
+	int targetIndex = 0;
+	List<Coordinate> possibleTargets = new ArrayList<>();
+	List<Coordinate> hoverTargets = new ArrayList<>();
+	int requiredFields;
+	Caretaker matchCaretaker;
 
 
-    public void executeMove()
-    {
-        Card locked = lockedCard;
-        Coordinate[] t = targets;
-        resetGUIParameters();
-        MoveFactory moveFactory = new MoveFactory();
+	public MatchController(Match match)
+	{
+		this.match = match;
+		this.matchCaretaker = new Caretaker(match);
+	}
+
+	public void executeMove()
+	{
+		Card locked = lockedCard;
+		Coordinate[] t = targets;
+		resetGUIParameters();
+		MoveFactory moveFactory = new MoveFactory();
         Move produced = moveFactory.produceMove(locked, t);
-        match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().playCard(locked);
-        int numberPlayersBefore = match.getActivePlayers().size();
-        match.executeMove(produced);
-        if(wasWinningMove(numberPlayersBefore))
-        {
-            matchCaretaker.saveState(match);
-        }
-    }
+		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
+		int numberPlayersBefore = match.activePlayers().size();
+		match.executeMove(produced);
 
-    private boolean wasWinningMove(int numberPlayersBefore)
-    {
-        return match.getActivePlayers().size() != numberPlayersBefore;
-    }
+		if(wasWinningMove(numberPlayersBefore))
+			{ matchCaretaker.saveState(match); }
+	}
 
-    public void chooseCard(Card chosenCard)
-    {
-        if(match.isRunning())
-        {
-            resetGUIParameters();
-            this.lockedCard = chosenCard;
-            possibleTargets = chosenCard.possibleTargets(
-                    match.getBoard(),
-                    match.getCurrentPlayerPosition(),
-                    match.getCurrentPlayer()
-            );
+	private boolean wasWinningMove(int numberPlayersBefore)
+	{
+		return match.activePlayers().size() != numberPlayersBefore;
+	}
 
-            if (possibleTargets.isEmpty())
-            {
-                requiredFields = -1; //Fehler: "Kein possible Target"
-            } else
-            {
-                switch (chosenCard)
-                {
-                    case LayMines l -> setAmountOfTargets(2);
-                    case Ram r -> setAmountOfTargets(1);
-                    case Steer s -> setAmountOfTargets(1);
-                    case Hook h-> setAmountOfTargets(1);
-                    case Maneuver m -> setAmountOfTargets(1);
-                    default ->
-                    { // F, F2, BL, BR
-                        targets = new Coordinate[0];
-                        executeMove();
-                        requiredFields = 0;
-                    }
-                }
-            }
-        }
-    }
+	public void chooseCard(Card chosenCard)
+	{
+		if(match.isRunning())
+		{
+			resetGUIParameters();
+			this.lockedCard = chosenCard;
+			possibleTargets = chosenCard.possibleTargets(
+					match.board(),
+					match.currentPlayerPosition(),
+					match.currentPlayer()
+			);
 
-    private void setAmountOfTargets(int amount)
-    {
-        targets = new Coordinate[amount];
-        requiredFields = targets.length;
-    }
+			if (possibleTargets.isEmpty())
+				{ requiredFields = -1; /* Error: "No possible target" */ }
+			else
+			{
+				switch (chosenCard)
+				{
+					case LayMines _ -> setAmountOfTargets(2);
+					case Ram _, Steer _, Hook _, Maneuver _ -> setAmountOfTargets(1);
+          default ->
+					{ // Forward, Forward2, Broadside L, Broadside R
+						targets = new Coordinate[0];
+						executeMove();
+						requiredFields = 0;
+					}
+				}
+			}
+		}
+	}
 
-    public int setTarget(Coordinate target)
-    {
-        if(lockedCard == null)
-        {
-            return -1;
-        }
-        if (!possibleTargets.contains(target))
-        {
-            return possibleTargets.size();
-        }
-        for (int i = 0; i < targets.length && targets.length > 1; i++)
-        {
-            // Remove target, if changed mind (e.g taking mine back)
-            if (targets[i] != null && targets[i].equals(target))
-            {
-                targets[i] = null;
-                targets = removeEmptyElements();
-                targetIndex--;
-                return possibleTargets.size();
-            }
-        }
-        this.targets[targetIndex] = target;
-        if (targetIndex == targets.length - 1)
-        {
-            executeMove();
-        } else
-            targetIndex++;
-        return possibleTargets.size();
-    }
+	private void setAmountOfTargets(int amount)
+	{
+		targets = new Coordinate[amount];
+		requiredFields = targets.length;
+	}
 
-    private Coordinate[] removeEmptyElements()
-    {
-        Coordinate[] targetsCpy = new Coordinate[targets.length];
-        int indexCpy = 0;
-        for (Coordinate target : targets)
-        {
-            if (target != null)
-            {
-                targetsCpy[indexCpy++] = target;
-            }
-        }
-        return targetsCpy;
-    }
+	public void setTarget(Coordinate target)
+	{
+		if(lockedCard == null)
+			{ return; }
 
-    public Card getLockedCard() {
-        return lockedCard;
-    }
+		if (!possibleTargets.contains(target))
+			{ return; }
 
-    public Coordinate[] getTargets() {
-        return targets;
-    }
+		for (int i = 0; i < targets.length && targets.length > 1; i++)
+		{
+			// Remove target, if changed mind (e.g. taking mine back)
+			if (targets[i] != null && targets[i].equals(target))
+			{
+				targets[i] = null;
+				targets = removeEmptyElements();
+				targetIndex--;
+				return;
+			}
+		}
 
-    public int getTargetIndex() {
-        return targetIndex;
-    }
+		this.targets[targetIndex] = target;
+		if (targetIndex == targets.length - 1)
+			{ executeMove(); }
+		else
+			{ targetIndex++; }
 
-    private void resetGUIParameters()
-    {
-        lockedCard = null;
-        targets = null;
-        targetIndex = 0;
-        requiredFields = -1;
-        possibleTargets.clear();
-        hoverTargets.clear();
-    }
+	}
 
-    public int rounds() {
-        return match.getNumberRounds();
-    }
+	private Coordinate[] removeEmptyElements()
+	{
+		Coordinate[] targetsCpy = new Coordinate[targets.length];
+		int indexCpy = 0;
+		for (Coordinate target : targets)
+		{
+			if (target != null)
+				{ targetsCpy[indexCpy++] = target; }
+		}
+		return targetsCpy;
+	}
 
-    public void endTurn()
-    {
-        match.endTurn();
-        resetGUIParameters();
-        matchCaretaker.saveState(match);
-    }
+	Card lockedCard()
+	{
+		return lockedCard;
+	}
 
-    public void resetTurn()
-    {
-        matchCaretaker.restoreState(match);
-        resetGUIParameters();
-    }
+	Coordinate[] targets()
+	{
+		return targets;
+	}
 
-    public boolean saveMatch(Persistence repo, String matchIdentification)
-    {
-        return repo.save(matchIdentification, match);
-    }
+	int targetIndex()
+	{
+		return targetIndex;
+	}
 
-    public HashMap<Coordinate, Entity> getBoard()
-    {
-        return match.getBoard().boardLayout();
-    }
+	private void resetGUIParameters()
+	{
+		lockedCard = null;
+		targets = null;
+		targetIndex = 0;
+		requiredFields = -1;
+		possibleTargets.clear();
+		hoverTargets.clear();
+	}
 
-    public Player getCurrentPlayer()
-    {
-        return match.findPlayerInActives(match.getCurrentPlayer());
-    }
+	int rounds()
+	{
+		return match.numberRounds();
+	}
 
-    public List<Card> getCurrentHand(){ return match.findPlayerInActives(match.getCurrentPlayer()).getLoadout().getHand(); }
+	public void endTurn()
+	{
+		match.endTurn();
+		resetGUIParameters();
+		matchCaretaker.saveState(match);
+	}
 
-    public Match getMatch() {
-        return match;
-    }
+	public void resetTurn()
+	{
+		matchCaretaker.restoreState(match);
+		resetGUIParameters();
+	}
 
-    public List<Coordinate> getPossibleTargets() {
-        return possibleTargets;
-    }
+	public boolean saveMatch(Persistence repo, String matchIdentification)
+	{
+		return repo.save(matchIdentification, match);
+	}
 
-    public int getRequiredFields() {
-        return requiredFields;
-    }
+	public HashMap<Coordinate, Entity> board()
+	{
+		return match.board().boardLayout();
+	}
 
-    public boolean isGameOver() {
-        return !match.isRunning();
-    }
+	public Player currentPlayer()
+	{
+		return match.findPlayerInActives(match.currentPlayer());
+	}
 
-    public List<Integer> getWinners() {
-        return match.getBoard().winners();
-    }
+	public List<Card> currentHand()
+	{
+		return match.findPlayerInActives(match.currentPlayer()).loadout().hand();
+	}
 
-    public void setHoverTargets(Card card)
-    {
-        if(lockedCard != null && card != null && !lockedCard.equals(card))
-        {
-            resetGUIParameters();
-        }
+	public Match getMatch()
+	{
+		return match;
+	}
 
-        if(card != null)
-        {
-            this.hoverTargets = card.possibleTargets(match.getBoard(), match.getCurrentPlayerPosition(), match.getCurrentPlayer());
-        } else
-        {
-            this.hoverTargets.clear();
-        }
-    }
+	public List<Coordinate> possibleTargets()
+	{
+		return possibleTargets;
+	}
 
-    public List<Coordinate> getHoverTargets()
-    {
-        return hoverTargets;
-    }
+	public int requiredFields()
+	{
+		return requiredFields;
+	}
 
-    public String getTranscript()
-    {
-        return match.getTranscript();
-    }
+	public boolean isGameOver()
+	{
+		return !match.isRunning();
+	}
+
+	public List<Integer> winners()
+	{
+		return match.board().winners();
+	}
+
+	public void setHoverTargets(Card card)
+	{
+		if(lockedCard != null && card != null && !lockedCard.equals(card))
+			{ resetGUIParameters(); }
+
+		if(card != null)
+		{
+			this.hoverTargets
+					= card.possibleTargets(match.board(), match.currentPlayerPosition(), match.currentPlayer());
+		}
+		else
+			{ this.hoverTargets.clear(); }
+	}
+
+	public List<Coordinate> hoverTargets()
+	{
+		return hoverTargets;
+	}
+
+	public String getTranscript()
+	{
+		return match.getTranscript();
+	}
 }
-

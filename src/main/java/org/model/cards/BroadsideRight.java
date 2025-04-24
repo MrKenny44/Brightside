@@ -8,16 +8,19 @@ import org.model.moves.BroadsideMove;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BroadsideRight  implements Card{
+public class BroadsideRight  implements Card
+{
 
-    @Override
-    public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
-    {
-        List<Coordinate> possibleTargets = new ArrayList<>();
-        Direction dir = Direction.RIGHT;
-        BroadsideMove move = new BroadsideMove(dir);
-        if(board.canMakeMove(move, player).isValid())
-            possibleTargets.add(new Coordinate(playerPosition.lane() + 1, playerPosition.progress()));
-        return possibleTargets;
-    }
+	@Override
+	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
+	{
+		List<Coordinate> possibleTargets = new ArrayList<>();
+		Direction direction = Direction.RIGHT;
+		BroadsideMove move = new BroadsideMove(direction);
+
+		if(board.canMakeMove(move, player).isValid())
+			{ possibleTargets.add(playerPosition.plus(direction)); }
+
+		return possibleTargets;
+	}
 }

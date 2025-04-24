@@ -5,8 +5,7 @@ import org.model.board.MoveResolver;
 
 import java.util.List;
 
-public interface Card {
-
+public interface Card
+{
     List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player);
-
 }

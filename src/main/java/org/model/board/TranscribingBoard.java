@@ -30,8 +30,16 @@ public class TranscribingBoard implements MoveResolver
 	{
 		if(delegate.canMakeMove(move, playerID).isValid())
 		{
-			transcript.appendLine("Player %d: %s".formatted(playerID, move.transcribe()));
 			delegate.makeMove(move, playerID);
+			var addendum = delegate.winners().contains(playerID)
+				? "Erreicht das Ziel."
+				: "Landet auf: %s".formatted(delegate.findShip(playerID).e1().transcribe());
+
+			transcript.appendLine(
+					"Spieler %d: %s. %s".formatted(
+							playerID,
+							move.transcribe(),
+							addendum));
 		}
 
 		return this;

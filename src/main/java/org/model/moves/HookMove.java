@@ -5,35 +5,38 @@ import org.model.board.Coordinate;
 import org.model.board.MoveResult;
 
 
-public class HookMove  implements Move {
+public class HookMove implements Move
+{
 
-    Coordinate target;
+	Coordinate target;
 
-    public HookMove(Coordinate target) {
-        this.target = target;
-    }
+	public HookMove(Coordinate target)
+	{
+		this.target = target;
+	}
 
-    @Override
-    public Board playOn(Board board, int playerID) {
-        return board.hook(playerID, target);
-    }
+	@Override
+	public Board playOn(Board board, int playerID)
+	{
+		return board.hook(playerID, target);
+	}
 
-    @Override
-    public MoveResult canPlayOn(Board board, int playerID)
-    {
-        return board.canHook(playerID, target);
-    }
+	@Override
+	public MoveResult canPlayOn(Board board, int playerID)
+	{
+		return board.canHook(playerID, target);
+	}
 
-    @Override
-    public String transcribe()
-    {
-        return "Haken werfen auf %s".formatted(target.transcribe());
-    }
+	@Override
+	public String transcribe()
+	{
+		return "Haken werfen auf %s".formatted(target.transcribe());
+	}
 
 
-
-    public Coordinate getTarget() {
-        return target;
-    }
+	public Coordinate getTarget()
+	{
+		return target;
+	}
 
 }
