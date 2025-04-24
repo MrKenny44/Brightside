@@ -6,7 +6,7 @@ public interface Player {
 
     int getPlayerID();
 
-    Loadout getLoadout();
+    Loadout loadout();
 
     void setLoadout(Loadout loadout);
 

@@ -2,6 +2,7 @@ package org.model.player.strategy;
 
 import org.model.board.Coordinate;
 import org.model.board.MoveResolver;
+import org.model.cards.Card;
 import org.model.match.Match;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
@@ -11,7 +12,7 @@ import java.util.List;
 
 public class MaximizeGain implements BotStrategy {
 
-    private MoveTree moveTree;
+    private transient MoveTree moveTree;
 
     // negative influences on score
     public final int cardPlayedFactor = 1;
@@ -26,12 +27,11 @@ public class MaximizeGain implements BotStrategy {
 
 
     @Override
-    public List<Move> findOptimalMoveSequence(Match match)
+    public List<CardMoveRelation> findOptimalMoveSequence(Match match)
     {
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
         this.moveTree = new MoveTree(matchSimulation, this);
-        System.out.println(moveTree.findSmartestMoves());
         return moveTree.findSmartestMoves();
     }
 
@@ -91,8 +91,8 @@ public class MaximizeGain implements BotStrategy {
 
     private int calculateProgressDelta(MatchSimulation previous, MatchSimulation current)
     {
-        Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
-        Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
+        Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
+        Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         //System.out.println(currentPosition.progress() +"-"+ previousPosition.progress());
         return currentPosition.progress() - previousPosition.progress();
 
@@ -100,8 +100,8 @@ public class MaximizeGain implements BotStrategy {
 
     private int evaluateBroadsideMove(MatchSimulation previous, MatchSimulation current)
     {
-        Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
-        Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
+        Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
+        Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         int progressDelta = calculateProgressDelta(previous, current);
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
         if (avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 4))
@@ -172,8 +172,8 @@ public class MaximizeGain implements BotStrategy {
     private int evaluateManeuverMove(MatchSimulation previous, MatchSimulation current)
     {
         int progressDelta = calculateProgressDelta(previous, current);
-        Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
-        Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
+        Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
+        Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
         if (progressDelta == 0)
         {
@@ -193,8 +193,8 @@ public class MaximizeGain implements BotStrategy {
     private int evaluateRamMove(MatchSimulation previous, MatchSimulation current)
     {
         int progressDelta = calculateProgressDelta(previous, current);
-        Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
-        Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
+        Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
+        Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
         if (progressDelta == 0)
         {
@@ -219,8 +219,8 @@ public class MaximizeGain implements BotStrategy {
             costOfCard = progressFactor;
         }
         int score = (progressDelta * progressFactor) - cardPlayedFactor - costOfCard;
-        Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
-        Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
+        Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
+        Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 1))
         {
             score += avoidedObstacleFactor;

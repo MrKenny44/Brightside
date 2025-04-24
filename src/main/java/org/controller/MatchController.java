@@ -4,10 +4,13 @@ import org.memento.Caretaker;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.match.Match;
-import org.model.match.Player;
+import org.model.player.ComputerPlayer;
+import org.model.player.Player;
 import org.model.moves.Move;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
+import org.model.player.strategy.CardMoveRelation;
+import org.observer.MatchObserver;
 import org.saveload.Persistence;
 
 import java.util.ArrayList;
@@ -30,11 +33,31 @@ public class MatchController
 	int requiredFields;
 	Caretaker matchCaretaker;
 
+	List<MatchObserver> observers = new ArrayList<>();
+
 
 	public MatchController(Match match)
 	{
 		this.match = match;
 		this.matchCaretaker = new Caretaker(match);
+	}
+
+	public void addObserver(MatchObserver observer)
+	{
+		observers.add(observer);
+	}
+
+	public void notifyObservers()
+	{
+		for(MatchObserver observer : observers)
+		{
+			observer.update();
+		}
+	}
+
+	public void start()
+	{
+		handleComputerPlayer();
 	}
 
 	public void executeMove()
@@ -77,7 +100,7 @@ public class MatchController
 				{
 					case LayMines _ -> setAmountOfTargets(2);
 					case Ram _, Steer _, Hook _, Maneuver _ -> setAmountOfTargets(1);
-          default ->
+					default ->
 					{ // Forward, Forward2, Broadside L, Broadside R
 						targets = new Coordinate[0];
 						executeMove();
@@ -169,6 +192,49 @@ public class MatchController
 		match.endTurn();
 		resetGUIParameters();
 		matchCaretaker.saveState(match);
+		handleComputerPlayer();
+	}
+
+	private void handleComputerPlayer()
+	{
+		if(currentPlayer() instanceof ComputerPlayer)
+		{
+			List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+			for (CardMoveRelation relation : selectedComputerMoves) {
+				notifyObservers();
+				currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
+				int numberPlayersBefore = match.activePlayers().size();
+				match.executeMove(relation.move());
+
+				if(wasWinningMove(numberPlayersBefore))
+				{ matchCaretaker.saveState(match); }
+				try
+				{
+					Thread.sleep(100);
+				} catch (InterruptedException e)
+				{
+					e.printStackTrace();
+				}
+
+			}
+			if(getMatch().isRunning())
+			{
+				endTurn();
+			}
+
+
+		}
+	}
+
+	private Card findEquivalentCard(Card played) {
+		for (Card c : currentHand())
+		{
+			if(c.getClass().equals(played.getClass()))
+			{
+				return c;
+			}
+		}
+		return null;
 	}
 
 	public void resetTurn()
@@ -245,4 +311,5 @@ public class MatchController
 	{
 		return match.getTranscript();
 	}
+
 }

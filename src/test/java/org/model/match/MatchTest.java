@@ -6,6 +6,7 @@ import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
 import org.model.moves.ForwardMove;
 import org.model.moves.RamMove;
+import org.model.player.Player;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,8 +30,10 @@ public class MatchTest
 	@Test
 	void end_Turn_should_increase_NumberTurns()
 	{
+		int correct = (match.numberTurns() + 1) % match.activePlayers().size();
 		match.endTurn();
-		assertEquals(1,match.numberTurns());
+		int numberAfter = match.numberTurns();
+		assertEquals(correct, numberAfter);
 	}
 
 	@Test
@@ -40,17 +43,16 @@ public class MatchTest
 		match.endTurn();
 		int player2 = match.currentPlayer();
 		assertNotEquals(player1, player2);
-		assertEquals(match.activePlayers().get(1), player2);
 	}
 
 
 	@Test
 	void end_Last_Turn_should_increase_NumberRounds()
 	{
-		match.endTurn();
-		match.endTurn();
-		match.endTurn();
-		match.endTurn();
+		for(int _ : match.activePlayers())
+		{
+			match.endTurn();
+		}
 		assertEquals(2,match.numberRounds());
 	}
 

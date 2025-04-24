@@ -6,7 +6,7 @@ import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
-import org.model.match.Player;
+import org.model.player.Player;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import javax.swing.*;

@@ -5,7 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.match.Match;
-import org.model.match.Player;
+import org.model.player.Player;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
 

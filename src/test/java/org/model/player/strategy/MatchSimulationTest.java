@@ -1,15 +1,14 @@
-package org.model.model.player.strategy;
+package org.model.player.strategy;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.match.Match;
-import org.model.match.Player;
+import org.model.player.Player;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
 import org.model.moves.Move;
-import org.model.player.strategy.MatchSimulation;
 
 import java.util.List;
 
@@ -90,8 +89,8 @@ public class MatchSimulationTest {
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
 
         Match sim = matchSimulation.getSimulation();
-        Player currentPlayer = sim.findPlayerInActives(matchSimulation.getSimulation().getCurrentPlayer());
-        List<Card> hand = currentPlayer.getLoadout().getHand();
+        Player currentPlayer = sim.findPlayerInActives(matchSimulation.getSimulation().currentPlayer());
+        List<Card> hand = currentPlayer.loadout().hand();
         assertTrue(hand.isEmpty());
     }
 
@@ -104,14 +103,14 @@ public class MatchSimulationTest {
         matchSimulation.executeMove(new ForwardTwo(), forwardMove);
 
         Match sim = matchSimulation.getSimulation();
-        Player currentPlayer = sim.findPlayerInActives(matchSimulation.getSimulation().getCurrentPlayer());
-        List<Card> hand = currentPlayer.getLoadout().getHand();
+        Player currentPlayer = sim.findPlayerInActives(matchSimulation.getSimulation().currentPlayer());
+        List<Card> hand = currentPlayer.loadout().hand();
         assertFalse(hand.isEmpty());
     }
 
     private Match createMatch(Card... cards) {
         return new Setup()
-                .withPlayers(2)
+                .withHumanPlayers(2)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build()

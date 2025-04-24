@@ -1,11 +1,15 @@
 package org.model.match;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.controller.MatchController;
 import org.model.board.*;
 import org.model.cards.*;
+import org.model.player.ComputerPlayer;
+import org.model.player.HumanPlayer;
+import org.model.player.Player;
 
 /**
  * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den {@link MatchController}
@@ -25,11 +29,12 @@ public class Setup
 	public static final int minimumBoardLane = 5;
 	public static final int minimumBoardProgress = 8;
 
-	public Player currentPlayer;
-	public Board board = getDefaultBoard();
-	public List<Player> players = getDefaultPlayers();
-	public List<Card> cardSelection = getDefaultDeck();
-	public RockSpawner rockSpawner = new RandomRockSpawner();
+	Player currentPlayer;
+	Board board = getDefaultBoard();
+	List<Player> players = new ArrayList<>();
+	List<Card> cardSelection = getDefaultDeck();
+	RockSpawner rockSpawner = new RandomRockSpawner();
+	boolean shuffledTurnOrder = false;
 
     /**
      * Setzen von einem Kartensatz.
@@ -41,11 +46,6 @@ public class Setup
         if(cards != null && !cards.isEmpty())
         {
             this.cardSelection = cards;
-            for (Player player : players)
-            {
-                Loadout loadout = new Loadout(cards);
-                player.setLoadout(loadout);
-            }
         }
         return this;
     }
@@ -57,7 +57,20 @@ public class Setup
 	 */
 	public Setup withStartingPlayer(Player player)
 	{
-		this.currentPlayer = player;
+		if(players.contains(player))
+		{
+			this.currentPlayer = player;
+		}
+		return this;
+	}
+
+	/**
+	 * Nach dem ersten Spieler ist die Reihenfolge der nächsten Spieler zufällig
+	 * @return Setup Build Komponente
+	 */
+	public Setup withRandomizedTurnOrder()
+	{
+		this.shuffledTurnOrder = !shuffledTurnOrder;
 		return this;
 	}
 
@@ -73,7 +86,6 @@ public class Setup
 			{ maxLane = minimumBoardLane; }
 		if(maxProgress < minimumBoardProgress)
 			{ maxProgress = minimumBoardProgress; }
-
 		this.board = new Board(maxLane, maxProgress);
 		return this;
 	}
@@ -94,22 +106,58 @@ public class Setup
 	 * @param playerCount Anzahl an mitspielenden Spieler
 	 * @return Setup Build Komponente
 	 */
-	public Setup withPlayers(int playerCount)
+	public Setup withHumanPlayers(int playerCount)
 	{
 		//Illegal Argument => Default Value
-		if(playerCount <= 1)
+		if(playerCount < 1)
 			{ playerCount = board.maxLane(); }
 
-		List<Player> players = new ArrayList<>();
 		for (int i = 1; i <= playerCount; i++)
 		{
-			Loadout loadout = new Loadout(cardSelection);
-			Player p = new Player(i, loadout);
+			Player p = new HumanPlayer(i);
 			players.add(p);
 		}
 
-		this.players = players;
+		if(players.size() > board.maxLane())
+		{
+			withBoard(players.size(), board.maxProgress());
+		}
+
 		this.currentPlayer = players.getFirst();
+		return this;
+	}
+
+	/**
+	 * Gewünschte Spielerliste
+	 * @param players Liste an menschlichen Spielern
+	 * @return Setup Build Komponente
+	 */
+	public Setup withHumanPlayers(List<HumanPlayer> players)
+	{
+		this.players.addAll(players);
+		this.currentPlayer = players.getFirst();
+
+		if(players.size() > board.maxLane())
+		{
+			withBoard(players.size(), board.maxProgress());
+		}
+		return this;
+	}
+
+	/**
+	 * Hinzufügen gewünschter Computergegner
+	 * @param computerPlayers List an Computergegnern
+	 * @return Setup Build Komponente
+	 */
+	public Setup withComputerPlayers(List<ComputerPlayer> computerPlayers)
+	{
+		players.addAll(computerPlayers);
+
+		if(players.size() > board.maxLane())
+		{
+			withBoard(players.size(), board.maxProgress());
+		}
+
 		return this;
 	}
 
@@ -119,17 +167,22 @@ public class Setup
 	 */
 	public MatchController build()
 	{
-		if(currentPlayer == null)
-			{ currentPlayer = players.getFirst(); }
-
-		if(players.isEmpty() || players.size() > board.maxLane())
+		if(players.isEmpty() || players.size() > board.maxLane() || players.size() <= 1)
 		{
 			int playerCount = board.maxLane(); // Illegal Argument = Default Value
-			withPlayers(playerCount);
+			withHumanPlayers(playerCount);
 		}
+		if(currentPlayer == null) { currentPlayer = players.getFirst(); }
+		reorderPlayers();
+		for(Player p : players)
+		{
+			p.setLoadout(new Loadout(cardSelection));
+		}
+
 		int[] ids = getPlayerIds();
 		board = new Board(board.maxLane(), board.maxProgress(), rockSpawner);
 		board = board.prepared(ids);
+		if(shuffledTurnOrder) { reorderPlayers(); }
 		Match match = new Match(cardSelection, players, board, currentPlayer);
 		return new MatchController(match);
 	}
@@ -163,11 +216,25 @@ public class Setup
 	private List<Player> getDefaultPlayers()
 	{
 		List<Player> players = new ArrayList<>();
-		players.add(new Player(1, new Loadout(getDefaultDeck())));
-		players.add(new Player(2, new Loadout(getDefaultDeck())));
-		players.add(new Player(3, new Loadout(getDefaultDeck())));
-		players.add(new Player(4, new Loadout(getDefaultDeck())));
+		players.add(new HumanPlayer(1, new Loadout(getDefaultDeck())));
+		players.add(new HumanPlayer(2, new Loadout(getDefaultDeck())));
+		players.add(new HumanPlayer(3, new Loadout(getDefaultDeck())));
+		players.add(new HumanPlayer(4, new Loadout(getDefaultDeck())));
 		return players;
+	}
+
+	private void reorderPlayers()
+	{
+		if(shuffledTurnOrder)
+		{
+			Collections.shuffle(players);
+		}
+		else
+		{
+			players.remove(currentPlayer);
+			Collections.shuffle(players);
+			players.addFirst(currentPlayer);
+		}
 	}
 
 	private Board getDefaultBoard()

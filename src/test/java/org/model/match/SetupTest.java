@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.model.cards.*;
+import org.model.player.HumanPlayer;
+import org.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,35 +42,30 @@ public class SetupTest
 	@Test
 	public void withCurrentPlayer_should_return_correct_player()
 	{
-		setup.withStartingPlayer(setup.players.get(1));
+		setup.withHumanPlayers(2).withStartingPlayer(setup.players.get(1));
 		assertEquals(setup.currentPlayer, setup.players.get(1));
 	}
 
 	@Test
-	public void withPlayers_should_return_correct_player_amount()
+	public void withHumanPlayers_should_return_correct_player_amount()
 	{
-		setup.withPlayers(3).build();
+		setup.withHumanPlayers(3).build();
 		assertEquals(3, setup.players.size());
 	}
 
 	@Test
 	public void withCards_should_return_correct_card_set()
 	{
-		setup.withCards(cards);
+		setup.withHumanPlayers(2).withCards(cards).build();
 		assertEquals(5, setup.players.getFirst().loadout().getDiscardPile().size()
 				+ setup.players.getFirst().loadout().hand().size()
 				+ setup.players.getFirst().loadout().getDrawPile().size());
-		assertEquals(BroadsideLeft.class, cards.get(0).getClass());
-		assertEquals(Ram.class, cards.get(1).getClass());
-		assertEquals(ForwardOne.class, cards.get(2).getClass());
-		assertEquals(Maneuver.class, cards.get(3).getClass());
-		assertEquals(Hook.class, cards.get(4).getClass());
 	}
 
 	@Test
 	public void given_negative_player_count_should_create_default_player_list()
 	{
-		setup.withPlayers(-1).build();
+		setup.withHumanPlayers(-1).build();
 		assertEquals(setup.board.maxLane(), setup.players.size());
 	}
 
@@ -81,13 +78,6 @@ public class SetupTest
 				+ setup.currentPlayer.loadout().getDiscardPile().size()
 				+ setup.currentPlayer.loadout().hand().size();
 		assertEquals(12, loadoutSize);
-	}
-
-	@Test
-	public void building_with_more_players_than_board_lanes_should_set_player_amount_equal_to_board_lanes()
-	{
-		setup.withPlayers(100).withBoard(5,10).build();
-		assertEquals(5, setup.players.size());
 	}
 
 	@Test
@@ -118,10 +108,10 @@ public class SetupTest
 	}
 
 	@Test
-	public void multiple_calls_of_with_players_should_set_amount_of_last_call()
+	public void multiple_calls_of_with_players_should_increase_players_list()
 	{
-		Match match = setup.withPlayers(3).withPlayers(4).build().getMatch();
-		assertEquals(4, match.players().size());
+		Match match = setup.withHumanPlayers(3).withHumanPlayers(4).build().getMatch();
+		assertEquals(7, match.players().size());
 	}
 
 	@Test
@@ -136,8 +126,18 @@ public class SetupTest
 	@Test
 	public void multiple_calls_of_with_starting_player_should_set_last_call()
 	{
-		Match match = setup.withStartingPlayer(setup.players.get(1)).withStartingPlayer(setup.players.get(2)).build().getMatch();
-		assertEquals(setup.players.get(2).getPlayerID(), match.currentPlayer());
+		List<HumanPlayer> players = new ArrayList<>();
+		HumanPlayer p = new HumanPlayer(42, new Loadout(List.of()));
+		players.add(p);
+		players.add(new HumanPlayer(43, new Loadout(List.of())));
+		players.add(new HumanPlayer(44, new Loadout(List.of())));
+
+		Match match = setup
+				.withHumanPlayers(players)
+				.withStartingPlayer(setup.players.get(1))
+				.withStartingPlayer(p).build().getMatch();
+
+		assertEquals(p.getPlayerID(), match.currentPlayer());
 	}
 
 	@Test

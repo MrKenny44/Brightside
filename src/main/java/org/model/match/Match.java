@@ -9,6 +9,7 @@ import org.model.moves.Move;
 import org.model.cards.*;
 import org.saveload.AutoSaving;
 import org.saveload.SlotSave;
+import org.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;

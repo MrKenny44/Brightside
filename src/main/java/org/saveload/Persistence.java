@@ -8,6 +8,8 @@ import org.model.match.Match;
 import org.model.board.RockSpawner;
 import org.model.cards.Card;
 import org.model.entities.Entity;
+import org.model.player.Player;
+import org.model.player.strategy.BotStrategy;
 
 
 /**
@@ -41,6 +43,8 @@ public interface Persistence
 				.registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
 				.registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
 				.registerTypeAdapter(MoveResolver.class, new PolymorphicDeSerializer<MoveResolver>())
+				.registerTypeAdapter(Player.class, new PolymorphicDeSerializer<Player>())
+				.registerTypeAdapter(BotStrategy.class, new PolymorphicDeSerializer<BotStrategy>())
 				.create();
 	}
 }

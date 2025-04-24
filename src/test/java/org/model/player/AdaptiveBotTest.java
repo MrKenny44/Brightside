@@ -1,4 +1,4 @@
-package org.model.model.player;
+package org.model.player;
 
 public class AdaptiveBotTest {
 }

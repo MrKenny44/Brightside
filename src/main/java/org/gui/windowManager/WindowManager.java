@@ -292,7 +292,7 @@ public class WindowManager
 		RockSpawner rockSpawner = rockSpawner(rockSpawnerSetting);
 		Setup setup = new Setup();
 		this.controller = setup.withBoard(maxLane, maxProgress)
-				.withPlayers(playerAmount).withRockSpawner(rockSpawner)
+				.withHumanPlayers(playerAmount).withRockSpawner(rockSpawner)
 				.build();
 	}
 }

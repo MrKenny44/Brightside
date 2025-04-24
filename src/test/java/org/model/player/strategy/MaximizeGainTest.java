@@ -1,4 +1,4 @@
-package org.model.model.player.strategy;
+package org.model.player.strategy;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -6,9 +6,6 @@ import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
 import org.model.moves.*;
-import org.model.player.strategy.BotStrategy;
-import org.model.player.strategy.MatchSimulation;
-import org.model.player.strategy.MaximizeGain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -121,6 +118,7 @@ public class MaximizeGainTest {
         this.matchSimulation.createSimulation(sim.getSimulation());
         matchSimulation.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
         int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), sim, matchSimulation);
+        System.out.println(score);
         assertTrue(score > 0);
     }
 

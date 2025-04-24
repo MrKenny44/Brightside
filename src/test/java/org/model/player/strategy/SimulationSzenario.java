@@ -1,4 +1,4 @@
-package org.model.model.player.strategy;
+package org.model.player.strategy;
 
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
@@ -10,7 +10,6 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
-import org.model.player.strategy.MatchSimulation;
 
 import java.util.List;
 
@@ -67,8 +66,8 @@ public class SimulationSzenario {
     {
         matchSimulation
                 .getSimulation()
-                .findPlayerInActives(matchSimulation.getSimulation().getCurrentPlayer())
-                .getLoadout()
+                .findPlayerInActives(matchSimulation.getSimulation().currentPlayer())
+                .loadout()
                 .drawCards(howMany);
         return this;
     }
@@ -83,7 +82,7 @@ public class SimulationSzenario {
     {
         return new Setup()
                 .withBoard(5,8)
-                .withPlayers(playerCount)
+                .withHumanPlayers(playerCount)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build()

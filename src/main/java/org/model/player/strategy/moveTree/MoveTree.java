@@ -4,6 +4,7 @@ import org.model.cards.Card;
 import org.model.cards.LayMines;
 import org.model.moves.Move;
 import org.model.player.strategy.BotStrategy;
+import org.model.player.strategy.CardMoveRelation;
 import org.model.player.strategy.MatchSimulation;
 
 import java.util.ArrayList;
@@ -80,6 +81,7 @@ public class MoveTree {
             {
                 MoveTreeNode child = new MoveTreeNode(node);
                 child.setMove(move);
+                child.setCard(card);
                 node.addChild(child);
                 MatchSimulation nextSimulation = new MatchSimulation();
                 nextSimulation.createSimulation(matchSimulation.getSimulation());
@@ -117,17 +119,18 @@ public class MoveTree {
     }
 
 
-    public List<Move> findSmartestMoves()
+    public List<CardMoveRelation> findSmartestMoves()
     {
         findHighestScoreNode(root);
-        List<Move> moveSequence = new ArrayList<>();
+        List<CardMoveRelation> moveSequence = new ArrayList<>();
         MoveTreeNode node = highestScoreNode;
 
         if(node.getScore() >= decisionThreshold)
         {
             do
             {
-                moveSequence.addFirst(node.getMove());
+                CardMoveRelation cardMoveRelation = new CardMoveRelation(node.getCard(), node.getMove());
+                moveSequence.addFirst(cardMoveRelation);
                 node = node.getParent();
             } while (node.hasParent());
         }

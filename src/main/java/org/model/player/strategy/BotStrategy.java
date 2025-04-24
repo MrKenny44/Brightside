@@ -9,7 +9,7 @@ public interface BotStrategy {
 
     int winningScore = 1000;
 
-    List<Move> findOptimalMoveSequence(Match match);
+    List<CardMoveRelation> findOptimalMoveSequence(Match match);
 
     int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current);
 

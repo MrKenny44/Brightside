@@ -1,4 +1,4 @@
-package org.model.model.player.strategy.moveTree;
+package org.model.player.strategy.moveTree;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -6,15 +6,10 @@ import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.match.Match;
 import org.model.match.Setup;
-import org.model.model.player.strategy.SimulationSzenario;
+import org.model.player.strategy.*;
 import org.model.moves.ForwardMove;
 import org.model.moves.Move;
 import org.model.moves.SteerMove;
-import org.model.player.strategy.BotStrategy;
-import org.model.player.strategy.MatchSimulation;
-import org.model.player.strategy.MaximizeGain;
-import org.model.player.strategy.moveTree.MoveTree;
-import org.model.player.strategy.moveTree.MoveTreeNode;
 
 import java.util.List;
 
@@ -39,8 +34,8 @@ public class MoveTreeTest {
                 new Steer(), new Steer(), new LayMines());
         matchSim.createSimulation(match);
         matchSim.getSimulation()
-                .findPlayerInActives(matchSim.getSimulation().getCurrentPlayer())
-                .getLoadout()
+                .findPlayerInActives(matchSim.getSimulation().currentPlayer())
+                .loadout()
                 .drawCards(9);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         moveTree.printTree(moveTree.getRoot(), "");
@@ -76,11 +71,10 @@ public class MoveTreeTest {
     }
 
     @Test
-    void when_no_moves_are_available_tree_height_should_be_zero()
+    void when_no_moves_are_available_tree_height_is_zero()
     {
-        Match match = createMatch();
+        Match match = createMatch(new Hook(), new Hook(), new Hook());
         matchSim.createSimulation(match);
-        matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().setHand(null);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         moveTree.printTree(moveTree.getRoot(), "");
         assertEquals(0, moveTree.getTreeHeight(moveTree.getRoot()));
@@ -91,10 +85,6 @@ public class MoveTreeTest {
     {
         Match match = createMatch();
         matchSim.createSimulation(match);
-        matchSim.getSimulation()
-                .findPlayerInActives(matchSim.getSimulation().getCurrentPlayer())
-                .getLoadout()
-                .setHand(null);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         assertEquals(-1, moveTree.getTreeHeight(null));
     }
@@ -121,8 +111,8 @@ public class MoveTreeTest {
                 new ForwardOne(), new ForwardOne());
         matchSim.createSimulation(match);
         matchSim.getSimulation()
-                .findPlayerInActives(matchSim.getSimulation().getCurrentPlayer())
-                .getLoadout()
+                .findPlayerInActives(matchSim.getSimulation().currentPlayer())
+                .loadout()
                 .drawCards(10);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy, 4);
         moveTree.printTree(moveTree.getRoot(), "");
@@ -135,7 +125,7 @@ public class MoveTreeTest {
         Match match = createMatch(new LayMines());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
-        List<Move> shouldBeEmpty = moveTree.findSmartestMoves();
+        List<CardMoveRelation> shouldBeEmpty = moveTree.findSmartestMoves();
         assertTrue(shouldBeEmpty.isEmpty());
     }
 
@@ -151,16 +141,16 @@ public class MoveTreeTest {
         matchSim.createSimulation(match);
         List<Move> optimalSequence = List.of(new SteerMove(null), new SteerMove(null), new ForwardMove(1));
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
-        List<Move> calculatedSequence = moveTree.findSmartestMoves();
-        assertTrue(optimalSequence.getFirst().getClass().equals(calculatedSequence.getFirst().getClass())
-                        && optimalSequence.get(1).getClass().equals(calculatedSequence.get(1).getClass())
-                        && optimalSequence.get(2).getClass().equals(calculatedSequence.get(2).getClass()));
+        List<CardMoveRelation> calculatedSequence = moveTree.findSmartestMoves();
+        assertTrue(optimalSequence.getFirst().getClass().equals(calculatedSequence.getFirst().move().getClass())
+                        && optimalSequence.get(1).getClass().equals(calculatedSequence.get(1).move().getClass())
+                        && optimalSequence.get(2).getClass().equals(calculatedSequence.get(2).move().getClass()));
     }
 
     private Match createMatch(Card... cards) {
         return new Setup()
                 .withBoard(5,8)
-                .withPlayers(2)
+                .withHumanPlayers(2)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build()

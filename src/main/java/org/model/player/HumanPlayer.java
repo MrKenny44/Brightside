@@ -13,11 +13,16 @@ public class HumanPlayer implements Player {
         this.playerID = playerID;
     }
 
+    public HumanPlayer(int playerID)
+    {
+        this.playerID = playerID;
+    }
+
     public int getPlayerID() {
         return playerID;
     }
 
-    public Loadout getLoadout() {
+    public Loadout loadout() {
         return loadout;
     }
 

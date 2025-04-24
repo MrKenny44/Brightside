@@ -30,17 +30,17 @@ public class MatchSimulation {
         Card actualCard = findEquivalentCard(played);
         if(actualCard != null) {
             simulation.executeMove(move);
-            simulation.findPlayerInActives(simulation.getCurrentPlayer())
-                    .getLoadout()
+            simulation.findPlayerInActives(simulation.currentPlayer())
+                    .loadout()
                     .playCard(actualCard);
         }
     }
 
     private List<Coordinate> getPossibleTargets(Card c)
     {
-        return c.possibleTargets(simulation.getBoard(),
-                simulation.getCurrentPlayerPosition(),
-                simulation.getCurrentPlayer());
+        return c.possibleTargets(simulation.board(),
+                simulation.currentPlayerPosition(),
+                simulation.currentPlayer());
     }
 
     public Match getSimulation() {
@@ -54,9 +54,9 @@ public class MatchSimulation {
     {
         Map<Card, List<Move>> moveMap = new HashMap<>();
         MoveFactory mf = new MoveFactory();
-        List<Card> hand = simulation.findPlayerInActives(simulation.getCurrentPlayer())
-                .getLoadout()
-                .getHand();
+        List<Card> hand = simulation.findPlayerInActives(simulation.currentPlayer())
+                .loadout()
+                .hand();
         if(hand == null || hand.isEmpty()) {
             return moveMap;
         }
@@ -93,9 +93,9 @@ public class MatchSimulation {
     }
 
     private Card findEquivalentCard(Card played) {
-        for (Card c : simulation.findPlayerInActives(simulation.getCurrentPlayer())
-                .getLoadout()
-                .getHand())
+        for (Card c : simulation.findPlayerInActives(simulation.currentPlayer())
+                .loadout()
+                .hand())
         {
             if(c.getClass().equals(played.getClass()))
             {
@@ -107,16 +107,16 @@ public class MatchSimulation {
 
     public int getCurrentPlayer()
     {
-        return simulation.getCurrentPlayer();
+        return simulation.currentPlayer();
     }
 
     public Coordinate getCurrentPlayerPosition()
     {
-        return simulation.getCurrentPlayerPosition();
+        return simulation.currentPlayerPosition();
     }
 
     public MoveResolver getBoard()
     {
-        return simulation.getBoard();
+        return simulation.board();
     }
 }

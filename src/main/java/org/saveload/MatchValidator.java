@@ -5,7 +5,7 @@ import org.model.board.MoveResolver;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.match.Match;
-import org.model.match.Player;
+import org.model.player.Player;
 import org.model.match.Setup;
 
 import java.util.ArrayList;

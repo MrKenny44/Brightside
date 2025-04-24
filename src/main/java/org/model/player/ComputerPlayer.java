@@ -2,13 +2,12 @@ package org.model.player;
 
 import org.model.match.Match;
 import org.model.moves.Move;
+import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
 
 public interface ComputerPlayer extends Player {
 
-    List<Move> getOptimalMoves(Match match);
-
-
+    List<CardMoveRelation> getOptimalMoves(Match match);
 
 }
