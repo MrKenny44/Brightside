@@ -16,7 +16,6 @@ import org.model.player.strategy.MaximizeGain;
 import org.model.player.strategy.moveTree.MoveTree;
 import org.model.player.strategy.moveTree.MoveTreeNode;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,19 +30,18 @@ public class MoveTreeTest {
     void setUp() {
         matchSim = new MatchSimulation();
         botStrategy = new MaximizeGain();
-        // 8 Handkarten ist die absolute  Obergrenze (6-10sek Runtime für Aufbau des Baums)
-        //matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().drawCards(5);
-        //moveTree.printTree(moveTree.getRoot(), "");
     }
 
     @Test
     void print_tree()
     {
-        //Match match = createMatch(new ForwardOne(), new ForwardTwo(),  new LayMines());
-        //Match match = createMatch(new ForwardOne(), new ForwardTwo(),new ForwardTwo(),new Steer(), new Steer(), new Steer(),  new LayMines(), new BroadsideLeft(), new BroadsideRight(), new Hook(), new Ram(), new Maneuver());
-        Match match = createMatch(new ForwardOne(), new ForwardTwo(),new ForwardTwo(),new Steer(), new Steer(), new Steer(), new LayMines());
+        Match match = createMatch(new ForwardOne(), new ForwardTwo(),new ForwardTwo(),new Steer(),
+                new Steer(), new Steer(), new LayMines());
         matchSim.createSimulation(match);
-        matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().drawCards(9);
+        matchSim.getSimulation()
+                .findPlayerInActives(matchSim.getSimulation().getCurrentPlayer())
+                .getLoadout()
+                .drawCards(9);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         moveTree.printTree(moveTree.getRoot(), "");
         assertTrue(true);
@@ -93,7 +91,10 @@ public class MoveTreeTest {
     {
         Match match = createMatch();
         matchSim.createSimulation(match);
-        matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().setHand(null);
+        matchSim.getSimulation()
+                .findPlayerInActives(matchSim.getSimulation().getCurrentPlayer())
+                .getLoadout()
+                .setHand(null);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
         assertEquals(-1, moveTree.getTreeHeight(null));
     }
@@ -119,7 +120,10 @@ public class MoveTreeTest {
                 new ForwardOne(), new ForwardOne(),
                 new ForwardOne(), new ForwardOne());
         matchSim.createSimulation(match);
-        matchSim.getSimulation().findPlayerInActives(matchSim.getSimulation().getCurrentPlayer()).getLoadout().drawCards(10);
+        matchSim.getSimulation()
+                .findPlayerInActives(matchSim.getSimulation().getCurrentPlayer())
+                .getLoadout()
+                .drawCards(10);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy, 4);
         moveTree.printTree(moveTree.getRoot(), "");
         assertEquals(moveTree.getMaxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot()));

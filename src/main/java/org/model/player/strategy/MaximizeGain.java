@@ -53,7 +53,6 @@ public class MaximizeGain implements BotStrategy {
             case SteerMove _ -> evaluateSteerMove(previous, current);
             default -> throw new IllegalStateException("Unexpected value: " + move);
         };
-        //System.out.println("Score: " + score);
         return score;
     }
 
@@ -82,18 +81,11 @@ public class MaximizeGain implements BotStrategy {
     {
         int progressDelta = calculateProgressDelta(previous, current);
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
-        //System.out.println("PreCostofCard" + score);
-        //System.out.println("ProgressDelta" + progressDelta);
-        //System.out.println("ProgressDelta * factor" + (progressDelta * progressFactor));
-        //System.out.println("-1 " + -cardPlayedFactor);
         if(progressDelta <= 0)
         {
             int costOfCard = ((ForwardMove) move).getDirections().length * progressFactor;
             score -= costOfCard;
         }
-        //System.out.println("Progress:" + progressDelta);
-        //System.out.println("Previous:" + previous.getSimulation().getCurrentPlayerPosition());
-        //System.out.println("Current: " + current.getSimulation().getCurrentPlayerPosition());
         return score;
     }
 
@@ -141,8 +133,6 @@ public class MaximizeGain implements BotStrategy {
 
     private int evaluateHookMove(MatchSimulation previous, MatchSimulation current)
     {
-        Coordinate previousPosition = previous.getSimulation().getCurrentPlayerPosition();
-        Coordinate currentPosition = current.getSimulation().getCurrentPlayerPosition();
         int progressDelta = calculateProgressDelta(previous,current);
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
         if(progressDelta <= 0)
@@ -150,9 +140,6 @@ public class MaximizeGain implements BotStrategy {
             int costofCard = 2 * progressFactor;
             score *= costofCard;
         }
-        //System.out.println("Progress:" + progressDelta);
-        //System.out.println("Previous:" + previousPosition);
-        //System.out.println("Current: " + currentPosition);
         return score;
     }
 

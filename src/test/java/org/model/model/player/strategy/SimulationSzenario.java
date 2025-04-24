@@ -16,20 +16,12 @@ import java.util.List;
 
 public class SimulationSzenario {
 
-    private MatchSimulation matchSimulation;
+    private final MatchSimulation matchSimulation;
     private int playerId = 10000;
 
     public SimulationSzenario(int playerCount, Card...cardSelection) {
         matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(createMatch(playerCount, cardSelection));
-    }
-
-    public SimulationSzenario withShipAt(Coordinate coordinate) {
-        if(coordinateIsOccupied(coordinate)) {
-            throw new IllegalArgumentException("The coordinate: " + coordinate + " is occupied");
-        }
-        matchSimulation.getBoard().placeEntity(coordinate, new Ship(playerId++));
-        return this;
     }
 
     public SimulationSzenario withShipCloseBy(int relativeLane, int relativeProgress)
@@ -51,24 +43,6 @@ public class SimulationSzenario {
             throw new IllegalArgumentException("The coordinate: " + minePos + " is occupied");
         }
         matchSimulation.getBoard().placeEntity(minePos, new Mine());
-        return this;
-    }
-
-    public SimulationSzenario withMineAt(Coordinate coordinate)
-    {
-        if(coordinateIsOccupied(coordinate)) {
-            throw new IllegalArgumentException("The coordinate: " + coordinate + " is occupied");
-        }
-        matchSimulation.getBoard().placeEntity(coordinate, new Mine());
-        return this;
-    }
-
-    public SimulationSzenario withRockAt(Coordinate coordinate)
-    {
-        if(coordinateIsOccupied(coordinate)) {
-            throw new IllegalArgumentException("The coordinate: " + coordinate + " is occupied");
-        }
-        matchSimulation.getBoard().placeEntity(coordinate, new Rock());
         return this;
     }
 

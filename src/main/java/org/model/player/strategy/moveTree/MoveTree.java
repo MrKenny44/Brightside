@@ -53,12 +53,6 @@ public class MoveTree {
 
     public void buildTree(MoveTreeNode node, MatchSimulation matchSimulation)
     {
-        /*
-            Vorauswahl an Moves Anzahl = 10
-            Priorisierung von bestimmten Karten
-            Abbruch wenn Score < -10
-            Maximale Tiefe festlegen
-         */
 
         if(containsWinningMove) {
             return;
@@ -129,27 +123,15 @@ public class MoveTree {
         List<Move> moveSequence = new ArrayList<>();
         MoveTreeNode node = highestScoreNode;
 
-        if(node.getScore() < decisionThreshold)
+        if(node.getScore() >= decisionThreshold)
         {
-            return moveSequence;
+            do
+            {
+                moveSequence.addFirst(node.getMove());
+                node = node.getParent();
+            } while (node.hasParent());
         }
-
-        do
-        {
-            moveSequence.add(node.getMove());
-            node = node.getParent();
-        } while (node.hasParent());
-
-        moveSequence = reverseList(moveSequence);
         return moveSequence;
-    }
-
-    private List<Move> reverseList(List<Move> moveSequence) {
-        List<Move> reversedList = new ArrayList<>();
-        for (int i = moveSequence.size() - 1; i >= 0; i--) {
-            reversedList.add(moveSequence.get(i));
-        }
-        return reversedList;
     }
 
     private void findHighestScoreNode(MoveTreeNode node)
