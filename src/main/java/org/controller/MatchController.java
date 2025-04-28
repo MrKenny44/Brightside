@@ -5,12 +5,14 @@ import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.match.Match;
 import org.model.player.ComputerPlayer;
+import org.model.player.HumanPlayer;
 import org.model.player.Player;
 import org.model.moves.Move;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
+import org.observer.NextStep;
 import org.saveload.Persistence;
 
 import java.util.ArrayList;
@@ -47,17 +49,23 @@ public class MatchController
 		observers.add(observer);
 	}
 
-	public void notifyObservers()
+	public void notifyObservers(NextStep nextStep)
 	{
 		for(MatchObserver observer : observers)
 		{
-			observer.update();
+			observer.update(nextStep);
 		}
 	}
 
 	public void start()
 	{
-		handleComputerPlayer();
+		if(currentPlayerIsHuman())
+		{
+			notifyObservers(NextStep.IDLE);
+		} else
+		{
+			handleComputerPlayer();
+		}
 	}
 
 	public void executeMove()
@@ -70,7 +78,7 @@ public class MatchController
 		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
 		int numberPlayersBefore = match.activePlayers().size();
 		match.executeMove(produced);
-
+		notifyObservers(NextStep.IDLE);
 		if(wasWinningMove(numberPlayersBefore))
 			{ matchCaretaker.saveState(match); }
 	}
@@ -115,15 +123,16 @@ public class MatchController
 	{
 		targets = new Coordinate[amount];
 		requiredFields = targets.length;
+		notifyObservers(NextStep.COORD);
 	}
 
 	public void setTarget(Coordinate target)
 	{
 		if(lockedCard == null)
-			{ return; }
+			{return; }
 
 		if (!possibleTargets.contains(target))
-			{ return; }
+			{return; }
 
 		for (int i = 0; i < targets.length && targets.length > 1; i++)
 		{
@@ -136,12 +145,14 @@ public class MatchController
 				return;
 			}
 		}
-
 		this.targets[targetIndex] = target;
 		if (targetIndex == targets.length - 1)
-			{ executeMove(); }
+		{executeMove();}
 		else
-			{ targetIndex++; }
+		{
+			targetIndex++;
+			notifyObservers(NextStep.COORD);
+		}
 
 	}
 
@@ -167,7 +178,8 @@ public class MatchController
 		return targets;
 	}
 
-	int targetIndex()
+
+	public int targetIndex()
 	{
 		return targetIndex;
 	}
@@ -192,7 +204,14 @@ public class MatchController
 		match.endTurn();
 		resetGUIParameters();
 		matchCaretaker.saveState(match);
-		handleComputerPlayer();
+		if(currentPlayerIsHuman())
+		{
+			notifyObservers(NextStep.IDLE);
+		}
+		else
+		{
+			handleComputerPlayer();
+		}
 	}
 
 	private void handleComputerPlayer()
@@ -201,11 +220,10 @@ public class MatchController
 		{
 			List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
 			for (CardMoveRelation relation : selectedComputerMoves) {
-				notifyObservers();
 				currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
 				int numberPlayersBefore = match.activePlayers().size();
 				match.executeMove(relation.move());
-
+				notifyObservers(NextStep.IDLE);
 				if(wasWinningMove(numberPlayersBefore))
 				{ matchCaretaker.saveState(match); }
 				try
@@ -241,6 +259,7 @@ public class MatchController
 	{
 		matchCaretaker.restoreState(match);
 		resetGUIParameters();
+		notifyObservers(NextStep.IDLE);
 	}
 
 	public boolean saveMatch(Persistence repo, String matchIdentification)
@@ -310,6 +329,11 @@ public class MatchController
 	public String getTranscript()
 	{
 		return match.getTranscript();
+	}
+
+	public boolean currentPlayerIsHuman()
+	{
+		return currentPlayer() instanceof HumanPlayer;
 	}
 
 }
