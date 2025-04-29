@@ -54,7 +54,6 @@ public class ConsoleUI implements MatchObserver {
                 case CARD -> ui.takeNextCard();
                 case COORD -> ui.takeNextCoord();
             }
-            ui.running = !ui.controller.isGameOver();
         }
         System.out.println("Game ended");
     }
