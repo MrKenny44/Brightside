@@ -54,6 +54,7 @@ public class ConsoleUI implements MatchObserver {
                 case CARD -> ui.takeNextCard();
                 case COORD -> ui.takeNextCoord();
             }
+            ui.running = !ui.controller.isGameOver();
         }
         System.out.println("Game ended");
     }
@@ -131,6 +132,11 @@ public class ConsoleUI implements MatchObserver {
                 if(cardIsInBound(index)) {
                     Card c = controller.currentHand().get(index);
                     controller.chooseCard(c);
+                    if(controller.possibleTargets().isEmpty() && controller.requiredFields() > 0)
+                    {
+                        System.err.println("Karte kann nicht gespielt werden.");
+                        printPlayerHand();
+                    }
                 }
                 else
                 {
@@ -196,6 +202,7 @@ public class ConsoleUI implements MatchObserver {
 
     private void printPlayerHand()
     {
+        System.out.println(currentPlayerAsString());
         System.out.println("Karte per Ziffer auswählen!");
         System.out.println(currentHandAsString());
         System.out.println("'back' - Zurück");
