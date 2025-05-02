@@ -13,6 +13,7 @@ import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
 import org.observer.NextStep;
+import org.observer.ObserverSubject;
 import org.saveload.Persistence;
 
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ import java.util.List;
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne Informationen an die grafische Oberfläche.</p>
  *
  */
-public class MatchController
+public class MatchController implements ObserverSubject
 {
 
 	private final Match match;
@@ -43,12 +44,19 @@ public class MatchController
 		this.match = match;
 		this.matchCaretaker = new Caretaker(match);
 	}
-
-	public void addObserver(MatchObserver observer)
+	@Override
+	public void registerObserver(MatchObserver observer)
 	{
 		observers.add(observer);
 	}
 
+	@Override
+	public void removeObserver(MatchObserver observer)
+	{
+		observers.remove(observer);
+	}
+
+	@Override
 	public void notifyObservers(NextStep nextStep)
 	{
 		for(MatchObserver observer : observers)

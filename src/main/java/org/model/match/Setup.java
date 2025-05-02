@@ -25,9 +25,10 @@ import org.model.player.Player;
  */
 public class Setup
 {
-
+	//TODO: neue Spielfeldgrößen (5,6,7) x (12,16,20)
+	//TODO: Man soll innerhalb 2 ganze Züge mit den normalen Spielkarten NICHT gewinnen können.
 	public static final int minimumBoardLane = 5;
-	public static final int minimumBoardProgress = 8;
+	public static final int minimumBoardProgress = 12;
 
 	Player currentPlayer;
 	Board board = getDefaultBoard();

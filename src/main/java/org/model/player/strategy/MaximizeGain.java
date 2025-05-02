@@ -29,6 +29,10 @@ public class MaximizeGain implements BotStrategy {
     @Override
     public List<CardMoveRelation> findOptimalMoveSequence(Match match)
     {
+        /*if(match.numberRounds() < 3)
+        {
+            return  new ArrayList<>();
+        }*/
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
         this.moveTree = new MoveTree(matchSimulation, this);
