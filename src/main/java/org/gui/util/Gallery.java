@@ -9,10 +9,11 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.*;
+import java.util.List;
 
 public class Gallery
 {
-	private static Gallery INSTANCE;
+	private static Gallery instance;
 
 	private static final int DEFAULT_MENU_FONT_SIZE = 50;
 	private static final int DEFAULT_SCOREBOARD_FONT_SIZE = 25;
@@ -27,21 +28,21 @@ public class Gallery
 	public static final int MARKER_COUNT = 3;
 	public static final int MINE_COUNT = 1;
 
-	private static final String wavesPfad = "/waves/waves.png";
-	private static final String rockPfad = "/rocks/Felsen_oben.png";
-	private static final String shipPfad = "/ships/Schiffe.png";
-	private static final String cardPfad = "/cards/cards_ger.png";
-	private static final String markerPfad = "/marker/Fieldmarker_64x32.png";
-	private static final String minePfad = "/mine/Mine.png";
-	private static final String shipHighlightPfad = "/ships/Schiff_ausgewaehlt.png";
+	private static final String WAVES_PFAD = "/waves/waves.png";
+	private static final String ROCK_PFAD = "/rocks/Felsen_oben.png";
+	private static final String SHIP_PFAD = "/ships/Schiffe.png";
+	private static final String CARD_PFAD = "/cards/cards_ger.png";
+	private static final String MARKER_PFAD = "/marker/Fieldmarker_64x32.png";
+	private static final String MINE_PFAD = "/mine/Mine.png";
+	private static final String SHIP_HIGHLIGHT_PFAD = "/ships/Schiff_ausgewaehlt.png";
 
-	public ArrayList<BufferedImage> backgrounds = new ArrayList<>();
-	public ArrayList<BufferedImage> waveAtlas;
-	public ArrayList<BufferedImage> rockAtlas;
-	public ArrayList<BufferedImage> shipAtlas;
-	public ArrayList<BufferedImage> markerAtlas;
-	public ArrayList<BufferedImage> mineAtlas;
-	public ArrayList<BufferedImage> icons;
+	public List<BufferedImage> backgrounds = new ArrayList<>();
+	public List<BufferedImage> waveAtlas;
+	public List<BufferedImage> rockAtlas;
+	public List<BufferedImage> shipAtlas;
+	public List<BufferedImage> markerAtlas;
+	public List<BufferedImage> mineAtlas;
+	public List<BufferedImage> icons;
 	public Map<String, BufferedImage> cards;
 	public BufferedImage shipHighlight;
 
@@ -107,12 +108,12 @@ public class Gallery
 
 	private Gallery()
 	{
-		waveAtlas = loadFiles(wavesPfad, WAVES_COUNT);
-		rockAtlas = loadFiles(rockPfad, ROCK_COUNT);
-		shipAtlas = loadFiles(shipPfad, SHIP_COUNT);
-		markerAtlas = loadFiles(markerPfad, MARKER_COUNT);
-		mineAtlas = loadFiles(minePfad, MINE_COUNT);
-		shipHighlight = loadFile(shipHighlightPfad);
+		waveAtlas = loadFiles(WAVES_PFAD, WAVES_COUNT);
+		rockAtlas = loadFiles(ROCK_PFAD, ROCK_COUNT);
+		shipAtlas = loadFiles(SHIP_PFAD, SHIP_COUNT);
+		markerAtlas = loadFiles(MARKER_PFAD, MARKER_COUNT);
+		mineAtlas = loadFiles(MINE_PFAD, MINE_COUNT);
+		shipHighlight = loadFile(SHIP_HIGHLIGHT_PFAD);
 		cards = loadCards();
 		loadBackgrounds();
 		fillFontMap();
@@ -121,10 +122,10 @@ public class Gallery
 
 	public static Gallery galleryInstance()
 	{
-		if(INSTANCE == null)
-			{ INSTANCE = new Gallery(); }
+		if(instance == null)
+			{ instance = new Gallery(); }
 
-		return INSTANCE;
+		return instance;
 	}
 
 
@@ -148,7 +149,7 @@ public class Gallery
 
 	private Map<String, BufferedImage> loadCards()
 	{
-		TileSheet cardSheet = TileSheet.getCards(cardPfad);
+		TileSheet cardSheet = TileSheet.getCards(CARD_PFAD);
 		Map<String, BufferedImage> cards = new HashMap<>();
 		cards.put(String.valueOf(BroadsideLeft.class), cardSheet.getCard(0, 0));
 		cards.put(String.valueOf(BroadsideRight.class), cardSheet.getCard(1, 0));

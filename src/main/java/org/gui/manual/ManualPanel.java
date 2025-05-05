@@ -34,7 +34,6 @@ public class ManualPanel extends JPanel
 		JPanel titlePanel = new JPanel();
 		titlePanel.setLayout(new BorderLayout());
 		JLabel titleLabel = new JLabel(title);
-		//titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		titleLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
 		titlePanel.setBorder(BorderFactory.createMatteBorder(0,0, TITLE_BORDER,0, Color.DARK_GRAY));
 		titlePanel.add(titleLabel, BorderLayout.NORTH);
