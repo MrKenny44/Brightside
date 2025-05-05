@@ -26,7 +26,7 @@ public class MoveTreeTest {
         matchSim = new MatchSimulation();
         botStrategy = new MaximizeGain();
     }
-
+/*
     @Test
     void print_tree()
     {
@@ -41,7 +41,7 @@ public class MoveTreeTest {
         moveTree.printTree(moveTree.getRoot(), "");
         assertTrue(true);
     }
-
+*/
     @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively() {
         Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());

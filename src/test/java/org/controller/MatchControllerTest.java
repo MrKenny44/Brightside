@@ -9,7 +9,11 @@ import org.model.cards.*;
 import org.model.entities.Mine;
 import org.model.entities.Ship;
 import org.model.match.Setup;
+import org.model.player.ClosedBot;
+import org.model.player.ComputerPlayer;
+import org.model.player.strategy.MaximizeGain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -241,6 +245,23 @@ class MatchControllerTest {
 		assertEquals(0 , matchController.possibleTargets().size());
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
+	}
+
+	@Test
+	void if_computer_player_is_starting_player_controller_automatically_handles_its_moves_and_ends_turn_afterwards()
+	{
+		ComputerPlayer p = new ClosedBot(42, new MaximizeGain());
+		List<ComputerPlayer> players = new ArrayList<>();
+		players.add(p);
+		matchController = new Setup()
+				.withHumanPlayers(3)
+				.withComputerPlayers(players)
+				.withStartingPlayer(p)
+				.build();
+		int currentplayer = matchController.getMatch().currentPlayer();
+		matchController.start();
+		int currentplayer2 = matchController.getMatch().currentPlayer();
+		assertNotEquals(currentplayer, currentplayer2);
 	}
 
 }

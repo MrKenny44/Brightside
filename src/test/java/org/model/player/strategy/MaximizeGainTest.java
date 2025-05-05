@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
+import org.model.match.Setup;
 import org.model.moves.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -481,14 +482,9 @@ public class MaximizeGainTest {
     void winning_move_returns_winningScore()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne(),
-                new ForwardOne(), new ForwardOne(), new ForwardOne(), new ForwardOne(),  new ForwardTwo())
+                new ForwardTwo())
                 .draw(4)
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move move = new ForwardMove(2);

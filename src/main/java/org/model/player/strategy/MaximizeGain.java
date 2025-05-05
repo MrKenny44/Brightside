@@ -12,8 +12,6 @@ import java.util.List;
 
 public class MaximizeGain implements BotStrategy {
 
-    private transient MoveTree moveTree;
-
     // negative influences on score
     public final int cardPlayedFactor = 1;
     private final int createdObstacleFactor = 5;
@@ -35,7 +33,7 @@ public class MaximizeGain implements BotStrategy {
         }*/
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
-        this.moveTree = new MoveTree(matchSimulation, this);
+        MoveTree moveTree = new MoveTree(matchSimulation, this);
         return moveTree.findSmartestMoves();
     }
 
@@ -97,7 +95,6 @@ public class MaximizeGain implements BotStrategy {
     {
         Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
-        //System.out.println(currentPosition.progress() +"-"+ previousPosition.progress());
         return currentPosition.progress() - previousPosition.progress();
 
     }

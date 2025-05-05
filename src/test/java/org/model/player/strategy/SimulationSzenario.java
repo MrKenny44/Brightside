@@ -58,7 +58,7 @@ public class SimulationSzenario {
 
     public SimulationSzenario forwardCurrentPlayer()
     {
-        matchSimulation.executeMove(new ForwardOne(), new ForwardMove(1));
+        matchSimulation.executeMove(new ForwardOne(), new ForwardMove(howMany));
         return this;
     }
 
@@ -81,7 +81,7 @@ public class SimulationSzenario {
     private Match createMatch(int playerCount, Card... cards)
     {
         return new Setup()
-                .withBoard(5,8)
+                .withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress)
                 .withHumanPlayers(playerCount)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())

@@ -118,12 +118,6 @@ public class Setup
 			Player p = new HumanPlayer(i);
 			players.add(p);
 		}
-
-		if(players.size() > board.maxLane())
-		{
-			withBoard(players.size(), board.maxProgress());
-		}
-
 		this.currentPlayer = players.getFirst();
 		return this;
 	}
@@ -179,10 +173,15 @@ public class Setup
 		{
 			p.setLoadout(new Loadout(cardSelection));
 		}
+		if(players.size() > board.maxLane())
+		{
+			withBoard(players.size(), board.maxProgress());
+		}
 
 		int[] ids = getPlayerIds();
 		board = new Board(board.maxLane(), board.maxProgress(), rockSpawner);
 		board = board.prepared(ids);
+		// randomize ship order if activated
 		if(shuffledTurnOrder) { reorderPlayers(); }
 		Match match = new Match(cardSelection, players, board, currentPlayer);
 		return new MatchController(match);
@@ -212,16 +211,6 @@ public class Setup
 		cards.add(new LayMines());
 		cards.add(new Maneuver());
 		return cards;
-	}
-
-	private List<Player> getDefaultPlayers()
-	{
-		List<Player> players = new ArrayList<>();
-		players.add(new HumanPlayer(1, new Loadout(getDefaultDeck())));
-		players.add(new HumanPlayer(2, new Loadout(getDefaultDeck())));
-		players.add(new HumanPlayer(3, new Loadout(getDefaultDeck())));
-		players.add(new HumanPlayer(4, new Loadout(getDefaultDeck())));
-		return players;
 	}
 
 	private void reorderPlayers()

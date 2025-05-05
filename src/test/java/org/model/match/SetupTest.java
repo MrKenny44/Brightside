@@ -4,8 +4,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.model.cards.*;
+import org.model.player.ClosedBot;
+import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
+import org.model.player.strategy.MaximizeGain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,9 +37,9 @@ public class SetupTest
 	@Test
 	public void withBoard_should_return_correct_board_size()
 	{
-		setup.withBoard(5,8);
-		assertEquals(8, setup.board.maxProgress());
-		assertEquals(5, setup.board.maxLane());
+		setup.withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress);
+		assertEquals(Setup.minimumBoardProgress, setup.board.maxProgress());
+		assertEquals(Setup.minimumBoardLane, setup.board.maxLane());
 	}
 
 	@Test
@@ -91,7 +94,7 @@ public class SetupTest
 	public void board_with_maxLane_smaller_than_minimum_should_set_minimum()
 	{
 		int maxLane = 1;
-		int maxProgress = 10;
+		int maxProgress = 20;
 		Match match = setup.withBoard(maxLane,maxProgress).build().getMatch();
 		assertEquals(Setup.minimumBoardLane, match.board().maxLane());
 		assertEquals(maxProgress, match.board().maxProgress());
@@ -143,9 +146,33 @@ public class SetupTest
 	@Test
 	public void multiple_calls_of_with_board_should_set_last_call()
 	{
-		Match match = setup.withBoard(7,20).withBoard(5,8).build().getMatch();
-		assertEquals(5, match.board().maxLane());
-		assertEquals(8, match.board().maxProgress());
+		Match match = setup.withBoard(7,20).withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress).build().getMatch();
+		assertEquals(Setup.minimumBoardLane, match.board().maxLane());
+		assertEquals(Setup.minimumBoardProgress, match.board().maxProgress());
 	}
 
+	@Test
+	void adding_computer_players_adds_them_to_players_list()
+	{
+		List<ComputerPlayer> computerPlayers = new ArrayList<>();
+		computerPlayers.add(new ClosedBot(1000, new MaximizeGain()));
+		computerPlayers.add(new ClosedBot(1001, new MaximizeGain()));
+
+		Match match = setup.withHumanPlayers(2).withComputerPlayers(computerPlayers).build().getMatch();
+		assertEquals(4, match.players().size());
+	}
+
+	@Test
+	void after_shuffling_of_players_list_starting_player_is_first_in_list()
+	{
+		Match match = setup.withHumanPlayers(5).build().getMatch();
+		assertEquals(match.currentPlayer(), match.players().getFirst().getPlayerID());
+	}
+
+	@Test
+	void adding_too_many_players_changes_the_board_maxLane()
+	{
+		Match match = setup.withBoard(Setup.minimumBoardLane, Setup.minimumBoardProgress).withHumanPlayers(20).build().getMatch();
+		assertEquals(match.players().size(), match.board().maxLane());
+	}
 }
