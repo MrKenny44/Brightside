@@ -1,5 +1,6 @@
 package org.model.player.strategy;
 
+import org.gui.match.SouthPanel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
@@ -22,18 +23,6 @@ public class MaximizeGainTest {
         this.maximizeGain = new MaximizeGain();
         this.matchSimulation = new MatchSimulation();
         this.cardPlayedFactor = -maximizeGain.cardPlayedFactor;
-    }
-
-
-    @Test
-    void optimal_moves()
-    {
-        MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardTwo(), new Steer())
-                .withRockCloseBy(0,1)
-                .build();
-        this.matchSimulation.createSimulation(previousSim.getSimulation());
-        maximizeGain.findOptimalMoveSequence(matchSimulation.getSimulation());
-        assertTrue(true);
     }
 
     @Test
@@ -64,7 +53,7 @@ public class MaximizeGainTest {
     {
         // Player is two progress behind Mine
         MatchSimulation previousSim1 = new SimulationSzenario(2, new ForwardTwo(), new ForwardOne())
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(1)
                 .withMineCloseBy(0,2)
                 .build();
         this.matchSimulation.createSimulation(previousSim1.getSimulation());
@@ -74,8 +63,7 @@ public class MaximizeGainTest {
 
         // Player is one progress behind mine
         MatchSimulation previousSim2 = new SimulationSzenario(2, new ForwardTwo(), new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(2)
                 .withMineCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim2.getSimulation());
@@ -152,8 +140,7 @@ public class MaximizeGainTest {
     void broadside_that_decreases_progress_is_evaluated_negative()
     {
         MatchSimulation previousSim1 = new SimulationSzenario(2, new BroadsideRight(),new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(2)
                 .withRockCloseBy(-1,0)
                 .build();
         this.matchSimulation.createSimulation(previousSim1.getSimulation());
@@ -162,8 +149,7 @@ public class MaximizeGainTest {
 
 
         MatchSimulation previousSim2 = new SimulationSzenario(2, new BroadsideRight(),new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(2)
                 .build();
         this.matchSimulation.createSimulation(previousSim2.getSimulation());
         matchSimulation.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
@@ -296,8 +282,7 @@ public class MaximizeGainTest {
     void maneuver_that_decreases_progress_of_player_is_evaluated_as_negative()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(2)
                 .withShipCloseBy(0,-1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -314,7 +299,7 @@ public class MaximizeGainTest {
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne())
                 .withShipCloseBy(1,1)
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(1)
                 .withRockCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -330,7 +315,7 @@ public class MaximizeGainTest {
     void maneuver_that_does_not_change_progress_and_does_not_avoid_obstacle_is_evaluated_negative()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne())
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(1)
                 .withShipCloseBy(1,0)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -346,7 +331,7 @@ public class MaximizeGainTest {
     void ram_that_progresses_player_is_evaluated_as_positive()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(1)
                 .withShipCloseBy(0,-1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -362,7 +347,7 @@ public class MaximizeGainTest {
     void ram_that_decreases_progress_of_player_is_evaluated_as_negative()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(1)
                 .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -378,7 +363,7 @@ public class MaximizeGainTest {
     void ram_that_does_not_change_progress_but_avoids_obstacle_is_evaluated_slightly_positive()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(1)
                 .withShipCloseBy(-1,0)
                 .withRockCloseBy(0,1)
                 .build();
@@ -396,7 +381,7 @@ public class MaximizeGainTest {
     void ram_that_does_not_change_progress_and_does_not_avoid_obstacle_is_evaluated_negative()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(1)
                 .withShipCloseBy(1,0)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -425,8 +410,7 @@ public class MaximizeGainTest {
     void steer_that_decreases_progress_by_one_is_evaluated_as_negative()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Steer(),new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(2)
                 .withRockCloseBy(-1,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -442,8 +426,7 @@ public class MaximizeGainTest {
     void steer_that_does_not_change_progress_decreases_evaluation_score_by_more_than_just_card_played_factor()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Steer(),new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer()
-                .forwardCurrentPlayer()
+                .forwardCurrentPlayer(2)
                 .withRockCloseBy(-1,1)
                 .withShipCloseBy(-1,-1)
                 .build();

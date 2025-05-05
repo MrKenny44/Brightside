@@ -131,11 +131,6 @@ public class Setup
 	{
 		this.players.addAll(players);
 		this.currentPlayer = players.getFirst();
-
-		if(players.size() > board.maxLane())
-		{
-			withBoard(players.size(), board.maxProgress());
-		}
 		return this;
 	}
 
@@ -147,12 +142,6 @@ public class Setup
 	public Setup withComputerPlayers(List<ComputerPlayer> computerPlayers)
 	{
 		players.addAll(computerPlayers);
-
-		if(players.size() > board.maxLane())
-		{
-			withBoard(players.size(), board.maxProgress());
-		}
-
 		return this;
 	}
 
@@ -162,7 +151,8 @@ public class Setup
 	 */
 	public MatchController build()
 	{
-		if(players.isEmpty() || players.size() > board.maxLane() || players.size() <= 1)
+
+		if(players.size() <= 1)
 		{
 			int playerCount = board.maxLane(); // Illegal Argument = Default Value
 			withHumanPlayers(playerCount);

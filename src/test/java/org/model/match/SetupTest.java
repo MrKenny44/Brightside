@@ -22,7 +22,7 @@ public class SetupTest
 	List<Card> cards;
 
 	@BeforeEach
-	public void setUp()
+	void setUp()
 	{
 		setup = new Setup();
 		cards = new ArrayList<>();
@@ -35,7 +35,7 @@ public class SetupTest
 
 
 	@Test
-	public void withBoard_should_return_correct_board_size()
+	void withBoard_should_return_correct_board_size()
 	{
 		setup.withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress);
 		assertEquals(Setup.minimumBoardProgress, setup.board.maxProgress());
@@ -43,21 +43,21 @@ public class SetupTest
 	}
 
 	@Test
-	public void withCurrentPlayer_should_return_correct_player()
+	void withCurrentPlayer_should_return_correct_player()
 	{
 		setup.withHumanPlayers(2).withStartingPlayer(setup.players.get(1));
 		assertEquals(setup.currentPlayer, setup.players.get(1));
 	}
 
 	@Test
-	public void withHumanPlayers_should_return_correct_player_amount()
+	void withHumanPlayers_should_return_correct_player_amount()
 	{
 		setup.withHumanPlayers(3).build();
 		assertEquals(3, setup.players.size());
 	}
 
 	@Test
-	public void withCards_should_return_correct_card_set()
+	void withCards_should_return_correct_card_set()
 	{
 		setup.withHumanPlayers(2).withCards(cards).build();
 		assertEquals(5, setup.players.getFirst().loadout().getDiscardPile().size()
@@ -66,14 +66,14 @@ public class SetupTest
 	}
 
 	@Test
-	public void given_negative_player_count_should_create_default_player_list()
+	void given_negative_player_count_should_create_default_player_list()
 	{
 		setup.withHumanPlayers(-1).build();
 		assertEquals(setup.board.maxLane(), setup.players.size());
 	}
 
 	@Test
-	public void not_explicitly_calling_loadout_build()
+	void not_explicitly_calling_loadout_build()
 	{
 		setup.build();
 		int loadoutSize = setup.currentPlayer.loadout().getDiscardPile().size()
@@ -84,14 +84,14 @@ public class SetupTest
 	}
 
 	@Test
-	public void building_with_transcription_should_initialize_transcription()
+	void building_with_transcription_should_initialize_transcription()
 	{
 		Match match = setup.build().getMatch();
 		assertNotNull(match.getTranscript());
 	}
 
 	@Test
-	public void board_with_maxLane_smaller_than_minimum_should_set_minimum()
+	void board_with_maxLane_smaller_than_minimum_should_set_minimum()
 	{
 		int maxLane = 1;
 		int maxProgress = 20;
@@ -101,7 +101,7 @@ public class SetupTest
 	}
 
 	@Test
-	public void board_with_maxProgress_smaller_than_minimum_should_set_minimum()
+	void board_with_maxProgress_smaller_than_minimum_should_set_minimum()
 	{
 		int maxLane = 10;
 		int maxProgress = 1;
@@ -111,14 +111,14 @@ public class SetupTest
 	}
 
 	@Test
-	public void multiple_calls_of_with_players_should_increase_players_list()
+	void multiple_calls_of_with_players_should_increase_players_list()
 	{
 		Match match = setup.withHumanPlayers(3).withHumanPlayers(4).build().getMatch();
 		assertEquals(7, match.players().size());
 	}
 
 	@Test
-	public void multiple_calls_of_with_cards_should_set_last_call()
+	void multiple_calls_of_with_cards_should_set_last_call()
 	{
 		List<Card> cards1= List.of(new BroadsideLeft(), new Ram(), new ForwardOne(), new Maneuver(), new Hook());
 		List<Card> cards2= List.of(new Steer(), new ForwardOne());
@@ -127,7 +127,7 @@ public class SetupTest
 	}
 
 	@Test
-	public void multiple_calls_of_with_starting_player_should_set_last_call()
+	void multiple_calls_of_with_starting_player_should_set_last_call()
 	{
 		List<HumanPlayer> players = new ArrayList<>();
 		HumanPlayer p = new HumanPlayer(42, new Loadout(List.of()));
@@ -144,7 +144,7 @@ public class SetupTest
 	}
 
 	@Test
-	public void multiple_calls_of_with_board_should_set_last_call()
+	void multiple_calls_of_with_board_should_set_last_call()
 	{
 		Match match = setup.withBoard(7,20).withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress).build().getMatch();
 		assertEquals(Setup.minimumBoardLane, match.board().maxLane());

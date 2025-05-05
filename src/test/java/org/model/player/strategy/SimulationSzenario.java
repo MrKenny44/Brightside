@@ -56,7 +56,7 @@ public class SimulationSzenario {
         return this;
     }
 
-    public SimulationSzenario forwardCurrentPlayer()
+    public SimulationSzenario forwardCurrentPlayer(int howMany)
     {
         matchSimulation.executeMove(new ForwardOne(), new ForwardMove(howMany));
         return this;
