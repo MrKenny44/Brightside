@@ -21,9 +21,9 @@ public class Manual extends JDialog
 			.setPrettyPrinting()
 			.create();
 
-	private static final String manuelFile  = "/Manual.json";
+	private static final String MANUEL_FILE = "/Manual.json";
 	private static final Gallery gallery = Gallery.galleryInstance();
-	private static final int border = gallery.scaleWidth(5);
+	private static final int BORDER = gallery.scaleWidth(5);
 	private static final int MANUAL_WIDTH = 1700;
 	private static final int MANUAL_HEIGHT = 700;
 	private static final int TASKBAR_SIZE = 20;
@@ -31,7 +31,7 @@ public class Manual extends JDialog
 
 	public Manual(WindowManager windowManager)
 	{
-		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		addWindowListener(new WindowAdapter()
 		{
 			@Override
@@ -56,7 +56,7 @@ public class Manual extends JDialog
 	{
 		JPanel scrollPanel = new JPanel();
 		scrollPanel.setLayout(new BoxLayout(scrollPanel, BoxLayout.Y_AXIS));
-		scrollPanel.setBorder(BorderFactory.createEmptyBorder(border,border,border,border));
+		scrollPanel.setBorder(BorderFactory.createEmptyBorder(BORDER, BORDER, BORDER, BORDER));
 		List<ManualElement> manualElements = getManuel();
 
 		for(ManualElement me: manualElements)
@@ -82,8 +82,8 @@ public class Manual extends JDialog
 
 		try
 		(
-			InputStream inputStream = getClass().getResourceAsStream(manuelFile);
-			JsonReader reader
+						InputStream inputStream = getClass().getResourceAsStream(MANUEL_FILE);
+						JsonReader reader
 					= new JsonReader(
 							new InputStreamReader(
 									Objects.requireNonNull(inputStream),
@@ -99,7 +99,6 @@ public class Manual extends JDialog
 		}
 		catch (IOException ioException)
 			{ System.err.println(ioException.getMessage()); }
-
 		return manualElements;
 	}
 }
