@@ -1,5 +1,5 @@
 package org.observer;
 
-public enum NextStep {
+public enum UIState {
     IDLE, CARD, COORD
 }

@@ -12,7 +12,7 @@ import org.model.moves.MoveFactory;
 import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
-import org.observer.NextStep;
+import org.observer.UIState;
 import org.observer.ObserverSubject;
 import org.saveload.Persistence;
 
@@ -57,19 +57,19 @@ public class MatchController implements ObserverSubject
 	}
 
 	@Override
-	public void notifyObservers(NextStep nextStep)
+	public void notifyObservers(UIState UIState)
 	{
 		for(MatchObserver observer : observers)
 		{
-			observer.update(nextStep);
+			observer.update(UIState);
 		}
 	}
 
-	public void start()
+	public void checkAndHandleNextPlayer()
 	{
 		if(currentPlayerIsHuman())
 		{
-			notifyObservers(NextStep.IDLE);
+			notifyObservers(UIState.IDLE);
 		} else
 		{
 			handleComputerPlayer();
@@ -86,7 +86,7 @@ public class MatchController implements ObserverSubject
 		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
 		int numberPlayersBefore = match.activePlayers().size();
 		match.executeMove(produced);
-		notifyObservers(NextStep.IDLE);
+		notifyObservers(UIState.IDLE);
 		if(wasWinningMove(numberPlayersBefore))
 			{ matchCaretaker.saveState(match); }
 	}
@@ -131,7 +131,7 @@ public class MatchController implements ObserverSubject
 	{
 		targets = new Coordinate[amount];
 		requiredFields = targets.length;
-		notifyObservers(NextStep.COORD);
+		notifyObservers(UIState.COORD);
 	}
 
 	public void setTarget(Coordinate target)
@@ -159,7 +159,7 @@ public class MatchController implements ObserverSubject
 		else
 		{
 			targetIndex++;
-			notifyObservers(NextStep.COORD);
+			notifyObservers(UIState.COORD);
 		}
 
 	}
@@ -212,14 +212,7 @@ public class MatchController implements ObserverSubject
 		match.endTurn();
 		resetGUIParameters();
 		matchCaretaker.saveState(match);
-		if(currentPlayerIsHuman())
-		{
-			notifyObservers(NextStep.IDLE);
-		}
-		else
-		{
-			handleComputerPlayer();
-		}
+		checkAndHandleNextPlayer();
 	}
 
 	private void handleComputerPlayer()
@@ -231,7 +224,7 @@ public class MatchController implements ObserverSubject
 				currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
 				int numberPlayersBefore = match.activePlayers().size();
 				match.executeMove(relation.move());
-				notifyObservers(NextStep.IDLE);
+				notifyObservers(UIState.IDLE);
 				if(wasWinningMove(numberPlayersBefore))
 				{ matchCaretaker.saveState(match); }
 				try
@@ -267,7 +260,7 @@ public class MatchController implements ObserverSubject
 	{
 		matchCaretaker.restoreState(match);
 		resetGUIParameters();
-		notifyObservers(NextStep.IDLE);
+		notifyObservers(UIState.IDLE);
 	}
 
 	public boolean saveMatch(Persistence repo, String matchIdentification)

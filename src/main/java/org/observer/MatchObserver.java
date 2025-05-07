@@ -2,6 +2,6 @@ package org.observer;
 
 public interface MatchObserver {
 
-    void update(NextStep nextStep);
+    void update(UIState UIState);
 
 }

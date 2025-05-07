@@ -57,7 +57,7 @@ public class Printer {
     static final String END_TURN = "2 - Zug beenden";
     static final String RESET_TURN = "3 - Zug zurücksetzen";
     static final String END_GAME = "4 - Spiel beenden";
-    static final String BACK = "back - zurück";
+    static final String BACK = "'back' - zurück";
     static final String END = "SPIEL VORBEI";
 
     static final String LEFT_SPACING = "\t  ";
@@ -107,7 +107,7 @@ public class Printer {
     static void printPossibleTargets(int amount, Set<String> possibles)
     {
         System.out.println("Es werden noch " + amount + " Koordinate(n) benötigt");
-        System.out.println("Gib eine Koordinate nach dem folgendem Schema ein: G7 ");
+        System.out.println("Gib " + textbf("eine") + " Koordinate nach dem folgendem Schema ein: G7 ");
         System.out.println("Folgende Koordinaten können für die gewählte Karte ausgewählt werden:");
         System.out.println(possibles);
     }
@@ -137,7 +137,7 @@ public class Printer {
 
     static void printLastMove(String transcript)
     {
-        System.out.println("Zuletzt gespielter Spielzug: " + latestTranscriptInput(transcript));
+        System.out.println(textbf("Zuletzt gespielter Spielzug: ") + latestTranscriptInput(transcript));
     }
 
     private static String playerAsString(int playerID)
@@ -175,7 +175,7 @@ public class Printer {
     private static String boardAsString(List<Integer> activePlayers, HashMap<Coordinate, Entity> boardLayout, int maxLane, int maxProgress)
     {
         int spacing = calculateBoardSpacing(activePlayers);
-        String withSpacing = " ".repeat(spacing);
+        String whiteSpace = " ".repeat(spacing);
         StringBuilder board = new StringBuilder();
         // ABC...
         board.append(LEFT_SPACING).append(horizontalAnnotation(maxLane, spacing));
@@ -194,30 +194,29 @@ public class Printer {
                 if(boardLayout.containsKey(c))
                 {
                     Entity e = boardLayout.get(c);
-                    switch(e)
-                    {
-                        case Ship _:
-                            int id = ((Ship) e).playerID();
-                            board.append(formatIDWithSpacing(id, spacing));
-                            break;
-                        case Rock _:
-                            board.append(withSpacing).append("R").append(withSpacing);
-                            break;
-                        case Mine _:
-                            board.append(withSpacing).append("M").append(withSpacing);
-                            break;
-                        default:
-                            throw new IllegalStateException("Unexpected value: " + e);
-                    }
+                    board.append(entityAsString(e, spacing, whiteSpace));
                 }
                 else
                 {
-                    board.append(withSpacing).append("-").append(withSpacing);
+                    board.append(whiteSpace).append("-").append(whiteSpace);
                 }
             }
             board.append("\n");
         }
         return board.toString();
+    }
+
+    private static String entityAsString(Entity e, int spacing, String whiteSpace)
+    {
+        return switch (e) {
+            case Ship _ -> {
+                int id = ((Ship) e).playerID();
+                yield formatIDWithSpacing(id, spacing);
+            }
+            case Rock _ -> whiteSpace + "R" + whiteSpace;
+            case Mine _ -> whiteSpace + "M" + whiteSpace;
+            default -> throw new IllegalStateException("Unexpected value: " + e);
+        };
     }
 
     private static int calculateBoardSpacing(List<Integer> activePlayers)

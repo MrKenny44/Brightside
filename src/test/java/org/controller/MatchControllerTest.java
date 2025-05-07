@@ -259,7 +259,7 @@ class MatchControllerTest {
 				.withStartingPlayer(p)
 				.build();
 		int currentplayer = matchController.getMatch().currentPlayer();
-		matchController.start();
+		matchController.checkAndHandleNextPlayer();
 		int currentplayer2 = matchController.getMatch().currentPlayer();
 		assertNotEquals(currentplayer, currentplayer2);
 	}

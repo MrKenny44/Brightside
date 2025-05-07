@@ -4,6 +4,6 @@ public interface ObserverSubject {
 
     void registerObserver(MatchObserver observer);
     void removeObserver(MatchObserver observer);
-    void notifyObservers(NextStep nextStep);
+    void notifyObservers(UIState UIState);
 
 }
