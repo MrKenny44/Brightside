@@ -13,7 +13,7 @@ import java.util.List;
 
 public class Gallery
 {
-	private static Gallery instance;
+	private static final Gallery instance = new Gallery();
 
 	private static final int DEFAULT_MENU_FONT_SIZE = 50;
 	private static final int DEFAULT_SCOREBOARD_FONT_SIZE = 25;
@@ -51,7 +51,7 @@ public class Gallery
 	GraphicsConfiguration gc = gd.getDefaultConfiguration();
 	AffineTransform transform = gc.getDefaultTransform();
 
-	private final Map<GameFonts, Font> fontMap = new HashMap<>();
+	private final EnumMap<GameFonts, Font> fontMap = new EnumMap<>(GameFonts.class);
 
 	public static BufferedImage loadPicture(String file)
 	{
@@ -96,9 +96,6 @@ public class Gallery
 
 	public static Gallery galleryInstance()
 	{
-		if(instance == null)
-			{ instance = new Gallery(); }
-
 		return instance;
 	}
 
@@ -124,7 +121,7 @@ public class Gallery
 	private Map<String, BufferedImage> loadCards()
 	{
 		TileSheet cardSheet = TileSheet.getCards(CARD_PFAD);
-		Map<String, BufferedImage> cards = new HashMap<>();
+		cards = new HashMap<>();
 		cards.put(String.valueOf(BroadsideLeft.class), cardSheet.getCard(0, 0));
 		cards.put(String.valueOf(BroadsideRight.class), cardSheet.getCard(1, 0));
 		cards.put(String.valueOf(Ram.class), cardSheet.getCard(2, 0));
@@ -138,7 +135,8 @@ public class Gallery
 		return cards;
 	}
 
-	private BufferedImage loadFile(String path)
+	// Der Parameter ist momentan immer gleich jedoch ist für die Skalierbarkeit kein fester Wert hinterlegt
+	private BufferedImage loadFile(@SuppressWarnings("SameParameterValue") String path)
 	{
 		TileSheet ts = TileSheet.getTiles(path);
 		return ts.getTile(0,0);
@@ -147,9 +145,9 @@ public class Gallery
 
 	private void fillFontMap()
 	{
-		fontMap.put(GameFonts.MENU_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_MENU_FONT_SIZE)));
-		fontMap.put(GameFonts.SCOREBOARD_FONT,new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_FONT_SIZE)));
-		fontMap.put(GameFonts.SCOREBOARD_HEADER_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_HEADER_FONT_SIZE)));
+		fontMap.put(GameFonts.MENU_FONT, new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_MENU_FONT_SIZE)));
+		fontMap.put(GameFonts.SCOREBOARD_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_FONT_SIZE)));
+		fontMap.put(GameFonts.SCOREBOARD_HEADER_FONT, new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_HEADER_FONT_SIZE)));
 		fontMap.put(GameFonts.BUTTON_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
 		fontMap.put(GameFonts.MANUAL_FONT,new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
 		fontMap.put(GameFonts.GAME_OVER_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
