@@ -2,7 +2,7 @@ package org.gui.manual;
 
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
-import org.tiles.TileSheet;
+import org.gui.util.TileSheet;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;

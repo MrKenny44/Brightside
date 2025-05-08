@@ -1,4 +1,4 @@
-package org.tiles;
+package org.gui.util;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

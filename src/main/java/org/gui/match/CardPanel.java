@@ -2,7 +2,7 @@ package org.gui.match;
 
 import org.gui.util.Gallery;
 import org.model.cards.Card;
-import org.tiles.TileSheet;
+import org.gui.util.TileSheet;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;

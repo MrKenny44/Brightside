@@ -1,7 +1,7 @@
 package org.gui.util;
 
 import org.model.cards.*;
-import org.tiles.TileSheet;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
