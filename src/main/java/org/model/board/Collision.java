@@ -8,14 +8,5 @@ public enum Collision
 	ROCK_LANDS_ON_ANYTHING,
 	SHIP_LANDS_ON_MINE,
 	SHIP_LANDS_ON_ROCK,
-	SHIP_LANDS_ON_SHIP;
-
-	public boolean isIllegal()
-	{
-		return switch(this)
-		{
-			case ROCK_LANDS_ON_ANYTHING, SHIP_LANDS_ON_SHIP -> true;
-      default -> false;
-		};
-	}
+	SHIP_LANDS_ON_SHIP
 }

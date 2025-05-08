@@ -6,7 +6,7 @@ import org.model.moves.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TranscriptionTest
+class TranscriptionTest
 {
 	@Test void
 	transcribing_a_broadside_move_names_the_move_and_the_direction_of_firing()

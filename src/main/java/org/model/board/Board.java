@@ -60,11 +60,6 @@ public class Board implements MoveResolver
 		return maxProgress;
 	}
 
-	public RockSpawner rockSpawner()
-	{
-		return rockSpawner;
-	}
-
 	@Override
 	public HashMap<Coordinate, Entity> boardLayout()
 	{
@@ -75,23 +70,6 @@ public class Board implements MoveResolver
 	{
 		return boardLayout.isEmpty();
 	}
-
-	Board prepared()
-	{
-		int numberOfPlayers = maxLane - 2;
-		return this.prepared(numberOfPlayers);
-	}
-
-	Board prepared(int numberOfPlayers)
-	{
-		int[] shipIDs = new int[numberOfPlayers];
-
-		for(int i=0; i<numberOfPlayers; i++)
-			{ shipIDs[i] = i; }
-
-		return this.prepared(shipIDs);
-	}
-
 
 	public Board prepared(int[] players)
 	{
@@ -173,7 +151,7 @@ public class Board implements MoveResolver
 		{
 			var target = direction.appliedTo(origin);
 
-			if(!isValidPositionForShip(target))
+			if(isInvalidPositionForShip(target))
 				{ return result; }
 			else if(obstacleAt(target).isPresent())
 			{
@@ -203,7 +181,7 @@ public class Board implements MoveResolver
 
 		var failure = this;
 
-		if(!isValidPositionForShip(target))
+		if(isInvalidPositionForShip(target))
 			{ return failure; }
 		else
 		{
@@ -245,7 +223,7 @@ public class Board implements MoveResolver
 		return this;
 	}
 
-	public MoveResult canShoot(int id, Direction direction)
+	public MoveResult canShoot()
 	{
 		return MoveResult.VALID;
 	}
@@ -331,7 +309,7 @@ public class Board implements MoveResolver
 		var origin = findShip(id).e1();
 
 		var alignedDirection = Direction.streamAll()
-				.filter((dir) -> origin.plus(dir).plus(dir).equals(target))
+				.filter(dir -> origin.plus(dir).plus(dir).equals(target))
 				.findAny();
 
 		if(alignedDirection.isEmpty())
@@ -386,7 +364,7 @@ public class Board implements MoveResolver
 			var targetID = shipAt(target).get().playerID();
 			var rammingDirection
 					= Direction.streamAll()
-					.filter((dir) -> origin.plus(dir).equals(target))
+					.filter(dir -> origin.plus(dir).equals(target))
 					.findAny()
 					.get();
 
@@ -434,9 +412,9 @@ public class Board implements MoveResolver
 		return this;
 	}
 
-	private boolean isValidPositionForShip(Coordinate target)
+	private boolean isInvalidPositionForShip(Coordinate target)
 	{
-		return shipAt(target).isEmpty()&& positionIsInBounds(target);
+		return shipAt(target).isPresent() || !positionIsInBounds(target);
 	}
 
 	@Override
@@ -462,23 +440,21 @@ public class Board implements MoveResolver
 				{
 					throw new RuntimeException("Cannot put Rock on non-empty space. This case needs checking.");
 				}
-				case SHIP_LANDS_ON_SHIP ->
-				{
-					throw new RuntimeException("Cannot put ship on other ship. This case needs checking.");
-				}
-				case MINE_LANDS_ON_MINE ->
-				{
-					boardLayout.remove(position);
-				}
+				case SHIP_LANDS_ON_SHIP
+						-> throw new RuntimeException("Cannot put ship on other ship. This case needs checking.");
+
+				case MINE_LANDS_ON_MINE
+						-> boardLayout.remove(position);
+
 				case MINE_LANDS_ON_ROCK ->
 				{
 					boardLayout.remove(position);
 					spawnRock();
 				}
-				case MINE_LANDS_ON_SHIP ->
-				{
-					setBack(((Ship) preexistingEntity).playerID());
-				}
+
+				case MINE_LANDS_ON_SHIP
+						-> setBack(((Ship) preexistingEntity).playerID());
+
 				case SHIP_LANDS_ON_MINE ->
 				{
 					boardLayout.put(position, placedEntity);
@@ -541,7 +517,7 @@ public class Board implements MoveResolver
 	public Board driftMines()
 	{
 		var minePositions = boardLayout.entrySet().stream()
-				.filter((entry) -> entry.getValue().isMine())
+				.filter(entry -> entry.getValue().isMine())
 				.map(Map.Entry::getKey)
 				.sorted(Comparator.comparingInt(Coordinate::progress))
 				.toList();
@@ -551,7 +527,7 @@ public class Board implements MoveResolver
 
 		minePositions.stream()
 			.map(Direction.BACKWARD::appliedTo)
-			.forEach( (coord) -> placeEntity(coord, new Mine()) );
+			.forEach( coord -> placeEntity(coord, new Mine()) );
 
 		return this;
 	}
@@ -593,7 +569,7 @@ public class Board implements MoveResolver
 		return this
 				.at(coordinate)
 				.filter(Entity::isShip)
-				.map((ent) -> (Ship) ent);
+				.map(Ship.class::cast);
 	}
 
 	private Optional<Entity> obstacleAt(Coordinate coordinate)
