@@ -80,32 +80,6 @@ public class Gallery
 		);
 	}
 
-	public int scaleWidth(int width)
-	{
-		int scaled;
-		float temp = ((float) width / (float) DEFAULT_WINDOW_WIDTH * (float) gd.getDisplayMode().getWidth());
-		double scaleX = 1 + (1 - transform.getScaleX());
-		scaled = (int) (temp * scaleX);
-
-		if(scaled <= 0)
-			{ return width; }
-		else
-			{ return scaled; }
-	}
-
-	public int scaleHeight(int height)
-	{
-		int scaled;
-		float temp = ((float) height / (float) DEFAULT_WINDOW_HEIGHT * (float) gd.getDisplayMode().getHeight());
-		// TODO: This math is sus. Was this intended?
-		double scaleY = 1 + (1 - transform.getScaleY());
-		scaled = (int) (temp * scaleY);
-		if (scaled <= 0)
-			{ return height; }
-		else
-			{ return scaled; }
-	}
-
 	private Gallery()
 	{
 		waveAtlas = loadFiles(WAVES_PFAD, WAVES_COUNT);
@@ -191,16 +165,21 @@ public class Gallery
 		icons.add(loadPicture("/icons/Safe.png"));
 	}
 
-	private int calcFontSizes(int defaultSize)
-	{
-		int scale;
-		float temp =  ((float)defaultSize / (float) DEFAULT_WINDOW_HEIGHT * (float)gd.getDisplayMode().getHeight());
-		double scaleX = 1 + (1 - transform.getScaleX());
-		scale =  (int) (temp* scaleX);
+	public int scaleWidth(int width) {
+		double resolutionScale = (double) gd.getDisplayMode().getWidth() / DEFAULT_WINDOW_WIDTH;
+		double osScale = transform.getScaleX(); // z. B. 1.25 bei 125%
+		return (int) (width * resolutionScale / osScale); // OS-Skalierung rausrechnen
+	}
 
-		if(scale <= 0)
-			{ return defaultSize; }
-		else
-			{ return scale; }
+	public int scaleHeight(int height) {
+		double resolutionScale = (double) gd.getDisplayMode().getHeight() / DEFAULT_WINDOW_HEIGHT;
+		double osScale = transform.getScaleY();
+		return (int) (height * resolutionScale / osScale);
+	}
+
+	private int calcFontSizes(int defaultSize) {
+		double resolutionScale = (double) gd.getDisplayMode().getHeight() / DEFAULT_WINDOW_HEIGHT;
+		double osScale = transform.getScaleY();
+		return (int) (defaultSize * resolutionScale / osScale);
 	}
 }
