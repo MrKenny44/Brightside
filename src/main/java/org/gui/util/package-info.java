@@ -1,7 +1,6 @@
 /**
- * <p>Dieses Package bittet Werkzeuge für die Verwaltung der Assets. Der Enum {@link org.gui.util.GameFonts} listet die
- * verfügbaren Fonts des Spiels auf. Die Klasse {@link org.gui.util.Gallery} verwaltet die Assets und stellt mittels
- * Singelton Entwurfsmuster sicher, dass die Assets nur einmal geladen werden. {@link org.gui.util.TileSheet} ist eine
- * Hilfsklasse zum Laden der TileSheets.
+ * <p>Dieses Package enthält die Klasse {@link org.gui.util.Gallery}, die für das Singleton Entwurfsmuster relevant ist.
+ * Das Package bietet Werkzeuge für die Verwaltung der Assets. {@link org.gui.util.Gallery} verwaltet die
+ * Assets und stellt mittels Singleton Entwurfsmuster sicher, dass die Assets nur einmal geladen werden.
  */
 package org.gui.util;
