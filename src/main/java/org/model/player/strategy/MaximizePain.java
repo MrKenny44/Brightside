@@ -3,7 +3,6 @@ package org.model.player.strategy;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.board.MoveResolver;
-import org.model.cards.LayMines;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.match.Match;
@@ -16,6 +15,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
 
     // negative influences on score
     //private final int createdObstacleFactor = 5;
+    private final int distanceFactor = 3;
 
     // influences score based on dealt damage
     public final int damageFactor = 5;
@@ -44,20 +44,14 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
             return winningScore;
         }
 
-        int score = switch (move) {/*
-            case ForwardMove _ -> evaluateForwardMove(move, previous, current);*/
+        int score = switch (move) {
+            case ForwardMove _-> evaluateForwardMove(move, previous, current);
+            case ManeuverMove _, SteerMove _ -> evaluateMovement(previous, current);
 
             case BroadsideMove _ -> evaluateBroadsideMove(move, previous, current);
             case HookMove _ -> evaluateHookMove(move, previous, current);
-
             case LayMinesMove _ -> evaluateLayMinesMove(move, previous, current);
-            /*
-            case ManeuverMove _ -> evaluateManeuverMove(previous, current);
-            */
             case RamMove _ -> evaluateRamMove(move, previous, current);
-            /*
-            case SteerMove _ -> evaluateSteerMove(previous, current);
-            */
             default -> throw new IllegalStateException("Unexpected value: " + move);
         };
         return score;
@@ -118,6 +112,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
 
     private int evaluateRamMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
+        //TODO: ramming enemy but enemy doesnt change progress
+        //TODO: if enemy is winning, enemyId is not present anymore
         Coordinate previousEnemyPosition = ((RamMove) move).getTarget();
         int enemyId = ((Ship)previous.getBoard().boardLayout().get(previousEnemyPosition)).playerID();
         Coordinate currentEnemyPosition = current.getBoard().findShip(enemyId).e1();
@@ -138,6 +134,59 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
         else
             { score += progressDamage; }
         return score;
+    }
+
+    private int evaluateForwardMove(Move move, MatchSimulation previous, MatchSimulation current)
+    {
+        //TODO: lane distance for maneuver and steer
+        Coordinate previousPosition = previous.getCurrentPlayerPosition();
+        Coordinate currentPosition = current.getCurrentPlayerPosition();
+        Coordinate previousMostProgressedPlayer = findMostProgressedPlayer(previousPosition, previous.getBoard());
+        Coordinate currentMostProgressedPlayer = findMostProgressedPlayer(currentPosition, current.getBoard());
+
+        int currentProgressDistance = currentPosition.progress() - currentMostProgressedPlayer.progress();
+        int previousProgressDistance = previousPosition.progress() - previousMostProgressedPlayer.progress();
+        int progressDistanceDelta = currentProgressDistance - previousProgressDistance;
+        int possibleProgressGain = ((ForwardMove) move).getDirections().length;
+        if (progressDistanceDelta == 0)
+        {
+            int costOfCard = distanceFactor * possibleProgressGain;
+            return -cardPlayedFactor - costOfCard;
+        }
+        else if(currentProgressDistance > 1)
+        {
+            return -cardPlayedFactor - distanceFactor * progressDistanceDelta;
+        }
+        else
+        {
+            return distanceFactor * progressDistanceDelta - cardPlayedFactor;
+        }
+    }
+
+    private int evaluateMovement(MatchSimulation previous, MatchSimulation current)
+    {
+        //TODO: lane distance for maneuver and steer
+        Coordinate previousPosition = previous.getCurrentPlayerPosition();
+        Coordinate currentPosition = current.getCurrentPlayerPosition();
+        Coordinate previousMostProgressedPlayer = findMostProgressedPlayer(previousPosition, previous.getBoard());
+        Coordinate currentMostProgressedPlayer = findMostProgressedPlayer(currentPosition, current.getBoard());
+
+        int currentProgressDistance = currentPosition.progress() - currentMostProgressedPlayer.progress();
+        int previousProgressDistance = previousPosition.progress() - previousMostProgressedPlayer.progress();
+        int progressDistanceDelta = currentProgressDistance - previousProgressDistance;
+        if (progressDistanceDelta == 0)
+        {
+            int costOfCard = distanceFactor;
+            return -cardPlayedFactor - costOfCard;
+        }
+        else if(currentProgressDistance > 1)
+        {
+            return -cardPlayedFactor - distanceFactor * progressDistanceDelta;
+        }
+        else
+        {
+            return distanceFactor * progressDistanceDelta - cardPlayedFactor;
+        }
     }
 
 
@@ -170,7 +219,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
         HashMap<Integer, Coordinate> playerPositions = new HashMap<>();
         for (Coordinate c :  board.boardLayout().keySet())
         {
-            if(board.boardLayout().get(c).isShip())
+            if(boardCoordinateHasShip(c,board))
             {
                 int shipID = ((Ship) board.boardLayout().get(c)).playerID();
                 if(shipID != currentPlayerId)
@@ -242,6 +291,21 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
             nextPos = direction.appliedTo(nextPos);
         }
         return null;
+    }
+
+    private Coordinate findMostProgressedPlayer(Coordinate ownPosition, MoveResolver simulation)
+    {
+        Coordinate winnerPosition = null;
+        int currentMax = 0;
+        for (Coordinate c : simulation.boardLayout().keySet())
+        {
+            if (boardCoordinateHasShip(c, simulation) && c != ownPosition && c.progress() > currentMax)
+            {
+                winnerPosition = c;
+                currentMax = c.progress();
+            }
+        }
+        return winnerPosition;
     }
 
 }

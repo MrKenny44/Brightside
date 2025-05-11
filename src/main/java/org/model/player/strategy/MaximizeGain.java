@@ -35,6 +35,7 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
     @Override
     public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
+        //TODO: Pain should not harm other MaxPains
         if(isWinningMove(previous, current))
         {
             return winningScore;
@@ -93,6 +94,8 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
 
     private int evaluateBroadsideMove(MatchSimulation previous, MatchSimulation current)
     {
+        //TODO: double broadside combo for no reason
+        //TODO: createdObstacle!!! -> negative
         Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         int progressDelta = calculateProgressDelta(previous, current);
@@ -120,6 +123,8 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
 
     private int evaluateLayMinesMove(Move move, MatchSimulation previous)
     {
+        //TODO: createdObstacle not working
+        //TODO: currentPlayer should not be hindered
         Coordinate[] targets = ((LayMinesMove) move).getTargets();
         int score = -cardPlayedFactor;
         if(entityHitOnSameLane(targets,previous))

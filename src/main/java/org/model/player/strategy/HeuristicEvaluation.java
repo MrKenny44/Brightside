@@ -23,7 +23,6 @@ public interface HeuristicEvaluation
                     && obstacle.progress() > playerProgress
                     && obstacle.progress() <= (playerProgress + obstacleRange))
             {
-                System.out.println(obstacle.lane() + " " + obstacle.progress());
                 return true;
             }
         }

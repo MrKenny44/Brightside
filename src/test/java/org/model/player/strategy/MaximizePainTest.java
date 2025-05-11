@@ -234,6 +234,8 @@ public class MaximizePainTest
         assertTrue(score < cardPlayedFactor);
     }
 
+
+
     @Test
     void lay_mines_filter_that_only_has_one_enemy_target_has_a_restricted_list_size()
     {
@@ -293,6 +295,55 @@ public class MaximizePainTest
         List<Move> filtered = maximizePain.layMinesFilter(layMinesMoves, matchSimulation);
         assertTrue(filtered.isEmpty());
     }
+
+    @Test
+    void forwarding_that_increases_distance_to_other_losing_players_by_more_than_one_is_evaluated_more_negative_than_cardPlayedFactor()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .withShipCloseBy(1,1)
+                .withShipCloseBy(2,1)
+                .forwardCurrentPlayer(2)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Move forwardMove = new ForwardMove(1);
+        matchSimulation.executeMove(new ForwardOne(), forwardMove);
+        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score < cardPlayedFactor);
+    }
+
+    @Test
+    void forwarding_that_decreases_the_distance_to_the_highest_progressed_player_is_evaluated_as_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .withShipCloseBy(1,1)
+                .withShipCloseBy(2,1)
+                .forwardCurrentPlayer(2)
+                .withShipCloseBy(1,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Move forwardMove = new ForwardMove(1);
+        matchSimulation.executeMove(new ForwardOne(), forwardMove);
+        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score > 0);
+    }
+
+    @Test
+    void forwarding_that_doesnt_change_current_player_position_is_evaluated_as_negative_and_takes_cost_of_card_into_account()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .withShipCloseBy(0,4)
+                .withShipCloseBy(0,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Move forwardMove = new ForwardMove(1);
+        matchSimulation.executeMove(new ForwardOne(), forwardMove);
+        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score < cardPlayedFactor);
+    }
+
 
     private LayMinesMove createLayMinesMove()
     {

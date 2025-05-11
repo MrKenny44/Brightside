@@ -78,6 +78,7 @@ public class MatchController implements ObserverSubject
 
 	public void executeMove()
 	{
+		//TODO: if humanplayer wins automatically end turn
 		Card locked = lockedCard;
 		Coordinate[] t = targets;
 		resetGUIParameters();

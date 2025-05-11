@@ -8,6 +8,7 @@ import org.model.match.Setup;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
+import org.model.player.strategy.MaximizePain;
 import org.observer.MatchObserver;
 import org.observer.UIState;
 
@@ -30,16 +31,17 @@ public class ConsoleUI implements MatchObserver {
     public ConsoleUI() {
         scanner = new Scanner(System.in);
         List<ComputerPlayer> players = new ArrayList<>();
-        ComputerPlayer player1 = new ClosedBot(123, new MaximizeGain());
+        ComputerPlayer player1 = new ClosedBot(101, new MaximizeGain());
         players.add(player1);
-        ComputerPlayer player2 = new ClosedBot(12, new MaximizeGain());
+        ComputerPlayer player2 = new ClosedBot(201, new MaximizePain());
         players.add(player2);
-        ComputerPlayer player3 = new ClosedBot(1234, new MaximizeGain());
+        ComputerPlayer player3 = new ClosedBot(202, new MaximizePain());
         players.add(player3);
-        ComputerPlayer player4 = new ClosedBot(4, new MaximizeGain());
+        ComputerPlayer player4 = new ClosedBot(203, new MaximizePain());
         players.add(player4);
-        ComputerPlayer player5 = new ClosedBot(5, new MaximizeGain());
+        ComputerPlayer player5 = new ClosedBot(204, new MaximizePain());
         players.add(player5);
+        /*
         ComputerPlayer player6 = new ClosedBot(6, new MaximizeGain());
         players.add(player6);
         ComputerPlayer player7 = new ClosedBot(7, new MaximizeGain());
@@ -49,9 +51,9 @@ public class ConsoleUI implements MatchObserver {
         ComputerPlayer player9 = new ClosedBot(9, new MaximizeGain());
         players.add(player9);
         ComputerPlayer player10 = new ClosedBot(10, new MaximizeGain());
-        players.add(player10);
+        players.add(player10);*/
         controller = new Setup()
-                /*.withHumanPlayers(1)*/
+                .withHumanPlayers(1)
                 .withComputerPlayers(players)
                 .withBoard(10,15)
                 .withRockSpawner(new MeanRockSpawner())
