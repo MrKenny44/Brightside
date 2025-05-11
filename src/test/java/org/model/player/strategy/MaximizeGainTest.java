@@ -1,6 +1,5 @@
 package org.model.player.strategy;
 
-import org.gui.match.SouthPanel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
@@ -8,6 +7,10 @@ import org.model.board.Direction;
 import org.model.cards.*;
 import org.model.match.Setup;
 import org.model.moves.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -473,7 +476,26 @@ public class MaximizeGainTest {
         Move move = new ForwardMove(2);
         matchSimulation.executeMove(new ForwardTwo(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
-        assertTrue(score >= BotStrategy.winningScore);
+        assertTrue(score >= HeuristicEvaluation.winningScore);
+    }
+
+    @Test
+    void lay_mines_filter_filters_only_moves_with_targets_in_range_of_players_lane()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
+        List<Move> layminesMoves = new ArrayList<>();
+        for(Card card : moveMap.keySet())
+        {
+            if(card.getClass().equals(LayMines.class))
+            {
+             layminesMoves.addAll(moveMap.get(card));
+            }
+        }
+        List<Move> filtered = maximizeGain.layMinesFilter(layminesMoves, matchSimulation);
+        assertTrue(filtered.size() > 2 * maximizeGain.laneBoundsLayMines + 1);
     }
 
 

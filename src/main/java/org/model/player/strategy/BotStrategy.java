@@ -7,8 +7,6 @@ import java.util.List;
 
 public interface BotStrategy {
 
-    int winningScore = 1000;
-
     List<CardMoveRelation> findOptimalMoveSequence(Match match);
 
     int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current);

@@ -5,6 +5,7 @@ import org.model.cards.LayMines;
 import org.model.moves.Move;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.CardMoveRelation;
+import org.model.player.strategy.HeuristicEvaluation;
 import org.model.player.strategy.MatchSimulation;
 
 import java.util.ArrayList;
@@ -59,7 +60,7 @@ public class MoveTree {
             return;
         }
 
-        if(node.getScore() >= BotStrategy.winningScore)
+        if(node.getScore() >= HeuristicEvaluation.winningScore)
         {
             containsWinningMove = true;
             return;

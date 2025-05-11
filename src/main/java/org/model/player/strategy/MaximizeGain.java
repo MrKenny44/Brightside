@@ -1,8 +1,6 @@
 package org.model.player.strategy;
 
 import org.model.board.Coordinate;
-import org.model.board.MoveResolver;
-import org.model.cards.Card;
 import org.model.match.Match;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
@@ -10,10 +8,9 @@ import org.model.player.strategy.moveTree.MoveTree;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MaximizeGain implements BotStrategy {
+public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
 
     // negative influences on score
-    public final int cardPlayedFactor = 1;
     private final int createdObstacleFactor = 5;
 
     // influences score based on gained progress
@@ -24,13 +21,11 @@ public class MaximizeGain implements BotStrategy {
     private final int mineHitFactor = 2;
 
 
+    final int laneBoundsLayMines = 2;
+
     @Override
     public List<CardMoveRelation> findOptimalMoveSequence(Match match)
     {
-        /*if(match.numberRounds() < 3)
-        {
-            return  new ArrayList<>();
-        }*/
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSimulation, this);
@@ -42,7 +37,7 @@ public class MaximizeGain implements BotStrategy {
     {
         if(isWinningMove(previous, current))
         {
-            return BotStrategy.winningScore;
+            return winningScore;
         }
 
         int score = switch (move) {
@@ -61,11 +56,13 @@ public class MaximizeGain implements BotStrategy {
     @Override
     public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
     {
+        int leftBound = simulation.getCurrentPlayerPosition().lane() - laneBoundsLayMines;
+        int rightBound = simulation.getCurrentPlayerPosition().lane() + laneBoundsLayMines;
         List<Move> shortenedLayMinesMoves = new ArrayList<>();
         for (Move move : all) {
             for (Coordinate target : ((LayMinesMove) move).getTargets())
             {
-                if(target.lane() == simulation.getCurrentPlayerPosition().lane()) {
+                if(target.lane() >= leftBound && target.lane() <= rightBound) {
                     shortenedLayMinesMoves.add(move);
                     break;
                 }
@@ -74,10 +71,6 @@ public class MaximizeGain implements BotStrategy {
         return shortenedLayMinesMoves;
     }
 
-    private boolean isWinningMove(MatchSimulation previous, MatchSimulation current)
-    {
-        return previous.getCurrentPlayer() != current.getCurrentPlayer();
-    }
 
     private int evaluateForwardMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
@@ -96,7 +89,6 @@ public class MaximizeGain implements BotStrategy {
         Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         return currentPosition.progress() - previousPosition.progress();
-
     }
 
     private int evaluateBroadsideMove(MatchSimulation previous, MatchSimulation current)
@@ -112,25 +104,7 @@ public class MaximizeGain implements BotStrategy {
         return score;
     }
 
-    private boolean avoidedObstacle(Coordinate previousPosition, Coordinate currentPosition, MoveResolver simulationBoard, int obstacleRange)
-    {
-        return hasObstacleInLane(previousPosition.lane(), previousPosition.progress(), simulationBoard, obstacleRange)
-                && !hasObstacleInLane(currentPosition.lane(), currentPosition.progress(), simulationBoard, obstacleRange);
-    }
 
-    private boolean hasObstacleInLane(int playerLane, int playerProgress, MoveResolver simulation, int obstacleRange)
-    {
-        for (Coordinate obstacle : simulation.boardLayout().keySet())
-        {
-            if (obstacle.lane() == playerLane
-                    && obstacle.progress() > playerProgress
-                    && obstacle.progress() <= (playerProgress + obstacleRange))
-            {
-                return true;
-            }
-        }
-        return false;
-    }
 
     private int evaluateHookMove(MatchSimulation previous, MatchSimulation current)
     {
