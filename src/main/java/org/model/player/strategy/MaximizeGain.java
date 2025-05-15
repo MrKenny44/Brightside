@@ -6,6 +6,7 @@ import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
@@ -18,7 +19,7 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
 
     // positive influences on score
     private final int avoidedObstacleFactor = 3;
-    private final int mineHitFactor = 2;
+    private final int mineHitFactor = 3;
 
 
     final int laneBoundsLayMines = 2;
@@ -35,10 +36,15 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
     @Override
     public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
-        //TODO: Pain should not harm other MaxPains
+
         if(isWinningMove(previous, current))
         {
             return winningScore;
+        }
+
+        if(moveIsResponsibleForEnemyWin(previous, current))
+        {
+            return -winningScore;
         }
 
         int score = switch (move) {
@@ -94,8 +100,6 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
 
     private int evaluateBroadsideMove(MatchSimulation previous, MatchSimulation current)
     {
-        //TODO: double broadside combo for no reason
-        //TODO: createdObstacle!!! -> negative
         Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         int progressDelta = calculateProgressDelta(previous, current);
@@ -103,11 +107,12 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
         if (avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 4))
         {
             score += avoidedObstacleFactor;
+        } else if (movedInfrontOfObstacle(previousPosition, currentPosition, current.getBoard(), 4))
+        {
+            score -= createdObstacleFactor;
         }
         return score;
     }
-
-
 
     private int evaluateHookMove(MatchSimulation previous, MatchSimulation current)
     {
@@ -123,30 +128,25 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
 
     private int evaluateLayMinesMove(Move move, MatchSimulation previous)
     {
-        //TODO: createdObstacle not working
-        //TODO: currentPlayer should not be hindered
         Coordinate[] targets = ((LayMinesMove) move).getTargets();
-        int score = -cardPlayedFactor;
-        if(entityHitOnSameLane(targets,previous))
-        {
-            score += mineHitFactor;
-        } else
-        {
-            score -= createdObstacleFactor;
-        }
-        return score;
+        int entityHits = countEntityHts(targets, previous);
+        int costOfObstacle = targets.length - entityHits;
+        return mineHitFactor * entityHits
+                - costOfObstacle
+                - cardPlayedFactor;
     }
 
-    private boolean entityHitOnSameLane(Coordinate[] targets, MatchSimulation previous)
+    private int countEntityHts(Coordinate[] targets, MatchSimulation previous)
     {
+        int hitCount = 0;
         for (Coordinate coordinate : targets)
         {
             if (previous.getBoard().boardLayout().get(coordinate) != null)
             {
-                return true;
+                hitCount++;
             }
         }
-        return false;
+        return hitCount;
     }
 
     private int evaluateManeuverMove(MatchSimulation previous, MatchSimulation current)

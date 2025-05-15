@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
+import org.model.match.Setup;
 import org.model.moves.*;
 
 import java.util.ArrayList;
@@ -192,6 +193,37 @@ public class MaximizePainTest
         assertTrue(score < cardPlayedFactor);
     }
 
+    @Test
+    void ram_that_doesnt_change_enemy_progress_is_evaluated_as_negative_and_takes_cost_of_card_into_account()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
+                .forwardCurrentPlayer(1)
+                .withShipCloseBy(0,-1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()-1);
+        Move ramMove = new RamMove(target);
+        matchSimulation.executeMove(new Ram(), ramMove);
+        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation);
+        assertTrue(score < cardPlayedFactor);
+    }
+
+    @Test
+    void ram_that_makes_an_enemy_win_is_evaluated_as_negative_win_score()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-3)
+                .withShipCloseBy(0,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+1);
+        Move ramMove = new RamMove(target);
+        matchSimulation.executeMove(new Ram(), ramMove);
+        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation);
+        assertEquals(-HeuristicEvaluation.winningScore, score);
+    }
 
     @Test
     void lay_mines_that_hits_an_enemy_is_evaluated_as_positive()
@@ -301,7 +333,6 @@ public class MaximizePainTest
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .withShipCloseBy(1,1)
-                .withShipCloseBy(2,1)
                 .forwardCurrentPlayer(2)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -329,6 +360,7 @@ public class MaximizePainTest
         assertTrue(score > 0);
     }
 
+
     @Test
     void forwarding_that_doesnt_change_current_player_position_is_evaluated_as_negative_and_takes_cost_of_card_into_account()
     {
@@ -344,6 +376,104 @@ public class MaximizePainTest
         assertTrue(score < cardPlayedFactor);
     }
 
+
+    @Test
+    void steer_that_allows_current_player_to_stay_in_the_vicinity_is_evaluated_neutral_with_cardPlayedFactor()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer(), new ForwardOne())
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress()+1);
+        Move steerMove = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), steerMove);
+        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertEquals(score, cardPlayedFactor);
+    }
+
+    @Test
+    void steer_that_decreases_distance_to_most_progressed_player_is_evaluated_as_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer(), new ForwardOne())
+                .withShipCloseBy(3,5)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress()+1);
+        Move steerMove = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), steerMove);
+        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score > 0);
+    }
+
+    @Test
+    void steer_that_increases_distance_to_most_progressed_player_is_evaluated_as_negative()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer(), new ForwardOne())
+                .withShipCloseBy(3,5)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane()-1,currentPlayerPos.progress()+1);
+        Move steerMove = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), steerMove);
+        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score < cardPlayedFactor);
+    }
+    //--------
+    @Test
+    void maneuver_that_allows_current_player_to_stay_in_the_vicinity_is_evaluated_neutral_with_cardPlayedFactor()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne())
+                .withShipCloseBy(0,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+2);
+        Move maneuverMove = new ManeuverMove(target);
+        matchSimulation.executeMove(new Maneuver(), maneuverMove);
+        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertEquals(score, cardPlayedFactor);
+    }
+
+    @Test
+    void maneuver_that_decreases_distance_to_most_progressed_player_is_evaluated_as_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne())
+                .withShipCloseBy(3,5)
+                .withShipCloseBy(0,1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+2);
+        Move maneuverMove = new ManeuverMove(target);
+        matchSimulation.executeMove(new Maneuver(), maneuverMove);
+        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score > 0);
+    }
+
+    @Test
+    void maneuver_that_increases_distance_to_most_progressed_player_is_evaluated_as_negative()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne())
+                .forwardCurrentPlayer(2)
+                .withShipCloseBy(3,5)
+                .withShipCloseBy(0,-1)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()-2);
+        Move maneuverMove = new ManeuverMove(target);
+        matchSimulation.executeMove(new Maneuver(), maneuverMove);
+        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score < cardPlayedFactor);
+    }
 
     private LayMinesMove createLayMinesMove()
     {

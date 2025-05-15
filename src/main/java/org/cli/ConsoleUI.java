@@ -53,7 +53,7 @@ public class ConsoleUI implements MatchObserver {
         ComputerPlayer player10 = new ClosedBot(10, new MaximizeGain());
         players.add(player10);*/
         controller = new Setup()
-                .withHumanPlayers(1)
+                //.withHumanPlayers(1)
                 .withComputerPlayers(players)
                 .withBoard(10,15)
                 .withRockSpawner(new MeanRockSpawner())
@@ -157,7 +157,7 @@ public class ConsoleUI implements MatchObserver {
 
     private void takeNextAction()
     {
-        if(scanner.hasNext())
+        if(controller.currentPlayerIsHuman() && scanner.hasNext())
         {
             String action = scanner.next();
             if(stringIsNumeric(action)) {
@@ -174,7 +174,16 @@ public class ConsoleUI implements MatchObserver {
                         controller.resetTurn();
                         break;
                     case "4":
-                        running = false;
+                        Printer.printAsWarning("Das Spiel wird nicht gespeichert!\nSind Sie sicher, dass Sie das Spiel beenden wollen?");
+                        Printer.printMsg("'ja' - beenden", true);
+                        Printer.printMsg("'nein' - zurück", true);
+                        if(terminationConfirmed())
+                        {
+                            running = false;
+                        } else
+                        {
+                            showIdleOpportunities();
+                        }
                         break;
                     default:
                         Printer.printAsWarning("Es sind nur die Ziffern 1-4 gültig.");
@@ -188,6 +197,26 @@ public class ConsoleUI implements MatchObserver {
                 showIdleOpportunities();
             }
         }
+    }
+
+    private boolean terminationConfirmed()
+    {
+        while(scanner.hasNext())
+        {
+            String action = scanner.next();
+            if(action.equals("ja"))
+            {
+                return true;
+            }
+            else if (action.equals("nein"))
+            {
+                return false;
+            }
+            Printer.printAsWarning("Falsche Eingabe!\nSind Sie sicher, dass Sie das Spiel beenden wollen?");
+            Printer.printMsg("'ja' - beenden", true);
+            Printer.printMsg("'nein' - zurück", true);
+        }
+        return false;
     }
 
     private void takeNextCard()

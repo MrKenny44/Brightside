@@ -39,21 +39,36 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
     @Override
     public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
+        //TODO: Pain should not harm other MaxPains
         if(isWinningMove(previous, current))
         {
             return winningScore;
         }
+        if(moveIsResponsibleForEnemyWin(previous, current))
+        {
+            return -winningScore;
+        }
+        int score;
+        switch (move) {
+            case ForwardMove _->
+            {
+                int possibleProgressGain = ((ForwardMove) move).getDirections().length;
+                int costOfCard = possibleProgressGain * distanceFactor;
+                score = evaluateMovement(previous, current, costOfCard);
+            }
+            case ManeuverMove _ ->
+            {
+                int costOfCard = 2 * distanceFactor;
+                score = evaluateMovement(previous, current, costOfCard);
+            }
+            case SteerMove _ ->   score = evaluateMovement(previous, current, distanceFactor);
 
-        int score = switch (move) {
-            case ForwardMove _-> evaluateForwardMove(move, previous, current);
-            case ManeuverMove _, SteerMove _ -> evaluateMovement(previous, current);
-
-            case BroadsideMove _ -> evaluateBroadsideMove(move, previous, current);
-            case HookMove _ -> evaluateHookMove(move, previous, current);
-            case LayMinesMove _ -> evaluateLayMinesMove(move, previous, current);
-            case RamMove _ -> evaluateRamMove(move, previous, current);
-            default -> throw new IllegalStateException("Unexpected value: " + move);
-        };
+            case BroadsideMove _ -> score = evaluateBroadsideMove(move, previous, current);
+            case HookMove _ -> score = evaluateHookMove(move, previous, current);
+            case LayMinesMove _ -> score = evaluateLayMinesMove(move, previous, current);
+            case RamMove _ -> score = evaluateRamMove(move, previous, current);
+            default -> throw new IllegalStateException("Unexpected move: " + move);
+        }
         return score;
     }
 
@@ -112,84 +127,63 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
 
     private int evaluateRamMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
-        //TODO: ramming enemy but enemy doesnt change progress
-        //TODO: if enemy is winning, enemyId is not present anymore
+        int score = -cardPlayedFactor;
         Coordinate previousEnemyPosition = ((RamMove) move).getTarget();
         int enemyId = ((Ship)previous.getBoard().boardLayout().get(previousEnemyPosition)).playerID();
         Coordinate currentEnemyPosition = current.getBoard().findShip(enemyId).e1();
-
-        int progressDelta = currentEnemyPosition.progress() - previousEnemyPosition.progress();
+        int enemyProgressDelta = currentEnemyPosition.progress() - previousEnemyPosition.progress();
+        int enemyLaneDelta = currentEnemyPosition.lane() - previousEnemyPosition.lane();
         int costOfCard =  damageFactor;
-        int score = -cardPlayedFactor;
-        int progressDamage = Math.abs(progressDelta * damageFactor);
-        if(progressDelta == 0)
+        int scoreBasedOnProgressDelta = Math.abs(enemyProgressDelta * damageFactor);
+        if(enemyProgressDelta == 0)
         {
-            if(createdObstacleForEnemy(currentEnemyPosition, current.getBoard(), 2))
-                { score += createdObstacleFactor; }
+            if(enemyLaneDelta != 0 && createdObstacleForEnemy(currentEnemyPosition, current.getBoard(), 2))
+            { score += createdObstacleFactor; }
             else
-                { score -= costOfCard; }
+            { score -= costOfCard; }
         }
-        else if (progressDelta > 0)
-            { score -= progressDamage + costOfCard; }
+        else if (enemyProgressDelta > 0)
+        { score -= scoreBasedOnProgressDelta + costOfCard; }
         else
-            { score += progressDamage; }
+        { score += scoreBasedOnProgressDelta; }
         return score;
     }
 
-    private int evaluateForwardMove(Move move, MatchSimulation previous, MatchSimulation current)
+    private int evaluateMovement(MatchSimulation previous, MatchSimulation current, int costOfCard)
     {
-        //TODO: lane distance for maneuver and steer
         Coordinate previousPosition = previous.getCurrentPlayerPosition();
         Coordinate currentPosition = current.getCurrentPlayerPosition();
         Coordinate previousMostProgressedPlayer = findMostProgressedPlayer(previousPosition, previous.getBoard());
         Coordinate currentMostProgressedPlayer = findMostProgressedPlayer(currentPosition, current.getBoard());
 
-        int currentProgressDistance = currentPosition.progress() - currentMostProgressedPlayer.progress();
-        int previousProgressDistance = previousPosition.progress() - previousMostProgressedPlayer.progress();
-        int progressDistanceDelta = currentProgressDistance - previousProgressDistance;
-        int possibleProgressGain = ((ForwardMove) move).getDirections().length;
-        if (progressDistanceDelta == 0)
+        int previousLaneDistance =  Math.abs(previousPosition.lane() - previousMostProgressedPlayer.lane());
+        int previousProgressDistance =  Math.abs(previousPosition.progress() - previousMostProgressedPlayer.progress());
+        int currentLaneDistance = Math.abs(currentPosition.lane() - currentMostProgressedPlayer.lane());
+        int currentProgressDistance =  Math.abs(currentPosition.progress() - currentMostProgressedPlayer.progress());
+
+        int previousCoordinateDistance = previousLaneDistance + previousProgressDistance;
+        int currentCoordinateDistance = currentLaneDistance + currentProgressDistance;
+        int movementDifference = previousCoordinateDistance - currentCoordinateDistance;
+
+        if(playerWasAndIsNextToEnemy(previousCoordinateDistance, currentCoordinateDistance))
         {
-            int costOfCard = distanceFactor * possibleProgressGain;
-            return -cardPlayedFactor - costOfCard;
+            return -cardPlayedFactor;// + distanceFactor;
         }
-        else if(currentProgressDistance > 1)
+
+        if(movementDifference == 0)
         {
-            return -cardPlayedFactor - distanceFactor * progressDistanceDelta;
+            return -cardPlayedFactor - costOfCard;
         }
         else
         {
-            return distanceFactor * progressDistanceDelta - cardPlayedFactor;
+            return distanceFactor * movementDifference - cardPlayedFactor;
         }
     }
 
-    private int evaluateMovement(MatchSimulation previous, MatchSimulation current)
+    private boolean playerWasAndIsNextToEnemy(int previousCoordinateDistance, int currentCoordinateDistance)
     {
-        //TODO: lane distance for maneuver and steer
-        Coordinate previousPosition = previous.getCurrentPlayerPosition();
-        Coordinate currentPosition = current.getCurrentPlayerPosition();
-        Coordinate previousMostProgressedPlayer = findMostProgressedPlayer(previousPosition, previous.getBoard());
-        Coordinate currentMostProgressedPlayer = findMostProgressedPlayer(currentPosition, current.getBoard());
-
-        int currentProgressDistance = currentPosition.progress() - currentMostProgressedPlayer.progress();
-        int previousProgressDistance = previousPosition.progress() - previousMostProgressedPlayer.progress();
-        int progressDistanceDelta = currentProgressDistance - previousProgressDistance;
-        if (progressDistanceDelta == 0)
-        {
-            int costOfCard = distanceFactor;
-            return -cardPlayedFactor - costOfCard;
-        }
-        else if(currentProgressDistance > 1)
-        {
-            return -cardPlayedFactor - distanceFactor * progressDistanceDelta;
-        }
-        else
-        {
-            return distanceFactor * progressDistanceDelta - cardPlayedFactor;
-        }
+        return previousCoordinateDistance == currentCoordinateDistance && previousCoordinateDistance <= 2;
     }
-
-
 
 
     private boolean createdObstacleForEnemy(Coordinate position, MoveResolver simulation , int obstacleRange)
@@ -232,7 +226,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
     }
 
     @Override
-    public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation) {
+    public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
+    {
         Collections.shuffle(all);
         List<Move> filtered = new ArrayList<>();
         for (Move move : all)
@@ -295,7 +290,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
 
     private Coordinate findMostProgressedPlayer(Coordinate ownPosition, MoveResolver simulation)
     {
-        Coordinate winnerPosition = null;
+        Coordinate winnerPosition = new Coordinate(simulation.maxLane()/2, simulation.maxProgress());
         int currentMax = 0;
         for (Coordinate c : simulation.boardLayout().keySet())
         {

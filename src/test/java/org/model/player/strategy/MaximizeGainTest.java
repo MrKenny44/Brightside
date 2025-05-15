@@ -161,6 +161,19 @@ public class MaximizeGainTest {
     }
 
     @Test
+    void broadside_that_doesnt_hit_other_players_and_creates_an_obstacle_for_current_player_is_evaluated_as_negative()
+    {
+        MatchSimulation sim = new SimulationSzenario(2, new BroadsideRight())
+                .forwardCurrentPlayer(1)
+                .withRockCloseBy(-1,1)
+                .build();
+        this.matchSimulation.createSimulation(sim.getSimulation());
+        matchSimulation.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
+        int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), sim, matchSimulation);
+        assertTrue(score < cardPlayedFactor);
+    }
+
+    @Test
     void hook_that_moves_you_forward_is_evaluated_as_positive()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Hook())
@@ -224,6 +237,22 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score > 0);
+    }
+
+    @Test
+    void laying_a_mine_that_removes_two_rocks_is_evaluated_as_very_positive()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
+                .withRockCloseBy(0,4)
+                .withRockCloseBy(1,4)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        LayMinesMove move = createLayMinesMove();
+        matchSimulation.executeMove(new LayMines(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -237,6 +266,7 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -250,6 +280,7 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -262,9 +293,9 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        System.out.println(score);
         assertTrue(score < cardPlayedFactor);
     }
-
 
     @Test
     void maneuver_that_progresses_player_is_evaluated_as_positive()

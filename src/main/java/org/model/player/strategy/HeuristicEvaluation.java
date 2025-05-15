@@ -15,6 +15,12 @@ public interface HeuristicEvaluation
                 && !hasObstacleInLane(currentPosition.lane(), currentPosition.progress(), simulationBoard, obstacleRange);
     }
 
+    default boolean movedInfrontOfObstacle(Coordinate previousPosition, Coordinate currentPosition, MoveResolver simulationBoard, int obstacleRange)
+    {
+        return !hasObstacleInLane(previousPosition.lane(), previousPosition.progress(), simulationBoard, obstacleRange)
+                && hasObstacleInLane(currentPosition.lane(), currentPosition.progress(), simulationBoard, obstacleRange);
+    }
+
     default boolean hasObstacleInLane(int playerLane, int playerProgress, MoveResolver simulation, int obstacleRange)
     {
         for (Coordinate obstacle : simulation.boardLayout().keySet())
@@ -32,6 +38,12 @@ public interface HeuristicEvaluation
     default boolean isWinningMove(MatchSimulation previous, MatchSimulation current)
     {
         return previous.getCurrentPlayer() != current.getCurrentPlayer();
+    }
+
+    default boolean moveIsResponsibleForEnemyWin(MatchSimulation previous, MatchSimulation current)
+    {
+        return previous.getCurrentPlayer() == current.getCurrentPlayer()
+                && previous.getBoard().winners().size() < current.getBoard().winners().size();
     }
 
 }
