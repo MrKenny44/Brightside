@@ -6,7 +6,6 @@ import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
@@ -47,7 +46,7 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
             return -winningScore;
         }
 
-        int score = switch (move) {
+        return switch (move) {
             case ForwardMove _ -> evaluateForwardMove(move, previous, current);
             case BroadsideMove _ -> evaluateBroadsideMove(previous, current);
             case HookMove _ -> evaluateHookMove(previous, current);
@@ -57,22 +56,27 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
             case SteerMove _ -> evaluateSteerMove(previous, current);
             default -> throw new IllegalStateException("Unexpected value: " + move);
         };
-        return score;
     }
 
     @Override
     public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
     {
-        //TODO: bot hat mine auf B gelegt während er auf F ist!
         int leftBound = simulation.getCurrentPlayerPosition().lane() - laneBoundsLayMines;
         int rightBound = simulation.getCurrentPlayerPosition().lane() + laneBoundsLayMines;
         List<Move> shortenedLayMinesMoves = new ArrayList<>();
         for (Move move : all) {
-            for (Coordinate target : ((LayMinesMove) move).getTargets())
+            int targetsInBoundCunter = 0;
+            Coordinate[] targets = ((LayMinesMove) move).getTargets();
+            for (Coordinate target : targets)
             {
-                if(target.lane() >= leftBound && target.lane() <= rightBound) {
-                    shortenedLayMinesMoves.add(move);
-                    break;
+                if(target.lane() >= leftBound && target.lane() <= rightBound)
+                {
+                    targetsInBoundCunter++;
+                    if(targetsInBoundCunter == targets.length)
+                    {
+                        shortenedLayMinesMoves.add(move);
+                        break;
+                    }
                 }
             }
         }
@@ -108,7 +112,7 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
         if (avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 4))
         {
             score += avoidedObstacleFactor;
-        } else if (movedInfrontOfObstacle(previousPosition, currentPosition, current.getBoard(), 4))
+        } else if (movedToObstacle(previousPosition, currentPosition, current.getBoard(), 4))
         {
             score -= createdObstacleFactor;
         }
@@ -121,8 +125,8 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
         if(progressDelta <= 0)
         {
-            int costofCard = 2 * progressFactor;
-            score *= costofCard;
+            int costOfCard = 2 * progressFactor;
+            score *= costOfCard;
         }
         return score;
     }

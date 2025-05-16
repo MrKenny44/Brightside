@@ -15,7 +15,7 @@ public interface HeuristicEvaluation
                 && !hasObstacleInLane(currentPosition.lane(), currentPosition.progress(), simulationBoard, obstacleRange);
     }
 
-    default boolean movedInfrontOfObstacle(Coordinate previousPosition, Coordinate currentPosition, MoveResolver simulationBoard, int obstacleRange)
+    default boolean movedToObstacle(Coordinate previousPosition, Coordinate currentPosition, MoveResolver simulationBoard, int obstacleRange)
     {
         return !hasObstacleInLane(previousPosition.lane(), previousPosition.progress(), simulationBoard, obstacleRange)
                 && hasObstacleInLane(currentPosition.lane(), currentPosition.progress(), simulationBoard, obstacleRange);

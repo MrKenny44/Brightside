@@ -154,7 +154,7 @@ public class Setup
 
 		if(players.size() <= 1)
 		{
-			int playerCount = board.maxLane(); // Illegal Argument = Default Value
+			int playerCount = board.maxLane()-1; // Illegal Argument = Default Value
 			withHumanPlayers(playerCount);
 		}
 		if(currentPlayer == null) { currentPlayer = players.getFirst(); }

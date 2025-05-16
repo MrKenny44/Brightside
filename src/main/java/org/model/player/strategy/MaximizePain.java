@@ -23,7 +23,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
     // positive influences on score
     private final int createdObstacleFactor = 3;
 
-    // restricts amount of lay mines moves that are being evaluated
+    // restricts the number of lay mines moves that are being evaluated
     public final int layMinesAmount = 5;
 
 
@@ -39,7 +39,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
     @Override
     public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
-        //TODO: Pain should not harm other MaxPains
+        //idea: Pain should not harm other MaxPains
         if(isWinningMove(previous, current))
         {
             return winningScore;

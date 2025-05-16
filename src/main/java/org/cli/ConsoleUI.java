@@ -29,7 +29,7 @@ public class ConsoleUI implements MatchObserver {
     UIState UIState;
 
     public ConsoleUI() {
-        //TODO: Transkript schrott nachdem zug zurücksetzen
+        //TODO: Transkript schrott nachdem zug zurücksetzen (und Speichern)
         scanner = new Scanner(System.in);
         List<ComputerPlayer> players = new ArrayList<>();
         ComputerPlayer player1 = new ClosedBot(101, new MaximizeGain());
@@ -54,9 +54,9 @@ public class ConsoleUI implements MatchObserver {
         ComputerPlayer player10 = new ClosedBot(10, new MaximizeGain());
         players.add(player10);*/
         controller = new Setup()
-                //.withHumanPlayers(1)
-                .withComputerPlayers(players)
-                .withBoard(10,15)
+                .withHumanPlayers(3)
+                //.withComputerPlayers(players)
+                .withBoard(10,10)
                 .withRockSpawner(new MeanRockSpawner())
                 .build();
         controller.registerObserver(this);
@@ -106,7 +106,7 @@ public class ConsoleUI implements MatchObserver {
     @Override
     public void update(UIState UIState)
     {
-        setNextStep(UIState);
+        setUiState(UIState);
         Printer.printMsg("================ UPDATING ================", true);
         if(!controller.getTranscript().isEmpty())
         {
@@ -143,7 +143,7 @@ public class ConsoleUI implements MatchObserver {
             }
             else if(coord.equals("back"))
             {
-                setNextStep(UIState.IDLE);
+                setUiState(UIState.IDLE);
                 showBoard();
                 showIdleOpportunities();
             }
@@ -164,7 +164,7 @@ public class ConsoleUI implements MatchObserver {
             if(stringIsNumeric(action)) {
                 switch (action) {
                     case "1":
-                        setNextStep(UIState.CARD);
+                        setUiState(UIState.CARD);
                         showBoard();
                         showPlayerHand();
                         break;
@@ -246,7 +246,7 @@ public class ConsoleUI implements MatchObserver {
             }
             else if(card.equals("back"))
             {
-                setNextStep(UIState.IDLE);
+                setUiState(UIState.IDLE);
                 showBoard();
                 showIdleOpportunities();
             }
@@ -310,7 +310,7 @@ public class ConsoleUI implements MatchObserver {
         }
     }
 
-    private void setNextStep(UIState UIState)
+    private void setUiState(UIState UIState)
     {
         this.UIState = UIState;
     }

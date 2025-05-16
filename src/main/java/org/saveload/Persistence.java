@@ -9,6 +9,7 @@ import org.model.board.RockSpawner;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.player.Player;
+import org.model.player.state.BotState;
 import org.model.player.strategy.BotStrategy;
 
 
@@ -45,6 +46,7 @@ public interface Persistence
 				.registerTypeAdapter(MoveResolver.class, new PolymorphicDeSerializer<MoveResolver>())
 				.registerTypeAdapter(Player.class, new PolymorphicDeSerializer<Player>())
 				.registerTypeAdapter(BotStrategy.class, new PolymorphicDeSerializer<BotStrategy>())
+				.registerTypeAdapter(BotState.class, new PolymorphicDeSerializer<BotState>())
 				.create();
 	}
 }

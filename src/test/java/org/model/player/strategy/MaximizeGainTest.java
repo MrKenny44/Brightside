@@ -62,7 +62,6 @@ public class MaximizeGainTest {
         this.matchSimulation.createSimulation(previousSim1.getSimulation());
         matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
         int lowCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim1, matchSimulation);
-        System.out.println("L" + lowCost);
 
         // Player is one progress behind mine
         MatchSimulation previousSim2 = new SimulationSzenario(2, new ForwardTwo(), new ForwardOne(), new ForwardOne())
@@ -72,7 +71,6 @@ public class MaximizeGainTest {
         this.matchSimulation.createSimulation(previousSim2.getSimulation());
         matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
         int highCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim2, matchSimulation);
-        System.out.println("H" + highCost);
 
         assertTrue(highCost < lowCost);
     }
@@ -86,8 +84,6 @@ public class MaximizeGainTest {
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         int lowCost = maximizeGain.evaluateMove(new ForwardMove(1), previousSim, matchSimulation);
         int highCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim, matchSimulation);
-        System.out.println("L" + lowCost);
-        System.out.println("H" + highCost);
         assertTrue(highCost < lowCost);
     }
 
@@ -110,7 +106,6 @@ public class MaximizeGainTest {
         this.matchSimulation.createSimulation(sim.getSimulation());
         matchSimulation.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
         int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), sim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -207,7 +202,6 @@ public class MaximizeGainTest {
         this.matchSimulation.createSimulation(previousSim2.getSimulation());
         matchSimulation.executeMove(new Hook(),new HookMove(target));
         int lowScore = maximizeGain.evaluateMove(new HookMove(target), previousSim2, matchSimulation);
-        System.out.println("High" + highScore + " low" + lowScore);
         assertTrue(highScore > lowScore);
     }
 
@@ -237,7 +231,6 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -252,7 +245,6 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -266,7 +258,6 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -280,7 +271,6 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -293,7 +283,6 @@ public class MaximizeGainTest {
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score < cardPlayedFactor);
     }
 

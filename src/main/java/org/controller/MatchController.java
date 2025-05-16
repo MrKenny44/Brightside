@@ -79,6 +79,7 @@ public class MatchController implements ObserverSubject
 	public void executeMove()
 	{
 		//TODO: if humanplayer wins automatically end turn
+        //TODO: logic of ending turn is too loosely coupled, this.endTurn() should be the only call, not on match too
 		Card locked = lockedCard;
 		Coordinate[] t = targets;
 		resetGUIParameters();
@@ -86,11 +87,24 @@ public class MatchController implements ObserverSubject
         Move produced = moveFactory.produceMove(locked, t);
 		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
 		int numberPlayersBefore = match.activePlayers().size();
+        int currentPlayerIDBefore = match.currentPlayer();
 		match.executeMove(produced);
+        int currentPlayerIDAfter = match.currentPlayer();
 		notifyObservers(UIState.IDLE);
 		if(wasWinningMove(numberPlayersBefore))
-			{ matchCaretaker.saveState(match); }
+			{
+                matchCaretaker.saveState(match);
+                if(playerMadeWinningMove(currentPlayerIDBefore, currentPlayerIDAfter))
+                {
+                    checkAndHandleNextPlayer();
+                }
+            }
 	}
+
+    private boolean playerMadeWinningMove(int IDBefore, int IDAfter)
+    {
+        return IDBefore != IDAfter;
+    }
 
 	private boolean wasWinningMove(int numberPlayersBefore)
 	{
@@ -145,7 +159,7 @@ public class MatchController implements ObserverSubject
 
 		for (int i = 0; i < targets.length && targets.length > 1; i++)
 		{
-			// Remove target, if changed mind (e.g. taking mine back)
+			// Remove the target, if changed mind (e.g., taking mine back)
 			if (targets[i] != null && targets[i].equals(target))
 			{
 				targets[i] = null;
@@ -230,7 +244,7 @@ public class MatchController implements ObserverSubject
 				{ matchCaretaker.saveState(match); }
 				try
 				{
-					Thread.sleep(1000);
+					Thread.sleep(100);
 				} catch (InterruptedException e)
 				{
 					e.printStackTrace();
