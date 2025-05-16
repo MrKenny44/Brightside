@@ -63,6 +63,7 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
     @Override
     public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
     {
+        //TODO: bot hat mine auf B gelegt während er auf F ist!
         int leftBound = simulation.getCurrentPlayerPosition().lane() - laneBoundsLayMines;
         int rightBound = simulation.getCurrentPlayerPosition().lane() + laneBoundsLayMines;
         List<Move> shortenedLayMinesMoves = new ArrayList<>();

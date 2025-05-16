@@ -3,6 +3,8 @@ package org.gui.menu;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
+import org.model.match.Setup;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -174,8 +176,8 @@ public class SettingPanel extends JPanel
 	private JPanel createMapRadioPanel()
 	{
 		java.util.List<String> radioTexts = new ArrayList<>();
-		radioTexts.add("5×8");
-		radioTexts.add("6×9");
+		radioTexts.add(Setup.minimumBoardLane + "×" + Setup.minimumBoardProgress);
+		radioTexts.add("6×16");
 		radioTexts.add("7×20");
 		return createRadioPanel(radioTexts, this::mapRadioButtonSelected);
 	}

@@ -29,6 +29,7 @@ public class ConsoleUI implements MatchObserver {
     UIState UIState;
 
     public ConsoleUI() {
+        //TODO: Transkript schrott nachdem zug zurücksetzen
         scanner = new Scanner(System.in);
         List<ComputerPlayer> players = new ArrayList<>();
         ComputerPlayer player1 = new ClosedBot(101, new MaximizeGain());
