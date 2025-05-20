@@ -16,6 +16,8 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
+import static org.observer.UIState.DELAY;
+
 /*
     Currently not supported: Customizing new Match via CLI, Saving and loading matches, Opening manual
  */
@@ -32,8 +34,8 @@ public class ConsoleUI implements MatchObserver {
         //TODO: Transkript schrott nachdem zug zurücksetzen (und Speichern)
         scanner = new Scanner(System.in);
         List<ComputerPlayer> players = new ArrayList<>();
-        ComputerPlayer player1 = new ClosedBot(101, new MaximizeGain());
-        players.add(player1);
+        /*ComputerPlayer player1 = new ClosedBot(101, new MaximizeGain());
+        players.add(player1);*/
         ComputerPlayer player2 = new ClosedBot(201, new MaximizePain());
         players.add(player2);
         ComputerPlayer player3 = new ClosedBot(202, new MaximizePain());
@@ -41,21 +43,21 @@ public class ConsoleUI implements MatchObserver {
         ComputerPlayer player4 = new ClosedBot(203, new MaximizePain());
         players.add(player4);
         ComputerPlayer player5 = new ClosedBot(204, new MaximizePain());
-        players.add(player5);
-        /*
+        players.add(player5);/*
+
         ComputerPlayer player6 = new ClosedBot(6, new MaximizeGain());
         players.add(player6);
         ComputerPlayer player7 = new ClosedBot(7, new MaximizeGain());
         players.add(player7);
         ComputerPlayer player8 = new ClosedBot(8, new MaximizeGain());
-        players.add(player8);
+        players.add(player8);/*
         ComputerPlayer player9 = new ClosedBot(9, new MaximizeGain());
         players.add(player9);
         ComputerPlayer player10 = new ClosedBot(10, new MaximizeGain());
         players.add(player10);*/
         controller = new Setup()
-                .withHumanPlayers(3)
-                //.withComputerPlayers(players)
+                //.withHumanPlayers(1)
+                .withComputerPlayers(players)
                 .withBoard(10,10)
                 .withRockSpawner(new MeanRockSpawner())
                 .build();
@@ -104,23 +106,30 @@ public class ConsoleUI implements MatchObserver {
     }
 
     @Override
-    public void update(UIState UIState)
+    public void update(UIState uiState)
     {
-        setUiState(UIState);
-        Printer.printMsg("================ UPDATING ================", true);
-        if(!controller.getTranscript().isEmpty())
+        setUiState(uiState);
+        if(uiState != UIState.COMPUTING)
         {
-            Printer.printLastMove(controller.getTranscript());
+            Printer.printMsg("================ UPDATING ================", true);
+            if(!controller.getTranscript().isEmpty())
+            {
+                Printer.printLastMove(controller.getTranscript());
+            }
+            showBoard();
         }
-        showBoard();
         if(controller.currentPlayerIsHuman())
         {
-            switch (UIState) {
+            switch (uiState) {
                 case IDLE -> showIdleOpportunities();
                 case CARD -> showPlayerHand();
                 case COORD -> showCoordNeeded();
             }
-        }
+        } else
+            switch (uiState) {
+                case COMPUTING -> Printer.printMsg("standby: bot S" + controller.currentPlayer().getPlayerID() + " calculates best decisions", true);
+                case DELAY -> delayProcess();
+            }
 
         if(controller.isGameOver())
         {

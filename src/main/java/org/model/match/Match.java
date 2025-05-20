@@ -32,7 +32,6 @@ public class Match implements MementoOriginator
 	private List<Card> cardSelection;
 	private int numberTurns;
 	private int numberRounds = 1;
-	private final AutoSaving autoSaving;
 	private boolean running;
 	private final LiveTranscript liveTranscript;
 
@@ -53,8 +52,7 @@ public class Match implements MementoOriginator
 		numberTurns = activePlayers.indexOf(currentPlayer);
 
 		this.running = true;
-		this.autoSaving = new AutoSaving();
-		autoSaving.autoSave(this);
+		AutoSaving.autoSave(this);
 	}
 
 	public void executeMove(Move move)
@@ -87,7 +85,7 @@ public class Match implements MementoOriginator
 			if(activePlayers.size() <= 1)
 				{ setRunning(false); }
 			else
-				{ autoSaving.autoSave(this);}
+				{ AutoSaving.autoSave(this);}
 		}
 	}
 
@@ -226,11 +224,6 @@ public class Match implements MementoOriginator
 	public boolean isRunning()
 	{
 		return running;
-	}
-
-	public AutoSaving autoSaving()
-	{
-		return autoSaving;
 	}
 
 	/**

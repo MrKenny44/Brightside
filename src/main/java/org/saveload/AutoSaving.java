@@ -11,7 +11,7 @@ import java.io.IOException;
 public class AutoSaving
 {
 
-	public void autoSave(Match match)
+	public static void autoSave(Match match)
 	{
 		SlotSave slotSave = new SlotSave();
 		String matchJson = slotSave.serialize(match);

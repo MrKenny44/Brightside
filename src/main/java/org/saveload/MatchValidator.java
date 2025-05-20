@@ -24,7 +24,6 @@ public class MatchValidator
 				&& cardsAreValid(match)
 				&& numberTurnsIsValid(match)
 				&& numberRoundsIsValid(match)
-				&& autoSavingIsValid(match)
 				&& matchIsRunning(match);
 	}
 
@@ -178,11 +177,6 @@ public class MatchValidator
 	{
 		int numberRounds = match.numberRounds();
 		return numberRounds > 0;
-	}
-
-	private boolean autoSavingIsValid(Match match)
-	{
-		return match.autoSaving() != null;
 	}
 
 	private boolean matchIsRunning(Match match)

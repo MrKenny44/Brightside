@@ -234,21 +234,23 @@ public class MatchController implements ObserverSubject
 	{
 		if(currentPlayer() instanceof ComputerPlayer)
 		{
+			notifyObservers(UIState.COMPUTING);
 			List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
 			for (CardMoveRelation relation : selectedComputerMoves) {
 				currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
 				int numberPlayersBefore = match.activePlayers().size();
 				match.executeMove(relation.move());
-				notifyObservers(UIState.IDLE);
+				notifyObservers(UIState.DELAY);
 				if(wasWinningMove(numberPlayersBefore))
 				{ matchCaretaker.saveState(match); }
-				try
+
+				/*try
 				{
 					Thread.sleep(100);
 				} catch (InterruptedException e)
 				{
 					e.printStackTrace();
-				}
+				}*/
 
 			}
 			if(getMatch().isRunning())
