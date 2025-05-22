@@ -5,7 +5,6 @@ import org.model.match.Match;
 import org.model.player.state.BotState;
 import org.model.player.state.DangerState;
 import org.model.player.state.WinningState;
-import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
@@ -26,7 +25,6 @@ public class AdaptiveBot implements ComputerPlayer {
         this.playerID = playerID;
         this.state = new WinningState();
     }
-
 
     @Override
     public int getPlayerID() {
