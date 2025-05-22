@@ -1,9 +1,9 @@
 package org.model.board;
 
 /**
- * Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Sie repräsentiert eine konkrete Strategie,
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Sie repräsentiert eine konkrete Strategie,
  * ein Feld zum Respawn eines Felsens auszuwählen.
- * Mit dieser Strategie wird zu Testzwecken kein Felsen gespawnt.
+ * Mit dieser Strategie wird zu Testzwecken kein Felsen gespawnt.</p>
  */
 public class InactiveRockSpawner implements RockSpawner
 {

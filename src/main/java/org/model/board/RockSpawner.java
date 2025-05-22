@@ -7,9 +7,9 @@ import java.util.random.RandomGenerator;
 
 
 /**
- * Dieses Interface ist Teil des <strong>Strategy Patterns</strong>: Es repräsentiert die Strategie,
+ * <p>Dieses Interface ist Teil des <strong>Strategy Patterns</strong>: Es repräsentiert die Strategie,
  * die ein Spielbrett verwendet, um einen Felsen an einer neuen Stelle zu respawnen.
- * Je nachdem, welche Klasse sich dahinter verbirgt, wird diese Entscheidung auf unterschiedliche Weise getroffen.
+ * Je nachdem, welche Klasse sich dahinter verbirgt, wird diese Entscheidung auf unterschiedliche Weise getroffen.</p>
  */
 public interface RockSpawner
 {

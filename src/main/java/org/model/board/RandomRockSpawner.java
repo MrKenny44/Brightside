@@ -5,9 +5,9 @@ import java.util.Random;
 import java.util.random.RandomGenerator;
 
 /**
- * Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Sie repräsentiert eine konkrete Strategie,
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Sie repräsentiert eine konkrete Strategie,
  * ein Feld zum Respawn eines Felsens auszuwählen. Das gewählte Feld muss vor oder auf der Höhe
- * des hintersten Spielers liegen.
+ * des hintersten Spielers liegen.</p>
  */
 public class RandomRockSpawner implements RockSpawner
 {
