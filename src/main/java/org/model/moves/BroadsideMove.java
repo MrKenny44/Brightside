@@ -23,7 +23,7 @@ public class BroadsideMove implements Move
 	@Override
 	public MoveResult canPlayOn(Board board, int playerID)
 	{
-		return board.canShoot(playerID, direction);
+		return board.canShoot();
 	}
 
 	@Override

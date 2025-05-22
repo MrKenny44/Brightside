@@ -11,11 +11,10 @@ import org.model.moves.ForwardMove;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SlotSaveTest
+class SlotSaveTest
 {
 	SlotSave slotSave;
 	Match match;
@@ -50,11 +49,11 @@ public class SlotSaveTest
 		List<Integer> playerIDsBefore = match.players()
 				.stream()
 				.map(Player::getPlayerID)
-				.collect(Collectors.toList());
+				.toList();
 		List<Integer> playerIDsAfter = loaded.players()
 				.stream()
 				.map(Player::getPlayerID)
-				.collect(Collectors.toList());
+				.toList();
 		assertEquals(playerIDsBefore, playerIDsAfter);
 	}
 

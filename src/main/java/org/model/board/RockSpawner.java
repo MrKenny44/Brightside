@@ -13,6 +13,8 @@ import java.util.random.RandomGenerator;
  */
 public interface RockSpawner
 {
+	Random random = new Random();
+
 	/**
 	 * Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Je nach implementierender Klasse
 	 * werden Felsen auf unterschiedliche Weise verteilt.
@@ -35,7 +37,6 @@ public interface RockSpawner
 	 */
 	default Board prepareRocks(Board board)
 	{
-		var random = new Random();
 		var numberOfRocks = (board.maxLane() * board.maxProgress()) / 18;
 		for(int i=0; i<numberOfRocks; i++)
 			{ board = spawnRockAhead(board, 1, random); }
@@ -66,8 +67,8 @@ public interface RockSpawner
 	default int highestProgress(Board board)
 	{
 		return board.boardLayout().entrySet().stream()
-				.filter((entry) -> entry.getValue().isShip())
-				.map((entry) -> entry.getKey().progress())
+				.filter(entry -> entry.getValue().isShip())
+				.map(entry -> entry.getKey().progress())
 				.max(Integer::compare)
 				.orElse(1);
 	}
@@ -75,8 +76,8 @@ public interface RockSpawner
 	default int lowestProgress(Board board)
 	{
 		return board.boardLayout().entrySet().stream()
-				.filter((entry) -> entry.getValue().isShip())
-				.map((entry) -> entry.getKey().progress())
+				.filter(entry -> entry.getValue().isShip())
+				.map(entry -> entry.getKey().progress())
 				.min(Integer::compare)
 				.orElse(1);
 	}

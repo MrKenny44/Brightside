@@ -15,7 +15,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-public class SaveFileValidatorTest
+class SaveFileValidatorTest
 {
 
 	SaveFileValidator saveFileValidator;

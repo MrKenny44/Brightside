@@ -2,7 +2,7 @@ package org.model.entities;
 
 import org.model.board.Collision;
 
-public class Rock implements Entity
+public record Rock() implements Entity
 {
 
 	@Override
