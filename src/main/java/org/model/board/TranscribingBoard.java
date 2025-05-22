@@ -8,6 +8,15 @@ import org.util.T2;
 import java.util.HashMap;
 import java.util.List;
 
+
+/**
+ * <p>TranscribingBoard repräsentiert ein Spielbrett, dessen Spielzüge in einem Transkript festgehalten werden.</p>
+ *
+ * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse als auch ein "normales"
+ * {@link Board} können hinter dem Interface {@link MoveResolver} stehen. Das TranscribingBoard enthält selbst einen
+ * {@link MoveResolver} und reicht alle Aufrufe nach dem Transkribieren an diesen weiter. So muss das {@link Board}
+ * keine Belange des Transpripts enthalten, sondern kann einfach mit dieser Klasse dekoriert werden.</p>
+ */
 public class TranscribingBoard implements MoveResolver
 {
 

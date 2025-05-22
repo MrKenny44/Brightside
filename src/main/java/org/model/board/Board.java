@@ -11,12 +11,16 @@ import java.util.*;
  * einschließlich der spielbaren Schiffe.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Command Patterns</strong>: Das 'Command' ist hier der
- * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben und ausgewertet und durchgeführt wird.</p>
+ * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben, ausgewertet und durchgeführt wird.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene Möglichkeiten, zu bestimmen,
  * wo ein Felsen respawned wird. Diese Entscheidung trifft das Spielbrett nicht selbst,
  * sondern delegiert dies an einen internen {@link RockSpawner}. Wie die neue Position eines Felsens bestimmt wird,
  * hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
+ *
+ * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse als auch ein dekoriertes
+ * {@link TranscribingBoard} können hinter dem Interface {@link MoveResolver} stehen. So muss diese Klasse keine
+ * Belange des Transpripts enthalten, sondern kann einfach mit einem {@link TranscribingBoard} dekoriert werden.
  */
 public class Board implements MoveResolver
 {

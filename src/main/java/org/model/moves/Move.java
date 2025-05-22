@@ -6,7 +6,7 @@ import org.model.board.MoveResult;
 /**
  *<p>Dieses Interface wird verwendet, um einen Spielzug aus einer gespielten Karte zu erstellen.</p>
  *
- * <p>Teil des <strong>Command Entwurfsmusters</strong>: Produkte sind Commands an das {@link Board}</p>
+ * <p>Teil des <strong>Command Entwurfsmusters</strong>: Produkte sind Commands an das {@link Board}.</p>
  */
 public interface Move
 {

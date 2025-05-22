@@ -8,6 +8,14 @@ import org.util.T2;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * <p>Repräsentiert jede Klasse, die Spielzüge auswerten kann, primär das {@link Board}.</p>
+ *
+ * <p>Dieses Interface ist Teil des <strong>Decorator Patterns</strong>: Sowohl das "normale" {@link Board}
+ * als auch ein dekoriertes {@link TranscribingBoard} können hinter diesem Interface stehen. So muss das {@link Board}
+ * keine Belange des Transpripts enthalten, sondern kann einfach mit einem {@link TranscribingBoard}
+ * dekoriert werden.</p>
+ */
 public interface MoveResolver
 {
     int maxLane();
