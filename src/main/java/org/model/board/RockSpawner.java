@@ -58,20 +58,6 @@ public interface RockSpawner
 			// quickfix on failed rock spawning when most positions before finish are occupied
 			if (bound < 1)
 			{
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
-				System.err.println(bound);
 				bound = 1;
 			}
 			var targetProgress = random.nextInt(bound) + minProgress + 1;
