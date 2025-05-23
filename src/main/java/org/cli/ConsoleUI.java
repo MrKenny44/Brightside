@@ -43,22 +43,21 @@ public class ConsoleUI implements MatchObserver {
         ComputerPlayer player4 = new ClosedBot(203, new MaximizePain());
         players.add(player4);
         ComputerPlayer player5 = new ClosedBot(204, new MaximizePain());
-        players.add(player5);/*
-
+        players.add(player5);
         ComputerPlayer player6 = new ClosedBot(6, new MaximizeGain());
         players.add(player6);
         ComputerPlayer player7 = new ClosedBot(7, new MaximizeGain());
         players.add(player7);
         ComputerPlayer player8 = new ClosedBot(8, new MaximizeGain());
-        players.add(player8);/*
+        players.add(player8);
         ComputerPlayer player9 = new ClosedBot(9, new MaximizeGain());
         players.add(player9);
         ComputerPlayer player10 = new ClosedBot(10, new MaximizeGain());
-        players.add(player10);*/
+        players.add(player10);
         controller = new Setup()
                 //.withHumanPlayers(1)
                 .withComputerPlayers(players)
-                .withBoard(10,10)
+                .withBoard(5,10)
                 .withRockSpawner(new MeanRockSpawner())
                 .build();
         controller.registerObserver(this);
