@@ -36,12 +36,12 @@ public class ConsoleUI implements MatchObserver {
         List<ComputerPlayer> players = new ArrayList<>();
         /*ComputerPlayer player1 = new ClosedBot(101, new MaximizeGain());
         players.add(player1);*/
-        ComputerPlayer player2 = new ClosedBot(201, new MaximizePain());
+        /*ComputerPlayer player2 = new ClosedBot(201, new MaximizePain());
         players.add(player2);
         ComputerPlayer player3 = new ClosedBot(202, new MaximizePain());
         players.add(player3);
         ComputerPlayer player4 = new ClosedBot(203, new MaximizePain());
-        players.add(player4);
+        players.add(player4);*/
         ComputerPlayer player5 = new ClosedBot(204, new MaximizePain());
         players.add(player5);
         ComputerPlayer player6 = new ClosedBot(6, new MaximizeGain());
