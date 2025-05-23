@@ -55,8 +55,13 @@ public interface RockSpawner
 		do
 		{
 			var targetLane = random.nextInt(maxLane) + 1;
-			var targetProgress = random.nextInt(maxProgress - minProgress) + minProgress + 1;
-
+			var bound = maxProgress - minProgress;
+			// quickfix on failed rock spawning when most positions before finish are occupied
+			if (bound < 1)
+			{
+				bound = 1;
+			}
+			var targetProgress = random.nextInt(bound) + minProgress + 1;
 			targetCoordinate = new Coordinate(targetLane, targetProgress);
 		}
 		while(board.at(targetCoordinate).isPresent());
