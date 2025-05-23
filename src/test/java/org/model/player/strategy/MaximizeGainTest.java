@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
+import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
 
@@ -518,6 +519,27 @@ public class MaximizeGainTest {
         assertTrue(filtered.size() > 2 * maximizeGain.laneBoundsLayMines + 1);
     }
 
+    /*
+    @Test
+    void tet_tet()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new Maneuver())
+            .forwardCurrentPlayer(9)
+            .withRockCloseBy(-1,2)
+            .withRockCloseBy(0,2)
+            .withRockCloseBy(1,2)
+            .withRockCloseBy(-1,1)
+            .withShipCloseBy(0,1)
+            .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()+2);
+        Move move = new ManeuverMove(target);
+        matchSimulation.executeMove(new Maneuver(), move);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        System.out.println(score);
+
+    }*/
 
     private LayMinesMove createLayMinesMove()
     {
@@ -527,6 +549,8 @@ public class MaximizeGainTest {
                 matchSimulation.getCurrentPlayerPosition().progress()+4);
         return new LayMinesMove(new Coordinate[]{target1,target2});
     }
+
+
 
 
 
