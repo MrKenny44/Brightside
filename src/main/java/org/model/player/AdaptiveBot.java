@@ -50,7 +50,8 @@ public class AdaptiveBot implements ComputerPlayer {
 
     private void decideState(Match match)
     {
-        //endangered abhängig von anzaaaaaaaaaaaaaaaaahl der schiffe in der nähe abhängig von gesamtspielerzahl
+        //TODO: state entscheiden nach: Kartenarten auf der Hand + Position der anderen Spieler
+        //endangered abhängig von anzahl der schiffe in der nähe abhängig von gesamtspielerzahl
         if(botIsEndangered(match))
         {
             state = new DangerState();
