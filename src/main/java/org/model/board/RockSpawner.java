@@ -55,7 +55,7 @@ public interface RockSpawner
 		do
 		{
 			var targetLane = random.nextInt(maxLane) + 1;
-			var targetProgress = random.nextInt(maxProgress - minProgress) + minProgress + 1;
+			var targetProgress = random.nextInt(maxProgress + 1 - minProgress) + minProgress;
 
 			targetCoordinate = new Coordinate(targetLane, targetProgress);
 		}

@@ -18,7 +18,7 @@ import static org.model.board.Direction.*;
  */
 public class MeanRockSpawner implements RockSpawner
 {
-	public transient RandomGenerator random;
+	private final transient RandomGenerator random;
 
 	//GSON uses the default constructor, so the transient random generator has to be instantiated here.
 	public MeanRockSpawner()

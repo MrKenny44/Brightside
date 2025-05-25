@@ -11,7 +11,7 @@ import java.util.random.RandomGenerator;
  */
 public class BalancedRockSpawner implements RockSpawner
 {
-	public transient RandomGenerator random;
+	private final transient RandomGenerator random;
 
 	//GSON uses the default constructor, so the transient random generator has to be instantiated here.
 	public BalancedRockSpawner()
