@@ -497,7 +497,8 @@ public class Board implements MoveResolver
 
 			var collision = placedEntity.landOn(preexistingEntity);
 
-			switch (collision) {
+			switch (collision)
+			{
 				case ROCK_LANDS_ON_ANYTHING
 						-> throw new RuntimeException(
 								"Cannot put Rock on non-empty space. This case needs checking.");

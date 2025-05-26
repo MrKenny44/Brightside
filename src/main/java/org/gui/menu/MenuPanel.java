@@ -23,9 +23,13 @@ public class MenuPanel extends JPanel
 	{
 		windowManager.closeLoadSlotsDialog();
 		if (windowManager.doesMatchExist())
-		{ windowManager.showMatch(); }
+		{
+			windowManager.showMatch();
+		}
 		else
-		{ windowManager.showGameSettings(); }
+		{
+			windowManager.showGameSettings();
+		}
 
 		update();
 	}

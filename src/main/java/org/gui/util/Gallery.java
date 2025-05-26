@@ -206,19 +206,22 @@ public class Gallery
 		icons.add(loadPicture("/icons/Safe.png"));
 	}
 
-	public int scaleWidth(int width) {
+	public int scaleWidth(int width)
+	{
 		double resolutionScale = (double) gd.getDisplayMode().getWidth() / DEFAULT_WINDOW_WIDTH;
 		double osScale = transform.getScaleX(); // z. B. 1.25 bei 125%
 		return (int) (width * resolutionScale / osScale); // OS-Skalierung rausrechnen
 	}
 
-	public int scaleHeight(int height) {
+	public int scaleHeight(int height)
+	{
 		double resolutionScale = (double) gd.getDisplayMode().getHeight() / DEFAULT_WINDOW_HEIGHT;
 		double osScale = transform.getScaleY();
 		return (int) (height * resolutionScale / osScale);
 	}
 
-	private int calcFontSizes(int defaultSize) {
+	private int calcFontSizes(int defaultSize)
+	{
 		double resolutionScale = (double) gd.getDisplayMode().getHeight() / DEFAULT_WINDOW_HEIGHT;
 		double osScale = transform.getScaleY();
 		return (int) (defaultSize * resolutionScale / osScale);

@@ -28,13 +28,20 @@
             <property name="lineWrappingIndentation" value="4"/> <!-- allow extra indent for wrapped lines -->
         </module>
 
+        <!-- Braces Style -->
+        <module name="LeftCurly">
+            <property name="option" value="nl"/>
+        </module>
+        <module name="RightCurly">
+            <property name="option" value="alone"/>
+        </module>
+
     </module>
-
-
 
     <!-- Line Length -->
     <module name="LineLength">
         <property name="max" value="100"/>
         <property name="tabWidth" value="4"/>
     </module>
+
 </module>

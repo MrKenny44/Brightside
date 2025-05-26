@@ -140,7 +140,8 @@ public class MatchPanel extends JPanel
 	public void transcriptToClipboard()
 	{
 		String transkript = controller.getTranscript();
-		if (transkript.isEmpty()){
+		if (transkript.isEmpty())
+		{
 			transkript = "Bitte beenden Sie zuerst den Zug, bevor Sie das Transkript kopieren";
 		}
 		StringSelection stringSelection = new StringSelection(transkript);

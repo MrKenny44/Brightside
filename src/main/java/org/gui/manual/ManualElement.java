@@ -21,7 +21,8 @@ public class ManualElement
 		int length = picPath.length;
 		pics = new BufferedImage[length];
 
-		for(int i = 0; i < length; i++){
+		for(int i = 0; i < length; i++)
+		{
 			pics[i] = Gallery.loadPicture(picPath[i]);
 		}
 		return pics;
