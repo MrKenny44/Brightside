@@ -35,7 +35,11 @@ public class MatchPanel extends JPanel
 
 	Timer tileChangeTimer;
 
-	public MatchPanel(MatchController controller ,WindowManager windowManager, int boardWidth, int boardHeight)
+	public MatchPanel(
+			MatchController controller,
+			WindowManager windowManager,
+			int boardWidth,
+			int boardHeight)
 	{
 		this.controller = controller;
 		this.windowManager = windowManager;
@@ -50,7 +54,8 @@ public class MatchPanel extends JPanel
 				gallery.scaleHeight(SCOREBOARD_HEIGHT)));
 
 		centerContainer = new JPanel();
-		centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS)); // Vertical alignment
+		// Vertical alignment
+		centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));
 		centerContainer.setOpaque(false);
 
         // Wrapper Panel contains BoardPanel, so that it doesn't fill the entire screen
@@ -135,7 +140,8 @@ public class MatchPanel extends JPanel
 	public void transcriptToClipboard()
 	{
 		String transkript = controller.getTranscript();
-		if (transkript.isEmpty()){
+		if (transkript.isEmpty())
+		{
 			transkript = "Bitte beenden Sie zuerst den Zug, bevor Sie das Transkript kopieren";
 		}
 		StringSelection stringSelection = new StringSelection(transkript);
@@ -163,7 +169,9 @@ public class MatchPanel extends JPanel
 		scoreboard.update();
 
 		if(controller.isGameOver())
-			{ gameOver(); }
+		{
+			gameOver();
+		}
 	}
 
 	public void gameOver()

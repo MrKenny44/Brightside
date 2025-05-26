@@ -32,12 +32,16 @@ public class MatchValidator
 	{
 		int currentPlayer = match.currentPlayer();
 		if(!match.activePlayers().contains(currentPlayer))
-			{ return false; }
+		{
+			return false;
+		}
 
 		for(Player player : match.players())
 		{
 			if(player.getPlayerID() == currentPlayer)
-				{ return true; }
+			{
+				return true;
+			}
 		}
 
 		return false;
@@ -68,13 +72,17 @@ public class MatchValidator
 	{
 		HashMap<Coordinate, Entity> boardLayout = board.boardLayout();
 		if(boardLayout == null)
-			{ return false; }
-		for (Coordinate coordinate : boardLayout.keySet())
+		{
+			return false;
+		}
+
+		for(Coordinate coordinate : boardLayout.keySet())
 		{
 			if(coordinate == null
 					|| coordinateOutOfBounds(coordinate, board)
 					|| boardLayout.get(coordinate) == null
-					|| (boardLayout.get(coordinate).isShip() && coordinate.progress() > board.maxProgress()-1))
+					|| (boardLayout.get(coordinate).isShip()
+						&& coordinate.progress() > board.maxProgress()-1))
 			{
 				return false;
 			}
@@ -101,7 +109,9 @@ public class MatchValidator
 				return true;
 			}
 			catch (RuntimeException _)
-				{ return false; }
+			{
+				return false;
+			}
 		}
 
 		return false;
@@ -114,9 +124,13 @@ public class MatchValidator
 		for (int player : match.activePlayers())
 		{
 			try
-				{ board.findShip(player); }
+			{
+				board.findShip(player);
+			}
 			catch(RuntimeException e)
-				{ return false; }
+			{
+				return false;
+			}
 		}
 
 		return true;
@@ -130,8 +144,10 @@ public class MatchValidator
 		List<Integer> activePlayers = match.activePlayers();
 		for(Player player : players)
 		{
-			if((!activePlayers.contains(player.getPlayerID()) && !winners.contains(player.getPlayerID()))
-					|| (activePlayers.contains(player.getPlayerID()) && winners.contains(player.getPlayerID())))
+			if((!activePlayers.contains(player.getPlayerID())
+					&& !winners.contains(player.getPlayerID()))
+				|| (activePlayers.contains(player.getPlayerID())
+					&& winners.contains(player.getPlayerID())))
 			{
 				return false;
 			}
@@ -146,7 +162,9 @@ public class MatchValidator
 		{
 			List<String> cards = new ArrayList<>();
 			for (Card c : match.cardSelection())
-				{ cards.add(c.getClass().getSimpleName()); }
+			{
+				cards.add(c.getClass().getSimpleName());
+			}
 
 			List<Card> loadout = new ArrayList<>();
 			loadout.addAll(player.loadout().hand());
@@ -154,11 +172,15 @@ public class MatchValidator
 			loadout.addAll(player.loadout().getDiscardPile());
 
 			if(cards.size() != loadout.size())
-				{ return false; }
+			{
+				return false;
+			}
 
 			loadout.forEach(card -> cards.remove(card.getClass().getSimpleName()));
 			if(!cards.isEmpty())
-				{ return false; }
+			{
+				return false;
+			}
 
 		}
 

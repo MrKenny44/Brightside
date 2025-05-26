@@ -20,11 +20,19 @@ public class ManualPanel extends JPanel
 
 	public ManualPanel(String title, String text, BufferedImage... pics)
 	{
-		this.setBorder(BorderFactory.createEmptyBorder(DEFAULT_BORDER, DEFAULT_BORDER, DEFAULT_BORDER, DEFAULT_BORDER));
+		this.setBorder(
+				BorderFactory.createEmptyBorder(
+						DEFAULT_BORDER,
+						DEFAULT_BORDER,
+						DEFAULT_BORDER,
+						DEFAULT_BORDER));
 		this.setBackground(Color.LIGHT_GRAY);
 
 		JPanel widthPanel = new JPanel();
-		widthPanel.setPreferredSize(new Dimension(gallery.scaleWidth(MANUEL_ELEMENT_WIDTH), gallery.scaleHeight(1)));
+		widthPanel.setPreferredSize(
+				new Dimension(
+						gallery.scaleWidth(MANUEL_ELEMENT_WIDTH),
+						gallery.scaleHeight(1)));
 		widthPanel.setVisible(true);
 
 		JPanel innerPanel = new JPanel();
@@ -49,7 +57,12 @@ public class ManualPanel extends JPanel
 			pic = scaleImage(pic);
 			JLabel picLabel = new JLabel();
 			picLabel.setIcon(new ImageIcon(pic));
-			picLabel.setBorder(BorderFactory.createEmptyBorder(DEFAULT_BORDER, DEFAULT_BORDER, DEFAULT_BORDER, DEFAULT_BORDER));
+			picLabel.setBorder(
+					BorderFactory.createEmptyBorder(
+							DEFAULT_BORDER,
+							DEFAULT_BORDER,
+							DEFAULT_BORDER,
+							DEFAULT_BORDER));
 			picturePanel.add(picLabel);
 		}
 		picturePanel.revalidate();
@@ -80,7 +93,9 @@ public class ManualPanel extends JPanel
 			Graphics2D g2d = resizedImage.createGraphics();
 
 			// Activate scaling
-			g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+			g2d.setRenderingHint(
+					RenderingHints.KEY_INTERPOLATION,
+					RenderingHints.VALUE_INTERPOLATION_BICUBIC);
 
 			// Scale and draw image
 			g2d.drawImage(bufferedImage, 0, 0, width * SCALE_FACTOR, height * SCALE_FACTOR, null);

@@ -11,16 +11,19 @@ import java.util.*;
  * einschließlich der spielbaren Schiffe.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Command Patterns</strong>: Das 'Command' ist hier der
- * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben, ausgewertet und durchgeführt wird.</p>
+ * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben, ausgewertet
+ * und durchgeführt wird.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene Möglichkeiten, zu bestimmen,
- * wo ein Felsen respawned wird. Diese Entscheidung trifft das Spielbrett nicht selbst,
- * sondern delegiert dies an einen internen {@link RockSpawner}. Wie die neue Position eines Felsens bestimmt wird,
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene
+ * Möglichkeiten, zu bestimmen, wo ein Felsen respawned wird. Diese Entscheidung trifft das
+ * Spielbrett nicht selbst, sondern delegiert dies an einen internen {@link RockSpawner}.
+ * Wie die neue Position eines Felsens bestimmt wird,
  * hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse als auch ein dekoriertes
- * {@link TranscribingBoard} können hinter dem Interface {@link MoveResolver} stehen. So muss diese Klasse keine
- * Belange des Transpripts enthalten, sondern kann einfach mit einem {@link TranscribingBoard} dekoriert werden.
+ * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse
+ * als auch ein dekoriertes {@link TranscribingBoard} können hinter
+ * dem Interface {@link MoveResolver} stehen. So muss diese Klasse keine Belange des Transpripts
+ * enthalten, sondern kann einfach mit einem {@link TranscribingBoard} dekoriert werden.</p>
  */
 public class Board implements MoveResolver
 {
@@ -79,7 +82,9 @@ public class Board implements MoveResolver
 	{
 		int numberOfPlayers = players.length;
 		if(numberOfPlayers > maxLane)
-			{ throw new RuntimeException("Not enough space for all players."); }
+		{
+			throw new RuntimeException("Not enough space for all players.");
+		}
 
 		int unusedLanes = maxLane - numberOfPlayers;
 		int unusedLanesLeftSide = unusedLanes / 2;
@@ -108,7 +113,8 @@ public class Board implements MoveResolver
 	 *
 	 * <p>Diese Methode ist Teil des <strong>Command Patterns</strong>: Der Spielzug ({@link Move})
 	 * ist hier das "Command", das die Entscheidung repräsentiert, wie genau der Zug aussehen soll,
-	 * das heißt welche weitere Methode auf dem Spielbrett aufzurufen ist und mit welchen Parametern.</p>
+	 * das heißt welche weitere Methode auf dem Spielbrett aufzurufen ist
+	 * und mit welchen Parametern.</p>
 	 *
 	 * @param move Der durchzuführende Spielzug
 	 * @param playerID Die ID des Spielers, der den Zug macht
@@ -131,11 +137,17 @@ public class Board implements MoveResolver
 		Coordinate targetPosition = direction.appliedTo(currentPosition);
 
 		if(shipAt(targetPosition).isPresent())
-			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		{
+			return MoveResult.SPACE_IS_OCCUPIED;
+		}
 		else if(!positionIsInBounds(targetPosition))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 		else
-			{ return MoveResult.VALID; }
+		{
+			return MoveResult.VALID;
+		}
 	}
 
 	public MoveResult canMoveShip(int playerID, Direction[] movements)
@@ -145,9 +157,9 @@ public class Board implements MoveResolver
 
 	public Board moveShip(int playerID, Direction[] movements)
 	{
-		var origin_ship = findShip(playerID);
-		var origin = origin_ship.e1();
-		var movedShip = origin_ship.e2();
+		var originAndShip = findShip(playerID);
+		var origin = originAndShip.e1();
+		var movedShip = originAndShip.e2();
 
 		var result = this;
 
@@ -156,7 +168,9 @@ public class Board implements MoveResolver
 			var target = direction.appliedTo(origin);
 
 			if(isInvalidPositionForShip(target))
-				{ return result; }
+			{
+				return result;
+			}
 			else if(obstacleAt(target).isPresent())
 			{
 				return result
@@ -178,15 +192,17 @@ public class Board implements MoveResolver
 
 	public Board moveShip(int playerID, Direction direction)
 	{
-		var origin_ship = findShip(playerID);
-		var origin = origin_ship.e1();
-		var movedShip = origin_ship.e2();
+		var originAndShip = findShip(playerID);
+		var origin = originAndShip.e1();
+		var movedShip = originAndShip.e2();
 		var target = direction.appliedTo(origin);
 
 		var failure = this;
 
 		if(isInvalidPositionForShip(target))
-			{ return failure; }
+		{
+			return failure;
+		}
 		else
 		{
 			return this
@@ -197,29 +213,35 @@ public class Board implements MoveResolver
 
 	public MoveResult canSteerShip(int id, Coordinate target)
 	{
-		var origin_ship = findShip(id);
-		var origin = origin_ship.e1();
+		var originAndShip = findShip(id);
+		var origin = originAndShip.e1();
 
 		if(shipAt(target).isPresent())
-			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		{
+			return MoveResult.SPACE_IS_OCCUPIED;
+		}
 		else if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 		else if(!(origin.plus(Direction.FORWARD_LEFT).equals(target)
 			|| origin.plus(Direction.FORWARD_RIGHT).equals(target)))
 		{
 			return MoveResult.WRONG_ALIGNMENT;
 		}
 		else
-			{ return MoveResult.VALID; }
+		{
+			return MoveResult.VALID;
+		}
 	}
 
 	public Board steerShip(int id, Coordinate target)
 	{
 		if(canSteerShip(id, target).isValid())
 		{
-			var origin_ship = findShip(id);
-			var origin = origin_ship.e1();
-			var movedShip = origin_ship.e2();
+			var originAndShip = findShip(id);
+			var origin = originAndShip.e1();
+			var movedShip = originAndShip.e2();
 
 			clear(origin);
 			placeEntity(target, movedShip);
@@ -235,12 +257,15 @@ public class Board implements MoveResolver
 	public Board shoot(int id, Direction direction)
 	{
 
-		var origin_ship = findShip(id);
-		var origin = origin_ship.e1();
+		var originAndShip = findShip(id);
+		var origin = originAndShip.e1();
 
 		Optional<Integer> hitShipId = Optional.empty();
 
-		for(var hitSpace=origin.plus(direction); positionIsInBounds(hitSpace); hitSpace=hitSpace.plus(direction))
+		for(
+			var hitSpace=origin.plus(direction);
+			positionIsInBounds(hitSpace);
+			hitSpace=hitSpace.plus(direction))
 		{
 			var hitShip = shipAt(hitSpace);
 			if(hitShip.isPresent())
@@ -260,12 +285,16 @@ public class Board implements MoveResolver
 	public MoveResult canLayMine(int id, Coordinate target)
 	{
 		if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 
 		var origin = findShip(id).e1();
 
 		if(target.progress() != origin.progress() + 4)
-			{ return MoveResult.WRONG_ALIGNMENT; }
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
 
 		return MoveResult.VALID;
 	}
@@ -273,20 +302,28 @@ public class Board implements MoveResolver
 	public MoveResult canLayMines(int id, Coordinate[] targets)
 	{
 		if(targets.length != 2)
-			{ return MoveResult.WRONG_NUMBER_OF_TARGETS; }
+		{
+			return MoveResult.WRONG_NUMBER_OF_TARGETS;
+		}
 
 		if(targets[0].equals(targets[1]))
-			{ return MoveResult.TARGETS_OVERLAP; }
+		{
+			return MoveResult.TARGETS_OVERLAP;
+		}
 
 		var canLayFirstMine = canLayMine(id, targets[0]);
 
 		if(canLayFirstMine.isInvalid())
-			{ return canLayFirstMine; }
+		{
+			return canLayFirstMine;
+		}
 
 		var canLaySecondMine = canLayMine(id, targets[1]);
 
 		if(canLaySecondMine.isInvalid())
-			{ return canLaySecondMine; }
+		{
+			return canLaySecondMine;
+		}
 
 		return MoveResult.VALID;
 	}
@@ -296,7 +333,9 @@ public class Board implements MoveResolver
 		if(canLayMines(id, targets).isValid())
 		{
 			for(var target : targets)
-				{ placeEntity(target, new Mine()); }
+			{
+				placeEntity(target, new Mine());
+			}
 		}
 
 		return this;
@@ -305,10 +344,14 @@ public class Board implements MoveResolver
 	public MoveResult canManeuverShip(int id, Coordinate target)
 	{
 		if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 
 		if(shipAt(target).isPresent())
-			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		{
+			return MoveResult.SPACE_IS_OCCUPIED;
+		}
 
 		var origin = findShip(id).e1();
 
@@ -317,12 +360,16 @@ public class Board implements MoveResolver
 				.findAny();
 
 		if(alignedDirection.isEmpty())
-			{ return MoveResult.WRONG_ALIGNMENT; }
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
 
 		var hoppedPosition = origin.plus(alignedDirection.get());
 
 		if(at(hoppedPosition).filter(Entity::canBeManeuveredAround).isEmpty())
-			{ return MoveResult.WRONG_VICTIM; }
+		{
+			return MoveResult.WRONG_VICTIM;
+		}
 
 		return MoveResult.VALID;
 
@@ -330,9 +377,9 @@ public class Board implements MoveResolver
 
 	public Board maneuverShip(int id, Coordinate target)
 	{
-		var origin_ship = findShip(id);
-		var origin = origin_ship.e1();
-		var movingShip = origin_ship.e2();
+		var originAndShip = findShip(id);
+		var origin = originAndShip.e1();
+		var movingShip = originAndShip.e2();
 
 		if(canManeuverShip(id, target).isValid())
 		{
@@ -347,15 +394,21 @@ public class Board implements MoveResolver
 	{
 
 		if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 
 		var origin = findShip(id).e1();
 
 		if(!origin.isNeighborsWith(target))
-			{ return MoveResult.WRONG_ALIGNMENT; }
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
 
 		if(shipAt(target).isEmpty())
-			{ return MoveResult.WRONG_VICTIM; }
+		{
+			return MoveResult.WRONG_VICTIM;
+		}
 
 		return MoveResult.VALID;
 	}
@@ -382,7 +435,9 @@ public class Board implements MoveResolver
 	public MoveResult canHook(int id, Coordinate target)
 	{
 		if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 
 		var origin = findShip(id).e1();
 		var targetLaneIsNextToOriginLane
@@ -393,10 +448,14 @@ public class Board implements MoveResolver
 				|| origin.progress() + 3 == target.progress();
 
 		if(!(targetLaneIsNextToOriginLane && targetProgressIsThreeOrFourAhead))
-			{ return MoveResult.WRONG_ALIGNMENT; }
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
 
 		if(shipAt(target).isEmpty())
-			{ return MoveResult.WRONG_VICTIM; }
+		{
+			return MoveResult.WRONG_VICTIM;
+		}
 
 		return MoveResult.VALID;
 
@@ -424,7 +483,6 @@ public class Board implements MoveResolver
 	@Override
 	public Board placeEntity(Coordinate position, Entity placedEntity)
 	{
-
 		if(!positionIsInBounds(position))
 		{
 			return this;
@@ -432,46 +490,18 @@ public class Board implements MoveResolver
 		else if(at(position).isEmpty())
 		{
 			boardLayout.put(position, placedEntity);
+			return tryMoveToWinnerList(placedEntity);
 		}
 		else
 		{
-			var preexistingEntity = at(position).get();
-
-			var collision = placedEntity.landOn(preexistingEntity);
-
-			switch (collision) {
-				case ROCK_LANDS_ON_ANYTHING
-						-> throw new RuntimeException("Cannot put Rock on non-empty space. This case needs checking.");
-
-				case SHIP_LANDS_ON_SHIP
-						-> throw new RuntimeException("Cannot put ship on other ship. This case needs checking.");
-
-				case MINE_LANDS_ON_MINE
-						-> boardLayout.remove(position);
-
-				case MINE_LANDS_ON_ROCK ->
-				{
-					boardLayout.remove(position);
-					spawnRock();
-				}
-
-				case MINE_LANDS_ON_SHIP
-						-> setBack(((Ship) preexistingEntity).playerID());
-
-				case SHIP_LANDS_ON_MINE ->
-				{
-					boardLayout.put(position, placedEntity);
-					setBack(((Ship) placedEntity).playerID());
-				}
-				case SHIP_LANDS_ON_ROCK ->
-				{
-					boardLayout.put(position, placedEntity);
-					setBack(((Ship) placedEntity).playerID());
-					spawnRock();
-				}
-			}
+			return placeEntityResolvingCollisions(position, placedEntity)
+					.tryMoveToWinnerList(placedEntity);
 		}
 
+	}
+
+	private Board tryMoveToWinnerList(Entity placedEntity)
+	{
 		if (placedEntity.isShip())
 		{
 			var placedShipID = ((Ship) placedEntity).playerID();
@@ -481,6 +511,50 @@ public class Board implements MoveResolver
 				winners.add(placedShipID);
 				var shipPosition = findShip(placedShipID).e1();
 				this.clear(shipPosition);
+			}
+		}
+
+		return this;
+	}
+
+	private Board placeEntityResolvingCollisions(Coordinate position, Entity placedEntity)
+	{
+		var preexistingEntity = at(position).get();
+
+		var collision = placedEntity.landOn(preexistingEntity);
+
+		switch (collision)
+		{
+			case ROCK_LANDS_ON_ANYTHING
+					-> throw new RuntimeException(
+							"Cannot put Rock on non-empty space. This case needs checking.");
+
+			case SHIP_LANDS_ON_SHIP
+					-> throw new RuntimeException(
+							"Cannot put ship on other ship. This case needs checking.");
+
+			case MINE_LANDS_ON_MINE
+					-> boardLayout.remove(position);
+
+			case MINE_LANDS_ON_ROCK ->
+			{
+				boardLayout.remove(position);
+				spawnRock();
+			}
+
+			case MINE_LANDS_ON_SHIP
+					-> setBack(((Ship) preexistingEntity).playerID());
+
+			case SHIP_LANDS_ON_MINE ->
+			{
+				boardLayout.put(position, placedEntity);
+				setBack(((Ship) placedEntity).playerID());
+			}
+			case SHIP_LANDS_ON_ROCK ->
+			{
+				boardLayout.put(position, placedEntity);
+				setBack(((Ship) placedEntity).playerID());
+				spawnRock();
 			}
 		}
 
@@ -497,9 +571,9 @@ public class Board implements MoveResolver
 	/**
 	 * <p>Erzeugt einen neuen Felsen auf einem zufällig ausgewählten Feld.</p>
 	 *
-	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird an den internen {@link RockSpawner} delegiert.
-	 * Je nachdem, welche Klasse dort hinterlegt ist, wird unterschiedlich entschieden, wo ein zerstörter Felsen
-	 * wieder auftauchen soll.</p>
+	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird an den
+	 * internen {@link RockSpawner} delegiert. Je nachdem, welche Klasse dort hinterlegt ist,
+	 * wird unterschiedlich entschieden, wo ein zerstörter Felsen wieder auftauchen soll.</p>
 	 *
 	 * @return Das veränderte Spielbrett
 	 */
@@ -561,7 +635,9 @@ public class Board implements MoveResolver
 		for(var entry : boardLayout.entrySet())
 		{
 			if(entry.getValue().isShip(playerID))
-				{ return new T2<>(entry.getKey(), (Ship) entry.getValue()); }
+			{
+				return new T2<>(entry.getKey(), (Ship) entry.getValue());
+			}
 		}
 
 		throw new RuntimeException("Asked for ship that is not on board.");

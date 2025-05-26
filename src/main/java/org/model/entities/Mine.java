@@ -43,7 +43,8 @@ public record Mine() implements Entity
 			case Mine ignore -> Collision.MINE_LANDS_ON_MINE;
 			case Rock ignore -> Collision.MINE_LANDS_ON_ROCK;
 			case Ship ignore -> Collision.MINE_LANDS_ON_SHIP;
-			default -> throw new RuntimeException("There was a type of entity collision that is unaccounted for.");
+			default -> throw new RuntimeException(
+							"There was a type of entity collision that is unaccounted for.");
 		};
 	}
 

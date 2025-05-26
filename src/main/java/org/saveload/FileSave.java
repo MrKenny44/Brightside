@@ -13,9 +13,9 @@ import java.io.*;
 /**
  * <p>FileSave wird zum Speichern und Laden von Matches aus externen Speicherdateien verwendet.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Implementierung des
- * {@link Persistence}-Interfaces, wird als Parameter in Speicher- und Lade-Methoden vom
- * {@link MatchController} injiziert.</p>
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>:
+ * Implementierung des {@link Persistence}-Interfaces, wird als Parameter in Speicher- und
+ * Lade-Methoden vom {@link MatchController} injiziert.</p>
  */
 public class FileSave implements Persistence
 {
@@ -52,7 +52,9 @@ public class FileSave implements Persistence
 			return false;
 		}
 		if (!path.toLowerCase().endsWith(".json"))
-			{ path += ".json"; }
+		{
+			path += ".json";
+		}
 
 		File file = new File(path);
 		try (FileWriter writer = new FileWriter(file))
@@ -62,7 +64,9 @@ public class FileSave implements Persistence
 			return true;
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	/**
@@ -79,7 +83,9 @@ public class FileSave implements Persistence
 			File file = new File(path);
 			SaveFileValidator validator = new SaveFileValidator();
 			if(!validator.validate(file))
-				{ throw new RuntimeException("file might be corrupted"); }
+			{
+				throw new RuntimeException("file might be corrupted");
+			}
 
 			try (JsonReader reader = new JsonReader(new FileReader(file)))
 			{
@@ -87,11 +93,15 @@ public class FileSave implements Persistence
 				match = deserialize(jsonElement);
 				MatchValidator matchValidator = new MatchValidator();
 				if(!matchValidator.validate(match))
-					{ throw new RuntimeException("file might be corrupted"); }
+				{
+					throw new RuntimeException("file might be corrupted");
+				}
 			}
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 
 		return match;
 	}

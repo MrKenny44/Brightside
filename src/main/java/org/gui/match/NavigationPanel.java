@@ -18,6 +18,7 @@ public class NavigationPanel extends JPanel
 	private static final int BUTTON_HEIGHT = 40;
 
 	Gallery gallery = Gallery.galleryInstance();
+
 	public NavigationPanel(MatchPanel matchPanel)
 	{
 
@@ -78,6 +79,7 @@ public class NavigationPanel extends JPanel
 				button.setBackground(MOUSE_ENTERED_BUTTON_COLOR);
 				button.setForeground(Color.WHITE);
 			}
+
 			public void mouseExited(MouseEvent e)
 			{
 				button.setBorder(new LineBorder(NavigationPanel.BOARDER_BUTTON_COLOR));

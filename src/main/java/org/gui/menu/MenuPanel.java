@@ -23,9 +23,13 @@ public class MenuPanel extends JPanel
 	{
 		windowManager.closeLoadSlotsDialog();
 		if (windowManager.doesMatchExist())
-		{ windowManager.showMatch(); }
+		{
+			windowManager.showMatch();
+		}
 		else
-		{ windowManager.showGameSettings(); }
+		{
+			windowManager.showGameSettings();
+		}
 
 		update();
 	}
@@ -50,7 +54,9 @@ public class MenuPanel extends JPanel
 			if(component instanceof JButton button)
 			{
 				if(button.getText().equals("Start") || button.getText().equals("Weiter"))
-					{ button.setText("Weiter"); }
+				{
+					button.setText("Weiter");
+				}
 
 				button.setEnabled(true);
 			}

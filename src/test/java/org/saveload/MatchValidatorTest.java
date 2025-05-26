@@ -267,7 +267,8 @@ class MatchValidatorTest
 	void if_card_selection_cards_are_not_equal_to_loadout_validate_should_return_false()
 	{
 		List<Card> cards = new ArrayList<>();
-		for (int i = 0; i < match.cardSelection().size()-1; i++) {
+		for (int i = 0; i < match.cardSelection().size()-1; i++)
+		{
 			cards.add(match.cardSelection().get(i));
 		}
 		cards.add(match.cardSelection().getFirst());

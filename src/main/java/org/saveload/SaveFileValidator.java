@@ -14,11 +14,15 @@ public class SaveFileValidator
 	public boolean validate(File saveData)
 	{
 		if (!isValidFile(saveData) || isEmpty(saveData))
-			{ return false; }
+		{
+			return false;
+		}
 
 		JsonObject jsonObj = parseJsonFile(saveData);
 		if (jsonObj == null)
-			{ return false; }
+		{
+			return false;
+		}
 
 		return isValidMatch(jsonObj);
 	}
@@ -31,15 +35,21 @@ public class SaveFileValidator
 	private boolean isEmpty(File file)
 	{
 		if(file.length() == 0)
-			{ return true; }
+		{
+			return true;
+		}
 		try
 		{
 			String content = new String(Files.readAllBytes(file.toPath())).trim();
 			if (content.equals("\"\"") || content.equals("{}") || content.equals("[]"))
-				{ return true; }
+			{
+				return true;
+			}
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 
 		return false;
 	}
@@ -54,14 +64,18 @@ public class SaveFileValidator
 					: null;
 		}
 		catch (IOException | JsonSyntaxException e)
-			{ return null; }
+		{
+			return null;
+		}
 	}
 
 	private boolean isValidMatch(JsonObject jsonObj)
 	{
 		JsonElement hash = jsonObj.remove("hash");
 		if (hash == null || !hash.isJsonPrimitive())
-			{ return false; }
+		{
+			return false;
+		}
 
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();
 		String fileJson = gson.toJson(jsonObj);

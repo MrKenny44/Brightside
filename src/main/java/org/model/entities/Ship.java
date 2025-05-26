@@ -43,7 +43,8 @@ public record Ship(int playerID) implements Entity
 			case Mine ignore -> Collision.SHIP_LANDS_ON_MINE;
 			case Rock ignore -> Collision.SHIP_LANDS_ON_ROCK;
 			case Ship ignore -> Collision.SHIP_LANDS_ON_SHIP;
-			default -> throw new RuntimeException("There was a type of entity collision that is unaccounted for.");
+			default -> throw new RuntimeException(
+					"There was a type of entity collision that is unaccounted for.");
 		};
 	}
 

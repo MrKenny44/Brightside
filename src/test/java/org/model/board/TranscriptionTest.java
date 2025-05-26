@@ -61,9 +61,11 @@ class TranscriptionTest
 		LiveTranscript liveTranscript = board.getTranscript();
 		MoveResolver decoratedBoard = (MoveResolver) board;
 
-		var targets = new Coordinate[]{
-				new Coordinate(1,8),
-				new Coordinate(4,8)};
+		var targets = new Coordinate[]
+		{
+			new Coordinate(1,8),
+			new Coordinate(4,8)
+		};
 
 		decoratedBoard.placeEntity(new Coordinate(2,4), new Ship(0))
 				.makeMove(new LayMinesMove(targets), 0);

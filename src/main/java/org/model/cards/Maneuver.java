@@ -12,19 +12,26 @@ public class Maneuver implements Card
 {
 
 	@Override
-	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
+	public List<Coordinate> possibleTargets(
+			MoveResolver board,
+			Coordinate playerPosition,
+			int player)
 	{
 		List<Coordinate> possibleTargets = new ArrayList<>();
 
 		for(Direction dir : Direction.values())
-			{ possibleTargets.add(playerPosition.plus(dir).plus(dir)); }
+		{
+			possibleTargets.add(playerPosition.plus(dir).plus(dir));
+		}
 
 		List<Coordinate> realPossibleTargets = new ArrayList<>();
 		for (Coordinate c: possibleTargets)
 		{
 			ManeuverMove move = new ManeuverMove(c);
 			if (board.canMakeMove(move, player).isValid())
-				{ realPossibleTargets.add(c); }
+			{
+				realPossibleTargets.add(c);
+			}
 		}
 
 		return realPossibleTargets;

@@ -7,7 +7,7 @@ public class LiveTranscript
 
 	LiveTranscript()
 	{
-		 this.transcript = new StringBuilder();
+		this.transcript = new StringBuilder();
 	}
 
 	LiveTranscript appendLine(String line)

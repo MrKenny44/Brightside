@@ -47,7 +47,9 @@ public class CardsPanel extends JPanel
 		innerPanel.removeAll();
 
 		for(Card c: playerHand)
-			{ innerPanel.add(new CardPanel(this.matchPanel, c)); }
+		{
+			innerPanel.add(new CardPanel(this.matchPanel, c));
+		}
 		this.revalidate();
 		this.repaint();
 	}

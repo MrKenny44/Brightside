@@ -8,16 +8,17 @@ import org.model.board.*;
 import org.model.cards.*;
 
 /**
- * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den {@link MatchController}
- * einzubetten.</p>
+ * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den
+ * {@link MatchController} einzubetten.</p>
  *
  * <p>Dafür verwendet diese Klasse das <strong>Builder-Entwurfsmuster</strong>.
- * Das ermöglicht zum einen, dass bestimmte Felder des Matches individuell gesetzt werden können und andere auf ihrem
- * Default-Wert verbleiben können. Zum Anderen wird durch das Builder Pattern verhindert,
- * dass mit dem Konstruktor des Matches, der viele Parameter enthält, direkt interagiert werden muss.</p>
+ * Das ermöglicht zum einen, dass bestimmte Felder des Matches individuell gesetzt werden können
+ * und andere auf ihrem Default-Wert verbleiben können. Zum Anderen wird durch das
+ * Builder Pattern verhindert, dass mit dem Konstruktor des Matches, der viele Parameter enthält,
+ * direkt interagiert werden muss.</p>
  *
- * <p>Durch die "with"-Methoden kann der Builder verkettet aufgebaut werden und so gezielte Änderungen an der
- * Standardspezifikation eines Matches vorgenommen werden.</p>
+ * <p>Durch die "with"-Methoden kann der Builder verkettet aufgebaut werden und so gezielte
+ * Änderungen an der Standardspezifikation eines Matches vorgenommen werden.</p>
  */
 public class Setup
 {
@@ -67,9 +68,13 @@ public class Setup
 	public Setup withBoard(int maxLane, int maxProgress)
 	{
 		if(maxLane < minimumBoardLane)
-			{ maxLane = minimumBoardLane; }
+		{
+			maxLane = minimumBoardLane;
+		}
 		if(maxProgress < minimumBoardProgress)
-			{ maxProgress = minimumBoardProgress; }
+		{
+			maxProgress = minimumBoardProgress;
+		}
 
 		this.board = new Board(maxLane, maxProgress);
 		return this;
@@ -95,7 +100,9 @@ public class Setup
 	{
 		//Illegal Argument => Default Value
 		if(playerCount <= 0)
-			{ playerCount = board.maxLane(); }
+		{
+			playerCount = board.maxLane();
+		}
 
 		List<Player> players = new ArrayList<>();
 		for (int i = 1; i <= playerCount; i++)
@@ -111,13 +118,16 @@ public class Setup
 	}
 
 	/**
-	 * Erstellung eines MatchControllers, der das neu erstellte Match enthält, finaler Aufruf der Build-Verkettung.
+	 * Erstellung eines MatchControllers, der das neu erstellte Match enthält,
+	 * finaler Aufruf der Build-Verkettung.
 	 * @return MatchController, Bindeglied zwischen GUI und Match
 	 */
 	public MatchController build()
 	{
 		if(currentPlayer == null)
-			{ currentPlayer = players.getFirst(); }
+		{
+			currentPlayer = players.getFirst();
+		}
 
 		if(players.isEmpty() || players.size() > board.maxLane())
 		{
@@ -135,7 +145,9 @@ public class Setup
 	{
 		int[] ids = new int[players.size()];
 		for (int i = 0; i < players.size(); i++)
-			{ ids[i] = players.get(i).getPlayerID(); }
+		{
+			ids[i] = players.get(i).getPlayerID();
+		}
 		return ids;
 	}
 

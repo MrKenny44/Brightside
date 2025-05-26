@@ -14,13 +14,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match dafür verantwortlich,
- * anzusagen, wann welcher Spieler dran ist und hält Schritt über die Runden-/, und Zuganzahl.</p>
+ * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match
+ * dafür verantwortlich, anzusagen, wann welcher Spieler dran ist und hält Schritt über
+ * die Runden-/, und Zuganzahl.</p>
  *
- * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist somit dafür
- * verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand an diese zu übergeben
- * sowie den Zustand aus diesen Objekten zu überschreiben. Dafür implementiert Match
- * das {@link MementoOriginator} Interface.</p>
+ * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist
+ * somit dafür verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand
+ * an diese zu übergeben sowie den Zustand aus diesen Objekten zu überschreiben.
+ * Dafür implementiert Match das {@link MementoOriginator} Interface.</p>
  */
 public class Match implements MementoOriginator
 {
@@ -42,7 +43,9 @@ public class Match implements MementoOriginator
 		this.players = players;
 		this.activePlayers = new ArrayList<>();
 		for(Player p : players)
-			{ activePlayers.add(p.getPlayerID()); }
+		{
+			activePlayers.add(p.getPlayerID());
+		}
 
 		TranscribingBoard transcribingBoard = new TranscribingBoard(board);
 		this.liveTranscript = transcribingBoard.getTranscript();
@@ -62,7 +65,9 @@ public class Match implements MementoOriginator
 		{
 			board = board.makeMove(move, currentPlayer);
 			if(board.winners().contains(currentPlayer))
-				{ endTurn(); }
+			{
+				endTurn();
+			}
 			removeWinners();
 		}
 
@@ -74,19 +79,27 @@ public class Match implements MementoOriginator
 		{
 			findPlayerInActives(currentPlayer).loadout().drawCards(2);
 			if(removeWinnerCurrentPlayer())
-				{ setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size())); }
+			{
+				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
+			}
 			else
 			{
 				setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
 				numberTurns++;
 			}
 			if(roundFinished())
-				{ endRound(); }
+			{
+				endRound();
+			}
 
 			if(activePlayers.size() <= 1)
-				{ setRunning(false); }
+			{
+				setRunning(false);
+			}
 			else
-				{ autoSaving.autoSave(this);}
+			{
+				autoSaving.autoSave(this);
+			}
 		}
 	}
 
@@ -95,7 +108,9 @@ public class Match implements MementoOriginator
 		for(Player player : players)
 		{
 			if(player.getPlayerID() == id)
-				{ return player; }
+			{
+				return player;
+			}
 		}
 		return null;
 	}
@@ -112,11 +127,15 @@ public class Match implements MementoOriginator
 		for(int player : board.winners())
 		{
 			if(activePlayers.contains(player))
-				{ activePlayers.remove(Integer.valueOf(player)); }
+			{
+				activePlayers.remove(Integer.valueOf(player));
+			}
 		}
 
 		if(activePlayers.size() == 1)
-			{ setRunning(false); }
+		{
+			setRunning(false);
+		}
 	}
 
 	private boolean removeWinnerCurrentPlayer()
@@ -147,7 +166,9 @@ public class Match implements MementoOriginator
 	public String getTranscript()
 	{
 		if(liveTranscript == null)
-			{ throw new IllegalStateException("Transcript has not been initialized"); }
+		{
+			throw new IllegalStateException("Transcript has not been initialized");
+		}
 		return this.liveTranscript.toString();
 	}
 

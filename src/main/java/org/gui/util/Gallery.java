@@ -16,8 +16,10 @@ import java.util.List;
  *
  * <p>Diese Klasse implementiert das <strong>Singleton Entwurfsmuster</strong>:
  *
- * <p>Beim Programmstart wird eine Instanz dieser Klasse erstellt. Anschließend referenziert jeder Aufruf nur noch
- * diese Instanz. Dadurch wird sichergestellt, dass alle Assets nur einmal in den Speicher geladen werden.
+ * <p>Beim Programmstart wird eine Instanz dieser Klasse erstellt.
+ * Anschließend referenziert jeder Aufruf nur noch
+ * diese Instanz. Dadurch wird sichergestellt,
+ * dass alle Assets nur einmal in den Speicher geladen werden.
  */
 
 public class Gallery
@@ -66,9 +68,13 @@ public class Gallery
 	{
 		BufferedImage image = null;
 		try
-			{ image = ImageIO.read(Objects.requireNonNull(Gallery.class.getResourceAsStream(file))); }
+		{
+			image = ImageIO.read(Objects.requireNonNull(Gallery.class.getResourceAsStream(file)));
+		}
 		catch (IOException ioException)
-			{ System.err.println(ioException.getMessage()); }
+		{
+			System.err.println(ioException.getMessage());
+		}
 
 		return image;
 	}
@@ -104,7 +110,8 @@ public class Gallery
 	}
 
 	/**
-	 * Diese Methode erlaubt Zugriff auf die Instance der Gallery Klasse und ist Teil des Singleton Entwurfsmuster
+	 * Diese Methode erlaubt Zugriff auf die Instance der Gallery Klasse und ist Teil des
+	 * Singleton Entwurfsmusters.
 	 * @return instance : Instanz der Gallery Klasse
 	 */
 	public static Gallery galleryInstance()
@@ -120,7 +127,9 @@ public class Gallery
 		ArrayList<BufferedImage> atlas = new ArrayList<>();
 
 		for (int i = 0; i < count; i++)
-			{ atlas.add(ts.getTile(i, 0)); }
+		{
+			atlas.add(ts.getTile(i, 0));
+		}
 
 		return atlas;
 	}
@@ -148,7 +157,8 @@ public class Gallery
 		return cards;
 	}
 
-	// Der Parameter ist momentan immer gleich jedoch ist für die Skalierbarkeit kein fester Wert hinterlegt
+	// Der Parameter ist momentan immer gleich,
+	// jedoch ist für die Skalierbarkeit kein fester Wert hinterlegt.
 	private BufferedImage loadFile(@SuppressWarnings("SameParameterValue") String path)
 	{
 		TileSheet ts = TileSheet.getTiles(path);
@@ -158,12 +168,32 @@ public class Gallery
 
 	private void fillFontMap()
 	{
-		fontMap.put(GameFonts.MENU_FONT, new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_MENU_FONT_SIZE)));
-		fontMap.put(GameFonts.SCOREBOARD_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_FONT_SIZE)));
-		fontMap.put(GameFonts.SCOREBOARD_HEADER_FONT, new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_HEADER_FONT_SIZE)));
-		fontMap.put(GameFonts.BUTTON_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
-		fontMap.put(GameFonts.MANUAL_FONT,new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
-		fontMap.put(GameFonts.GAME_OVER_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
+		fontMap.put(
+				GameFonts.MENU_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_MENU_FONT_SIZE)));
+
+		fontMap.put(
+				GameFonts.SCOREBOARD_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_FONT_SIZE)));
+
+		fontMap.put(
+				GameFonts.SCOREBOARD_HEADER_FONT,
+				new Font(
+						Font.DIALOG,
+						Font.BOLD,
+						calcFontSizes(DEFAULT_SCOREBOARD_HEADER_FONT_SIZE)));
+
+		fontMap.put(
+				GameFonts.BUTTON_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
+
+		fontMap.put(
+				GameFonts.MANUAL_FONT,
+				new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
+
+		fontMap.put(
+				GameFonts.GAME_OVER_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
 	}
 
 	private void fillIcons()
@@ -176,17 +206,20 @@ public class Gallery
 		icons.add(loadPicture("/icons/Safe.png"));
 	}
 
-	public int scaleWidth(int width) {
+	public int scaleWidth(int width)
+	{
 		double resolutionScale = (double) gd.getDisplayMode().getWidth() / DEFAULT_WINDOW_WIDTH;
 		return (int) (width * resolutionScale / getScaleFactor());
 	}
 
-	public int scaleHeight(int height) {
+	public int scaleHeight(int height)
+	{
 		double resolutionScale = (double) gd.getDisplayMode().getHeight() / DEFAULT_WINDOW_HEIGHT;
 		return (int) (height * resolutionScale / getScaleFactor());
 	}
 
-	private int calcFontSizes(int defaultSize) {
+	private int calcFontSizes(int defaultSize)
+	{
 		double resolutionScale = (double) gd.getDisplayMode().getHeight() / DEFAULT_WINDOW_HEIGHT;
 		return (int) (defaultSize * resolutionScale / getScaleFactor());
 	}
