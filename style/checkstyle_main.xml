@@ -41,6 +41,12 @@
                       METHOD_REF"/>
         </module>
 
+        <!-- Separator line breaks -->
+        <module name="SeparatorWrap">
+            <property name="option" value="nl"/>
+            <property name="tokens" value="DOT, METHOD_REF"/>
+        </module>
+
         <!-- Indentation -->
         <module name="Indentation">
             <property name="basicOffset" value="4"/>
