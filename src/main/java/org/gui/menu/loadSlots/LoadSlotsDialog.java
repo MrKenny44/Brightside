@@ -92,7 +92,9 @@ public class LoadSlotsDialog extends JDialog
 	public void loadSlot(Object buttonObj)
 	{
 		if (buttonObj == null)
-			{ return; }
+		{
+			return;
+		}
 
 		JButton button = (JButton) buttonObj;
 
@@ -104,7 +106,9 @@ public class LoadSlotsDialog extends JDialog
 	private  void deleteFile(Object buttonObj)
 	{
 		if (buttonObj == null)
-			{ return; }
+		{
+			return;
+		}
 
 		JButton button = (JButton) buttonObj;
 		Container panel = button.getParent();

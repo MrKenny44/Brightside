@@ -33,7 +33,9 @@ public class TileSheet
 					= ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream(path)));
 		}
 		catch (IOException e)
-			{ System.err.println("Beim Laden der Datei ist ein Fehler aufgetreten" + e); }
+		{
+			System.err.println("Beim Laden der Datei ist ein Fehler aufgetreten" + e);
+		}
 	}
 
 	public BufferedImage getTile(int col, int row)

@@ -22,7 +22,9 @@ public class BroadsideLeft implements Card
 		BroadsideMove move = new BroadsideMove(direction);
 
 		if(board.canMakeMove(move, player).isValid())
-			{ possibleTargets.add(playerPosition.plus(direction)); }
+		{
+			possibleTargets.add(playerPosition.plus(direction));
+		}
 
 		return possibleTargets;
 	}

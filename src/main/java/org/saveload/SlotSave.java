@@ -76,7 +76,9 @@ public class SlotSave implements Persistence
 	public boolean save(String slot, Match match)
 	{
 		if(!match.isRunning())
-			{ return false; }
+		{
+			return false;
+		}
 
 		try
 		{
@@ -94,7 +96,9 @@ public class SlotSave implements Persistence
 			}
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	/**
@@ -112,7 +116,9 @@ public class SlotSave implements Persistence
 
 			SaveFileValidator validator = new SaveFileValidator();
 			if(!validator.validate(file))
-				{ throw new RuntimeException("save slot might be corrupted"); }
+			{
+				throw new RuntimeException("save slot might be corrupted");
+			}
 
 			try (JsonReader reader = new JsonReader(new FileReader(file)))
 			{
@@ -120,11 +126,15 @@ public class SlotSave implements Persistence
 				match = deserialize(jsonElement);
 				MatchValidator matchValidator = new MatchValidator();
 				if(!matchValidator.validate(match))
-					{ throw new RuntimeException("save slot might be corrupted"); }
+				{
+					throw new RuntimeException("save slot might be corrupted");
+				}
 			}
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 
 		return match;
 	}
@@ -141,14 +151,18 @@ public class SlotSave implements Persistence
 		{
 			File directory = new File(SAVE_FOLDER);
 			if (!directory.exists())
-				{ throw new FileNotFoundException(); }
+			{
+				throw new FileNotFoundException();
+			}
 
 			File file = new File(SAVE_FOLDER, slot);
 			return file.delete();
 
 		}
 		catch (IOException e)
-			{ return false; }
+		{
+			return false;
+		}
 	}
 
 	String loadAutoSaveJson()
@@ -157,11 +171,15 @@ public class SlotSave implements Persistence
 		{
 			File autoSave = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
 			if(!autoSave.exists())
-				{ throw new FileNotFoundException("Auto save file not found."); }
+			{
+				throw new FileNotFoundException("Auto save file not found.");
+			}
 
 			File directory = new File(SlotSave.SAVE_FOLDER);
 			if (!directory.exists())
-				{ throw new IOException("directory does not exist."); }
+			{
+				throw new IOException("directory does not exist.");
+			}
 
 			try (JsonReader reader = new JsonReader(new FileReader(autoSave)))
 			{
@@ -171,7 +189,9 @@ public class SlotSave implements Persistence
 			}
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 }

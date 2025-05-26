@@ -82,7 +82,9 @@ public class Board implements MoveResolver
 	{
 		int numberOfPlayers = players.length;
 		if(numberOfPlayers > maxLane)
-			{ throw new RuntimeException("Not enough space for all players."); }
+		{
+			throw new RuntimeException("Not enough space for all players.");
+		}
 
 		int unusedLanes = maxLane - numberOfPlayers;
 		int unusedLanesLeftSide = unusedLanes / 2;
@@ -135,11 +137,17 @@ public class Board implements MoveResolver
 		Coordinate targetPosition = direction.appliedTo(currentPosition);
 
 		if(shipAt(targetPosition).isPresent())
-			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		{
+			return MoveResult.SPACE_IS_OCCUPIED;
+		}
 		else if(!positionIsInBounds(targetPosition))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 		else
-			{ return MoveResult.VALID; }
+		{
+			return MoveResult.VALID;
+		}
 	}
 
 	public MoveResult canMoveShip(int playerID, Direction[] movements)
@@ -160,7 +168,9 @@ public class Board implements MoveResolver
 			var target = direction.appliedTo(origin);
 
 			if(isInvalidPositionForShip(target))
-				{ return result; }
+			{
+				return result;
+			}
 			else if(obstacleAt(target).isPresent())
 			{
 				return result
@@ -190,7 +200,9 @@ public class Board implements MoveResolver
 		var failure = this;
 
 		if(isInvalidPositionForShip(target))
-			{ return failure; }
+		{
+			return failure;
+		}
 		else
 		{
 			return this
@@ -205,16 +217,22 @@ public class Board implements MoveResolver
 		var origin = originAndShip.e1();
 
 		if(shipAt(target).isPresent())
-			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		{
+			return MoveResult.SPACE_IS_OCCUPIED;
+		}
 		else if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 		else if(!(origin.plus(Direction.FORWARD_LEFT).equals(target)
 			|| origin.plus(Direction.FORWARD_RIGHT).equals(target)))
 		{
 			return MoveResult.WRONG_ALIGNMENT;
 		}
 		else
-			{ return MoveResult.VALID; }
+		{
+			return MoveResult.VALID;
+		}
 	}
 
 	public Board steerShip(int id, Coordinate target)
@@ -245,9 +263,9 @@ public class Board implements MoveResolver
 		Optional<Integer> hitShipId = Optional.empty();
 
 		for(
-				var hitSpace=origin.plus(direction);
-				positionIsInBounds(hitSpace);
-				hitSpace=hitSpace.plus(direction))
+			var hitSpace=origin.plus(direction);
+			positionIsInBounds(hitSpace);
+			hitSpace=hitSpace.plus(direction))
 		{
 			var hitShip = shipAt(hitSpace);
 			if(hitShip.isPresent())
@@ -267,12 +285,16 @@ public class Board implements MoveResolver
 	public MoveResult canLayMine(int id, Coordinate target)
 	{
 		if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 
 		var origin = findShip(id).e1();
 
 		if(target.progress() != origin.progress() + 4)
-			{ return MoveResult.WRONG_ALIGNMENT; }
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
 
 		return MoveResult.VALID;
 	}
@@ -280,20 +302,28 @@ public class Board implements MoveResolver
 	public MoveResult canLayMines(int id, Coordinate[] targets)
 	{
 		if(targets.length != 2)
-			{ return MoveResult.WRONG_NUMBER_OF_TARGETS; }
+		{
+			return MoveResult.WRONG_NUMBER_OF_TARGETS;
+		}
 
 		if(targets[0].equals(targets[1]))
-			{ return MoveResult.TARGETS_OVERLAP; }
+		{
+			return MoveResult.TARGETS_OVERLAP;
+		}
 
 		var canLayFirstMine = canLayMine(id, targets[0]);
 
 		if(canLayFirstMine.isInvalid())
-			{ return canLayFirstMine; }
+		{
+			return canLayFirstMine;
+		}
 
 		var canLaySecondMine = canLayMine(id, targets[1]);
 
 		if(canLaySecondMine.isInvalid())
-			{ return canLaySecondMine; }
+		{
+			return canLaySecondMine;
+		}
 
 		return MoveResult.VALID;
 	}
@@ -303,7 +333,9 @@ public class Board implements MoveResolver
 		if(canLayMines(id, targets).isValid())
 		{
 			for(var target : targets)
-				{ placeEntity(target, new Mine()); }
+			{
+				placeEntity(target, new Mine());
+			}
 		}
 
 		return this;
@@ -312,10 +344,14 @@ public class Board implements MoveResolver
 	public MoveResult canManeuverShip(int id, Coordinate target)
 	{
 		if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 
 		if(shipAt(target).isPresent())
-			{ return MoveResult.SPACE_IS_OCCUPIED; }
+		{
+			return MoveResult.SPACE_IS_OCCUPIED;
+		}
 
 		var origin = findShip(id).e1();
 
@@ -324,12 +360,16 @@ public class Board implements MoveResolver
 				.findAny();
 
 		if(alignedDirection.isEmpty())
-			{ return MoveResult.WRONG_ALIGNMENT; }
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
 
 		var hoppedPosition = origin.plus(alignedDirection.get());
 
 		if(at(hoppedPosition).filter(Entity::canBeManeuveredAround).isEmpty())
-			{ return MoveResult.WRONG_VICTIM; }
+		{
+			return MoveResult.WRONG_VICTIM;
+		}
 
 		return MoveResult.VALID;
 
@@ -354,15 +394,21 @@ public class Board implements MoveResolver
 	{
 
 		if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 
 		var origin = findShip(id).e1();
 
 		if(!origin.isNeighborsWith(target))
-			{ return MoveResult.WRONG_ALIGNMENT; }
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
 
 		if(shipAt(target).isEmpty())
-			{ return MoveResult.WRONG_VICTIM; }
+		{
+			return MoveResult.WRONG_VICTIM;
+		}
 
 		return MoveResult.VALID;
 	}
@@ -389,7 +435,9 @@ public class Board implements MoveResolver
 	public MoveResult canHook(int id, Coordinate target)
 	{
 		if(!positionIsInBounds(target))
-			{ return MoveResult.OUT_OF_BOUNDS; }
+		{
+			return MoveResult.OUT_OF_BOUNDS;
+		}
 
 		var origin = findShip(id).e1();
 		var targetLaneIsNextToOriginLane
@@ -400,10 +448,14 @@ public class Board implements MoveResolver
 				|| origin.progress() + 3 == target.progress();
 
 		if(!(targetLaneIsNextToOriginLane && targetProgressIsThreeOrFourAhead))
-			{ return MoveResult.WRONG_ALIGNMENT; }
+		{
+			return MoveResult.WRONG_ALIGNMENT;
+		}
 
 		if(shipAt(target).isEmpty())
-			{ return MoveResult.WRONG_VICTIM; }
+		{
+			return MoveResult.WRONG_VICTIM;
+		}
 
 		return MoveResult.VALID;
 
@@ -431,7 +483,6 @@ public class Board implements MoveResolver
 	@Override
 	public Board placeEntity(Coordinate position, Entity placedEntity)
 	{
-
 		if(!positionIsInBounds(position))
 		{
 			return this;
@@ -570,7 +621,9 @@ public class Board implements MoveResolver
 		for(var entry : boardLayout.entrySet())
 		{
 			if(entry.getValue().isShip(playerID))
-				{ return new T2<>(entry.getKey(), (Ship) entry.getValue()); }
+			{
+				return new T2<>(entry.getKey(), (Ship) entry.getValue());
+			}
 		}
 
 		throw new RuntimeException("Asked for ship that is not on board.");

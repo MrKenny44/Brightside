@@ -20,14 +20,18 @@ public class Ram  implements Card
 		List<Coordinate> possibleTargets = new ArrayList<>();
 
 		for(Direction dir : Direction.values())
-			{ possibleTargets.add(playerPosition.plus(dir)); }
+		{
+			possibleTargets.add(playerPosition.plus(dir));
+		}
 
 		List<Coordinate> realPossibleTargets = new ArrayList<>();
 		for (Coordinate c: possibleTargets)
 		{
 			RamMove move = new RamMove(c);
 			if (board.canMakeMove(move, player).isValid())
-				{ realPossibleTargets.add(c); }
+			{
+				realPossibleTargets.add(c);
+			}
 		}
 
 		return realPossibleTargets;

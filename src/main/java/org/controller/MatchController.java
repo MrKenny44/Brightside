@@ -47,7 +47,9 @@ public class MatchController
 		match.executeMove(moveFactory.produceMove(locked, t));
 
 		if(wasWinningMove(numberPlayersBefore))
-			{ matchCaretaker.saveState(match); }
+		{
+			matchCaretaker.saveState(match);
+		}
 	}
 
 	private boolean wasWinningMove(int numberPlayersBefore)
@@ -68,7 +70,9 @@ public class MatchController
 			);
 
 			if (possibleTargets.isEmpty())
-				{ requiredFields = -1; /* Error: "No possible target" */ }
+			{
+				requiredFields = -1; // Error: "No possible target"
+			}
 			else
 			{
 				switch (chosenCard)
@@ -96,10 +100,14 @@ public class MatchController
 	public void setTarget(Coordinate target)
 	{
 		if(lockedCard == null)
-			{ return; }
+		{
+			return;
+		}
 
 		if (!possibleTargets.contains(target))
-			{ return; }
+		{
+			return;
+		}
 
 		for (int i = 0; i < targets.length && targets.length > 1; i++)
 		{
@@ -115,9 +123,13 @@ public class MatchController
 
 		this.targets[targetIndex] = target;
 		if (targetIndex == targets.length - 1)
-			{ executeMove(); }
+		{
+			executeMove();
+		}
 		else
-			{ targetIndex++; }
+		{
+			targetIndex++;
+		}
 
 	}
 
@@ -128,7 +140,9 @@ public class MatchController
 		for (Coordinate target : targets)
 		{
 			if (target != null)
-				{ targetsCpy[indexCpy++] = target; }
+			{
+				targetsCpy[indexCpy++] = target;
+			}
 		}
 		return targetsCpy;
 	}
@@ -224,7 +238,9 @@ public class MatchController
 	public void setHoverTargets(Card card)
 	{
 		if(lockedCard != null && card != null && !lockedCard.equals(card))
-			{ resetGUIParameters(); }
+		{
+			resetGUIParameters();
+		}
 
 		if(card != null)
 		{
@@ -235,7 +251,9 @@ public class MatchController
 							match.currentPlayer());
 		}
 		else
-			{ this.hoverTargets.clear(); }
+		{
+			this.hoverTargets.clear();
+		}
 	}
 
 	public List<Coordinate> hoverTargets()

@@ -135,7 +135,9 @@ public class SettingPanel extends JPanel
 		Object source = e.getSource();
 
 		if (source instanceof JRadioButton radioButton)
-			{ this.playerAmount = Integer.parseInt(radioButton.getText()); }
+		{
+			this.playerAmount = Integer.parseInt(radioButton.getText());
+		}
 	}
 
 	private void rockRadioButtonSelected(ActionEvent e)
@@ -197,7 +199,9 @@ public class SettingPanel extends JPanel
 			JRadioButton radioButton  = new JRadioButton(radioTexts.get(textNum));
 
 			if (textNum == 0)
-				{ radioButton.setSelected(true); }
+			{
+				radioButton.setSelected(true);
+			}
 
 			radioButton.setOpaque(false);
 			radioButton.setForeground(Color.BLACK);

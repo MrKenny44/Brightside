@@ -31,7 +31,9 @@ public class Hook implements Card
 		{
 			HookMove move = new HookMove(c);
 			if (board.canMakeMove(move, player).isValid())
-				{ realPossibleTargets.add(c); }
+			{
+				realPossibleTargets.add(c);
+			}
 		}
 
 		return realPossibleTargets;

@@ -72,7 +72,9 @@ public class Gallery
 			image = ImageIO.read(Objects.requireNonNull(Gallery.class.getResourceAsStream(file)));
 		}
 		catch (IOException ioException)
-			{ System.err.println(ioException.getMessage()); }
+		{
+			System.err.println(ioException.getMessage());
+		}
 
 		return image;
 	}
@@ -125,7 +127,9 @@ public class Gallery
 		ArrayList<BufferedImage> atlas = new ArrayList<>();
 
 		for (int i = 0; i < count; i++)
-			{ atlas.add(ts.getTile(i, 0)); }
+		{
+			atlas.add(ts.getTile(i, 0));
+		}
 
 		return atlas;
 	}

@@ -64,14 +64,17 @@ public class WindowManager
 	public void showMenu()
 	{
 		if (doesMatchExist())
-			{ matchFrame.setVisible(false); }
+		{
+			matchFrame.setVisible(false);
+		}
 
-    if (!doesMenuExist()) {
-      createMenu();
-    }
-    menuFrame.setupMenu();
-    menuFrame.setVisible(true);
-  }
+		if(!doesMenuExist())
+		{
+			createMenu();
+		}
+		menuFrame.setupMenu();
+		menuFrame.setVisible(true);
+  	}
 
 	public void showSaveSlots()
 	{
@@ -99,12 +102,16 @@ public class WindowManager
 			manualDialog.setVisible(true);
 		}
 		else
-			{ manualDialog.setVisible(true); }
+		{
+			manualDialog.setVisible(true);
+		}
 	}
 	public void showMatch()
 	{
 		if (doesMatchExist())
-			{ matchFrame.setVisible(true); }
+		{
+			matchFrame.setVisible(true);
+		}
 		else
 		{
 			createGame();
@@ -112,7 +119,9 @@ public class WindowManager
 		}
 
 		if (doesMenuExist())
-			{ menuFrame.setVisible(false); }
+		{
+			menuFrame.setVisible(false);
+		}
 	}
 
 	public void showGameSettings()
@@ -180,7 +189,9 @@ public class WindowManager
 	{
 		FileSave fileSave = new FileSave();
 		try
-			{ this.controller = menuController.loadMatch(fileSave, filepath); }
+		{
+			this.controller = menuController.loadMatch(fileSave, filepath);
+		}
 		catch (RuntimeException e)
 		{
 			JOptionPane.showMessageDialog(null, "Speicherstand ist beschädigt.");
@@ -268,7 +279,7 @@ public class WindowManager
 	private RockSpawner rockSpawner(RockSpawnerSetting rockSpawnerSetting)
 	{
 		RockSpawner rockSpawner;
-		if (rockSpawnerSetting == RockSpawnerSetting.DEFAULT)
+		if(rockSpawnerSetting == RockSpawnerSetting.DEFAULT)
 		{
 			rockSpawner = new RandomRockSpawner();
 		}

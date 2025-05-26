@@ -42,9 +42,9 @@ public class Manual extends JDialog
 		});
 		this.setAlwaysOnTop(true);
 		this.setSize(
-				new Dimension(
-						gallery.scaleWidth(MANUAL_WIDTH),
-						gallery.scaleHeight(MANUAL_HEIGHT)));
+			new Dimension(
+				gallery.scaleWidth(MANUAL_WIDTH),
+				gallery.scaleHeight(MANUAL_HEIGHT)));
 		this.setTitle("Spielanleitung");
 		BufferedImage image = Gallery.loadPicture("/icons/Manual.png");
 		this.setIconImage(image);
@@ -66,7 +66,9 @@ public class Manual extends JDialog
 		List<ManualElement> manualElements = getManuel();
 
 		for(ManualElement me: manualElements)
-			{ scrollPanel.add(new ManualPanel(me.title, me.text, me.loadImages())); }
+		{
+			scrollPanel.add(new ManualPanel(me.title, me.text, me.loadImages()));
+		}
 
 		JScrollPane jspPane = new JScrollPane(scrollPanel);
 		jspPane.createVerticalScrollBar();
@@ -105,7 +107,9 @@ public class Manual extends JDialog
 			}
 		}
 		catch (IOException ioException)
-			{ System.err.println(ioException.getMessage()); }
+		{
+			System.err.println(ioException.getMessage());
+		}
 		return manualElements;
 	}
 }

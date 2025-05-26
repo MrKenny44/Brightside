@@ -44,7 +44,9 @@ public class Scoreboard extends JPanel
 			public Class<?> getColumnClass(int columnIndex)
 			{
 				if (columnIndex == 1)
-					{ return ImageIcon.class; }
+				{
+					return ImageIcon.class;
+				}
 
 				return String.class;
 			}

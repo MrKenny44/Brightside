@@ -168,7 +168,9 @@ public class MatchPanel extends JPanel
 		scoreboard.update();
 
 		if(controller.isGameOver())
-			{ gameOver(); }
+		{
+			gameOver();
+		}
 	}
 
 	public void gameOver()

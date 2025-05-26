@@ -21,7 +21,9 @@ public class ForwardOne implements Card
 		ForwardMove move = new ForwardMove(1);
 
 		if(board.canMakeMove(move, player).isValid())
-			{ possibleTargets.add(playerPosition.plus(Direction.FORWARD)); }
+		{
+			possibleTargets.add(playerPosition.plus(Direction.FORWARD));
+		}
 
 		return possibleTargets;
 	}

@@ -20,7 +20,9 @@ public class ForwardTwo  implements Card{
 		ForwardMove move = new ForwardMove(2);
 
 		if(board.canMakeMove(move, player).isValid())
-			{ possibleTargets.add(playerPosition.plus(FORWARD).plus(FORWARD)); }
+		{
+			possibleTargets.add(playerPosition.plus(FORWARD).plus(FORWARD));
+		}
 
 		return possibleTargets;
 	}

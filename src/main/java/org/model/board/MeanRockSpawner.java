@@ -47,7 +47,9 @@ public class MeanRockSpawner implements RockSpawner
 		var positionsInFrontOfFurthestShips = positionsInFrontOfFurthestShips(board);
 
 		if(positionsInFrontOfFurthestShips.isEmpty())
-			{ return spawnRockAhead(board, highestProgress(board), random); }
+		{
+			return spawnRockAhead(board, highestProgress(board), random);
+		}
 		else
 		{
 			var randomIndex = random.nextInt(0, positionsInFrontOfFurthestShips.size());

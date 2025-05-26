@@ -138,7 +138,9 @@ public class FieldPanel extends JPanel
 			}
 		}
 		else if(this.entity instanceof Rock)
-			{ this.imgEntity = matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile); }
+		{
+			this.imgEntity = matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
+		}
 
 		g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 	}

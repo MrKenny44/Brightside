@@ -20,7 +20,17 @@
             <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
         </module>
 
+        <!-- Indentation -->
+        <module name="Indentation">
+            <property name="basicOffset" value="4"/>
+            <property name="tabWidth" value="4"/>
+            <property name="caseIndent" value="4"/>              <!-- case blocks indent -->
+            <property name="lineWrappingIndentation" value="4"/> <!-- allow extra indent for wrapped lines -->
+        </module>
+
     </module>
+
+
 
     <!-- Line Length -->
     <module name="LineLength">

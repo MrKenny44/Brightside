@@ -40,7 +40,9 @@ public interface RockSpawner
 	{
 		var numberOfRocks = (board.maxLane() * board.maxProgress()) / 18;
 		for(int i=0; i<numberOfRocks; i++)
-			{ board = spawnRockAhead(board, 1, random); }
+		{
+			board = spawnRockAhead(board, 1, random);
+		}
 
 		return board;
 	}

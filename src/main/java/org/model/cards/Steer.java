@@ -24,10 +24,14 @@ public class Steer implements Card
 		SteerMove steerLeft = new SteerMove(forwardLeft);
 
 		if(board.canMakeMove(steerRight, player).isValid())
-			{ possibleTargets.add(forwardRight); }
+		{
+			possibleTargets.add(forwardRight);
+		}
 
 		if(board.canMakeMove(steerLeft, player).isValid())
-			{ possibleTargets.add(forwardLeft); }
+		{
+			possibleTargets.add(forwardLeft);
+		}
 
 		return possibleTargets;
 	}

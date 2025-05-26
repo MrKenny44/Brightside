@@ -62,7 +62,9 @@ public class SaveSlotsDialog extends JDialog
 				slotPanel.add(deleteButton);
 			}
 			else
-				{ slotButton.setText(slotButton.getText() + " (Frei!)"); }
+			{
+				slotButton.setText(slotButton.getText() + " (Frei!)");
+			}
 			slotsPanel.add(slotPanel);
 			slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Margin between slots
 		}
@@ -79,7 +81,9 @@ public class SaveSlotsDialog extends JDialog
 	public void saveSlot(Object buttonObj)
 	{
 		if (buttonObj == null)
-			{ return; }
+		{
+			return;
+		}
 
 		JButton button = (JButton) buttonObj;
 
@@ -91,14 +95,16 @@ public class SaveSlotsDialog extends JDialog
 	private boolean doesFileExist(String slotDigit)
 	{
 		String filename = "saveSlot" + slotDigit + ".json";
-		File file = new File(SlotSave.SAVE_FOLDER+"/" + filename);
+		File file = new File(SlotSave.SAVE_FOLDER + "/" + filename);
 		return file.exists();
 	}
 
 	private  void deleteFile(Object buttonObj)
 	{
 		if (buttonObj == null)
-			{ return; }
+		{
+			return;
+		}
 
 		JButton button = (JButton) buttonObj;
 		Container panel = button.getParent();
@@ -108,7 +114,9 @@ public class SaveSlotsDialog extends JDialog
 			JButton saveButton = (JButton) panel.getComponent(0);
 			String digit = determineSaveSlotDigit(saveButton);
 			if(!windowManager.deleteGameFile(digit))
-				{ System.err.println("File konnte nicht gelöscht werden"); }
+			{
+				System.err.println("File konnte nicht gelöscht werden");
+			}
 		}
 
 		windowManager.closeSaveSlotsDialog();

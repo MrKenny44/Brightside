@@ -24,10 +24,14 @@ public class AutoSaving
 			}
 			File file = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
 			try (FileWriter writer = new FileWriter(file))
-				{ writer.write(matchJson); }
+			{
+				writer.write(matchJson);
+			}
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 }

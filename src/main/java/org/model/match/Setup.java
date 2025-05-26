@@ -68,9 +68,13 @@ public class Setup
 	public Setup withBoard(int maxLane, int maxProgress)
 	{
 		if(maxLane < minimumBoardLane)
-			{ maxLane = minimumBoardLane; }
+		{
+			maxLane = minimumBoardLane;
+		}
 		if(maxProgress < minimumBoardProgress)
-			{ maxProgress = minimumBoardProgress; }
+		{
+			maxProgress = minimumBoardProgress;
+		}
 
 		this.board = new Board(maxLane, maxProgress);
 		return this;
@@ -96,7 +100,9 @@ public class Setup
 	{
 		//Illegal Argument => Default Value
 		if(playerCount <= 0)
-			{ playerCount = board.maxLane(); }
+		{
+			playerCount = board.maxLane();
+		}
 
 		List<Player> players = new ArrayList<>();
 		for (int i = 1; i <= playerCount; i++)
@@ -119,7 +125,9 @@ public class Setup
 	public MatchController build()
 	{
 		if(currentPlayer == null)
-			{ currentPlayer = players.getFirst(); }
+		{
+			currentPlayer = players.getFirst();
+		}
 
 		if(players.isEmpty() || players.size() > board.maxLane())
 		{
@@ -137,7 +145,9 @@ public class Setup
 	{
 		int[] ids = new int[players.size()];
 		for (int i = 0; i < players.size(); i++)
-			{ ids[i] = players.get(i).getPlayerID(); }
+		{
+			ids[i] = players.get(i).getPlayerID();
+		}
 		return ids;
 	}
 
