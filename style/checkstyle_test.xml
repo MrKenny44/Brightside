@@ -5,6 +5,7 @@
 
 <module name="Checker">
     <module name="TreeWalker">
+
         <!-- Naming Conventions -->
         <module name="PackageName">
             <property name="format" value="^[a-z]+(\.[a-z][a-zA-Z0-9]*)*$"/>
@@ -18,5 +19,50 @@
         <module name="LocalVariableName">
             <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
         </module>
+
+        <!-- Method Length -->
+        <!-- Disabled until project complies -->
+        <!--<module name="MethodLength">
+            <property name="max" value="50"/>
+            <property name="countEmpty" value="false"/>
+        </module>-->
+
+        <!-- Operator line breaks -->
+        <module name="OperatorWrap">
+            <property name="option" value="nl"/>
+            <property name="tokens"
+                      value=" QUESTION, COLON, EQUAL, NOT_EQUAL, DIV,
+                      PLUS, MINUS, STAR, MOD, SR,
+                      BSR, GE, GT, SL, LE,
+                      LT, BXOR, BOR, LOR, BAND,
+                      LAND, LITERAL_INSTANCEOF, TYPE_EXTENSION_AND, ASSIGN, DIV_ASSIGN,
+                      PLUS_ASSIGN, MINUS_ASSIGN, STAR_ASSIGN, MOD_ASSIGN, SR_ASSIGN,
+                      BSR_ASSIGN, SL_ASSIGN, BXOR_ASSIGN, BOR_ASSIGN, BAND_ASSIGN,
+                      METHOD_REF"/>
+        </module>
+
+        <!-- Separator line breaks -->
+        <module name="SeparatorWrap">
+            <property name="option" value="nl"/>
+            <property name="tokens" value="DOT, METHOD_REF"/>
+        </module>
+
+        <!-- Indentation -->
+        <module name="Indentation">
+            <property name="basicOffset" value="4"/>
+            <property name="tabWidth" value="4"/>
+            <property name="caseIndent" value="4"/>              <!-- case blocks indent -->
+            <property name="lineWrappingIndentation" value="4"/> <!-- allow extra indent for wrapped lines -->
+        </module>
+
+        <!-- Braces Style -->
+        <module name="LeftCurly">
+            <property name="option" value="nl"/>
+        </module>
+        <module name="RightCurly">
+            <property name="option" value="alone"/>
+        </module>
+
     </module>
+
 </module>

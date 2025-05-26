@@ -14,7 +14,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MatchControllerTest {
+class MatchControllerTest
+{
 
 	private MatchController matchController;
 
@@ -203,7 +204,9 @@ class MatchControllerTest {
 	void ending_all_turns_should_start_a_new_round()
 	{
 		for(int i = 0; i < matchController.getMatch().activePlayers().size(); i++)
-			{ matchController.endTurn(); }
+		{
+			matchController.endTurn();
+		}
 		assertEquals(2, matchController.rounds());
 	}
 

@@ -71,8 +71,8 @@ class BoardTest
 	@Test void
 	trying_to_move_a_ship_off_of_a_board_fails_and_does_not_change_the_board()
 	{
-		var boardWithShipsInCorners =
-				new Board()
+		var boardWithShipsInCorners
+				= new Board()
 						.placeEntity(new Coordinate(1,1), new Ship(1))
 						.placeEntity(new Coordinate(5,1), new Ship(2));
 

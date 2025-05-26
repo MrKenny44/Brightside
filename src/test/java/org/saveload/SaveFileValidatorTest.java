@@ -59,7 +59,9 @@ class SaveFileValidatorTest
 			assertFalse(saveFileValidator.validate(file));
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Test
@@ -69,10 +71,11 @@ class SaveFileValidatorTest
 		{
 			File txt = File.createTempFile("test", "txt");
 			assertFalse(saveFileValidator.validate(txt));
-
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Test
@@ -85,7 +88,9 @@ class SaveFileValidatorTest
 			assertFalse(saveFileValidator.validate(file));
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Test
@@ -108,7 +113,9 @@ class SaveFileValidatorTest
 			assertFalse(saveFileValidator.validate(file));
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Test
@@ -131,7 +138,9 @@ class SaveFileValidatorTest
 			assertFalse(saveFileValidator.validate(file));
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 }
