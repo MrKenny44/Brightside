@@ -145,9 +145,9 @@ public class Board implements MoveResolver
 
 	public Board moveShip(int playerID, Direction[] movements)
 	{
-		var origin_ship = findShip(playerID);
-		var origin = origin_ship.e1();
-		var movedShip = origin_ship.e2();
+		var originAndShip = findShip(playerID);
+		var origin = originAndShip.e1();
+		var movedShip = originAndShip.e2();
 
 		var result = this;
 
@@ -178,9 +178,9 @@ public class Board implements MoveResolver
 
 	public Board moveShip(int playerID, Direction direction)
 	{
-		var origin_ship = findShip(playerID);
-		var origin = origin_ship.e1();
-		var movedShip = origin_ship.e2();
+		var originAndShip = findShip(playerID);
+		var origin = originAndShip.e1();
+		var movedShip = originAndShip.e2();
 		var target = direction.appliedTo(origin);
 
 		var failure = this;
@@ -197,8 +197,8 @@ public class Board implements MoveResolver
 
 	public MoveResult canSteerShip(int id, Coordinate target)
 	{
-		var origin_ship = findShip(id);
-		var origin = origin_ship.e1();
+		var originAndShip = findShip(id);
+		var origin = originAndShip.e1();
 
 		if(shipAt(target).isPresent())
 			{ return MoveResult.SPACE_IS_OCCUPIED; }
@@ -217,9 +217,9 @@ public class Board implements MoveResolver
 	{
 		if(canSteerShip(id, target).isValid())
 		{
-			var origin_ship = findShip(id);
-			var origin = origin_ship.e1();
-			var movedShip = origin_ship.e2();
+			var originAndShip = findShip(id);
+			var origin = originAndShip.e1();
+			var movedShip = originAndShip.e2();
 
 			clear(origin);
 			placeEntity(target, movedShip);
@@ -235,8 +235,8 @@ public class Board implements MoveResolver
 	public Board shoot(int id, Direction direction)
 	{
 
-		var origin_ship = findShip(id);
-		var origin = origin_ship.e1();
+		var originAndShip = findShip(id);
+		var origin = originAndShip.e1();
 
 		Optional<Integer> hitShipId = Optional.empty();
 
@@ -330,9 +330,9 @@ public class Board implements MoveResolver
 
 	public Board maneuverShip(int id, Coordinate target)
 	{
-		var origin_ship = findShip(id);
-		var origin = origin_ship.e1();
-		var movingShip = origin_ship.e2();
+		var originAndShip = findShip(id);
+		var origin = originAndShip.e1();
+		var movingShip = originAndShip.e2();
 
 		if(canManeuverShip(id, target).isValid())
 		{

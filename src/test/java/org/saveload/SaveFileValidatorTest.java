@@ -22,14 +22,14 @@ class SaveFileValidatorTest
 	File file;
 
 	@BeforeEach
-	void SetUp() throws IOException
+	void setUp() throws IOException
 	{
 		this.saveFileValidator = new SaveFileValidator();
 		this.file = File.createTempFile("test", ".json");
 	}
 
 	@AfterEach
-	void TearDown()
+	void tearDown()
 	{
 		this.saveFileValidator = null;
 		SlotSave slotSave = new SlotSave();
