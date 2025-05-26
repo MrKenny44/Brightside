@@ -7,17 +7,18 @@ import java.util.random.RandomGenerator;
 
 
 /**
- * <p>Dieses Interface ist Teil des <strong>Strategy Patterns</strong>: Es repräsentiert die Strategie,
- * die ein Spielbrett verwendet, um einen Felsen an einer neuen Stelle zu respawnen.
- * Je nachdem, welche Klasse sich dahinter verbirgt, wird diese Entscheidung auf unterschiedliche Weise getroffen.</p>
+ * <p>Dieses Interface ist Teil des <strong>Strategy Patterns</strong>: Es repräsentiert
+ * die Strategie, die ein Spielbrett verwendet, um einen Felsen an einer neuen Stelle zu respawnen.
+ * Je nachdem, welche Klasse sich dahinter verbirgt, wird diese Entscheidung
+ * auf unterschiedliche Weise getroffen.</p>
  */
 public interface RockSpawner
 {
 	Random random = new Random();
 
 	/**
-	 * Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Je nach implementierender Klasse
-	 * werden Felsen auf unterschiedliche Weise verteilt.
+	 * Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Je nach
+	 * implementierender Klasse werden Felsen auf unterschiedliche Weise verteilt.
 	 *
 	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen ist
 	 * @return Das veränderte Spielbrett
@@ -27,10 +28,10 @@ public interface RockSpawner
 	/**
 	 * <p>Dient dazu, zu Spielbeginn Felsen auf dem Spielbrett zu verteilen.</p>
 	 *
-	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird vom Spielbrett delegiert.
-	 * Allerdings wird hier davon ausgegangen, dass zu Spielbeginn ohnehin eine reine Zufallsverteilung
-	 * gewünscht ist. Deshalb wird hier eine Standardimplementierung vorgegeben, die auch in keiner Klasse
-	 * überschrieben wird.</p>
+	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird
+	 * vom Spielbrett delegiert. Allerdings wird hier davon ausgegangen, dass zu Spielbeginn
+	 * ohnehin eine reine Zufallsverteilung gewünscht ist. Deshalb wird hier eine
+	 * Standardimplementierung vorgegeben, die auch in keiner Klasse überschrieben wird.</p>
 	 *
 	 * @param board Das Spielbrett, auf dem Felsen zu verteilen sind.
 	 * @return Das veränderte Spielbrett

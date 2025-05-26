@@ -9,7 +9,11 @@ import java.awt.event.WindowEvent;
 
 public class MatchFrame extends JFrame
 {
-	public MatchFrame(WindowManager windowManager, MatchController controller, int boardWidth, int boardHeight)
+	public MatchFrame(
+			WindowManager windowManager,
+			MatchController controller,
+			int boardWidth,
+			int boardHeight)
 	{
 		this.setTitle("Brightside");
 		this.setIconImage(Gallery.loadPicture("/ships/Schiff_pink.png"));

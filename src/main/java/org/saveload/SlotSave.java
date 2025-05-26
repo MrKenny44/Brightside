@@ -11,11 +11,12 @@ import org.model.match.Match;
 import java.io.*;
 
 /**
- * <p>SlotSave wird zum Speichern und Laden von Spielständen auf den gegebenen Speicherslots verwendet.</p>
+ * <p>SlotSave wird zum Speichern und Laden von Spielständen auf den gegebenen Speicherslots
+ * verwendet.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Implementierung des
- * {@link Persistence}-Interfaces; wird als Parameter in Speicher- und Lade-Methoden vom
- * {@link MatchController} injiziert.</p>
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>:
+ * Implementierung des {@link Persistence}-Interfaces; wird als Parameter in Speicher- und
+ * Lade-Methoden vom {@link MatchController} injiziert.</p>
  */
 public class SlotSave implements Persistence
 {
@@ -81,7 +82,9 @@ public class SlotSave implements Persistence
 		{
 			File directory = new File(SlotSave.SAVE_FOLDER);
 			if (!directory.exists() && !directory.mkdirs())
-				{ throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER); }
+			{
+				throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER);
+			}
 
 			File file = new File(SlotSave.SAVE_FOLDER, slot);
 			try (FileWriter writer = new FileWriter(file))

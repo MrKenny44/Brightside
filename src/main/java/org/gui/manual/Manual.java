@@ -21,7 +21,7 @@ public class Manual extends JDialog
 			.setPrettyPrinting()
 			.create();
 
-	private static final String MANUEL_FILE = "/Manual.json";
+	private static final String MANUAL_FILE = "/Manual.json";
 	private static final Gallery gallery = Gallery.galleryInstance();
 	private static final int BORDER = gallery.scaleWidth(5);
 	private static final int MANUAL_WIDTH = 1700;
@@ -41,13 +41,18 @@ public class Manual extends JDialog
 			}
 		});
 		this.setAlwaysOnTop(true);
-		this.setSize(new Dimension(gallery.scaleWidth(MANUAL_WIDTH), gallery.scaleHeight(MANUAL_HEIGHT)));
+		this.setSize(
+				new Dimension(
+						gallery.scaleWidth(MANUAL_WIDTH),
+						gallery.scaleHeight(MANUAL_HEIGHT)));
 		this.setTitle("Spielanleitung");
 		BufferedImage image = Gallery.loadPicture("/icons/Manual.png");
 		this.setIconImage(image);
 		setup();
 		this.pack();
-		this.setSize(this.getWidth(), this.getHeight() - TASKBAR_SIZE); // Height should not include taskbar
+
+		// Height should not include taskbar
+		this.setSize(this.getWidth(), this.getHeight() - TASKBAR_SIZE);
 		this.setVisible(true);
 		this.setLocationRelativeTo(null);
 	}
@@ -56,7 +61,8 @@ public class Manual extends JDialog
 	{
 		JPanel scrollPanel = new JPanel();
 		scrollPanel.setLayout(new BoxLayout(scrollPanel, BoxLayout.Y_AXIS));
-		scrollPanel.setBorder(BorderFactory.createEmptyBorder(BORDER, BORDER, BORDER, BORDER));
+		scrollPanel.setBorder(
+				BorderFactory.createEmptyBorder(BORDER, BORDER, BORDER, BORDER));
 		List<ManualElement> manualElements = getManuel();
 
 		for(ManualElement me: manualElements)
@@ -82,16 +88,17 @@ public class Manual extends JDialog
 
 		try
 		(
-						InputStream inputStream = getClass().getResourceAsStream(MANUEL_FILE);
-						JsonReader reader
-					= new JsonReader(
-							new InputStreamReader(
-									Objects.requireNonNull(inputStream),
-									StandardCharsets.UTF_8))
+			InputStream inputStream = getClass().getResourceAsStream(MANUAL_FILE);
+			JsonReader reader
+				= new JsonReader(
+						new InputStreamReader(
+								Objects.requireNonNull(inputStream),
+								StandardCharsets.UTF_8));
 		)
 		{
 			JsonElement jsonElement = JsonParser.parseReader(reader);
-			JsonArray jsonArray = jsonElement.getAsJsonObject().getAsJsonArray("Anleitungsinhalt");
+			JsonArray jsonArray
+					= jsonElement.getAsJsonObject().getAsJsonArray("Anleitungsinhalt");
 			for(JsonElement jm: jsonArray)
 			{
 				manualElements.add(deserialize(jm));

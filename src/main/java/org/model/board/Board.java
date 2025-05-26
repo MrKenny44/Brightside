@@ -11,16 +11,19 @@ import java.util.*;
  * einschließlich der spielbaren Schiffe.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Command Patterns</strong>: Das 'Command' ist hier der
- * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben, ausgewertet und durchgeführt wird.</p>
+ * {@link Move} (Spielzug eines Spielers), der dem Spielbrett übergeben, ausgewertet
+ * und durchgeführt wird.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene Möglichkeiten, zu bestimmen,
- * wo ein Felsen respawned wird. Diese Entscheidung trifft das Spielbrett nicht selbst,
- * sondern delegiert dies an einen internen {@link RockSpawner}. Wie die neue Position eines Felsens bestimmt wird,
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene
+ * Möglichkeiten, zu bestimmen, wo ein Felsen respawned wird. Diese Entscheidung trifft das
+ * Spielbrett nicht selbst, sondern delegiert dies an einen internen {@link RockSpawner}.
+ * Wie die neue Position eines Felsens bestimmt wird,
  * hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse als auch ein dekoriertes
- * {@link TranscribingBoard} können hinter dem Interface {@link MoveResolver} stehen. So muss diese Klasse keine
- * Belange des Transpripts enthalten, sondern kann einfach mit einem {@link TranscribingBoard} dekoriert werden.
+ * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse
+ * als auch ein dekoriertes {@link TranscribingBoard} können hinter
+ * dem Interface {@link MoveResolver} stehen. So muss diese Klasse keine Belange des Transpripts
+ * enthalten, sondern kann einfach mit einem {@link TranscribingBoard} dekoriert werden.</p>
  */
 public class Board implements MoveResolver
 {
@@ -108,7 +111,8 @@ public class Board implements MoveResolver
 	 *
 	 * <p>Diese Methode ist Teil des <strong>Command Patterns</strong>: Der Spielzug ({@link Move})
 	 * ist hier das "Command", das die Entscheidung repräsentiert, wie genau der Zug aussehen soll,
-	 * das heißt welche weitere Methode auf dem Spielbrett aufzurufen ist und mit welchen Parametern.</p>
+	 * das heißt welche weitere Methode auf dem Spielbrett aufzurufen ist
+	 * und mit welchen Parametern.</p>
 	 *
 	 * @param move Der durchzuführende Spielzug
 	 * @param playerID Die ID des Spielers, der den Zug macht
@@ -240,7 +244,10 @@ public class Board implements MoveResolver
 
 		Optional<Integer> hitShipId = Optional.empty();
 
-		for(var hitSpace=origin.plus(direction); positionIsInBounds(hitSpace); hitSpace=hitSpace.plus(direction))
+		for(
+				var hitSpace=origin.plus(direction);
+				positionIsInBounds(hitSpace);
+				hitSpace=hitSpace.plus(direction))
 		{
 			var hitShip = shipAt(hitSpace);
 			if(hitShip.isPresent())
@@ -441,10 +448,12 @@ public class Board implements MoveResolver
 
 			switch (collision) {
 				case ROCK_LANDS_ON_ANYTHING
-						-> throw new RuntimeException("Cannot put Rock on non-empty space. This case needs checking.");
+						-> throw new RuntimeException(
+								"Cannot put Rock on non-empty space. This case needs checking.");
 
 				case SHIP_LANDS_ON_SHIP
-						-> throw new RuntimeException("Cannot put ship on other ship. This case needs checking.");
+						-> throw new RuntimeException(
+								"Cannot put ship on other ship. This case needs checking.");
 
 				case MINE_LANDS_ON_MINE
 						-> boardLayout.remove(position);
@@ -497,9 +506,9 @@ public class Board implements MoveResolver
 	/**
 	 * <p>Erzeugt einen neuen Felsen auf einem zufällig ausgewählten Feld.</p>
 	 *
-	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird an den internen {@link RockSpawner} delegiert.
-	 * Je nachdem, welche Klasse dort hinterlegt ist, wird unterschiedlich entschieden, wo ein zerstörter Felsen
-	 * wieder auftauchen soll.</p>
+	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird an den
+	 * internen {@link RockSpawner} delegiert. Je nachdem, welche Klasse dort hinterlegt ist,
+	 * wird unterschiedlich entschieden, wo ein zerstörter Felsen wieder auftauchen soll.</p>
 	 *
 	 * @return Das veränderte Spielbrett
 	 */

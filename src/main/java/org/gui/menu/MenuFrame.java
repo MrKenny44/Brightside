@@ -60,7 +60,10 @@ public class MenuFrame extends JFrame
 	public static JButton configureButton(String text)
 	{
 		JButton b = new JButton(text);
-		b.setPreferredSize(new Dimension(gallery.scaleWidth(BUTTON_WIDTH), gallery.scaleHeight(BUTTON_HEIGHT)));
+		b.setPreferredSize(
+				new Dimension(
+						gallery.scaleWidth(BUTTON_WIDTH),
+						gallery.scaleHeight(BUTTON_HEIGHT)));
 		b.setFont(gallery.getFont(GameFonts.MENU_FONT));
 		b.setForeground(Color.BLACK);
 		return b;

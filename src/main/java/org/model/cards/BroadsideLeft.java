@@ -12,7 +12,10 @@ public class BroadsideLeft implements Card
 {
 
 	@Override
-	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
+	public List<Coordinate> possibleTargets(
+			MoveResolver board,
+			Coordinate playerPosition,
+			int player)
 	{
 		List<Coordinate> possibleTargets = new ArrayList<>();
 		Direction direction = Direction.LEFT;

@@ -69,12 +69,13 @@ public class MatchValidator
 		HashMap<Coordinate, Entity> boardLayout = board.boardLayout();
 		if(boardLayout == null)
 			{ return false; }
-		for (Coordinate coordinate : boardLayout.keySet())
+		for(Coordinate coordinate : boardLayout.keySet())
 		{
 			if(coordinate == null
 					|| coordinateOutOfBounds(coordinate, board)
 					|| boardLayout.get(coordinate) == null
-					|| (boardLayout.get(coordinate).isShip() && coordinate.progress() > board.maxProgress()-1))
+					|| (boardLayout.get(coordinate).isShip()
+						&& coordinate.progress() > board.maxProgress()-1))
 			{
 				return false;
 			}
@@ -130,8 +131,10 @@ public class MatchValidator
 		List<Integer> activePlayers = match.activePlayers();
 		for(Player player : players)
 		{
-			if((!activePlayers.contains(player.getPlayerID()) && !winners.contains(player.getPlayerID()))
-					|| (activePlayers.contains(player.getPlayerID()) && winners.contains(player.getPlayerID())))
+			if((!activePlayers.contains(player.getPlayerID())
+					&& !winners.contains(player.getPlayerID()))
+				|| (activePlayers.contains(player.getPlayerID())
+					&& winners.contains(player.getPlayerID())))
 			{
 				return false;
 			}

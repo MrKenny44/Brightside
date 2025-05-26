@@ -71,7 +71,8 @@ public class LoadSlotsDialog extends JDialog
 			}
 			slotsPanel.add(slotPanel);
 
-			slotsPanel.add(Box.createRigidArea(new Dimension(BOX_WIDTH, BOX_HEIGHT))); // Margin between slots
+			// Margin between slots
+			slotsPanel.add(Box.createRigidArea(new Dimension(BOX_WIDTH, BOX_HEIGHT)));
 		}
 
 		this.add(slotsPanel);

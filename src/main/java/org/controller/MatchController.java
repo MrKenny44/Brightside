@@ -14,8 +14,8 @@ import java.util.HashMap;
 import java.util.List;
 
 /**
- * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne Informationen an die grafische Oberfläche.</p>
- *
+ * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
+ * Informationen an die grafische Oberfläche.</p>
  */
 public class MatchController
 {
@@ -74,8 +74,9 @@ public class MatchController
 				switch (chosenCard)
 				{
 					case LayMines _ -> setAmountOfTargets(2);
-					case Ram _, Steer _, Hook _, Maneuver _ -> setAmountOfTargets(1);
-          default ->
+					case Ram _, Steer _, Hook _, Maneuver _
+							-> setAmountOfTargets(1);
+					default ->
 					{ // Forward, Forward2, Broadside L, Broadside R
 						targets = new Coordinate[0];
 						executeMove();
@@ -228,7 +229,10 @@ public class MatchController
 		if(card != null)
 		{
 			this.hoverTargets
-					= card.possibleTargets(match.board(), match.currentPlayerPosition(), match.currentPlayer());
+					= card.possibleTargets(
+							match.board(),
+							match.currentPlayerPosition(),
+							match.currentPlayer());
 		}
 		else
 			{ this.hoverTargets.clear(); }

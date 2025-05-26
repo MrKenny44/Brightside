@@ -35,7 +35,11 @@ public class MatchPanel extends JPanel
 
 	Timer tileChangeTimer;
 
-	public MatchPanel(MatchController controller ,WindowManager windowManager, int boardWidth, int boardHeight)
+	public MatchPanel(
+			MatchController controller,
+			WindowManager windowManager,
+			int boardWidth,
+			int boardHeight)
 	{
 		this.controller = controller;
 		this.windowManager = windowManager;
@@ -50,7 +54,8 @@ public class MatchPanel extends JPanel
 				gallery.scaleHeight(SCOREBOARD_HEIGHT)));
 
 		centerContainer = new JPanel();
-		centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS)); // Vertical alignment
+		// Vertical alignment
+		centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));
 		centerContainer.setOpaque(false);
 
         // Wrapper Panel contains BoardPanel, so that it doesn't fill the entire screen

@@ -28,19 +28,24 @@ public class TileSheet
 	private TileSheet(String path)
 	{
 		try
-			{ bufferedImage = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream(path))); }
+		{
+			bufferedImage
+					= ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream(path)));
+		}
 		catch (IOException e)
 			{ System.err.println("Beim Laden der Datei ist ein Fehler aufgetreten" + e); }
 	}
 
 	public BufferedImage getTile(int col, int row)
 	{
-		return bufferedImage.getSubimage(col * TILE_WIDTH, row * TILE_HEIGHT, TILE_WIDTH, TILE_HEIGHT);
+		return bufferedImage
+				.getSubimage(col * TILE_WIDTH, row * TILE_HEIGHT, TILE_WIDTH, TILE_HEIGHT);
 	}
 
 	public BufferedImage getCard(int col, int row)
 	{
-		return bufferedImage.getSubimage(col * CARD_WIDTH, row * CARD_HEIGHT, CARD_WIDTH, CARD_HEIGHT);
+		return bufferedImage
+				.getSubimage(col * CARD_WIDTH, row * CARD_HEIGHT, CARD_WIDTH, CARD_HEIGHT);
 	}
 
 }

@@ -12,7 +12,10 @@ public class Hook implements Card
 {
 
 	@Override
-	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
+	public List<Coordinate> possibleTargets(
+			MoveResolver board,
+			Coordinate playerPosition,
+			int player)
 	{
 		Coordinate twoAheadOfPlayer = playerPosition.plus(FORWARD).plus(FORWARD);
 		Coordinate threeAheadOfPlayer = twoAheadOfPlayer.plus(FORWARD);

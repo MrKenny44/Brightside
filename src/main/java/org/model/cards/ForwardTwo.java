@@ -11,7 +11,10 @@ import java.util.List;
 public class ForwardTwo  implements Card{
 
 	@Override
-	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
+	public List<Coordinate> possibleTargets(
+			MoveResolver board,
+			Coordinate playerPosition,
+			int player)
 	{
 		List<Coordinate> possibleTargets = new ArrayList<>();
 		ForwardMove move = new ForwardMove(2);

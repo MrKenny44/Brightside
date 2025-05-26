@@ -13,9 +13,9 @@ import java.io.*;
 /**
  * <p>FileSave wird zum Speichern und Laden von Matches aus externen Speicherdateien verwendet.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>: Implementierung des
- * {@link Persistence}-Interfaces, wird als Parameter in Speicher- und Lade-Methoden vom
- * {@link MatchController} injiziert.</p>
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>:
+ * Implementierung des {@link Persistence}-Interfaces, wird als Parameter in Speicher- und
+ * Lade-Methoden vom {@link MatchController} injiziert.</p>
  */
 public class FileSave implements Persistence
 {

@@ -14,13 +14,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match dafür verantwortlich,
- * anzusagen, wann welcher Spieler dran ist und hält Schritt über die Runden-/, und Zuganzahl.</p>
+ * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match
+ * dafür verantwortlich, anzusagen, wann welcher Spieler dran ist und hält Schritt über
+ * die Runden-/, und Zuganzahl.</p>
  *
- * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist somit dafür
- * verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand an diese zu übergeben
- * sowie den Zustand aus diesen Objekten zu überschreiben. Dafür implementiert Match
- * das {@link MementoOriginator} Interface.</p>
+ * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist
+ * somit dafür verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand
+ * an diese zu übergeben sowie den Zustand aus diesen Objekten zu überschreiben.
+ * Dafür implementiert Match das {@link MementoOriginator} Interface.</p>
  */
 public class Match implements MementoOriginator
 {

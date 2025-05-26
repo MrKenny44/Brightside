@@ -287,7 +287,11 @@ public class WindowManager
 		return rockSpawner;
 	}
 
-	private void createController(Integer playerAmount, Integer maxLane, Integer maxProgress, RockSpawnerSetting rockSpawnerSetting)
+	private void createController(
+			Integer playerAmount,
+			Integer maxLane,
+			Integer maxProgress,
+			RockSpawnerSetting rockSpawnerSetting)
 	{
 		RockSpawner rockSpawner = rockSpawner(rockSpawnerSetting);
 		Setup setup = new Setup();

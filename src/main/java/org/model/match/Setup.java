@@ -8,16 +8,17 @@ import org.model.board.*;
 import org.model.cards.*;
 
 /**
- * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den {@link MatchController}
- * einzubetten.</p>
+ * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den
+ * {@link MatchController} einzubetten.</p>
  *
  * <p>Dafür verwendet diese Klasse das <strong>Builder-Entwurfsmuster</strong>.
- * Das ermöglicht zum einen, dass bestimmte Felder des Matches individuell gesetzt werden können und andere auf ihrem
- * Default-Wert verbleiben können. Zum Anderen wird durch das Builder Pattern verhindert,
- * dass mit dem Konstruktor des Matches, der viele Parameter enthält, direkt interagiert werden muss.</p>
+ * Das ermöglicht zum einen, dass bestimmte Felder des Matches individuell gesetzt werden können
+ * und andere auf ihrem Default-Wert verbleiben können. Zum Anderen wird durch das
+ * Builder Pattern verhindert, dass mit dem Konstruktor des Matches, der viele Parameter enthält,
+ * direkt interagiert werden muss.</p>
  *
- * <p>Durch die "with"-Methoden kann der Builder verkettet aufgebaut werden und so gezielte Änderungen an der
- * Standardspezifikation eines Matches vorgenommen werden.</p>
+ * <p>Durch die "with"-Methoden kann der Builder verkettet aufgebaut werden und so gezielte
+ * Änderungen an der Standardspezifikation eines Matches vorgenommen werden.</p>
  */
 public class Setup
 {
@@ -111,7 +112,8 @@ public class Setup
 	}
 
 	/**
-	 * Erstellung eines MatchControllers, der das neu erstellte Match enthält, finaler Aufruf der Build-Verkettung.
+	 * Erstellung eines MatchControllers, der das neu erstellte Match enthält,
+	 * finaler Aufruf der Build-Verkettung.
 	 * @return MatchController, Bindeglied zwischen GUI und Match
 	 */
 	public MatchController build()
