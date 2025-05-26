@@ -146,7 +146,9 @@ class SlotSaveTest
 	void saving_finished_match_should_return_false()
 	{
 		while(match.activePlayers().size()!=1)
+		{
 			match.executeMove(new ForwardMove(match.board().maxProgress()));
+		}
 		assertFalse(slotSave.save(SlotSave.SAVE_SLOT_DEV, match));
 	}
 

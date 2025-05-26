@@ -68,6 +68,9 @@
             <property name="option" value="alone"/>
         </module>
 
+        <!-- Braces on single-line blocks -->
+        <module name="NeedBraces"/>
+
     </module>
 
     <!-- Line Length -->
