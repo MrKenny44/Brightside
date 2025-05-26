@@ -77,8 +77,8 @@ public class FieldPanel extends JPanel
 		List<Coordinate> possibleTargets = matchPanel.possibleTargets();
 		List<Coordinate> hoverTargets = matchPanel.hoverTargets();
 
-		if ((possibleTargets != null && possibleTargets.contains(c)) ||
-				(hoverTargets != null && hoverTargets.contains(c)))
+		if ((possibleTargets != null && possibleTargets.contains(c))
+				|| (hoverTargets != null && hoverTargets.contains(c)))
 		{
 			markerImage = matchPanel.gallery.markerAtlas.get(2);
 			this.setCursor(new Cursor(Cursor.HAND_CURSOR));

@@ -490,49 +490,18 @@ public class Board implements MoveResolver
 		else if(at(position).isEmpty())
 		{
 			boardLayout.put(position, placedEntity);
+			return tryMoveToWinnerList(placedEntity);
 		}
 		else
 		{
-			var preexistingEntity = at(position).get();
-
-			var collision = placedEntity.landOn(preexistingEntity);
-
-			switch (collision)
-			{
-				case ROCK_LANDS_ON_ANYTHING
-						-> throw new RuntimeException(
-								"Cannot put Rock on non-empty space. This case needs checking.");
-
-				case SHIP_LANDS_ON_SHIP
-						-> throw new RuntimeException(
-								"Cannot put ship on other ship. This case needs checking.");
-
-				case MINE_LANDS_ON_MINE
-						-> boardLayout.remove(position);
-
-				case MINE_LANDS_ON_ROCK ->
-				{
-					boardLayout.remove(position);
-					spawnRock();
-				}
-
-				case MINE_LANDS_ON_SHIP
-						-> setBack(((Ship) preexistingEntity).playerID());
-
-				case SHIP_LANDS_ON_MINE ->
-				{
-					boardLayout.put(position, placedEntity);
-					setBack(((Ship) placedEntity).playerID());
-				}
-				case SHIP_LANDS_ON_ROCK ->
-				{
-					boardLayout.put(position, placedEntity);
-					setBack(((Ship) placedEntity).playerID());
-					spawnRock();
-				}
-			}
+			return placeEntityResolvingCollisions(position, placedEntity)
+					.tryMoveToWinnerList(placedEntity);
 		}
 
+	}
+
+	private Board tryMoveToWinnerList(Entity placedEntity)
+	{
 		if (placedEntity.isShip())
 		{
 			var placedShipID = ((Ship) placedEntity).playerID();
@@ -542,6 +511,50 @@ public class Board implements MoveResolver
 				winners.add(placedShipID);
 				var shipPosition = findShip(placedShipID).e1();
 				this.clear(shipPosition);
+			}
+		}
+
+		return this;
+	}
+
+	private Board placeEntityResolvingCollisions(Coordinate position, Entity placedEntity)
+	{
+		var preexistingEntity = at(position).get();
+
+		var collision = placedEntity.landOn(preexistingEntity);
+
+		switch (collision)
+		{
+			case ROCK_LANDS_ON_ANYTHING
+					-> throw new RuntimeException(
+							"Cannot put Rock on non-empty space. This case needs checking.");
+
+			case SHIP_LANDS_ON_SHIP
+					-> throw new RuntimeException(
+							"Cannot put ship on other ship. This case needs checking.");
+
+			case MINE_LANDS_ON_MINE
+					-> boardLayout.remove(position);
+
+			case MINE_LANDS_ON_ROCK ->
+			{
+				boardLayout.remove(position);
+				spawnRock();
+			}
+
+			case MINE_LANDS_ON_SHIP
+					-> setBack(((Ship) preexistingEntity).playerID());
+
+			case SHIP_LANDS_ON_MINE ->
+			{
+				boardLayout.put(position, placedEntity);
+				setBack(((Ship) placedEntity).playerID());
+			}
+			case SHIP_LANDS_ON_ROCK ->
+			{
+				boardLayout.put(position, placedEntity);
+				setBack(((Ship) placedEntity).playerID());
+				spawnRock();
 			}
 		}
 
