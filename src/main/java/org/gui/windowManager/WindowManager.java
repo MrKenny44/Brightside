@@ -51,6 +51,7 @@ public class WindowManager
 		menuFrame.setupMenu();
 		showMenu();
 	}
+
 	public void createGame()
 	{
 		int progress = this.controller.getMatch().board().maxProgress();
@@ -106,6 +107,7 @@ public class WindowManager
 			manualDialog.setVisible(true);
 		}
 	}
+
 	public void showMatch()
 	{
 		if (doesMatchExist())

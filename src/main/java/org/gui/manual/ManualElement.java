@@ -1,4 +1,5 @@
 package org.gui.manual;
+
 import org.gui.util.Gallery;
 import java.awt.image.BufferedImage;
 

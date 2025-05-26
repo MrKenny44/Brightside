@@ -9,5 +9,6 @@ package org.memento;
 public interface MementoOriginator
 {
     IMemento stateInMemento();
+
     void stateFromMemento(IMemento memento);
 }

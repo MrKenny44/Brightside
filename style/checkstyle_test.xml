@@ -27,6 +27,11 @@
             <property name="countEmpty" value="false"/>
         </module>-->
 
+        <!-- Empty Lines Between Declarations -->
+        <module name="EmptyLineSeparator">
+            <property name="allowNoEmptyLineBetweenFields" value="true"/>
+        </module>
+
         <!-- Operator line breaks -->
         <module name="OperatorWrap">
             <property name="option" value="nl"/>
