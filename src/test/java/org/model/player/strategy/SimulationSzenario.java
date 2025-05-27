@@ -2,6 +2,7 @@ package org.model.player.strategy;
 
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
+import org.model.board.MeanRockSpawner;
 import org.model.cards.Card;
 import org.model.cards.ForwardOne;
 import org.model.entities.Mine;
