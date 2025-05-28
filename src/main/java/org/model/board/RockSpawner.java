@@ -71,6 +71,7 @@ public interface RockSpawner
 	{
 		return board.boardLayout().entrySet().stream()
 				.filter(entry -> entry.getValue().isShip())
+				.filter(entry -> entry.getKey().progress() < board.maxProgress())
 				.map(entry -> entry.getKey().progress())
 				.max(Integer::compare)
 				.orElse(1);

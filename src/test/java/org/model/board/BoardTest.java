@@ -482,4 +482,23 @@ class BoardTest
 		assertEquals(expectedPositions, selectedPositions);
 	}
 
+	@Test void
+	if_every_position_on_last_progress_is_occupied_mean_rock_spawning_still_handles_respawn_correctly_which_means_spawner_does_not_try_to_spawn_beyond_board_dimensions()
+	{
+		assertDoesNotThrow(() -> {
+			var board = new Board(5, 10, new MeanRockSpawner())
+					.placeEntity(new Coordinate(1, 10), new Rock())
+					.placeEntity(new Coordinate(2, 10), new Rock())
+					.placeEntity(new Coordinate(3, 10), new Rock())
+					.placeEntity(new Coordinate(4, 10), new Rock())
+					.placeEntity(new Coordinate(5, 10), new Rock())
+					.placeEntity(new Coordinate(1, 9), new Rock())
+					.placeEntity(new Coordinate(2, 9), new Ship(1))
+					.placeEntity(new Coordinate(2, 8), new Ship(2));
+
+			Coordinate target = new Coordinate(2, 10);
+			board.maneuverShip(2, target);
+		});
+	}
+
 }
