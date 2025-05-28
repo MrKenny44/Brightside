@@ -204,6 +204,7 @@ public class Gallery
 		icons.add(loadPicture("/icons/Manual.png"));
 		icons.add(loadPicture("/icons/Next.png"));
 		icons.add(loadPicture("/icons/Safe.png"));
+		icons.add(loadPicture("/icons/Transkript.png"));
 	}
 
 	public int scaleWidth(int width)

@@ -49,7 +49,7 @@ public class NavigationPanel extends JPanel
 		endTurn.addActionListener(_ -> matchPanel.endTurn());
 
 		JButton transcriptToClipboard = createButton("Transkript");
-		//transcriptToClipboard.setIcon(gallery.getIcon(3)); // choose your icon
+		transcriptToClipboard.setIcon(gallery.getIcon(5)); // choose your icon
 		transcriptToClipboard.addActionListener(_ -> matchPanel.transcriptToClipboard());
 
 		this.add(back);
