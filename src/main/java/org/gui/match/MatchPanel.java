@@ -179,6 +179,7 @@ public class MatchPanel extends JPanel
 		centerContainer.removeAll();
 		southPanel.removeAll();
 		centerContainer.setLayout(new BorderLayout());
+		navPanel.showTranskript();
 		JLabel winnerText = new JLabel("Game Over");
 		winnerText.setHorizontalAlignment(SwingConstants.CENTER);
 		winnerText.setVerticalAlignment(SwingConstants.CENTER);
