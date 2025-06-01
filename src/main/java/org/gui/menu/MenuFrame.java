@@ -60,7 +60,10 @@ public class MenuFrame extends JFrame
 	public static JButton configureButton(String text)
 	{
 		JButton b = new JButton(text);
-		b.setPreferredSize(new Dimension(gallery.scaleWidth(BUTTON_WIDTH), gallery.scaleHeight(BUTTON_HEIGHT)));
+		b.setPreferredSize(
+				new Dimension(
+						gallery.scaleWidth(BUTTON_WIDTH),
+						gallery.scaleHeight(BUTTON_HEIGHT)));
 		b.setFont(gallery.getFont(GameFonts.MENU_FONT));
 		b.setForeground(Color.BLACK);
 		return b;
@@ -88,7 +91,9 @@ public class MenuFrame extends JFrame
 	private MenuPanel getMenuPanel()
 	{
 		if(menuPanel == null)
-			{ menuPanel = new MenuPanel(windowManager); }
+		{
+			menuPanel = new MenuPanel(windowManager);
+		}
 
 		return menuPanel;
 	}
@@ -96,7 +101,9 @@ public class MenuFrame extends JFrame
 	private SettingPanel getSettingPanel()
 	{
 		if(settingPanel == null)
-			{ settingPanel = new SettingPanel(windowManager); }
+		{
+			settingPanel = new SettingPanel(windowManager);
+		}
 
 		return settingPanel;
 	}

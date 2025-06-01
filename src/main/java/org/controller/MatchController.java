@@ -21,8 +21,8 @@ import java.util.HashMap;
 import java.util.List;
 
 /**
- * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne Informationen an die grafische Oberfläche.</p>
- *
+ * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
+ * Informationen an die grafische Oberfläche.</p>
  */
 public class MatchController implements ObserverSubject
 {
@@ -124,13 +124,16 @@ public class MatchController implements ObserverSubject
 			);
 
 			if (possibleTargets.isEmpty())
-				{ requiredFields = -1; /* Error: "No possible target" */ }
+			{
+				requiredFields = -1; // Error: "No possible target"
+			}
 			else
 			{
 				switch (chosenCard)
 				{
 					case LayMines _ -> setAmountOfTargets(2);
-					case Ram _, Steer _, Hook _, Maneuver _ -> setAmountOfTargets(1);
+					case Ram _, Steer _, Hook _, Maneuver _
+							-> setAmountOfTargets(1);
 					default ->
 					{ // Forward, Forward2, Broadside L, Broadside R
 						targets = new Coordinate[0];
@@ -152,10 +155,14 @@ public class MatchController implements ObserverSubject
 	public void setTarget(Coordinate target)
 	{
 		if(lockedCard == null)
-			{return; }
+		{
+			return;
+		}
 
 		if (!possibleTargets.contains(target))
-			{return; }
+		{
+			return;
+		}
 
 		for (int i = 0; i < targets.length && targets.length > 1; i++)
 		{
@@ -170,7 +177,9 @@ public class MatchController implements ObserverSubject
 		}
 		this.targets[targetIndex] = target;
 		if (targetIndex == targets.length - 1)
-		{executeMove();}
+		{
+			executeMove();
+		}
 		else
 		{
 			targetIndex++;
@@ -186,7 +195,9 @@ public class MatchController implements ObserverSubject
 		for (Coordinate target : targets)
 		{
 			if (target != null)
-				{ targetsCpy[indexCpy++] = target; }
+			{
+				targetsCpy[indexCpy++] = target;
+			}
 		}
 		return targetsCpy;
 	}
@@ -328,15 +339,22 @@ public class MatchController implements ObserverSubject
 	public void setHoverTargets(Card card)
 	{
 		if(lockedCard != null && card != null && !lockedCard.equals(card))
-			{ resetGUIParameters(); }
+		{
+			resetGUIParameters();
+		}
 
 		if(card != null)
 		{
 			this.hoverTargets
-					= card.possibleTargets(match.board(), match.currentPlayerPosition(), match.currentPlayer());
+					= card.possibleTargets(
+							match.board(),
+							match.currentPlayerPosition(),
+							match.currentPlayer());
 		}
 		else
-			{ this.hoverTargets.clear(); }
+		{
+			this.hoverTargets.clear();
+		}
 	}
 
 	public List<Coordinate> hoverTargets()

@@ -24,9 +24,13 @@ public class Loadout
 	public Card chooseCard(int cardNumber)
 	{
 		if(hand.isEmpty() ||cardNumber < 0 || cardNumber >= hand.size())
-			{ return null; }
+		{
+			return null;
+		}
 		else
-			{ return hand.get(cardNumber); }
+		{
+			return hand.get(cardNumber);
+		}
 	}
 
 	public void shuffleDrawPile()
@@ -37,10 +41,14 @@ public class Loadout
 	public Loadout drawCards(int howMany)
 	{
 		if(howMany <= 0 || (drawPile.isEmpty() && discardPile.isEmpty()))
-			{ return this; }
+		{
+			return this;
+		}
 
 		if(drawPile.isEmpty())
-			{ resetPiles(); }
+		{
+			resetPiles();
+		}
 
 		Card draw = drawPile.getLast();
 		hand.add(draw);

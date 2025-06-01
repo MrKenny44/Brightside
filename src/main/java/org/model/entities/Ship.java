@@ -2,17 +2,8 @@ package org.model.entities;
 
 import org.model.board.Collision;
 
-public class Ship implements Entity
+public record Ship(int playerID) implements Entity
 {
-
-	final private int playerID;
-
-	public Ship(int playerID)
-	{
-		this.playerID = playerID;
-	}
-
-
 	@Override
 	public boolean isShip()
 	{
@@ -25,10 +16,6 @@ public class Ship implements Entity
 		return playerID == this.playerID;
 	}
 
-	public int playerID()
-	{
-		return this.playerID;
-	}
 
 	@Override
 	public boolean isMine()
@@ -51,12 +38,13 @@ public class Ship implements Entity
 	@Override
 	public Collision landOn(Entity other)
 	{
-		return switch(other)
+		return switch (other)
 		{
 			case Mine ignore -> Collision.SHIP_LANDS_ON_MINE;
 			case Rock ignore -> Collision.SHIP_LANDS_ON_ROCK;
 			case Ship ignore -> Collision.SHIP_LANDS_ON_SHIP;
-			default -> throw new RuntimeException("There was a type of entity collision that is unaccounted for.");
+			default -> throw new RuntimeException(
+					"There was a type of entity collision that is unaccounted for.");
 		};
 	}
 

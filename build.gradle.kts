@@ -2,6 +2,7 @@ plugins {
     application
     java
     jacoco
+    checkstyle
 }
 
 group = "org.modellierung-gamification"
@@ -51,6 +52,30 @@ tasks.jacocoTestReport { //Der Bericht wird immer nach dem Testlauf generiert. F
     reports {
         xml.required.set(false)
         csv.required.set(false)
+        html.required.set(true)
+    }
+}
+
+checkstyle {
+    toolVersion = "10.24.0"
+    isShowViolations = true
+}
+
+tasks.checkstyleMain {
+    configFile = file("style/checkstyle_main.xml")
+    source = sourceSets["main"].allJava
+    classpath = sourceSets["main"].compileClasspath
+}
+
+tasks.checkstyleTest {
+    configFile = file("style/checkstyle_test.xml")
+    source = sourceSets["test"].allJava
+    classpath = sourceSets["test"].compileClasspath
+}
+
+tasks.withType<Checkstyle> {
+    reports {
+        xml.required.set(false)
         html.required.set(true)
     }
 }

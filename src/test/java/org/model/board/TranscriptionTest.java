@@ -6,7 +6,7 @@ import org.model.moves.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TranscriptionTest
+class TranscriptionTest
 {
 	@Test void
 	transcribing_a_broadside_move_names_the_move_and_the_direction_of_firing()
@@ -61,9 +61,11 @@ public class TranscriptionTest
 		LiveTranscript liveTranscript = board.getTranscript();
 		MoveResolver decoratedBoard = (MoveResolver) board;
 
-		var targets = new Coordinate[]{
-				new Coordinate(1,8),
-				new Coordinate(4,8)};
+		var targets = new Coordinate[]
+		{
+			new Coordinate(1,8),
+			new Coordinate(4,8)
+		};
 
 		decoratedBoard.placeEntity(new Coordinate(2,4), new Ship(0))
 				.makeMove(new LayMinesMove(targets), 0);

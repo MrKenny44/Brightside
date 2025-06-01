@@ -12,7 +12,10 @@ public class Steer implements Card
 {
 
 	@Override
-	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
+	public List<Coordinate> possibleTargets(
+			MoveResolver board,
+			Coordinate playerPosition,
+			int player)
 	{
 		List<Coordinate> possibleTargets = new ArrayList<>();
 		Coordinate forwardRight = playerPosition.plus(Direction.FORWARD).plus(Direction.RIGHT);
@@ -21,10 +24,14 @@ public class Steer implements Card
 		SteerMove steerLeft = new SteerMove(forwardLeft);
 
 		if(board.canMakeMove(steerRight, player).isValid())
-			{ possibleTargets.add(forwardRight); }
+		{
+			possibleTargets.add(forwardRight);
+		}
 
 		if(board.canMakeMove(steerLeft, player).isValid())
-			{ possibleTargets.add(forwardLeft); }
+		{
+			possibleTargets.add(forwardLeft);
+		}
 
 		return possibleTargets;
 	}

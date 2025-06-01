@@ -2,7 +2,7 @@ package org.gui.match;
 
 import org.gui.util.Gallery;
 import org.model.cards.Card;
-import org.tiles.TileSheet;
+import org.gui.util.TileSheet;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
@@ -26,7 +26,10 @@ public class CardPanel extends JPanel implements MouseListener
 		this.card = card;
 		this.setFocusable(true);
 		this.requestFocusInWindow();
-		this.setPreferredSize(new Dimension(gallery.scaleWidth((CARD_WIDTH)), gallery.scaleHeight(CARD_HEIGHT)));
+		this.setPreferredSize(
+				new Dimension(
+						gallery.scaleWidth((CARD_WIDTH)),
+						gallery.scaleHeight(CARD_HEIGHT)));
 		this.setOpaque(false);
 		this.setLayout(new FlowLayout(FlowLayout.CENTER));
 		this.addMouseListener(this);
@@ -48,8 +51,7 @@ public class CardPanel extends JPanel implements MouseListener
 	public void paintComponent(Graphics g)
 	{
 		super.paintComponent(g);
-		g.drawImage
-		(
+		g.drawImage(
 			matchPanel.gallery.cards.get(card.getClass().toString()),
 			0,
 			0,

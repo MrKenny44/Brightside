@@ -18,13 +18,17 @@ public class SHA256
 			return Base64.getEncoder().encodeToString(hashedByteArray);
 		}
 		catch (NoSuchAlgorithmException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	boolean verifyHash(String originalText, String originalHash)
 	{
 		if(originalHash == null || originalHash.isEmpty())
-			{ return false; }
+		{
+			return false;
+		}
 		String newHash = encodeText(originalText);
 		return originalHash.equals(newHash);
 	}

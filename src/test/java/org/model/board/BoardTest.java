@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class BoardTest
+class BoardTest
 {
 
 	@Test void
@@ -71,8 +71,8 @@ public class BoardTest
 	@Test void
 	trying_to_move_a_ship_off_of_a_board_fails_and_does_not_change_the_board()
 	{
-		var boardWithShipsInCorners =
-				new Board()
+		var boardWithShipsInCorners
+				= new Board()
 						.placeEntity(new Coordinate(1,1), new Ship(1))
 						.placeEntity(new Coordinate(5,1), new Ship(2));
 
@@ -482,8 +482,8 @@ public class BoardTest
 		assertEquals(expectedPositions, selectedPositions);
 	}
 
-	@Test
-	void if_every_position_on_last_progress_is_occupied_mean_rock_spawning_still_handles_respawn_correctly_which_means_spawner_does_not_try_to_spawn_beyond_board_dimensions()
+	@Test void
+	if_every_position_on_last_progress_is_occupied_mean_rock_spawning_still_handles_respawn_correctly_which_means_spawner_does_not_try_to_spawn_beyond_board_dimensions()
 	{
 		assertDoesNotThrow(() -> {
 			var board = new Board(5, 10, new MeanRockSpawner())

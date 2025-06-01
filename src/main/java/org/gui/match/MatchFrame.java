@@ -9,7 +9,11 @@ import java.awt.event.WindowEvent;
 
 public class MatchFrame extends JFrame
 {
-	public MatchFrame(WindowManager windowManager, MatchController controller, int boardWidth, int boardHeight)
+	public MatchFrame(
+			WindowManager windowManager,
+			MatchController controller,
+			int boardWidth,
+			int boardHeight)
 	{
 		this.setTitle("Brightside");
 		this.setIconImage(Gallery.loadPicture("/ships/Schiff_pink.png"));
@@ -20,8 +24,7 @@ public class MatchFrame extends JFrame
 			@Override
 			public void windowClosing(WindowEvent e)
 			{
-				int result = JOptionPane.showConfirmDialog
-				(
+				int result = JOptionPane.showConfirmDialog(
 					MatchFrame.this,
 					"Möchten Sie das Fenster wirklich schließen?",
 					"Bestätigung",
@@ -29,7 +32,9 @@ public class MatchFrame extends JFrame
 				);
 
 				if (result == JOptionPane.YES_OPTION)
-					{ System.exit(0); }
+				{
+					System.exit(0);
+				}
 			}
 		});
 

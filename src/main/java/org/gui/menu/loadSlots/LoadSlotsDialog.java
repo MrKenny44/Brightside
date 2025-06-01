@@ -71,7 +71,8 @@ public class LoadSlotsDialog extends JDialog
 			}
 			slotsPanel.add(slotPanel);
 
-			slotsPanel.add(Box.createRigidArea(new Dimension(BOX_WIDTH, BOX_HEIGHT))); // Margin between slots
+			// Margin between slots
+			slotsPanel.add(Box.createRigidArea(new Dimension(BOX_WIDTH, BOX_HEIGHT)));
 		}
 
 		this.add(slotsPanel);
@@ -91,7 +92,9 @@ public class LoadSlotsDialog extends JDialog
 	public void loadSlot(Object buttonObj)
 	{
 		if (buttonObj == null)
-			{ return; }
+		{
+			return;
+		}
 
 		JButton button = (JButton) buttonObj;
 
@@ -103,7 +106,9 @@ public class LoadSlotsDialog extends JDialog
 	private  void deleteFile(Object buttonObj)
 	{
 		if (buttonObj == null)
-			{ return; }
+		{
+			return;
+		}
 
 		JButton button = (JButton) buttonObj;
 		Container panel = button.getParent();

@@ -126,7 +126,10 @@ public class SettingPanel extends JPanel
 
 		inputPanel.setOpaque(false);
 		inputPanel.setBackground(new Color(200,200,200,100));
-		inputPanel.setPreferredSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(900)));
+		inputPanel.setPreferredSize(
+				new Dimension(
+						gallery.scaleWidth(600),
+						gallery.scaleHeight(900)));
 
 		this.add(inputPanel, BorderLayout.CENTER);
 	}
@@ -136,7 +139,9 @@ public class SettingPanel extends JPanel
 		Object source = e.getSource();
 
 		if (source instanceof JRadioButton radioButton)
-			{ this.playerAmount = Integer.parseInt(radioButton.getText()); }
+		{
+			this.playerAmount = Integer.parseInt(radioButton.getText());
+		}
 	}
 
 	private void rockRadioButtonSelected(ActionEvent e)
@@ -205,7 +210,9 @@ public class SettingPanel extends JPanel
 			JRadioButton radioButton  = new JRadioButton(radioTexts.get(textNum));
 
 			if (textNum == 0)
-				{ radioButton.setSelected(true); }
+			{
+				radioButton.setSelected(true);
+			}
 
 			radioButton.setOpaque(false);
 			radioButton.setForeground(Color.BLACK);
@@ -221,7 +228,11 @@ public class SettingPanel extends JPanel
 
 	public void startGame()
 	{
-		this.windowManager.gameSettings(this.playerAmount, this.maxLane, this.maxProgress, this.rockSpawnerEnum);
+		this.windowManager.gameSettings(
+				this.playerAmount,
+				this.maxLane,
+				this.maxProgress,
+				this.rockSpawnerEnum);
 		this.windowManager.showMatch();
 		this.windowManager.closeGameSettings();
 	}

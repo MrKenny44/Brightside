@@ -19,13 +19,19 @@ public class AutoSaving
 		{
 			File directory = new File(SlotSave.SAVE_FOLDER);
 			if (!directory.exists() && !directory.mkdirs())
-				{ throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER); }
+			{
+				throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER);
+			}
 			File file = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
 			try (FileWriter writer = new FileWriter(file))
-				{ writer.write(matchJson); }
+			{
+				writer.write(matchJson);
+			}
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 }

@@ -15,21 +15,21 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-public class SaveFileValidatorTest
+class SaveFileValidatorTest
 {
 
 	SaveFileValidator saveFileValidator;
 	File file;
 
 	@BeforeEach
-	void SetUp() throws IOException
+	void setUp() throws IOException
 	{
 		this.saveFileValidator = new SaveFileValidator();
 		this.file = File.createTempFile("test", ".json");
 	}
 
 	@AfterEach
-	void TearDown()
+	void tearDown()
 	{
 		this.saveFileValidator = null;
 		SlotSave slotSave = new SlotSave();
@@ -59,7 +59,9 @@ public class SaveFileValidatorTest
 			assertFalse(saveFileValidator.validate(file));
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Test
@@ -69,10 +71,11 @@ public class SaveFileValidatorTest
 		{
 			File txt = File.createTempFile("test", "txt");
 			assertFalse(saveFileValidator.validate(txt));
-
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Test
@@ -85,7 +88,9 @@ public class SaveFileValidatorTest
 			assertFalse(saveFileValidator.validate(file));
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Test
@@ -108,7 +113,9 @@ public class SaveFileValidatorTest
 			assertFalse(saveFileValidator.validate(file));
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Test
@@ -131,7 +138,9 @@ public class SaveFileValidatorTest
 			assertFalse(saveFileValidator.validate(file));
 		}
 		catch (IOException e)
-			{ throw new RuntimeException(e); }
+		{
+			throw new RuntimeException(e);
+		}
 	}
 
 }

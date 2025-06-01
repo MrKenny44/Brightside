@@ -12,7 +12,9 @@ public class LayMines  implements Card{
     private final int minesRange = 4;
 
     @Override
-    public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
+    public List<Coordinate> possibleTargets(MoveResolver board,
+                                            Coordinate playerPosition,
+                                            int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
         for(int i = 1; i < board.maxLane(); i++)

@@ -1,4 +1,4 @@
-package org.tiles;
+package org.gui.util;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -8,7 +8,7 @@ import java.util.Objects;
 public class TileSheet
 {
 
-	private BufferedImage tileSheet;
+	private BufferedImage bufferedImage;
 	public static final int TILE_WIDTH = 32;
 	public static final int TILE_HEIGHT = 32;
 	public static final int CARD_HEIGHT = 332; //332
@@ -28,19 +28,26 @@ public class TileSheet
 	private TileSheet(String path)
 	{
 		try
-			{ tileSheet = ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream(path))); }
+		{
+			bufferedImage
+					= ImageIO.read(Objects.requireNonNull(getClass().getResourceAsStream(path)));
+		}
 		catch (IOException e)
-			{ System.err.println("Beim Laden der Datei ist ein Fehler aufgetreten" + e); }
+		{
+			System.err.println("Beim Laden der Datei ist ein Fehler aufgetreten" + e);
+		}
 	}
 
 	public BufferedImage getTile(int col, int row)
 	{
-		return tileSheet.getSubimage(col * TILE_WIDTH, row * TILE_HEIGHT, TILE_WIDTH, TILE_HEIGHT);
+		return bufferedImage
+				.getSubimage(col * TILE_WIDTH, row * TILE_HEIGHT, TILE_WIDTH, TILE_HEIGHT);
 	}
 
 	public BufferedImage getCard(int col, int row)
 	{
-		return tileSheet.getSubimage(col * CARD_WIDTH, row * CARD_HEIGHT, CARD_WIDTH, CARD_HEIGHT);
+		return bufferedImage
+				.getSubimage(col * CARD_WIDTH, row * CARD_HEIGHT, CARD_WIDTH, CARD_HEIGHT);
 	}
 
 }

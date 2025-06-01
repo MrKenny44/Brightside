@@ -1,7 +1,7 @@
 package org.gui.util;
 
 import org.model.cards.*;
-import org.tiles.TileSheet;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
@@ -9,10 +9,22 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.*;
+import java.util.List;
+
+/**
+ * Diese Klasse verwaltet die Sprites und Fonts für die grafische Oberfläche.
+ *
+ * <p>Diese Klasse implementiert das <strong>Singleton Entwurfsmuster</strong>:
+ *
+ * <p>Beim Programmstart wird eine Instanz dieser Klasse erstellt.
+ * Anschließend referenziert jeder Aufruf nur noch
+ * diese Instanz. Dadurch wird sichergestellt,
+ * dass alle Assets nur einmal in den Speicher geladen werden.
+ */
 
 public class Gallery
 {
-	private static Gallery INSTANCE;
+	private static final Gallery instance = new Gallery();
 
 	private static final int DEFAULT_MENU_FONT_SIZE = 50;
 	private static final int DEFAULT_SCOREBOARD_FONT_SIZE = 25;
@@ -27,21 +39,21 @@ public class Gallery
 	public static final int MARKER_COUNT = 3;
 	public static final int MINE_COUNT = 1;
 
-	private static final String wavesPfad = "/waves/waves.png";
-	private static final String rockPfad = "/rocks/Felsen_oben.png";
-	private static final String shipPfad = "/ships/Schiffe.png";
-	private static final String cardPfad = "/cards/cards_ger.png";
-	private static final String markerPfad = "/marker/Fieldmarker_64x32.png";
-	private static final String minePfad = "/mine/Mine.png";
-	private static final String shipHighlightPfad = "/ships/Schiff_ausgewaehlt.png";
+	private static final String WAVES_PFAD = "/waves/waves.png";
+	private static final String ROCK_PFAD = "/rocks/Felsen_oben.png";
+	private static final String SHIP_PFAD = "/ships/Schiffe.png";
+	private static final String CARD_PFAD = "/cards/cards_ger.png";
+	private static final String MARKER_PFAD = "/marker/Fieldmarker_64x32.png";
+	private static final String MINE_PFAD = "/mine/Mine.png";
+	private static final String SHIP_HIGHLIGHT_PFAD = "/ships/Schiff_ausgewaehlt.png";
 
-	public ArrayList<BufferedImage> backgrounds = new ArrayList<>();
-	public ArrayList<BufferedImage> waveAtlas;
-	public ArrayList<BufferedImage> rockAtlas;
-	public ArrayList<BufferedImage> shipAtlas;
-	public ArrayList<BufferedImage> markerAtlas;
-	public ArrayList<BufferedImage> mineAtlas;
-	public ArrayList<BufferedImage> icons;
+	public List<BufferedImage> backgrounds = new ArrayList<>();
+	public List<BufferedImage> waveAtlas;
+	public List<BufferedImage> rockAtlas;
+	public List<BufferedImage> shipAtlas;
+	public List<BufferedImage> markerAtlas;
+	public List<BufferedImage> mineAtlas;
+	public List<BufferedImage> icons;
 	public Map<String, BufferedImage> cards;
 	public BufferedImage shipHighlight;
 
@@ -50,15 +62,19 @@ public class Gallery
 	GraphicsConfiguration gc = gd.getDefaultConfiguration();
 	AffineTransform transform = gc.getDefaultTransform();
 
-	private final Map<GameFonts, Font> fontMap = new HashMap<>();
+	private final EnumMap<GameFonts, Font> fontMap = new EnumMap<>(GameFonts.class);
 
 	public static BufferedImage loadPicture(String file)
 	{
 		BufferedImage image = null;
 		try
-			{ image = ImageIO.read(Objects.requireNonNull(Gallery.class.getResourceAsStream(file))); }
+		{
+			image = ImageIO.read(Objects.requireNonNull(Gallery.class.getResourceAsStream(file)));
+		}
 		catch (IOException ioException)
-			{ System.err.println(ioException.getMessage()); }
+		{
+			System.err.println(ioException.getMessage());
+		}
 
 		return image;
 	}
@@ -79,52 +95,28 @@ public class Gallery
 		);
 	}
 
-	public int scaleWidth(int width)
-	{
-		int scaled;
-		float temp = ((float) width / (float) DEFAULT_WINDOW_WIDTH * (float) gd.getDisplayMode().getWidth());
-		double scaleX = 1 + (1 - transform.getScaleX());
-		scaled = (int) (temp * scaleX);
-
-		if(scaled <= 0)
-			{ return width; }
-		else
-			{ return scaled; }
-	}
-
-	public int scaleHeight(int height)
-	{
-		int scaled;
-		float temp = ((float) height / (float) DEFAULT_WINDOW_HEIGHT * (float) gd.getDisplayMode().getHeight());
-		// TODO: This math is sus. Was this intended?
-		double scaleY = 1 + (1 - transform.getScaleY());
-		scaled = (int) (temp * scaleY);
-		if (scaled <= 0)
-			{ return height; }
-		else
-			{ return scaled; }
-	}
-
 	private Gallery()
 	{
-		waveAtlas = loadFiles(wavesPfad, WAVES_COUNT);
-		rockAtlas = loadFiles(rockPfad, ROCK_COUNT);
-		shipAtlas = loadFiles(shipPfad, SHIP_COUNT);
-		markerAtlas = loadFiles(markerPfad, MARKER_COUNT);
-		mineAtlas = loadFiles(minePfad, MINE_COUNT);
-		shipHighlight = loadFile(shipHighlightPfad);
+		waveAtlas = loadFiles(WAVES_PFAD, WAVES_COUNT);
+		rockAtlas = loadFiles(ROCK_PFAD, ROCK_COUNT);
+		shipAtlas = loadFiles(SHIP_PFAD, SHIP_COUNT);
+		markerAtlas = loadFiles(MARKER_PFAD, MARKER_COUNT);
+		mineAtlas = loadFiles(MINE_PFAD, MINE_COUNT);
+		shipHighlight = loadFile(SHIP_HIGHLIGHT_PFAD);
 		cards = loadCards();
 		loadBackgrounds();
 		fillFontMap();
 		fillIcons();
 	}
 
+	/**
+	 * Diese Methode erlaubt Zugriff auf die Instance der Gallery Klasse und ist Teil des
+	 * Singleton Entwurfsmusters.
+	 * @return instance : Instanz der Gallery Klasse
+	 */
 	public static Gallery galleryInstance()
 	{
-		if(INSTANCE == null)
-			{ INSTANCE = new Gallery(); }
-
-		return INSTANCE;
+		return instance;
 	}
 
 
@@ -135,7 +127,9 @@ public class Gallery
 		ArrayList<BufferedImage> atlas = new ArrayList<>();
 
 		for (int i = 0; i < count; i++)
-			{ atlas.add(ts.getTile(i, 0)); }
+		{
+			atlas.add(ts.getTile(i, 0));
+		}
 
 		return atlas;
 	}
@@ -148,8 +142,8 @@ public class Gallery
 
 	private Map<String, BufferedImage> loadCards()
 	{
-		TileSheet cardSheet = TileSheet.getCards(cardPfad);
-		Map<String, BufferedImage> cards = new HashMap<>();
+		TileSheet cardSheet = TileSheet.getCards(CARD_PFAD);
+		cards = new HashMap<>();
 		cards.put(String.valueOf(BroadsideLeft.class), cardSheet.getCard(0, 0));
 		cards.put(String.valueOf(BroadsideRight.class), cardSheet.getCard(1, 0));
 		cards.put(String.valueOf(Ram.class), cardSheet.getCard(2, 0));
@@ -163,7 +157,9 @@ public class Gallery
 		return cards;
 	}
 
-	private BufferedImage loadFile(String path)
+	// Der Parameter ist momentan immer gleich,
+	// jedoch ist für die Skalierbarkeit kein fester Wert hinterlegt.
+	private BufferedImage loadFile(@SuppressWarnings("SameParameterValue") String path)
 	{
 		TileSheet ts = TileSheet.getTiles(path);
 		return ts.getTile(0,0);
@@ -172,12 +168,32 @@ public class Gallery
 
 	private void fillFontMap()
 	{
-		fontMap.put(GameFonts.MENU_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_MENU_FONT_SIZE)));
-		fontMap.put(GameFonts.SCOREBOARD_FONT,new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_FONT_SIZE)));
-		fontMap.put(GameFonts.SCOREBOARD_HEADER_FONT, new Font("Dialog", Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_HEADER_FONT_SIZE)));
-		fontMap.put(GameFonts.BUTTON_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
-		fontMap.put(GameFonts.MANUAL_FONT,new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
-		fontMap.put(GameFonts.GAME_OVER_FONT,new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
+		fontMap.put(
+				GameFonts.MENU_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_MENU_FONT_SIZE)));
+
+		fontMap.put(
+				GameFonts.SCOREBOARD_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(DEFAULT_SCOREBOARD_FONT_SIZE)));
+
+		fontMap.put(
+				GameFonts.SCOREBOARD_HEADER_FONT,
+				new Font(
+						Font.DIALOG,
+						Font.BOLD,
+						calcFontSizes(DEFAULT_SCOREBOARD_HEADER_FONT_SIZE)));
+
+		fontMap.put(
+				GameFonts.BUTTON_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(15)));
+
+		fontMap.put(
+				GameFonts.MANUAL_FONT,
+				new Font(Font.DIALOG, Font.PLAIN, calcFontSizes(20)));
+
+		fontMap.put(
+				GameFonts.GAME_OVER_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
 	}
 
 	private void fillIcons()
@@ -188,18 +204,28 @@ public class Gallery
 		icons.add(loadPicture("/icons/Manual.png"));
 		icons.add(loadPicture("/icons/Next.png"));
 		icons.add(loadPicture("/icons/Safe.png"));
+		icons.add(loadPicture("/icons/Transkript.png"));
+	}
+
+	public int scaleWidth(int width)
+	{
+		double resolutionScale = (double) gd.getDisplayMode().getWidth() / DEFAULT_WINDOW_WIDTH;
+		return (int) (width * resolutionScale / getScaleFactor());
+	}
+
+	public int scaleHeight(int height)
+	{
+		double resolutionScale = (double) gd.getDisplayMode().getHeight() / DEFAULT_WINDOW_HEIGHT;
+		return (int) (height * resolutionScale / getScaleFactor());
 	}
 
 	private int calcFontSizes(int defaultSize)
 	{
-		int scale;
-		float temp =  ((float)defaultSize / (float) DEFAULT_WINDOW_HEIGHT * (float)gd.getDisplayMode().getHeight());
-		double scaleX = 1 + (1 - transform.getScaleX());
-		scale =  (int) (temp* scaleX);
+		double resolutionScale = (double) gd.getDisplayMode().getHeight() / DEFAULT_WINDOW_HEIGHT;
+		return (int) (defaultSize * resolutionScale / getScaleFactor());
+	}
 
-		if(scale <= 0)
-			{ return defaultSize; }
-		else
-			{ return scale; }
+	public double getScaleFactor() {
+		return Toolkit.getDefaultToolkit().getScreenResolution() / 96.0;
 	}
 }

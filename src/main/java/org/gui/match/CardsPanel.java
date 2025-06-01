@@ -30,8 +30,8 @@ public class CardsPanel extends JPanel
 		JScrollPane jspPane = new JScrollPane(innerPanel);
 		jspPane.setOpaque(false);
 
-		jspPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-		jspPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+		jspPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+		jspPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 		jspPane.getViewport().setOpaque(false);
 		JScrollBar horizontal = jspPane.getHorizontalScrollBar();
 		horizontal.setVisible(false);
@@ -47,7 +47,9 @@ public class CardsPanel extends JPanel
 		innerPanel.removeAll();
 
 		for(Card c: playerHand)
-			{ innerPanel.add(new CardPanel(this.matchPanel, c)); }
+		{
+			innerPanel.add(new CardPanel(this.matchPanel, c));
+		}
 		this.revalidate();
 		this.repaint();
 	}

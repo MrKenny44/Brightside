@@ -12,8 +12,8 @@ import java.util.List;
 public class Scoreboard extends JPanel
 {
 	int border = 15;
-	JTable scoreboard;
-	MatchController controller;
+	JTable scoreboardTable;
+	transient MatchController controller;
 	Gallery gallery;
 	String[] columnNames = {"Platz", "Spieler"};
 	String[][] values;
@@ -44,7 +44,9 @@ public class Scoreboard extends JPanel
 			public Class<?> getColumnClass(int columnIndex)
 			{
 				if (columnIndex == 1)
-					{ return ImageIcon.class; }
+				{
+					return ImageIcon.class;
+				}
 
 				return String.class;
 			}
@@ -56,7 +58,7 @@ public class Scoreboard extends JPanel
 			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
 			rank ++;
 		}
-		this.scoreboard = new JTable(model);
+		this.scoreboardTable = new JTable(model);
 	}
 
 	public void update()
@@ -74,17 +76,17 @@ public class Scoreboard extends JPanel
 		this.setBorder(BorderFactory.createEmptyBorder(border, border, border, border));
 
 		DefaultTableCellRenderer defaultTableCellRenderer = new DefaultTableCellRenderer();
-		defaultTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
-		scoreboard.getColumnModel().getColumn(0).setCellRenderer(defaultTableCellRenderer);
-		scoreboard.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
-		scoreboard.getTableHeader().setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
+		defaultTableCellRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+		scoreboardTable.getColumnModel().getColumn(0).setCellRenderer(defaultTableCellRenderer);
+		scoreboardTable.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
+		scoreboardTable.getTableHeader().setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
 
 		// Higher lines for images
-		this.scoreboard.setRowHeight(50);
-		scoreboard.setOpaque(false);
-		scoreboard.setBackground(new Color(255, 255, 255, 100));
+		this.scoreboardTable.setRowHeight(50);
+		scoreboardTable.setOpaque(false);
+		scoreboardTable.setBackground(new Color(255, 255, 255, 100));
 
-		JScrollPane jsp = new JScrollPane(scoreboard);
+		JScrollPane jsp = new JScrollPane(scoreboardTable);
 		jsp.setOpaque(false);
 		jsp.getViewport().setOpaque(false);
 		jsp.getViewport().setBackground(new Color(255, 255, 255, 100));

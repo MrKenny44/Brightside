@@ -77,8 +77,8 @@ public class FieldPanel extends JPanel
 		List<Coordinate> possibleTargets = matchPanel.possibleTargets();
 		List<Coordinate> hoverTargets = matchPanel.hoverTargets();
 
-		if ((possibleTargets != null && possibleTargets.contains(c)) ||
-				(hoverTargets != null && hoverTargets.contains(c)))
+		if ((possibleTargets != null && possibleTargets.contains(c))
+				|| (hoverTargets != null && hoverTargets.contains(c)))
 		{
 			markerImage = matchPanel.gallery.markerAtlas.get(2);
 			this.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -128,10 +128,19 @@ public class FieldPanel extends JPanel
 		if (this.entity instanceof Ship)
 		{
 			if(showsShipOfCurrentPlayer)
-				{ g.drawImage(matchPanel.gallery.shipHighlight, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null); }
+			{
+				g.drawImage(
+						matchPanel.gallery.shipHighlight,
+						0,0,
+						boardPanel.TILE_SIZE,
+						boardPanel.TILE_SIZE,
+						null);
+			}
 		}
 		else if(this.entity instanceof Rock)
-			{ this.imgEntity = matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile); }
+		{
+			this.imgEntity = matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
+		}
 
 		g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
 	}

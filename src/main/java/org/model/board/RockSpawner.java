@@ -7,15 +7,18 @@ import java.util.random.RandomGenerator;
 
 
 /**
- * Dieses Interface ist Teil des <strong>Strategy Patterns</strong>: Es repräsentiert die Strategie,
- * die ein Spielbrett verwendet, um einen Felsen an einer neuen Stelle zu respawnen.
- * Je nachdem, welche Klasse sich dahinter verbirgt, wird diese Entscheidung auf unterschiedliche Weise getroffen.
+ * <p>Dieses Interface ist Teil des <strong>Strategy Patterns</strong>: Es repräsentiert
+ * die Strategie, die ein Spielbrett verwendet, um einen Felsen an einer neuen Stelle zu respawnen.
+ * Je nachdem, welche Klasse sich dahinter verbirgt, wird diese Entscheidung
+ * auf unterschiedliche Weise getroffen.</p>
  */
 public interface RockSpawner
 {
+	Random random = new Random();
+
 	/**
-	 * Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Je nach implementierender Klasse
-	 * werden Felsen auf unterschiedliche Weise verteilt.
+	 * Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Je nach
+	 * implementierender Klasse werden Felsen auf unterschiedliche Weise verteilt.
 	 *
 	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen ist
 	 * @return Das veränderte Spielbrett
@@ -25,20 +28,21 @@ public interface RockSpawner
 	/**
 	 * <p>Dient dazu, zu Spielbeginn Felsen auf dem Spielbrett zu verteilen.</p>
 	 *
-	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird vom Spielbrett delegiert.
-	 * Allerdings wird hier davon ausgegangen, dass zu Spielbeginn ohnehin eine reine Zufallsverteilung
-	 * gewünscht ist. Deshalb wird hier eine Standardimplementierung vorgegeben, die auch in keiner Klasse
-	 * überschrieben wird.</p>
+	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Der Aufruf wird
+	 * vom Spielbrett delegiert. Allerdings wird hier davon ausgegangen, dass zu Spielbeginn
+	 * ohnehin eine reine Zufallsverteilung gewünscht ist. Deshalb wird hier eine
+	 * Standardimplementierung vorgegeben, die auch in keiner Klasse überschrieben wird.</p>
 	 *
 	 * @param board Das Spielbrett, auf dem Felsen zu verteilen sind.
 	 * @return Das veränderte Spielbrett
 	 */
 	default Board prepareRocks(Board board)
 	{
-		var random = new Random();
 		var numberOfRocks = (board.maxLane() * board.maxProgress()) / 18;
 		for(int i=0; i<numberOfRocks; i++)
-			{ board = spawnRockAhead(board, 1, random); }
+		{
+			board = spawnRockAhead(board, 1, random);
+		}
 
 		return board;
 	}
@@ -54,7 +58,8 @@ public interface RockSpawner
 		do
 		{
 			var targetLane = random.nextInt(maxLane) + 1;
-			var targetProgress = random.nextInt(maxProgress + 1 - minProgress) + minProgress + 1;
+			var targetProgress = random.nextInt(maxProgress + 1 - minProgress) + minProgress;
+
 			targetCoordinate = new Coordinate(targetLane, targetProgress);
 		}
 		while(board.at(targetCoordinate).isPresent());
@@ -65,8 +70,9 @@ public interface RockSpawner
 	default int highestProgress(Board board)
 	{
 		return board.boardLayout().entrySet().stream()
-				.filter((entry) -> entry.getValue().isShip())
-				.map((entry) -> entry.getKey().progress())
+				.filter(entry -> entry.getValue().isShip())
+				.filter(entry -> entry.getKey().progress() < board.maxProgress())
+				.map(entry -> entry.getKey().progress())
 				.max(Integer::compare)
 				.orElse(1);
 	}
@@ -74,8 +80,8 @@ public interface RockSpawner
 	default int lowestProgress(Board board)
 	{
 		return board.boardLayout().entrySet().stream()
-				.filter((entry) -> entry.getValue().isShip())
-				.map((entry) -> entry.getKey().progress())
+				.filter(entry -> entry.getValue().isShip())
+				.map(entry -> entry.getKey().progress())
 				.min(Integer::compare)
 				.orElse(1);
 	}

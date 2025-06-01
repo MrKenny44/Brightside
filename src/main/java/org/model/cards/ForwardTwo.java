@@ -12,13 +12,18 @@ public class ForwardTwo  implements Card
 {
 
 	@Override
-	public List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player)
+	public List<Coordinate> possibleTargets(
+			MoveResolver board,
+			Coordinate playerPosition,
+			int player)
 	{
 		List<Coordinate> possibleTargets = new ArrayList<>();
 		ForwardMove move = new ForwardMove(2);
 
 		if(board.canMakeMove(move, player).isValid())
-			{ possibleTargets.add(playerPosition.plus(FORWARD).plus(FORWARD)); }
+		{
+			possibleTargets.add(playerPosition.plus(FORWARD).plus(FORWARD));
+		}
 
 		return possibleTargets;
 	}

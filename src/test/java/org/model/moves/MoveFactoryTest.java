@@ -75,6 +75,7 @@ class MoveFactoryTest
 		assertInstanceOf(SteerMove.class, move);
 		assertEquals(target, ((SteerMove) move).getTarget());
 	}
+
 	@Test
 	void test_createSteerMoveLeft()
 	{

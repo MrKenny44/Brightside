@@ -87,7 +87,9 @@ public class MatchTest
 	public void when_all_players_but_one_become_winners_the_match_should_end()
 	{
 		while(match.activePlayers().size()!=1)
+		{
 			match.executeMove(new ForwardMove(match.board().maxProgress()));
+		}
 		assertFalse(match.isRunning());
 	}
 

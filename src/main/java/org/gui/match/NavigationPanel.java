@@ -17,7 +17,10 @@ public class NavigationPanel extends JPanel
 	private static final int BUTTON_WIDTH = 200;
 	private static final int BUTTON_HEIGHT = 40;
 
+	private JButton transcriptToClipboard;
+
 	Gallery gallery = Gallery.galleryInstance();
+
 	public NavigationPanel(MatchPanel matchPanel)
 	{
 
@@ -47,9 +50,10 @@ public class NavigationPanel extends JPanel
 		endTurn.setIcon(gallery.getIcon(3));
 		endTurn.addActionListener(_ -> matchPanel.endTurn());
 
-		JButton transcriptToClipboard = createButton("Transkript");
-		//transcriptToClipboard.setIcon(gallery.getIcon(3)); // choose your icon
+		transcriptToClipboard = createButton("Transkript");
+		transcriptToClipboard.setIcon(gallery.getIcon(5)); // choose your icon
 		transcriptToClipboard.addActionListener(_ -> matchPanel.transcriptToClipboard());
+		transcriptToClipboard.setVisible(false);
 
 		this.add(back);
 		this.add(save);
@@ -57,6 +61,11 @@ public class NavigationPanel extends JPanel
 		this.add(reverse);
 		this.add(endTurn);
 		this.add(transcriptToClipboard);
+	}
+
+	public void showTranskript()
+	{
+		transcriptToClipboard.setVisible(true);
 	}
 
 	JButton createButton(String buttonTxt)
@@ -78,6 +87,7 @@ public class NavigationPanel extends JPanel
 				button.setBackground(MOUSE_ENTERED_BUTTON_COLOR);
 				button.setForeground(Color.WHITE);
 			}
+
 			public void mouseExited(MouseEvent e)
 			{
 				button.setBorder(new LineBorder(NavigationPanel.BOARDER_BUTTON_COLOR));
@@ -88,4 +98,5 @@ public class NavigationPanel extends JPanel
 		});
 		return button;
 	}
+
 }

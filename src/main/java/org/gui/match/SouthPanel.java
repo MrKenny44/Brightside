@@ -4,7 +4,7 @@ import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
 import org.controller.MatchController;
 import org.model.match.Loadout;
-import org.tiles.TileSheet;
+import org.gui.util.TileSheet;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

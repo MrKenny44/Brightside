@@ -66,8 +66,10 @@ public class BoardPanel extends JPanel
 
 	public void updateBoard()
 	{
-		for(Component fp: this.getComponents())
-			{ ((FieldPanel) fp).updateField(); }
+		for(Component fp : this.getComponents())
+		{
+			((FieldPanel) fp).updateField();
+		}
 
 		repaint();
 		revalidate();
