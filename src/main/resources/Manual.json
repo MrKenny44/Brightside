@@ -8,12 +8,12 @@
     },
     {
       "title": "Spielzüge",
-      "text": "Jeder Spieler startet mit drei Handkarten. Zu Beginn jedes neuen Zuges werden zwei Karten gezogen. \n Gespielte Karten landen auf dem Ablegestapel. Kann ein Spieler keine neuen Karten mehr ziehen, wird der Nachziehstapel neu gemischt.\n Pro Zug können beliebig viele Karten gespielt werden. \n Spieler können beliebig viele Karten in ihrer Hand halten. \n Auf jedem Feld kann sich nur ein Spieler auf einmal befinden. ",
+      "text": "Jeder Spieler startet mit drei Handkarten. Zu Beginn jedes neuen Zuges werden zwei Karten gezogen. \nGespielte Karten landen auf dem Ablegestapel. Kann ein Spieler keine neuen Karten mehr ziehen, wird der Nachziehstapel neu gemischt.\nPro Zug können beliebig viele Karten gespielt werden. \nSpieler können beliebig viele Karten in ihrer Hand halten. \nAuf jedem Feld kann sich nur ein Spieler auf einmal befinden. ",
       "picPath": []
     },
     {
       "title": "Hindernisse",
-      "text": "Minen und Felsen sind Hindernisse. Fährt ein Schiff in ein Hindernis, wird es um zwei Felder zurückgeworfen. \n Minen werden dabei zerstört, Felsen hingegen erscheinen an einer zufälligen anderen Stelle wieder. \n Minen können auch mit Felsen oder anderen Minen zusammenstoßen. Minen werden am Ende jeder Runde um eine Reihe nach hinten geschwemmt.",
+      "text": "Minen und Felsen sind Hindernisse. Fährt ein Schiff in ein Hindernis, wird es um zwei Felder zurückgeworfen. \nMinen werden dabei zerstört, Felsen hingegen erscheinen an einer zufälligen anderen Stelle wieder. \nMinen können auch mit Felsen oder anderen Minen zusammenstoßen. Minen werden am Ende jeder Runde um eine Reihe nach hinten geschwemmt.",
       "picPath": ["/mine/Mine_with_background.png", "/rocks/Felsen_background.png"]
     },
 
@@ -24,7 +24,7 @@
     },
     {
       "title": "Breitseite rechts/links",
-      "text": "Ein Schiff feuert eine Kanone, je nach Karte nach rechts oder links. Der Rückstoß verschiebt das schießende Schiff in die entgegengesetzte Richtung. \n Befindet sich ein anderes Schiff in der Schussbahn wird es getroffen und um zwei Felder zurückgeworfen. Der Schuss überwindet Minen und Felsen.",
+      "text": "Ein Schiff feuert eine Kanone, je nach Karte nach rechts oder links. Der Rückstoß verschiebt das schießende Schiff in die entgegengesetzte Richtung. \nBefindet sich ein anderes Schiff in der Schussbahn wird es getroffen und um zwei Felder zurückgeworfen. Der Schuss überwindet Minen und Felsen.",
       "picPath": ["/manual_pictures/before_broad_side.png", "/manual_pictures/after_broad_side.png"]
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "title": "Haken",
-      "text": "Ein Schiff wirft einen Haken auf ein anderes Schiff und zieht sich an ihm zwei Felder vorwärts. Das getroffene Schiff wird um ein Feld zurückgeworfen.\n Die Abbildung zeigt, welche Felder als Ziel infrage kommen. ",
+      "text": "Ein Schiff wirft einen Haken auf ein anderes Schiff und zieht sich an ihm zwei Felder vorwärts. Das getroffene Schiff wird um ein Feld zurückgeworfen.\nDie Abbildung zeigt, welche Felder als Ziel infrage kommen. ",
       "picPath": ["/manual_pictures/before_hook.png", "/manual_pictures/after_hook.png"]
     },
     {
