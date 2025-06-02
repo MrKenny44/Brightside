@@ -239,7 +239,7 @@ public class SettingPanel extends JPanel
 
 	public void goBack()
 	{
-		this.windowManager.showMenu();
+		this.windowManager.showMenu(MenuType.LOCAL);
 	}
 
 }

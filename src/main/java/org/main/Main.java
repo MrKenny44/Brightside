@@ -1,5 +1,6 @@
 package org.main;
 
+import org.gui.menu.MenuType;
 import org.gui.windowManager.WindowManager;
 
 public class Main
@@ -8,7 +9,7 @@ public class Main
 	{
 		setupForOS();
 		WindowManager win = new WindowManager();
-		win.showMenu();
+		win.showMenu(MenuType.MAIN);
 	}
 
 	private static String getOS()

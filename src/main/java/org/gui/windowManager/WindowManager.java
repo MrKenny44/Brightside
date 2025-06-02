@@ -4,6 +4,7 @@ import org.gui.manual.Manual;
 import org.gui.match.MatchFrame;
 import org.gui.match.saveSlots.SaveSlotsDialog;
 import org.gui.menu.MenuFrame;
+import org.gui.menu.MenuType;
 import org.gui.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
 import org.controller.MenuController;
@@ -42,14 +43,14 @@ public class WindowManager
 		menuController = new MenuController();
 	}
 
-	private void createMenu()
+	private void createMenu(MenuType menu)
 	{
 		MenuFrame menuFrame = new MenuFrame(this);
-		this.menuFrame = menuFrame;
 		menuFrame.setSize(1200,650);
 		menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-		menuFrame.setupMenu();
-		showMenu();
+		this.menuFrame = menuFrame;
+		//menuFrame.setupMenu(menu);
+		//showMenu(menu);
 	}
 
 	public void createGame()
@@ -62,7 +63,7 @@ public class WindowManager
 		showMatch();
 	}
 
-	public void showMenu()
+	public void showMenu(MenuType menu)
 	{
 		if (doesMatchExist())
 		{
@@ -71,9 +72,9 @@ public class WindowManager
 
 		if(!doesMenuExist())
 		{
-			createMenu();
+			createMenu(menu);
 		}
-		menuFrame.setupMenu();
+		menuFrame.setupMenu(menu);
 		menuFrame.setVisible(true);
   	}
 
