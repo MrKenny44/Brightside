@@ -22,7 +22,8 @@ import static org.observer.UIState.DELAY;
     Currently not supported: Customizing new Match via CLI, Saving and loading matches, Opening manual
  */
 
-public class ConsoleUI implements MatchObserver {
+public class ConsoleUI implements MatchObserver
+{
 
     MatchController controller;
     Scanner scanner;
@@ -89,8 +90,10 @@ public class ConsoleUI implements MatchObserver {
         }
         Printer.printMsg("Spiel gestartet", true);
         controller.checkAndHandleNextPlayer();
-        while (running) {
-            switch (UIState) {
+        while (running)
+        {
+            switch (UIState)
+            {
                 case IDLE -> takeNextAction();
                 case CARD -> takeNextCard();
                 case COORD -> takeNextCoord();
@@ -99,7 +102,8 @@ public class ConsoleUI implements MatchObserver {
         showGameOver();
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         ConsoleUI ui = new ConsoleUI();
         ui.run();
@@ -120,13 +124,15 @@ public class ConsoleUI implements MatchObserver {
         }
         if(controller.currentPlayerIsHuman())
         {
-            switch (uiState) {
+            switch (uiState)
+            {
                 case IDLE -> showIdleOpportunities();
                 case CARD -> showPlayerHand();
                 case COORD -> showCoordNeeded();
             }
         } else
-            switch (uiState) {
+            switch (uiState)
+            {
                 case COMPUTING -> Printer.printMsg("standby: bot S" + controller.currentPlayer().getPlayerID() + " calculates best decisions", true);
                 case DELAY -> delayProcess();
             }
@@ -170,8 +176,10 @@ public class ConsoleUI implements MatchObserver {
         if(controller.currentPlayerIsHuman() && scanner.hasNext())
         {
             String action = scanner.next();
-            if(stringIsNumeric(action)) {
-                switch (action) {
+            if(stringIsNumeric(action))
+            {
+                switch (action)
+                {
                     case "1":
                         setUiState(UIState.CARD);
                         showBoard();
@@ -234,9 +242,11 @@ public class ConsoleUI implements MatchObserver {
         if (scanner.hasNext())
         {
             String card = scanner.next();
-            if(stringIsNumeric(card)) {
+            if(stringIsNumeric(card))
+            {
                 int index = Integer.parseInt(card)-1;
-                if(cardIsInBound(index)) {
+                if(cardIsInBound(index))
+                {
                     Card c = controller.currentHand().get(index);
                     controller.chooseCard(c);
                     if(playingCardIsNotPossible())
@@ -277,7 +287,8 @@ public class ConsoleUI implements MatchObserver {
     }
 
 
-    private void showCoordNeeded() {
+    private void showCoordNeeded()
+    {
         int amount = controller.requiredFields() - controller.targetIndex();
         Set<String> possibles = getCoordinatesAsTranscriptAnnotation(controller.possibleTargets());
         Printer.printPossibleTargets(amount, possibles);
@@ -311,10 +322,12 @@ public class ConsoleUI implements MatchObserver {
 
     private boolean stringIsNumeric(String str)
     {
-        try {
+        try
+        {
             Integer.parseInt(str);
             return true;
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException e)
+        {
             return false;
         }
     }

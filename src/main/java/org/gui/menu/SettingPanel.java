@@ -229,8 +229,11 @@ public class SettingPanel extends JPanel
 		return mapRadioPanel;
 	}
 
+	//RANGE LANE 5-10, PROGRESS 12-25
+
 	public void startGame()
 	{
+
 		this.windowManager.gameSettings(
 				this.playerAmount,
 				this.maxLane,

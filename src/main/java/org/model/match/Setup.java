@@ -26,8 +26,6 @@ import org.model.player.Player;
  */
 public class Setup
 {
-	//TODO: neue Spielfeldgrößen (5,6,7) x (12,16,20)
-	//TODO: Man soll innerhalb 2 ganze Züge mit den normalen Spielkarten NICHT gewinnen können.
 	public static final int minimumBoardLane = 5;
 	public static final int minimumBoardProgress = 12;
 
@@ -72,7 +70,7 @@ public class Setup
 	 */
 	public Setup withRandomizedTurnOrder()
 	{
-		this.shuffledTurnOrder = !shuffledTurnOrder;
+		this.shuffledTurnOrder = true;
 		return this;
 	}
 
@@ -166,7 +164,10 @@ public class Setup
 			int playerCount = board.maxLane()-1; // Illegal Argument = Default Value
 			withHumanPlayers(playerCount);
 		}
-		if(currentPlayer == null) { currentPlayer = players.getFirst(); }
+		if(currentPlayer == null)
+		{
+			currentPlayer = players.getFirst();
+		}
 		reorderPlayers();
 		for(Player p : players)
 		{
@@ -181,7 +182,10 @@ public class Setup
 		board = new Board(board.maxLane(), board.maxProgress(), rockSpawner);
 		board = board.prepared(ids);
 		// randomize ship order if activated
-		if(shuffledTurnOrder) { reorderPlayers(); }
+		if(shuffledTurnOrder)
+		{
+			reorderPlayers();
+		}
 		Match match = new Match(cardSelection, players, board, currentPlayer);
 		return new MatchController(match);
 	}

@@ -14,6 +14,7 @@ public class MenuFrame extends JFrame
 	private final JPanel backgroundPanel;
 	private LocalPanel localPanel;
 	private SettingPanel settingPanel;
+	//private MatchConfigPanel settingPanel;
 	private MenuPanel menuPanel;
 
 	public MenuFrame(WindowManager windowManager)
@@ -109,4 +110,13 @@ public class MenuFrame extends JFrame
 
 		return settingPanel;
 	}
+/*
+	private MatchConfigPanel getSettingPanel()
+	{
+		if(settingPanel == null)
+		{
+			settingPanel = new MatchConfigPanel();
+		}
+		return settingPanel;
+	}*/
 }
