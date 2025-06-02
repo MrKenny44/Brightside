@@ -3,6 +3,8 @@ package org.gui.menu;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
+import org.model.match.Setup;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -31,12 +33,14 @@ public class SettingPanel extends JPanel
 		}
 	}
 
+	private static final int progressIncreaseOnBoardSize = 4;
+
 	private static final Gallery gallery = Gallery.galleryInstance();
 	private static final Font font = gallery.getFont(GameFonts.MENU_FONT);
 	private final WindowManager windowManager;
 	private Integer playerAmount = 2;
-	private Integer maxLane = 5;
-	private Integer maxProgress = 8;
+	private Integer maxLane = Setup.minimumBoardLane;
+	private Integer maxProgress = Setup.minimumBoardProgress;
 	private RockSpawnerSetting rockSpawnerEnum;
 
 	public SettingPanel(WindowManager windowManager)
@@ -179,9 +183,16 @@ public class SettingPanel extends JPanel
 	private JPanel createMapRadioPanel()
 	{
 		java.util.List<String> radioTexts = new ArrayList<>();
-		radioTexts.add("5×8");
-		radioTexts.add("6×9");
-		radioTexts.add("7×20");
+		radioTexts.add(Setup.minimumBoardLane + "×" + Setup.minimumBoardProgress);
+
+		int mediumLane = Setup.minimumBoardLane + 1;
+		int mediumProgress = Setup.minimumBoardProgress + progressIncreaseOnBoardSize;
+		radioTexts.add(mediumLane + "×" + mediumProgress);
+
+		int largeLane = mediumLane + 1;
+		int largeProgress = mediumProgress + progressIncreaseOnBoardSize;
+		radioTexts.add(largeLane + "×" + largeProgress);
+
 		return createRadioPanel(radioTexts, this::mapRadioButtonSelected);
 	}
 
@@ -228,7 +239,7 @@ public class SettingPanel extends JPanel
 
 	public void goBack()
 	{
-		this.windowManager.showMenu();
+		this.windowManager.showMenu(MenuType.LOCAL);
 	}
 
 }

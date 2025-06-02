@@ -4,9 +4,16 @@ import org.memento.Caretaker;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.match.Match;
-import org.model.match.Player;
+import org.model.player.ComputerPlayer;
+import org.model.player.HumanPlayer;
+import org.model.player.Player;
+import org.model.moves.Move;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
+import org.model.player.strategy.CardMoveRelation;
+import org.observer.MatchObserver;
+import org.observer.UIState;
+import org.observer.ObserverSubject;
 import org.saveload.Persistence;
 
 import java.util.ArrayList;
@@ -17,7 +24,7 @@ import java.util.List;
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
  * Informationen an die grafische Oberfläche.</p>
  */
-public class MatchController
+public class MatchController implements ObserverSubject
 {
 
 	private final Match match;
@@ -29,28 +36,75 @@ public class MatchController
 	int requiredFields;
 	Caretaker matchCaretaker;
 
+	List<MatchObserver> observers = new ArrayList<>();
+
 
 	public MatchController(Match match)
 	{
 		this.match = match;
 		this.matchCaretaker = new Caretaker(match);
 	}
+	@Override
+	public void registerObserver(MatchObserver observer)
+	{
+		observers.add(observer);
+	}
+
+	@Override
+	public void removeObserver(MatchObserver observer)
+	{
+		observers.remove(observer);
+	}
+
+	@Override
+	public void notifyObservers(UIState UIState)
+	{
+		for(MatchObserver observer : observers)
+		{
+			observer.update(UIState);
+		}
+	}
+
+	public void checkAndHandleNextPlayer()
+	{
+		if(currentPlayerIsHuman())
+		{
+			notifyObservers(UIState.IDLE);
+		} else
+		{
+			handleComputerPlayer();
+		}
+	}
 
 	public void executeMove()
 	{
+		//TODO: if humanplayer wins automatically end turn
+        //TODO: logic of ending turn is too loosely coupled, this.endTurn() should be the only call, not on match too
 		Card locked = lockedCard;
 		Coordinate[] t = targets;
 		resetGUIParameters();
 		MoveFactory moveFactory = new MoveFactory();
+        Move produced = moveFactory.produceMove(locked, t);
 		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
 		int numberPlayersBefore = match.activePlayers().size();
-		match.executeMove(moveFactory.produceMove(locked, t));
-
+        int currentPlayerIDBefore = match.currentPlayer();
+		match.executeMove(produced);
+        int currentPlayerIDAfter = match.currentPlayer();
+		notifyObservers(UIState.IDLE);
 		if(wasWinningMove(numberPlayersBefore))
-		{
-			matchCaretaker.saveState(match);
-		}
+			{
+                matchCaretaker.saveState(match);
+                if(playerMadeWinningMove(currentPlayerIDBefore, currentPlayerIDAfter))
+                {
+                    checkAndHandleNextPlayer();
+                }
+            }
 	}
+
+    private boolean playerMadeWinningMove(int IDBefore, int IDAfter)
+    {
+        return IDBefore != IDAfter;
+    }
 
 	private boolean wasWinningMove(int numberPlayersBefore)
 	{
@@ -95,6 +149,7 @@ public class MatchController
 	{
 		targets = new Coordinate[amount];
 		requiredFields = targets.length;
+		notifyObservers(UIState.COORD);
 	}
 
 	public void setTarget(Coordinate target)
@@ -111,7 +166,7 @@ public class MatchController
 
 		for (int i = 0; i < targets.length && targets.length > 1; i++)
 		{
-			// Remove target, if changed mind (e.g. taking mine back)
+			// Remove the target, if changed mind (e.g., taking mine back)
 			if (targets[i] != null && targets[i].equals(target))
 			{
 				targets[i] = null;
@@ -120,7 +175,6 @@ public class MatchController
 				return;
 			}
 		}
-
 		this.targets[targetIndex] = target;
 		if (targetIndex == targets.length - 1)
 		{
@@ -129,6 +183,7 @@ public class MatchController
 		else
 		{
 			targetIndex++;
+			notifyObservers(UIState.COORD);
 		}
 
 	}
@@ -157,7 +212,8 @@ public class MatchController
 		return targets;
 	}
 
-	int targetIndex()
+
+	public int targetIndex()
 	{
 		return targetIndex;
 	}
@@ -182,12 +238,57 @@ public class MatchController
 		match.endTurn();
 		resetGUIParameters();
 		matchCaretaker.saveState(match);
+		checkAndHandleNextPlayer();
+	}
+
+	private void handleComputerPlayer()
+	{
+		if(currentPlayer() instanceof ComputerPlayer)
+		{
+			notifyObservers(UIState.COMPUTING);
+			List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+			for (CardMoveRelation relation : selectedComputerMoves) {
+				currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
+				int numberPlayersBefore = match.activePlayers().size();
+				match.executeMove(relation.move());
+				notifyObservers(UIState.DELAY);
+				if(wasWinningMove(numberPlayersBefore))
+				{ matchCaretaker.saveState(match); }
+
+				/*try
+				{
+					Thread.sleep(100);
+				} catch (InterruptedException e)
+				{
+					e.printStackTrace();
+				}*/
+
+			}
+			if(getMatch().isRunning())
+			{
+				endTurn();
+			}
+
+
+		}
+	}
+
+	private Card findEquivalentCard(Card played) {
+		for (Card c : currentHand())
+		{
+			if(c.getClass().equals(played.getClass()))
+			{
+				return c;
+			}
+		}
+		return null;
 	}
 
 	public void resetTurn()
 	{
 		matchCaretaker.restoreState(match);
 		resetGUIParameters();
+		notifyObservers(UIState.IDLE);
 	}
 
 	public boolean saveMatch(Persistence repo, String matchIdentification)
@@ -265,4 +366,10 @@ public class MatchController
 	{
 		return match.getTranscript();
 	}
+
+	public boolean currentPlayerIsHuman()
+	{
+		return currentPlayer() instanceof HumanPlayer;
+	}
+
 }

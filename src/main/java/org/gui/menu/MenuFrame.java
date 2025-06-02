@@ -17,6 +17,7 @@ public class MenuFrame extends JFrame
 	private final JPanel backgroundPanel;
 	private MenuPanel menuPanel;
 	private SettingPanel settingPanel;
+	private MainMenuPanel mainMenuPanel;
 
 	public MenuFrame(WindowManager windowManager)
 	{
@@ -41,12 +42,26 @@ public class MenuFrame extends JFrame
 		this.add(backgroundPanel);
 	}
 
-	public void setupMenu()
+	public void setupMenu(MenuType menu)
 	{
 		this.backgroundPanel.removeAll();
 		revalidate();
 		repaint();
-		this.backgroundPanel.add(getMenuPanel(), BorderLayout.CENTER);
+		switch (menu)
+		{
+			case MAIN -> this.backgroundPanel.add(getMainMenu(), BorderLayout.CENTER);
+			case LOCAL -> this.backgroundPanel.add(getMenuPanel(), BorderLayout.CENTER);
+			case ONLINE ->
+			{
+				this.backgroundPanel.add(getMainMenu(), BorderLayout.CENTER);
+				JOptionPane.showMessageDialog(
+						this,
+						"Coming soon!",
+						"Online Multiplayer",
+						JOptionPane.INFORMATION_MESSAGE
+				);
+			}
+		}
 		update();
 	}
 
@@ -96,6 +111,15 @@ public class MenuFrame extends JFrame
 		}
 
 		return menuPanel;
+	}
+
+	private MainMenuPanel getMainMenu()
+	{
+		if(mainMenuPanel == null)
+		{
+			mainMenuPanel = new MainMenuPanel(windowManager);
+		}
+		return mainMenuPanel;
 	}
 
 	private SettingPanel getSettingPanel()

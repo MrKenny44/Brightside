@@ -2,6 +2,7 @@ package org.model.moves;
 
 import org.model.board.Board;
 import org.model.board.MoveResult;
+import org.model.cards.Card;
 
 /**
  *<p>Dieses Interface wird verwendet, um einen Spielzug aus einer gespielten Karte zu erstellen.</p>
@@ -24,4 +25,5 @@ public interface Move
     String transcribe();
 
 	MoveResult canPlayOn(Board board, int playerID);
+
 }

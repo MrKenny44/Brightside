@@ -5,7 +5,7 @@ import org.model.board.MoveResolver;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.match.Match;
-import org.model.match.Player;
+import org.model.player.Player;
 import org.model.match.Setup;
 
 import java.util.ArrayList;
@@ -24,7 +24,6 @@ public class MatchValidator
 				&& cardsAreValid(match)
 				&& numberTurnsIsValid(match)
 				&& numberRoundsIsValid(match)
-				&& autoSavingIsValid(match)
 				&& matchIsRunning(match);
 	}
 
@@ -200,11 +199,6 @@ public class MatchValidator
 	{
 		int numberRounds = match.numberRounds();
 		return numberRounds > 0;
-	}
-
-	private boolean autoSavingIsValid(Match match)
-	{
-		return match.autoSaving() != null;
 	}
 
 	private boolean matchIsRunning(Match match)

@@ -1,5 +1,5 @@
 package org.model.match;
-
+/*
 public class Player
 {
 
@@ -28,4 +28,4 @@ public class Player
 		this.loadout = loadout;
 	}
 
-}
+}*/

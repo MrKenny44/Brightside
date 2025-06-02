@@ -23,7 +23,7 @@ public enum Direction
 		this.progressDelta = progressDelta;
 	}
 
-	Coordinate appliedTo(Coordinate coordinate)
+	public Coordinate appliedTo(Coordinate coordinate)
 	{
 		var newLane = coordinate.lane() + laneDelta;
 		var newProgress = coordinate.progress() + progressDelta;

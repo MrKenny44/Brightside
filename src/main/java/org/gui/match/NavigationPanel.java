@@ -1,5 +1,6 @@
 package org.gui.match;
 
+import org.gui.menu.MenuType;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
 
@@ -34,7 +35,7 @@ public class NavigationPanel extends JPanel
 			matchPanel.windowManager.closeSaveSlotsDialog();
 			matchPanel.windowManager.closeManualDialog();
 			matchPanel.windowManager.lockMenu();
-			matchPanel.windowManager.showMenu();
+			matchPanel.windowManager.showMenu(MenuType.MAIN);
 		});
 
 		JButton save = createButton("Spiel speichern");

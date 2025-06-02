@@ -183,17 +183,6 @@ class MatchValidatorTest
 	}
 
 	@Test
-	void if_autosaving_is_null_validate_should_return_false()
-	{
-		SlotSave slotSave = new SlotSave();
-		String matchJSON = slotSave.serialize(match);
-		JsonObject jsonObject = JsonParser.parseString(matchJSON).getAsJsonObject();
-		jsonObject.add("autoSaving", null);
-		match = slotSave.deserialize(jsonObject);
-		assertFalse(validator.validate(match));
-	}
-
-	@Test
 	void if_match_is_not_running_validate_should_return_false()
 	{
 		SlotSave slotSave = new SlotSave();

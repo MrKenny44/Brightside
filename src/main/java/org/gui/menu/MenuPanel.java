@@ -53,7 +53,7 @@ public class MenuPanel extends JPanel
 		{
 			if(component instanceof JButton button)
 			{
-				if(button.getText().equals("Start") || button.getText().equals("Weiter"))
+				if(button.getName().equals("start"))
 				{
 					button.setText("Weiter");
 				}
@@ -66,20 +66,24 @@ public class MenuPanel extends JPanel
 		{
 			newGame = MenuFrame.configureButton("Neues Spiel");
 			newGame.addActionListener(_ -> startNewGame());
+			newGame.setName("newGame");
 			buttonPanel.add(newGame, BorderLayout.AFTER_LAST_LINE);
 		}
 	}
 
 	private void setupButtonPanel()
 	{
-		JButton start =  MenuFrame.configureButton("Start");
+		JButton start =  MenuFrame.configureButton("Neues Spiel");
 		start.addActionListener(_ -> startGame());
+		start.setName("start");
 
 		JButton load = MenuFrame.configureButton("Laden");
 		load.addActionListener(_ -> loadGame());
+		load.setName("load");
 
-		JButton close = MenuFrame.configureButton("Beenden");
-		close.addActionListener(_ -> System.exit(0));
+		JButton close = MenuFrame.configureButton("Zurück");
+		close.addActionListener(_ -> windowManager.showMenu(MenuType.MAIN));
+		close.setName("close");
 
 		buttonPanel.add(start);
 		buttonPanel.add(load);
