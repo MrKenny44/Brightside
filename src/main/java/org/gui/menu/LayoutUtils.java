@@ -59,6 +59,7 @@ public class LayoutUtils {
         button.setBorder(new LineBorder(Color.WHITE));
         button.setFocusPainted(false);
         button.setFont(gallery.getFont(MENU_FONT));
+        Color fontColor = button.getForeground();
 
         button.addMouseListener(new MouseAdapter()
         {
@@ -75,7 +76,7 @@ public class LayoutUtils {
                 button.setBorder(new LineBorder(Color.WHITE));
                 button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
                 button.setBackground(Color.WHITE);
-                button.setForeground(Color.BLACK);
+                button.setForeground(fontColor);
             }
         });
         return button;
