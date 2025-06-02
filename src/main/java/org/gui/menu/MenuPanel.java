@@ -3,100 +3,55 @@ package org.gui.menu;
 import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
+import static org.gui.menu.LayoutUtils.configureButton;
 
 public class MenuPanel extends JPanel
 {
-	private final WindowManager windowManager;
-	private final JPanel buttonPanel = new JPanel();
-	private JButton newGame = null;
 
-	public MenuPanel(WindowManager windowManager)
-	{
-		this.windowManager = windowManager;
-		this.setOpaque(false);
-		this.setLayout(new BorderLayout());
-		this.setupButtonPanel();
-		this.add(buttonPanel, BorderLayout.SOUTH);
-	}
+    WindowManager windowManager;
 
-	private void startGame()
-	{
-		windowManager.closeLoadSlotsDialog();
-		if (windowManager.doesMatchExist())
-		{
-			windowManager.showMatch();
-		}
-		else
-		{
-			windowManager.showGameSettings();
-		}
+    public MenuPanel(WindowManager windowManager)
+    {
+        this.windowManager = windowManager;
+        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.setOpaque(false);
 
-		update();
-	}
+        LayoutUtils.addEmptyCellsVertical(this, 2);
+        JPanel buttonPanel = configureButtons();
+        LayoutUtils.packagePanelHorizontally(this, buttonPanel, 1,6);
+        LayoutUtils.addEmptyCellsVertical(this, 1);
 
-	private void startNewGame()
-	{
-		windowManager.closeLoadSlotsDialog();
-		windowManager.closeMatch();
-		windowManager.showGameSettings();
-	}
+    }
 
-	private void loadGame()
-	{
-		windowManager.closeGameSettings();
-		windowManager.showLoadSlots();
-	}
+    private JPanel configureButtons()
+    {
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new GridLayout(12, 1));
+        buttonPanel.setOpaque(false);
 
-	public void setRunningGame()
-	{
-		for (Component component : buttonPanel.getComponents())
-		{
-			if(component instanceof JButton button)
-			{
-				if(button.getName().equals("start"))
-				{
-					button.setText("Weiter");
-				}
+        LayoutUtils.addEmptyCellsVertical(buttonPanel, 5);
 
-				button.setEnabled(true);
-			}
-		}
+        JButton localButton = configureButton("Lokal spielen", e -> windowManager.showMenu(MenuType.LOCAL));
+        buttonPanel.add(localButton);
 
-		if(newGame == null)
-		{
-			newGame = MenuFrame.configureButton("Neues Spiel");
-			newGame.addActionListener(_ -> startNewGame());
-			newGame.setName("newGame");
-			buttonPanel.add(newGame, BorderLayout.AFTER_LAST_LINE);
-		}
-	}
+        LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
 
-	private void setupButtonPanel()
-	{
-		JButton start =  MenuFrame.configureButton("Neues Spiel");
-		start.addActionListener(_ -> startGame());
-		start.setName("start");
+        JButton onlineButton = configureButton("Online spielen", e -> windowManager.showMenu(MenuType.ONLINE));
+        buttonPanel.add(onlineButton);
 
-		JButton load = MenuFrame.configureButton("Laden");
-		load.addActionListener(_ -> loadGame());
-		load.setName("load");
+        LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
 
-		JButton close = MenuFrame.configureButton("Zurück");
-		close.addActionListener(_ -> windowManager.showMenu(MenuType.MAIN));
-		close.setName("close");
+        JButton manualButton = configureButton("Spielanleitung", e -> windowManager.showManuel());
+        buttonPanel.add(manualButton);
 
-		buttonPanel.add(start);
-		buttonPanel.add(load);
-		buttonPanel.add(close);
-		buttonPanel.setOpaque(true);
-		buttonPanel.setBackground(new Color(200,200,200,150));
+        LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
 
-		this.add(buttonPanel, BorderLayout.SOUTH);
-	}
+        JButton exitButton = configureButton("Beenden", e -> System.exit(0));
+        buttonPanel.add(exitButton);
 
-	public void update()
-	{
-		this.revalidate();
-		this.repaint();
-	}
+        return buttonPanel;
+    }
+
+
+
 }

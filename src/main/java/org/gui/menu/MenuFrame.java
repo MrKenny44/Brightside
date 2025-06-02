@@ -1,7 +1,6 @@
 package org.gui.menu;
 
 import org.gui.util.Gallery;
-import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
@@ -10,14 +9,12 @@ import java.awt.image.BufferedImage;
 public class MenuFrame extends JFrame
 {
 	private static final Gallery gallery = Gallery.galleryInstance();
-	private static final int BUTTON_WIDTH = 400;
-	private static final int BUTTON_HEIGHT = 100;
 
 	private final WindowManager windowManager;
 	private final JPanel backgroundPanel;
-	private MenuPanel menuPanel;
+	private LocalPanel localPanel;
 	private SettingPanel settingPanel;
-	private MainMenuPanel mainMenuPanel;
+	private MenuPanel menuPanel;
 
 	public MenuFrame(WindowManager windowManager)
 	{
@@ -45,12 +42,12 @@ public class MenuFrame extends JFrame
 	public void setupMenu(MenuType menu)
 	{
 		this.backgroundPanel.removeAll();
-		revalidate();
-		repaint();
+		//revalidate();
+		//repaint();
 		switch (menu)
 		{
 			case MAIN -> this.backgroundPanel.add(getMainMenu(), BorderLayout.CENTER);
-			case LOCAL -> this.backgroundPanel.add(getMenuPanel(), BorderLayout.CENTER);
+			case LOCAL -> this.backgroundPanel.add(getLocalPanel(), BorderLayout.CENTER);
 			case ONLINE ->
 			{
 				this.backgroundPanel.add(getMainMenu(), BorderLayout.CENTER);
@@ -72,25 +69,6 @@ public class MenuFrame extends JFrame
 		update();
 	}
 
-	public static JButton configureButton(String text)
-	{
-		JButton b = new JButton(text);
-		b.setPreferredSize(
-				new Dimension(
-						gallery.scaleWidth(BUTTON_WIDTH),
-						gallery.scaleHeight(BUTTON_HEIGHT)));
-		b.setFont(gallery.getFont(GameFonts.MENU_FONT));
-		b.setForeground(Color.BLACK);
-		return b;
-	}
-
-	public static JLabel configureLabel(String text)
-	{
-		JLabel label = new JLabel(text, JLabel.CENTER);
-		label.setFont(gallery.getFont(GameFonts.MENU_FONT));
-		label.setForeground(Color.BLACK);
-		return label;
-	}
 
 	public void update()
 	{
@@ -100,26 +78,26 @@ public class MenuFrame extends JFrame
 
 	public void setRunningGame()
 	{
-		getMenuPanel().setRunningGame();
+		getLocalPanel().setRunningGame();
 	}
 
-	private MenuPanel getMenuPanel()
+	private LocalPanel getLocalPanel()
+	{
+		if(localPanel == null)
+		{
+			localPanel = new LocalPanel(windowManager);
+		}
+
+		return localPanel;
+	}
+
+	private MenuPanel getMainMenu()
 	{
 		if(menuPanel == null)
 		{
 			menuPanel = new MenuPanel(windowManager);
 		}
-
 		return menuPanel;
-	}
-
-	private MainMenuPanel getMainMenu()
-	{
-		if(mainMenuPanel == null)
-		{
-			mainMenuPanel = new MainMenuPanel(windowManager);
-		}
-		return mainMenuPanel;
 	}
 
 	private SettingPanel getSettingPanel()

@@ -12,6 +12,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+import static org.gui.menu.LayoutUtils.configureButton;
+import static org.gui.menu.LayoutUtils.configureLabel;
+
 public class SettingPanel extends JPanel
 {
 	public enum RockSpawnerSetting
@@ -60,10 +63,10 @@ public class SettingPanel extends JPanel
 	private void setupButtonPanel()
 	{
 		JPanel buttonPanel = new JPanel();
-		JButton startGame =  MenuFrame.configureButton("Spiel starten");
+		JButton startGame =  configureButton("Spiel starten");
 		startGame.addActionListener(_ -> startGame());
 
-		JButton goBack = MenuFrame.configureButton("Zurück");
+		JButton goBack = configureButton("Zurück");
 		goBack.addActionListener(_ -> goBack());
 
 		buttonPanel.add(startGame);
@@ -99,7 +102,7 @@ public class SettingPanel extends JPanel
 
 		JPanel playerCountPanel = new JPanel();
 		playerCountPanel.setOpaque(true);
-		JLabel playerCountLabel = MenuFrame.configureLabel("Spieleranzahl");
+		JLabel playerCountLabel = configureLabel("Spieleranzahl");
 		playerCountLabel.setHorizontalAlignment(SwingConstants.LEFT);
 		JPanel playerRadioPanel = createPlayerRadioPanel();
 		playerCountPanel.add(playerCountLabel);
@@ -107,14 +110,14 @@ public class SettingPanel extends JPanel
 
 		JPanel mapSizePanel = new JPanel();
 		mapSizePanel.setOpaque(true);
-		JLabel mapSizeLabel = MenuFrame.configureLabel("Spielfeldgröße");
+		JLabel mapSizeLabel = configureLabel("Spielfeldgröße");
 		JPanel mapRadioPanel =  createMapRadioPanel();
 		mapSizePanel.add(mapSizeLabel);
 		mapSizePanel.add(mapRadioPanel);
 
 		JPanel rockSpawnPanel = new JPanel();
 		rockSpawnPanel.setOpaque(true);
-		JLabel rockSpawnLabel = MenuFrame.configureLabel("Felsen Spawner");
+		JLabel rockSpawnLabel = configureLabel("Felsen Spawner");
 		rockSpawnLabel.setHorizontalAlignment(SwingConstants.LEFT);
 		JPanel rockRadioPanel = createRockRadioPanel();
 		rockSpawnPanel.add(rockSpawnLabel);
