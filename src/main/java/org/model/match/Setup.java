@@ -68,9 +68,9 @@ public class Setup
 	 * Nach dem ersten Spieler ist die Reihenfolge der nächsten Spieler zufällig
 	 * @return Setup Build Komponente
 	 */
-	public Setup withRandomizedTurnOrder()
+	public Setup withRandomizedTurnOrder(boolean randomizedTurnOrder)
 	{
-		this.shuffledTurnOrder = true;
+		this.shuffledTurnOrder = randomizedTurnOrder;
 		return this;
 	}
 
@@ -186,6 +186,7 @@ public class Setup
 		{
 			reorderPlayers();
 		}
+
 		Match match = new Match(cardSelection, players, board, currentPlayer);
 		return new MatchController(match);
 	}

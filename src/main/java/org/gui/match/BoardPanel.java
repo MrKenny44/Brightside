@@ -21,7 +21,6 @@ public class BoardPanel extends JPanel
 		this.boardWidth = boardWidth;
 		this.boardHeight = boardHeight;
 
-
 		this.setLayout(new GridLayout(boardHeight, boardWidth));
 		this.setOpaque(false);
 		this.setPreferredSize(new Dimension(boardWidth*TILE_SIZE, boardHeight*TILE_SIZE));

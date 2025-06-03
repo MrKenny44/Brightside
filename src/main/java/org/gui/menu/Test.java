@@ -6,21 +6,22 @@ import java.awt.*;
 public class Test {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Wert verändern mit Spinner");
+            JButton button = new JButton("Klick mich");
+
+            // Runder Rahmen
+            button.setBorder(BorderFactory.createLineBorder(Color.BLUE, 2, true));
+            button.setBackground(new Color(0x4DA6FF));
+            button.setForeground(Color.WHITE);
+            button.setFocusPainted(false);
+
+            // Optional: größere Schrift
+            button.setFont(new Font("Arial", Font.BOLD, 16));
+
+            JFrame frame = new JFrame("Cooler Button");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(300, 100);
-
-            JSpinner spinner = new JSpinner(new SpinnerNumberModel(0, 0, 15, 1));
-            // Startwert, min, max, Schrittgröße
-// Eingabefeld deaktivieren:
-            JComponent editor = spinner.getEditor();
-            JFormattedTextField tf = ((JSpinner.DefaultEditor) editor).getTextField();
-            tf.setEditable(false);      // verhindert Tippen
-            tf.setFocusable(false);
-            JPanel panel = new JPanel();
-            panel.add(spinner);
-
-            frame.add(panel);
+            frame.setSize(300, 200);
+            frame.setLayout(new FlowLayout());
+            frame.add(button);
             frame.setVisible(true);
         });
     }

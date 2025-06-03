@@ -5,6 +5,7 @@ import javax.swing.*;
 import java.awt.*;
 
 import static org.gui.menu.LayoutUtils.*;
+import static org.gui.util.GameFonts.MENU_FONT;
 
 
 public class LocalPanel extends JPanel
@@ -33,19 +34,19 @@ public class LocalPanel extends JPanel
 
 		addEmptyCellsVertical(buttonPanel,5);
 
-		JButton start =  configureButton("Neues Spiel", e -> startGame());
+		JButton start =  configureButton("Neues Spiel", e -> startGame(),400,55, gallery.getFont(MENU_FONT));
 		start.setName("start");
 		buttonPanel.add(start);
 
 		addEmptyCellsVertical(buttonPanel,1);
 
-		JButton load = configureButton("Laden", e -> loadGame());
+		JButton load = configureButton("Laden", e -> loadGame(),400,55, gallery.getFont(MENU_FONT));
 		load.setName("load");
 		buttonPanel.add(load);
 
 		addEmptyCellsVertical(buttonPanel,1);
 
-		JButton close = configureButton("Zurück", e -> windowManager.showMenu(MenuType.MAIN));
+		JButton close = configureButton("Zurück", e -> windowManager.showMenu(MenuType.MAIN),400,55, gallery.getFont(MENU_FONT));
 		close.setName("close");
 		buttonPanel.add(close);
 	}
@@ -96,7 +97,7 @@ public class LocalPanel extends JPanel
 		if(newGame == null)
 		{
 			addEmptyCellsHorizontal(buttonPanel, 1);
-			newGame = configureButton("Neues Spiel",_ -> startNewGame());
+			newGame = configureButton("Neues Spiel", _ -> startNewGame(),400,55, gallery.getFont(MENU_FONT));
 			newGame.setName("newGame");
 			buttonPanel.add(newGame);
 		}

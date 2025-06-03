@@ -35,13 +35,13 @@ public class Gallery
 
 	public static final int WAVES_COUNT = 6;
 	public static final int ROCK_COUNT = 6;
-	public static final int SHIP_COUNT = 6;
+	public static final int SHIP_COUNT = 10;
 	public static final int MARKER_COUNT = 3;
 	public static final int MINE_COUNT = 1;
 
 	private static final String WAVES_PFAD = "/waves/waves.png";
 	private static final String ROCK_PFAD = "/rocks/Felsen_oben.png";
-	private static final String SHIP_PFAD = "/ships/Schiffe.png";
+	private static final String SHIP_PFAD = "/ships/Schiffe10.png";
 	private static final String CARD_PFAD = "/cards/cards_ger.png";
 	private static final String MARKER_PFAD = "/marker/Fieldmarker_64x32.png";
 	private static final String MINE_PFAD = "/mine/Mine.png";

@@ -13,12 +13,15 @@ import org.model.board.MeanRockSpawner;
 import org.model.board.RandomRockSpawner;
 import org.model.board.RockSpawner;
 import org.model.match.Setup;
+import org.model.player.ComputerPlayer;
 import org.saveload.FileSave;
 import org.saveload.SlotSave;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
 import org.gui.menu.SettingPanel.RockSpawnerSetting;
+
+import java.util.List;
 
 public class WindowManager
 {
@@ -229,9 +232,13 @@ public class WindowManager
 			Integer playerAmount,
 			Integer maxLane,
 			Integer maxProgress,
-			RockSpawnerSetting rockSpawnerEnum)
+			//RockSpawnerSetting rockSpawnerEnum
+			boolean randomizedTurnOrder,
+			RockSpawner rockSpawner,
+			List<ComputerPlayer> computerPlayerList)
 	{
-		this.createController(playerAmount, maxLane, maxProgress, rockSpawnerEnum);
+		this.createController(playerAmount, maxLane, maxProgress,
+				randomizedTurnOrder, rockSpawner, computerPlayerList);
 	}
 
 	public void closeSaveSlotsDialog()
@@ -305,12 +312,18 @@ public class WindowManager
 			Integer playerAmount,
 			Integer maxLane,
 			Integer maxProgress,
-			RockSpawnerSetting rockSpawnerSetting)
+			//RockSpawnerSetting rockSpawnerSetting
+			boolean randomizedTurnOrder,
+			RockSpawner rockSpawner,
+			List<ComputerPlayer> computerPlayerList)
 	{
-		RockSpawner rockSpawner = rockSpawner(rockSpawnerSetting);
+		//RockSpawner rockSpawner = rockSpawner(rockSpawnerSetting);
 		Setup setup = new Setup();
 		this.controller = setup.withBoard(maxLane, maxProgress)
-				.withHumanPlayers(playerAmount).withRockSpawner(rockSpawner)
+				.withHumanPlayers(playerAmount)
+				.withComputerPlayers(computerPlayerList)
+				.withRockSpawner(rockSpawner)
+				.withRandomizedTurnOrder(randomizedTurnOrder)
 				.build();
 	}
 }

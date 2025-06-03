@@ -4,6 +4,7 @@ import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
 
 import javax.swing.*;
+import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -48,7 +49,7 @@ public class LayoutUtils {
         parentPanel.add(container);
     }
 
-    static JButton configureButton(String text, ActionListener listener)
+    static JButton configureStandardButton(String text, ActionListener listener)
     {
         Gallery gallery = Gallery.galleryInstance();
         JButton button = new JButton(text);
@@ -74,6 +75,38 @@ public class LayoutUtils {
             public void mouseExited(MouseEvent e)
             {
                 button.setBorder(new LineBorder(Color.WHITE));
+                button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+                button.setBackground(Color.WHITE);
+                button.setForeground(fontColor);
+            }
+        });
+        return button;
+    }
+
+    public static JButton configureButton(String text, ActionListener listener, int width, int height, Font font)
+    {
+        Gallery gallery = Gallery.galleryInstance();
+        JButton button = new JButton(text);
+        button.addActionListener(listener);
+
+        button.setPreferredSize(new Dimension(gallery.scaleWidth(width), gallery.scaleHeight(height)));
+        button.setBackground(Color.WHITE);
+        button.setBorder(new BevelBorder(BevelBorder.RAISED));
+        button.setFocusPainted(false);
+        button.setFont(font);
+        Color fontColor = button.getForeground();
+
+        button.addMouseListener(new MouseAdapter()
+        {
+            public void mouseEntered(MouseEvent e)
+            {
+                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                button.setBackground(new Color(0, 76, 108));
+                button.setForeground(Color.WHITE);
+            }
+
+            public void mouseExited(MouseEvent e)
+            {
                 button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
                 button.setBackground(Color.WHITE);
                 button.setForeground(fontColor);

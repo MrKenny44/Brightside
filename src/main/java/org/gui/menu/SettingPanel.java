@@ -64,7 +64,7 @@ public class SettingPanel extends JPanel
 	{
 		JPanel buttonPanel = new JPanel();
 		JButton startGame =  configureButton("Spiel starten");
-		startGame.addActionListener(_ -> startGame());
+		//startGame.addActionListener(_ -> startGame());
 
 		JButton goBack = configureButton("Zurück");
 		goBack.addActionListener(_ -> goBack());
@@ -230,7 +230,7 @@ public class SettingPanel extends JPanel
 	}
 
 	//RANGE LANE 5-10, PROGRESS 12-25
-
+/*
 	public void startGame()
 	{
 
@@ -242,7 +242,7 @@ public class SettingPanel extends JPanel
 		this.windowManager.showMatch();
 		this.windowManager.closeGameSettings();
 	}
-
+*/
 	public void goBack()
 	{
 		this.windowManager.showMenu(MenuType.LOCAL);
