@@ -43,8 +43,6 @@ public class MenuFrame extends JFrame
 	public void setupMenu(MenuType menu)
 	{
 		this.backgroundPanel.removeAll();
-		//revalidate();
-		//repaint();
 		switch (menu)
 		{
 			case MAIN -> this.backgroundPanel.add(getMainMenu(), BorderLayout.CENTER);
