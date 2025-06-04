@@ -43,8 +43,6 @@ public class MenuFrame extends JFrame
 	public void setupMenu(MenuType menu)
 	{
 		this.backgroundPanel.removeAll();
-		//revalidate();
-		//repaint();
 		switch (menu)
 		{
 			case MAIN -> this.backgroundPanel.add(getMainMenu(), BorderLayout.CENTER);
@@ -84,21 +82,12 @@ public class MenuFrame extends JFrame
 
 	private LocalPanel getLocalPanel()
 	{
-		if(localPanel == null)
-		{
-			localPanel = new LocalPanel(windowManager);
-		}
-
-		return localPanel;
+		return new LocalPanel(windowManager);
 	}
 
 	private MenuPanel getMainMenu()
 	{
-		if(menuPanel == null)
-		{
-			menuPanel = new MenuPanel(windowManager);
-		}
-		return menuPanel;
+		return new MenuPanel(windowManager);
 	}
 /*
 	private SettingPanel getSettingPanel()
