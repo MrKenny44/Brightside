@@ -25,7 +25,7 @@ public class MaximizePainTest
     void setUp() {
         this.maximizePain = new MaximizePain();
         this.matchSimulation = new MatchSimulation();
-        this.cardPlayedFactor = -maximizePain.cardPlayedFactor;
+        this.cardPlayedFactor = -HeuristicEvaluation.cardPlayedFactor;
     }
 
     @Test
@@ -39,7 +39,6 @@ public class MaximizePainTest
         Move broadsideMove = new BroadsideMove(Direction.LEFT);
         matchSimulation.executeMove(new BroadsideLeft(), broadsideMove);
         int score = maximizePain.evaluateMove(broadsideMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -249,7 +248,6 @@ public class MaximizePainTest
         Move layMinesMove = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), layMinesMove);
         int score = maximizePain.evaluateMove(layMinesMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -339,7 +337,6 @@ public class MaximizePainTest
         Move forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
         int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -356,7 +353,6 @@ public class MaximizePainTest
         Move forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
         int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -365,6 +361,7 @@ public class MaximizePainTest
     void forwarding_that_doesnt_change_current_player_position_is_evaluated_as_negative_and_takes_cost_of_card_into_account()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer(1)
                 .withShipCloseBy(0,4)
                 .withShipCloseBy(0,1)
                 .build();
@@ -372,7 +369,6 @@ public class MaximizePainTest
         Move forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
         int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -381,6 +377,8 @@ public class MaximizePainTest
     void steer_that_allows_current_player_to_stay_in_the_vicinity_is_evaluated_neutral_with_cardPlayedFactor()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Steer(), new ForwardOne())
+                .forwardCurrentPlayer(2)
+                .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
@@ -388,7 +386,6 @@ public class MaximizePainTest
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
         int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertEquals(score, cardPlayedFactor);
     }
 
@@ -404,14 +401,14 @@ public class MaximizePainTest
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
         int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
     @Test
     void steer_that_increases_distance_to_most_progressed_player_is_evaluated_as_negative()
     {
-        MatchSimulation previousSim = new SimulationSzenario(2, new Steer(), new ForwardOne())
+        MatchSimulation previousSim = new SimulationSzenario(4, new Steer(), new ForwardOne())
+                .forwardCurrentPlayer(1)
                 .withShipCloseBy(3,5)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -420,14 +417,14 @@ public class MaximizePainTest
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
         int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score < cardPlayedFactor);
     }
-    //--------
+
     @Test
     void maneuver_that_allows_current_player_to_stay_in_the_vicinity_is_evaluated_neutral_with_cardPlayedFactor()
     {
-        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne())
+        MatchSimulation previousSim = new SimulationSzenario(4, new Maneuver(), new ForwardOne())
+                .forwardCurrentPlayer(2)
                 .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -436,8 +433,7 @@ public class MaximizePainTest
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
         int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
-        System.out.println(score);
-        assertEquals(score, cardPlayedFactor);
+        assertEquals(cardPlayedFactor, score);
     }
 
     @Test
@@ -453,7 +449,6 @@ public class MaximizePainTest
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
         int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 0);
     }
 
@@ -471,7 +466,6 @@ public class MaximizePainTest
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
         int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score < cardPlayedFactor);
     }
 

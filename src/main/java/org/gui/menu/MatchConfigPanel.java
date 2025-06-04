@@ -15,8 +15,6 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -24,7 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-import static org.gui.menu.LayoutUtils.gallery;
 import static org.gui.util.GameFonts.MENU_FONT;
 
 
@@ -67,7 +64,7 @@ public class MatchConfigPanel extends JPanel
         rockSpawnerPossibilities.put("Fies", new MeanRockSpawner());
         rockSpawnerPossibilities.put("Ohne Felsen", new InactiveRockSpawner());
 
-        computerPlayerPossibilities = readAndCreateBotMap();
+        //computerPlayerPossibilities = readAndCreateBotMap();
 
         this.setOpaque(false);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -326,15 +323,15 @@ public class MatchConfigPanel extends JPanel
         panel.add(label);
 
         // BotTyp-ComboBox
-        String[] cpuPossibilities = computerPlayerPossibilities.keySet().toArray(new String[0]);
-        JComboBox<String> cpuTypeComboBox = new JComboBox<>(cpuPossibilities);
-        panel.add(cpuTypeComboBox);
+        //String[] cpuPossibilities = computerPlayerPossibilities.keySet().toArray(new String[0]);
+        //JComboBox<String> cpuTypeComboBox = new JComboBox<>(cpuPossibilities);
+        //panel.add(cpuTypeComboBox);
 
         // ComboBox ActionListener
-        cpuTypeComboBox.addActionListener(_ ->
+        /*cpuTypeComboBox.addActionListener(_ ->
         {
             String choice = (String) cpuTypeComboBox.getSelectedItem();
-        });
+        });*/
         return panel;
     }
 
@@ -350,6 +347,7 @@ public class MatchConfigPanel extends JPanel
                 this.computerPlayerList);
         this.windowManager.showMatch();
         this.windowManager.closeGameSettings();
+        this.windowManager.setMatchIsRunning(true);
     }
 
     private HashMap<String, List<String>> readAndCreateBotMap()
@@ -425,7 +423,7 @@ public class MatchConfigPanel extends JPanel
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 
-        JButton back = LayoutUtils.configureButton("Zurück", _ -> windowManager.showMenu(MenuType.LOCAL), 180, 55, gallery.getFont(MENU_FONT));
+        JButton backButton = LayoutUtils.configureButton("Zurück", _ -> windowManager.showMenu(MenuType.LOCAL), 180, 55, gallery.getFont(MENU_FONT));
         JButton start = LayoutUtils.configureButton("Starten", _ -> {
             if (playerAmount + computerPlayerList.size() < 2)
             {
@@ -440,7 +438,7 @@ public class MatchConfigPanel extends JPanel
                 startGame();
             }
         },180, 55, gallery.getFont(MENU_FONT));
-        buttonPanel.add(back);
+        buttonPanel.add(backButton);
         LayoutUtils.addEmptyCellsHorizontal(buttonPanel, 1);
         buttonPanel.add(start);
         buttonPanel.setOpaque(false);

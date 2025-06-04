@@ -1,22 +1,22 @@
 {
-  "computerplayers" : [
-    {
-      "displayName" : "MaximizeGain",
-      "botType" : "ClosedBot",
-      "strategy" : "MaximizeGain",
-      "strategyDescription" : "Dieser Gegner setzt alles daran, so schnell wie möglich ins Ziel zu kommen.\nEr beachtet seine Mitspieler kaum."
-    },
-    {
-      "displayName" : "MaximizePain",
-      "botType" : "ClosedBot",
-      "strategy" : "MaximizePain",
-      "strategyDescription" : "Dieser Gegner setzt alles daran, so viel Schaden wie möglich bei seinen Mitstreitern zu verursachen.\nEr hat keinerlei Gewinnabsicht sondern bleibt stets in der Nähe der anderen Schiffe."
-    },
-    {
-      "displayName" : "StateBased",
-      "botType" : "AdaptiveBot",
-      "strategy" : "StateBased",
-      "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
-    }
-  ]
+  "computerplayers" : {
+    "ClosedBot" : [
+      {
+        "displayName" : "MaximizeGain",
+        "strategy" : "org.model.player.strategy.MaximizeGain",
+        "strategyDescription" : "Dieser Gegner setzt alles daran, so schnell wie möglich ins Ziel zu kommen.\nEr beachtet seine Mitspieler kaum."
+      },
+      {
+        "displayName" : "MaximizePain",
+        "strategy" : "org.model.player.strategy.MaximizePain",
+        "strategyDescription" : "Dieser Gegner setzt alles daran, so viel Schaden wie möglich bei seinen Mitstreitern zu verursachen.\nEr hat keinerlei Gewinnabsicht sondern bleibt stets in der Nähe der anderen Schiffe."
+      }
+    ],
+    "AdaptiveBot" : [
+      {
+        "displayName" : "StateBased",
+        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+      }
+    ]
+  }
 }

@@ -34,7 +34,7 @@ public class NavigationPanel extends JPanel
 		{
 			matchPanel.windowManager.closeSaveSlotsDialog();
 			matchPanel.windowManager.closeManualDialog();
-			matchPanel.windowManager.lockMenu();
+			//matchPanel.windowManager.lockMenu();
 			matchPanel.windowManager.showMenu(MenuType.MAIN);
 		});
 

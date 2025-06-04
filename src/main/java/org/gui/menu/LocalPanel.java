@@ -1,5 +1,6 @@
 package org.gui.menu;
 
+import org.gui.menu.loadSlots.LoadSlotsDialog;
 import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
@@ -34,7 +35,7 @@ public class LocalPanel extends JPanel
 
 		addEmptyCellsVertical(buttonPanel,5);
 
-		JButton start =  configureButton("Neues Spiel", e -> startGame(),400,55, gallery.getFont(MENU_FONT));
+		JButton start =  configureButton("Neues Spiel", e -> startNewGame(),400,55, gallery.getFont(MENU_FONT));
 		start.setName("start");
 		buttonPanel.add(start);
 
@@ -78,31 +79,17 @@ public class LocalPanel extends JPanel
 		windowManager.closeMatch();
 		windowManager.showGameSettings();
 	}
-
+/*
 	public void setRunningGame()
 	{
-		for (Component component : buttonPanel.getComponents())
-		{
-			if(component instanceof JButton button)
-			{
-				if(button.getName().equals("start"))
-				{
-					button.setText("Weiter");
-				}
-
-				button.setEnabled(true);
-			}
-		}
-
-		if(newGame == null)
+		if(windowManager.matchIsRunning())
 		{
 			addEmptyCellsHorizontal(buttonPanel, 1);
-			newGame = configureButton("Neues Spiel", _ -> startNewGame(),400,55, gallery.getFont(MENU_FONT));
-			newGame.setName("newGame");
+			newGame = configureButton("Weiter", _ -> LoadSlotsDialog.autoLoad(windowManager),400,55, gallery.getFont(MENU_FONT));
 			buttonPanel.add(newGame);
 		}
 	}
-
+*/
 	public void update()
 	{
 		this.revalidate();

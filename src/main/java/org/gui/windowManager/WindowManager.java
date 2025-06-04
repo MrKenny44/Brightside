@@ -31,6 +31,8 @@ public class WindowManager
 	private MatchFrame matchFrame = null;
 	private final SlotSave slotSave;
 
+	private boolean matchIsRunning = false;
+
 	final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
 	final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
 
@@ -222,12 +224,12 @@ public class WindowManager
 	{
 		return matchFrame != null;
 	}
-
+/*
 	public void lockMenu()
 	{
 		menuFrame.setRunningGame();
 	}
-
+*/
 	public void gameSettings(
 			Integer playerAmount,
 			Integer maxLane,
@@ -325,5 +327,15 @@ public class WindowManager
 				.withRockSpawner(rockSpawner)
 				.withRandomizedTurnOrder(randomizedTurnOrder)
 				.build();
+	}
+
+	public void setMatchIsRunning(boolean matchIsRunning)
+	{
+		this.matchIsRunning = matchIsRunning;
+	}
+
+	public boolean matchIsRunning()
+	{
+		return matchIsRunning;
 	}
 }

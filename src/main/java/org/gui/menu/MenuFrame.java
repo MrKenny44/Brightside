@@ -76,28 +76,21 @@ public class MenuFrame extends JFrame
 		this.revalidate();
 		this.repaint();
 	}
-
+/*
 	public void setRunningGame()
 	{
-		getLocalPanel().setRunningGame();
+		//getLocalPanel().setRunningGame();
 	}
-
+*/
 	private LocalPanel getLocalPanel()
 	{
-		if(localPanel == null)
-		{
-			localPanel = new LocalPanel(windowManager);
-		}
-
+		localPanel = new LocalPanel(windowManager);
 		return localPanel;
 	}
 
 	private MenuPanel getMainMenu()
 	{
-		if(menuPanel == null)
-		{
-			menuPanel = new MenuPanel(windowManager);
-		}
+		menuPanel = new MenuPanel(windowManager);
 		return menuPanel;
 	}
 /*
@@ -113,10 +106,7 @@ public class MenuFrame extends JFrame
 
 	private MatchConfigPanel getSettingPanel()
 	{
-		if(settingPanel == null)
-		{
-			settingPanel = new MatchConfigPanel(windowManager);
-		}
+		settingPanel = new MatchConfigPanel(windowManager);
 		return settingPanel;
 	}
 }

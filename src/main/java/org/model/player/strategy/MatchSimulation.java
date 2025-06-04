@@ -5,9 +5,12 @@ import org.model.board.Coordinate;
 import org.model.board.MoveResolver;
 import org.model.cards.Card;
 import org.model.cards.LayMines;
+import org.model.entities.Entity;
+import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.Move;
 import org.model.moves.MoveFactory;
+import org.model.player.Player;
 import org.saveload.SlotSave;
 
 import java.util.ArrayList;
@@ -119,4 +122,35 @@ public class MatchSimulation {
     {
         return simulation.board();
     }
+
+    public HashMap<Coordinate, Entity> getBoardLayout()
+    {
+        return getBoard().boardLayout();
+    }
+
+    public int getActivePlayerAmount()
+    {
+        return simulation.activePlayers().size();
+    }
+
+    public int getShipID(Coordinate coordinate)
+    {
+        if (!getBoardLayout().containsKey(coordinate))
+        {
+            throw new RuntimeException("Board layout does not contain coordinate");
+        }
+        if (!getBoardLayout().get(coordinate).isShip())
+        {
+            throw new RuntimeException("No ship placed at given coordinate");
+        } else
+        {
+            return ((Ship) getBoardLayout().get(coordinate)).playerID();
+        }
+    }
+
+    public Coordinate findShip(int playerID)
+    {
+        return getBoard().findShip(playerID).e1();
+    }
+
 }

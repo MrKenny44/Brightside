@@ -56,7 +56,6 @@ public class MoveTreeTest {
         Match match = createMatch(new ForwardOne(), new ForwardTwo(), new Steer());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
-        moveTree.printTree(moveTree.getRoot(), "");
         assertEquals(4, moveTree.getRoot().getChildren().size());
     }
 
@@ -76,7 +75,6 @@ public class MoveTreeTest {
         Match match = createMatch(new Hook(), new Hook(), new Hook());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
-        moveTree.printTree(moveTree.getRoot(), "");
         assertEquals(0, moveTree.getTreeHeight(moveTree.getRoot()));
     }
 
@@ -115,7 +113,6 @@ public class MoveTreeTest {
                 .loadout()
                 .drawCards(10);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy, 4);
-        moveTree.printTree(moveTree.getRoot(), "");
         assertEquals(moveTree.getMaxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot()));
     }
 

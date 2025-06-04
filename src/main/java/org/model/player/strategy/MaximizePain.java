@@ -11,7 +11,8 @@ import org.model.player.strategy.moveTree.MoveTree;
 
 import java.util.*;
 
-public class MaximizePain implements BotStrategy, HeuristicEvaluation {
+public class MaximizePain implements BotStrategy, HeuristicEvaluation
+{
 
     // negative influences on score
     //private final int createdObstacleFactor = 5;
@@ -39,7 +40,6 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
     @Override
     public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
-        //idea: Pain should not harm other MaxPains
         if(isWinningMove(previous, current))
         {
             return winningScore;
@@ -49,7 +49,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
             return -winningScore;
         }
         int score;
-        switch (move) {
+        switch (move)
+        {
             case ForwardMove _->
             {
                 int possibleProgressGain = ((ForwardMove) move).getDirections().length;
@@ -62,7 +63,6 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
                 score = evaluateMovement(previous, current, costOfCard);
             }
             case SteerMove _ ->   score = evaluateMovement(previous, current, distanceFactor);
-
             case BroadsideMove _ -> score = evaluateBroadsideMove(move, previous, current);
             case HookMove _ -> score = evaluateHookMove(move, previous, current);
             case LayMinesMove _ -> score = evaluateLayMinesMove(move, previous, current);
@@ -72,32 +72,65 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
         return score;
     }
 
+    @Override
+    public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
+    {
+        Collections.shuffle(all);
+        List<Move> filtered = new ArrayList<>();
+        for (Move move : all)
+        {
+            Coordinate[] targets = ((LayMinesMove) move).getTargets();
+            int enemyCount = countShipsOnCoordinates(targets, simulation.getBoard());
+            if(enemyCount == targets.length)
+            {
+                List<Move> perfectMove = new ArrayList<>();
+                perfectMove.add(move);
+                return perfectMove;
+            }
+            else if (enemyCount > 0 && filtered.size() <= layMinesAmount)
+            {
+                filtered.add(move);
+            }
+        }
+        return filtered;
+    }
+
     private int evaluateBroadsideMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
         Direction dir = ((BroadsideMove) move).getDirection();
-        Coordinate previousEnemyPosition = findShipBasedOnDirection(dir, previous.getCurrentPlayerPosition(), previous.getBoard());
+        Coordinate previousEnemyPosition = findShipBasedOnDirection(
+                dir,
+                previous.getCurrentPlayerPosition(),
+                previous.getBoard()
+        );
         int costOfCard =  damageFactor * 2;
         if(previousEnemyPosition == null)
-        { return -cardPlayedFactor - costOfCard; }
-        int enemyId = ((Ship) previous.getBoard().boardLayout().get(previousEnemyPosition)).playerID();
-        Coordinate currentEnemyPosition = current.getBoard().findShip(enemyId).e1();
+        {
+            return -cardPlayedFactor - costOfCard;
+        }
+        int enemyId = previous.getShipID(previousEnemyPosition);
+        Coordinate currentEnemyPosition = current.findShip(enemyId);
         int progressDelta = previousEnemyPosition.progress() - currentEnemyPosition.progress();
         if(progressDelta == 0)
-        { return -cardPlayedFactor - costOfCard; }
+        {
+            return -cardPlayedFactor - costOfCard;
+        }
         return (progressDelta * damageFactor) - cardPlayedFactor;
     }
 
     private int evaluateHookMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
         Coordinate previousEnemyPosition = ((HookMove) move).getTarget();
-        int enemyId = ((Ship)previous.getBoard().boardLayout().get(previousEnemyPosition)).playerID();
-        Coordinate currentEnemyPosition = current.getBoard().findShip(enemyId).e1();
+        int enemyId = previous.getShipID(previousEnemyPosition);
+        Coordinate currentEnemyPosition = current.findShip(enemyId);
 
         int progressDelta = previousEnemyPosition.progress() - currentEnemyPosition.progress();
         int costOfCard =  damageFactor * 2;
 
         if(progressDelta == 0)
-        { return -cardPlayedFactor - costOfCard; }
+        {
+            return -cardPlayedFactor - costOfCard;
+        }
         return (progressDelta * damageFactor) - cardPlayedFactor;
     }
 
@@ -118,9 +151,13 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
         int progressDeltaSum = sumProgressDeltaOfAllEnemies(previousEnemyPositions, currentEnemyPositions);
         int targetAmount = targets.length;
         if(progressDeltaSum == 0)
-        { score -= (damageFactor * targetAmount * 2); }
+        {
+            score -= (damageFactor * targetAmount * 2);
+        }
         else
-        { score += progressDeltaSum * damageFactor; }
+        {
+            score += progressDeltaSum * damageFactor;
+        }
 
         return score;
     }
@@ -128,24 +165,36 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
     private int evaluateRamMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
         int score = -cardPlayedFactor;
+
         Coordinate previousEnemyPosition = ((RamMove) move).getTarget();
-        int enemyId = ((Ship)previous.getBoard().boardLayout().get(previousEnemyPosition)).playerID();
-        Coordinate currentEnemyPosition = current.getBoard().findShip(enemyId).e1();
+        int enemyId = previous.getShipID(previousEnemyPosition);
+        Coordinate currentEnemyPosition = current.findShip(enemyId);
+
         int enemyProgressDelta = currentEnemyPosition.progress() - previousEnemyPosition.progress();
         int enemyLaneDelta = currentEnemyPosition.lane() - previousEnemyPosition.lane();
+
         int costOfCard =  damageFactor;
         int scoreBasedOnProgressDelta = Math.abs(enemyProgressDelta * damageFactor);
         if(enemyProgressDelta == 0)
         {
-            if(enemyLaneDelta != 0 && createdObstacleForEnemy(currentEnemyPosition, current.getBoard(), 2))
-            { score += createdObstacleFactor; }
+            if(enemyLaneDelta != 0
+                    && createdObstacleForEnemy(currentEnemyPosition, current.getBoard(), 2))
+            {
+                score += createdObstacleFactor;
+            }
             else
-            { score -= costOfCard; }
+            {
+                score -= costOfCard;
+            }
         }
         else if (enemyProgressDelta > 0)
-        { score -= scoreBasedOnProgressDelta + costOfCard; }
+        {
+            score -= scoreBasedOnProgressDelta + costOfCard;
+        }
         else
-        { score += scoreBasedOnProgressDelta; }
+        {
+            score += scoreBasedOnProgressDelta;
+        }
         return score;
     }
 
@@ -153,8 +202,16 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
     {
         Coordinate previousPosition = previous.getCurrentPlayerPosition();
         Coordinate currentPosition = current.getCurrentPlayerPosition();
+        int progressDelta = currentPosition.progress() - previousPosition.progress();
+
         Coordinate previousMostProgressedPlayer = findMostProgressedPlayer(previousPosition, previous.getBoard());
         Coordinate currentMostProgressedPlayer = findMostProgressedPlayer(currentPosition, current.getBoard());
+
+        // if bot is in no position to harm others, reward movement towards finish
+        if(minimumAmountOfPlayersOnSameProgress(previous))
+        {
+            return progressDelta * distanceFactor;
+        }
 
         int previousLaneDistance =  Math.abs(previousPosition.lane() - previousMostProgressedPlayer.lane());
         int previousProgressDistance =  Math.abs(previousPosition.progress() - previousMostProgressedPlayer.progress());
@@ -167,7 +224,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
 
         if(playerWasAndIsNextToEnemy(previousCoordinateDistance, currentCoordinateDistance))
         {
-            return -cardPlayedFactor;// + distanceFactor;
+            return -cardPlayedFactor;
         }
 
         if(movementDifference == 0)
@@ -178,6 +235,22 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
         {
             return distanceFactor * movementDifference - cardPlayedFactor;
         }
+    }
+
+    private boolean minimumAmountOfPlayersOnSameProgress(MatchSimulation previous)
+    {
+        int minimumAmount = previous.getActivePlayerAmount() - 1;
+        int playerProgress = previous.getCurrentPlayerPosition().progress();
+        HashMap<Integer, Coordinate> enemyPositions = enemyPositions(previous.getBoard(), previous.getCurrentPlayer());
+        int actualAmount = 0;
+        for (Map.Entry<Integer, Coordinate> coordinate : enemyPositions.entrySet())
+        {
+            if(coordinate.getValue().progress() == playerProgress)
+            {
+                actualAmount++;
+            }
+        }
+        return actualAmount >= minimumAmount;
     }
 
     private boolean playerWasAndIsNextToEnemy(int previousCoordinateDistance, int currentCoordinateDistance)
@@ -192,7 +265,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
     }
 
 
-    private int sumProgressDeltaOfAllEnemies(HashMap<Integer, Coordinate> previousEnemyPositions, HashMap<Integer, Coordinate> currentEnemyPositions)
+    private int sumProgressDeltaOfAllEnemies(HashMap<Integer, Coordinate> previousEnemyPositions,
+                                             HashMap<Integer, Coordinate> currentEnemyPositions)
     {
         int delta = 0;
         for (int id : currentEnemyPositions.keySet())
@@ -225,27 +299,6 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
         return playerPositions;
     }
 
-    @Override
-    public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
-    {
-        Collections.shuffle(all);
-        List<Move> filtered = new ArrayList<>();
-        for (Move move : all)
-        {
-            Coordinate[] targets = ((LayMinesMove) move).getTargets();
-            int enemyCount = countShipsOnCoordinates(targets, simulation.getBoard());
-            if(enemyCount == targets.length)
-            {
-                List<Move> perfectMove = new ArrayList<>();
-                perfectMove.add(move);
-                return perfectMove;
-            }
-            else if (enemyCount > 0 && filtered.size() <= layMinesAmount)
-                { filtered.add(move); }
-        }
-        return filtered;
-    }
-
     private int countShipsOnCoordinates(Coordinate[] coordinates, MoveResolver simulation)
     {
         int count = 0;
@@ -271,7 +324,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
         return simulation.boardLayout().get(coordinate).isShip();
     }
 
-    private Coordinate findShipBasedOnDirection(Direction direction, Coordinate startPosition, MoveResolver simulation)
+    private Coordinate findShipBasedOnDirection(Direction direction, Coordinate startPosition,
+                                                MoveResolver simulation)
     {
         Coordinate nextPos = direction.appliedTo(startPosition);
         while(nextPos.lane() <= simulation.maxLane()
@@ -279,7 +333,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
                 && nextPos.progress() <= simulation.maxProgress()
                 && nextPos.progress() > 0)
         {
-            if (boardCoordinateIsOccupied(nextPos, simulation) && boardCoordinateHasShip(nextPos, simulation))
+            if (boardCoordinateIsOccupied(nextPos, simulation)
+                    && boardCoordinateHasShip(nextPos, simulation))
             {
                 return nextPos;
             }
@@ -294,7 +349,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation {
         int currentMax = 0;
         for (Coordinate c : simulation.boardLayout().keySet())
         {
-            if (boardCoordinateHasShip(c, simulation) && c != ownPosition && c.progress() > currentMax)
+            if (boardCoordinateHasShip(c, simulation)
+                    && c != ownPosition && c.progress() > currentMax)
             {
                 winnerPosition = c;
                 currentMax = c.progress();
