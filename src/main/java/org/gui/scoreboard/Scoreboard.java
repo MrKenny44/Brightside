@@ -54,7 +54,8 @@ public class Scoreboard extends JPanel
 
 		for (int i : winners)
 		{
-			ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(i-1));
+			int index = controller.getMatch().players().indexOf(controller.getMatch().findPlayerByID(i));
+			ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(index));
 			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
 			rank ++;
 		}
@@ -93,5 +94,6 @@ public class Scoreboard extends JPanel
 		this.add(jsp, BorderLayout.CENTER);
 		this.revalidate();
 		this.repaint();
+		//paintImmediately(this.getBounds());
 	}
 }

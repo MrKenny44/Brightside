@@ -6,18 +6,24 @@ import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
+import org.model.player.HumanPlayer;
 import org.model.player.Player;
 import org.model.cards.Card;
 import org.model.entities.Entity;
+import org.observer.MatchObserver;
+import org.observer.UIState;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.HashMap;
 import java.util.List;
 
-public class MatchPanel extends JPanel
+public class MatchPanel extends JPanel implements MatchObserver
 {
 	private final static int SCOREBOARD_WIDTH = 300;
 	private final static int SCOREBOARD_HEIGHT = 100;
@@ -42,6 +48,8 @@ public class MatchPanel extends JPanel
 			int boardHeight)
 	{
 		this.controller = controller;
+		this.controller.registerObserver(this);
+
 		this.windowManager = windowManager;
 		gallery = Gallery.galleryInstance();
 		navPanel = new NavigationPanel(this);
@@ -74,6 +82,8 @@ public class MatchPanel extends JPanel
 
 		tileChangeTimer = new Timer(LOAD_DELAY, (ActionEvent _) -> this.updateBoardAnimation());
 		tileChangeTimer.start();
+
+		controller.checkAndHandleNextPlayer();
 	}
 
 	@Override
@@ -186,5 +196,15 @@ public class MatchPanel extends JPanel
 		winnerText.setFont(gallery.getFont(GameFonts.GAME_OVER_FONT));
 		winnerText.setForeground(Color.BLACK);
 		centerContainer.add(winnerText, BorderLayout.CENTER);
+	}
+
+	@Override
+	public void update(UIState uIState) {
+		updateAll();
+		if (uIState == UIState.DELAY)
+		{
+			delayProcess();
+		}
+
 	}
 }

@@ -1,5 +1,6 @@
 package org.gui.match;
 
+import org.controller.MatchController;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
@@ -92,14 +93,15 @@ public class FieldPanel extends JPanel
 
 	private BufferedImage getEntityImg (Entity entity)
 	{
+		MatchController controller = matchPanel.controller();
 		this.entity = entity;
 		switch (entity)
 		{
 			case Ship ship ->
 			{
-				int player = ship.playerID();
-				showsShipOfCurrentPlayer = (player == matchPanel.currentPlayer().getPlayerID());
-				return matchPanel.gallery.shipAtlas.get(player - 1);
+				int playerIndex = controller.findPlayerIndex((controller.findPlayerByID(ship.playerID())));
+				showsShipOfCurrentPlayer = ( playerIndex == controller.findPlayerIndex(controller.currentPlayer()) );
+				return matchPanel.gallery.shipAtlas.get(playerIndex);
 			}
 			case Rock _ ->
 			{

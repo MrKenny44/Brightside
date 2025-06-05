@@ -15,6 +15,7 @@
     "AdaptiveBot" : [
       {
         "displayName" : "StateBased",
+        "strategy" : null,
         "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
       }
     ]

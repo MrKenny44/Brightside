@@ -263,6 +263,10 @@ class MatchControllerTest
 				.build();
 		int currentplayer = matchController.getMatch().currentPlayer();
 		matchController.checkAndHandleNextPlayer();
+		while (matchController.isComputerPlayerProcessing())
+		{
+
+		}
 		int currentplayer2 = matchController.getMatch().currentPlayer();
 		assertNotEquals(currentplayer, currentplayer2);
 	}

@@ -36,8 +36,9 @@ public class MatchController implements ObserverSubject
 	int requiredFields;
 	Caretaker matchCaretaker;
 
-	List<MatchObserver> observers = new ArrayList<>();
+	volatile boolean computerPlayerProcessing = false;
 
+	List<MatchObserver> observers = new ArrayList<>();
 
 	public MatchController(Match match)
 	{
@@ -72,14 +73,13 @@ public class MatchController implements ObserverSubject
 			notifyObservers(UIState.IDLE);
 		} else
 		{
+			computerPlayerProcessing = true;
 			handleComputerPlayer();
 		}
 	}
 
 	public void executeMove()
 	{
-		//TODO: if humanplayer wins automatically end turn
-        //TODO: logic of ending turn is too loosely coupled, this.endTurn() should be the only call, not on match too
 		Card locked = lockedCard;
 		Coordinate[] t = targets;
 		resetGUIParameters();
@@ -245,33 +245,31 @@ public class MatchController implements ObserverSubject
 	{
 		if(currentPlayer() instanceof ComputerPlayer)
 		{
-			notifyObservers(UIState.COMPUTING);
-			List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
-			for (CardMoveRelation relation : selectedComputerMoves) {
-				currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
-				int numberPlayersBefore = match.activePlayers().size();
-				match.executeMove(relation.move());
-				notifyObservers(UIState.DELAY);
-				if(wasWinningMove(numberPlayersBefore))
-				{ matchCaretaker.saveState(match); }
-
-				/*try
-				{
-					Thread.sleep(100);
-				} catch (InterruptedException e)
-				{
-					e.printStackTrace();
-				}*/
-
-			}
-			if(getMatch().isRunning())
+			new Thread(() ->
 			{
-				endTurn();
-			}
-
-
+				notifyObservers(UIState.COMPUTING);
+				List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+				for (CardMoveRelation relation : selectedComputerMoves)
+				{
+					currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
+					int numberPlayersBefore = match.activePlayers().size();
+					match.executeMove(relation.move());
+					notifyObservers(UIState.DELAY);
+					if(wasWinningMove(numberPlayersBefore))
+					{
+						matchCaretaker.saveState(match);
+					}
+				}
+				if(getMatch().isRunning())
+				{
+					endTurn();
+				}
+				computerPlayerProcessing = false;
+			}).start();
 		}
 	}
+
+
 
 	private Card findEquivalentCard(Card played) {
 		for (Card c : currentHand())
@@ -371,5 +369,27 @@ public class MatchController implements ObserverSubject
 	{
 		return currentPlayer() instanceof HumanPlayer;
 	}
+
+	public int findPlayerIndex(int id)
+	{
+		return match.players().indexOf(match.findPlayerByID(id));
+	}
+
+	public int findPlayerIndex(Player player)
+	{
+		return match.players().indexOf(player);
+	}
+
+	public Player findPlayerByID(int id)
+	{
+		return match.findPlayerByID(id);
+	}
+
+	public boolean isComputerPlayerProcessing()
+	{
+		return computerPlayerProcessing;
+	}
+
+
 
 }

@@ -10,7 +10,7 @@ public class LiveTranscript
 		this.transcript = new StringBuilder();
 	}
 
-	LiveTranscript appendLine(String line)
+	public LiveTranscript appendLine(String line)
 	{
 		transcript.append(line).append("\n");
 		return this;
@@ -26,4 +26,5 @@ public class LiveTranscript
 	{
 		return transcript.toString();
 	}
+
 }

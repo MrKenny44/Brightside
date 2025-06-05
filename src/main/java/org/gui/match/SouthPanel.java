@@ -119,6 +119,7 @@ public class SouthPanel extends JPanel
 
 		drawPileNumber.setText(""+drawPileSize);
 		discardPileNumber.setText(""+discardPileSize);
+		//paintImmediately(this.getBounds());
 		this.revalidate();
 		this.repaint();
 	}

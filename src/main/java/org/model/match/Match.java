@@ -13,6 +13,7 @@ import org.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match
@@ -34,7 +35,7 @@ public class Match implements MementoOriginator
 	private int numberTurns;
 	private int numberRounds = 1;
 	private boolean running;
-	private final LiveTranscript liveTranscript;
+	private LiveTranscript liveTranscript;
 
     public Match(List<Card> cardSelection, List<Player> players,
 				 MoveResolver board, Player startingPlayer)
@@ -168,7 +169,7 @@ public class Match implements MementoOriginator
 		{
 			throw new IllegalStateException("Transcript has not been initialized");
 		}
-		return this.liveTranscript.toString();
+		return liveTranscript.toString();
 	}
 
 
@@ -185,6 +186,18 @@ public class Match implements MementoOriginator
 	public List<Player> players()
 	{
 		return players;
+	}
+
+	public Player findPlayerByID(int id)
+	{
+		for (Player player : players)
+		{
+			if (player.getPlayerID() == id)
+			{
+				return player;
+			}
+		}
+		return null;
 	}
 
 	public List<Integer> activePlayers()
@@ -280,4 +293,5 @@ public class Match implements MementoOriginator
 		this.setNumberRounds(matchState.numberRounds());
 		this.setRunning(matchState.isRunning());
 	}
+
 }

@@ -8,9 +8,6 @@ import org.gui.menu.MenuType;
 import org.gui.menu.loadSlots.LoadSlotsDialog;
 import org.controller.MatchController;
 import org.controller.MenuController;
-import org.model.board.BalancedRockSpawner;
-import org.model.board.MeanRockSpawner;
-import org.model.board.RandomRockSpawner;
 import org.model.board.RockSpawner;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
@@ -19,7 +16,6 @@ import org.saveload.SlotSave;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
-import org.gui.menu.SettingPanel.RockSpawnerSetting;
 
 import java.util.List;
 
@@ -286,28 +282,6 @@ public class WindowManager
 			matchFrame.dispose();
 			matchFrame = null;
 		}
-	}
-
-	private RockSpawner rockSpawner(RockSpawnerSetting rockSpawnerSetting)
-	{
-		RockSpawner rockSpawner;
-		if(rockSpawnerSetting == RockSpawnerSetting.DEFAULT)
-		{
-			rockSpawner = new RandomRockSpawner();
-		}
-		else if (rockSpawnerSetting == RockSpawnerSetting.BALANCED)
-		{
-			rockSpawner = new BalancedRockSpawner();
-		}
-		else if (rockSpawnerSetting == RockSpawnerSetting.MEAN)
-		{
-			rockSpawner = new MeanRockSpawner();
-		}
-		else
-		{
-			rockSpawner = new RandomRockSpawner();
-		}
-		return rockSpawner;
 	}
 
 	private void createController(

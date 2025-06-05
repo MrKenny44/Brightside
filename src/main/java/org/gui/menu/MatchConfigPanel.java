@@ -1,37 +1,35 @@
 package org.gui.menu;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonParser;
-import com.google.gson.stream.JsonReader;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
+import org.gui.util.botconfig.BotConfigElement;
+import org.gui.util.botconfig.BotConfigLoader;
 import org.gui.windowManager.WindowManager;
 import org.model.board.*;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
+import org.model.player.Player;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+
 
 import static org.gui.util.GameFonts.MENU_FONT;
 
 
 public class MatchConfigPanel extends JPanel
 {
-    private static final String BOT_FILE = "/computerplayers.json";
+    private static final String BOT_FILE = "/botConfig.json";
     final int maxLaneSize = 10;
     final int maxProgressSize = 25;
     HashMap<String, RockSpawner> rockSpawnerPossibilities;
-    HashMap<String, List<String>> computerPlayerPossibilities;
+    List<BotConfigElement> botConfigurations;
 
     int lanes = Setup.minimumBoardLane;
     int progress = Setup.minimumBoardProgress;
@@ -40,6 +38,8 @@ public class MatchConfigPanel extends JPanel
     RockSpawner rockSpawner = new BalancedRockSpawner();
     boolean randomizedTurnOrder = false;
 
+    List<JComboBox<String>> selectedCPUValues = new ArrayList<>();
+
 
     JPanel boardSettingsPanel;
 
@@ -47,7 +47,6 @@ public class MatchConfigPanel extends JPanel
 
     JSpinner playersSpinner;
     JPanel playerAmountPanel;
-    JScrollPane scrollPane;
     JPanel settingsContainer;
 
     Gallery gallery = Gallery.galleryInstance();
@@ -64,16 +63,16 @@ public class MatchConfigPanel extends JPanel
         rockSpawnerPossibilities.put("Fies", new MeanRockSpawner());
         rockSpawnerPossibilities.put("Ohne Felsen", new InactiveRockSpawner());
 
-        //computerPlayerPossibilities = readAndCreateBotMap();
+        createBotConfig();
 
         this.setOpaque(false);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         LayoutUtils.addEmptyCellsVertical(this, 1);
-        LayoutUtils.packagePanelHorizontally(this, boardSettingsPanel(), 4, 1);
+        LayoutUtils.packagePanelHorizontally(this, settingsContent(), 4, 1);
         LayoutUtils.addEmptyCellsVertical(this, 1);
     }
 
-    JPanel boardSettingsPanel()
+    JPanel settingsContent()
     {
         // Haupt Container
         settingsContainer = new JPanel();
@@ -130,20 +129,18 @@ public class MatchConfigPanel extends JPanel
 
         // Bot Players
         fillCPUScroller();
-        scrollPane = configureCPUScrollPane();
+        JScrollPane scrollPane = configureCPUScrollPane();
         boardSettingsPanel.add(scrollPane);
 
         // Bot Information Button
-        JButton botInformation = LayoutUtils.configureButton("Informationen über Computergegner", _ -> JOptionPane.showMessageDialog(
-                cpuScrollerContentPanel,
-                "Booooooooooooooots",
-                "Bot-Informationen",
-                JOptionPane.INFORMATION_MESSAGE
-        ),570, 25, gallery.getFont(GameFonts.BUTTON_FONT) );
+        JButton botInformation = LayoutUtils.configureButton("Informationen über Computergegner",
+                _ -> createAndShowBotInfo(),
+                570,
+                25,
+                gallery.getFont(GameFonts.BUTTON_FONT) );
         boardSettingsPanel.add(botInformation);
 
-
-        boardSettingsPanel.add(infoPanel(createJLabelText("Bestimme, welche Computergegner mitspielen sollen.", "BOTS WERDEN NOCH NICHT HINZUGEFÜGT.")));
+        boardSettingsPanel.add(infoPanel(createJLabelText("Bestimme, welche Computergegner mitspielen sollen.", "BOTS FUNKTIONIEREN ABER NAVIGATION IST NICHT BLOCKIERT!.")));
 
         settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
         return settingsContainer;
@@ -323,15 +320,17 @@ public class MatchConfigPanel extends JPanel
         panel.add(label);
 
         // BotTyp-ComboBox
-        //String[] cpuPossibilities = computerPlayerPossibilities.keySet().toArray(new String[0]);
-        //JComboBox<String> cpuTypeComboBox = new JComboBox<>(cpuPossibilities);
-        //panel.add(cpuTypeComboBox);
+        String[] cpuPossibilities = botNames();
+        JComboBox<String> cpuTypeComboBox = new JComboBox<>(cpuPossibilities);
+        panel.add(cpuTypeComboBox);
+        selectedCPUValues.add(cpuTypeComboBox);
+        System.out.println(selectedCPUValues.size());
 
         // ComboBox ActionListener
-        /*cpuTypeComboBox.addActionListener(_ ->
+        cpuTypeComboBox.addActionListener(_ ->
         {
             String choice = (String) cpuTypeComboBox.getSelectedItem();
-        });*/
+        });
         return panel;
     }
 
@@ -350,38 +349,28 @@ public class MatchConfigPanel extends JPanel
         this.windowManager.setMatchIsRunning(true);
     }
 
-    private HashMap<String, List<String>> readAndCreateBotMap()
+    private void createBotConfig()
     {
-        HashMap<String, List<String>> botMap = new HashMap<>();
-        try
-                (
-                        InputStream inputStream = getClass().getResourceAsStream(BOT_FILE);
-                        JsonReader reader
-                                = new JsonReader(
-                                new InputStreamReader(
-                                        Objects.requireNonNull(inputStream),
-                                        StandardCharsets.UTF_8));
-                )
-        {
-            JsonElement jsonElement = JsonParser.parseReader(reader);
-            JsonArray players = jsonElement.getAsJsonObject().getAsJsonArray("computerplayers");
-            for (JsonElement playerElement : players)
-            {
-                String name = playerElement.getAsJsonObject().get("displayName").getAsString();
-                String botType = playerElement.getAsJsonObject().get("botType").getAsString();
-                String strategy = playerElement.getAsJsonObject().get("strategy").getAsString();
-                String description = playerElement.getAsJsonObject().get("strategyDescription").getAsString();
-                botMap.put(name, List.of(botType, strategy, description));
-            }
-        }
-        catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return botMap;
+        BotConfigLoader configLoader = new BotConfigLoader();
+        this.botConfigurations = configLoader.elements();
     }
+
+    private String[] botNames()
+    {
+        String[] botNames = new String[botConfigurations.size()+1];
+        botNames[0] = "nicht ausgewählt";
+        for (int i = 0; i < botConfigurations.size(); i++)
+        {
+            botNames[i+1] = botConfigurations.get(i).displayName();
+        }
+        return botNames;
+    }
+
+
 
     void fillCPUScroller()
     {
+        selectedCPUValues = new ArrayList<>();
         int amount = lanes - playerAmount;
         for (int i = 1; i <= amount; i++)
         {
@@ -424,7 +413,9 @@ public class MatchConfigPanel extends JPanel
         buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 
         JButton backButton = LayoutUtils.configureButton("Zurück", _ -> windowManager.showMenu(MenuType.LOCAL), 180, 55, gallery.getFont(MENU_FONT));
-        JButton start = LayoutUtils.configureButton("Starten", _ -> {
+        JButton start = LayoutUtils.configureButton("Starten", _ ->
+        {
+            setupCPUPlayers();
             if (playerAmount + computerPlayerList.size() < 2)
             {
                 JOptionPane.showMessageDialog(
@@ -445,6 +436,43 @@ public class MatchConfigPanel extends JPanel
         return buttonPanel;
     }
 
+    private void createAndShowBotInfo()
+    {
+        BotInfoDialog dialog = new BotInfoDialog(botConfigurations);
+        dialog.showDialog();
+    }
+
+    private void setupCPUPlayers()
+    {
+        int currentId = Setup.computerIDStart;
+        for (JComboBox<String> comboBox : selectedCPUValues)
+        {
+            int selected = comboBox.getSelectedIndex();
+
+            if (selected != 0)
+            {
+                String botName = Objects.requireNonNull(comboBox.getSelectedItem()).toString();
+                BotConfigElement element = botConfigurations.get(findBotByName(botName));
+                ComputerPlayer computerPlayer = element.createComputerPlayer(currentId);
+                currentId++;
+                computerPlayerList.add(computerPlayer);
+            }
+        }
+        System.out.println(computerPlayerList);
+
+    }
+
+    private int findBotByName(String name)
+    {
+        for (BotConfigElement element : botConfigurations)
+        {
+            if (element.displayName().equals(name))
+            {
+                return botConfigurations.indexOf(element);
+            }
+        }
+        return -1;
+    }
 
 
 }

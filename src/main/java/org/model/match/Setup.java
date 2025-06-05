@@ -28,6 +28,8 @@ public class Setup
 {
 	public static final int minimumBoardLane = 5;
 	public static final int minimumBoardProgress = 12;
+	public static final int playerIDStart = 1;
+	public static final int computerIDStart = 1000;
 
 	Player currentPlayer;
 	Board board = getDefaultBoard();
@@ -113,18 +115,11 @@ public class Setup
 	 */
 	public Setup withHumanPlayers(int playerCount)
 	{
-		//Illegal Argument => Default Value
-		if(playerCount < 1)
-        {
-            playerCount = board.maxLane();
-        }
-
-		for (int i = 1; i <= playerCount; i++)
+		for (int i = playerIDStart; i <= playerCount; i++)
 		{
 			Player p = new HumanPlayer(i);
 			players.add(p);
 		}
-		this.currentPlayer = players.getFirst();
 		return this;
 	}
 
@@ -136,7 +131,6 @@ public class Setup
 	public Setup withHumanPlayers(List<HumanPlayer> players)
 	{
 		this.players.addAll(players);
-		this.currentPlayer = players.getFirst();
 		return this;
 	}
 
@@ -161,7 +155,7 @@ public class Setup
 
 		if(players.size() <= 1)
 		{
-			int playerCount = board.maxLane()-1; // Illegal Argument = Default Value
+			int playerCount = board.maxLane(); // Illegal Argument = Default Value
 			withHumanPlayers(playerCount);
 		}
 		if(currentPlayer == null)
