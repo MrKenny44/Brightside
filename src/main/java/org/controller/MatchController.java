@@ -101,6 +101,10 @@ public class MatchController implements ObserverSubject
                     checkAndHandleNextPlayer();
                 }
             }
+		if(!match.isRunning())
+		{
+			botExecutor.shutdown();
+		}
 	}
 
     private boolean playerMadeWinningMove(int IDBefore, int IDAfter)
