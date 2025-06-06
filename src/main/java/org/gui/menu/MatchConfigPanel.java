@@ -214,13 +214,9 @@ public class MatchConfigPanel extends JPanel
     void updateMaxPlayers()
     {
         int prevVal = Math.min(lanes, (int)playersSpinner.getValue());
-        //boardSettingsPanel.remove(playerAmountPanel);
         playerAmountPanel.remove(playersSpinner);
         createPlayersSpinner(prevVal);
         playerAmountPanel.add(playersSpinner);
-
-        //playerAmountPanel = spinnerPanel("Anzahl Mitspieler", playersSpinner);
-        //boardSettingsPanel.add(playerAmountPanel);
     }
 
     JPanel configureProgressSettings()
@@ -324,7 +320,6 @@ public class MatchConfigPanel extends JPanel
         JComboBox<String> cpuTypeComboBox = new JComboBox<>(cpuPossibilities);
         panel.add(cpuTypeComboBox);
         selectedCPUValues.add(cpuTypeComboBox);
-        System.out.println(selectedCPUValues.size());
 
         // ComboBox ActionListener
         cpuTypeComboBox.addActionListener(_ ->
@@ -458,8 +453,6 @@ public class MatchConfigPanel extends JPanel
                 computerPlayerList.add(computerPlayer);
             }
         }
-        System.out.println(computerPlayerList);
-
     }
 
     private int findBotByName(String name)

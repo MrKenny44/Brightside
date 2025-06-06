@@ -19,6 +19,7 @@ import org.saveload.Persistence;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 /**
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
@@ -36,6 +37,7 @@ public class MatchController implements ObserverSubject
 	int requiredFields;
 	Caretaker matchCaretaker;
 
+	Executor botExecutor = new Executor();
 	volatile boolean computerPlayerProcessing = false;
 
 	List<MatchObserver> observers = new ArrayList<>();
@@ -68,13 +70,13 @@ public class MatchController implements ObserverSubject
 
 	public void checkAndHandleNextPlayer()
 	{
-		if(currentPlayerIsHuman())
-		{
-			notifyObservers(UIState.IDLE);
-		} else
+		if(currentPlayerIsComputer() && !computerPlayerProcessing)
 		{
 			computerPlayerProcessing = true;
-			handleComputerPlayer();
+			botExecutor.schedule(this::handleComputerPlayer, 1000, TimeUnit.MILLISECONDS);
+		} else
+		{
+			notifyObservers(UIState.IDLE);
 		}
 	}
 
@@ -243,29 +245,23 @@ public class MatchController implements ObserverSubject
 
 	private void handleComputerPlayer()
 	{
-		if(currentPlayer() instanceof ComputerPlayer)
+		notifyObservers(UIState.COMPUTING);
+		List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+		for (CardMoveRelation relation : selectedComputerMoves)
 		{
-			new Thread(() ->
+			currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
+			int numberPlayersBefore = match.activePlayers().size();
+			match.executeMove(relation.move());
+			notifyObservers(UIState.DELAY);
+			if(wasWinningMove(numberPlayersBefore))
 			{
-				notifyObservers(UIState.COMPUTING);
-				List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
-				for (CardMoveRelation relation : selectedComputerMoves)
-				{
-					currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
-					int numberPlayersBefore = match.activePlayers().size();
-					match.executeMove(relation.move());
-					notifyObservers(UIState.DELAY);
-					if(wasWinningMove(numberPlayersBefore))
-					{
-						matchCaretaker.saveState(match);
-					}
-				}
-				if(getMatch().isRunning())
-				{
-					endTurn();
-				}
-				computerPlayerProcessing = false;
-			}).start();
+				matchCaretaker.saveState(match);
+			}
+		}
+		computerPlayerProcessing = false;
+		if(getMatch().isRunning())
+		{
+			endTurn();
 		}
 	}
 
@@ -368,6 +364,11 @@ public class MatchController implements ObserverSubject
 	public boolean currentPlayerIsHuman()
 	{
 		return currentPlayer() instanceof HumanPlayer;
+	}
+
+	public boolean currentPlayerIsComputer()
+	{
+		return currentPlayer() instanceof ComputerPlayer;
 	}
 
 	public int findPlayerIndex(int id)
