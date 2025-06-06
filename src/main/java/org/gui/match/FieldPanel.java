@@ -99,8 +99,10 @@ public class FieldPanel extends JPanel
 		{
 			case Ship ship ->
 			{
-				int playerIndex = controller.findPlayerIndex((controller.findPlayerByID(ship.playerID())));
-				showsShipOfCurrentPlayer = ( playerIndex == controller.findPlayerIndex(controller.currentPlayer()) );
+				int playerIndex
+						= controller.findPlayerIndex((controller.findPlayerByID(ship.playerID())));
+				showsShipOfCurrentPlayer
+						= ( playerIndex == controller.findPlayerIndex(controller.currentPlayer()) );
 				return matchPanel.gallery.shipAtlas.get(playerIndex);
 			}
 			case Rock _ ->

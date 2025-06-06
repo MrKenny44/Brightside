@@ -13,7 +13,8 @@ import java.awt.event.MouseEvent;
 
 import static org.gui.util.GameFonts.MENU_FONT;
 
-public class LayoutUtils {
+public class LayoutUtils
+{
 
     static Gallery gallery = Gallery.galleryInstance();
 
@@ -36,7 +37,9 @@ public class LayoutUtils {
         }
     }
 
-    static void packagePanelHorizontally(JPanel parentPanel, JPanel panel, int marginLeft, int marginRight)
+    static void packagePanelHorizontally(JPanel parentPanel,
+                                         JPanel panel,
+                                         int marginLeft, int marginRight)
     {
         JPanel container = new JPanel();
         container.setLayout(new BoxLayout(container, BoxLayout.X_AXIS));
@@ -83,13 +86,17 @@ public class LayoutUtils {
         return button;
     }
 
-    public static JButton configureButton(String text, ActionListener listener, int width, int height, Font font)
+    public static JButton configureButton(String text,
+                                          ActionListener listener,
+                                          int width, int height,
+                                          Font font)
     {
         Gallery gallery = Gallery.galleryInstance();
         JButton button = new JButton(text);
         button.addActionListener(listener);
 
-        button.setPreferredSize(new Dimension(gallery.scaleWidth(width), gallery.scaleHeight(height)));
+        button.setPreferredSize(new Dimension(gallery.scaleWidth(width),
+            gallery.scaleHeight(height)));
         button.setBackground(Color.WHITE);
         button.setBorder(new BevelBorder(BevelBorder.RAISED));
         button.setFocusPainted(false);

@@ -58,7 +58,8 @@ public class LoadSlotsDialog extends JDialog
 			JPanel slotPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
 			slotsPanel.add(Box.createRigidArea(new Dimension(BOX_WIDTH, BOX_HEIGHT))); // Top margin
 
-			JButton slotButton = LayoutUtils.configureButton("Slot " + slotNum, e -> loadSlot(e.getSource()),
+			JButton slotButton = LayoutUtils.configureButton("Slot " + slotNum,
+					e -> loadSlot(e.getSource()),
 					50,20, gallery.getFont(GameFonts.BUTTON_FONT));
 
 			slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -69,7 +70,8 @@ public class LoadSlotsDialog extends JDialog
 			}
 			else
 			{
-				JButton deleteButton = LayoutUtils.configureButton("Löschen", e -> deleteFile(e.getSource()),
+				JButton deleteButton = LayoutUtils.configureButton("Löschen",
+						e -> deleteFile(e.getSource()),
 						100,20, gallery.getFont(GameFonts.BUTTON_FONT));
 				slotPanel.add(deleteButton);
 			}
@@ -80,13 +82,15 @@ public class LoadSlotsDialog extends JDialog
 		}
 
 		this.add(slotsPanel);
-		JButton loadAutoSave = LayoutUtils.configureButton("Sitzung wiederherstellen", e -> autoLoad(),
+		JButton loadAutoSave = LayoutUtils.configureButton("Sitzung wiederherstellen",
+				_ -> autoLoad(),
 				100, 50, gallery.getFont(GameFonts.BUTTON_FONT));
 		loadAutoSave.setAlignmentX(Component.CENTER_ALIGNMENT);
 		slotsPanel.add(loadAutoSave);
 
 		JButton fileChooserButton = LayoutUtils.configureButton("Speicherstand auswählen",
-				e -> chooseFile(e.getSource()), 100, 50, gallery.getFont(GameFonts.BUTTON_FONT));
+				e -> chooseFile(e.getSource()), 100, 50,
+				gallery.getFont(GameFonts.BUTTON_FONT));
 		fileChooserButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 		slotsPanel.add(fileChooserButton);
 		this.setVisible(true);
