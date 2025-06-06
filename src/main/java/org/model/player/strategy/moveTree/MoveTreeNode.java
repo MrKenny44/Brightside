@@ -6,7 +6,8 @@ import org.model.moves.Move;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MoveTreeNode {
+public class MoveTreeNode
+{
 
     private MoveTreeNode parent;
     private List<MoveTreeNode> children;
@@ -22,11 +23,13 @@ public class MoveTreeNode {
         this.children = new ArrayList<>();
     }
 
-    public void addChild(MoveTreeNode child) {
+    public void addChild(MoveTreeNode child)
+    {
         children.add(child);
     }
 
-    public List<MoveTreeNode> getChildren() {
+    public List<MoveTreeNode> getChildren()
+    {
         return children;
     }
 
@@ -35,21 +38,28 @@ public class MoveTreeNode {
         return  !children.isEmpty();
     }
 
-    public Move getMove() {
+    public Move getMove()
+    {
         return move;
     }
 
-    public void setMove(Move move) {
+    public void setMove(Move move)
+    {
         this.move = move;
     }
 
-    public MoveTreeNode getParent() {
+    public MoveTreeNode getParent()
+    {
         return parent;
     }
 
-    public boolean hasParent() { return parent != null; }
+    public boolean hasParent()
+    {
+        return parent != null;
+    }
 
-    public void setScore(int score) {
+    public void setScore(int score)
+    {
         this.score = score;
     }
 
@@ -58,9 +68,15 @@ public class MoveTreeNode {
         return score;
     }
 
-    public void setCard(Card card) {this.card = card;}
+    public void setCard(Card card)
+    {
+        this.card = card;
+    }
 
-    public Card getCard() {return card;}
+    public Card getCard()
+    {
+        return card;
+    }
 
     @Override
     public String toString()
@@ -70,7 +86,10 @@ public class MoveTreeNode {
             return "empty";
         }
         else
+        {
             return move.getClass().getSimpleName() + " " + score;
+        }
+
 
     }
 

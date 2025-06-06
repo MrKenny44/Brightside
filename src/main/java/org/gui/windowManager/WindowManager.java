@@ -220,12 +220,14 @@ public class WindowManager
 	{
 		return matchFrame != null;
 	}
+
 /*
 	public void lockMenu()
 	{
 		menuFrame.setRunningGame();
 	}
 */
+
 	public void gameSettings(
 			Integer playerAmount,
 			Integer maxLane,

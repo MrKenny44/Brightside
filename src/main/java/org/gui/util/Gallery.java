@@ -225,7 +225,8 @@ public class Gallery
 		return (int) (defaultSize * resolutionScale / getScaleFactor());
 	}
 
-	public double getScaleFactor() {
+	public double getScaleFactor()
+	{
 		return Toolkit.getDefaultToolkit().getScreenResolution() / 96.0;
 	}
 }
