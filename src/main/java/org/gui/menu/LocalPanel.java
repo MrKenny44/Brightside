@@ -35,19 +35,28 @@ public class LocalPanel extends JPanel
 
 		addEmptyCellsVertical(buttonPanel,5);
 
-		JButton start =  configureButton("Neues Spiel", e -> startNewGame(),400,55, gallery.getFont(MENU_FONT));
+		JButton start =  configureButton("Neues Spiel",
+				_ -> startNewGame(),
+				400,55,
+				gallery.getFont(MENU_FONT));
 		start.setName("start");
 		buttonPanel.add(start);
 
 		addEmptyCellsVertical(buttonPanel,1);
 
-		JButton load = configureButton("Laden", e -> loadGame(),400,55, gallery.getFont(MENU_FONT));
+		JButton load = configureButton("Laden",
+				_ -> loadGame(),
+				400,55,
+				gallery.getFont(MENU_FONT));
 		load.setName("load");
 		buttonPanel.add(load);
 
 		addEmptyCellsVertical(buttonPanel,1);
 
-		JButton close = configureButton("Zurück", e -> windowManager.showMenu(MenuType.MAIN),400,55, gallery.getFont(MENU_FONT));
+		JButton close = configureButton("Zurück",
+				_ -> windowManager.showMenu(MenuType.MAIN),
+				400,55,
+				gallery.getFont(MENU_FONT));
 		close.setName("close");
 		buttonPanel.add(close);
 	}
@@ -79,17 +88,21 @@ public class LocalPanel extends JPanel
 		windowManager.closeMatch();
 		windowManager.showGameSettings();
 	}
+
 /*
 	public void setRunningGame()
 	{
 		if(windowManager.matchIsRunning())
 		{
 			addEmptyCellsHorizontal(buttonPanel, 1);
-			newGame = configureButton("Weiter", _ -> LoadSlotsDialog.autoLoad(windowManager),400,55, gallery.getFont(MENU_FONT));
+			newGame = configureButton("Weiter",
+			_ -> LoadSlotsDialog.autoLoad(windowManager),
+			400,55, gallery.getFont(MENU_FONT));
 			buttonPanel.add(newGame);
 		}
 	}
 */
+
 	public void update()
 	{
 		this.revalidate();

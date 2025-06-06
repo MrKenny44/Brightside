@@ -74,12 +74,14 @@ public class MenuFrame extends JFrame
 		this.revalidate();
 		this.repaint();
 	}
+
 /*
 	public void setRunningGame()
 	{
 		//getLocalPanel().setRunningGame();
 	}
 */
+
 	private LocalPanel getLocalPanel()
 	{
 		localPanel = new LocalPanel(windowManager);

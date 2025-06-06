@@ -24,7 +24,8 @@ public class MenuPanel extends JPanel
 
         LayoutUtils.addEmptyCellsVertical(this, 2);
         JPanel buttonPanel = configureButtons();
-        LayoutUtils.packagePanelHorizontally(this, buttonPanel, 1,6);
+        LayoutUtils.packagePanelHorizontally(this,
+            buttonPanel, 1,6);
         LayoutUtils.addEmptyCellsVertical(this, 1);
 
     }
@@ -37,22 +38,34 @@ public class MenuPanel extends JPanel
 
         LayoutUtils.addEmptyCellsVertical(buttonPanel, 5);
 
-        JButton localButton = LayoutUtils.configureButton("Lokal spielen", e -> windowManager.showMenu(MenuType.LOCAL), 400,55, gallery.getFont(MENU_FONT));
+        JButton localButton = LayoutUtils.configureButton("Lokal spielen",
+            _ -> windowManager.showMenu(MenuType.LOCAL),
+            400,55,
+            gallery.getFont(MENU_FONT));
         buttonPanel.add(localButton);
 
         LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
 
-        JButton onlineButton = LayoutUtils.configureButton("Online spielen", e -> windowManager.showMenu(MenuType.ONLINE),400,55, gallery.getFont(MENU_FONT));
+        JButton onlineButton = LayoutUtils.configureButton("Online spielen",
+            _ -> windowManager.showMenu(MenuType.ONLINE),
+            400,55,
+            gallery.getFont(MENU_FONT));
         buttonPanel.add(onlineButton);
 
         LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
 
-        JButton manualButton = LayoutUtils.configureButton("Spielanleitung", e -> windowManager.showManuel(),400,55, gallery.getFont(MENU_FONT));
+        JButton manualButton = LayoutUtils.configureButton("Spielanleitung",
+            _ -> windowManager.showManuel(),
+            400,55,
+            gallery.getFont(MENU_FONT));
         buttonPanel.add(manualButton);
 
         LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
 
-        JButton exitButton = LayoutUtils.configureButton("Beenden", e -> System.exit(0),400,55, gallery.getFont(MENU_FONT));
+        JButton exitButton = LayoutUtils.configureButton("Beenden",
+            _ -> System.exit(0),
+            400,55,
+            gallery.getFont(MENU_FONT));
         buttonPanel.add(exitButton);
 
         return buttonPanel;

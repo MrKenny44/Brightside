@@ -16,7 +16,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /*
-    Currently not supported: Customizing new Match via CLI, Saving and loading matches, Opening manual
+    Currently not supported:
+        Customizing new Match via CLI, Saving and loading matches, Opening manual
  */
 
 public class ConsoleUI implements MatchObserver
@@ -28,7 +29,8 @@ public class ConsoleUI implements MatchObserver
     boolean running;
     UIState uiState;
 
-    public ConsoleUI() {
+    public ConsoleUI()
+    {
         scanner = new Scanner(System.in);
         List<ComputerPlayer> players = new ArrayList<>();/*
         ComputerPlayer player1 = new ClosedBot(101, new MaximizeGain());
@@ -92,7 +94,8 @@ public class ConsoleUI implements MatchObserver
             {
                 switch (uiState)
                 {
-                    case IDLE -> {
+                    case IDLE ->
+                    {
                         takeNextAction();
                     }
                     case CARD -> takeNextCard();
@@ -131,12 +134,18 @@ public class ConsoleUI implements MatchObserver
                 case CARD -> showPlayerHand();
                 case COORD -> showCoordNeeded();
             }
-        } else
+        }
+        else
+        {
             switch (uiState)
             {
-                case COMPUTING -> Printer.printMsg("standby: bot S" + controller.currentPlayer().getPlayerID() + " calculates best decisions", true);
+                case COMPUTING ->
+                    Printer.printMsg("standby: bot S"
+                        + controller.currentPlayer().getPlayerID()
+                        + " calculates best decisions", true);
                 case DELAY -> delayProcess();
             }
+        }
 
         if(controller.isGameOver())
         {
@@ -149,7 +158,8 @@ public class ConsoleUI implements MatchObserver
         if(scanner.hasNext())
         {
             String coord = scanner.next();
-            Set<String> possiblesAnnotations = getCoordinatesAsTranscriptAnnotation(controller.possibleTargets());
+            Set<String> possiblesAnnotations
+                = getCoordinatesAsTranscriptAnnotation(controller.possibleTargets());
             if(possiblesAnnotations.contains(coord))
             {
                 int lane = (char) (coord.charAt(0) - 65 + 1);
@@ -193,13 +203,15 @@ public class ConsoleUI implements MatchObserver
                         controller.resetTurn();
                         break;
                     case "4":
-                        Printer.printAsWarning("Das Spiel wird nicht gespeichert!\nSind Sie sicher, dass Sie das Spiel beenden wollen?");
+                        Printer.printAsWarning("Das Spiel wird nicht gespeichert!\n"
+                            + "Sind Sie sicher, dass Sie das Spiel beenden wollen?");
                         Printer.printMsg("'ja' - beenden", true);
                         Printer.printMsg("'nein' - zurück", true);
                         if(terminationConfirmed())
                         {
                             running = false;
-                        } else
+                        }
+                        else
                         {
                             showIdleOpportunities();
                         }
@@ -231,7 +243,8 @@ public class ConsoleUI implements MatchObserver
             {
                 return false;
             }
-            Printer.printAsWarning("Falsche Eingabe!\nSind Sie sicher, dass Sie das Spiel beenden wollen?");
+            Printer.printAsWarning("Falsche Eingabe!\n"
+                + "Sind Sie sicher, dass Sie das Spiel beenden wollen?");
             Printer.printMsg("'ja' - beenden", true);
             Printer.printMsg("'nein' - zurück", true);
         }
@@ -314,7 +327,8 @@ public class ConsoleUI implements MatchObserver
         if(controller.isGameOver())
         {
             Printer.printEndScreen(controller.winners(), controller.currentPlayer().getPlayerID());
-        } else
+        }
+        else
         {
             Printer.printMsg("Partie wurde beendet.", true);
         }
@@ -327,7 +341,8 @@ public class ConsoleUI implements MatchObserver
         {
             Integer.parseInt(str);
             return true;
-        } catch (NumberFormatException e)
+        }
+        catch (NumberFormatException e)
         {
             return false;
         }

@@ -5,7 +5,8 @@ import org.model.moves.Move;
 
 import java.util.List;
 
-public interface BotStrategy {
+public interface BotStrategy
+{
 
     List<CardMoveRelation> findOptimalMoveSequence(Match match);
 

@@ -12,7 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class MoveTree {
+public class MoveTree
+{
 
     MoveTreeNode root;
 
@@ -37,7 +38,9 @@ public class MoveTree {
         buildTree(root, matchSimulation);
     }
 
-    public MoveTree(MatchSimulation matchSimulation, BotStrategy botStrategy, int maxNumberOfSequentialMoves)
+    public MoveTree(MatchSimulation matchSimulation,
+                    BotStrategy botStrategy,
+                    int maxNumberOfSequentialMoves)
     {
         this.root = new MoveTreeNode(null);
         this.root.setScore(0);
@@ -56,7 +59,8 @@ public class MoveTree {
     public void buildTree(MoveTreeNode node, MatchSimulation matchSimulation)
     {
 
-        if(containsWinningMove) {
+        if(containsWinningMove)
+        {
             return;
         }
 
@@ -75,7 +79,8 @@ public class MoveTree {
 
         for (Card card : moveMap.keySet())
         {
-            if(card.getClass().equals(LayMines.class)) {
+            if(card.getClass().equals(LayMines.class))
+            {
                 moveMap.put(card,strategy.layMinesFilter(moveMap.get(card), matchSimulation));
             }
             for (Move move : moveMap.get(card))
@@ -87,16 +92,20 @@ public class MoveTree {
                 MatchSimulation nextSimulation = new MatchSimulation();
                 nextSimulation.createSimulation(matchSimulation.getSimulation());
                 nextSimulation.executeMove(card, move);
-                int childScore = node.getScore() + strategy.evaluateMove(move, matchSimulation, nextSimulation);
+                int childScore = node.getScore() + strategy.evaluateMove(move,
+                    matchSimulation, nextSimulation);
                 child.setScore(childScore);
-                if(childScore >= minimumScore && getNumberOfParents(child) < maxNumberOfSequentialMoves) {
+                if(childScore >= minimumScore
+                    && getNumberOfParents(child) < maxNumberOfSequentialMoves)
+                {
                     buildTree(child, nextSimulation);
                 }
             }
         }
     }
 
-    private int getNumberOfParents(MoveTreeNode node) {
+    private int getNumberOfParents(MoveTreeNode node)
+    {
         int parents = 0;
         while(node.hasParent())
         {
@@ -109,11 +118,13 @@ public class MoveTree {
     public int getTreeHeight(MoveTreeNode node)
     {
         int height = -1;
-        if(node == null) {
+        if(node == null)
+        {
             return height;
         }
 
-        for(MoveTreeNode n : node.getChildren()){
+        for(MoveTreeNode n : node.getChildren())
+        {
             height = Math.max(height, getTreeHeight(n));
         }
         return height + 1;
@@ -130,10 +141,12 @@ public class MoveTree {
         {
             do
             {
-                CardMoveRelation cardMoveRelation = new CardMoveRelation(node.getCard(), node.getMove());
+                CardMoveRelation cardMoveRelation
+                    = new CardMoveRelation(node.getCard(), node.getMove());
                 moveSequence.addFirst(cardMoveRelation);
                 node = node.getParent();
-            } while (node.hasParent());
+            }
+            while (node.hasParent());
         }
         return moveSequence;
     }
@@ -146,24 +159,30 @@ public class MoveTree {
         }
         if(node.hasChildren())
         {
-            for (MoveTreeNode child : node.getChildren()) {
+            for (MoveTreeNode child : node.getChildren())
+            {
                 findHighestScoreNode(child);
             }
         }
     }
 
-    public int getMaxNumberOfSequentialMoves() {
+    public int getMaxNumberOfSequentialMoves()
+    {
         return maxNumberOfSequentialMoves;
     }
 
     public void printTree(MoveTreeNode node, String prefix)
     {
-        if (node == null) return;
+        if (node == null)
+        {
+            return;
+        }
 
         if (node.getParent() == null)
         {
             System.out.println("ROOOT");
-        } else
+        }
+        else
         {
             System.out.println(prefix + "└─ " + node);
         }

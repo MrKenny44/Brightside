@@ -1,5 +1,6 @@
 package org.gui.menu;
 
-public enum MenuType {
+public enum MenuType
+{
     MAIN, LOCAL, ONLINE
 }

@@ -199,7 +199,8 @@ public class MatchPanel extends JPanel implements MatchObserver
 	}
 
 	@Override
-	public void update(UIState uIState) {
+	public void update(UIState uIState)
+	{
 		updateAll();
 		if (uIState == UIState.DELAY || uIState == UIState.COMPUTING)
 		{

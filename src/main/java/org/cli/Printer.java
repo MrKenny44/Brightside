@@ -11,9 +11,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 
-public class Printer {
+public class Printer
+{
 
-    static final String shipASCII =
+    static final String shipASCII
+        =
             """
                                             |
                                             |
@@ -36,7 +38,8 @@ public class Printer {
                              `'._______________________.'
                     """;
 
-    static final String brightsideASCII =
+    static final String brightsideASCII
+        =
             """
                     ______      _       _     _       _     _     \s
                     | ___ \\    (_)     | |   | |     (_)   | |    \s
@@ -107,7 +110,8 @@ public class Printer {
     static void printPossibleTargets(int amount, Set<String> possibles)
     {
         System.out.println("Es werden noch " + amount + " Koordinate(n) benötigt");
-        System.out.println("Gib " + textbf("eine") + " Koordinate nach dem folgendem Schema ein: G7 ");
+        System.out.println("Gib " + textbf("eine")
+            + " Koordinate nach dem folgendem Schema ein: G7 ");
         System.out.println("Folgende Koordinaten können für die gewählte Karte ausgewählt werden:");
         System.out.println(possibles);
     }
@@ -130,32 +134,39 @@ public class Printer {
         System.out.println(winnersAsString(winners, lastPlaceID));
     }
 
-    static void printBoard(List<Integer> activePlayers, HashMap<Coordinate, Entity> boardLayout, int maxLane, int maxProgress)
+    static void printBoard(List<Integer> activePlayers
+        , HashMap<Coordinate, Entity> boardLayout
+        , int maxLane, int maxProgress)
     {
         System.out.println(boardAsString(activePlayers, boardLayout, maxLane, maxProgress));
     }
 
     static void printLastMove(String transcript)
     {
-        System.out.println(textbf("Zuletzt gespielter Spielzug: ") + latestTranscriptInput(transcript));
+        System.out.println(textbf("Zuletzt gespielter Spielzug: ")
+            + latestTranscriptInput(transcript));
     }
 
     private static String playerAsString(int playerID)
     {
-        return "Spieler S" +
-                playerID +
-                "\n";
+        return "Spieler S"
+            + playerID
+            + "\n";
     }
 
 
 
-    private static String currentHandAsString(List<Card> hand) {
+    private static String currentHandAsString(List<Card> hand)
+    {
         StringBuilder sb = new StringBuilder();
         sb.append(Printer.textbf("Handkarten:\n"));
         for(int i = 0; i < hand.size(); i++)
         {
             Card c = hand.get(i);
-            sb.append(c.getClass().getSimpleName()).append(" ").append("[").append(i+1).append("]").append("\n");
+            sb.append(c.getClass().getSimpleName())
+                .append(" ")
+                .append("[").append(i+1).append("]")
+                .append("\n");
         }
         return sb.toString();
     }
@@ -172,7 +183,9 @@ public class Printer {
         return sb.toString();
     }
 
-    private static String boardAsString(List<Integer> activePlayers, HashMap<Coordinate, Entity> boardLayout, int maxLane, int maxProgress)
+    private static String boardAsString(List<Integer> activePlayers
+        , HashMap<Coordinate, Entity> boardLayout
+        , int maxLane, int maxProgress)
     {
         int spacing = calculateBoardSpacing(activePlayers);
         String whiteSpace = " ".repeat(spacing);
@@ -208,8 +221,10 @@ public class Printer {
 
     private static String entityAsString(Entity e, int spacing, String whiteSpace)
     {
-        return switch (e) {
-            case Ship _ -> {
+        return switch (e)
+        {
+            case Ship _ ->
+            {
                 int id = ((Ship) e).playerID();
                 yield formatIDWithSpacing(id, spacing);
             }
@@ -258,11 +273,13 @@ public class Printer {
 
         if(spaceNeeded % 2 == 0)
         {
-            sb.append(" ".repeat(spaceNeeded/2) ).append("S").append(id).append(" ".repeat(spaceNeeded/2));
+            sb.append(" ".repeat(spaceNeeded/2) ).append("S").append(id)
+                .append(" ".repeat(spaceNeeded/2));
         }
         else
         {
-            sb.append(" ".repeat(spaceNeeded/2) ).append("S").append(id).append(" ".repeat(spaceNeeded/2 + 1));
+            sb.append(" ".repeat(spaceNeeded/2) ).append("S").append(id)
+                .append(" ".repeat(spaceNeeded/2 + 1));
         }
         return sb.toString();
     }

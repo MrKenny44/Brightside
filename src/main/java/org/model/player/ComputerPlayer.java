@@ -6,7 +6,8 @@ import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
 
-public interface ComputerPlayer extends Player {
+public interface ComputerPlayer extends Player
+{
 
     List<CardMoveRelation> getOptimalMoves(Match match);
 
