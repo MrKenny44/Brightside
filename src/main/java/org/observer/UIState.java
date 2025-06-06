@@ -1,5 +1,6 @@
 package org.observer;
 
-public enum UIState {
+public enum UIState
+{
     IDLE, CARD, COORD, COMPUTING, DELAY
 }

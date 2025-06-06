@@ -1,7 +1,7 @@
 package org.observer;
 
-public interface MatchObserver {
-
+public interface MatchObserver
+{
     void update(UIState UIState);
 
     default void delayProcess()
@@ -9,10 +9,10 @@ public interface MatchObserver {
         try
         {
             Thread.sleep(1000);
-        } catch (InterruptedException e)
+        }
+        catch (InterruptedException e)
         {
             throw new RuntimeException(e);
         }
     }
-
 }

@@ -9,7 +9,8 @@ public class WinningState implements BotState
     BotStrategy strategy = new MaximizeGain();
 
     @Override
-    public BotStrategy strategy() {
+    public BotStrategy strategy()
+    {
         return strategy;
     }
 

@@ -1,9 +1,10 @@
 package org.observer;
 
-public interface ObserverSubject {
-
+public interface ObserverSubject
+{
     void registerObserver(MatchObserver observer);
-    void removeObserver(MatchObserver observer);
-    void notifyObservers(UIState UIState);
 
+    void removeObserver(MatchObserver observer);
+
+    void notifyObservers(UIState UIState);
 }

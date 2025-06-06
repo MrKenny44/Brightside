@@ -9,35 +9,41 @@ import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
 
-public class AdaptiveBot implements ComputerPlayer {
+public class AdaptiveBot implements ComputerPlayer
+{
 
     private final int playerID;
     private Loadout loadout;
     private BotState state;
 
-    public AdaptiveBot(int playerID, Loadout loadout) {
+    public AdaptiveBot(int playerID, Loadout loadout)
+    {
         this.playerID = playerID;
         this.loadout = loadout;
         this.state = new WinningState();
     }
 
-    public AdaptiveBot(int playerID) {
+    public AdaptiveBot(int playerID)
+    {
         this.playerID = playerID;
         this.state = new WinningState();
     }
 
     @Override
-    public int getPlayerID() {
+    public int getPlayerID()
+    {
         return playerID;
     }
 
     @Override
-    public Loadout loadout() {
+    public Loadout loadout()
+    {
         return loadout;
     }
 
     @Override
-    public void setLoadout(Loadout loadout) {
+    public void setLoadout(Loadout loadout)
+    {
         this.loadout = loadout;
     }
 
@@ -62,7 +68,10 @@ public class AdaptiveBot implements ComputerPlayer {
         }
     }
 
-    public BotState state() { return state; }
+    public BotState state()
+    {
+        return state;
+    }
 
     private boolean botIsEndangered(Match match)
     {
