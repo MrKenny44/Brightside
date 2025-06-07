@@ -109,8 +109,6 @@ public class MatchConfigPanel extends JPanel
 
         // Center: Spieleinstellungen
         boardSettingsPanel = new JPanel();
-        boardSettingsPanel.setPreferredSize(
-                new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(800)));
         boardSettingsPanel.setOpaque(false);
         boardSettingsPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
 
