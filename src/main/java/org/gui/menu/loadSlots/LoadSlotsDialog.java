@@ -82,18 +82,29 @@ public class LoadSlotsDialog extends JDialog
 		}
 
 		this.add(slotsPanel);
+
+		slotsPanel.add(autoSaveButton());
+		slotsPanel.add(fileChooserButton());
+
+		this.setVisible(true);
+	}
+
+	JButton autoSaveButton()
+	{
 		JButton loadAutoSave = LayoutUtils.configureButton("Sitzung wiederherstellen",
 				_ -> autoLoad(),
 				100, 50, gallery.getFont(GameFonts.BUTTON_FONT));
 		loadAutoSave.setAlignmentX(Component.CENTER_ALIGNMENT);
-		slotsPanel.add(loadAutoSave);
+		return loadAutoSave;
+	}
 
+	JButton fileChooserButton()
+	{
 		JButton fileChooserButton = LayoutUtils.configureButton("Speicherstand auswählen",
 				e -> chooseFile(e.getSource()), 100, 50,
 				gallery.getFont(GameFonts.BUTTON_FONT));
 		fileChooserButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-		slotsPanel.add(fileChooserButton);
-		this.setVisible(true);
+		return fileChooserButton;
 	}
 
 	public void loadSlot(Object buttonObj)

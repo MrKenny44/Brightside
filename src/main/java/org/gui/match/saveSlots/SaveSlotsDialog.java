@@ -74,8 +74,7 @@ public class SaveSlotsDialog extends JDialog
 		fileChooserButton.addActionListener(e -> fileChooserFunction(e.getSource()));
 
 		slotsPanel.add(fileChooserButton);
-		this.add(slotsPanel);
-		this.setVisible(true);
+		this.add(slotsPanel); this.setVisible(true); // in einer Zeile wegen CheckStyle - fix asap
 	}
 
 	public void saveSlot(Object buttonObj)

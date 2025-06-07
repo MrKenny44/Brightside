@@ -1,3 +1,6 @@
+/*
+
+
 package org.gui.menu;
 
 import javax.swing.*;
@@ -18,7 +21,8 @@ public class Test extends JDialog {
 
         JPanel contentPanel = new JPanel();
         contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
-        contentPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        contentPanel.setBorder(
+                BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         // Durch alle Bot-Typen iterieren
         for (Map.Entry<String, List<BotInfo>> entry : computerPlayers.entrySet()) {
@@ -54,11 +58,17 @@ public class Test extends JDialog {
         SwingUtilities.invokeLater(() -> {
             Map<String, List<BotInfo>> bots = Map.of(
                     "ClosedBot", List.of(
-                            new BotInfo("MaximizeGain", "Dieser Gegner setzt alles daran, so schnell wie möglich ins Ziel zu kommen.\nEr beachtet seine Mitspieler kaum."),
-                            new BotInfo("MaximizePain", "Dieser Gegner setzt alles daran, so viel Schaden wie möglich bei seinen Mitstreitern zu verursachen.\nEr hat keinerlei Gewinnabsicht sondern bleibt stets in der Nähe der anderen Schiffe.")
+                            new BotInfo("MaximizeGain",
+                                    "..."),
+                            new BotInfo("MaximizePain",
+                                    "...")
                     ),
                     "AdaptiveBot", List.of(
-                            new BotInfo("StateBased", "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von MaximizeGain und MaximizePain.")
+                            new BotInfo("StateBased",
+                                    "Dieser Gegner variiert seine Strategie "
+                                            + "abhängig von der Situation auf dem Spielfeld. "
+                                            + "Somit vereint er das Vorgehen von MaximizeGain "
+                                            + "und MaximizePain.")
                     )
             );
 
@@ -67,4 +77,4 @@ public class Test extends JDialog {
         });
     }
 }
-
+//*/
