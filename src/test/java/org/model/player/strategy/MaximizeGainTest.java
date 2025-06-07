@@ -19,14 +19,16 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MaximizeGainTest {
+public class MaximizeGainTest
+{
 
     MaximizeGain maximizeGain;
     MatchSimulation matchSimulation;
     int cardPlayedFactor;
 
     @BeforeEach
-    void setUp() {
+    void setUp()
+    {
         this.maximizeGain = new MaximizeGain();
         this.matchSimulation = new MatchSimulation();
         this.cardPlayedFactor = -maximizeGain.cardPlayedFactor;
@@ -419,6 +421,7 @@ public class MaximizeGainTest {
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
         assertTrue(score < cardPlayedFactor);
     }
+
     @Test
     void steer_that_progresses_player_is_evaluated_as_positive()
     {
@@ -510,15 +513,15 @@ public class MaximizeGainTest {
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
-        List<Move> layminesMoves = new ArrayList<>();
+        List<Move> layMinesMoves = new ArrayList<>();
         for(Card card : moveMap.keySet())
         {
             if(card.getClass().equals(LayMines.class))
             {
-             layminesMoves.addAll(moveMap.get(card));
+                layMinesMoves.addAll(moveMap.get(card));
             }
         }
-        List<Move> filtered = maximizeGain.layMinesFilter(layminesMoves, matchSimulation);
+        List<Move> filtered = maximizeGain.layMinesFilter(layMinesMoves, matchSimulation);
         assertTrue(filtered.size() > 2 * maximizeGain.laneBoundsLayMines + 1);
     }
 

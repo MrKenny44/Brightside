@@ -22,7 +22,8 @@ public class MaximizePainTest
     int cardPlayedFactor;
 
     @BeforeEach
-    void setUp() {
+    void setUp()
+    {
         this.maximizePain = new MaximizePain();
         this.matchSimulation = new MatchSimulation();
         this.cardPlayedFactor = -HeuristicEvaluation.cardPlayedFactor;

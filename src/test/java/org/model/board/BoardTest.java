@@ -485,7 +485,8 @@ class BoardTest
 	@Test void
 	if_every_position_on_last_progress_is_occupied_mean_rock_spawning_still_handles_respawn_correctly_which_means_spawner_does_not_try_to_spawn_beyond_board_dimensions()
 	{
-		assertDoesNotThrow(() -> {
+		assertDoesNotThrow(() ->
+		{
 			var board = new Board(5, 10, new MeanRockSpawner())
 					.placeEntity(new Coordinate(1, 10), new Rock())
 					.placeEntity(new Coordinate(2, 10), new Rock())

@@ -14,12 +14,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MatchSimulationTest {
+public class MatchSimulationTest
+{
 
     MatchSimulation matchSimulation;
 
     @BeforeEach
-    void setUp() {
+    void setUp()
+    {
         matchSimulation = new MatchSimulation();
     }
 
@@ -108,7 +110,8 @@ public class MatchSimulationTest {
         assertFalse(hand.isEmpty());
     }
 
-    private Match createMatch(Card... cards) {
+    private Match createMatch(Card... cards)
+    {
         return new Setup()
                 .withHumanPlayers(2)
                 .withCards(List.of(cards))

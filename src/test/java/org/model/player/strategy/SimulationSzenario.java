@@ -14,12 +14,14 @@ import org.model.moves.ForwardMove;
 
 import java.util.List;
 
-public class SimulationSzenario {
+public class SimulationSzenario
+{
 
     private final MatchSimulation matchSimulation;
     private int playerId = 10000;
 
-    public SimulationSzenario(int playerCount, Card...cardSelection) {
+    public SimulationSzenario(int playerCount, Card...cardSelection)
+    {
         matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(createMatch(playerCount, cardSelection));
     }
@@ -28,7 +30,8 @@ public class SimulationSzenario {
     {
         Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
         Coordinate shipPos = new Coordinate(playerPos.lane() + relativeLane, playerPos.progress() + relativeProgress);
-        if(coordinateIsOccupied(shipPos)) {
+        if(coordinateIsOccupied(shipPos))
+        {
             throw new IllegalArgumentException("The coordinate: " + shipPos + " is occupied");
         }
         matchSimulation.getBoard().placeEntity(shipPos, new Ship(playerId++));
@@ -39,7 +42,8 @@ public class SimulationSzenario {
     {
         Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
         Coordinate minePos = new Coordinate(playerPos.lane() + relativeLane, playerPos.progress() + relativeProgress);
-        if(coordinateIsOccupied(minePos)) {
+        if(coordinateIsOccupied(minePos))
+        {
             throw new IllegalArgumentException("The coordinate: " + minePos + " is occupied");
         }
         matchSimulation.getBoard().placeEntity(minePos, new Mine());
@@ -50,7 +54,8 @@ public class SimulationSzenario {
     {
         Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
         Coordinate rockPos = new Coordinate(playerPos.lane() + relativeLane, playerPos.progress() + relativeProgress);
-        if(coordinateIsOccupied(rockPos)) {
+        if(coordinateIsOccupied(rockPos))
+        {
             throw new IllegalArgumentException("The coordinate: " + rockPos + " is occupied");
         }
         matchSimulation.getBoard().placeEntity(rockPos, new Rock());
@@ -74,7 +79,8 @@ public class SimulationSzenario {
     }
 
 
-    public MatchSimulation build() {
+    public MatchSimulation build()
+    {
         return matchSimulation;
     }
 
@@ -90,7 +96,8 @@ public class SimulationSzenario {
                 .getMatch();
     }
 
-    private boolean coordinateIsOccupied(Coordinate coordinate) {
+    private boolean coordinateIsOccupied(Coordinate coordinate)
+    {
         return matchSimulation.getBoard().boardLayout().get(coordinate) != null;
     }
 

@@ -16,16 +16,19 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class MoveTreeTest {
+public class MoveTreeTest
+{
 
     MatchSimulation matchSim;
     BotStrategy botStrategy;
 
     @BeforeEach
-    void setUp() {
+    void setUp()
+    {
         matchSim = new MatchSimulation();
         botStrategy = new MaximizeGain();
     }
+
 /*
     @Test
     void print_tree()
@@ -42,8 +45,10 @@ public class MoveTreeTest {
         assertTrue(true);
     }
 */
+
     @Test
-    void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively() {
+    void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively()
+    {
         Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
@@ -144,7 +149,8 @@ public class MoveTreeTest {
                         && optimalSequence.get(2).getClass().equals(calculatedSequence.get(2).move().getClass()));
     }
 
-    private Match createMatch(Card... cards) {
+    private Match createMatch(Card... cards)
+    {
         return new Setup()
                 .withBoard(5,8)
                 .withHumanPlayers(2)

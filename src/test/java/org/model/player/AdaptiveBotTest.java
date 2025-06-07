@@ -18,7 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AdaptiveBotTest {
+public class AdaptiveBotTest
+{
 
     AdaptiveBot bot;
     MatchSimulation matchSimulation;

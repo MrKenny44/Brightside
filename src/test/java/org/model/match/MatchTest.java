@@ -50,7 +50,7 @@ public class MatchTest
 	@Test
 	void end_Last_Turn_should_increase_NumberRounds()
 	{
-		for(int _ : match.activePlayers())
+		for(int i= 0; i<match.activePlayers().size();i++)
 		{
 			match.endTurn();
 		}
