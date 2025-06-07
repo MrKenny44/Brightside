@@ -73,9 +73,8 @@ public class MatchConfigPanel extends JPanel
         LayoutUtils.addEmptyCellsVertical(this, 1);
     }
 
-    JPanel settingsContent()
+    void setUpSettingsContainer()
     {
-        // Haupt Container
         settingsContainer = new JPanel();
         settingsContainer.setLayout(new BorderLayout());
         settingsContainer.setBackground(new Color(213, 213, 213, 200));
@@ -83,7 +82,10 @@ public class MatchConfigPanel extends JPanel
                 new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
         settingsContainer.setMaximumSize(
                 new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
+    }
 
+    void setUpNorthEastSouthWest()
+    {
         // North: Titel
         JPanel title = configureTitle();
         settingsContainer.add(title, BorderLayout.NORTH);
@@ -97,6 +99,15 @@ public class MatchConfigPanel extends JPanel
         // South: Zurück + Starten Button
         JPanel buttonPanel = configureBackAndStartButton();
         settingsContainer.add(buttonPanel, BorderLayout.SOUTH);
+    }
+
+    JPanel settingsContent()
+    {
+        // Haupt Container
+        setUpSettingsContainer();
+
+        // North East South West
+        setUpNorthEastSouthWest();
 
         // Center: Spieleinstellungen
         boardSettingsPanel = new JPanel();
@@ -145,6 +156,15 @@ public class MatchConfigPanel extends JPanel
                 createJLabelText("Bestimme die Anzahl der menschlichen Mitspieler:innen.")));
 
         // Bot Players
+        setUpBotSegment();
+
+        settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
+        return settingsContainer;
+    }
+
+    void setUpBotSegment()
+    {
+        // Bot Players
         fillCPUScroller();
         JScrollPane scrollPane = configureCPUScrollPane();
         boardSettingsPanel.add(scrollPane);
@@ -161,10 +181,8 @@ public class MatchConfigPanel extends JPanel
         boardSettingsPanel.add(infoPanel(
                 createJLabelText("Bestimme, welche Computergegner mitspielen sollen.",
                         "BOTS FUNKTIONIEREN ABER NAVIGATION IST NICHT BLOCKIERT!.")));
-
-        settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
-        return settingsContainer;
     }
+
 
     JPanel spinnerPanel(String label, JSpinner spinner)
     {

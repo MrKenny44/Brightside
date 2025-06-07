@@ -22,10 +22,10 @@
 
         <!-- Method Length -->
         <!-- Disabled until project complies -->
-        <!--<module name="MethodLength">
+        <module name="MethodLength">
             <property name="max" value="50"/>
             <property name="countEmpty" value="false"/>
-        </module>-->
+        </module>
 
         <!-- Empty Lines Between Declarations -->
         <module name="EmptyLineSeparator">
