@@ -136,19 +136,24 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
 
     private int evaluateLayMinesMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
-        HashMap<Integer, Coordinate> previousEnemyPositions = enemyPositions(previous.getBoard(), previous.getCurrentPlayer());
-        HashMap<Integer, Coordinate> currentEnemyPositions = enemyPositions(current.getBoard(), current.getCurrentPlayer());
+        HashMap<Integer, Coordinate> previousEnemyPositions
+                = enemyPositions(previous.getBoard(), previous.getCurrentPlayer());
+        HashMap<Integer, Coordinate> currentEnemyPositions
+                = enemyPositions(current.getBoard(), current.getCurrentPlayer());
         int score = -cardPlayedFactor;
         Coordinate[] targets = ((LayMinesMove) move).getTargets();
         for (int id : currentEnemyPositions.keySet())
         {
-            if (!createdObstacleForEnemy(previousEnemyPositions.get(id), previous.getBoard(), 3)
-                    && createdObstacleForEnemy(currentEnemyPositions.get(id), current.getBoard(), 3))
+            if (!createdObstacleForEnemy
+                    (previousEnemyPositions.get(id), previous.getBoard(), 3)
+                    && createdObstacleForEnemy
+                    (currentEnemyPositions.get(id), current.getBoard(), 3))
             {
                 score += createdObstacleFactor;
             }
         }
-        int progressDeltaSum = sumProgressDeltaOfAllEnemies(previousEnemyPositions, currentEnemyPositions);
+        int progressDeltaSum
+                = sumProgressDeltaOfAllEnemies(previousEnemyPositions, currentEnemyPositions);
         int targetAmount = targets.length;
         if(progressDeltaSum == 0)
         {
@@ -178,7 +183,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
         if(enemyProgressDelta == 0)
         {
             if(enemyLaneDelta != 0
-                    && createdObstacleForEnemy(currentEnemyPosition, current.getBoard(), 2))
+                    && createdObstacleForEnemy
+                    (currentEnemyPosition, current.getBoard(), 2))
             {
                 score += createdObstacleFactor;
             }
@@ -204,8 +210,10 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
         Coordinate currentPosition = current.getCurrentPlayerPosition();
         int progressDelta = currentPosition.progress() - previousPosition.progress();
 
-        Coordinate previousMostProgressedPlayer = findMostProgressedPlayer(previousPosition, previous.getBoard());
-        Coordinate currentMostProgressedPlayer = findMostProgressedPlayer(currentPosition, current.getBoard());
+        Coordinate previousMostProgressedPlayer
+                = findMostProgressedPlayer(previousPosition, previous.getBoard());
+        Coordinate currentMostProgressedPlayer
+                = findMostProgressedPlayer(currentPosition, current.getBoard());
 
         // if bot is in no position to harm others, reward movement towards finish
         if(minimumAmountOfPlayersOnSameProgress(previous))
@@ -213,10 +221,14 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
             return progressDelta * distanceFactor;
         }
 
-        int previousLaneDistance =  Math.abs(previousPosition.lane() - previousMostProgressedPlayer.lane());
-        int previousProgressDistance =  Math.abs(previousPosition.progress() - previousMostProgressedPlayer.progress());
-        int currentLaneDistance = Math.abs(currentPosition.lane() - currentMostProgressedPlayer.lane());
-        int currentProgressDistance =  Math.abs(currentPosition.progress() - currentMostProgressedPlayer.progress());
+        int previousLaneDistance
+                =  Math.abs(previousPosition.lane() - previousMostProgressedPlayer.lane());
+        int previousProgressDistance
+                =  Math.abs(previousPosition.progress() - previousMostProgressedPlayer.progress());
+        int currentLaneDistance
+                = Math.abs(currentPosition.lane() - currentMostProgressedPlayer.lane());
+        int currentProgressDistance
+                =  Math.abs(currentPosition.progress() - currentMostProgressedPlayer.progress());
 
         int previousCoordinateDistance = previousLaneDistance + previousProgressDistance;
         int currentCoordinateDistance = currentLaneDistance + currentProgressDistance;
@@ -241,7 +253,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
     {
         int minimumAmount = previous.getActivePlayerAmount() - 1;
         int playerProgress = previous.getCurrentPlayerPosition().progress();
-        HashMap<Integer, Coordinate> enemyPositions = enemyPositions(previous.getBoard(), previous.getCurrentPlayer());
+        HashMap<Integer, Coordinate> enemyPositions
+                = enemyPositions(previous.getBoard(), previous.getCurrentPlayer());
         int actualAmount = 0;
         for (Map.Entry<Integer, Coordinate> coordinate : enemyPositions.entrySet())
         {
@@ -253,13 +266,16 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
         return actualAmount >= minimumAmount;
     }
 
-    private boolean playerWasAndIsNextToEnemy(int previousCoordinateDistance, int currentCoordinateDistance)
+    private boolean playerWasAndIsNextToEnemy(int previousCoordinateDistance,
+                                              int currentCoordinateDistance)
     {
-        return previousCoordinateDistance == currentCoordinateDistance && previousCoordinateDistance <= 2;
+        return previousCoordinateDistance
+                == currentCoordinateDistance && previousCoordinateDistance <= 2;
     }
 
 
-    private boolean createdObstacleForEnemy(Coordinate position, MoveResolver simulation , int obstacleRange)
+    private boolean createdObstacleForEnemy(Coordinate position,
+                                            MoveResolver simulation , int obstacleRange)
     {
         return hasObstacleInLane(position.lane(), position.progress(), simulation, obstacleRange);
     }
@@ -345,7 +361,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
 
     private Coordinate findMostProgressedPlayer(Coordinate ownPosition, MoveResolver simulation)
     {
-        Coordinate winnerPosition = new Coordinate(simulation.maxLane()/2, simulation.maxProgress());
+        Coordinate winnerPosition
+                = new Coordinate(simulation.maxLane()/2, simulation.maxProgress());
         int currentMax = 0;
         for (Coordinate c : simulation.boardLayout().keySet())
         {

@@ -47,6 +47,7 @@ public class MatchController implements ObserverSubject
 		this.match = match;
 		this.matchCaretaker = new Caretaker(match);
 	}
+
 	@Override
 	public void registerObserver(MatchObserver observer)
 	{
@@ -74,7 +75,8 @@ public class MatchController implements ObserverSubject
 		{
 			computerPlayerProcessing = true;
 			botExecutor.schedule(this::handleComputerPlayer, 1000, TimeUnit.MILLISECONDS);
-		} else
+		}
+		else
 		{
 			notifyObservers(UIState.IDLE);
 		}
@@ -94,13 +96,13 @@ public class MatchController implements ObserverSubject
         int currentPlayerIDAfter = match.currentPlayer();
 		notifyObservers(UIState.IDLE);
 		if(wasWinningMove(numberPlayersBefore))
+		{
+			matchCaretaker.saveState(match);
+			if(playerMadeWinningMove(currentPlayerIDBefore, currentPlayerIDAfter))
 			{
-                matchCaretaker.saveState(match);
-                if(playerMadeWinningMove(currentPlayerIDBefore, currentPlayerIDAfter))
-                {
-                    checkAndHandleNextPlayer();
-                }
-            }
+				checkAndHandleNextPlayer();
+			}
+		}
 		if(!match.isRunning())
 		{
 			botExecutor.shutdown();
@@ -250,7 +252,8 @@ public class MatchController implements ObserverSubject
 	private void handleComputerPlayer()
 	{
 		notifyObservers(UIState.COMPUTING);
-		List<CardMoveRelation> selectedComputerMoves = ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+		List<CardMoveRelation> selectedComputerMoves
+				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
 			currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
@@ -269,9 +272,8 @@ public class MatchController implements ObserverSubject
 		}
 	}
 
-
-
-	private Card findEquivalentCard(Card played) {
+	private Card findEquivalentCard(Card played)
+	{
 		for (Card c : currentHand())
 		{
 			if(c.getClass().equals(played.getClass()))

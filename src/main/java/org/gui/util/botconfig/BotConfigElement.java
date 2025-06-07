@@ -10,34 +10,47 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType, String d
                                String description, String strategy)
 {
 
-    public ComputerPlayer createComputerPlayer(int playerID) {
-        try {
+    public ComputerPlayer createComputerPlayer(int playerID)
+    {
+        try
+        {
             Object botInstance;
 
-            if (this.strategy() != null && !this.strategy().isBlank()) {
+            if (this.strategy() != null && !this.strategy().isBlank())
+            {
                 Class<?> strategyClass = Class.forName(this.strategy());
                 Object strategyInstance = strategyClass.getDeclaredConstructor().newInstance();
 
-                if (!(strategyInstance instanceof BotStrategy)) {
-                    throw new IllegalArgumentException("Die Strategy-Klasse implementiert BotStrategy nicht: " + this.strategy());
+                if (!(strategyInstance instanceof BotStrategy))
+                {
+                    throw new IllegalArgumentException(
+                            "Die Strategy-Klasse implementiert BotStrategy nicht: "
+                                    + this.strategy());
                 }
 
-                Constructor<?> botConstructor = this.botType().getConstructor(int.class, BotStrategy.class);
+                Constructor<?> botConstructor
+                        = this.botType().getConstructor(int.class, BotStrategy.class);
                 botInstance = botConstructor.newInstance(playerID, strategyInstance);
 
-            } else {
+            }
+            else
+            {
                 Constructor<?> botConstructor = this.botType().getConstructor(int.class);
                 botInstance = botConstructor.newInstance(playerID);
             }
 
-            if (!(botInstance instanceof ComputerPlayer)) {
+            if (!(botInstance instanceof ComputerPlayer))
+            {
                 throw new IllegalArgumentException("Die erzeugte Instanz ist kein ComputerPlayer.");
             }
 
             return (ComputerPlayer) botInstance;
 
-        } catch (Exception e) {
-            throw new RuntimeException("Fehler beim Erstellen des ComputerPlayers: " + this.displayName(), e);
+        }
+        catch (Exception e)
+        {
+            throw new RuntimeException("Fehler beim Erstellen des ComputerPlayers: "
+                    + this.displayName(), e);
         }
     }
 

@@ -9,19 +9,28 @@ public interface HeuristicEvaluation
     int winningScore = 1000;
     int cardPlayedFactor = 1;
 
-    default boolean avoidedObstacle(Coordinate previousPosition, Coordinate currentPosition, MoveResolver simulationBoard, int obstacleRange)
+    default boolean avoidedObstacle(Coordinate previousPosition,
+                                    Coordinate currentPosition,
+                                    MoveResolver simulationBoard,
+                                    int obstacleRange)
     {
-        return hasObstacleInLane(previousPosition.lane(), previousPosition.progress(), simulationBoard, obstacleRange)
-                && !hasObstacleInLane(currentPosition.lane(), currentPosition.progress(), simulationBoard, obstacleRange);
+        return hasObstacleInLane(previousPosition.lane(), previousPosition.progress(),
+                simulationBoard, obstacleRange)
+                && !hasObstacleInLane(currentPosition.lane(), currentPosition.progress(),
+                simulationBoard, obstacleRange);
     }
 
-    default boolean movedToObstacle(Coordinate previousPosition, Coordinate currentPosition, MoveResolver simulationBoard, int obstacleRange)
+    default boolean movedToObstacle(Coordinate previousPosition, Coordinate currentPosition,
+                                    MoveResolver simulationBoard, int obstacleRange)
     {
-        return !hasObstacleInLane(previousPosition.lane(), previousPosition.progress(), simulationBoard, obstacleRange)
-                && hasObstacleInLane(currentPosition.lane(), currentPosition.progress(), simulationBoard, obstacleRange);
+        return !hasObstacleInLane(previousPosition.lane(), previousPosition.progress(),
+                simulationBoard, obstacleRange)
+                && hasObstacleInLane(currentPosition.lane(), currentPosition.progress(),
+                simulationBoard, obstacleRange);
     }
 
-    default boolean hasObstacleInLane(int playerLane, int playerProgress, MoveResolver simulation, int obstacleRange)
+    default boolean hasObstacleInLane(int playerLane, int playerProgress,
+                                      MoveResolver simulation, int obstacleRange)
     {
         for (Coordinate obstacle : simulation.boardLayout().keySet())
         {

@@ -18,20 +18,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class MatchSimulation {
+public class MatchSimulation
+{
 
 
     Match simulation;
 
-    public void createSimulation(Match match) {
+    public void createSimulation(Match match)
+    {
         SlotSave slotSave = new SlotSave();
         String matchJson = slotSave.serialize(match);
         simulation = slotSave.deserialize(JsonParser.parseString(matchJson));
     }
 
-    public void executeMove(Card played, Move move) {
+    public void executeMove(Card played, Move move)
+    {
         Card actualCard = findEquivalentCard(played);
-        if(actualCard != null) {
+        if(actualCard != null)
+        {
             simulation.executeMove(move);
             simulation.findPlayerInActives(simulation.currentPlayer())
                     .loadout()
@@ -46,7 +50,8 @@ public class MatchSimulation {
                 simulation.currentPlayer());
     }
 
-    public Match getSimulation() {
+    public Match getSimulation()
+    {
         return simulation;
     }
 
@@ -60,20 +65,25 @@ public class MatchSimulation {
         List<Card> hand = simulation.findPlayerInActives(simulation.currentPlayer())
                 .loadout()
                 .hand();
-        if(hand == null || hand.isEmpty()) {
+        if(hand == null || hand.isEmpty())
+        {
             return moveMap;
         }
-        for (Card c : hand) {
+        for (Card c : hand)
+        {
             List<Move> moves = new ArrayList<>();
             List<Coordinate> possibleTargets = getPossibleTargets(c);
             if(c.getClass().equals(LayMines.class))
             {
                 for (int i = 0; i < possibleTargets.size()-1; i = i+2)
                 {
-                    Move move = mf.produceMove(c, new Coordinate[]{possibleTargets.get(i), possibleTargets.get(i+1)});
+                    Move move = mf.produceMove(c,
+                            new Coordinate[]{possibleTargets.get(i),
+                            possibleTargets.get(i+1)});
                     moves.add(move);
                 }
-            } else
+            }
+            else
             {
                 for(Coordinate coord : possibleTargets)
                 {
@@ -89,13 +99,15 @@ public class MatchSimulation {
     public List<Move> extractMovesFromMap(Map<Card, List<Move>> moveMap)
     {
         List<Move> moves = new ArrayList<>();
-        for (Card c : moveMap.keySet()) {
+        for (Card c : moveMap.keySet())
+        {
             moves.addAll(moveMap.get(c));
         }
         return moves;
     }
 
-    private Card findEquivalentCard(Card played) {
+    private Card findEquivalentCard(Card played)
+    {
         for (Card c : simulation.findPlayerInActives(simulation.currentPlayer())
                 .loadout()
                 .hand())
@@ -142,7 +154,8 @@ public class MatchSimulation {
         if (!getBoardLayout().get(coordinate).isShip())
         {
             throw new RuntimeException("No ship placed at given coordinate");
-        } else
+        }
+        else
         {
             return ((Ship) getBoardLayout().get(coordinate)).playerID();
         }

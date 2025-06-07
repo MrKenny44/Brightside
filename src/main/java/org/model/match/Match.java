@@ -13,7 +13,6 @@ import org.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match

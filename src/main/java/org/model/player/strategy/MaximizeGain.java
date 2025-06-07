@@ -8,7 +8,8 @@ import org.model.player.strategy.moveTree.MoveTree;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
+public class MaximizeGain implements BotStrategy, HeuristicEvaluation
+{
 
     // negative influences on score
     private final int createdObstacleFactor = 5;
@@ -46,7 +47,8 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
             return -winningScore;
         }
 
-        return switch (move) {
+        return switch (move)
+        {
             case ForwardMove _ -> evaluateForwardMove(move, previous, current);
             case BroadsideMove _ -> evaluateBroadsideMove(previous, current);
             case HookMove _ -> evaluateHookMove(previous, current);
@@ -64,7 +66,8 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
         int leftBound = simulation.getCurrentPlayerPosition().lane() - laneBoundsLayMines;
         int rightBound = simulation.getCurrentPlayerPosition().lane() + laneBoundsLayMines;
         List<Move> shortenedLayMinesMoves = new ArrayList<>();
-        for (Move move : all) {
+        for (Move move : all)
+        {
             int targetsInBoundCunter = 0;
             Coordinate[] targets = ((LayMinesMove) move).getTargets();
             for (Coordinate target : targets)
@@ -112,7 +115,8 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
         if (avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 4))
         {
             score += avoidedObstacleFactor;
-        } else if (movedToObstacle(previousPosition, currentPosition, current.getBoard(), 4))
+        }
+        else if (movedToObstacle(previousPosition, currentPosition, current.getBoard(), 4))
         {
             score -= createdObstacleFactor;
         }
@@ -200,7 +204,8 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation {
     {
         int progressDelta = calculateProgressDelta(previous, current);
         int costOfCard = 0;
-        if(progressDelta == 0) {
+        if(progressDelta == 0)
+        {
             costOfCard = progressFactor;
         }
         int score = (progressDelta * progressFactor) - cardPlayedFactor - costOfCard;

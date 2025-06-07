@@ -68,7 +68,8 @@ public class MatchConfigPanel extends JPanel
         this.setOpaque(false);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         LayoutUtils.addEmptyCellsVertical(this, 1);
-        LayoutUtils.packagePanelHorizontally(this, settingsContent(), 4, 1);
+        LayoutUtils.packagePanelHorizontally(this, settingsContent(),
+                4, 1);
         LayoutUtils.addEmptyCellsVertical(this, 1);
     }
 
@@ -78,16 +79,20 @@ public class MatchConfigPanel extends JPanel
         settingsContainer = new JPanel();
         settingsContainer.setLayout(new BorderLayout());
         settingsContainer.setBackground(new Color(213, 213, 213, 200));
-        settingsContainer.setPreferredSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
-        settingsContainer.setMaximumSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
+        settingsContainer.setPreferredSize(
+                new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
+        settingsContainer.setMaximumSize(
+                new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
 
         // North: Titel
         JPanel title = configureTitle();
         settingsContainer.add(title, BorderLayout.NORTH);
 
         // West, East: Spacing
-        settingsContainer.add(Box.createRigidArea(new Dimension(10, 0)), BorderLayout.EAST);
-        settingsContainer.add(Box.createRigidArea(new Dimension(10, 0)), BorderLayout.WEST);
+        settingsContainer.add(
+                Box.createRigidArea(new Dimension(10, 0)), BorderLayout.EAST);
+        settingsContainer.add(
+                Box.createRigidArea(new Dimension(10, 0)), BorderLayout.WEST);
 
         // South: Zurück + Starten Button
         JPanel buttonPanel = configureBackAndStartButton();
@@ -95,7 +100,8 @@ public class MatchConfigPanel extends JPanel
 
         // Center: Spieleinstellungen
         boardSettingsPanel = new JPanel();
-        boardSettingsPanel.setPreferredSize(new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
+        boardSettingsPanel.setPreferredSize(
+                new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
         boardSettingsPanel.setOpaque(false);
         boardSettingsPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
 
@@ -108,24 +114,35 @@ public class MatchConfigPanel extends JPanel
         JPanel progressSpinnerPanel = configureProgressSettings();
 
         boardSettingsPanel.add(laneSpinnerPanel);
-        boardSettingsPanel.add(infoPanel(createJLabelText("Bestimme die Breite des Spielfelds.","Dieser Wert bestimmt die maximale Anzahl an Spieler:innen.")));
+        boardSettingsPanel.add(infoPanel(
+                createJLabelText("Bestimme die Breite des Spielfelds.",
+                        "Dieser Wert bestimmt die maximale Anzahl an Spieler:innen.")));
         boardSettingsPanel.add(progressSpinnerPanel);
-        boardSettingsPanel.add(infoPanel(createJLabelText("Bestimme die Länge des Spielfelds.","Wie weit soll das Ziel entfernt sein?")));
+        boardSettingsPanel.add(infoPanel(
+                createJLabelText("Bestimme die Länge des Spielfelds.",
+                        "Wie weit soll das Ziel entfernt sein?")));
 
         // RockSpawner
         JPanel rockSpawnerPanel = configureRockSpawningComboBox();
         boardSettingsPanel.add(rockSpawnerPanel);
-        boardSettingsPanel.add(infoPanel(createJLabelText("Wenn ein Felsen getroffen wird, so erscheint dieser an einer anderen Stelle erneut.","Bestimme hier welche Strategie dafür verfolgt wird.")));
+        boardSettingsPanel.add(infoPanel(
+                createJLabelText(
+                        "Wenn ein Felsen getroffen wird, "
+                                + "so erscheint dieser an einer anderen Stelle erneut.",
+                        "Bestimme hier welche Strategie dafür verfolgt wird.")));
 
         // Turnorder
         JPanel randomizedTurnOrderPanel = configureRandomizedTurnOrderPanel();
         boardSettingsPanel.add(randomizedTurnOrderPanel);
-        boardSettingsPanel.add(infoPanel(createJLabelText("Bestimme die Reihenfolge der Spieler:innen", "Entweder von oben nach unten oder zufällig gemischt.")));
+        boardSettingsPanel.add(infoPanel(
+                createJLabelText("Bestimme die Reihenfolge der Spieler:innen",
+                        "Entweder von oben nach unten oder zufällig gemischt.")));
 
         // Human Players
         playerAmountPanel = configureHumanPlayersSettings();
         boardSettingsPanel.add(playerAmountPanel);
-        boardSettingsPanel.add(infoPanel(createJLabelText("Bestimme die Anzahl der menschlichen Mitspieler:innen.")));
+        boardSettingsPanel.add(infoPanel(
+                createJLabelText("Bestimme die Anzahl der menschlichen Mitspieler:innen.")));
 
         // Bot Players
         fillCPUScroller();
@@ -133,14 +150,17 @@ public class MatchConfigPanel extends JPanel
         boardSettingsPanel.add(scrollPane);
 
         // Bot Information Button
-        JButton botInformation = LayoutUtils.configureButton("Informationen über Computergegner",
+        JButton botInformation = LayoutUtils.configureButton(
+                "Informationen über Computergegner",
                 _ -> createAndShowBotInfo(),
                 570,
                 25,
                 gallery.getFont(GameFonts.BUTTON_FONT) );
         boardSettingsPanel.add(botInformation);
 
-        boardSettingsPanel.add(infoPanel(createJLabelText("Bestimme, welche Computergegner mitspielen sollen.", "BOTS FUNKTIONIEREN ABER NAVIGATION IST NICHT BLOCKIERT!.")));
+        boardSettingsPanel.add(infoPanel(
+                createJLabelText("Bestimme, welche Computergegner mitspielen sollen.",
+                        "BOTS FUNKTIONIEREN ABER NAVIGATION IST NICHT BLOCKIERT!.")));
 
         settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
         return settingsContainer;
@@ -150,7 +170,8 @@ public class MatchConfigPanel extends JPanel
     {
         JPanel spinnerPanel = new JPanel();
         spinnerPanel.setLayout(new GridLayout(1,2));
-        spinnerPanel.setPreferredSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
+        spinnerPanel.setPreferredSize(
+                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
 
         JLabel spinnerLabel = new JLabel(label);
         spinnerLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
@@ -180,7 +201,8 @@ public class MatchConfigPanel extends JPanel
     {
         playersSpinner = new JSpinner(new SpinnerNumberModel(val,
                 0, lanes, 1));
-        playersSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() -> {
+        playersSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
+        {
             playerAmount = (int) playersSpinner.getValue();
             reOrganizeMaxShipCapacity();
         }));
@@ -194,7 +216,8 @@ public class MatchConfigPanel extends JPanel
         JSpinner laneSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardLane,
                 Setup.minimumBoardLane, maxLaneSize, 1));
         laneSpinner.setBackground(Color.WHITE);
-        laneSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() -> {
+        laneSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
+        {
             lanes = (int) laneSpinner.getValue();
             reOrganizeMaxShipCapacity();
         }));
@@ -223,7 +246,8 @@ public class MatchConfigPanel extends JPanel
     {
         JSpinner progressSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardProgress,
                 Setup.minimumBoardProgress, maxProgressSize, 1));
-        progressSpinner.addChangeListener(_ -> progress = (int) progressSpinner.getValue());
+        progressSpinner.addChangeListener(
+                _ -> progress = (int) progressSpinner.getValue());
         progressSpinner.setBorder(new LineBorder(new Color(0, 76, 108), 3));
         return spinnerPanel(createJLabelText("Spielfeldlänge"), progressSpinner);
     }
@@ -264,7 +288,8 @@ public class MatchConfigPanel extends JPanel
     {
         JPanel comboBoxPanel = new JPanel();
         comboBoxPanel.setLayout(new GridLayout(1,2));
-        comboBoxPanel.setPreferredSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
+        comboBoxPanel.setPreferredSize(
+                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
         JLabel comboBoxLabel = new JLabel(createJLabelText("Felsenspawner"));
         comboBoxLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
         comboBoxPanel.add(comboBoxLabel);
@@ -272,7 +297,8 @@ public class MatchConfigPanel extends JPanel
         String[] rockspawnerDisplayNames = rockSpawnerPossibilities.keySet().toArray(new String[0]);
         JComboBox<String> comboBox = comboBox(rockspawnerDisplayNames);
         comboBox.setSelectedItem(rockspawnerDisplayNames[1]);
-        comboBox.addActionListener( _ -> {
+        comboBox.addActionListener( _ ->
+        {
             String choice = (String) comboBox.getSelectedItem();
             rockSpawner = rockSpawnerPossibilities.get(choice);
         });
@@ -285,14 +311,16 @@ public class MatchConfigPanel extends JPanel
     {
         JPanel comboBoxPanel = new JPanel();
         comboBoxPanel.setLayout(new GridLayout(1,2));
-        comboBoxPanel.setPreferredSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
+        comboBoxPanel.setPreferredSize(
+                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
         JLabel comboBoxLabel = new JLabel(createJLabelText("Zugreihenfolge"));
         comboBoxLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
         comboBoxPanel.add(comboBoxLabel);
 
-        String[] possibilities = new String[] {"Linear", "Zufällig"};
+        String[] possibilities = new String[]{"Linear", "Zufällig"};
         JComboBox<String> comboBox = comboBox(possibilities);
-        comboBox.addActionListener( _ -> {
+        comboBox.addActionListener( _ ->
+        {
             String choice = (String) comboBox.getSelectedItem();
             randomizedTurnOrder = !choice.equals("Linear");
         });
@@ -373,7 +401,9 @@ public class MatchConfigPanel extends JPanel
         }
         if (amount == 0)
         {
-            JLabel info = new JLabel(createJLabelText("Alle Plätze belegt.","Keine Computergegner auswählbar!"));
+            JLabel info = new JLabel(
+                    createJLabelText("Alle Plätze belegt.",
+                            "Keine Computergegner auswählbar!"));
             info.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
             cpuScrollerContentPanel.add(info);
         }
@@ -385,7 +415,8 @@ public class MatchConfigPanel extends JPanel
         JScrollPane scrollPane = new JScrollPane(cpuScrollerContentPanel);
         scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollPane.setPreferredSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(150)));
+        scrollPane.setPreferredSize(
+                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(150)));
         scrollPane.setMaximumSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(150)));
         scrollPane.setBorder(new EmptyBorder(0, 0, 0, 0));
         return scrollPane;
@@ -407,7 +438,9 @@ public class MatchConfigPanel extends JPanel
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 
-        JButton backButton = LayoutUtils.configureButton("Zurück", _ -> windowManager.showMenu(MenuType.LOCAL), 180, 55, gallery.getFont(MENU_FONT));
+        JButton backButton = LayoutUtils.configureButton(
+                "Zurück", _ -> windowManager.showMenu(MenuType.LOCAL),
+                180, 55, gallery.getFont(MENU_FONT));
         JButton start = LayoutUtils.configureButton("Starten", _ ->
         {
             setupCPUPlayers();
@@ -419,11 +452,13 @@ public class MatchConfigPanel extends JPanel
                         "Fehler bei der Konfiguration",
                         JOptionPane.ERROR_MESSAGE
                 );
-            } else
+            }
+            else
             {
                 startGame();
             }
-        },180, 55, gallery.getFont(MENU_FONT));
+        },
+                180, 55, gallery.getFont(MENU_FONT));
         buttonPanel.add(backButton);
         LayoutUtils.addEmptyCellsHorizontal(buttonPanel, 1);
         buttonPanel.add(start);

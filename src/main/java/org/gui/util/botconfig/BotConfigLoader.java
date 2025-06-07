@@ -18,33 +18,32 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class BotConfigLoader {
+public class BotConfigLoader
+{
 
     private static String BOT_FILE = "/botConfig.json";
 
     List<BotConfigElement> elements;
 
-    public BotConfigLoader() {
+    public BotConfigLoader()
+    {
         elements = new ArrayList<>();
         loadConfigFile();
     }
 
     public void loadConfigFile()
     {
-        try
-                (
-                        InputStream inputStream = getClass().getResourceAsStream(BOT_FILE);
-                        JsonReader reader
-                                = new JsonReader(
-                                new InputStreamReader(
-                                        Objects.requireNonNull(inputStream),
-                                        StandardCharsets.UTF_8));
-                )
+        try (InputStream inputStream = getClass().getResourceAsStream(BOT_FILE);
+             JsonReader reader = new JsonReader(new InputStreamReader(
+                             Objects.requireNonNull(inputStream), StandardCharsets.UTF_8)))
         {
             JsonElement jsonElement = JsonParser.parseReader(reader);
-            JsonObject jsonObject = jsonElement.getAsJsonObject().getAsJsonObject("computerplayers");
-            JsonArray closedBots = jsonObject.getAsJsonObject().getAsJsonArray("ClosedBot");
-            JsonArray adaptiveBots = jsonObject.getAsJsonObject().getAsJsonArray("AdaptiveBot");
+            JsonObject jsonObject
+                    = jsonElement.getAsJsonObject().getAsJsonObject("computerplayers");
+            JsonArray closedBots
+                    = jsonObject.getAsJsonObject().getAsJsonArray("ClosedBot");
+            JsonArray adaptiveBots
+                    = jsonObject.getAsJsonObject().getAsJsonArray("AdaptiveBot");
             elements.addAll(readClosedBots(closedBots));
             elements.addAll(readAdaptiveBots(adaptiveBots));
         }
