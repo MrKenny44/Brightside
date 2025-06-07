@@ -29,6 +29,7 @@ public class Setup
 	public static final int minimumBoardLane = 5;
 	public static final int minimumBoardProgress = 12;
 	public static final int playerIDStart = 1;
+	private int nextPlayerID = playerIDStart;
 	public static final int computerIDStart = 1000;
 
 	Player currentPlayer;
@@ -115,9 +116,9 @@ public class Setup
 	 */
 	public Setup withHumanPlayers(int playerCount)
 	{
-		for (int i = playerIDStart; i <= playerCount; i++)
+		for (int i = 1; i <= playerCount; i++)
 		{
-			Player p = new HumanPlayer(i);
+			Player p = new HumanPlayer(nextPlayerID++);
 			players.add(p);
 		}
 		return this;
@@ -141,6 +142,7 @@ public class Setup
 	 */
 	public Setup withComputerPlayers(List<ComputerPlayer> computerPlayers)
 	{
+		initComputerPlayerIDs(computerPlayers);
 		players.addAll(computerPlayers);
 		return this;
 	}
@@ -230,6 +232,14 @@ public class Setup
 	private Board getDefaultBoard()
 	{
 		return new Board(minimumBoardLane,minimumBoardProgress);
+	}
+
+	private void initComputerPlayerIDs(List<ComputerPlayer> players)
+	{
+		for (ComputerPlayer p : players)
+		{
+			p.setID(nextPlayerID++);
+		}
 	}
 
 }

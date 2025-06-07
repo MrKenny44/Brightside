@@ -11,7 +11,7 @@ import java.util.List;
 public class ClosedBot implements ComputerPlayer
 {
 
-    private final int playerID;
+    private int playerID;
     private Loadout loadout;
     private final BotStrategy strategy;
 
@@ -25,6 +25,11 @@ public class ClosedBot implements ComputerPlayer
     public ClosedBot(int playerID, BotStrategy strategy)
     {
         this.playerID = playerID;
+        this.strategy = strategy;
+    }
+
+    public ClosedBot(BotStrategy strategy)
+    {
         this.strategy = strategy;
     }
 
@@ -50,5 +55,10 @@ public class ClosedBot implements ComputerPlayer
     public List<CardMoveRelation> getOptimalMoves(Match match)
     {
         return strategy.findOptimalMoveSequence(match);
+    }
+
+    @Override
+    public void setID(int id) {
+        this.playerID = id;
     }
 }

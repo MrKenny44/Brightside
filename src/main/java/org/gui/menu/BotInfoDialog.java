@@ -1,18 +1,25 @@
 package org.gui.menu;
 
+import org.gui.util.Gallery;
+import org.gui.util.GameFonts;
 import org.gui.util.botconfig.BotConfigElement;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.List;
 
 public class BotInfoDialog extends JDialog
 {
 
+    Gallery gallery = Gallery.galleryInstance();
+
     public BotInfoDialog(List<BotConfigElement> botConfigElements)
     {
-        setSize(700, 400);
-        setLocationRelativeTo(null);
+        this.setSize(gallery.scaleWidth(700),  gallery.scaleHeight(700));
+        this.setLocationRelativeTo(null);
+        BufferedImage image = Gallery.loadPicture("/icons/Safe.png");
+        this.setIconImage(image);
         createDialog(botConfigElements);
     }
 
@@ -25,7 +32,7 @@ public class BotInfoDialog extends JDialog
         for (BotConfigElement botConfigElement : botConfigElements)
         {
             JLabel nameLabel = new JLabel(botConfigElement.displayName());
-            nameLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+            nameLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
             nameLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
             JTextArea descArea = new JTextArea(botConfigElement.description());
@@ -33,7 +40,7 @@ public class BotInfoDialog extends JDialog
             descArea.setWrapStyleWord(true);
             descArea.setEditable(false);
             descArea.setFocusable(false);
-            descArea.setFont(new Font("SansSerif", Font.PLAIN, 13));
+            descArea.setFont(gallery.getFont(GameFonts.MANUAL_FONT));
             descArea.setBackground(contentPanel.getBackground());
             descArea.setAlignmentX(Component.LEFT_ALIGNMENT);
 

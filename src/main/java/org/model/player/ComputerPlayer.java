@@ -11,4 +11,6 @@ public interface ComputerPlayer extends Player
 
     List<CardMoveRelation> getOptimalMoves(Match match);
 
+    void setID(int id);
+
 }

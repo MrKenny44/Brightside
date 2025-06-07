@@ -12,7 +12,7 @@ import java.util.List;
 public class AdaptiveBot implements ComputerPlayer
 {
 
-    private final int playerID;
+    private int playerID;
     private Loadout loadout;
     private BotState state;
 
@@ -26,6 +26,11 @@ public class AdaptiveBot implements ComputerPlayer
     public AdaptiveBot(int playerID)
     {
         this.playerID = playerID;
+        this.state = new WinningState();
+    }
+
+    public AdaptiveBot()
+    {
         this.state = new WinningState();
     }
 
@@ -52,6 +57,11 @@ public class AdaptiveBot implements ComputerPlayer
     {
         decideState(match);
         return state.strategy().findOptimalMoveSequence(match);
+    }
+
+    @Override
+    public void setID(int id) {
+        this.playerID = id;
     }
 
     private void decideState(Match match)

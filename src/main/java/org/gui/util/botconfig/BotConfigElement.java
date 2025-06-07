@@ -10,7 +10,7 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType, String d
                                String description, String strategy)
 {
 
-    public ComputerPlayer createComputerPlayer(int playerID)
+    public ComputerPlayer createComputerPlayer()
     {
         try
         {
@@ -29,14 +29,14 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType, String d
                 }
 
                 Constructor<?> botConstructor
-                        = this.botType().getConstructor(int.class, BotStrategy.class);
-                botInstance = botConstructor.newInstance(playerID, strategyInstance);
+                        = this.botType().getConstructor(BotStrategy.class);
+                botInstance = botConstructor.newInstance(strategyInstance);
 
             }
             else
             {
-                Constructor<?> botConstructor = this.botType().getConstructor(int.class);
-                botInstance = botConstructor.newInstance(playerID);
+                Constructor<?> botConstructor = this.botType().getConstructor();
+                botInstance = botConstructor.newInstance();
             }
 
             if (!(botInstance instanceof ComputerPlayer))

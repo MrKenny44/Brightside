@@ -479,7 +479,6 @@ public class MatchConfigPanel extends JPanel
 
     private void setupCPUPlayers()
     {
-        int currentId = Setup.computerIDStart;
         for (JComboBox<String> comboBox : selectedCPUValues)
         {
             int selected = comboBox.getSelectedIndex();
@@ -488,8 +487,7 @@ public class MatchConfigPanel extends JPanel
             {
                 String botName = Objects.requireNonNull(comboBox.getSelectedItem()).toString();
                 BotConfigElement element = botConfigurations.get(findBotByName(botName));
-                ComputerPlayer computerPlayer = element.createComputerPlayer(currentId);
-                currentId++;
+                ComputerPlayer computerPlayer = element.createComputerPlayer();
                 computerPlayerList.add(computerPlayer);
             }
         }
