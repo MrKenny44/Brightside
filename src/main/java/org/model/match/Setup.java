@@ -29,7 +29,7 @@ public class Setup
 	public static final int minimumBoardLane = 5;
 	public static final int minimumBoardProgress = 12;
 	public static final int playerIDStart = 1;
-	//public static final int computerIDStart = 1000;
+	public static final int computerIDStart = 1000;
 
 	Player currentPlayer;
 	Board board = getDefaultBoard();
