@@ -60,6 +60,14 @@ public class Scoreboard extends JPanel
 			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
 			rank ++;
 		}
+		// add last place to scoreboard
+		if(controller.isGameOver())
+		{
+			int index =
+					controller.findPlayerIndex(controller.getMatch().activePlayers().getFirst());
+			ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(index));
+			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
+		}
 		this.scoreboardTable = new JTable(model);
 	}
 
