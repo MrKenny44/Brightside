@@ -77,9 +77,9 @@ public class MatchConfigPanel extends JPanel
         settingsContainer.setLayout(new BorderLayout());
         settingsContainer.setBackground(new Color(213, 213, 213, 200));
         settingsContainer.setPreferredSize(
-                new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
+                new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(1000)));
         settingsContainer.setMaximumSize(
-                new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
+                new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(1000)));
     }
 
     void setUpNorthEastSouthWest()
@@ -90,9 +90,9 @@ public class MatchConfigPanel extends JPanel
 
         // West, East: Spacing
         settingsContainer.add(
-                Box.createRigidArea(new Dimension(10, 0)), BorderLayout.EAST);
+                Box.createRigidArea(new Dimension(20, 0)), BorderLayout.EAST);
         settingsContainer.add(
-                Box.createRigidArea(new Dimension(10, 0)), BorderLayout.WEST);
+                Box.createRigidArea(new Dimension(20, 0)), BorderLayout.WEST);
 
         // South: Zurück + Starten Button
         JPanel buttonPanel = configureBackAndStartButton();
@@ -110,7 +110,7 @@ public class MatchConfigPanel extends JPanel
         // Center: Spieleinstellungen
         boardSettingsPanel = new JPanel();
         boardSettingsPanel.setPreferredSize(
-                new Dimension(gallery.scaleWidth(600), gallery.scaleHeight(800)));
+                new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(800)));
         boardSettingsPanel.setOpaque(false);
         boardSettingsPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
 
@@ -423,8 +423,8 @@ public class MatchConfigPanel extends JPanel
         scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane.setPreferredSize(
-                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(150)));
-        scrollPane.setMaximumSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(150)));
+                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(300)));
+        scrollPane.setMaximumSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(300)));
         scrollPane.setBorder(new EmptyBorder(0, 0, 0, 0));
         return scrollPane;
     }
