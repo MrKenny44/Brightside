@@ -7,5 +7,6 @@ public enum GameFonts
     SCOREBOARD_HEADER_FONT,
     BUTTON_FONT,
     MANUAL_FONT,
-    GAME_OVER_FONT
+    GAME_OVER_FONT,
+    INFO_FONT
 }

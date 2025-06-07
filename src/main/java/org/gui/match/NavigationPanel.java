@@ -59,6 +59,24 @@ public class NavigationPanel extends JPanel
 				reverse.setBackground(Color.RED);
 			}
 		});
+		JButton endTurn = configEndTurnButton(matchPanel);
+
+
+		transcriptToClipboard = createButton("Transkript");
+		transcriptToClipboard.setIcon(gallery.getIcon(5)); // choose your icon
+		transcriptToClipboard.addActionListener(_ -> matchPanel.transcriptToClipboard());
+		transcriptToClipboard.setVisible(false);
+
+		this.add(back);
+		this.add(save);
+		this.add(rules);
+		this.add(reverse);
+		this.add(endTurn);
+		this.add(transcriptToClipboard);
+	}
+
+	JButton configEndTurnButton(MatchPanel matchPanel)
+	{
 		JButton endTurn = createButton("Zug beenden");
 		endTurn.setIcon(gallery.getIcon(3));
 		endTurn.addActionListener(_ ->
@@ -73,18 +91,7 @@ public class NavigationPanel extends JPanel
 				endTurn.setBackground(Color.RED);
 			}
 		});
-
-		transcriptToClipboard = createButton("Transkript");
-		transcriptToClipboard.setIcon(gallery.getIcon(5)); // choose your icon
-		transcriptToClipboard.addActionListener(_ -> matchPanel.transcriptToClipboard());
-		transcriptToClipboard.setVisible(false);
-
-		this.add(back);
-		this.add(save);
-		this.add(rules);
-		this.add(reverse);
-		this.add(endTurn);
-		this.add(transcriptToClipboard);
+		return endTurn;
 	}
 
 	public void showTranskript()

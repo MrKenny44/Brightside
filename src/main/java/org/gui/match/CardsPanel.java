@@ -9,10 +9,6 @@ import org.observer.UIState;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import java.util.Objects;
-
-import static org.gui.util.LayoutUtils.createJLabelText;
-
 
 public class CardsPanel extends JPanel
 {
@@ -108,7 +104,8 @@ public class CardsPanel extends JPanel
 		if(!msg.isEmpty())
 		{
 			prefix = "Letzter Spielzug: ";
-			warning = "<span style='color:red;'> &nbsp; &nbsp; &nbsp; (Warnung: Zughistorie nach Reset/Save nicht mehr funktionsfähig)</span>";
+			warning = "<span style='color:red;'> &nbsp; &nbsp; &nbsp; "
+					+ "(Warnung: Zughistorie nach Reset/Save nicht mehr funktionsfähig)</span>";
 		}
 		transcriptMessage.setText(LayoutUtils.createJLabelText(prefix + msg + warning));
 	}

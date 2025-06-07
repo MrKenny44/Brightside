@@ -198,6 +198,12 @@ public class Gallery
 		fontMap.put(
 				GameFonts.GAME_OVER_FONT,
 				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(180)));
+
+		fontMap.put(
+				GameFonts.INFO_FONT,
+				new Font(Font.DIALOG, Font.BOLD, calcFontSizes(12)));
+
+
 	}
 
 	private void fillIcons()

@@ -178,7 +178,7 @@ public class MatchConfigPanel extends JPanel
 
         boardSettingsPanel.add(infoPanel(
                 createJLabelText("Bestimme, welche Computergegner mitspielen sollen.",
-                        "BOTS FUNKTIONIEREN ABER NAVIGATION IST NICHT BLOCKIERT!.")));
+                        "StateBot momentan = MaximizeGain.")));
     }
 
 
@@ -275,6 +275,7 @@ public class MatchConfigPanel extends JPanel
         infoPanel.setPreferredSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(33)));
         JLabel infoLabel = new JLabel(infoText);
         infoLabel.setForeground(new Color(0, 76, 108));
+        infoLabel.setFont(gallery.getFont(GameFonts.INFO_FONT));
         infoPanel.add(infoLabel);
         return infoPanel;
     }
