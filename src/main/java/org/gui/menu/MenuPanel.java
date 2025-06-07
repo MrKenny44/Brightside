@@ -1,11 +1,11 @@
 package org.gui.menu;
 
 import org.gui.util.Gallery;
+import org.gui.util.LayoutUtils;
 import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 
-import static org.gui.menu.LayoutUtils.gallery;
 import static org.gui.util.GameFonts.MENU_FONT;
 
 public class MenuPanel extends JPanel

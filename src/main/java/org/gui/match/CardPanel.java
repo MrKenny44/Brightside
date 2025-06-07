@@ -10,17 +10,17 @@ import java.awt.event.MouseListener;
 
 public class CardPanel extends JPanel implements MouseListener
 {
-	private static final int CARD_WIDTH = (int) (TileSheet.CARD_WIDTH * 0.55);
-	private static final int CARD_HEIGHT =(int) (TileSheet.CARD_HEIGHT * 0.55);
+	public static final int CARD_WIDTH = (int) (TileSheet.CARD_WIDTH * 0.55);
+	public static final int CARD_HEIGHT =(int) (TileSheet.CARD_HEIGHT * 0.55);
 	private static final int LOAD_DELAY = 500;
 
 	private final Card card;
 	private final MatchPanel matchPanel;
 	private final Gallery gallery = Gallery.galleryInstance();
-	private final Timer hoverTimer;
+	private Timer hoverTimer;
 	private boolean hovered = false;
 
-	public CardPanel (MatchPanel matchPanel, Card card)
+	public CardPanel (MatchPanel matchPanel, Card card, boolean clickable)
 	{
 		this.matchPanel = matchPanel;
 		this.card = card;
@@ -32,19 +32,21 @@ public class CardPanel extends JPanel implements MouseListener
 						gallery.scaleHeight(CARD_HEIGHT)));
 		this.setOpaque(false);
 		this.setLayout(new FlowLayout(FlowLayout.CENTER));
-		this.addMouseListener(this);
-
-		// Method Call Trigger Timer when hovering over card
-		hoverTimer = new Timer(LOAD_DELAY, _ ->
+		if (clickable)
 		{
-			if(hovered && card != null && cardIsStillInHand())
-			{
-				matchPanel.controller().setHoverTargets(card);
-				matchPanel.boardPanel.updateBoard();
-			}
-		});
-		hoverTimer.setRepeats(false);
+			this.addMouseListener(this);
 
+			// Method Call Trigger Timer when hovering over card
+			hoverTimer = new Timer(LOAD_DELAY, _ ->
+			{
+				if(hovered && card != null && cardIsStillInHand())
+				{
+					matchPanel.controller().setHoverTargets(card);
+					matchPanel.boardPanel.updateBoard();
+				}
+			});
+			hoverTimer.setRepeats(false);
+		}
 	}
 
 	@Override

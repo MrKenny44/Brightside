@@ -2,13 +2,13 @@ package org.gui.menu;
 
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
+import org.gui.util.LayoutUtils;
 import org.gui.util.botconfig.BotConfigElement;
 import org.gui.util.botconfig.BotConfigLoader;
 import org.gui.windowManager.WindowManager;
 import org.model.board.*;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
-import org.model.player.Player;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -19,9 +19,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-
 import static org.gui.util.GameFonts.MENU_FONT;
-
+import static org.gui.util.LayoutUtils.*;
 
 public class MatchConfigPanel extends JPanel
 {
@@ -39,7 +38,6 @@ public class MatchConfigPanel extends JPanel
     boolean randomizedTurnOrder = false;
 
     List<JComboBox<String>> selectedCPUValues = new ArrayList<>();
-
 
     JPanel boardSettingsPanel;
 
@@ -281,17 +279,7 @@ public class MatchConfigPanel extends JPanel
         return infoPanel;
     }
 
-    String createJLabelText(String... lines)
-    {
-        StringBuilder sb = new StringBuilder();
-        sb.append("<html>");
-        for (String line : lines)
-        {
-            sb.append("&nbsp;").append(line).append("<br>");
-        }
-        sb.append("</html>");
-        return sb.toString();
-    }
+
 
     JComboBox<String> comboBox(String[] labels)
     {

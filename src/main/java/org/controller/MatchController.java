@@ -73,6 +73,7 @@ public class MatchController implements ObserverSubject
 	{
 		if(currentPlayerIsComputer() && !computerPlayerProcessing)
 		{
+			notifyObservers(UIState.COMPUTING);
 			computerPlayerProcessing = true;
 			botExecutor.schedule(this::handleComputerPlayer, 1000, TimeUnit.MILLISECONDS);
 		}
@@ -103,7 +104,7 @@ public class MatchController implements ObserverSubject
 				checkAndHandleNextPlayer();
 			}
 		}
-		if(!match.isRunning())
+		if(isGameOver())
 		{
 			botExecutor.shutdown();
 		}
@@ -251,7 +252,6 @@ public class MatchController implements ObserverSubject
 
 	private void handleComputerPlayer()
 	{
-		notifyObservers(UIState.COMPUTING);
 		List<CardMoveRelation> selectedComputerMoves
 				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
 		for (CardMoveRelation relation : selectedComputerMoves)
@@ -396,7 +396,5 @@ public class MatchController implements ObserverSubject
 	{
 		return computerPlayerProcessing;
 	}
-
-
 
 }

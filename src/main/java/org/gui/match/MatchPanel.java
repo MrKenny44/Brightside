@@ -201,11 +201,28 @@ public class MatchPanel extends JPanel implements MatchObserver
 	@Override
 	public void update(UIState uIState)
 	{
+        toggleGUIElements(controller.currentPlayerIsHuman());
 		updateAll();
-		if (uIState == UIState.DELAY || uIState == UIState.COMPUTING)
+		southPanel.updateInformationText(uIState, latestTranscriptInput());
+		if (uIState == UIState.DELAY)
 		{
 			delayProcess();
 		}
 
 	}
+
+	// reset, end off
+	// save, manual pause
+	void toggleGUIElements(boolean grandAccess)
+	{
+		navPanel.changeButtonClickabillity(grandAccess);
+		southPanel.changeCardClickability(grandAccess);
+	}
+
+	public String latestTranscriptInput()
+	{
+		String[] eachLine = controller.getTranscript().split("\n");
+		return eachLine[eachLine.length - 1];
+	}
+
 }

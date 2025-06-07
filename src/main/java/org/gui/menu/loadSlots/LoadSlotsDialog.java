@@ -1,6 +1,6 @@
 package org.gui.menu.loadSlots;
 
-import org.gui.menu.LayoutUtils;
+import org.gui.util.LayoutUtils;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;

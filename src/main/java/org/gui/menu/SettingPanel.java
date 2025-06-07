@@ -12,8 +12,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-import static org.gui.menu.LayoutUtils.configureButton;
-import static org.gui.menu.LayoutUtils.configureLabel;
+import static org.gui.util.LayoutUtils.configureButton;
+import static org.gui.util.LayoutUtils.configureLabel;
 
 public class SettingPanel extends JPanel
 {

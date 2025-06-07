@@ -1,11 +1,10 @@
 package org.gui.menu;
 
-import org.gui.menu.loadSlots.LoadSlotsDialog;
 import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 
-import static org.gui.menu.LayoutUtils.*;
+import static org.gui.util.LayoutUtils.*;
 import static org.gui.util.GameFonts.MENU_FONT;
 
 

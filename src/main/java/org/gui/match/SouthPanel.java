@@ -5,6 +5,7 @@ import org.gui.util.GameFonts;
 import org.controller.MatchController;
 import org.model.match.Loadout;
 import org.gui.util.TileSheet;
+import org.observer.UIState;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -119,7 +120,6 @@ public class SouthPanel extends JPanel
 
 		drawPileNumber.setText(""+drawPileSize);
 		discardPileNumber.setText(""+discardPileSize);
-		//paintImmediately(this.getBounds());
 		this.revalidate();
 		this.repaint();
 	}
@@ -129,4 +129,18 @@ public class SouthPanel extends JPanel
 		this.cardsPanel.updateCards();
 		updatePiles();
 	}
+
+	public void changeCardClickability(boolean clickable)
+	{
+		cardsPanel.changeCardClickability(clickable);
+	}
+
+	public void updateInformationText(UIState uiState, String transcriptMsg)
+	{
+		cardsPanel.setInfoMsg(uiState);
+		cardsPanel.setTranscriptMessage(transcriptMsg);
+	}
+
+
+
 }

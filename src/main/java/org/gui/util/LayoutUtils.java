@@ -1,27 +1,22 @@
-package org.gui.menu;
-
-import org.gui.util.Gallery;
-import org.gui.util.GameFonts;
+package org.gui.util;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
-import javax.swing.border.LineBorder;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import static org.gui.util.GameFonts.MENU_FONT;
-
 public class LayoutUtils
 {
 
-    static Gallery gallery = Gallery.galleryInstance();
+    public static Gallery gallery = Gallery.galleryInstance();
 
     private static final int BUTTON_WIDTH = 400;
     private static final int BUTTON_HEIGHT = 100;
 
-    static void addEmptyCellsHorizontal(JPanel panel, int amount)
+    public static void addEmptyCellsHorizontal(JPanel panel, int amount)
     {
         for (int i = 0; i < amount; i++)
         {
@@ -29,7 +24,7 @@ public class LayoutUtils
         }
     }
 
-    static void addEmptyCellsVertical(JPanel panel, int amount)
+    public static void addEmptyCellsVertical(JPanel panel, int amount)
     {
         for (int i = 0; i < amount; i++)
         {
@@ -37,7 +32,7 @@ public class LayoutUtils
         }
     }
 
-    static void packagePanelHorizontally(JPanel parentPanel,
+    public static void packagePanelHorizontally(JPanel parentPanel,
                                          JPanel panel,
                                          int marginLeft, int marginRight)
     {
@@ -50,40 +45,6 @@ public class LayoutUtils
         container.setOpaque(false);
 
         parentPanel.add(container);
-    }
-
-    static JButton configureStandardButton(String text, ActionListener listener)
-    {
-        Gallery gallery = Gallery.galleryInstance();
-        JButton button = new JButton(text);
-        button.addActionListener(listener);
-
-        button.setPreferredSize(new Dimension(gallery.scaleWidth(400), gallery.scaleHeight(55)));
-        button.setBackground(Color.WHITE);
-        button.setBorder(new LineBorder(Color.WHITE));
-        button.setFocusPainted(false);
-        button.setFont(gallery.getFont(MENU_FONT));
-        Color fontColor = button.getForeground();
-
-        button.addMouseListener(new MouseAdapter()
-        {
-            public void mouseEntered(MouseEvent e)
-            {
-                button.setBorder(new LineBorder(Color.WHITE));
-                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                button.setBackground(new Color(0, 76, 108));
-                button.setForeground(Color.WHITE);
-            }
-
-            public void mouseExited(MouseEvent e)
-            {
-                button.setBorder(new LineBorder(Color.WHITE));
-                button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-                button.setBackground(Color.WHITE);
-                button.setForeground(fontColor);
-            }
-        });
-        return button;
     }
 
     public static JButton configureButton(String text,
@@ -134,7 +95,17 @@ public class LayoutUtils
         return b;
     }
 
-
+    public static String createJLabelText(String... lines)
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<html>");
+        for (String line : lines)
+        {
+            sb.append("&nbsp;").append(line).append("<br>");
+        }
+        sb.append("</html>");
+        return sb.toString();
+    }
 
     public static JLabel configureLabel(String text)
     {
@@ -143,6 +114,27 @@ public class LayoutUtils
         label.setForeground(Color.BLACK);
         return label;
     }
+
+    public static JButton configureInvisibleButton(String text,
+                                                   int width, int height,
+                                                   GameFonts gameFont)
+    {
+        JButton b = new JButton(text);
+        b.setFont(gallery.getFont(gameFont));
+        b.setForeground(Gallery.DARK_BLUE_TEXT); // Textfarbe
+        b.setContentAreaFilled(false); // Kein Hintergrund
+        b.setBorderPainted(false);     // Kein Rahmen
+        b.setFocusPainted(false);      // Kein Fokusrahmen
+        b.setOpaque(false);            // Transparenz sicherstellen
+        b.setBorder(null);             // Entfernt jegliche Ränder
+        b.setFocusable(false);         // Kein Fokusverhalten
+        b.setPreferredSize(new Dimension(gallery.scaleWidth(width), gallery.scaleHeight(height)));
+        return b;
+    }
+
+
+
+
 
 
 

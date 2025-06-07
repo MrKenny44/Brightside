@@ -22,6 +22,8 @@ public class NavigationPanel extends JPanel
 
 	Gallery gallery = Gallery.galleryInstance();
 
+	boolean buttonIsClickable = true;
+
 	public NavigationPanel(MatchPanel matchPanel)
 	{
 
@@ -34,7 +36,6 @@ public class NavigationPanel extends JPanel
 		{
 			matchPanel.windowManager.closeSaveSlotsDialog();
 			matchPanel.windowManager.closeManualDialog();
-			//matchPanel.windowManager.lockMenu();
 			matchPanel.windowManager.showMenu(MenuType.MAIN);
 		});
 
@@ -46,10 +47,32 @@ public class NavigationPanel extends JPanel
 		rules.addActionListener(_ -> matchPanel.windowManager.showManuel());
 		JButton reverse = createButton("Zug zurücksetzen");
 		reverse.setIcon(gallery.getIcon(0));
-		reverse.addActionListener(_ -> matchPanel.resetTurn());
+		reverse.addActionListener(_ ->
+		{
+			if(buttonIsClickable)
+			{
+				reverse.setBackground(new Color(86, 215, 97));
+				matchPanel.resetTurn();
+			}
+			else
+			{
+				reverse.setBackground(Color.RED);
+			}
+		});
 		JButton endTurn = createButton("Zug beenden");
 		endTurn.setIcon(gallery.getIcon(3));
-		endTurn.addActionListener(_ -> matchPanel.endTurn());
+		endTurn.addActionListener(_ ->
+		{
+			if (buttonIsClickable)
+			{
+				endTurn.setBackground(new Color(86, 215, 97));
+				matchPanel.endTurn();
+			}
+			else
+			{
+				endTurn.setBackground(Color.RED);
+			}
+		});
 
 		transcriptToClipboard = createButton("Transkript");
 		transcriptToClipboard.setIcon(gallery.getIcon(5)); // choose your icon
@@ -98,6 +121,11 @@ public class NavigationPanel extends JPanel
 			}
 		});
 		return button;
+	}
+
+	public void changeButtonClickabillity(boolean clickable)
+	{
+		this.buttonIsClickable = clickable;
 	}
 
 }
