@@ -18,8 +18,7 @@ public class BotInfoDialog extends JDialog
     {
         this.setSize(gallery.scaleWidth(700),  gallery.scaleHeight(700));
         this.setLocationRelativeTo(null);
-        BufferedImage image = Gallery.loadPicture("/icons/Safe.png");
-        this.setIconImage(image);
+        this.setIconImage(Gallery.loadPicture("/icons/Conf.png"));
         createDialog(botConfigElements);
     }
 
