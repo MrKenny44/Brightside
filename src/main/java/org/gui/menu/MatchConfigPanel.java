@@ -90,9 +90,9 @@ public class MatchConfigPanel extends JPanel
 
         // West, East: Spacing
         settingsContainer.add(
-                Box.createRigidArea(new Dimension(20, 0)), BorderLayout.EAST);
+                Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0)), BorderLayout.EAST);
         settingsContainer.add(
-                Box.createRigidArea(new Dimension(20, 0)), BorderLayout.WEST);
+                Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0)), BorderLayout.WEST);
 
         // South: Zurück + Starten Button
         JPanel buttonPanel = configureBackAndStartButton();
