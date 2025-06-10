@@ -49,7 +49,7 @@ public class NavigationPanel extends JPanel
 		reverse.setIcon(gallery.getIcon(0));
 		reverse.addActionListener(_ ->
 		{
-			if(buttonIsClickable)
+			if(buttonIsClickable && !matchPanel.controller().isGameOver())
 			{
 				reverse.setBackground(new Color(86, 215, 97));
 				matchPanel.resetTurn();
@@ -81,7 +81,7 @@ public class NavigationPanel extends JPanel
 		endTurn.setIcon(gallery.getIcon(3));
 		endTurn.addActionListener(_ ->
 		{
-			if (buttonIsClickable)
+			if (buttonIsClickable && !matchPanel.controller().isGameOver())
 			{
 				endTurn.setBackground(new Color(86, 215, 97));
 				matchPanel.endTurn();

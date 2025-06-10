@@ -101,6 +101,8 @@ public class MatchConfigPanel extends JPanel
 
     JPanel settingsContent()
     {
+        JPanel containerForAlignment = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        containerForAlignment.setOpaque(false);
         // Haupt Container
         setUpSettingsContainer();
 
@@ -155,7 +157,8 @@ public class MatchConfigPanel extends JPanel
         setUpBotSegment();
 
         settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
-        return settingsContainer;
+        containerForAlignment.add(settingsContainer);
+        return containerForAlignment;
     }
 
     void setUpBotSegment()
