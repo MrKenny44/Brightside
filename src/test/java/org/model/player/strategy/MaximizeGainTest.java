@@ -2,16 +2,12 @@ package org.model.player.strategy;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
-import org.model.board.MeanRockSpawner;
 import org.model.cards.*;
-import org.model.entities.Rock;
-import org.model.entities.Ship;
-import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
+import org.model.player.SimulationSzenario;
 
 import java.util.ArrayList;
 import java.util.List;

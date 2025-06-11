@@ -6,6 +6,7 @@ import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.match.Match;
 import org.model.match.Setup;
+import org.model.player.SimulationSzenario;
 import org.model.player.strategy.*;
 import org.model.moves.ForwardMove;
 import org.model.moves.Move;
@@ -29,7 +30,7 @@ public class MoveTreeTest
         botStrategy = new MaximizeGain();
     }
 
-
+    /*
     @Test
     void time_tree_creation()
     {
@@ -46,6 +47,7 @@ public class MoveTreeTest
         //assertTrue(currentTime-startingTime < 10000);
     }
 
+
     @Test
     void print_tree()
     {
@@ -60,7 +62,7 @@ public class MoveTreeTest
         //System.out.println(moveTree.currentNumberOfNodes);
         //assertTrue(true);
     }
-
+    */
 
     @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively()

@@ -145,7 +145,7 @@ public class Setup
 	 */
 	public Setup withComputerPlayers(List<ComputerPlayer> computerPlayers)
 	{
-		initComputerPlayerIDs(computerPlayers);
+		insertComputerPlayerIDs(computerPlayers);
 		players.addAll(computerPlayers);
 		return this;
 	}
@@ -237,7 +237,7 @@ public class Setup
 		return new Board(minimumBoardLane,minimumBoardProgress);
 	}
 
-	private void initComputerPlayerIDs(List<ComputerPlayer> players)
+	private void insertComputerPlayerIDs(List<ComputerPlayer> players)
 	{
 		for (ComputerPlayer p : players)
 		{

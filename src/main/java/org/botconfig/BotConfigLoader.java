@@ -1,4 +1,4 @@
-package org.gui.util.botconfig;
+package org.botconfig;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -20,8 +20,7 @@ public class BotConfigLoader
 {
 
     private static final String BOT_FILE = "/botConfig.json";
-
-    List<BotConfigElement> elements;
+    private final List<BotConfigElement> elements;
 
     public BotConfigLoader()
     {
@@ -32,20 +31,21 @@ public class BotConfigLoader
     public void loadConfigFile()
     {
         try (InputStream inputStream = getClass().getResourceAsStream(BOT_FILE);
-             JsonReader reader = new JsonReader(new InputStreamReader(
-                             Objects.requireNonNull(inputStream), StandardCharsets.UTF_8)))
+             JsonReader reader
+                     = new JsonReader(new InputStreamReader(Objects.requireNonNull(inputStream),
+                     StandardCharsets.UTF_8)))
         {
+
             JsonElement jsonElement = JsonParser.parseReader(reader);
-            JsonObject jsonObject
-                    = jsonElement.getAsJsonObject().getAsJsonObject("computerplayers");
-            JsonArray closedBots
-                    = jsonObject.getAsJsonObject().getAsJsonArray("ClosedBot");
-            JsonArray adaptiveBots
-                    = jsonObject.getAsJsonObject().getAsJsonArray("AdaptiveBot");
+            JsonObject computerPlayers
+                    = jsonElement.getAsJsonObject().get("computerplayers").getAsJsonObject();
+
+            JsonArray closedBots = computerPlayers.getAsJsonArray("ClosedBot");
+            JsonArray adaptiveBots = computerPlayers.getAsJsonArray("AdaptiveBot");
+
             elements.addAll(readClosedBots(closedBots));
             elements.addAll(readAdaptiveBots(adaptiveBots));
-        }
-        catch (Exception e)
+        } catch (Exception e)
         {
             throw new RuntimeException(e);
         }
@@ -57,11 +57,11 @@ public class BotConfigLoader
         List<BotConfigElement> elements = new ArrayList<>();
         for (JsonElement element : closedBots)
         {
-            String name = element.getAsJsonObject().get("displayName").getAsString();
-            String strategy = element.getAsJsonObject().get("strategy").getAsString();
-            String description = element.getAsJsonObject().get("strategyDescription").getAsString();
-            BotConfigElement bot = new BotConfigElement(botType, name, description, strategy);
-            elements.add(bot);
+            JsonObject obj = element.getAsJsonObject();
+            String name = obj.get("displayName").getAsString();
+            String description = obj.get("strategyDescription").getAsString();
+            String strategy = obj.get("strategy").getAsString();
+            elements.add(new BotConfigElement(botType, name, description, strategy, null));
         }
         return elements;
     }
@@ -72,10 +72,19 @@ public class BotConfigLoader
         List<BotConfigElement> elements = new ArrayList<>();
         for (JsonElement element : adaptiveBots)
         {
-            String name = element.getAsJsonObject().get("displayName").getAsString();
-            String description = element.getAsJsonObject().get("strategyDescription").getAsString();
-            BotConfigElement bot = new BotConfigElement(botType, name, description, null);
-            elements.add(bot);
+            JsonObject obj = element.getAsJsonObject();
+            String name = obj.get("displayName").getAsString();
+            String description = obj.get("strategyDescription").getAsString();
+            String strategy = obj.get("strategy").getAsString();
+
+            JsonArray statesArray = obj.getAsJsonArray("states");
+            String[] states = new String[statesArray.size()];
+            for (int i = 0; i < statesArray.size(); i++)
+            {
+                states[i] = statesArray.get(i).getAsString();
+            }
+
+            elements.add(new BotConfigElement(botType, name, description, strategy, states));
         }
         return elements;
     }
@@ -84,8 +93,4 @@ public class BotConfigLoader
     {
         return elements;
     }
-
-
-
-
 }

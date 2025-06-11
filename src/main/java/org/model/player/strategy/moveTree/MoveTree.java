@@ -64,11 +64,12 @@ public class MoveTree
 
     public void buildTree(MoveTreeNode node, MatchSimulation matchSimulation)
     {
-        currentNumberOfNodes++;
-        System.out.println("wieviel " + currentNumberOfNodes);
-        System.out.println("höhe " + getTreeHeight(root));
+        //currentNumberOfNodes++;
+        //System.out.println("wieviel " + currentNumberOfNodes);
+        //System.out.println("höhe " + getTreeHeight(root));
 
 
+        /* new
         if(node.hasParent())
         {
             System.out.println("childs " + node.getParent().getChildren().size());
@@ -77,17 +78,12 @@ public class MoveTree
                 return;
             }
         }
-
-
-        /* old:
-
+        */
         currentNumberOfNodes++;
         if(containsWinningMove)
-            {
-                return;
-            }
-         */
-
+        {
+            return;
+        }
         if(node.getScore() >= HeuristicEvaluation.winningScore)
         {
             containsWinningMove = true;

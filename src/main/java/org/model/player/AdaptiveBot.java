@@ -3,8 +3,8 @@ package org.model.player;
 import org.model.match.Loadout;
 import org.model.match.Match;
 import org.model.player.state.BotState;
-import org.model.player.state.DangerState;
-import org.model.player.state.WinningState;
+import org.model.player.state.GainState;
+import org.model.player.stateDecision.StateDecider;
 import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
@@ -15,23 +15,58 @@ public class AdaptiveBot implements ComputerPlayer
     private int playerID;
     private Loadout loadout;
     private BotState state;
+    private final StateDecider stateDeciderStrategy;
 
-    public AdaptiveBot(int playerID, Loadout loadout)
+    public AdaptiveBot(int playerID, Loadout loadout, StateDecider stateDeciderStrategy)
     {
         this.playerID = playerID;
         this.loadout = loadout;
-        this.state = new WinningState();
+        this.state = new GainState();
+        this.stateDeciderStrategy = stateDeciderStrategy;
     }
 
-    public AdaptiveBot(int playerID)
+    public AdaptiveBot(int playerID, StateDecider stateDeciderStrategy)
     {
         this.playerID = playerID;
-        this.state = new WinningState();
+        this.state = new GainState();
+        this.stateDeciderStrategy = stateDeciderStrategy;
     }
 
-    public AdaptiveBot()
+    public AdaptiveBot(StateDecider stateDeciderStrategy)
     {
-        this.state = new WinningState();
+        this.state = new GainState();
+        this.stateDeciderStrategy = stateDeciderStrategy;
+    }
+
+    @Override
+    public List<CardMoveRelation> getOptimalMoves(Match match)
+    {
+        decideState(match);
+        return state.strategy().findOptimalMoveSequence(match);
+    }
+
+    private void decideState(Match match)
+    {
+        this.state = stateDeciderStrategy.decideOnState(match);
+    }
+
+    /**
+     *
+     * Umgebung
+     * Hand
+     * Eigene Spielposition
+     *
+     */
+
+    @Override
+    public void setID(int id)
+    {
+        this.playerID = id;
+    }
+
+    public BotState state()
+    {
+        return state;
     }
 
     @Override
@@ -50,42 +85,5 @@ public class AdaptiveBot implements ComputerPlayer
     public void setLoadout(Loadout loadout)
     {
         this.loadout = loadout;
-    }
-
-    @Override
-    public List<CardMoveRelation> getOptimalMoves(Match match)
-    {
-        decideState(match);
-        return state.strategy().findOptimalMoveSequence(match);
-    }
-
-    @Override
-    public void setID(int id)
-    {
-        this.playerID = id;
-    }
-
-    private void decideState(Match match)
-    {
-        //TODO: state entscheiden nach: Kartenarten auf der Hand + Position der anderen Spieler
-        //endangered abhängig von anzahl der schiffe in der nähe abhängig von gesamtspielerzahl
-        if(botIsEndangered(match))
-        {
-            state = new DangerState();
-        }
-        else
-        {
-            state = new WinningState();
-        }
-    }
-
-    public BotState state()
-    {
-        return state;
-    }
-
-    private boolean botIsEndangered(Match match)
-    {
-        return false;
     }
 }

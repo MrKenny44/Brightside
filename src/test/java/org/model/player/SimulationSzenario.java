@@ -1,8 +1,7 @@
-package org.model.player.strategy;
+package org.model.player;
 
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
-import org.model.board.MeanRockSpawner;
 import org.model.cards.Card;
 import org.model.cards.ForwardOne;
 import org.model.entities.Mine;
@@ -11,6 +10,7 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
+import org.model.player.strategy.MatchSimulation;
 
 import java.util.List;
 

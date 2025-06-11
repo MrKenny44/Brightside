@@ -10,6 +10,7 @@ import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.player.Player;
 import org.model.player.state.BotState;
+import org.model.player.stateDecision.StateDecider;
 import org.model.player.strategy.BotStrategy;
 
 
@@ -50,6 +51,7 @@ public interface Persistence
 				.registerTypeAdapter(Player.class, new PolymorphicDeSerializer<Player>())
 				.registerTypeAdapter(BotStrategy.class, new PolymorphicDeSerializer<BotStrategy>())
 				.registerTypeAdapter(BotState.class, new PolymorphicDeSerializer<BotState>())
+				.registerTypeAdapter(StateDecider.class, new PolymorphicDeSerializer<StateDecider>())
 				.create();
 	}
 }

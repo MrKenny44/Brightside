@@ -3,7 +3,7 @@ package org.model.player.state;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.MaximizePain;
 
-public class DangerState implements BotState
+public class PainState implements BotState
 {
     BotStrategy strategy = new MaximizePain();
 

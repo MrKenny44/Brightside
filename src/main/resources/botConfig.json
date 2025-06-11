@@ -2,22 +2,50 @@
   "computerplayers" : {
     "ClosedBot" : [
       {
-        "displayName" : "MaximizeGain",
+        "displayName" : "Goldhelm",
         "strategy" : "org.model.player.strategy.MaximizeGain",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so schnell wie möglich ins Ziel zu kommen.\nEr beachtet seine Mitspieler kaum."
       },
       {
-        "displayName" : "MaximizePain",
+        "displayName" : "Piranha",
         "strategy" : "org.model.player.strategy.MaximizePain",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so viel Schaden wie möglich bei seinen Mitstreitern zu verursachen.\nEr hat keinerlei Gewinnabsicht sondern bleibt stets in der Nähe der anderen Schiffe."
       }
     ],
     "AdaptiveBot" : [
       {
-        "displayName" : "StateBased",
-        "strategy" : null,
+        "displayName" : "TurnBased-GP",
+        "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
+        "states" :
+        [
+          "org.model.player.state.GainState",
+          "org.model.player.state.PainState"
+        ],
+        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+      },
+      {
+        "displayName" : "TurnBased-GGP",
+        "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
+        "states" :
+        [
+          "org.model.player.state.GainState",
+          "org.model.player.state.GainState",
+          "org.model.player.state.PainState"
+        ],
+        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+      },
+      {
+        "displayName" : "TurnBased-GPP",
+        "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
+        "states" :
+        [
+          "org.model.player.state.GainState",
+          "org.model.player.state.PainState",
+          "org.model.player.state.PainState"
+        ],
         "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
       }
     ]
   }
 }
+
