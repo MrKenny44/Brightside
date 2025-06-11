@@ -211,8 +211,6 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 	}
 
-	// reset, end off
-	// save, manual pause
 	void toggleGUIElements(boolean grandAccess)
 	{
 		navPanel.changeButtonClickabillity(grandAccess);

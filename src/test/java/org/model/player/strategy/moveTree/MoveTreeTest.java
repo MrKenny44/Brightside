@@ -29,22 +29,38 @@ public class MoveTreeTest
         botStrategy = new MaximizeGain();
     }
 
-/*
+
+    @Test
+    void time_tree_creation()
+    {
+        Match match = createMatch(new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(), new Steer(), new Steer());
+        matchSim.createSimulation(match);
+        matchSim.getSimulation()
+                .findPlayerInActives(matchSim.getSimulation().currentPlayer())
+                .loadout()
+                .drawCards(9);
+        Long startingTime = System.currentTimeMillis();
+        new MoveTree(matchSim, botStrategy);
+        Long currentTime = System.currentTimeMillis();
+        System.out.println(currentTime - startingTime + "ms");
+        //assertTrue(currentTime-startingTime < 10000);
+    }
+
     @Test
     void print_tree()
     {
-        Match match = createMatch(new ForwardOne(), new ForwardTwo(),new ForwardTwo(),new Steer(),
-                new Steer(), new Steer(), new LayMines());
+        Match match = createMatch(new Steer(),new Steer(),new Steer(),new Steer(),new Steer(), new Steer(), new Steer());
         matchSim.createSimulation(match);
         matchSim.getSimulation()
                 .findPlayerInActives(matchSim.getSimulation().currentPlayer())
                 .loadout()
                 .drawCards(9);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy);
-        moveTree.printTree(moveTree.getRoot(), "");
-        assertTrue(true);
+        //moveTree.printTree(moveTree.getRoot(), "");
+        //System.out.println(moveTree.currentNumberOfNodes);
+        //assertTrue(true);
     }
-*/
+
 
     @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively()

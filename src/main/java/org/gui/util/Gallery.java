@@ -57,7 +57,7 @@ public class Gallery
 	public Map<String, BufferedImage> cards;
 	public BufferedImage shipHighlight;
 
-	public static final Color BLUE_TEXT = new Color(0, 76, 108);
+	public static final Color SIGNATURE_BLUE = new Color(0, 76, 108);
 	public static final Color DARK_BLUE_TEXT = new Color(0, 13, 77);
 
 

@@ -6,7 +6,6 @@ import org.gui.util.botconfig.BotConfigElement;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.util.List;
 
 public class BotInfoDialog extends JDialog
@@ -59,11 +58,5 @@ public class BotInfoDialog extends JDialog
     {
         this.setVisible(true);
     }
-
-    void closeDialog()
-    {
-        this.setVisible(false);
-    }
-
 
 }

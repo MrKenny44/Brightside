@@ -121,7 +121,7 @@ public class LoadSlotsDialog extends JDialog
 		windowManager.closeLoadSlotsDialog();
 	}
 
-	private  void deleteFile(Object buttonObj)
+	private void deleteFile(Object buttonObj)
 	{
 		if (buttonObj == null)
 		{
@@ -147,7 +147,6 @@ public class LoadSlotsDialog extends JDialog
 	private void chooseFile(Object ignoredSrc)
 	{
 		int returnVal = fileChooser.showOpenDialog(null);
-		//fileChooser.setFileFilter(new FileNameExtensionFilter("JSON-Dateien (*.json)", "json"));
 		fileChooser.setFileFilter(new FileFilter()
 		{
 			@Override

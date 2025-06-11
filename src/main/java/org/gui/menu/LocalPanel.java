@@ -12,7 +12,6 @@ public class LocalPanel extends JPanel
 {
 	private final WindowManager windowManager;
 	private final JPanel buttonPanel = new JPanel();
-	private JButton newGame = null;
 
 	public LocalPanel(WindowManager windowManager)
 	{
@@ -60,21 +59,6 @@ public class LocalPanel extends JPanel
 		buttonPanel.add(close);
 	}
 
-	private void startGame()
-	{
-		windowManager.closeLoadSlotsDialog();
-		if (windowManager.doesMatchExist())
-		{
-			windowManager.showMatch();
-		}
-		else
-		{
-			windowManager.showGameSettings();
-		}
-
-		update();
-	}
-
 	private void loadGame()
 	{
 		windowManager.closeGameSettings();
@@ -86,26 +70,6 @@ public class LocalPanel extends JPanel
 		windowManager.closeLoadSlotsDialog();
 		windowManager.closeMatch();
 		windowManager.showGameSettings();
-	}
-
-/*
-	public void setRunningGame()
-	{
-		if(windowManager.matchIsRunning())
-		{
-			addEmptyCellsHorizontal(buttonPanel, 1);
-			newGame = configureButton("Weiter",
-			_ -> LoadSlotsDialog.autoLoad(windowManager),
-			400,55, gallery.getFont(MENU_FONT));
-			buttonPanel.add(newGame);
-		}
-	}
-*/
-
-	public void update()
-	{
-		this.revalidate();
-		this.repaint();
 	}
 
 }

@@ -5,11 +5,9 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
-import org.model.cards.Card;
 import org.model.player.AdaptiveBot;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
-import org.model.player.Player;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -21,7 +19,7 @@ import java.util.Objects;
 public class BotConfigLoader
 {
 
-    private static String BOT_FILE = "/botConfig.json";
+    private static final String BOT_FILE = "/botConfig.json";
 
     List<BotConfigElement> elements;
 

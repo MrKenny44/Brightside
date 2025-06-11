@@ -44,7 +44,6 @@ public class BoardPanel extends JPanel
 		currentLoop ++;
 		repaint();
 		revalidate();
-		//paintImmediately(this.getBounds());
 	}
 
 	private void initFields()
@@ -70,7 +69,6 @@ public class BoardPanel extends JPanel
 		{
 			((FieldPanel) fp).updateField();
 		}
-		//paintImmediately(this.getBounds());
 		repaint();
 		revalidate();
 	}

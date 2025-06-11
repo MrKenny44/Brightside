@@ -14,7 +14,7 @@ public class NavigationPanel extends JPanel
 {
 	private static final Color BACKGROUND_BUTTON_COLOR = new Color(255, 255, 255);
 	private static final Color BOARDER_BUTTON_COLOR = new Color(255, 255, 255);
-	private static final Color MOUSE_ENTERED_BUTTON_COLOR = new Color(0, 76, 108);
+	private static final Color MOUSE_ENTERED_BUTTON_COLOR = Gallery.SIGNATURE_BLUE;
 	private static final int BUTTON_WIDTH = 200;
 	private static final int BUTTON_HEIGHT = 40;
 

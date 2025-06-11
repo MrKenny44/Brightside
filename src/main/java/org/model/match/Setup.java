@@ -27,10 +27,13 @@ import org.model.player.Player;
 public class Setup
 {
 	public static final int minimumBoardLane = 5;
+	public static final int maximumBoardLane = 10;
 	public static final int minimumBoardProgress = 12;
+	public static final int maximumBoardProgress = 25;
+	public static final int minimumPlayerAmount = 2;
+
 	public static final int playerIDStart = 1;
 	private int nextPlayerID = playerIDStart;
-	public static final int computerIDStart = 1000;
 
 	Player currentPlayer;
 	Board board = getDefaultBoard();

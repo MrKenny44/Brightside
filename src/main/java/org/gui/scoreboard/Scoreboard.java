@@ -63,8 +63,8 @@ public class Scoreboard extends JPanel
 		// add last place to scoreboard
 		if(controller.isGameOver())
 		{
-			int index =
-					controller.findPlayerIndex(controller.getMatch().activePlayers().getFirst());
+			int index
+					= controller.findPlayerIndex(controller.getMatch().activePlayers().getFirst());
 			ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(index));
 			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
 		}
@@ -103,6 +103,5 @@ public class Scoreboard extends JPanel
 		this.add(jsp, BorderLayout.CENTER);
 		this.revalidate();
 		this.repaint();
-		//paintImmediately(this.getBounds());
 	}
 }

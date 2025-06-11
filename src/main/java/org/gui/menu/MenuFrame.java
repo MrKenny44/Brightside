@@ -13,8 +13,7 @@ public class MenuFrame extends JFrame
 	private final WindowManager windowManager;
 	private final JPanel backgroundPanel;
 	private LocalPanel localPanel;
-	//private SettingPanel settingPanel;
-	private MatchConfigPanel settingPanel;
+	private JPanel settingsPanel;
 	private MenuPanel menuPanel;
 
 	public MenuFrame(WindowManager windowManager)
@@ -64,7 +63,7 @@ public class MenuFrame extends JFrame
 	public void setupSettings()
 	{
 		this.backgroundPanel.removeAll();
-		this.backgroundPanel.add(getSettingPanel(), BorderLayout.CENTER);
+		this.backgroundPanel.add(setSettingsPanelToLocal(), BorderLayout.CENTER);
 		update();
 	}
 
@@ -74,13 +73,6 @@ public class MenuFrame extends JFrame
 		this.revalidate();
 		this.repaint();
 	}
-
-/*
-	public void setRunningGame()
-	{
-		//getLocalPanel().setRunningGame();
-	}
-*/
 
 	private LocalPanel getLocalPanel()
 	{
@@ -93,20 +85,10 @@ public class MenuFrame extends JFrame
 		menuPanel = new MenuPanel(windowManager);
 		return menuPanel;
 	}
-/*
-	private SettingPanel getSettingPanel()
-	{
-		if(settingPanel == null)
-		{
-			settingPanel = new SettingPanel(windowManager);
-		}
 
-		return settingPanel;
-	}*/
-
-	private MatchConfigPanel getSettingPanel()
+	private JPanel setSettingsPanelToLocal()
 	{
-		settingPanel = new MatchConfigPanel(windowManager);
-		return settingPanel;
+		settingsPanel = new MatchConfigPanel(windowManager);
+		return settingsPanel;
 	}
 }

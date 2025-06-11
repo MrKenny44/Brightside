@@ -24,32 +24,35 @@ import static org.gui.util.LayoutUtils.*;
 
 public class MatchConfigPanel extends JPanel
 {
-    private static final String BOT_FILE = "/botConfig.json";
-    final int maxLaneSize = 10;
-    final int maxProgressSize = 25;
-    HashMap<String, RockSpawner> rockSpawnerPossibilities;
-    List<BotConfigElement> botConfigurations;
+    private final int maxLaneSize = Setup.maximumBoardLane;
+    private final int maxProgressSize = Setup.maximumBoardProgress;
+    private HashMap<String, RockSpawner> rockSpawnerPossibilities;
+    private List<BotConfigElement> botConfigurations;
+    private List<JComboBox<String>> selectedCPUValues = new ArrayList<>();
 
-    int lanes = Setup.minimumBoardLane;
-    int progress = Setup.minimumBoardProgress;
-    List<ComputerPlayer> computerPlayerList = new ArrayList<>();
-    int playerAmount = 2;
-    RockSpawner rockSpawner = new BalancedRockSpawner();
-    boolean randomizedTurnOrder = false;
+    private int lanes = Setup.minimumBoardLane;
+    private int progress = Setup.minimumBoardProgress;
+    private int playerAmount = Setup.minimumPlayerAmount;
+    private List<ComputerPlayer> computerPlayerList = new ArrayList<>();
+    private RockSpawner rockSpawner = new BalancedRockSpawner();
+    private boolean randomizedTurnOrder = false;
 
-    List<JComboBox<String>> selectedCPUValues = new ArrayList<>();
-
-    JPanel boardSettingsPanel;
-
-    JPanel cpuScrollerContentPanel;
-
-    JSpinner playersSpinner;
-    JPanel playerAmountPanel;
-    JPanel settingsContainer;
+    private JPanel boardSettingsPanel;
+    private JPanel cpuScrollerContentPanel;
+    private JSpinner playersSpinner;
+    private JPanel playerAmountPanel;
+    private JPanel settingsContainer;
 
     Gallery gallery = Gallery.galleryInstance();
     WindowManager windowManager;
 
+    private final Color TRANSPARENT_GREY = new Color(213, 213, 213, 200);
+
+    private final Dimension containerDimension
+            = new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(1000));
+    private final int panelWidth = gallery.scaleWidth(570);
+    private final Component leftRightBorder
+            = Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0));
 
     public MatchConfigPanel(WindowManager windowManager)
     {
@@ -71,38 +74,11 @@ public class MatchConfigPanel extends JPanel
         LayoutUtils.addEmptyCellsVertical(this, 1);
     }
 
-    void setUpSettingsContainer()
-    {
-        settingsContainer = new JPanel();
-        settingsContainer.setLayout(new BorderLayout());
-        settingsContainer.setBackground(new Color(213, 213, 213, 200));
-        settingsContainer.setPreferredSize(
-                new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(1000)));
-        settingsContainer.setMaximumSize(
-                new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(1000)));
-    }
-
-    void setUpNorthEastSouthWest()
-    {
-        // North: Titel
-        JPanel title = configureTitle();
-        settingsContainer.add(title, BorderLayout.NORTH);
-
-        // West, East: Spacing
-        settingsContainer.add(
-                Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0)), BorderLayout.EAST);
-        settingsContainer.add(
-                Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0)), BorderLayout.WEST);
-
-        // South: Zurück + Starten Button
-        JPanel buttonPanel = configureBackAndStartButton();
-        settingsContainer.add(buttonPanel, BorderLayout.SOUTH);
-    }
-
     JPanel settingsContent()
     {
         JPanel containerForAlignment = new JPanel(new FlowLayout(FlowLayout.CENTER));
         containerForAlignment.setOpaque(false);
+
         // Haupt Container
         setUpSettingsContainer();
 
@@ -116,7 +92,7 @@ public class MatchConfigPanel extends JPanel
 
         // Spieler Container mit Scrollbar
         cpuScrollerContentPanel = new JPanel();
-        cpuScrollerContentPanel.setLayout(new BoxLayout(cpuScrollerContentPanel, BoxLayout.Y_AXIS));
+        cpuScrollerContentPanel.setLayout(new GridLayout(maxLaneSize,1));
 
         // Lane + Progress
         JPanel laneSpinnerPanel = configureLaneSettings();
@@ -161,6 +137,88 @@ public class MatchConfigPanel extends JPanel
         return containerForAlignment;
     }
 
+    void setUpSettingsContainer()
+    {
+        settingsContainer = new JPanel();
+        settingsContainer.setLayout(new BorderLayout());
+        settingsContainer.setBackground(TRANSPARENT_GREY);
+        settingsContainer.setPreferredSize(containerDimension);
+        settingsContainer.setMaximumSize(containerDimension);
+    }
+
+    void setUpNorthEastSouthWest()
+    {
+        // North: Titel
+        JPanel title = configureTitle();
+        settingsContainer.add(title, BorderLayout.NORTH);
+
+        // West, East: Spacing
+        settingsContainer.add(leftRightBorder, BorderLayout.EAST);
+        settingsContainer.add(leftRightBorder, BorderLayout.WEST);
+
+        // South: Zurück + Starten Button
+        JPanel buttonPanel = configureBackAndStartButton();
+        settingsContainer.add(buttonPanel, BorderLayout.SOUTH);
+    }
+
+    JPanel configureBackAndStartButton()
+    {
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
+
+        JButton backButton = LayoutUtils.configureButton(
+                "Zurück", _ -> windowManager.showMenu(MenuType.LOCAL),
+                180, 55, gallery.getFont(MENU_FONT));
+        JButton start = LayoutUtils.configureButton("Starten",
+                _ ->
+                {
+                    setupCPUPlayers();
+                    if (playerAmount + computerPlayerList.size() < Setup.minimumPlayerAmount)
+                    {
+                        JOptionPane.showMessageDialog(
+                                this,
+                                "Es müssen mindestens 2 Spieler (CPU oder Mensch) ausgewählt sein.",
+                                "Fehler bei der Konfiguration",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+                    }
+                    else
+                    {
+                        startGame();
+                    }
+                },
+                180, 55, gallery.getFont(MENU_FONT));
+        buttonPanel.add(backButton);
+        LayoutUtils.addEmptyCellsHorizontal(buttonPanel, 1);
+        buttonPanel.add(start);
+        buttonPanel.setOpaque(false);
+        return buttonPanel;
+    }
+
+    JPanel configureLaneSettings()
+    {
+        JSpinner laneSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardLane,
+                Setup.minimumBoardLane, maxLaneSize, 1));
+        laneSpinner.setBackground(Color.WHITE);
+        laneSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
+        {
+            lanes = (int) laneSpinner.getValue();
+            reOrganizeMaxShipCapacity();
+        }));
+        laneSpinner.setBorder(new LineBorder(Gallery.SIGNATURE_BLUE, 3));
+        return spinnerPanel(createJLabelText("Spielfeldbreite"), laneSpinner);
+    }
+
+    JPanel configureProgressSettings()
+    {
+        JSpinner progressSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardProgress,
+                Setup.minimumBoardProgress, maxProgressSize, 1));
+        progressSpinner.addChangeListener(
+                _ -> progress = (int) progressSpinner.getValue());
+        progressSpinner.setBorder(new LineBorder(Gallery.SIGNATURE_BLUE, 3));
+        return spinnerPanel(createJLabelText("Spielfeldlänge"), progressSpinner);
+    }
+
     void setUpBotSegment()
     {
         // Bot Players
@@ -182,13 +240,32 @@ public class MatchConfigPanel extends JPanel
                         "StateBot momentan = MaximizeGain.")));
     }
 
+    JPanel configureHumanPlayersSettings()
+    {
+        createPlayersSpinner(Setup.minimumPlayerAmount);
+        return spinnerPanel(createJLabelText("Anzahl Mitspieler"), playersSpinner);
+    }
+
+    void createPlayersSpinner(int val)
+    {
+        playersSpinner = new JSpinner(new SpinnerNumberModel(val,
+                0, lanes, 1));
+        playersSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
+        {
+            playerAmount = (int) playersSpinner.getValue();
+            reOrganizeMaxShipCapacity();
+        }));
+        playersSpinner.setBorder(new LineBorder(Gallery.SIGNATURE_BLUE, 3));
+        playersSpinner.setBackground(Color.WHITE);
+        makeUnmodifiable(playersSpinner);
+    }
 
     JPanel spinnerPanel(String label, JSpinner spinner)
     {
         JPanel spinnerPanel = new JPanel();
         spinnerPanel.setLayout(new GridLayout(1,2));
         spinnerPanel.setPreferredSize(
-                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
+                new Dimension(panelWidth, gallery.scaleHeight(40)));
 
         JLabel spinnerLabel = new JLabel(label);
         spinnerLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
@@ -208,40 +285,6 @@ public class MatchConfigPanel extends JPanel
         tf.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
     }
 
-    JPanel configureHumanPlayersSettings()
-    {
-        createPlayersSpinner(2);
-        return spinnerPanel(createJLabelText("Anzahl Mitspieler"), playersSpinner);
-    }
-
-    void createPlayersSpinner(int val)
-    {
-        playersSpinner = new JSpinner(new SpinnerNumberModel(val,
-                0, lanes, 1));
-        playersSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
-        {
-            playerAmount = (int) playersSpinner.getValue();
-            reOrganizeMaxShipCapacity();
-        }));
-        playersSpinner.setBorder(new LineBorder(new Color(0, 76, 108), 3));
-        playersSpinner.setBackground(Color.WHITE);
-        makeUnmodifiable(playersSpinner);
-    }
-
-    JPanel configureLaneSettings()
-    {
-        JSpinner laneSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardLane,
-                Setup.minimumBoardLane, maxLaneSize, 1));
-        laneSpinner.setBackground(Color.WHITE);
-        laneSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
-        {
-            lanes = (int) laneSpinner.getValue();
-            reOrganizeMaxShipCapacity();
-        }));
-        laneSpinner.setBorder(new LineBorder(new Color(0, 76, 108), 3));
-        return spinnerPanel(createJLabelText("Spielfeldbreite"), laneSpinner);
-    }
-
     void reOrganizeMaxShipCapacity()
     {
         updateMaxPlayers();
@@ -259,45 +302,12 @@ public class MatchConfigPanel extends JPanel
         playerAmountPanel.add(playersSpinner);
     }
 
-    JPanel configureProgressSettings()
-    {
-        JSpinner progressSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardProgress,
-                Setup.minimumBoardProgress, maxProgressSize, 1));
-        progressSpinner.addChangeListener(
-                _ -> progress = (int) progressSpinner.getValue());
-        progressSpinner.setBorder(new LineBorder(new Color(0, 76, 108), 3));
-        return spinnerPanel(createJLabelText("Spielfeldlänge"), progressSpinner);
-    }
-
-    JPanel infoPanel(String infoText)
-    {
-        JPanel infoPanel = new JPanel();
-        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
-        infoPanel.setPreferredSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(33)));
-        JLabel infoLabel = new JLabel(infoText);
-        infoLabel.setForeground(new Color(0, 76, 108));
-        infoLabel.setFont(gallery.getFont(GameFonts.INFO_FONT));
-        infoPanel.add(infoLabel);
-        return infoPanel;
-    }
-
-
-
-    JComboBox<String> comboBox(String[] labels)
-    {
-        JComboBox<String> comboBox = new JComboBox<>(labels);
-        comboBox.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
-        comboBox.setFocusable(false);
-        comboBox.setBorder(new LineBorder(new Color(0, 76, 108), 2));
-        return comboBox;
-    }
-
     JPanel configureRockSpawningComboBox()
     {
         JPanel comboBoxPanel = new JPanel();
         comboBoxPanel.setLayout(new GridLayout(1,2));
         comboBoxPanel.setPreferredSize(
-                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
+                new Dimension(panelWidth, gallery.scaleHeight(40)));
         JLabel comboBoxLabel = new JLabel(createJLabelText("Felsenspawner"));
         comboBoxLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
         comboBoxPanel.add(comboBoxLabel);
@@ -315,12 +325,21 @@ public class MatchConfigPanel extends JPanel
         return comboBoxPanel;
     }
 
+    JComboBox<String> comboBox(String[] labels)
+    {
+        JComboBox<String> comboBox = new JComboBox<>(labels);
+        comboBox.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
+        comboBox.setFocusable(false);
+        comboBox.setBorder(new LineBorder(Gallery.SIGNATURE_BLUE, 2));
+        return comboBox;
+    }
+
     JPanel configureRandomizedTurnOrderPanel()
     {
         JPanel comboBoxPanel = new JPanel();
         comboBoxPanel.setLayout(new GridLayout(1,2));
         comboBoxPanel.setPreferredSize(
-                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
+                new Dimension(panelWidth, gallery.scaleHeight(40)));
         JLabel comboBoxLabel = new JLabel(createJLabelText("Zugreihenfolge"));
         comboBoxLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
         comboBoxPanel.add(comboBoxLabel);
@@ -337,14 +356,12 @@ public class MatchConfigPanel extends JPanel
         return comboBoxPanel;
     }
 
-
-
     JPanel cpuRow(int playerIndex)
     {
         // Computerspieler Container
         JPanel panel = new JPanel();
         panel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        panel.setPreferredSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(40)));
+        panel.setPreferredSize(new Dimension(panelWidth, gallery.scaleHeight(40)));
 
         // Name
         JLabel label = new JLabel("Computergegner " + playerIndex);
@@ -356,28 +373,7 @@ public class MatchConfigPanel extends JPanel
         JComboBox<String> cpuTypeComboBox = new JComboBox<>(cpuPossibilities);
         panel.add(cpuTypeComboBox);
         selectedCPUValues.add(cpuTypeComboBox);
-
-        // ComboBox ActionListener
-        cpuTypeComboBox.addActionListener(_ ->
-        {
-            String choice = (String) cpuTypeComboBox.getSelectedItem();
-        });
         return panel;
-    }
-
-
-    public void startGame()
-    {
-        this.windowManager.gameSettings(
-                this.playerAmount,
-                this.lanes,
-                this.progress,
-                this.randomizedTurnOrder,
-                this.rockSpawner,
-                this.computerPlayerList);
-        this.windowManager.showMatch();
-        this.windowManager.closeGameSettings();
-        this.windowManager.setMatchIsRunning(true);
     }
 
     private void createBotConfig()
@@ -397,15 +393,14 @@ public class MatchConfigPanel extends JPanel
         return botNames;
     }
 
-
-
     void fillCPUScroller()
     {
-        selectedCPUValues = new ArrayList<>();
         int amount = lanes - playerAmount;
+        selectedCPUValues = new ArrayList<>();
         for (int i = 1; i <= amount; i++)
         {
             cpuScrollerContentPanel.add(cpuRow(i));
+
         }
         if (amount == 0)
         {
@@ -424,54 +419,10 @@ public class MatchConfigPanel extends JPanel
         scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane.setPreferredSize(
-                new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(300)));
-        scrollPane.setMaximumSize(new Dimension(gallery.scaleWidth(570), gallery.scaleHeight(300)));
+                new Dimension(panelWidth, gallery.scaleHeight(300)));
+        scrollPane.setMaximumSize(new Dimension(panelWidth, gallery.scaleHeight(300)));
         scrollPane.setBorder(new EmptyBorder(0, 0, 0, 0));
         return scrollPane;
-    }
-
-    JPanel configureTitle()
-    {
-        JPanel title = new JPanel();
-        title.setLayout(new FlowLayout(FlowLayout.CENTER));
-        title.setOpaque(false);
-        JLabel titleLabel = new JLabel("Match-Einstellungen");
-        titleLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
-        title.add(titleLabel);
-        return title;
-    }
-
-    JPanel configureBackAndStartButton()
-    {
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
-
-        JButton backButton = LayoutUtils.configureButton(
-                "Zurück", _ -> windowManager.showMenu(MenuType.LOCAL),
-                180, 55, gallery.getFont(MENU_FONT));
-        JButton start = LayoutUtils.configureButton("Starten", _ ->
-        {
-            setupCPUPlayers();
-            if (playerAmount + computerPlayerList.size() < 2)
-            {
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Es müssen mindestens 2 Spieler (CPU oder Mensch) ausgewählt sein.",
-                        "Fehler bei der Konfiguration",
-                        JOptionPane.ERROR_MESSAGE
-                );
-            }
-            else
-            {
-                startGame();
-            }
-        },
-                180, 55, gallery.getFont(MENU_FONT));
-        buttonPanel.add(backButton);
-        LayoutUtils.addEmptyCellsHorizontal(buttonPanel, 1);
-        buttonPanel.add(start);
-        buttonPanel.setOpaque(false);
-        return buttonPanel;
     }
 
     private void createAndShowBotInfo()
@@ -508,5 +459,40 @@ public class MatchConfigPanel extends JPanel
         return -1;
     }
 
+    JPanel infoPanel(String infoText)
+    {
+        JPanel infoPanel = new JPanel();
+        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
+        infoPanel.setPreferredSize(new Dimension(panelWidth, gallery.scaleHeight(33)));
+        JLabel infoLabel = new JLabel(infoText);
+        infoLabel.setForeground(Gallery.SIGNATURE_BLUE);
+        infoLabel.setFont(gallery.getFont(GameFonts.INFO_FONT));
+        infoPanel.add(infoLabel);
+        return infoPanel;
+    }
+
+    JPanel configureTitle()
+    {
+        JPanel title = new JPanel();
+        title.setLayout(new FlowLayout(FlowLayout.CENTER));
+        title.setOpaque(false);
+        JLabel titleLabel = new JLabel("Match-Einstellungen");
+        titleLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
+        title.add(titleLabel);
+        return title;
+    }
+
+    public void startGame()
+    {
+        this.windowManager.gameSettings(
+                this.playerAmount,
+                this.lanes,
+                this.progress,
+                this.randomizedTurnOrder,
+                this.rockSpawner,
+                this.computerPlayerList);
+        this.windowManager.showMatch();
+        this.windowManager.closeGameSettings();
+    }
 
 }

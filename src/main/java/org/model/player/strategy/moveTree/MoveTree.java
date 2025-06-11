@@ -9,6 +9,7 @@ import org.model.player.strategy.HeuristicEvaluation;
 import org.model.player.strategy.MatchSimulation;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -25,8 +26,13 @@ public class MoveTree
     private final int minimumScore = -10;
     public final int decisionThreshold = 1;
     private int maxNumberOfSequentialMoves = 7;
+    private final int maxNumberOfMoves = 12;
+    private final int maxNumberOfNodes = 30000;
 
     boolean containsWinningMove = false;
+    public int currentNumberOfNodes = 0;
+
+    //Map<Card, List<Move>> moveMap;
 
 
     public MoveTree(MatchSimulation matchSimulation, BotStrategy botStrategy)
@@ -58,11 +64,29 @@ public class MoveTree
 
     public void buildTree(MoveTreeNode node, MatchSimulation matchSimulation)
     {
+        currentNumberOfNodes++;
+        System.out.println("wieviel " + currentNumberOfNodes);
+        System.out.println("höhe " + getTreeHeight(root));
 
-        if(containsWinningMove)
+
+        if(node.hasParent())
         {
-            return;
+            System.out.println("childs " + node.getParent().getChildren().size());
+            if(containsWinningMove || node.getParent().getChildren().size() >= 6)
+            {
+                return;
+            }
         }
+
+
+        /* old:
+
+        currentNumberOfNodes++;
+        if(containsWinningMove)
+            {
+                return;
+            }
+         */
 
         if(node.getScore() >= HeuristicEvaluation.winningScore)
         {
@@ -93,15 +117,93 @@ public class MoveTree
                 nextSimulation.createSimulation(matchSimulation.getSimulation());
                 nextSimulation.executeMove(card, move);
                 int childScore = node.getScore() + strategy.evaluateMove(move,
-                    matchSimulation, nextSimulation);
+                        matchSimulation, nextSimulation);
                 child.setScore(childScore);
                 if(childScore >= minimumScore
-                    && getNumberOfParents(child) < maxNumberOfSequentialMoves)
+                        && getNumberOfParents(child) < maxNumberOfSequentialMoves)
                 {
                     buildTree(child, nextSimulation);
                 }
             }
         }
+        /*if(totalMoveAmount(moveMap) <= maxNumberOfMoves)
+        {
+            createRegularTree(node, matchSimulation);
+        }
+        else
+        {
+            createOptimizedTree(node, matchSimulation);
+        }*/
+
+
+    }
+/*
+    private void createOptimizedTree(MoveTreeNode node, MatchSimulation matchSimulation)
+    {
+        for (Card card : moveMap.keySet())
+        {
+            if(card.getClass().equals(LayMines.class))
+            {
+                moveMap.put(card,strategy.layMinesFilter(moveMap.get(card), matchSimulation));
+            }
+            for (Move move : moveMap.get(card))
+            {
+                MoveTreeNode child = new MoveTreeNode(node);
+                child.setMove(move);
+                child.setCard(card);
+                node.addChild(child);
+                MatchSimulation nextSimulation = new MatchSimulation();
+                nextSimulation.createSimulation(matchSimulation.getSimulation());
+                nextSimulation.executeMove(card, move);
+                int childScore = node.getScore() + strategy.evaluateMove(move,
+                        matchSimulation, nextSimulation);
+                child.setScore(childScore);
+                if(childScore >= minimumScore
+                        && getNumberOfParents(child) < maxNumberOfSequentialMoves)
+                {
+                    buildTree(child, nextSimulation);
+                }
+            }
+        }
+    }
+
+    private void createRegularTree(MoveTreeNode node, MatchSimulation matchSimulation)
+    {
+        for (Card card : moveMap.keySet())
+        {
+            if(card.getClass().equals(LayMines.class))
+            {
+                moveMap.put(card,strategy.layMinesFilter(moveMap.get(card), matchSimulation));
+            }
+            for (Move move : moveMap.get(card))
+            {
+                MoveTreeNode child = new MoveTreeNode(node);
+                child.setMove(move);
+                child.setCard(card);
+                node.addChild(child);
+                MatchSimulation nextSimulation = new MatchSimulation();
+                nextSimulation.createSimulation(matchSimulation.getSimulation());
+                nextSimulation.executeMove(card, move);
+                int childScore = node.getScore() + strategy.evaluateMove(move,
+                        matchSimulation, nextSimulation);
+                child.setScore(childScore);
+                if(childScore >= minimumScore
+                        && getNumberOfParents(child) < maxNumberOfSequentialMoves)
+                {
+                    buildTree(child, nextSimulation);
+                }
+            }
+        }
+    }*/
+
+    private int totalMoveAmount(Map<Card, List<Move>> moveMap)
+    {
+        int amount = 0;
+        for (Card c : moveMap.keySet())
+        {
+            amount += moveMap.get(c).size();
+        }
+        return amount;
     }
 
     private int getNumberOfParents(MoveTreeNode node)

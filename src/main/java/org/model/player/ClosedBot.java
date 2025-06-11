@@ -58,7 +58,8 @@ public class ClosedBot implements ComputerPlayer
     }
 
     @Override
-    public void setID(int id) {
+    public void setID(int id)
+    {
         this.playerID = id;
     }
 }

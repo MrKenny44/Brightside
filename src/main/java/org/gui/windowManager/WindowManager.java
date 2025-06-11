@@ -27,8 +27,6 @@ public class WindowManager
 	private MatchFrame matchFrame = null;
 	private final SlotSave slotSave;
 
-	private boolean matchIsRunning = false;
-
 	final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
 	final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
 
@@ -50,8 +48,6 @@ public class WindowManager
 		menuFrame.setSize(1200,650);
 		menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		this.menuFrame = menuFrame;
-		//menuFrame.setupMenu(menu);
-		//showMenu(menu);
 	}
 
 	public void createGame()
@@ -221,18 +217,10 @@ public class WindowManager
 		return matchFrame != null;
 	}
 
-/*
-	public void lockMenu()
-	{
-		menuFrame.setRunningGame();
-	}
-*/
-
 	public void gameSettings(
 			Integer playerAmount,
 			Integer maxLane,
 			Integer maxProgress,
-			//RockSpawnerSetting rockSpawnerEnum
 			boolean randomizedTurnOrder,
 			RockSpawner rockSpawner,
 			List<ComputerPlayer> computerPlayerList)
@@ -290,12 +278,10 @@ public class WindowManager
 			Integer playerAmount,
 			Integer maxLane,
 			Integer maxProgress,
-			//RockSpawnerSetting rockSpawnerSetting
 			boolean randomizedTurnOrder,
 			RockSpawner rockSpawner,
 			List<ComputerPlayer> computerPlayerList)
 	{
-		//RockSpawner rockSpawner = rockSpawner(rockSpawnerSetting);
 		Setup setup = new Setup();
 		this.controller = setup.withBoard(maxLane, maxProgress)
 				.withHumanPlayers(playerAmount)
@@ -305,13 +291,4 @@ public class WindowManager
 				.build();
 	}
 
-	public void setMatchIsRunning(boolean matchIsRunning)
-	{
-		this.matchIsRunning = matchIsRunning;
-	}
-
-	public boolean matchIsRunning()
-	{
-		return matchIsRunning;
-	}
 }

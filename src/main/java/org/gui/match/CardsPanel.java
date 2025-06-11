@@ -91,11 +91,12 @@ public class CardsPanel extends JPanel
 		{
 			case CARD, IDLE -> msg = "Spiele eine Karte!";
 			case COORD -> msg = "Wähle Koordinate(n) auf dem Spielfeld aus!";
-			case COMPUTING -> msg = "Gegner denkt nach!";
+			case COMPUTING -> msg = "Gegner denkt nach ...";
 			case DELAY -> msg = "Gegner macht seinen Zug!";
 		}
 		informationMessage.setText(msg);
 	}
+
 
 	public void setTranscriptMessage(String msg)
 	{
