@@ -26,11 +26,37 @@ public class VicinitySensitive implements StateDecider
     @Override
     public BotState decideOnState(Match match)
     {
-        if(playersInRadius(match, radius))
+        if(playersInRadius(match))
         {
             return states.get(1);
         }
         return states.getFirst();
+    }
+
+    private boolean playersInRadius(Match match)
+    {
+        int playerAmount = match.activePlayers().size();
+        int actualAmount = 0;
+        int minimumAmount = Math.min(2, playerAmount/2);
+        Coordinate currentPlayer = match.currentPlayerPosition();
+        for(Map.Entry<Coordinate, Entity> entry : match.board().boardLayout().entrySet())
+        {
+            if(entry.getKey() != currentPlayer && entry.getValue() instanceof Ship)
+            {
+                int laneDelta = Math.abs(currentPlayer.lane() - entry.getKey().lane());
+                int progressDelta = Math.abs(currentPlayer.progress() - entry.getKey().progress());
+                if (laneDelta <= radius && progressDelta <= radius)
+                {
+                    if(++actualAmount > minimumAmount)
+                    {
+                        return true;
+                    }
+
+                }
+            }
+
+        }
+        return false;
     }
 
 

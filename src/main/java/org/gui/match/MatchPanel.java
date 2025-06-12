@@ -208,7 +208,6 @@ public class MatchPanel extends JPanel implements MatchObserver
 		{
 			delayProcess();
 		}
-
 	}
 
 	void toggleGUIElements(boolean grandAccess)
