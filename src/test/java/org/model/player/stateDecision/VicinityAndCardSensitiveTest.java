@@ -45,6 +45,7 @@ public class VicinityAndCardSensitiveTest
     void if_minimum_amount_of_players_are_in_radius_and_minimum_amount_of_interaction_cards_are_in_hand_state_is_PainState()
     {
         Match match = new SimulationSzenario(2, new ForwardOne(), new ForwardOne(), new Maneuver(), new Ram())
+                .draw(5)
                 .forwardCurrentPlayer(vicinityAndCardSensitive.radius()+1)
                 .withShipCloseBy(0,1)
                 .withShipCloseBy(-1,1)
