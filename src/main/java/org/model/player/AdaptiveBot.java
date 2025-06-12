@@ -86,4 +86,14 @@ public class AdaptiveBot implements ComputerPlayer
     {
         this.loadout = loadout;
     }
+
+    public StateDecider stateDecider()
+    {
+        return stateDeciderStrategy;
+    }
+
+    public List<BotState> states()
+    {
+        return stateDecider().states();
+    }
 }

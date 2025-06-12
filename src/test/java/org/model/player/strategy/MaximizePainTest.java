@@ -457,18 +457,39 @@ public class MaximizePainTest
     @Test
     void maneuver_that_increases_distance_to_most_progressed_player_is_evaluated_as_negative()
     {
-        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(), new ForwardOne())
+        MatchSimulation previousSim = new SimulationSzenario(2, new Maneuver(),
+                new ForwardOne())
                 .forwardCurrentPlayer(2)
                 .withShipCloseBy(3,5)
                 .withShipCloseBy(0,-1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
-        Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()-2);
+        Coordinate target = new Coordinate(currentPlayerPos.lane(),
+                currentPlayerPos.progress()-2);
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
         int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
         assertTrue(score < cardPlayedFactor);
+    }
+
+    @Test
+    void if_progress_of_currently_winning_player_is_reduced_evaluation_rewards_extra()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Hook(),
+                new ForwardOne())
+                .forwardCurrentPlayer(2)
+                .withShipCloseBy(-1,3)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(currentPlayerPos.lane()-1,
+                currentPlayerPos.progress()+3);
+        Move hookMove = new HookMove(target);
+        matchSimulation.executeMove(new Hook(), hookMove);
+        int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation);
+        System.out.println(score);
+        assertTrue(score > 2 * maximizePain.distanceFactor);
     }
 
     private LayMinesMove createLayMinesMove()

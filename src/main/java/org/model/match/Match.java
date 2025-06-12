@@ -7,6 +7,9 @@ import org.memento.MementoOriginator;
 import org.model.board.*;
 import org.model.moves.Move;
 import org.model.cards.*;
+import org.model.player.AdaptiveBot;
+import org.model.player.ClosedBot;
+import org.model.player.ComputerPlayer;
 import org.saveload.AutoSaving;
 import org.saveload.SlotSave;
 import org.model.player.Player;
@@ -94,6 +97,27 @@ public class Match implements MementoOriginator
 			if(activePlayers.size() <= 1)
 			{
 				setRunning(false);
+				System.out.println("Winners List:");
+				System.out.println(board.winners());
+				for (int player : board.winners())
+				{
+					Player p = findPlayerInActives(player);
+					if(p instanceof ComputerPlayer)
+					{
+						if (p instanceof ClosedBot)
+						{
+							System.out.println("Player " + player + " " + ((ClosedBot) p).strategy().getClass().getSimpleName());
+						}
+						if(p instanceof AdaptiveBot)
+						{
+							System.out.println("Player " + player + " " + ((AdaptiveBot) p).stateDecider().getClass().getSimpleName() + "\t " + ((AdaptiveBot) p).states());
+						}
+					}
+					else
+					{
+						System.out.println("Player" + p + " Human");
+					}
+				}
 			}
 			else
 			{

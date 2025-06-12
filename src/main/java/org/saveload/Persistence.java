@@ -46,12 +46,13 @@ public interface Persistence
 				.registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
 				.registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
 				.registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
-				.registerTypeAdapter(MoveResolver.class
-						, new PolymorphicDeSerializer<MoveResolver>())
+				.registerTypeAdapter(MoveResolver.class,
+						new PolymorphicDeSerializer<MoveResolver>())
 				.registerTypeAdapter(Player.class, new PolymorphicDeSerializer<Player>())
 				.registerTypeAdapter(BotStrategy.class, new PolymorphicDeSerializer<BotStrategy>())
 				.registerTypeAdapter(BotState.class, new PolymorphicDeSerializer<BotState>())
-				.registerTypeAdapter(StateDecider.class, new PolymorphicDeSerializer<StateDecider>())
+				.registerTypeAdapter(StateDecider.class,
+						new PolymorphicDeSerializer<StateDecider>())
 				.create();
 	}
 }

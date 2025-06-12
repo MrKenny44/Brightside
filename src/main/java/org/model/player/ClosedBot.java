@@ -54,7 +54,6 @@ public class ClosedBot implements ComputerPlayer
     @Override
     public List<CardMoveRelation> getOptimalMoves(Match match)
     {
-        System.out.println(strategy);
         return strategy.findOptimalMoveSequence(match);
     }
 
@@ -62,5 +61,10 @@ public class ClosedBot implements ComputerPlayer
     public void setID(int id)
     {
         this.playerID = id;
+    }
+
+    public BotStrategy strategy()
+    {
+        return strategy;
     }
 }

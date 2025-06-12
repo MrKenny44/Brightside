@@ -133,64 +133,6 @@ public class MoveTree
 
 
     }
-/*
-    private void createOptimizedTree(MoveTreeNode node, MatchSimulation matchSimulation)
-    {
-        for (Card card : moveMap.keySet())
-        {
-            if(card.getClass().equals(LayMines.class))
-            {
-                moveMap.put(card,strategy.layMinesFilter(moveMap.get(card), matchSimulation));
-            }
-            for (Move move : moveMap.get(card))
-            {
-                MoveTreeNode child = new MoveTreeNode(node);
-                child.setMove(move);
-                child.setCard(card);
-                node.addChild(child);
-                MatchSimulation nextSimulation = new MatchSimulation();
-                nextSimulation.createSimulation(matchSimulation.getSimulation());
-                nextSimulation.executeMove(card, move);
-                int childScore = node.getScore() + strategy.evaluateMove(move,
-                        matchSimulation, nextSimulation);
-                child.setScore(childScore);
-                if(childScore >= minimumScore
-                        && getNumberOfParents(child) < maxNumberOfSequentialMoves)
-                {
-                    buildTree(child, nextSimulation);
-                }
-            }
-        }
-    }
-
-    private void createRegularTree(MoveTreeNode node, MatchSimulation matchSimulation)
-    {
-        for (Card card : moveMap.keySet())
-        {
-            if(card.getClass().equals(LayMines.class))
-            {
-                moveMap.put(card,strategy.layMinesFilter(moveMap.get(card), matchSimulation));
-            }
-            for (Move move : moveMap.get(card))
-            {
-                MoveTreeNode child = new MoveTreeNode(node);
-                child.setMove(move);
-                child.setCard(card);
-                node.addChild(child);
-                MatchSimulation nextSimulation = new MatchSimulation();
-                nextSimulation.createSimulation(matchSimulation.getSimulation());
-                nextSimulation.executeMove(card, move);
-                int childScore = node.getScore() + strategy.evaluateMove(move,
-                        matchSimulation, nextSimulation);
-                child.setScore(childScore);
-                if(childScore >= minimumScore
-                        && getNumberOfParents(child) < maxNumberOfSequentialMoves)
-                {
-                    buildTree(child, nextSimulation);
-                }
-            }
-        }
-    }*/
 
     private int totalMoveAmount(Map<Card, List<Move>> moveMap)
     {

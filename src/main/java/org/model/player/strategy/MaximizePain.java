@@ -15,8 +15,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
 {
 
     // negative influences on score
-    //private final int createdObstacleFactor = 5;
-    private final int distanceFactor = 3;
+    final int distanceFactor = 3;
 
     // influences score based on dealt damage
     public final int damageFactor = 5;
@@ -69,6 +68,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
             case RamMove _ -> score = evaluateRamMove(move, previous, current);
             default -> throw new IllegalStateException("Unexpected move: " + move);
         }
+        score += progressChangeOfCurrentlyWinningPlayer(previous, current);
         return score;
     }
 
@@ -246,6 +246,26 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
         else
         {
             return distanceFactor * movementDifference - cardPlayedFactor;
+        }
+    }
+
+    int progressChangeOfCurrentlyWinningPlayer(MatchSimulation previous, MatchSimulation current)
+    {
+        Coordinate previousPlayerPosition = previous.getCurrentPlayerPosition();
+        Coordinate winnerPositionBefore =
+                findMostProgressedPlayer(previousPlayerPosition, previous.getBoard());
+        Coordinate currentPlayerPosition = current.getCurrentPlayerPosition();
+        Coordinate winnerPositionAfter =
+                findMostProgressedPlayer(currentPlayerPosition, current.getBoard());
+
+        int progressDelta = winnerPositionBefore.progress() - winnerPositionAfter.progress();
+        if(progressDelta != 0)
+        {
+            return progressDelta * distanceFactor;
+        }
+        else
+        {
+            return 0;
         }
     }
 
