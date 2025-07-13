@@ -14,9 +14,9 @@ public class CardPanel extends JPanel implements MouseListener
 	public static final int CARD_HEIGHT =(int) (TileSheet.CARD_HEIGHT * 0.55);
 	private static final int LOAD_DELAY = 500;
 
-	private final Card card;
+	private final transient Card card;
+	private final transient Gallery gallery = Gallery.galleryInstance();
 	private final MatchPanel matchPanel;
-	private final Gallery gallery = Gallery.galleryInstance();
 	private Timer hoverTimer;
 	private boolean hovered = false;
 
@@ -62,9 +62,12 @@ public class CardPanel extends JPanel implements MouseListener
 		);
 	}
 
+
 	@Override
 	public void mouseClicked(MouseEvent e)
-	{}
+	{
+		//Methode wird nicht benötigt
+	}
 
 	@Override
 	public void mousePressed(MouseEvent e)
@@ -74,7 +77,9 @@ public class CardPanel extends JPanel implements MouseListener
 
 	@Override
 	public void mouseReleased(MouseEvent e)
-	{}
+	{
+		//Methode wird nicht benötigt
+	}
 
 	@Override
 	public void mouseEntered(MouseEvent e)

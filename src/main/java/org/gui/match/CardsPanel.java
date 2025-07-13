@@ -13,9 +13,7 @@ import java.util.List;
 public class CardsPanel extends JPanel
 {
 
-	Gallery gallery = Gallery.galleryInstance();
-
-	private static final int SCROLL_INCREMENT = 30;
+    private static final int SCROLL_INCREMENT = 30;
 
 	private final MatchPanel matchPanel;
 	private JPanel innerPanel;
@@ -29,9 +27,10 @@ public class CardsPanel extends JPanel
 	{
 		this.matchPanel = matchPanel;
 		this.setLayout(new BorderLayout());
-		this.setMinimumSize(new Dimension(0,gallery.scaleHeight(CardPanel.CARD_HEIGHT+20)));
-		this.setPreferredSize(new Dimension(0,gallery.scaleHeight(CardPanel.CARD_HEIGHT+20)));
-		this.setMaximumSize(new Dimension(0,gallery.scaleHeight(CardPanel.CARD_HEIGHT)));
+        Gallery gallery = Gallery.galleryInstance();
+        this.setMinimumSize(new Dimension(0, gallery.scaleHeight(CardPanel.CARD_HEIGHT+20)));
+		this.setPreferredSize(new Dimension(0, gallery.scaleHeight(CardPanel.CARD_HEIGHT+20)));
+		this.setMaximumSize(new Dimension(0, gallery.scaleHeight(CardPanel.CARD_HEIGHT)));
 
 
 		informationMessage = LayoutUtils.configureInvisibleButton("",

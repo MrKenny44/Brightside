@@ -14,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.logging.Logger;
 
 public class Manual extends JDialog
 {
@@ -95,7 +96,7 @@ public class Manual extends JDialog
 				= new JsonReader(
 						new InputStreamReader(
 								Objects.requireNonNull(inputStream),
-								StandardCharsets.UTF_8));
+								StandardCharsets.UTF_8))
 		)
 		{
 			JsonElement jsonElement = JsonParser.parseReader(reader);
@@ -108,7 +109,8 @@ public class Manual extends JDialog
 		}
 		catch (IOException ioException)
 		{
-			System.err.println(ioException.getMessage());
+			Logger logger = Logger.getLogger(getClass().getName());
+			logger.warning(ioException.getMessage());
 		}
 		return manualElements;
 	}

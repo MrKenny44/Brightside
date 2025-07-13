@@ -10,10 +10,11 @@ public class BoardPanel extends JPanel
 	int currentRockTile;
 
 	private int currentLoop = 0;
-	private final int boardWidth, boardHeight;
+	private final int boardWidth;
+	private final int boardHeight;
 	private final MatchPanel matchPanel;
-	private final Gallery gallery = Gallery.galleryInstance();
-	final int TILE_SIZE = gallery.scaleWidth(64);
+	private final transient Gallery gallery = Gallery.galleryInstance();
+	final int tileSize = gallery.scaleWidth(64);
 
 	public BoardPanel(MatchPanel matchPanel, int boardWidth, int boardHeight)
 	{
@@ -23,8 +24,8 @@ public class BoardPanel extends JPanel
 
 		this.setLayout(new GridLayout(boardHeight, boardWidth));
 		this.setOpaque(false);
-		this.setPreferredSize(new Dimension(boardWidth*TILE_SIZE, boardHeight*TILE_SIZE));
-		this.setBounds(0, 0, boardWidth*TILE_SIZE, boardHeight*TILE_SIZE);
+		this.setPreferredSize(new Dimension(boardWidth* tileSize, boardHeight* tileSize));
+		this.setBounds(0, 0, boardWidth* tileSize, boardHeight* tileSize);
 
 
 		initFields();

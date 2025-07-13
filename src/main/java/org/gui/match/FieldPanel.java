@@ -16,15 +16,15 @@ import java.util.List;
 public class FieldPanel extends JPanel
 {
 
-	private BufferedImage imgEntity = null;
-	private Entity entity = null;
+	private transient BufferedImage imgEntity = null;
+	private transient Entity entity = null;
 
 	private final BoardPanel boardPanel;
 
 	private final int lane;
 	private final int progress;
 
-	private BufferedImage markerImage;
+	private transient BufferedImage markerImage;
 	private boolean showsShipOfCurrentPlayer = false;
 	private final MatchPanel matchPanel;
 
@@ -39,9 +39,9 @@ public class FieldPanel extends JPanel
 		this.markerImage = matchPanel.gallery.markerAtlas.getFirst();
 
 		updateField();
-		this.setPreferredSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
-		this.setMinimumSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
-		this.setMaximumSize(new Dimension(board.TILE_SIZE, board.TILE_SIZE));
+		this.setPreferredSize(new Dimension(board.tileSize, board.tileSize));
+		this.setMinimumSize(new Dimension(board.tileSize, board.tileSize));
+		this.setMaximumSize(new Dimension(board.tileSize, board.tileSize));
 		this.setOpaque(false);
 		this.addMouseListener(new MouseAdapter()
 		{
@@ -120,14 +120,15 @@ public class FieldPanel extends JPanel
 		}
 	}
 
+	@Override
 	public void paintComponent(Graphics g)
 	{
 		super.paintComponent(g);
 
 		g.drawImage(matchPanel.gallery.waveAtlas.get(boardPanel.currentWaveTile),
-				0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+				0,0,boardPanel.tileSize, boardPanel.tileSize, null);
 
-		g.drawImage(markerImage,0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+		g.drawImage(markerImage,0,0,boardPanel.tileSize, boardPanel.tileSize, null);
 
 		if (this.entity instanceof Ship)
 		{
@@ -136,8 +137,8 @@ public class FieldPanel extends JPanel
 				g.drawImage(
 						matchPanel.gallery.shipHighlight,
 						0,0,
-						boardPanel.TILE_SIZE,
-						boardPanel.TILE_SIZE,
+						boardPanel.tileSize,
+						boardPanel.tileSize,
 						null);
 			}
 		}
@@ -146,6 +147,6 @@ public class FieldPanel extends JPanel
 			this.imgEntity = matchPanel.gallery.rockAtlas.get(boardPanel.currentRockTile);
 		}
 
-		g.drawImage(this.imgEntity, 0,0,boardPanel.TILE_SIZE, boardPanel.TILE_SIZE, null);
+		g.drawImage(this.imgEntity, 0,0,boardPanel.tileSize, boardPanel.tileSize, null);
 	}
 }
