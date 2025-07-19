@@ -8,7 +8,7 @@ import org.model.board.Direction;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Maneuver implements Card
+public non-sealed class Maneuver implements Card
 {
 
 	@Override

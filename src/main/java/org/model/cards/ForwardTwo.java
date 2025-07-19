@@ -8,7 +8,7 @@ import static org.model.board.Direction.FORWARD;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ForwardTwo  implements Card
+public non-sealed class ForwardTwo  implements Card
 {
 
 	@Override

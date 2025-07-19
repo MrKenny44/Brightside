@@ -8,7 +8,7 @@ import static org.model.board.Direction.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Hook implements Card
+public non-sealed class Hook implements Card
 {
 
 	@Override

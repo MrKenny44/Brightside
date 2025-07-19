@@ -8,7 +8,7 @@ import org.model.moves.BroadsideMove;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BroadsideLeft implements Card
+public non-sealed class BroadsideLeft implements Card
 {
 
 	@Override

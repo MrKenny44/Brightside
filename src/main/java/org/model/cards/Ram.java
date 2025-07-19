@@ -8,7 +8,7 @@ import org.model.moves.RamMove;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Ram  implements Card
+public non-sealed class Ram  implements Card
 {
 
 	@Override

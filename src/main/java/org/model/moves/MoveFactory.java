@@ -50,8 +50,6 @@ public class MoveFactory
 			case BroadsideLeft _ -> new BroadsideMove(Direction.LEFT);
 
 			case LayMines _ -> new LayMinesMove(targets);
-
-			default -> throw new RuntimeException("Unknown Card.");
 		};
 	}
 

@@ -8,7 +8,7 @@ import org.model.moves.ForwardMove;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ForwardOne implements Card
+public non-sealed class ForwardOne implements Card
 {
 
 	@Override

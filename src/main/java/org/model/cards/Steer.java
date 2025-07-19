@@ -8,7 +8,7 @@ import org.model.moves.SteerMove;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Steer implements Card
+public non-sealed class Steer implements Card
 {
 
 	@Override
