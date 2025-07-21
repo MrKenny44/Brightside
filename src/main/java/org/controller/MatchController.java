@@ -266,33 +266,10 @@ public class MatchController implements ObserverSubject
 		{
 			endTurn();
 		}
-		else
+		/*else
 		{
-			System.out.println("Winners List:");
-			System.out.println(match.board().winners());
-			for (int player : match.board().winners())
-			{
-				Player p = match.findPlayerInActives(player);
-				if(p instanceof ComputerPlayer)
-				{
-					if (p instanceof ClosedBot)
-					{
-						System.out.println("Player " + player + " "
-								+ ((ClosedBot) p).strategy().getClass().getSimpleName());
-					}
-					if(p instanceof AdaptiveBot)
-					{
-						System.out.println("Player " + player + " "
-								+ ((AdaptiveBot) p).stateDecider().getClass().getSimpleName()
-								+ "\t " + ((AdaptiveBot) p).states());
-					}
-				}
-				else
-				{
-					System.out.println("Player" + p + " Human");
-				}
-			}
-		}
+			printWinnersList();
+		}*/
 		//System.err.println("thread ended " + random + "\n");
 	}
 
@@ -420,5 +397,34 @@ public class MatchController implements ObserverSubject
 	{
 		return computerPlayerProcessing;
 	}
+	
+/*
+	private void printWinnersList()
+	{
+		System.out.println("Winners List:");
+		System.out.println(match.board().winners());
+		for (int player : match.board().winners())
+		{
+			Player p = match.findPlayerInActives(player);
+			if(p instanceof ComputerPlayer)
+			{
+				if (p instanceof ClosedBot)
+				{
+					System.out.println("Player " + player + " "
+							+ ((ClosedBot) p).strategy().getClass().getSimpleName());
+				}
+				if(p instanceof AdaptiveBot)
+				{
+					System.out.println("Player " + player + " "
+							+ ((AdaptiveBot) p).stateDecider().getClass().getSimpleName()
+							+ "\t " + ((AdaptiveBot) p).states());
+				}
+			}
+			else
+			{
+				System.out.println("Player" + p + " Human");
+			}
+		}
+	}*/
 
 }

@@ -167,6 +167,20 @@ public class MoveTreeTest
                         && optimalSequence.get(2).getClass().equals(calculatedSequence.get(2).move().getClass()));
     }
 
+    @Test
+    void if_tree_contains_winning_move_highest_score_node_is_greater_than_winning_score()
+    {
+        Match match = new SimulationSzenario(2, new ForwardOne(), new Steer(), new Steer())
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .build()
+                .getSimulation();
+        matchSim.createSimulation(match);
+        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
+        moveTree.findSmartestMoves();
+        int score = moveTree.highestScoreNode.getScore();
+        assertTrue(score >= HeuristicEvaluation.winningScore);
+    }
+
     private Match createMatch(Card... cards)
     {
         return new Setup()

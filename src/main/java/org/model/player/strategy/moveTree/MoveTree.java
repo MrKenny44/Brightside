@@ -9,7 +9,6 @@ import org.model.player.strategy.HeuristicEvaluation;
 import org.model.player.strategy.MatchSimulation;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,13 +25,10 @@ public class MoveTree
     private final int minimumScore = -10;
     public final int decisionThreshold = 1;
     private int maxNumberOfSequentialMoves = 7;
-    private final int maxNumberOfMoves = 12;
-    private final int maxNumberOfNodes = 30000;
 
     boolean containsWinningMove = false;
     public int currentNumberOfNodes = 0;
 
-    //Map<Card, List<Move>> moveMap;
 
 
     public MoveTree(MatchSimulation matchSimulation, BotStrategy botStrategy)
@@ -65,20 +61,10 @@ public class MoveTree
     public void buildTree(MoveTreeNode node, MatchSimulation matchSimulation)
     {
         //currentNumberOfNodes++;
-        //System.out.println("wieviel " + currentNumberOfNodes);
+        //System.out.println("wie viel " + currentNumberOfNodes);
         //System.out.println("höhe " + getTreeHeight(root));
 
 
-        /* new
-        if(node.hasParent())
-        {
-            System.out.println("childs " + node.getParent().getChildren().size());
-            if(containsWinningMove || node.getParent().getChildren().size() >= 6)
-            {
-                return;
-            }
-        }
-        */
         currentNumberOfNodes++;
         if(containsWinningMove)
         {
@@ -122,27 +108,8 @@ public class MoveTree
                 }
             }
         }
-        /*if(totalMoveAmount(moveMap) <= maxNumberOfMoves)
-        {
-            createRegularTree(node, matchSimulation);
-        }
-        else
-        {
-            createOptimizedTree(node, matchSimulation);
-        }*/
-
-
     }
 
-    private int totalMoveAmount(Map<Card, List<Move>> moveMap)
-    {
-        int amount = 0;
-        for (Card c : moveMap.keySet())
-        {
-            amount += moveMap.get(c).size();
-        }
-        return amount;
-    }
 
     private int getNumberOfParents(MoveTreeNode node)
     {

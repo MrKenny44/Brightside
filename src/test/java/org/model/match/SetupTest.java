@@ -175,4 +175,5 @@ public class SetupTest
 		Match match = setup.withBoard(Setup.minimumBoardLane, Setup.minimumBoardProgress).withHumanPlayers(20).build().getMatch();
 		assertEquals(match.players().size(), match.board().maxLane());
 	}
+
 }

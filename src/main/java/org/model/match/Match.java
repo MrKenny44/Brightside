@@ -132,6 +132,7 @@ public class Match implements MementoOriginator
 		{
 			if(activePlayers.contains(player))
 			{
+				System.out.println("COOOOOOL");
 				activePlayers.remove(Integer.valueOf(player));
 			}
 		}
