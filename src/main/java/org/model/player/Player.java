@@ -11,4 +11,8 @@ public interface Player
 
     void setLoadout(Loadout loadout);
 
+    String name();
+
+    void setName(String name);
+
 }

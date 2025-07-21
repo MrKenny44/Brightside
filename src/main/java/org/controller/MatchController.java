@@ -90,9 +90,7 @@ public class MatchController implements ObserverSubject
         Move produced = moveFactory.produceMove(locked, t);
 		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
 		int numberPlayersBefore = match.activePlayers().size();
-        int currentPlayerIDBefore = match.currentPlayer();
 		boolean winning = match.executeMove(produced);
-        int currentPlayerIDAfter = match.currentPlayer();
 		notifyObservers(UIState.IDLE);
 		if(somePlayerWon(numberPlayersBefore))
 		{
@@ -107,11 +105,6 @@ public class MatchController implements ObserverSubject
 			botExecutor.shutdown();
 		}
 	}
-
-    private boolean playerMadeWinningMove(int IDBefore, int IDAfter)
-    {
-        return IDBefore != IDAfter;
-    }
 
 	private boolean somePlayerWon(int numberPlayersBefore)
 	{

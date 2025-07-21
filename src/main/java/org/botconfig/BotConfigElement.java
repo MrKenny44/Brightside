@@ -42,6 +42,7 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
                 throw new IllegalArgumentException("Unknown bot type: " + botType);
             }
 
+            ((ComputerPlayer) botInstance).setName(this.displayName());
             return (ComputerPlayer) botInstance;
 
         }

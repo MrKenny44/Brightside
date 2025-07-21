@@ -86,12 +86,18 @@ public class CardsPanel extends JPanel
 	public void setInfoMsg(UIState uiState)
 	{
 		String msg = "";
+		String playerName = matchPanel.controller().currentPlayer().name();
+		int playerID = matchPanel.controller().currentPlayer().getPlayerID();
+
 		switch(uiState)
 		{
-			case CARD, IDLE -> msg = "Spiele eine Karte!";
-			case COORD -> msg = "Wähle Koordinate(n) auf dem Spielfeld aus!";
-			case COMPUTING -> msg = "Gegner denkt nach ...";
-			case DELAY -> msg = "Gegner macht seinen Zug!";
+			case CARD, IDLE -> msg = "Spiele eine Karte, "
+					+ playerName + "!";
+			case COORD -> msg = "Wähle Koordinate(n) auf dem Spielfeld aus"
+					+ playerName + "!";
+
+			case COMPUTING -> msg =  playerName + " (ID " + playerID + ") denkt nach ...";
+			case DELAY -> msg = playerName + " (ID " + playerID + ") macht seinen Zug!";
 		}
 		informationMessage.setText(msg);
 	}
