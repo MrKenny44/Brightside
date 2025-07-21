@@ -4,9 +4,7 @@ import org.memento.Caretaker;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.match.Match;
-import org.model.player.ComputerPlayer;
-import org.model.player.HumanPlayer;
-import org.model.player.Player;
+import org.model.player.*;
 import org.model.moves.Move;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
@@ -93,13 +91,13 @@ public class MatchController implements ObserverSubject
 		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
 		int numberPlayersBefore = match.activePlayers().size();
         int currentPlayerIDBefore = match.currentPlayer();
-		match.executeMove(produced);
+		boolean winning = match.executeMove(produced);
         int currentPlayerIDAfter = match.currentPlayer();
 		notifyObservers(UIState.IDLE);
-		if(wasWinningMove(numberPlayersBefore))
+		if(somePlayerWon(numberPlayersBefore))
 		{
 			matchCaretaker.saveState(match);
-			if(playerMadeWinningMove(currentPlayerIDBefore, currentPlayerIDAfter))
+			if(winning)
 			{
 				checkAndHandleNextPlayer();
 			}
@@ -115,7 +113,7 @@ public class MatchController implements ObserverSubject
         return IDBefore != IDAfter;
     }
 
-	private boolean wasWinningMove(int numberPlayersBefore)
+	private boolean somePlayerWon(int numberPlayersBefore)
 	{
 		return match.activePlayers().size() != numberPlayersBefore;
 	}
@@ -252,17 +250,22 @@ public class MatchController implements ObserverSubject
 
 	private void handleComputerPlayer()
 	{
+		//double random = Math.random();
+		//System.err.println("thread started " + random);
 		List<CardMoveRelation> selectedComputerMoves
 				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
 			currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
-			int numberPlayersBefore = match.activePlayers().size();
-			match.executeMove(relation.move());
+			boolean winning = match.executeMove(relation.move());
 			notifyObservers(UIState.DELAY);
-			if(wasWinningMove(numberPlayersBefore))
+			if(winning && match.isRunning())
 			{
 				matchCaretaker.saveState(match);
+				computerPlayerProcessing = false;
+				//System.err.println("thread ended " + random + "\n");
+				checkAndHandleNextPlayer();
+				return;
 			}
 		}
 		computerPlayerProcessing = false;
@@ -270,6 +273,31 @@ public class MatchController implements ObserverSubject
 		{
 			endTurn();
 		}
+		else
+		{
+			System.out.println("Winners List:");
+			System.out.println(match.board().winners());
+			for (int player : match.board().winners())
+			{
+				Player p = match.findPlayerInActives(player);
+				if(p instanceof ComputerPlayer)
+				{
+					if (p instanceof ClosedBot)
+					{
+						System.out.println("Player " + player + " " + ((ClosedBot) p).strategy().getClass().getSimpleName());
+					}
+					if(p instanceof AdaptiveBot)
+					{
+						System.out.println("Player " + player + " " + ((AdaptiveBot) p).stateDecider().getClass().getSimpleName() + "\t " + ((AdaptiveBot) p).states());
+					}
+				}
+				else
+				{
+					System.out.println("Player" + p + " Human");
+				}
+			}
+		}
+		//System.err.println("thread ended " + random + "\n");
 	}
 
 	private Card findEquivalentCard(Card played)

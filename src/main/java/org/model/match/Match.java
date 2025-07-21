@@ -61,18 +61,20 @@ public class Match implements MementoOriginator
 		AutoSaving.autoSave(this);
 	}
 
-	public void executeMove(Move move)
+	public boolean executeMove(Move move)
 	{
+		boolean winning = false;
 		if(isRunning())
 		{
 			board = board.makeMove(move, currentPlayer);
 			if(board.winners().contains(currentPlayer))
 			{
+				winning = true;
 				endTurn();
 			}
 			removeWinners();
 		}
-
+		return winning;
 	}
 
 	public void endTurn()
@@ -97,27 +99,6 @@ public class Match implements MementoOriginator
 			if(activePlayers.size() <= 1)
 			{
 				setRunning(false);
-				System.out.println("Winners List:");
-				System.out.println(board.winners());
-				for (int player : board.winners())
-				{
-					Player p = findPlayerInActives(player);
-					if(p instanceof ComputerPlayer)
-					{
-						if (p instanceof ClosedBot)
-						{
-							System.out.println("Player " + player + " " + ((ClosedBot) p).strategy().getClass().getSimpleName());
-						}
-						if(p instanceof AdaptiveBot)
-						{
-							System.out.println("Player " + player + " " + ((AdaptiveBot) p).stateDecider().getClass().getSimpleName() + "\t " + ((AdaptiveBot) p).states());
-						}
-					}
-					else
-					{
-						System.out.println("Player" + p + " Human");
-					}
-				}
 			}
 			else
 			{
