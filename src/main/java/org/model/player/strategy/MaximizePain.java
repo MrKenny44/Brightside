@@ -252,11 +252,11 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
     int progressChangeOfCurrentlyWinningPlayer(MatchSimulation previous, MatchSimulation current)
     {
         Coordinate previousPlayerPosition = previous.getCurrentPlayerPosition();
-        Coordinate winnerPositionBefore =
-                findMostProgressedPlayer(previousPlayerPosition, previous.getBoard());
+        Coordinate winnerPositionBefore
+                = findMostProgressedPlayer(previousPlayerPosition, previous.getBoard());
         Coordinate currentPlayerPosition = current.getCurrentPlayerPosition();
-        Coordinate winnerPositionAfter =
-                findMostProgressedPlayer(currentPlayerPosition, current.getBoard());
+        Coordinate winnerPositionAfter
+                = findMostProgressedPlayer(currentPlayerPosition, current.getBoard());
 
         int progressDelta = winnerPositionBefore.progress() - winnerPositionAfter.progress();
         if(progressDelta != 0)

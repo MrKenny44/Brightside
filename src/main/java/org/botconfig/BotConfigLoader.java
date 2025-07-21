@@ -45,7 +45,8 @@ public class BotConfigLoader
 
             elements.addAll(readClosedBots(closedBots));
             elements.addAll(readAdaptiveBots(adaptiveBots));
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             throw new RuntimeException(e);
         }

@@ -21,11 +21,11 @@ public class VicinitySensitiveTest
     @BeforeEach
     void setUp()
     {
-            vicinitySensitive = new VicinitySensitive(List.of
-                    (
-                    new GainState(),
-                    new PainState()
-                    ));
+        vicinitySensitive = new VicinitySensitive(List.of
+                (
+                        new GainState(),
+                        new PainState()
+                ));
 
     }
 

@@ -4,6 +4,7 @@ import org.model.match.Match;
 import org.model.player.state.BotState;
 
 import java.util.List;
+
 public class VicinityAndCardSensitive implements StateDecider
 {
     private final int radius = 2;

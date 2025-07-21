@@ -29,6 +29,7 @@ public class TurnBasedSwitchingTest
         this.decisionStrategy = new TurnBasedSwitching(botStates);
         this.states = decisionStrategy.states();
         this.matchSimulation = new MatchSimulation();
+
     }
 
     @Test
@@ -45,7 +46,7 @@ public class TurnBasedSwitchingTest
             {
                 counter++;
             }
-            for (int _ : match.activePlayers())
+            for (int i = 0 ; i < match.activePlayers().size() ; i++)
             {
                 match.endTurn();
             }

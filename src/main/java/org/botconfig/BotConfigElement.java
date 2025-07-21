@@ -71,8 +71,8 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
 
         BotStrategy botStrategy = (BotStrategy) strategyInstance;
 
-        Constructor<? extends ComputerPlayer> constructor =
-                botType.getConstructor(BotStrategy.class);
+        Constructor<? extends ComputerPlayer> constructor
+                = botType.getConstructor(BotStrategy.class);
         botInstance = constructor.newInstance(botStrategy);
         return botInstance;
     }

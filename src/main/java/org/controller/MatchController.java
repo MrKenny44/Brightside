@@ -277,11 +277,14 @@ public class MatchController implements ObserverSubject
 				{
 					if (p instanceof ClosedBot)
 					{
-						System.out.println("Player " + player + " " + ((ClosedBot) p).strategy().getClass().getSimpleName());
+						System.out.println("Player " + player + " "
+								+ ((ClosedBot) p).strategy().getClass().getSimpleName());
 					}
 					if(p instanceof AdaptiveBot)
 					{
-						System.out.println("Player " + player + " " + ((AdaptiveBot) p).stateDecider().getClass().getSimpleName() + "\t " + ((AdaptiveBot) p).states());
+						System.out.println("Player " + player + " "
+								+ ((AdaptiveBot) p).stateDecider().getClass().getSimpleName()
+								+ "\t " + ((AdaptiveBot) p).states());
 					}
 				}
 				else
