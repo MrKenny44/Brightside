@@ -397,7 +397,7 @@ public class MatchController implements ObserverSubject
 	{
 		return computerPlayerProcessing;
 	}
-	
+
 /*
 	private void printWinnersList()
 	{

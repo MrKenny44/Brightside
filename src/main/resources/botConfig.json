@@ -75,6 +75,69 @@
           "org.model.player.state.PainState"
         ],
         "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+      },
+
+      {
+        "displayName" : "PhaseDriven",
+        "strategy" : "org.model.player.stateDecision.PhaseDriven",
+        "states" : [],
+        "stateDeciders" :
+        [
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.GainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.VicinitySensitive",
+            "states" :
+            [
+              "org.model.player.state.GainState",
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.GainState"
+            ]
+          }
+        ],
+        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+      },
+      {
+        "displayName" : "PhaseDrivenFies",
+        "strategy" : "org.model.player.stateDecision.PhaseDriven",
+        "states" : [],
+        "stateDeciders" :
+        [
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.GainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.VicinitySensitive",
+            "states" :
+            [
+              "org.model.player.state.GainState",
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.PainState"
+            ]
+          }
+        ],
+        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
       }
     ]
   }
