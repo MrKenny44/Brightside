@@ -2,19 +2,19 @@
   "computerplayers" : {
     "ClosedBot" : [
       {
-        "displayName" : "General Gain",
+        "displayName" : "Navigator",
         "strategy" : "org.model.player.strategy.MaximizeGain",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so schnell wie möglich ins Ziel zu kommen.\nEr beachtet seine Mitspieler kaum."
       },
       {
-        "displayName" : "Pirate Pain",
+        "displayName" : "Pirat",
         "strategy" : "org.model.player.strategy.MaximizePain",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so viel Schaden wie möglich bei seinen Mitstreitern zu verursachen.\nEr hat keinerlei Gewinnabsicht sondern bleibt stets in der Nähe der anderen Schiffe."
       }
     ],
     "AdaptiveBot" : [
       {
-        "displayName" : "TurnBased-GP",
+        "displayName" : "Mal-so-mal-so",
         "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
         "states" :
         [
@@ -23,19 +23,9 @@
         ],
         "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
       },
+
       {
-        "displayName" : "TurnBased-GGP",
-        "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
-        "states" :
-        [
-          "org.model.player.state.GainState",
-          "org.model.player.state.GainState",
-          "org.model.player.state.PainState"
-        ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
-      },
-      {
-        "displayName" : "TurnBased-GPP",
+        "displayName" : "Zwei Drittel Terror",
         "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
         "states" :
         [
@@ -46,7 +36,7 @@
         "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
       },
       {
-        "displayName" : "VicinitySensitive",
+        "displayName" : "Leuchtturm",
         "strategy" : "org.model.player.stateDecision.VicinitySensitive",
         "states" :
         [
@@ -56,7 +46,7 @@
         "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
       },
       {
-        "displayName" : "CardSensitive",
+        "displayName" : "Augenblick",
         "strategy" : "org.model.player.stateDecision.CardSensitive",
         "states" :
         [
@@ -67,7 +57,7 @@
       }
     ,
       {
-        "displayName" : "VicinityAndCardSensitive",
+        "displayName" : "Stratege",
         "strategy" : "org.model.player.stateDecision.VicinityAndCardSensitive",
         "states" :
         [
@@ -76,9 +66,15 @@
         ],
         "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
       },
-
       {
-        "displayName" : "PhaseDriven",
+        "displayName" : "Reaktor",
+        "strategy" : "org.model.player.stateDecision.WaitForOpportunity",
+        "states" :
+        [],
+        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+      },
+      {
+        "displayName" : "Spätzünder",
         "strategy" : "org.model.player.stateDecision.PhaseDriven",
         "states" : [],
         "stateDeciders" :
@@ -87,11 +83,11 @@
             "strategy" : "org.model.player.stateDecision.Dummy",
             "states" :
             [
-              "org.model.player.state.GainState"
+              "org.model.player.state.PainState"
             ]
           },
           {
-            "strategy" : "org.model.player.stateDecision.VicinitySensitive",
+            "strategy" : "org.model.player.stateDecision.CardSensitive",
             "states" :
             [
               "org.model.player.state.GainState",
@@ -109,7 +105,7 @@
         "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
       },
       {
-        "displayName" : "PhaseDrivenFies",
+        "displayName" : "Spielverderber",
         "strategy" : "org.model.player.stateDecision.PhaseDriven",
         "states" : [],
         "stateDeciders" :
@@ -134,6 +130,35 @@
             "states" :
             [
               "org.model.player.state.PainState"
+            ]
+          }
+        ],
+        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+      },
+      {
+        "displayName" : "Intelligent",
+        "strategy" : "org.model.player.stateDecision.PhaseDriven",
+        "states" : [],
+        "stateDeciders" :
+        [
+          {
+            "strategy" : "org.model.player.stateDecision.WaitForOpportunity",
+            "states" :
+            []
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.VicinityAndCardSensitive",
+            "states" :
+            [
+              "org.model.player.state.GainState",
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.GainState"
             ]
           }
         ],

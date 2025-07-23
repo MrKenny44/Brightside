@@ -21,7 +21,6 @@ public class PhaseDriven implements StateDecider
     {
         int playerProgress = match.currentPlayerPosition().progress();
         int phaseRange = match.board().maxProgress() / stateDeciders.size();
-        System.out.println("Phase" + (playerProgress - 1) / phaseRange);
         currentStateDecider = stateDeciders.get((playerProgress - 1) / phaseRange );
         return currentStateDecider.decideOnState(match);
     }
