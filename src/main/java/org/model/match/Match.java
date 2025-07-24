@@ -132,7 +132,6 @@ public class Match implements MementoOriginator
 		{
 			if(activePlayers.contains(player))
 			{
-				System.out.println("COOOOOOL");
 				activePlayers.remove(Integer.valueOf(player));
 			}
 		}
@@ -255,7 +254,7 @@ public class Match implements MementoOriginator
 		return numberTurns == activePlayers.size();
 	}
 
-	private void setRunning(boolean running)
+	public void setRunning(boolean running)
 	{
 		this.running = running;
 	}
@@ -296,7 +295,7 @@ public class Match implements MementoOriginator
 		this.setCardSelection(new ArrayList<>(matchState.cardSelection()));
 		this.setNumberTurns(matchState.numberTurns());
 		this.setNumberRounds(matchState.numberRounds());
-		this.setRunning(matchState.isRunning());
+		this.setRunning(true);
 	}
 
 }

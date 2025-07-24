@@ -69,40 +69,47 @@ public class MatchController implements ObserverSubject
 
 	public void checkAndHandleNextPlayer()
 	{
-		if(currentPlayerIsComputer() && !computerPlayerProcessing)
+		if(match.isRunning())
 		{
-			notifyObservers(UIState.COMPUTING);
-			computerPlayerProcessing = true;
-			botExecutor.schedule(this::handleComputerPlayer, 1000, TimeUnit.MILLISECONDS);
-		}
-		else
-		{
-			notifyObservers(UIState.IDLE);
+			if(currentPlayerIsComputer() && !computerPlayerProcessing)
+			{
+				notifyObservers(UIState.COMPUTING);
+				computerPlayerProcessing = true;
+				botExecutor.schedule(this::handleComputerPlayer, 1000, TimeUnit.MILLISECONDS);
+			}
+			else
+			{
+				notifyObservers(UIState.IDLE);
+			}
 		}
 	}
 
 	public void executeMove()
 	{
-		Card locked = lockedCard;
-		Coordinate[] t = targets;
-		resetGUIParameters();
-		MoveFactory moveFactory = new MoveFactory();
-        Move produced = moveFactory.produceMove(locked, t);
-		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
-		int numberPlayersBefore = match.activePlayers().size();
-		boolean winning = match.executeMove(produced);
-		notifyObservers(UIState.IDLE);
-		if(somePlayerWon(numberPlayersBefore))
+		if(match.isRunning())
 		{
-			matchCaretaker.saveState(match);
-			if(winning)
+			Card locked = lockedCard;
+			Coordinate[] t = targets;
+			resetGUIParameters();
+			MoveFactory moveFactory = new MoveFactory();
+			Move produced = moveFactory.produceMove(locked, t);
+			match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
+			int numberPlayersBefore = match.activePlayers().size();
+			boolean winning = match.executeMove(produced);
+			notifyObservers(UIState.IDLE);
+			if(somePlayerWon(numberPlayersBefore))
 			{
-				checkAndHandleNextPlayer();
+				matchCaretaker.saveState(match);
+				if(winning)
+				{
+					checkAndHandleNextPlayer();
+				}
 			}
-		}
-		if(isGameOver())
-		{
-			botExecutor.shutdown();
+			if(isGameOver())
+			{
+
+				botExecutor.shutdown();
+			}
 		}
 	}
 
@@ -243,8 +250,6 @@ public class MatchController implements ObserverSubject
 
 	private void handleComputerPlayer()
 	{
-		//double random = Math.random();
-		//System.err.println("thread started " + random);
 		List<CardMoveRelation> selectedComputerMoves
 				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
 		for (CardMoveRelation relation : selectedComputerMoves)
@@ -256,7 +261,6 @@ public class MatchController implements ObserverSubject
 			{
 				matchCaretaker.saveState(match);
 				computerPlayerProcessing = false;
-				//System.err.println("thread ended " + random + "\n");
 				checkAndHandleNextPlayer();
 				return;
 			}
@@ -265,12 +269,10 @@ public class MatchController implements ObserverSubject
 		if(getMatch().isRunning())
 		{
 			endTurn();
-		}
-		/*else
+		} else
 		{
 			printWinnersList();
-		}*/
-		//System.err.println("thread ended " + random + "\n");
+		}
 	}
 
 	private Card findEquivalentCard(Card played)
@@ -398,33 +400,23 @@ public class MatchController implements ObserverSubject
 		return computerPlayerProcessing;
 	}
 
-/*
+	public void pauseMatch()
+	{
+		match.setRunning(false);
+	}
+
+
 	private void printWinnersList()
 	{
-		System.out.println("Winners List:");
-		System.out.println(match.board().winners());
+		System.out.println("Gewinner-Liste:");
+		int rank = 1;
 		for (int player : match.board().winners())
 		{
 			Player p = match.findPlayerInActives(player);
-			if(p instanceof ComputerPlayer)
-			{
-				if (p instanceof ClosedBot)
-				{
-					System.out.println("Player " + player + " "
-							+ ((ClosedBot) p).strategy().getClass().getSimpleName());
-				}
-				if(p instanceof AdaptiveBot)
-				{
-					System.out.println("Player " + player + " "
-							+ ((AdaptiveBot) p).stateDecider().getClass().getSimpleName()
-							+ "\t " + ((AdaptiveBot) p).states());
-				}
-			}
-			else
-			{
-				System.out.println("Player" + p + " Human");
-			}
+			System.out.println("Platz " + rank++ + "\t" + p.name()+ " (ID " + p.getPlayerID() + ")");
 		}
-	}*/
+		System.out.println("Loser: " + currentPlayer().name()
+				+ " (ID " + currentPlayer().getPlayerID() + ")");
+	}
 
 }

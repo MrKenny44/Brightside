@@ -21,7 +21,7 @@
           "org.model.player.state.GainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner wechselt jede Runde seine Strategie zwischen Navigator und Pirat."
       },
 
       {
@@ -33,7 +33,7 @@
           "org.model.player.state.PainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "In 2 von 3 Runden ist dieser Gegner dein größter Alptraum."
       },
       {
         "displayName" : "Leuchtturm",
@@ -43,17 +43,17 @@
           "org.model.player.state.GainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Sobald dieser Gegner genügend Ziele im Visier hat, wird er aggressiv."
       },
       {
-        "displayName" : "Augenblick",
+        "displayName" : "Tunnelblick",
         "strategy" : "org.model.player.stateDecision.CardSensitive",
         "states" :
         [
           "org.model.player.state.GainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner ist ausschließlich auf seine Karten fixiert."
       }
     ,
       {
@@ -64,14 +64,14 @@
           "org.model.player.state.GainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner kombiniert die Strategien von Leuchtturm und Tunnelblick."
       },
       {
-        "displayName" : "Reaktor",
+        "displayName" : "KomBo",
         "strategy" : "org.model.player.stateDecision.WaitForOpportunity",
         "states" :
         [],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner wartet ab und spielt dann blitzartig eine sinnvolle Kombination."
       },
       {
         "displayName" : "Spätzünder",
@@ -95,6 +95,14 @@
             ]
           },
           {
+            "strategy" : "org.model.player.stateDecision.VicinityAndCardSensitive",
+            "states" :
+            [
+              "org.model.player.state.GainState",
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
             "strategy" : "org.model.player.stateDecision.Dummy",
             "states" :
             [
@@ -102,7 +110,7 @@
             ]
           }
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner wird mit jedem Schritt nach vorne immer zielstrebiger."
       },
       {
         "displayName" : "Spielverderber",
@@ -133,10 +141,10 @@
             ]
           }
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner wird mit jedem Schritt nach vorne immer aggressiver."
       },
       {
-        "displayName" : "Intelligent",
+        "displayName" : "Zweistein",
         "strategy" : "org.model.player.stateDecision.PhaseDriven",
         "states" : [],
         "stateDeciders" :
@@ -162,7 +170,7 @@
             ]
           }
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner ist davon überzeugt, er sei der Schlauste."
       }
     ]
   }

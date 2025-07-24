@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.cards.ForwardOne;
 import org.model.match.Match;
+import org.model.match.Setup;
 import org.model.player.SimulationSzenario;
 import org.model.player.state.BotState;
 import org.model.player.state.GainState;
@@ -78,6 +79,21 @@ public class WaitingForOpportunityTest
                 .getSimulation();
         BotState state = waitForOpportunity.decideOnState(match);
         assertEquals(WaitingState.class, state.getClass());
+    }
+
+    @Test
+    void if_player_is_near_goal_state_is_gain_state()
+    {
+        Match match = new SimulationSzenario(2,new ForwardOne(),new ForwardOne())
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .build()
+                .getSimulation();
+        match.endTurn();
+        match.endTurn();
+        match.endTurn();
+        match.endTurn();
+        BotState state = waitForOpportunity.decideOnState(match);
+        assertEquals(GainState.class, state.getClass());
     }
 
 
