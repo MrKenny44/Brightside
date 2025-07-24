@@ -269,7 +269,8 @@ public class MatchController implements ObserverSubject
 		if(getMatch().isRunning())
 		{
 			endTurn();
-		} else
+		}
+		else
 		{
 			printWinnersList();
 		}
@@ -413,7 +414,8 @@ public class MatchController implements ObserverSubject
 		for (int player : match.board().winners())
 		{
 			Player p = match.findPlayerInActives(player);
-			System.out.println("Platz " + rank++ + "\t" + p.name()+ " (ID " + p.getPlayerID() + ")");
+			System.out.println("Platz " + rank++ + "\t"
+					+ p.name()+ " (ID " + p.getPlayerID() + ")");
 		}
 		System.out.println("Loser: " + currentPlayer().name()
 				+ " (ID " + currentPlayer().getPlayerID() + ")");

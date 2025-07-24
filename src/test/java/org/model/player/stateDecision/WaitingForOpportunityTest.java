@@ -45,7 +45,8 @@ public class WaitingForOpportunityTest
     void if_2_rounds_have_passed_and_minimum_of_cards_on_hand_reached_state_is_gain_state()
     {
         Match match = new SimulationSzenario(2,new ForwardOne(),new ForwardOne(),
-                new ForwardOne(),new ForwardOne(),new ForwardOne())
+                new ForwardOne(),new ForwardOne(),new ForwardOne(), new ForwardOne(), new ForwardOne())
+                .draw(20)
                 .build()
                 .getSimulation();
         match.endTurn();

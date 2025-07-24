@@ -9,12 +9,13 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.util.List;
 
-public class BotInfoDialog extends JDialog {
+public class BotInfoDialog extends JDialog
+{
 
     private final Gallery gallery = Gallery.galleryInstance();
-    private final Color TRANSPARENT_GREY = new Color(213, 213, 213, 200);
 
-    public BotInfoDialog(List<BotConfigElement> botConfigElements) {
+    public BotInfoDialog(List<BotConfigElement> botConfigElements)
+    {
         setTitle("Informationen über Computergegner");
         setIconImage(Gallery.loadPicture("/icons/Conf.png"));
         setModal(true);
@@ -23,17 +24,18 @@ public class BotInfoDialog extends JDialog {
         setContentPane(buildContentPanel(botConfigElements));
     }
 
-    private JScrollPane buildContentPanel(List<BotConfigElement> botConfigElements) {
+    private JScrollPane buildContentPanel(List<BotConfigElement> botConfigElements)
+    {
         JPanel contentPanel = new JPanel();
         contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
         contentPanel.setBorder(new EmptyBorder(16, 16, 16, 16));
-        contentPanel.setBackground(Color.WHITE); // optional: heller Hintergrund
+        contentPanel.setBackground(Color.WHITE);
 
 
-        for (BotConfigElement bot : botConfigElements) {
+        for (BotConfigElement bot : botConfigElements)
+        {
             JPanel botPanel = new JPanel();
             botPanel.setLayout(new BoxLayout(botPanel, BoxLayout.Y_AXIS));
-            //botPanel.setBackground(Color.WHITE);
             botPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
             botPanel.setBorder(BorderFactory.createCompoundBorder(
                     BorderFactory.createLineBorder(new Color(220, 220, 220)),
@@ -69,7 +71,8 @@ public class BotInfoDialog extends JDialog {
         return scrollPane;
     }
 
-    public void showDialog() {
+    public void showDialog()
+    {
         setVisible(true);
     }
 }

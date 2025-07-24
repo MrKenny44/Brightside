@@ -58,7 +58,8 @@ public class MoveTree
     public void startTimer(int delay)
     {
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-        scheduler.schedule(() -> {
+        scheduler.schedule(() ->
+        {
             timeout = true;
             scheduler.shutdown();
         }, delay, TimeUnit.SECONDS);

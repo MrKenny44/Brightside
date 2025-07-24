@@ -50,8 +50,8 @@ public class MoveTreeTest
 
 // all cards: new ForwardOne(), new ForwardOne(), new ForwardTwo(), new Steer(), new Steer(), new Steer(), new LayMines(), new Hook(), new Ram(), new Maneuver(), new BroadsideRight(), new BroadsideLeft()
 
-
 */
+/*
     @Test
     void print_tree()
     {
@@ -76,7 +76,7 @@ public class MoveTreeTest
                 new ForwardOne(),new ForwardOne(),
                 new ForwardOne(),new ForwardOne(),
                 new ForwardOne(),new ForwardOne(),
-                new ForwardOne(),new ForwardOne()*/
+                new ForwardOne(),new ForwardOne()
                 );
 
         matchSim.createSimulation(match);

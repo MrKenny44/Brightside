@@ -8,12 +8,14 @@ import java.util.List;
 public class Waiting implements BotStrategy
 {
     @Override
-    public List<CardMoveRelation> findOptimalMoveSequence(Match match) {
+    public List<CardMoveRelation> findOptimalMoveSequence(Match match)
+    {
         return List.of();
     }
 
     @Override
-    public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current) {
+    public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
+    {
         return -1;
     }
 
