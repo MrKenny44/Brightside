@@ -175,6 +175,7 @@ public class MatchConfigPanel extends JPanel
                     setupCPUPlayers();
                     if (playerAmount + computerPlayerList.size() < Setup.minimumPlayerAmount)
                     {
+                        computerPlayerList.clear();
                         JOptionPane.showMessageDialog(
                                 this,
                                 "Es müssen mindestens 2 Spieler (CPU oder Mensch) ausgewählt sein.",
@@ -184,6 +185,7 @@ public class MatchConfigPanel extends JPanel
                     }
                     else
                     {
+
                         startGame();
                     }
                 },
@@ -236,8 +238,7 @@ public class MatchConfigPanel extends JPanel
         boardSettingsPanel.add(botInformation);
 
         boardSettingsPanel.add(infoPanel(
-                createJLabelText("Bestimme, welche Computergegner mitspielen sollen.",
-                        "StateBot momentan = MaximizeGain.")));
+                createJLabelText("Bestimme, welche Computergegner mitspielen sollen.")));
     }
 
     JPanel configureHumanPlayersSettings()
