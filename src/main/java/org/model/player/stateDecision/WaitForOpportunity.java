@@ -1,6 +1,5 @@
 package org.model.player.stateDecision;
 
-import org.model.board.Coordinate;
 import org.model.match.Match;
 import org.model.player.Player;
 import org.model.player.state.BotState;

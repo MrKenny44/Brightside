@@ -5,9 +5,11 @@ import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
+import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.SimulationSzenario;
+import org.model.player.strategy.moveTree.MoveTree;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -98,7 +100,7 @@ public class MaximizeGainTest
         int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.LEFT), sim, matchSimulation);
         assertEquals(score, cardPlayedFactor);
     }
-
+/*
     @Test
     void broadside_that_avoids_a_close_by_obstacle_is_evaluated_as_positive()
     {
@@ -110,7 +112,7 @@ public class MaximizeGainTest
         int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), sim, matchSimulation);
         assertTrue(score > 0);
     }
-
+*/
     @Test
     void broadside_that_avoids_a_far_away_obstacle_has_no_impact_on_evaluation()
     {
@@ -464,7 +466,7 @@ public class MaximizeGainTest
         int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
         assertTrue(score < cardPlayedFactor);
     }
-
+/*
     @Test
     void steer_that_avoids_obstacle_takes_positive_impact_on_evaluation_score()
     {
@@ -486,7 +488,7 @@ public class MaximizeGainTest
         assertTrue(lowScore < highScore);
 
     }
-
+*/
     @Test
     void winning_move_returns_winningScore()
     {
@@ -520,6 +522,76 @@ public class MaximizeGainTest
         List<Move> filtered = maximizeGain.layMinesFilter(layMinesMoves, matchSimulation);
         assertTrue(filtered.size() > 2 * maximizeGain.laneBoundsLayMines + 1);
     }
+
+    @Test
+    void ending_in_front_of_a_mine_results_in_low_score()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer())
+                .forwardCurrentPlayer(2)
+                .withMineCloseBy(1,2)
+                .build();
+
+        matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
+        Move move = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), move);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+
+        matchSimulation.createSimulation(previousSim.getSimulation());
+        target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
+        move = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), move);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+
+        assertTrue(highScore > lowScore);
+    }
+
+    @Test
+    void steer_that_ends_up_behind_player_by_2_is_evaluated_negative()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer(),new ForwardOne())
+                .forwardCurrentPlayer(2)
+                .withShipCloseBy(1,3)
+                .build();
+
+        matchSimulation.createSimulation(previousSim.getSimulation());
+        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
+        Move move = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), move);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        lowScore += maximizeGain.evaluateEndPosition(matchSimulation);
+
+        matchSimulation.createSimulation(previousSim.getSimulation());
+        target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
+        move = new SteerMove(target);
+        matchSimulation.executeMove(new Steer(), move);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        highScore += maximizeGain.evaluateEndPosition(matchSimulation);
+        assertTrue(highScore > lowScore);
+    }
+    /*
+    @Test
+    void ahahaha()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new Steer(),new ForwardOne(),
+                new LayMines(), new BroadsideLeft(), new Ram(), new BroadsideRight())
+                .draw(10)
+                .forwardCurrentPlayer(2)
+                .withShipCloseBy(2, -1)
+                .withShipCloseBy(3,0)
+                .withMineCloseBy(1,3)
+                .withRockCloseBy(2,3)
+                .withShipCloseBy(3,3)
+                .build();
+        matchSimulation.createSimulation(previousSim.getSimulation());
+
+        MoveTree moveTree = new MoveTree(previousSim, maximizeGain);
+        System.out.println(moveTree.findSmartestMoves());
+        moveTree.printTree(moveTree.getRoot(), "");
+
+    }*/
 
     private LayMinesMove createLayMinesMove()
     {

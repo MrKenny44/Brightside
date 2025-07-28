@@ -195,7 +195,8 @@ public class MoveTreeTest
                 .loadout()
                 .drawCards(10);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy, 4);
-        assertEquals(moveTree.getMaxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot()));
+
+        assertEquals(moveTree.getMaxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot())-1);
     }
 
     @Test

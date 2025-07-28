@@ -3,10 +3,7 @@ package org.model.player.strategy.moveTree;
 import org.model.cards.Card;
 import org.model.cards.LayMines;
 import org.model.moves.Move;
-import org.model.player.strategy.BotStrategy;
-import org.model.player.strategy.CardMoveRelation;
-import org.model.player.strategy.HeuristicEvaluation;
-import org.model.player.strategy.MatchSimulation;
+import org.model.player.strategy.*;
 
 import java.util.*;
 import java.util.concurrent.Executors;
@@ -52,6 +49,7 @@ public class MoveTree
         this.highestScoreNode = root;
         this.strategy = botStrategy;
         this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
+        startTimer(10);
         buildTree(root, matchSimulation);
     }
 
@@ -73,9 +71,6 @@ public class MoveTree
 
     public void buildTree(MoveTreeNode node, MatchSimulation matchSimulation)
     {
-        //currentNumberOfNodes++;
-        //System.out.println("wie viel " + currentNumberOfNodes);
-        //System.out.println("höhe " + getTreeHeight(root));
         if(!timeout)
         {
             currentNumberOfNodes++;
@@ -111,14 +106,21 @@ public class MoveTree
                     MatchSimulation nextSimulation = new MatchSimulation();
                     nextSimulation.createSimulation(matchSimulation.getSimulation());
                     nextSimulation.executeMove(card, move);
-                    int childScore = node.getScore() + strategy.evaluateMove(move,
-                            matchSimulation, nextSimulation);
+                    int childScore = node.getScore()
+                            + strategy.evaluateMove(move, matchSimulation, nextSimulation)
+                            + strategy.evaluateEndPosition(nextSimulation);
                     child.setScore(childScore);
-                    if(childScore >= currentMinScore(child)
-                            && getNumberOfParents(child) < maxNumberOfSequentialMoves)
+                    int currHeight = getNumberOfParents(node);
+                    if(childScore >= currentMinScore(currHeight)
+                            && currHeight < maxNumberOfSequentialMoves)
                     {
                         buildTree(child, nextSimulation);
                     }
+                    /*else
+                    {
+                        childScore += strategy.evaluateEndPosition(nextSimulation);
+                        child.setScore(childScore);
+                    }*/
                 }
             }
         }
@@ -126,10 +128,9 @@ public class MoveTree
 
     }
 
-    private int currentMinScore(MoveTreeNode node)
+    private int currentMinScore(int currentHeight)
     {
-        int currHeight = getNumberOfParents(node);
-        return (minimumScore + (currHeight * currHeight/2));
+        return (minimumScore + (currentHeight * currentHeight/2));
     }
 
 

@@ -396,4 +396,8 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
         return winnerPosition;
     }
 
+    @Override
+    public int evaluateEndPosition(MatchSimulation current) {
+        return 0;
+    }
 }

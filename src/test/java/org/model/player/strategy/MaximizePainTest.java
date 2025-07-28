@@ -488,7 +488,6 @@ public class MaximizePainTest
         Move hookMove = new HookMove(target);
         matchSimulation.executeMove(new Hook(), hookMove);
         int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation);
-        System.out.println(score);
         assertTrue(score > 2 * maximizePain.distanceFactor);
     }
 

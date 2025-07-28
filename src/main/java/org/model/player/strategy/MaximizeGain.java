@@ -30,6 +30,7 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
         MoveTree moveTree = new MoveTree(matchSimulation, this);
+
         return moveTree.findSmartestMoves();
     }
 
@@ -58,6 +59,16 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation
             case SteerMove _ -> evaluateSteerMove(previous, current);
             default -> throw new IllegalStateException("Unexpected value: " + move);
         };
+    }
+
+    @Override
+    public int evaluateEndPosition(MatchSimulation current)
+    {
+        int score = 0;
+
+        score += evaluatePositionBehind(current);
+        score += evaluatePositionsInFront(current);
+        return score;
     }
 
     @Override
@@ -112,11 +123,19 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation
         Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
         int progressDelta = calculateProgressDelta(previous, current);
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
-        if (avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 4))
+
+        // If already in front of ship -> It's unnecessary to move away
+        int positionBehindCheck = evaluatePositionBehind(previous);
+        if(positionBehindCheck > 0)
+        {
+            score -= positionBehindCheck;
+        }
+        /*if (avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 1))
         {
             score += avoidedObstacleFactor;
         }
-        else if (movedToObstacle(previousPosition, currentPosition, current.getBoard(), 4))
+        else */
+        if (movedToObstacle(previousPosition, currentPosition, current.getBoard(), 1))
         {
             score -= createdObstacleFactor;
         }
@@ -158,6 +177,8 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation
         return hitCount;
     }
 
+
+    //TODO: createdObstacle
     private int evaluateManeuverMove(MatchSimulation previous, MatchSimulation current)
     {
         int progressDelta = calculateProgressDelta(previous, current);
@@ -166,7 +187,7 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
         if (progressDelta == 0)
         {
-            if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 4))
+            if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 1))
             {
                 score += avoidedObstacleFactor;
             }
@@ -187,7 +208,7 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
         if (progressDelta == 0)
         {
-            if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 2))
+            if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 1))
             {
                 score += avoidedObstacleFactor;
             }
@@ -197,9 +218,17 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation
                 score -= costOfCard;
             }
         }
+        else if(progressDelta<0)
+        {
+            score -= progressFactor;
+        }
         return score;
     }
 
+    // 4 3 8 -2 1
+    // -1 4 9
+
+    //TODO: createdObstacle
     private int evaluateSteerMove(MatchSimulation previous, MatchSimulation current)
     {
         int progressDelta = calculateProgressDelta(previous, current);
@@ -211,10 +240,14 @@ public class MaximizeGain implements BotStrategy, HeuristicEvaluation
         int score = (progressDelta * progressFactor) - cardPlayedFactor - costOfCard;
         Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
         Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
-        if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 1))
+        if (movedToObstacle(previousPosition, currentPosition, current.getBoard(), 1))
+        {
+            score -= createdObstacleFactor;
+        }
+        /*if(avoidedObstacle(previousPosition, currentPosition, current.getBoard(), 1))
         {
             score += avoidedObstacleFactor;
-        }
+        }*/
         return score;
     }
 
