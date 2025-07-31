@@ -4,7 +4,7 @@ import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.MoveResult;
 
-public class ManeuverMove  implements Move
+public non-sealed class ManeuverMove  implements Move
 {
 
 	Coordinate target;
@@ -17,6 +17,8 @@ public class ManeuverMove  implements Move
 	@Override
 	public Board playOn(Board board, int playerID)
 	{
+
+
 		return board.maneuverShip(playerID, target);
 	}
 

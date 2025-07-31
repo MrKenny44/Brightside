@@ -10,7 +10,14 @@ import org.model.cards.Card;
  * <p>Teil des <strong>Command Entwurfsmusters</strong>: Produkte sind Commands
  * an das {@link Board}.</p>
  */
-public interface Move
+public sealed interface Move
+    permits BroadsideMove,
+        ForwardMove,
+        HookMove,
+        LayMinesMove,
+        ManeuverMove,
+        RamMove,
+        SteerMove
 {
 
     /**

@@ -7,7 +7,7 @@ import org.model.board.MoveResult;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-public class LayMinesMove implements Move
+public non-sealed class LayMinesMove implements Move
 {
 
 	Coordinate[] targets;

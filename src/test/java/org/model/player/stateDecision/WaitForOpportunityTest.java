@@ -13,7 +13,7 @@ import org.model.player.state.WaitingState;
 
 import java.util.List;
 
-public class WaitingForOpportunityTest
+public class WaitForOpportunityTest
 {
 
     WaitForOpportunity waitForOpportunity;

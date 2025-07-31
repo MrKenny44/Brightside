@@ -2,7 +2,7 @@
   "computerplayers" : {
     "ClosedBot" : [
       {
-        "displayName" : "Navigator",
+        "displayName" : "Navi",
         "strategy" : "org.model.player.strategy.MaximizeGain",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so schnell wie möglich ins Ziel zu kommen.\nEr beachtet seine Mitspieler kaum."
       },

@@ -491,6 +491,21 @@ public class MaximizePainTest
         assertTrue(score > 2 * maximizePain.distanceFactor);
     }
 
+    @Test
+    void winning_move_returns_winningScore()
+    {
+        MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne(),
+                new ForwardTwo())
+                .draw(4)
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .build();
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        Move move = new ForwardMove(2);
+        matchSimulation.executeMove(new ForwardTwo(), move);
+        int score = maximizePain.evaluateMove(move, previousSim, matchSimulation);
+        assertTrue(score >= HeuristicEvaluation.winningScore);
+    }
+
     private LayMinesMove createLayMinesMove()
     {
         Coordinate target1 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane(),

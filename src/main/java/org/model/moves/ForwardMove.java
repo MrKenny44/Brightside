@@ -7,7 +7,7 @@ import org.model.board.MoveResult;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-public class ForwardMove implements Move
+public non-sealed class ForwardMove implements Move
 {
 
 	Direction[] directions;

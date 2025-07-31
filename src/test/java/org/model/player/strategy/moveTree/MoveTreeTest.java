@@ -12,7 +12,6 @@ import org.model.moves.ForwardMove;
 import org.model.moves.Move;
 import org.model.moves.SteerMove;
 
-import javax.naming.BinaryRefAddr;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,97 +30,7 @@ public class MoveTreeTest
         botStrategy = new MaximizeGain();
     }
 
-    /*
-    @Test
-    void time_tree_creation()
-    {
-        Match match = createMatch(new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(), new Steer(), new Steer());
-        matchSim.createSimulation(match);
-        matchSim.getSimulation()
-                .findPlayerInActives(matchSim.getSimulation().currentPlayer())
-                .loadout()
-                .drawCards(9);
-        Long startingTime = System.currentTimeMillis();
-        new MoveTree(matchSim, botStrategy);
-        Long currentTime = System.currentTimeMillis();
-        System.out.println(currentTime - startingTime + "ms");
-        //assertTrue(currentTime-startingTime < 10000);
-    }
-
-// all cards: new ForwardOne(), new ForwardOne(), new ForwardTwo(), new Steer(), new Steer(), new Steer(), new LayMines(), new Hook(), new Ram(), new Maneuver(), new BroadsideRight(), new BroadsideLeft()
-
-*/
-/*
-    @Test
-    void print_tree()
-    {
-        long currTime = System.currentTimeMillis();
-        //System.out.println("Before Time: " + currTime);
-        Match match = createMatch(
-                new ForwardOne(), new ForwardOne(),
-                new ForwardTwo(), new Steer(),
-                new Steer(), new Steer(),
-                new LayMines(), new Hook(),
-                new Ram(), new Maneuver(),
-                new BroadsideRight(), new BroadsideLeft()
-                /*
-                new BroadsideRight(), new BroadsideRight(),
-                new BroadsideRight(), new BroadsideRight(),
-                new BroadsideRight(), new BroadsideRight(),
-                new BroadsideRight(), new BroadsideRight()*/
-
-
-
-                /*new ForwardOne(),new ForwardOne(),
-                new ForwardOne(),new ForwardOne(),
-                new ForwardOne(),new ForwardOne(),
-                new ForwardOne(),new ForwardOne(),
-                new ForwardOne(),new ForwardOne()
-                );
-
-        matchSim.createSimulation(match);
-        matchSim.getSimulation()
-                .findPlayerInActives(matchSim.getSimulation().currentPlayer())
-                .loadout()
-                .drawCards(20);
-        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
-        moveTree.printTree(moveTree.getRoot(), "");
-        //System.out.println("Nodes" + moveTree.currentNumberOfNodes);
-        System.out.println("Time passed: " + (System.currentTimeMillis()-currTime));
-
-    }
-
-    // Before changing Tree
-    // Bei 7 Steer = 14 Moves: 86812
-    //               13 Moves: 57197
-    // Bei 6 Steer = 12 Moves: 7470
-    //               11 Moves: 5369
-    // Bei 5 Steer = 10 Moves: 1526
-
-    // Nur Forwards
-    // 6: 1113
-    // 8: 15594
-
-    // Nur BroadsidesLeft
-    // 8: 14257
-    // Nur Right
-    // 8: 19484
-
-    // Nur Maneuver
-    // 8: 157
-
-/*
-    @Test
-    void testing_minScore_bounds()
-    {
-        int minScore = -10;
-
-        for (int i = 0; i<20;i++ )
-        {
-            System.out.println("CurrentHeight:" + i + " " +(minScore + (i*(i/2))));
-        }
-    }
-*/
+    // all cards: new ForwardOne(), new ForwardOne(), new ForwardTwo(), new Steer(), new Steer(), new Steer(), new LayMines(), new Hook(), new Ram(), new Maneuver(), new BroadsideRight(), new BroadsideLeft()
 
     @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively()
@@ -251,5 +160,6 @@ public class MoveTreeTest
                 .build()
                 .getMatch();
     }
+
 
 }

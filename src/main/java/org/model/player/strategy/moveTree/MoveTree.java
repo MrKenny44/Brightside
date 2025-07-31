@@ -38,6 +38,8 @@ public class MoveTree
         startTimer(10);
         buildTree(root, matchSimulation);
 
+
+
     }
 
     public MoveTree(MatchSimulation matchSimulation,
@@ -107,8 +109,7 @@ public class MoveTree
                     nextSimulation.createSimulation(matchSimulation.getSimulation());
                     nextSimulation.executeMove(card, move);
                     int childScore = node.getScore()
-                            + strategy.evaluateMove(move, matchSimulation, nextSimulation)
-                            + strategy.evaluateEndPosition(nextSimulation);
+                            + strategy.evaluateMove(move, matchSimulation, nextSimulation);
                     child.setScore(childScore);
                     int currHeight = getNumberOfParents(node);
                     if(childScore >= currentMinScore(currHeight)
@@ -116,11 +117,6 @@ public class MoveTree
                     {
                         buildTree(child, nextSimulation);
                     }
-                    /*else
-                    {
-                        childScore += strategy.evaluateEndPosition(nextSimulation);
-                        child.setScore(childScore);
-                    }*/
                 }
             }
         }

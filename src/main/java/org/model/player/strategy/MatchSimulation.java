@@ -10,7 +10,6 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.Move;
 import org.model.moves.MoveFactory;
-import org.model.player.Player;
 import org.saveload.SlotSave;
 
 import java.util.ArrayList;
