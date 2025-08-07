@@ -384,8 +384,8 @@ public class MatchConfigPanel extends JPanel
     private String[] botNames()
     {
         String[] botNames = new String[botConfigurations.size()+2];
-        botNames[0] = "nicht ausgewählt";
-        botNames[1] = "zufällig";
+        botNames[0] = "<html><font color='gray'><b>nicht ausgewählt</b></font></html>";
+        botNames[1] = "<html><font color='#004C6CFF'><b>zufällig</b></font></html>";
         for (int i = 0; i < botConfigurations.size(); i++)
         {
             botNames[i+2] = botConfigurations.get(i).displayName();

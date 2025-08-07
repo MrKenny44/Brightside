@@ -6,7 +6,7 @@ import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.match.Match;
 import org.model.match.Setup;
-import org.model.player.SimulationSzenario;
+import org.model.SimulationSzenario;
 import org.model.player.strategy.*;
 import org.model.moves.ForwardMove;
 import org.model.moves.Move;

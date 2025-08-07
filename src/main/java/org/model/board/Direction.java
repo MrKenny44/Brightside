@@ -65,4 +65,19 @@ public enum Direction
 		};
 	}
 
+	public boolean isBackwards()
+	{
+		return this.equals(BACKWARD_RIGHT) || this.equals(BACKWARD_LEFT) || this.equals(BACKWARD);
+	}
+
+	public boolean isForwards()
+	{
+		return this.equals(FORWARD_RIGHT) || this.equals(FORWARD_LEFT) || this.equals(FORWARD);
+	}
+
+	public boolean isSideways()
+	{
+		return this.equals(LEFT) || this.equals(RIGHT);
+	}
+
 }

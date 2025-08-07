@@ -71,6 +71,7 @@ public class MaximizePain implements BotStrategy
             case RamMove _ -> score = evaluateRamMove(move, previous, current);
         }
         score += progressChangeOfCurrentlyWinningPlayer(previous, current);
+        //score += evaluateEndPosition(previous, current);
         return score;
     }
 
@@ -399,8 +400,18 @@ public class MaximizePain implements BotStrategy
     }
 
 
-    public int evaluateEndPosition(MatchSimulation current)
+    public int evaluateEndPosition(MatchSimulation previous, MatchSimulation current)
     {
-        return 0;
+        Coordinate positionBefore = previous.getCurrentPlayerPosition();
+        Coordinate positionAfter = current.getCurrentPlayerPosition();
+        int score = 0;
+
+        if(!positionBefore.equals(positionAfter))
+        {
+            score += evaluatePositionBehind(current);
+            score += evaluatePositionsInFront(current);
+        }
+
+        return score;
     }
 }

@@ -2,11 +2,10 @@ package org.model.player.strategy;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.model.cards.BroadsideLeft;
 import org.model.cards.ForwardOne;
 import org.model.moves.ForwardMove;
 import org.model.moves.Move;
-import org.model.player.SimulationSzenario;
+import org.model.SimulationSzenario;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

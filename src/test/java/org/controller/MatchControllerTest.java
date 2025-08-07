@@ -149,7 +149,7 @@ class MatchControllerTest
 	void choosing_target_that_is_a_mine_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default()
 	{
 		Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
-		matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine());
+		matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine(-1));
 		matchController.chooseCard(new Maneuver());
 		matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
 

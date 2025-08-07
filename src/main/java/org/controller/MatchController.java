@@ -82,6 +82,11 @@ public class MatchController implements ObserverSubject
 				notifyObservers(UIState.IDLE);
 			}
 		}
+		else
+		{
+			match.boardStatistics().printStats();
+			printWinnersList();
+		}
 	}
 
 	public void executeMove()
@@ -107,7 +112,6 @@ public class MatchController implements ObserverSubject
 			}
 			if(isGameOver())
 			{
-
 				botExecutor.shutdown();
 			}
 		}
@@ -272,6 +276,7 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
+			match.boardStatistics().printStats();
 			printWinnersList();
 		}
 	}

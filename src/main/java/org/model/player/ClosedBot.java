@@ -2,7 +2,6 @@ package org.model.player;
 
 import org.model.match.Loadout;
 import org.model.match.Match;
-import org.model.moves.Move;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.CardMoveRelation;
 

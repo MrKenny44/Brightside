@@ -7,7 +7,7 @@ import org.model.board.Direction;
 import org.model.cards.*;
 import org.model.match.Setup;
 import org.model.moves.*;
-import org.model.player.SimulationSzenario;
+import org.model.SimulationSzenario;
 
 import java.util.ArrayList;
 import java.util.List;

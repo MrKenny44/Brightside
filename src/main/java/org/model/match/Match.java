@@ -5,6 +5,7 @@ import org.memento.IMemento;
 import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
+import org.model.board.stats.BoardStatistics;
 import org.model.moves.Move;
 import org.model.cards.*;
 import org.model.player.AdaptiveBot;
@@ -38,12 +39,16 @@ public class Match implements MementoOriginator
 	private int numberRounds = 1;
 	private boolean running;
 	private LiveTranscript liveTranscript;
+	//private BoardStatistics boardStatistics;
 
     public Match(List<Card> cardSelection, List<Player> players,
 				 MoveResolver board, Player startingPlayer)
 	{
 		this.cardSelection = cardSelection;
 		this.players = players;
+		//this.boardStatistics = new BoardStatistics(players);
+		BoardStatistics boardStatistics = new BoardStatistics(players);
+
 		this.activePlayers = new ArrayList<>();
 		for(Player p : players)
 		{
@@ -53,6 +58,7 @@ public class Match implements MementoOriginator
 		TranscribingBoard transcribingBoard = new TranscribingBoard(board);
 		this.liveTranscript = transcribingBoard.getTranscript();
 		this.board = transcribingBoard;
+		this.board.setBoardStatistics(boardStatistics);
 
 		this.currentPlayer = startingPlayer.getPlayerID();
 		numberTurns = activePlayers.indexOf(currentPlayer);
@@ -67,6 +73,7 @@ public class Match implements MementoOriginator
 		if(isRunning())
 		{
 			board = board.makeMove(move, currentPlayer);
+			board.boardStatistics().incrementMovePlayed(move, currentPlayer);
 			if(board.winners().contains(currentPlayer))
 			{
 				winning = true;
@@ -82,6 +89,7 @@ public class Match implements MementoOriginator
 		if(isRunning())
 		{
 			findPlayerInActives(currentPlayer).loadout().drawCards(2);
+			board.boardStatistics().incrementTurnsPlayed(currentPlayer);
 			if(removeWinnerCurrentPlayer())
 			{
 				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
@@ -124,6 +132,7 @@ public class Match implements MementoOriginator
 		numberTurns = 0;
 		board = board.driftMines();
 		numberRounds++;
+		board.boardStatistics().setRoundsPlayed(numberRounds);
 	}
 
 	private void removeWinners()
@@ -219,9 +228,9 @@ public class Match implements MementoOriginator
 		this.board = board;
 	}
 
-	public void setPlayers(List<Player> activePlayers)
+	public void setPlayers(List<Player> players)
 	{
-		this.players = activePlayers;
+		this.players = players;
 	}
 
 	public void setActivePlayers(List<Integer> activePlayers)
@@ -264,6 +273,11 @@ public class Match implements MementoOriginator
 		return running;
 	}
 
+	public BoardStatistics boardStatistics()
+	{
+		return board.boardStatistics();
+	}
+
 	/**
 	 * Erstellt ein neues Memento Objekt und speichert seinen aktuellen Match Zustand in diesem.
 	 * @return {@link MatchMemento} Objekt.
@@ -296,6 +310,10 @@ public class Match implements MementoOriginator
 		this.setNumberTurns(matchState.numberTurns());
 		this.setNumberRounds(matchState.numberRounds());
 		this.setRunning(true);
+		//this.setBoardStatistics(matchState.boardStatistics());
+		this.board.setBoardStatistics(matchState.board().boardStatistics());
 	}
+
+
 
 }

@@ -1,4 +1,4 @@
-package org.model.player;
+package org.model;
 
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
@@ -29,7 +29,8 @@ public class SimulationSzenario
     public SimulationSzenario withShipCloseBy(int relativeLane, int relativeProgress)
     {
         Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
-        Coordinate shipPos = new Coordinate(playerPos.lane() + relativeLane, playerPos.progress() + relativeProgress);
+        Coordinate shipPos = new Coordinate(playerPos.lane() + relativeLane,
+                playerPos.progress() + relativeProgress);
         if(coordinateIsOccupied(shipPos))
         {
             throw new IllegalArgumentException("The coordinate: " + shipPos + " is occupied");
@@ -41,19 +42,21 @@ public class SimulationSzenario
     public SimulationSzenario withMineCloseBy(int relativeLane, int relativeProgress)
     {
         Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
-        Coordinate minePos = new Coordinate(playerPos.lane() + relativeLane, playerPos.progress() + relativeProgress);
+        Coordinate minePos = new Coordinate(playerPos.lane() + relativeLane,
+                playerPos.progress() + relativeProgress);
         if(coordinateIsOccupied(minePos))
         {
             throw new IllegalArgumentException("The coordinate: " + minePos + " is occupied");
         }
-        matchSimulation.getBoard().placeEntity(minePos, new Mine());
+        matchSimulation.getBoard().placeEntity(minePos, new Mine(-1));
         return this;
     }
 
     public SimulationSzenario withRockCloseBy(int relativeLane, int relativeProgress)
     {
         Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
-        Coordinate rockPos = new Coordinate(playerPos.lane() + relativeLane, playerPos.progress() + relativeProgress);
+        Coordinate rockPos = new Coordinate(playerPos.lane() + relativeLane,
+                playerPos.progress() + relativeProgress);
         if(coordinateIsOccupied(rockPos))
         {
             throw new IllegalArgumentException("The coordinate: " + rockPos + " is occupied");

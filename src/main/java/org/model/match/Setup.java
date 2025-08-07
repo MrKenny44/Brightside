@@ -141,7 +141,7 @@ public class Setup
 
 	/**
 	 * Hinzufügen gewünschter Computergegner
-	 * @param computerPlayers List an Computergegnern
+	 * @param computerPlayers Liste an Computergegnern
 	 * @return Setup Build Komponente
 	 */
 	public Setup withComputerPlayers(List<ComputerPlayer> computerPlayers)

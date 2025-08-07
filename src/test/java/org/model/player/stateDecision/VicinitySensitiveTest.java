@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.cards.ForwardOne;
 import org.model.match.Match;
-import org.model.player.SimulationSzenario;
+import org.model.SimulationSzenario;
 import org.model.player.state.BotState;
 import org.model.player.state.GainState;
 import org.model.player.state.PainState;
