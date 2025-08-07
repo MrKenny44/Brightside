@@ -14,10 +14,8 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 import java.util.List;
-import java.util.Objects;
 
 import static org.gui.util.GameFonts.MENU_FONT;
 import static org.gui.util.LayoutUtils.*;
@@ -385,11 +383,12 @@ public class MatchConfigPanel extends JPanel
 
     private String[] botNames()
     {
-        String[] botNames = new String[botConfigurations.size()+1];
+        String[] botNames = new String[botConfigurations.size()+2];
         botNames[0] = "nicht ausgewählt";
+        botNames[1] = "zufällig";
         for (int i = 0; i < botConfigurations.size(); i++)
         {
-            botNames[i+1] = botConfigurations.get(i).displayName();
+            botNames[i+2] = botConfigurations.get(i).displayName();
         }
         return botNames;
     }
@@ -401,8 +400,8 @@ public class MatchConfigPanel extends JPanel
         for (int i = 1; i <= amount; i++)
         {
             cpuScrollerContentPanel.add(cpuRow(i));
-
         }
+
         if (amount == 0)
         {
             JLabel info = new JLabel(
@@ -437,8 +436,14 @@ public class MatchConfigPanel extends JPanel
         for (JComboBox<String> comboBox : selectedCPUValues)
         {
             int selected = comboBox.getSelectedIndex();
-
-            if (selected != 0)
+            if(selected == 1) // wenn zufällig
+            {
+                int random = new Random().nextInt(botConfigurations.size())+2;
+                comboBox.setSelectedIndex(random);
+                selected = random;
+                //System.out.println(comboBox.getSelectedIndex() +" "+   selected);
+            }
+            if (selected !=0)
             {
                 String botName = Objects.requireNonNull(comboBox.getSelectedItem()).toString();
                 BotConfigElement element = botConfigurations.get(findBotByName(botName));
