@@ -5,6 +5,7 @@ import org.model.board.Direction;
 import org.model.moves.Move;
 import org.model.player.Player;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,7 +71,7 @@ public class BoardStatistics
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
-            playerStats.get(playerID).shipCollisions++;
+            playerStats.get(playerID).targetedByShips++;
         }
     }
 
@@ -88,11 +89,19 @@ public class BoardStatistics
         }
     }
 
-    public void incrementClearMines(int playerID)
+    public void incrementClearMines(int playerID, boolean isMine)
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
             playerStats.get(playerID).clearMines++;
+            if(isMine)
+            {
+                playerStats.get(playerID).destroyedMines++;
+            }
+            else
+            {
+                playerStats.get(playerID).destroyedRocks++;
+            }
         }
     }
 
@@ -161,7 +170,6 @@ public class BoardStatistics
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
             playerStats.get(playerID).backwardsMovements++;
-
         }
     }
 
@@ -181,9 +189,17 @@ public class BoardStatistics
         }
     }
 
+    public void collectProcessingTime(int playerID, long time)
+    {
+        if(playerStatsIsSet() && playerStats.get(playerID) != null)
+        {
+            playerStats.get(playerID).processingTimes.add(time);
+        }
+    }
+
     public void printStats()
     {
-        /**
+
         System.out.println("-----------------------------------------------------");
         System.out.println("Rounds : " + roundsPlayed);
         for (int player : playerStats.keySet())
@@ -192,7 +208,7 @@ public class BoardStatistics
             System.out.println("Player : " + player);
             playerStats.get(player).printGameStats();
         }
-         */
+
     }
 
     private boolean playerStatsIsSet()

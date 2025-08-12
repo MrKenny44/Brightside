@@ -13,7 +13,6 @@ import org.model.moves.ForwardMove;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
-import org.model.player.strategy.MaximizePain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -265,7 +264,7 @@ class MatchControllerTest
 				.build();
 		int currentPlayer = matchController.getMatch().currentPlayer();
 		matchController.checkAndHandleNextPlayer();
-		while (matchController.isComputerPlayerProcessing())
+		while (matchController.computerPlayerIsProcessing())
 		{
 		}
 		int currentplayer2 = matchController.getMatch().currentPlayer();

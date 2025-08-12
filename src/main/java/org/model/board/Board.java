@@ -567,13 +567,13 @@ public class Board implements MoveResolver
 			case MINE_LANDS_ON_MINE ->
 			{
 				boardLayout.remove(position);
-				boardStatistics.incrementClearMines(((Mine) placedEntity).playerID());
+				boardStatistics.incrementClearMines(((Mine) placedEntity).playerID(), true);
 			}
 
 			case MINE_LANDS_ON_ROCK ->
 			{
 				boardLayout.remove(position);
-				boardStatistics.incrementClearMines(((Mine) placedEntity).playerID());
+				boardStatistics.incrementClearMines(((Mine) placedEntity).playerID(), false);
 				spawnRock();
 			}
 

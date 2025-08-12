@@ -1,9 +1,7 @@
 package org.model.board.stats;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.lang.reflect.Array;
+import java.util.*;
 
 public class StatHolder
 {
@@ -27,8 +25,10 @@ public class StatHolder
                  (z.B. Anzahl der Felder, die ein Schiff tatsächlich zurückgeworfen wird)
     */
     int hitsOnShips = 0;        /// Spieler trifft Gegner per  Broadside, Ram, Hook
-    int shipCollisions = 0;     /// Spieler wird getroffen von Broadside, Ram, Hook
+    int targetedByShips = 0;    /// Spieler wird getroffen von Broadside, Ram, Hook
     int clearMines = 0;         /// Spieler entfernt Hindernis (außer Schiff) per Mine
+    int destroyedMines = 0;     /// Spieler entfernt Mine per Mine
+    int destroyedRocks = 0;     /// Spieler entfernt Rock per Mine
     int damageMines = 0;        /// Spieler trifft Schiff per Mine (direkt/indirekt)
     int mineCollisions = 0;     /// Spieler wurde durch Mine getroffen (direkt, indirekt, drift)
     int rockCollisions = 0;     /// Spieler wurde durch Rock getroffen
@@ -65,7 +65,7 @@ public class StatHolder
 
         sb.append("\n-- Hits --\n");
         sb.append(String.format("Hits on Ships        : %d\n", hitsOnShips));
-        sb.append(String.format("shipCollisions       : %d\n", shipCollisions));
+        sb.append(String.format("shipCollisions       : %d\n", targetedByShips));
         sb.append(String.format("clearMines           : %d\n", clearMines));
         sb.append(String.format("damageMines          : %d\n", damageMines));
         sb.append(String.format("mineCollisions       : %d\n", mineCollisions));
@@ -125,9 +125,9 @@ public class StatHolder
         return hitsOnShips;
     }
 
-    public int shipCollisions()
+    public int targetedByShips()
     {
-        return shipCollisions;
+        return targetedByShips;
     }
 
     public int clearMines()
@@ -159,4 +159,29 @@ public class StatHolder
     {
         return processingTimes;
     }
+
+    public Long sumProcessingTime()
+    {
+        Long totalTimes = 0L;
+        for (Long time : processingTimes)
+        {
+            totalTimes += time;
+        }
+        return totalTimes;
+    }
+
+    public Long meanProcessingTime()
+    {
+        return sumProcessingTime() / processingTimes.size();
+    }
+
+    public Long medianProcessingTime()
+    {
+        List<Long> sortedTimes = processingTimes;
+        Collections.sort(sortedTimes);
+        return sortedTimes.get(sortedTimes.size() / 2);
+    }
+
+
+
 }

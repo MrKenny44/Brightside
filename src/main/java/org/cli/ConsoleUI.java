@@ -90,7 +90,7 @@ public class ConsoleUI implements MatchObserver
         controller.checkAndHandleNextPlayer();
         while (running)
         {
-            if (!controller.isComputerPlayerProcessing())
+            if (!controller.computerPlayerIsProcessing())
             {
                 switch (uiState)
                 {

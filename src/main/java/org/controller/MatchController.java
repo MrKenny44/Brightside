@@ -254,8 +254,7 @@ public class MatchController implements ObserverSubject
 
 	private void handleComputerPlayer()
 	{
-		List<CardMoveRelation> selectedComputerMoves
-				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+		List<CardMoveRelation> selectedComputerMoves = selectMoves();
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
 			currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
@@ -279,6 +278,18 @@ public class MatchController implements ObserverSubject
 			match.boardStatistics().printStats();
 			printWinnersList();
 		}
+	}
+
+	private List<CardMoveRelation> selectMoves()
+	{
+		long startingTime = System.currentTimeMillis();
+		List<CardMoveRelation> selectedComputerMoves
+				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+		long endingTime = System.currentTimeMillis();
+		long processingTime = endingTime - startingTime;
+		match.boardStatistics()
+				.collectProcessingTime(currentPlayer().getPlayerID(), processingTime);
+		return selectedComputerMoves;
 	}
 
 	private Card findEquivalentCard(Card played)
@@ -401,7 +412,7 @@ public class MatchController implements ObserverSubject
 		return match.findPlayerByID(id);
 	}
 
-	public boolean isComputerPlayerProcessing()
+	public boolean computerPlayerIsProcessing()
 	{
 		return computerPlayerProcessing;
 	}

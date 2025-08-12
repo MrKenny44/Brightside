@@ -37,9 +37,6 @@ public class MoveTree
         this.strategy = botStrategy;
         startTimer(10);
         buildTree(root, matchSimulation);
-
-
-
     }
 
     public MoveTree(MatchSimulation matchSimulation,

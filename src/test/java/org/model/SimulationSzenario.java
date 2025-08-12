@@ -10,8 +10,12 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
+import org.model.player.ClosedBot;
+import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MatchSimulation;
+import org.model.player.strategy.MaximizeGain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class SimulationSzenario
@@ -24,6 +28,26 @@ public class SimulationSzenario
     {
         matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(createMatch(playerCount, cardSelection));
+    }
+
+    public SimulationSzenario(int playerCount,
+                               int cpuPlayersCount,
+                               Card...cardSelection)
+    {
+        matchSimulation = new MatchSimulation();
+        matchSimulation.createSimulation(createMatchWithStartingCPU(playerCount,
+                createCPUPlayers(cpuPlayersCount), cardSelection));
+    }
+
+    private List<ComputerPlayer> createCPUPlayers(int amount)
+    {
+        List<ComputerPlayer> players = new ArrayList<>();
+        for(int i = 0; i < amount; i++)
+        {
+            ComputerPlayer p = new ClosedBot(new MaximizeGain());
+            players.add(p);
+        }
+        return players;
     }
 
     public SimulationSzenario withShipCloseBy(int relativeLane, int relativeProgress)
@@ -93,6 +117,21 @@ public class SimulationSzenario
         return new Setup()
                 .withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress)
                 .withHumanPlayers(playerCount)
+                .withCards(List.of(cards))
+                .withRockSpawner(new InactiveRockSpawner())
+                .build()
+                .getMatch();
+    }
+
+    private Match createMatchWithStartingCPU(int playerCount,
+                                             List<ComputerPlayer> computerPlayers,
+                                             Card... cards)
+    {
+        return new Setup()
+                .withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress)
+                .withHumanPlayers(playerCount)
+                .withComputerPlayers(computerPlayers)
+                .withStartingPlayer(computerPlayers.getFirst())
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build()
