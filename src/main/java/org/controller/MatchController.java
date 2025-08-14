@@ -14,6 +14,7 @@ import org.observer.UIState;
 import org.saveload.Persistence;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -122,40 +123,59 @@ public class MatchController implements MatchProxy
 		return match.activePlayers().size() != numberPlayersBefore;
 	}
 
-    @Override
-	public void chooseCard(Card chosenCard)
-	{
-		if(match.isRunning())
-		{
-			resetGUIParameters();
-			this.lockedCard = chosenCard;
-			possibleTargets = chosenCard.possibleTargets(
-					match.board(),
-					match.currentPlayerPosition(),
-					match.currentPlayer()
-			);
+    public void chooseCard(Card chosenCard)
+    {
+        if(match.isRunning())
+        {
+            resetGUIParameters();
+            this.lockedCard = chosenCard;
+            possibleTargets = chosenCard.possibleTargets(
+                    match.board(),
+                    match.currentPlayerPosition(),
+                    match.currentPlayer()
+            );
 
-			if (possibleTargets.isEmpty())
-			{
-				requiredFields = -1; // Error: "No possible target"
-			}
-			else
-			{
-				switch (chosenCard)
-				{
-					case LayMines _ -> setAmountOfTargets(2);
-					case Ram _, Steer _, Hook _, Maneuver _
-							-> setAmountOfTargets(1);
-					default ->
-					{ // Forward, Forward2, Broadside L, Broadside R
+            if (possibleTargets.isEmpty())
+            {
+                requiredFields = -1; // Error: "No possible target"
+            }
+            else
+            {
+                switch (chosenCard)
+                {
+                    case LayMines _ -> setAmountOfTargets(2);
+                    case Ram _, Steer _, Hook _, Maneuver _
+                            -> setAmountOfTargets(1);
+                    default ->
+                    { // Forward, Forward2, Broadside L, Broadside R
+						/*
 						targets = new Coordinate[0];
 						executeMove();
 						requiredFields = 0;
-					}
-				}
-			}
-		}
+						 */
+                        setAmountOfTargets(0);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+	public void chooseCardAndExecute(Card chosenCard)
+	{
+        chooseCard(chosenCard);
+        executeMoveIfReady();
 	}
+
+    public void executeMoveIfReady()
+    {
+        if(lockedCard == null || targets == null)
+            return;
+        if(targetIndex == targets.length)
+        {
+            executeMove();
+        }
+    }
 
 	private void setAmountOfTargets(int amount)
 	{
@@ -164,40 +184,42 @@ public class MatchController implements MatchProxy
 		notifyObservers(UIState.COORD);
 	}
 
+    public void setTarget(Coordinate target)
+    {
+        if(lockedCard == null)
+        {
+            return;
+        }
+
+        if (!possibleTargets.contains(target))
+        {
+            return;
+        }
+
+        for (int i = 0; i < targets.length && targets.length > 1; i++)
+        {
+            // Remove the target, if changed mind (e.g., taking mine back)
+            if (targets[i] != null && targets[i].equals(target))
+            {
+                targets[i] = null;
+                targets = removeEmptyElements();
+                targetIndex--;
+                return;
+            }
+        }
+        this.targets[targetIndex] = target;
+        if (targetIndex != targets.length )
+        {
+            targetIndex++;
+            notifyObservers(UIState.COORD);
+        }
+    }
+
     @Override
-	public void setTarget(Coordinate target)
+	public void setTargetAndExecuteMove(Coordinate target)
 	{
-		if(lockedCard == null)
-		{
-			return;
-		}
-
-		if (!possibleTargets.contains(target))
-		{
-			return;
-		}
-
-		for (int i = 0; i < targets.length && targets.length > 1; i++)
-		{
-			// Remove the target, if changed mind (e.g., taking mine back)
-			if (targets[i] != null && targets[i].equals(target))
-			{
-				targets[i] = null;
-				targets = removeEmptyElements();
-				targetIndex--;
-				return;
-			}
-		}
-		this.targets[targetIndex] = target;
-		if (targetIndex == targets.length - 1)
-		{
-			executeMove();
-		}
-		else
-		{
-			targetIndex++;
-			notifyObservers(UIState.COORD);
-		}
+        setTarget(target);
+        executeMoveIfReady();
 	}
 
 	private Coordinate[] removeEmptyElements()
@@ -235,7 +257,7 @@ public class MatchController implements MatchProxy
 		lockedCard = null;
 		targets = null;
 		targetIndex = 0;
-		requiredFields = -1;
+		requiredFields = 0;
 		possibleTargets.clear();
 		hoverTargets.clear();
 	}

@@ -168,7 +168,7 @@ public class ConsoleUI implements MatchObserver
                 int lane = (char) (coord.charAt(0) - 65 + 1);
                 int progress = Integer.parseInt(coord.substring(1));
                 Coordinate c = new Coordinate(lane, progress);
-                controller.setTarget(c);
+                controller.setTargetAndExecuteMove(c);
             }
             else if(coord.equals("back"))
             {
@@ -265,7 +265,7 @@ public class ConsoleUI implements MatchObserver
                 if(cardIsInBound(index))
                 {
                     Card c = controller.currentHand().get(index);
-                    controller.chooseCard(c);
+                    controller.chooseCardAndExecute(c);
                     if(playingCardIsNotPossible())
                     {
                         Printer.printAsWarning("Karte kann nicht gespielt werden.");

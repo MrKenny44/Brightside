@@ -50,6 +50,7 @@ public class FieldPanel extends JPanel
 			{
 				super.mousePressed(e);
 				matchPanel.setTarget(new Coordinate(lane, progress));
+                matchPanel.executeMoveIfReady();
 			}
 
 			@Override

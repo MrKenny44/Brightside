@@ -6,7 +6,6 @@ import org.gui.scoreboard.Scoreboard;
 import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
 import org.model.board.Coordinate;
-import org.model.player.HumanPlayer;
 import org.model.player.Player;
 import org.model.cards.Card;
 import org.model.entities.Entity;
@@ -18,8 +17,6 @@ import java.awt.*;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.ActionEvent;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 import java.util.HashMap;
 import java.util.List;
 
@@ -125,13 +122,19 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 	public void chooseCard(Card card)
 	{
-		this.controller.chooseCard(card);
+		this.controller.chooseCardAndExecute(card);
 		this.updateAll();
 	}
 
+    public void executeMoveIfReady()
+    {
+        this.controller.executeMoveIfReady();
+        this.updateAll();
+    }
+
 	public void setTarget (Coordinate target)
 	{
-		controller.setTarget(target);
+		controller.setTargetAndExecuteMove(target);
 		this.updateAll();
 	}
 

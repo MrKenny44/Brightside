@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public interface MatchProxy extends ObserverSubject, AutoCloseable {
-    void setTarget(Coordinate c);
+    void setTargetAndExecuteMove(Coordinate c);
 
     void endTurn();
 
@@ -23,7 +23,7 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable {
 
     void checkAndHandleNextPlayer();
 
-    void chooseCard(Card c);
+    void chooseCardAndExecute(Card c);
 
     boolean computerPlayerIsProcessing();
 
@@ -58,4 +58,6 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable {
     HashMap<Coordinate, Entity> board();
 
     Match getMatch();
+
+    void executeMoveIfReady();
 }
