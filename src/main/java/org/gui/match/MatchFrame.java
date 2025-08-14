@@ -1,8 +1,8 @@
 package org.gui.match;
 
+import org.controller.MatchProxy;
 import org.gui.util.Gallery;
 import org.gui.windowManager.WindowManager;
-import org.controller.MatchController;
 import javax.swing.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -11,7 +11,7 @@ public class MatchFrame extends JFrame
 {
 	public MatchFrame(
 			WindowManager windowManager,
-			MatchController controller,
+			MatchProxy controller,
 			int boardWidth,
 			int boardHeight)
 	{

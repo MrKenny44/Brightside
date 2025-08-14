@@ -11,7 +11,6 @@ import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
 import org.observer.UIState;
-import org.observer.ObserverSubject;
 import org.saveload.Persistence;
 
 import java.util.ArrayList;
@@ -23,7 +22,7 @@ import java.util.concurrent.TimeUnit;
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
  * Informationen an die grafische Oberfläche.</p>
  */
-public class MatchController implements ObserverSubject
+public class MatchController implements MatchProxy
 {
 
 	private final Match match;
@@ -67,6 +66,7 @@ public class MatchController implements ObserverSubject
 		}
 	}
 
+    @Override
 	public void checkAndHandleNextPlayer()
 	{
 		if(match.isRunning())
@@ -122,6 +122,7 @@ public class MatchController implements ObserverSubject
 		return match.activePlayers().size() != numberPlayersBefore;
 	}
 
+    @Override
 	public void chooseCard(Card chosenCard)
 	{
 		if(match.isRunning())
@@ -163,6 +164,7 @@ public class MatchController implements ObserverSubject
 		notifyObservers(UIState.COORD);
 	}
 
+    @Override
 	public void setTarget(Coordinate target)
 	{
 		if(lockedCard == null)
@@ -223,7 +225,7 @@ public class MatchController implements ObserverSubject
 		return targets;
 	}
 
-
+    @Override
 	public int targetIndex()
 	{
 		return targetIndex;
@@ -244,6 +246,7 @@ public class MatchController implements ObserverSubject
 		return match.numberRounds();
 	}
 
+    @Override
 	public void endTurn()
 	{
 		match.endTurn();
@@ -304,6 +307,7 @@ public class MatchController implements ObserverSubject
 		return null;
 	}
 
+    @Override
 	public void resetTurn()
 	{
 		matchCaretaker.restoreState(match);
@@ -311,51 +315,61 @@ public class MatchController implements ObserverSubject
 		notifyObservers(UIState.IDLE);
 	}
 
-	public boolean saveMatch(Persistence repo, String matchIdentification)
+    @Override
+    public boolean saveMatch(Persistence repo, String matchIdentification)
 	{
 		return repo.save(matchIdentification, match);
 	}
 
+    @Override
 	public HashMap<Coordinate, Entity> board()
 	{
 		return match.board().boardLayout();
 	}
 
+    @Override
 	public Player currentPlayer()
 	{
 		return match.findPlayerInActives(match.currentPlayer());
 	}
 
+    @Override
 	public List<Card> currentHand()
 	{
 		return match.findPlayerInActives(match.currentPlayer()).loadout().hand();
 	}
 
+    @Override
 	public Match getMatch()
 	{
 		return match;
 	}
 
+    @Override
 	public List<Coordinate> possibleTargets()
 	{
 		return possibleTargets;
 	}
 
+    @Override
 	public int requiredFields()
 	{
 		return requiredFields;
 	}
 
+    @Override
 	public boolean isGameOver()
 	{
 		return !match.isRunning();
 	}
 
+    @Override
 	public List<Integer> winners()
 	{
 		return match.board().winners();
 	}
 
+    @Override
 	public void setHoverTargets(Card card)
 	{
 		if(lockedCard != null && card != null && !lockedCard.equals(card))
@@ -377,16 +391,19 @@ public class MatchController implements ObserverSubject
 		}
 	}
 
+    @Override
 	public List<Coordinate> hoverTargets()
 	{
 		return hoverTargets;
 	}
 
+    @Override
 	public String getTranscript()
 	{
 		return match.getTranscript();
 	}
 
+    @Override
 	public boolean currentPlayerIsHuman()
 	{
 		return currentPlayer() instanceof HumanPlayer;
@@ -397,31 +414,35 @@ public class MatchController implements ObserverSubject
 		return currentPlayer() instanceof ComputerPlayer;
 	}
 
+    @Override
 	public int findPlayerIndex(int id)
 	{
 		return match.players().indexOf(match.findPlayerByID(id));
 	}
 
+    @Override
 	public int findPlayerIndex(Player player)
 	{
 		return match.players().indexOf(player);
 	}
 
+    @Override
 	public Player findPlayerByID(int id)
 	{
 		return match.findPlayerByID(id);
 	}
 
+    @Override
 	public boolean computerPlayerIsProcessing()
 	{
 		return computerPlayerProcessing;
 	}
 
+    @Override
 	public void pauseMatch()
 	{
 		match.setRunning(false);
 	}
-
 
 	private void printWinnersList()
 	{

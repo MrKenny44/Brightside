@@ -1,6 +1,7 @@
 package org.cli;
 
-import org.controller.MatchController;
+//import org.controller.MatchController;
+import org.controller.MatchProxy;
 import org.model.board.Coordinate;
 import org.model.board.MeanRockSpawner;
 import org.model.cards.Card;
@@ -23,7 +24,7 @@ import java.util.*;
 public class ConsoleUI implements MatchObserver
 {
 
-    MatchController controller;
+    MatchProxy controller;
     Scanner scanner;
 
     boolean running;

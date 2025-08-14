@@ -1,8 +1,8 @@
 package org.gui.match;
 
+import org.controller.MatchProxy;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
-import org.controller.MatchController;
 import org.model.match.Loadout;
 import org.gui.util.TileSheet;
 import org.observer.UIState;
@@ -27,9 +27,9 @@ public class SouthPanel extends JPanel
 	private final JLabel drawPileNumber = new JLabel();
 	private final JLabel discardPileNumber = new JLabel();
 	private final BufferedImage cardBack = Gallery.loadPicture("/cards/CardBack.png");
-	private final MatchController controller;
+	private final MatchProxy controller;
 
-	public SouthPanel(MatchPanel matchPanel, MatchController controller)
+	public SouthPanel(MatchPanel matchPanel, MatchProxy controller)
 	{
 		this.controller = controller;
 		this.setLayout(new BorderLayout());

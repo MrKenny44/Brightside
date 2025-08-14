@@ -1,6 +1,5 @@
 package org.model.board.stats;
 
-
 import org.controller.MatchController;
 import org.junit.jupiter.api.Test;
 import org.model.SimulationSzenario;

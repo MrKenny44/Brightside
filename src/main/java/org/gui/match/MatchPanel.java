@@ -1,10 +1,10 @@
 package org.gui.match;
 
+import org.controller.MatchProxy;
 import org.gui.util.Gallery;
 import org.gui.scoreboard.Scoreboard;
 import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
-import org.controller.MatchController;
 import org.model.board.Coordinate;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
@@ -29,7 +29,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 	private final static int SCOREBOARD_HEIGHT = 100;
 	private static final int LOAD_DELAY = 500;
 
-	private final MatchController controller;
+	private final MatchProxy controller;
 	public WindowManager windowManager;
 	public Gallery gallery;
 
@@ -42,7 +42,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 	Timer tileChangeTimer;
 
 	public MatchPanel(
-			MatchController controller,
+			MatchProxy controller,
 			WindowManager windowManager,
 			int boardWidth,
 			int boardHeight)
@@ -113,7 +113,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 		return this.controller.currentHand();
 	}
 
-	public MatchController controller()
+	public MatchProxy controller()
 	{
 		return this.controller;
 	}

@@ -1,8 +1,8 @@
 package org.gui.scoreboard;
 
+import org.controller.MatchProxy;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
-import org.controller.MatchController;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
@@ -13,12 +13,12 @@ public class Scoreboard extends JPanel
 {
 	int border = 15;
 	JTable scoreboardTable;
-	transient MatchController controller;
+	transient MatchProxy controller;
 	Gallery gallery;
 	String[] columnNames = {"Platz", "Spieler"};
 	String[][] values;
 
-	public Scoreboard(MatchController controller)
+	public Scoreboard(MatchProxy controller)
 	{
 		this.controller = controller;
 		this.gallery = Gallery.galleryInstance();
