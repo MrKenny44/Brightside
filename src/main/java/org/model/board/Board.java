@@ -1,5 +1,6 @@
 package org.model.board;
 
+import org.model.board.stats.BoardStatistics;
 import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
@@ -36,6 +37,8 @@ public class Board implements MoveResolver
 	private final List<Integer> winners = new ArrayList<>();
 
 	private RockSpawner rockSpawner = new RandomRockSpawner();
+
+	private BoardStatistics boardStatistics = new BoardStatistics();
 
 	public Board(int maxLane, int maxProgress, RockSpawner rockSpawningStrategy)
 	{
@@ -100,6 +103,18 @@ public class Board implements MoveResolver
 		rockSpawner.prepareRocks(this);
 
 		return this;
+	}
+
+	@Override
+	public void setBoardStatistics(BoardStatistics boardStatistics)
+	{
+		this.boardStatistics = boardStatistics;
+	}
+
+	@Override
+	public BoardStatistics boardStatistics()
+	{
+		return boardStatistics;
 	}
 
 	@Override
@@ -179,6 +194,8 @@ public class Board implements MoveResolver
 			}
 			else
 			{
+				boardStatistics.incrementPathMoved(playerID, origin, target);
+				boardStatistics.incrementMovementBasedOnDirection(playerID, direction);
 				result = result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -189,6 +206,8 @@ public class Board implements MoveResolver
 		}
 		return result;
 	}
+
+
 
 	public Board moveShip(int playerID, Direction direction)
 	{
@@ -205,6 +224,8 @@ public class Board implements MoveResolver
 		}
 		else
 		{
+			boardStatistics.incrementPathMoved(playerID, origin, target);
+			boardStatistics.incrementMovementBasedOnDirection(playerID, direction);
 			return this
 				.clear(origin)
 				.placeEntity(target, movedShip);
@@ -243,6 +264,7 @@ public class Board implements MoveResolver
 			var origin = originAndShip.e1();
 			var movedShip = originAndShip.e2();
 
+			boardStatistics.incrementPathMoved(id, origin, target);
 			clear(origin);
 			placeEntity(target, movedShip);
 		}
@@ -271,6 +293,8 @@ public class Board implements MoveResolver
 			if(hitShip.isPresent())
 			{
 				hitShipId = Optional.of(hitShip.get().playerID());
+				boardStatistics.incrementHitsOnShips(id);
+				boardStatistics.incrementShipCollisions(hitShip.get().playerID());
 				break;
 			}
 		}
@@ -278,6 +302,7 @@ public class Board implements MoveResolver
 		hitShipId.ifPresent(this::setBack);
 
 		moveShip(id, direction.opposite());
+
 
 		return this;
 	}
@@ -334,7 +359,7 @@ public class Board implements MoveResolver
 		{
 			for(var target : targets)
 			{
-				placeEntity(target, new Mine());
+				placeEntity(target, new Mine(id));
 			}
 		}
 
@@ -385,6 +410,7 @@ public class Board implements MoveResolver
 		{
 			clear(origin);
 			placeEntity(target, movingShip);
+			boardStatistics.incrementPathMoved(id, origin, target);
 		}
 
 		return this;
@@ -427,6 +453,8 @@ public class Board implements MoveResolver
 
 			moveShip(targetID, rammingDirection);
 			moveShip(id, rammingDirection.opposite());
+			boardStatistics.incrementHitsOnShips(id);
+			boardStatistics.incrementShipCollisions(targetID);
 		}
 
 		return this;
@@ -470,6 +498,8 @@ public class Board implements MoveResolver
 			var victimMovement = Direction.BACKWARD;
 			moveShip(id, ownMovement);
 			moveShip(targetID, victimMovement);
+			boardStatistics.incrementHitsOnShips(id);
+			boardStatistics.incrementShipCollisions(targetID);
 		}
 
 		return this;
@@ -509,6 +539,7 @@ public class Board implements MoveResolver
 			if (isOnLastProgress(placedShipID) && !winners.contains(placedShipID))
 			{
 				winners.add(placedShipID);
+				boardStatistics.setPlace(placedShipID);
 				var shipPosition = findShip(placedShipID).e1();
 				this.clear(shipPosition);
 			}
@@ -533,27 +564,41 @@ public class Board implements MoveResolver
 					-> throw new RuntimeException(
 							"Cannot put ship on other ship. This case needs checking.");
 
-			case MINE_LANDS_ON_MINE
-					-> boardLayout.remove(position);
+			case MINE_LANDS_ON_MINE ->
+			{
+				boardLayout.remove(position);
+				boardStatistics.incrementClearMines(((Mine) placedEntity).playerID(), true);
+			}
 
 			case MINE_LANDS_ON_ROCK ->
 			{
 				boardLayout.remove(position);
+				boardStatistics.incrementClearMines(((Mine) placedEntity).playerID(), false);
 				spawnRock();
 			}
 
-			case MINE_LANDS_ON_SHIP
-					-> setBack(((Ship) preexistingEntity).playerID());
+			case MINE_LANDS_ON_SHIP ->
+			{
+				var shipID = ((Ship) preexistingEntity).playerID();
+				boardStatistics.incrementMineCollisions(shipID);
+				boardStatistics.incrementDamageMines(((Mine) placedEntity).playerID());
+				setBack(shipID);
+			}
 
 			case SHIP_LANDS_ON_MINE ->
 			{
 				boardLayout.put(position, placedEntity);
-				setBack(((Ship) placedEntity).playerID());
+				var shipID = ((Ship) placedEntity).playerID();
+				boardStatistics.incrementMineCollisions(shipID);
+				boardStatistics.incrementDamageMines(((Mine) preexistingEntity).playerID());
+				setBack(shipID);
 			}
 			case SHIP_LANDS_ON_ROCK ->
 			{
 				boardLayout.put(position, placedEntity);
-				setBack(((Ship) placedEntity).playerID());
+				var shipID = ((Ship) placedEntity).playerID();
+				boardStatistics.incrementRockCollisions(shipID);
+				setBack(shipID);
 				spawnRock();
 			}
 		}
@@ -586,25 +631,26 @@ public class Board implements MoveResolver
 	Board setBack(int playerID)
 	{
 		var movements = new Direction[]{Direction.BACKWARD, Direction.BACKWARD};
-
 		return moveShip(playerID, movements);
 	}
 
 	@Override
 	public Board driftMines()
 	{
-		var minePositions = boardLayout.entrySet().stream()
+		var minesWithPositions = boardLayout.entrySet().stream()
 				.filter(entry -> entry.getValue().isMine())
-				.map(Map.Entry::getKey)
-				.sorted(Comparator.comparingInt(Coordinate::progress))
+				.sorted(Comparator.comparingInt(entry -> entry.getKey().progress()))
+				.map(entry -> Map.entry(entry.getKey(), (Mine) entry.getValue()))
 				.toList();
 
-		minePositions
-			.forEach(this::clear);
 
-		minePositions.stream()
-			.map(Direction.BACKWARD::appliedTo)
-			.forEach( coord -> placeEntity(coord, new Mine()) );
+		minesWithPositions.forEach(entry -> clear(entry.getKey()));
+
+		minesWithPositions.forEach(entry ->
+		{
+			Coordinate newCoord = Direction.BACKWARD.appliedTo(entry.getKey());
+			placeEntity(newCoord, entry.getValue());
+		});
 
 		return this;
 	}

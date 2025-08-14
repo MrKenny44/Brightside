@@ -6,7 +6,7 @@ import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.match.Match;
 import org.model.match.Setup;
-import org.model.player.SimulationSzenario;
+import org.model.SimulationSzenario;
 import org.model.player.strategy.*;
 import org.model.moves.ForwardMove;
 import org.model.moves.Move;
@@ -30,39 +30,7 @@ public class MoveTreeTest
         botStrategy = new MaximizeGain();
     }
 
-    /*
-    @Test
-    void time_tree_creation()
-    {
-        Match match = createMatch(new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(),new Steer(), new Steer(), new Steer());
-        matchSim.createSimulation(match);
-        matchSim.getSimulation()
-                .findPlayerInActives(matchSim.getSimulation().currentPlayer())
-                .loadout()
-                .drawCards(9);
-        Long startingTime = System.currentTimeMillis();
-        new MoveTree(matchSim, botStrategy);
-        Long currentTime = System.currentTimeMillis();
-        System.out.println(currentTime - startingTime + "ms");
-        //assertTrue(currentTime-startingTime < 10000);
-    }
-
-
-    @Test
-    void print_tree()
-    {
-        Match match = createMatch(new Steer(),new Steer(),new Steer(),new Steer(),new Steer(), new Steer(), new Steer());
-        matchSim.createSimulation(match);
-        matchSim.getSimulation()
-                .findPlayerInActives(matchSim.getSimulation().currentPlayer())
-                .loadout()
-                .drawCards(9);
-        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
-        //moveTree.printTree(moveTree.getRoot(), "");
-        //System.out.println(moveTree.currentNumberOfNodes);
-        //assertTrue(true);
-    }
-    */
+    // all cards: new ForwardOne(), new ForwardOne(), new ForwardTwo(), new Steer(), new Steer(), new Steer(), new LayMines(), new Hook(), new Ram(), new Maneuver(), new BroadsideRight(), new BroadsideLeft()
 
     @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively()
@@ -136,7 +104,8 @@ public class MoveTreeTest
                 .loadout()
                 .drawCards(10);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy, 4);
-        assertEquals(moveTree.getMaxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot()));
+
+        assertEquals(moveTree.getMaxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot())-1);
     }
 
     @Test
@@ -167,15 +136,30 @@ public class MoveTreeTest
                         && optimalSequence.get(2).getClass().equals(calculatedSequence.get(2).move().getClass()));
     }
 
+    @Test
+    void if_tree_contains_winning_move_highest_score_node_is_greater_than_winning_score()
+    {
+        Match match = new SimulationSzenario(2, new ForwardOne(), new Steer(), new Steer())
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .build()
+                .getSimulation();
+        matchSim.createSimulation(match);
+        MoveTree moveTree = new MoveTree(matchSim, botStrategy);
+        moveTree.findSmartestMoves();
+        int score = moveTree.highestScoreNode.getScore();
+        assertTrue(score >= HeuristicEvaluation.winningScore);
+    }
+
     private Match createMatch(Card... cards)
     {
         return new Setup()
-                .withBoard(5,8)
+                .withBoard(5,12)
                 .withHumanPlayers(2)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build()
                 .getMatch();
     }
+
 
 }

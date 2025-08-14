@@ -9,6 +9,7 @@ import org.model.cards.*;
 import org.model.entities.Mine;
 import org.model.entities.Ship;
 import org.model.match.Setup;
+import org.model.moves.ForwardMove;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
@@ -147,7 +148,7 @@ class MatchControllerTest
 	void choosing_target_that_is_a_mine_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default()
 	{
 		Coordinate currentPlayerPosition = matchController.getMatch().currentPlayerPosition();
-		matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine());
+		matchController.getMatch().board().placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine(-1));
 		matchController.chooseCard(new Maneuver());
 		matchController.setTarget(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
 
@@ -261,14 +262,75 @@ class MatchControllerTest
 				.withComputerPlayers(players)
 				.withStartingPlayer(p)
 				.build();
-		int currentplayer = matchController.getMatch().currentPlayer();
+		int currentPlayer = matchController.getMatch().currentPlayer();
 		matchController.checkAndHandleNextPlayer();
-		while (matchController.isComputerPlayerProcessing())
+		while (matchController.computerPlayerIsProcessing())
 		{
-
 		}
 		int currentplayer2 = matchController.getMatch().currentPlayer();
-		assertNotEquals(currentplayer, currentplayer2);
+		assertNotEquals(currentPlayer, currentplayer2);
+	}
+
+	@Test
+	void if_player_wins_next_player_is_picked()
+	{
+		matchController = new Setup()
+				.withHumanPlayers(3)
+				.withRockSpawner(new InactiveRockSpawner())
+				.build();
+		int currentPlayerBefore = matchController.getMatch().currentPlayer();
+		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
+		matchController.getMatch().executeMove(move);
+		matchController.chooseCard(new ForwardTwo());
+		int currentPlayerAfter = matchController.getMatch().currentPlayer();
+		assertNotEquals(currentPlayerBefore, currentPlayerAfter);
+	}
+
+	@Test
+	void if_player_wins_last_game_is_over()
+	{
+		matchController = new Setup()
+				.withHumanPlayers(2)
+				.withRockSpawner(new InactiveRockSpawner())
+				.build();
+		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
+		matchController.getMatch().executeMove(move);
+		matchController.chooseCard(new ForwardTwo());
+		assertTrue(matchController.isGameOver());
+	}
+
+	@Test
+	void if_target_is_being_set_but_no_card_chosen_nothing_happens()
+	{
+		matchController = new Setup()
+				.withHumanPlayers(2)
+				.withRockSpawner(new InactiveRockSpawner())
+				.build();
+		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
+		matchController.getMatch().executeMove(move);
+		Coordinate position = matchController.getMatch().currentPlayerPosition();
+		Coordinate target = new Coordinate(position.lane(), position.progress()+1);
+		matchController.setTarget(target);
+		Coordinate positionAfter = matchController.getMatch().currentPlayerPosition();
+		//matchController.chooseCard(new ForwardTwo());
+		assertEquals(position, positionAfter);
+	}
+
+	@Test
+	void if_target_is_being_set_that_is_not_in_possibles_nothings_happens()
+	{
+		matchController = new Setup()
+				.withHumanPlayers(2)
+				.withRockSpawner(new InactiveRockSpawner())
+				.build();
+		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
+		matchController.getMatch().executeMove(move);
+		Coordinate position = matchController.getMatch().currentPlayerPosition();
+		Coordinate target = new Coordinate(position.lane(), position.progress()+1);
+		Coordinate positionAfter = matchController.getMatch().currentPlayerPosition();
+		matchController.chooseCard(new Steer());
+		matchController.setTarget(target);
+		assertEquals(position, positionAfter);
 	}
 
 }

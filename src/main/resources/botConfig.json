@@ -2,40 +2,30 @@
   "computerplayers" : {
     "ClosedBot" : [
       {
-        "displayName" : "General Gain",
+        "displayName" : "Navi",
         "strategy" : "org.model.player.strategy.MaximizeGain",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so schnell wie möglich ins Ziel zu kommen.\nEr beachtet seine Mitspieler kaum."
       },
       {
-        "displayName" : "Pirate Pain",
+        "displayName" : "Pirat",
         "strategy" : "org.model.player.strategy.MaximizePain",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so viel Schaden wie möglich bei seinen Mitstreitern zu verursachen.\nEr hat keinerlei Gewinnabsicht sondern bleibt stets in der Nähe der anderen Schiffe."
       }
     ],
     "AdaptiveBot" : [
       {
-        "displayName" : "TurnBased-GP",
+        "displayName" : "Mal-so-mal-so",
         "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
         "states" :
         [
           "org.model.player.state.GainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner wechselt jede Runde seine Strategie zwischen Navigator und Pirat."
       },
+
       {
-        "displayName" : "TurnBased-GGP",
-        "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
-        "states" :
-        [
-          "org.model.player.state.GainState",
-          "org.model.player.state.GainState",
-          "org.model.player.state.PainState"
-        ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
-      },
-      {
-        "displayName" : "TurnBased-GPP",
+        "displayName" : "Zwei Drittel Terror",
         "strategy" : "org.model.player.stateDecision.TurnBasedSwitching",
         "states" :
         [
@@ -43,38 +33,144 @@
           "org.model.player.state.PainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "In 2 von 3 Runden ist dieser Gegner dein größter Alptraum."
       },
       {
-        "displayName" : "VicinitySensitive",
+        "displayName" : "Leuchtturm",
         "strategy" : "org.model.player.stateDecision.VicinitySensitive",
         "states" :
         [
           "org.model.player.state.GainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Sobald dieser Gegner genügend Ziele im Visier hat, wird er aggressiv."
       },
       {
-        "displayName" : "CardSensitive",
+        "displayName" : "Tunnelblick",
         "strategy" : "org.model.player.stateDecision.CardSensitive",
         "states" :
         [
           "org.model.player.state.GainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner ist ausschließlich auf seine Karten fixiert."
       }
     ,
       {
-        "displayName" : "VicinityAndCardSensitive",
+        "displayName" : "Stratege",
         "strategy" : "org.model.player.stateDecision.VicinityAndCardSensitive",
         "states" :
         [
           "org.model.player.state.GainState",
           "org.model.player.state.PainState"
         ],
-        "strategyDescription" : "Dieser Gegner variiert seine Strategie abhängig von der Situation auf dem Spielfeld. Somit vereint er das Vorgehen von [Name1] und [Name2]."
+        "strategyDescription" : "Dieser Gegner kombiniert die Strategien von Leuchtturm und Tunnelblick."
+      },
+      {
+        "displayName" : "KomBo",
+        "strategy" : "org.model.player.stateDecision.WaitForOpportunity",
+        "states" :
+        [],
+        "strategyDescription" : "Dieser Gegner wartet ab und spielt dann blitzartig eine sinnvolle Kombination."
+      },
+      {
+        "displayName" : "Spätzünder",
+        "strategy" : "org.model.player.stateDecision.PhaseDriven",
+        "states" : [],
+        "stateDeciders" :
+        [
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.CardSensitive",
+            "states" :
+            [
+              "org.model.player.state.GainState",
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.VicinityAndCardSensitive",
+            "states" :
+            [
+              "org.model.player.state.GainState",
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.GainState"
+            ]
+          }
+        ],
+        "strategyDescription" : "Dieser Gegner wird mit jedem Schritt nach vorne immer zielstrebiger."
+      },
+      {
+        "displayName" : "Spielverderber",
+        "strategy" : "org.model.player.stateDecision.PhaseDriven",
+        "states" : [],
+        "stateDeciders" :
+        [
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.GainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.VicinitySensitive",
+            "states" :
+            [
+              "org.model.player.state.GainState",
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.PainState"
+            ]
+          }
+        ],
+        "strategyDescription" : "Dieser Gegner wird mit jedem Schritt nach vorne immer aggressiver."
+      },
+      {
+        "displayName" : "Zweistein",
+        "strategy" : "org.model.player.stateDecision.PhaseDriven",
+        "states" : [],
+        "stateDeciders" :
+        [
+          {
+            "strategy" : "org.model.player.stateDecision.WaitForOpportunity",
+            "states" :
+            []
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.VicinityAndCardSensitive",
+            "states" :
+            [
+              "org.model.player.state.GainState",
+              "org.model.player.state.PainState"
+            ]
+          },
+          {
+            "strategy" : "org.model.player.stateDecision.Dummy",
+            "states" :
+            [
+              "org.model.player.state.GainState"
+            ]
+          }
+        ],
+        "strategyDescription" : "Dieser Gegner ist davon überzeugt, er sei der Schlauste."
       }
     ]
   }

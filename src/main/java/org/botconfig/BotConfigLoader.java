@@ -45,7 +45,8 @@ public class BotConfigLoader
 
             elements.addAll(readClosedBots(closedBots));
             elements.addAll(readAdaptiveBots(adaptiveBots));
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             throw new RuntimeException(e);
         }
@@ -61,7 +62,9 @@ public class BotConfigLoader
             String name = obj.get("displayName").getAsString();
             String description = obj.get("strategyDescription").getAsString();
             String strategy = obj.get("strategy").getAsString();
-            elements.add(new BotConfigElement(botType, name, description, strategy, null));
+            elements.add(new BotConfigElement(botType,
+                    name, description, strategy,
+                    null, null));
         }
         return elements;
     }
@@ -84,7 +87,11 @@ public class BotConfigLoader
                 states[i] = statesArray.get(i).getAsString();
             }
 
-            elements.add(new BotConfigElement(botType, name, description, strategy, states));
+            JsonArray stateDeciders = obj.getAsJsonArray("stateDeciders");
+            //JsonObject[] stateDeciders = new JsonObject[stateDecidersArray.size()];
+
+            elements.add(new BotConfigElement(botType,
+                    name, description, strategy, states, stateDeciders));
         }
         return elements;
     }

@@ -1,5 +1,6 @@
 package org.model.board;
 
+import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
@@ -73,6 +74,18 @@ public class TranscribingBoard implements MoveResolver
 	public List<Integer> winners()
 	{
 		return delegate.winners();
+	}
+
+	@Override
+	public void setBoardStatistics(BoardStatistics boardStatistics)
+	{
+		this.delegate.setBoardStatistics(boardStatistics);
+	}
+
+	@Override
+	public BoardStatistics boardStatistics()
+	{
+		return this.delegate.boardStatistics();
 	}
 
 	@Override

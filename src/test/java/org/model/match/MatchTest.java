@@ -107,4 +107,35 @@ public class MatchTest
 		assertFalse(match.activePlayers().contains(player));
 	}
 
+	@Test
+	void if_player_id_is_present_find_player_in_actives_finds_player()
+	{
+		Player actualPlayer = match.findPlayerInActives(match.currentPlayer());
+		assertEquals(match.currentPlayer(), actualPlayer.getPlayerID());
+	}
+
+	@Test
+	void if_player_id_is_not_present_find_player_in_actives_returns_null()
+	{
+		int notAPlayer = 452342342;
+		Player actualPlayer = match.findPlayerInActives(notAPlayer);
+		assertNull(actualPlayer);
+	}
+
+	@Test
+	void if_player_id_is_present_find_player_by_id_finds_player()
+	{
+		Player actualPlayer = match.findPlayerInActives(match.currentPlayer());
+		Player player = match.findPlayerByID(actualPlayer.getPlayerID());
+		assertEquals(actualPlayer, player);
+	}
+
+	@Test
+	void if_player_id_is_not_present_find_player_by_id_returns_null()
+	{
+		int notAPlayer = 452342342;
+		Player player = match.findPlayerByID(notAPlayer);
+		assertNull(player);
+	}
+
 }

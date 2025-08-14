@@ -4,7 +4,7 @@ import org.model.board.Board;
 import org.model.board.Direction;
 import org.model.board.MoveResult;
 
-public class BroadsideMove implements Move
+public non-sealed class BroadsideMove implements Move
 {
 
 	Direction direction;

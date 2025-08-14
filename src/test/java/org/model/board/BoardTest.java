@@ -91,7 +91,7 @@ class BoardTest
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(4,5), new Ship(1))
-				.placeEntity(new Coordinate(5,6), new Mine())
+				.placeEntity(new Coordinate(5,6), new Mine(-1))
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
 		assertTrue(boardAfterCollision.at(new Coordinate(4,5)).isEmpty());
@@ -105,7 +105,7 @@ class BoardTest
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(4,5), new Ship(1))
-				.placeEntity(new Coordinate(5,6), new Mine())
+				.placeEntity(new Coordinate(5,6), new Mine(-1))
 				.placeEntity(new Coordinate(5,4), new Ship(2))
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
@@ -120,7 +120,7 @@ class BoardTest
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(3,1), new Ship(1))
-				.placeEntity(new Coordinate(4,2), new Mine())
+				.placeEntity(new Coordinate(4,2), new Mine(-1))
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
 		assertTrue(boardAfterCollision.at(new Coordinate(3,1)).isEmpty());
@@ -133,8 +133,8 @@ class BoardTest
 	{
 		var boardAfterCollision = new Board()
 				.placeEntity(new Coordinate(3,7), new Ship(1))
-				.placeEntity(new Coordinate(4,8), new Mine())
-				.placeEntity(new Coordinate(4,6), new Mine())
+				.placeEntity(new Coordinate(4,8), new Mine(-1))
+				.placeEntity(new Coordinate(4,6), new Mine(-1))
 				.moveShip(1, Direction.FORWARD_RIGHT);
 
 		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
@@ -150,8 +150,8 @@ class BoardTest
 	{
 		var boardAfterCollision = new Board()
 			.placeEntity(new Coordinate(3,7), new Ship(1))
-			.placeEntity(new Coordinate(4,8), new Mine())
-			.placeEntity(new Coordinate(4,7), new Mine())
+			.placeEntity(new Coordinate(4,8), new Mine(-1))
+			.placeEntity(new Coordinate(4,7), new Mine(-1))
 			.moveShip(1, Direction.FORWARD_RIGHT);
 
 		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
@@ -194,7 +194,7 @@ class BoardTest
 		var movements = new Direction[] {Direction.FORWARD_RIGHT, Direction.LEFT};
 		var boardAfterCollision = new Board()
 			.placeEntity(new Coordinate(3,7), new Ship(1))
-			.placeEntity(new Coordinate(4,8), new Mine())
+			.placeEntity(new Coordinate(4,8), new Mine(-1))
 			.moveShip(1, movements);
 
 		assertTrue(boardAfterCollision.at(new Coordinate(3,7)).isEmpty());
@@ -208,8 +208,8 @@ class BoardTest
 	the_current_moves_all_mines_backward_by_one_progress()
 	{
 		var boardAfterCurrent = new Board()
-			.placeEntity(new Coordinate(3,3), new Mine())
-			.placeEntity(new Coordinate(4,3), new Mine())
+			.placeEntity(new Coordinate(3,3), new Mine(-1))
+			.placeEntity(new Coordinate(4,3), new Mine(-1))
 			.driftMines();
 
 		assertTrue(boardAfterCurrent.at(new Coordinate(3,3)).isEmpty());
@@ -222,8 +222,8 @@ class BoardTest
 	mines_will_be_drifted_starting_from_the_lowest_progress()
 	{
 		var boardAfterCurrent = new Board()
-			.placeEntity(new Coordinate(3,3), new Mine())
-			.placeEntity(new Coordinate(3,4), new Mine())
+			.placeEntity(new Coordinate(3,3), new Mine(-1))
+			.placeEntity(new Coordinate(3,4), new Mine(-1))
 			.driftMines();
 
 		assertTrue(boardAfterCurrent.at(new Coordinate(3,2)).get().isMine());
@@ -235,7 +235,7 @@ class BoardTest
 	mines_can_drift_off_of_the_Board_due_to_the_current()
 	{
 		var boardAfterCurrent = new Board()
-			.placeEntity(new Coordinate(3,1), new Mine())
+			.placeEntity(new Coordinate(3,1), new Mine(-1))
 			.driftMines();
 
 		assertTrue(boardAfterCurrent.at(new Coordinate(3,1)).isEmpty());
@@ -246,8 +246,8 @@ class BoardTest
 	if_a_mine_drifts_into_a_ship_and_that_ship_lands_on_a_lower_mine_that_lower_mines_drift_is_resolved_before_the_collision()
 	{
 		var boardAfterCurrent = new Board()
-			.placeEntity(new Coordinate(3,6), new Mine())
-			.placeEntity(new Coordinate(3,3), new Mine())
+			.placeEntity(new Coordinate(3,6), new Mine(-1))
+			.placeEntity(new Coordinate(3,3), new Mine(-1))
 			.placeEntity(new Coordinate(3,5), new Ship(1))
 			.driftMines();
 
@@ -456,7 +456,7 @@ class BoardTest
 	{
 		var board = new Board(5,10)
 				.placeEntity(new Coordinate(3,9), new Ship(0))
-				.placeEntity(new Coordinate(3,10), new Mine())
+				.placeEntity(new Coordinate(3,10), new Mine(-1))
 				.moveShip(0, Direction.FORWARD);
 
 		assertTrue(board.winners().isEmpty());

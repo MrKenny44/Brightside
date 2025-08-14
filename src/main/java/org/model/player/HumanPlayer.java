@@ -7,6 +7,7 @@ public class HumanPlayer implements Player
 
     private final int playerID;
     private Loadout loadout;
+    private String name = "NO_NAME";
 
     public HumanPlayer(int playerID, Loadout loadout)
     {
@@ -32,6 +33,18 @@ public class HumanPlayer implements Player
     public void setLoadout(Loadout loadout)
     {
         this.loadout = loadout;
+    }
+
+    @Override
+    public String name()
+    {
+        return name;
+    }
+
+    @Override
+    public void setName(String name)
+    {
+        this.name = name;
     }
 
 }

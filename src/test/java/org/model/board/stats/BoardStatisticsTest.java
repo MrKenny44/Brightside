@@ -1,0 +1,665 @@
+package org.model.board.stats;
+
+
+import org.controller.MatchController;
+import org.junit.jupiter.api.Test;
+import org.model.SimulationSzenario;
+import org.model.board.Coordinate;
+import org.model.board.Direction;
+import org.model.cards.BroadsideLeft;
+import org.model.cards.*;
+import org.model.match.Setup;
+import org.model.moves.*;
+import org.model.player.strategy.MatchSimulation;
+
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class BoardStatisticsTest
+{
+    
+    // all cards: new ForwardOne(), new ForwardOne(), new ForwardTwo(), new Steer(), new Steer(), new Steer(), new LayMines(), new Hook(), new Ram(), new Maneuver(), new BroadsideRight(), new BroadsideLeft()
+    MatchSimulation szenario;
+
+
+    @Test
+    void if_hook_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2, new Hook())
+                .withShipCloseBy(0,1)
+                .withShipCloseBy(1,2)
+                .build();
+
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+2);
+        szenario.executeMove(new Hook(), new HookMove(target));
+        assertEquals(1, findCountOfMove(HookMove.class.getSimpleName()));
+    }
+
+    @Test
+    void if_maneuver_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2,
+                new Maneuver())
+                .withShipCloseBy(0,1)
+                .build();
+
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()+2);
+        szenario.executeMove(new Maneuver(), new ManeuverMove(target));
+        assertEquals(1, findCountOfMove(ManeuverMove.class.getSimpleName()));
+    }
+
+    @Test
+    void if_ram_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2, new Ram(), new ForwardOne())
+                .forwardCurrentPlayer(1)
+                .withShipCloseBy(0,-1)
+                .build();
+
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress());
+        szenario.executeMove(new Ram(), new RamMove(target));
+        assertEquals(1, findCountOfMove(RamMove.class.getSimpleName()));
+    }
+
+    @Test
+    void if_steer_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2, new Steer())
+                .build();
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+1);
+        szenario.executeMove(new Steer(), new SteerMove(target));
+        assertEquals(1, findCountOfMove(SteerMove.class.getSimpleName()));
+    }
+
+    @Test
+    void if_layMines_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2, new LayMines())
+                .build();
+        szenario.executeMove(new LayMines(), createLayMinesMove());
+        assertEquals(1, findCountOfMove(LayMinesMove.class.getSimpleName()));
+    }
+
+    @Test
+    void if_broadside_right_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2, new BroadsideRight())
+                .build();
+        szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
+        assertEquals(1, findCountOfMove(BroadsideMove.class.getSimpleName()));
+    }
+
+    @Test
+    void if_broadside_left_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2, new BroadsideLeft())
+                .build();
+        szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
+        assertEquals(1, findCountOfMove(BroadsideMove.class.getSimpleName()));
+    }
+
+    @Test
+    void if_forward_one_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(1, findCountOfMove(ForwardMove.class.getSimpleName()));
+    }
+
+    @Test
+    void if_forward_two_move_is_being_played_number_increments()
+    {
+        szenario = new SimulationSzenario(2, new ForwardTwo())
+                .build();
+        szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
+        assertEquals(1, findCountOfMove(ForwardMove.class.getSimpleName()));
+    }
+
+    @Test
+    void moving_forward_increments_progressWalked()
+    {
+        szenario = new SimulationSzenario(2, new ForwardTwo())
+                .build();
+        szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
+
+        // 2 forwards
+        assertEquals(2, playerStats(szenario.getCurrentPlayer()).progressWalked);
+    }
+
+    @Test
+    void moving_backward_increments_progressWalked()
+    {
+        szenario = new SimulationSzenario(2, new ForwardTwo())
+                .withRockCloseBy(0,2)
+                .build();
+
+        szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
+        // 1 forwards + 2 backwards
+        assertEquals(3, playerStats(szenario.getCurrentPlayer()).progressWalked);
+    }
+
+    @Test
+    void moving_sideways_does_not_change_progressWalked()
+    {
+        szenario = new SimulationSzenario(2,  new ForwardOne(), new Maneuver())
+                .forwardCurrentPlayer(1)
+                .withShipCloseBy(1,0)
+                .build();
+
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+2, playerPosition.progress());
+        szenario.executeMove(new Maneuver(), new ManeuverMove(target));
+
+        // 1 forwards + 2 sideways = 1 in progress
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).progressWalked);
+    }
+
+    // 2 Tests links rechts
+    // 1 Test gegner per ram -> hat auch lane switched +1
+
+    @Test
+    void switching_lane_towards_left_increments_lanesSwitched()
+    {
+        szenario = new SimulationSzenario(2,  new ForwardOne(), new BroadsideRight())
+                .forwardCurrentPlayer(1)
+                .build();
+        szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).lanesSwitched);
+    }
+
+    @Test
+    void switching_lane_towards_right_increments_lanesSwitched()
+    {
+        szenario = new SimulationSzenario(2,  new ForwardOne(), new BroadsideLeft())
+                .forwardCurrentPlayer(1)
+                .build();
+        szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).lanesSwitched);
+    }
+
+    @Test
+    void getting_rammed_sideways_increments_lanesSwitched_for_all_participants()
+    {
+        szenario = new SimulationSzenario(2, new Ram())
+                .build();
+
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress());
+        szenario.executeMove(new Ram(), new RamMove(target));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).lanesSwitched);
+        szenario.getSimulation().endTurn();
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).lanesSwitched);
+    }
+
+    @Test
+    void moving_forward_increments_ForwardMovements()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).forwardMovements);
+    }
+
+    @Test
+    void moving_backwards_does_not_increment_ForwardMovements()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer(1)
+                .withRockCloseBy(0,1)
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        // walked one fwd previously
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).forwardMovements);
+    }
+
+    @Test
+    void moving_sideways_does_not_increments_ForwardMovements()
+    {
+        szenario = new SimulationSzenario(2, new BroadsideLeft())
+                .build();
+        szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
+        assertEquals(0, playerStats(szenario.getCurrentPlayer()).forwardMovements);
+    }
+
+    @Test
+    void moving_forward_does_not_increment_backwardsMovements()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(0, playerStats(szenario.getCurrentPlayer()).backwardsMovements);
+    }
+
+    //TODO: WHY NOT ONE?
+    @Test
+    void moving_backwards_increments_backwardsMovements()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer(1)
+                .withRockCloseBy(0,1)
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(2, playerStats(szenario.getCurrentPlayer()).backwardsMovements);
+    }
+
+    @Test
+    void moving_sideways_does_not_increment_backwardsMovements()
+    {
+        szenario = new SimulationSzenario(2, new BroadsideRight())
+                .build();
+        szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.RIGHT));
+        assertEquals(0, playerStats(szenario.getCurrentPlayer()).backwardsMovements);
+    }
+
+    @Test
+    void moving_forward_does_not_increment_SidewaysMovements()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(0, playerStats(szenario.getCurrentPlayer()).sidewaysMovements);
+    }
+
+    @Test
+    void moving_backward_does_not_increment_SidewaysMovements()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer(1)
+                .withRockCloseBy(0,1)
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(0, playerStats(szenario.getCurrentPlayer()).sidewaysMovements);
+    }
+
+    @Test
+    void moving_sideways_increments_SidewaysMovements()
+    {
+        szenario = new SimulationSzenario(2, new BroadsideLeft(), new ForwardOne())
+                .forwardCurrentPlayer(1)
+                .build();
+        szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).sidewaysMovements);
+    }
+
+    @Test
+    void moving_in_any_direction_increments_pathWalked()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new BroadsideLeft(), new BroadsideRight(), new ForwardOne())
+                .draw(4)
+                .forwardCurrentPlayer(1)
+                .withRockCloseBy(0,1)
+                .build();
+        szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
+        szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+
+        // 1 nach vorne (setup), 1 nach vorne (Forward) - wird nicht ausgelöst durch rock collision, 2 nach hinten (Rock), 1 links, 1 rechts
+        assertEquals(5, playerStats(szenario.getCurrentPlayer()).pathWalked);
+    }
+
+    @Test
+    void moving_straight_to_finish_line_with_one_collision_sets_path_walked_to_board_size_plus_two()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne(), new ForwardOne())
+                .draw(2)
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-3)
+                .withRockCloseBy(0,1)
+                .build();
+        int playerID = szenario.getCurrentPlayer();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        szenario.executeMove(new ForwardOne(), new ForwardMove(6));
+        assertEquals(Setup.minimumBoardProgress+2, playerStats(playerID).pathWalked);
+    }
+
+    @Test
+    void after_ending_turn_TurnsPlayed_is_incremented()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+                .build();
+        int playerID = szenario.getCurrentPlayer();
+        szenario.getSimulation().endTurn();
+        assertEquals(1, playerStats(playerID).turnsPlayed);
+    }
+
+    @Test
+    void broadside_on_ship_increments_hitsOnShips()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new BroadsideRight())
+                .build();
+        szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).hitsOnShips);
+    }
+
+    @Test
+    void ram_on_ship_increments_hitsOnShips()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new Ram())
+                .forwardCurrentPlayer(1)
+                .withShipCloseBy(1,0)
+                .build();
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress());
+        szenario.executeMove(new Ram(), new RamMove(target));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).hitsOnShips);
+    }
+
+    @Test
+    void hook_on_ship_increments_hitsOnShips()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new Hook())
+                .withShipCloseBy(1,2)
+                .build();
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+2);
+        szenario.executeMove(new Hook(), new HookMove(target));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).hitsOnShips);
+    }
+
+    @Test
+    void being_target_of_broadside_increments_targetedByShips()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new BroadsideRight())
+                .build();
+        szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
+        szenario.getSimulation().endTurn();
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).targetedByShips);
+    }
+
+    @Test
+    void being_target_of_ram_increments_targetedByShips()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new Ram())
+                .build();
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress());
+        szenario.executeMove(new Ram(), new RamMove(target));
+        szenario.getSimulation().endTurn();
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).targetedByShips);
+    }
+
+    @Test
+    void being_target_of_hook_increments_targetedByShips()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new Hook())
+                .forwardCurrentPlayer(2)
+                .build();
+        szenario.getSimulation().endTurn();
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+2);
+        szenario.executeMove(new Hook(), new HookMove(target));
+        szenario.getSimulation().endTurn();
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).targetedByShips);
+    }
+
+    @Test
+    void destruction_of_mine_by_mine_increments_clearMines()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new LayMines())
+                .withMineCloseBy(0,4)
+                .build();
+        szenario.executeMove(new LayMines(), createLayMinesMove());
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).clearMines);
+    }
+
+    @Test
+    void destruction_of_rock_by_mine_increments_clearMines()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new LayMines())
+                .withRockCloseBy(0,4)
+                .build();
+        szenario.executeMove(new LayMines(), createLayMinesMove());
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).clearMines);
+    }
+
+    @Test
+    void destruction_of_mine_by_mine_increments_destroyedMines()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new LayMines())
+                .withMineCloseBy(0,4)
+                .build();
+        szenario.executeMove(new LayMines(), createLayMinesMove());
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).destroyedMines);
+    }
+
+    @Test
+    void destruction_of_rock_by_mine_increments_destroyedRocks()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new LayMines())
+                .withRockCloseBy(0,4)
+                .build();
+        szenario.executeMove(new LayMines(), createLayMinesMove());
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).destroyedRocks);
+    }
+
+    @Test
+    void hitting_ship_with_mine_increments_damageMines()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new LayMines())
+                .withShipCloseBy(0,4)
+                .build();
+        szenario.executeMove(new LayMines(), createLayMinesMove());
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).damageMines);
+    }
+
+    @Test
+    void getting_directly_hit_by_mine_increments_mineCollisions()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new LayMines())
+                .build();
+        szenario.getSimulation().endTurn();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(4));
+        szenario.getSimulation().endTurn();
+        szenario.executeMove(new LayMines(), createLayMinesMove());
+        szenario.getSimulation().endTurn();
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).mineCollisions);
+    }
+
+    @Test
+    void getting_hit_by_mine_via_mine_drift_increments_mineCollisions()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+                .withMineCloseBy(0,1)
+                .build();
+        szenario.getSimulation().endTurn();
+        szenario.getSimulation().endTurn();
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).mineCollisions);
+    }
+
+    @Test
+    void getting_hit_by_mine_via_chain_reaction_increments_mineCollisions()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(),new Steer())
+                .withMineCloseBy(1,1)
+                .withRockCloseBy(1,2)
+                .forwardCurrentPlayer(1)
+                .build();
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+1);
+        szenario.executeMove(new Steer(), new SteerMove(target));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).mineCollisions);
+    }
+
+    @Test
+    void pathing_into_mine_increments_mineCollisions()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+            .withMineCloseBy(0,1)
+            .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).mineCollisions);
+    }
+
+    @Test
+    void pathing_into_rock_increments_rockCollisions()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+                .withRockCloseBy(0,1)
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).rockCollisions);
+    }
+
+    @Test
+    void getting_hit_by_rock_via_chain_reaction_increments_rockCollisions()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(),new Steer())
+                .withRockCloseBy(1,1)
+                .withMineCloseBy(1,2)
+                .forwardCurrentPlayer(1)
+                .build();
+        Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+        Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+1);
+        szenario.executeMove(new Steer(), new SteerMove(target));
+        assertEquals(1, playerStats(szenario.getCurrentPlayer()).rockCollisions);
+    }
+
+    @Test
+    void finishing_sets_players_place()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .build();
+        int playerID = szenario.getCurrentPlayer();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(1, playerStats(playerID).place);
+    }
+
+    @Test
+    void place_of_player_that_does_not_reach_finish_line_is_last()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .build();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+        assertEquals(2, playerStats(szenario.getCurrentPlayer()).place);
+    }
+
+
+    // also 1mal normal
+    // 1 mal grenze
+    // 1 mal summe
+
+    @Test
+    void if_player_is_cpu_computing_times_are_collected_in_processingTimes()
+    {
+        szenario = new SimulationSzenario(1, 1, new ForwardOne(), new ForwardTwo())
+                .build();
+        MatchController controller = new MatchController(szenario.getSimulation());
+        int playerID = szenario.getCurrentPlayer();
+        controller.checkAndHandleNextPlayer();
+        while (controller.computerPlayerIsProcessing())
+        {
+            // WAIT FOR PROCESSING
+            Thread.onSpinWait();
+        }
+        assertEquals(1, playerStats(playerID).processingTimes.size());
+    }
+
+    @Test
+    void cpu_players_amount_of_processing_times_equals_the_amount_of_turnsPlayed()
+    {
+        szenario = new SimulationSzenario(0, 2, new ForwardOne(), new ForwardTwo())
+                .build();
+        MatchController controller = new MatchController(szenario.getSimulation());
+        int playerID = szenario.getCurrentPlayer();
+        controller.checkAndHandleNextPlayer();
+        while (!controller.isGameOver())
+        {
+            // WAIT FOR PROCESSING
+            Thread.onSpinWait();
+        }
+        assertEquals(playerStats(playerID).turnsPlayed, playerStats(playerID).processingTimes.size());
+    }
+
+    @Test
+    void mean_processing_times_is_calculated_correctly()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .build();
+        int playerID = szenario.getCurrentPlayer();
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 60);
+        assertEquals(20, playerStats(playerID).meanProcessingTime());
+    }
+
+    @Test
+    void median_processing_times_is_calculated_correctly()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+                .build();
+        int playerID = szenario.getCurrentPlayer();
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10); // index 3 von 6!
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 11);
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 8);
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 9);
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 9);
+        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 12);
+        assertEquals(10, playerStats(playerID).medianProcessingTime());
+    }
+
+
+
+    //TODO: backwardsMovement nochmal überdenken
+
+    private void showSzenarioStats()
+    {
+        szenario.getSimulation().boardStatistics().printStats();
+    }
+
+    private int findCountOfMove (String simpleName)
+    {
+        return szenario
+                .getSimulation()
+                .boardStatistics()
+                .playerStats
+                .get(szenario.getCurrentPlayer())
+                .movesPlayed
+                .get(simpleName);
+    }
+
+    private BoardStatistics statistics()
+    {
+        return szenario
+                .getSimulation()
+                .boardStatistics();
+    }
+
+    private StatHolder playerStats(int id)
+    {
+        return szenario
+                .getSimulation()
+                .boardStatistics()
+                .playerStats
+                .get(id);
+    }
+
+    private int getTotalCountOfMoves ()
+    {
+        Map<Integer, StatHolder> playerStats = szenario.getSimulation().boardStatistics().playerStats;
+        Map<String, Integer> movesPlayed = playerStats.get(szenario.getCurrentPlayer()).movesPlayed;
+        int amount = 0;
+        for (String move : movesPlayed.keySet())
+        {
+            amount += movesPlayed.get(move);
+        }
+        return amount;
+    }
+
+    private LayMinesMove createLayMinesMove()
+    {
+        Coordinate target1 = new Coordinate(szenario.getCurrentPlayerPosition().lane(),
+                szenario.getCurrentPlayerPosition().progress()+4);
+        Coordinate target2 = new Coordinate(szenario.getCurrentPlayerPosition().lane() + 1,
+                szenario.getCurrentPlayerPosition().progress()+4);
+        return new LayMinesMove(new Coordinate[]{target1,target2});
+    }
+}

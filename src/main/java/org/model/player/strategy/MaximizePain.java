@@ -11,10 +11,12 @@ import org.model.player.strategy.moveTree.MoveTree;
 
 import java.util.*;
 
-public class MaximizePain implements BotStrategy, HeuristicEvaluation
+import static org.model.player.strategy.HeuristicEvaluation.*;
+
+public class MaximizePain implements BotStrategy
 {
 
-    // negative influences on score
+    // influences on score
     final int distanceFactor = 3;
 
     // influences score based on dealt damage
@@ -47,6 +49,7 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
         {
             return -winningScore;
         }
+
         int score;
         switch (move)
         {
@@ -66,9 +69,9 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
             case HookMove _ -> score = evaluateHookMove(move, previous, current);
             case LayMinesMove _ -> score = evaluateLayMinesMove(move, previous, current);
             case RamMove _ -> score = evaluateRamMove(move, previous, current);
-            default -> throw new IllegalStateException("Unexpected move: " + move);
         }
         score += progressChangeOfCurrentlyWinningPlayer(previous, current);
+        //score += evaluateEndPosition(previous, current);
         return score;
     }
 
@@ -252,11 +255,11 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
     int progressChangeOfCurrentlyWinningPlayer(MatchSimulation previous, MatchSimulation current)
     {
         Coordinate previousPlayerPosition = previous.getCurrentPlayerPosition();
-        Coordinate winnerPositionBefore =
-                findMostProgressedPlayer(previousPlayerPosition, previous.getBoard());
+        Coordinate winnerPositionBefore
+                = findMostProgressedPlayer(previousPlayerPosition, previous.getBoard());
         Coordinate currentPlayerPosition = current.getCurrentPlayerPosition();
-        Coordinate winnerPositionAfter =
-                findMostProgressedPlayer(currentPlayerPosition, current.getBoard());
+        Coordinate winnerPositionAfter
+                = findMostProgressedPlayer(currentPlayerPosition, current.getBoard());
 
         int progressDelta = winnerPositionBefore.progress() - winnerPositionAfter.progress();
         if(progressDelta != 0)
@@ -396,4 +399,19 @@ public class MaximizePain implements BotStrategy, HeuristicEvaluation
         return winnerPosition;
     }
 
+
+    public int evaluateEndPosition(MatchSimulation previous, MatchSimulation current)
+    {
+        Coordinate positionBefore = previous.getCurrentPlayerPosition();
+        Coordinate positionAfter = current.getCurrentPlayerPosition();
+        int score = 0;
+
+        if(!positionBefore.equals(positionAfter))
+        {
+            score += evaluatePositionBehind(current);
+            score += evaluatePositionsInFront(current);
+        }
+
+        return score;
+    }
 }

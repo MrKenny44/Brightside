@@ -34,6 +34,7 @@ public class NavigationPanel extends JPanel
 		back.setIcon(gallery.getIcon(1));
 		back.addActionListener(_ ->
 		{
+			matchPanel.controller().pauseMatch();
 			matchPanel.windowManager.closeSaveSlotsDialog();
 			matchPanel.windowManager.closeManualDialog();
 			matchPanel.windowManager.showMenu(MenuType.MAIN);

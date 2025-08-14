@@ -16,6 +16,7 @@ public class AdaptiveBot implements ComputerPlayer
     private Loadout loadout;
     private BotState state;
     private final StateDecider stateDeciderStrategy;
+    private String name;
 
     public AdaptiveBot(int playerID, Loadout loadout, StateDecider stateDeciderStrategy)
     {
@@ -85,6 +86,18 @@ public class AdaptiveBot implements ComputerPlayer
     public void setLoadout(Loadout loadout)
     {
         this.loadout = loadout;
+    }
+
+    @Override
+    public String name()
+    {
+        return name;
+    }
+
+    @Override
+    public void setName(String name)
+    {
+        this.name = name;
     }
 
     public StateDecider stateDecider()

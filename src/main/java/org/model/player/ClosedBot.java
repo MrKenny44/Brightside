@@ -2,7 +2,6 @@ package org.model.player;
 
 import org.model.match.Loadout;
 import org.model.match.Match;
-import org.model.moves.Move;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.CardMoveRelation;
 
@@ -14,6 +13,7 @@ public class ClosedBot implements ComputerPlayer
     private int playerID;
     private Loadout loadout;
     private final BotStrategy strategy;
+    private String name;
 
     public ClosedBot(int playerID, Loadout loadout, BotStrategy strategy)
     {
@@ -55,6 +55,18 @@ public class ClosedBot implements ComputerPlayer
     public List<CardMoveRelation> getOptimalMoves(Match match)
     {
         return strategy.findOptimalMoveSequence(match);
+    }
+
+    @Override
+    public String name()
+    {
+        return name;
+    }
+
+    @Override
+    public void setName(String name)
+    {
+        this.name = name;
     }
 
     @Override

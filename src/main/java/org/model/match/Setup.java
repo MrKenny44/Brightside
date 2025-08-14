@@ -121,7 +121,8 @@ public class Setup
 	{
 		for (int i = 1; i <= playerCount; i++)
 		{
-			Player p = new HumanPlayer(nextPlayerID++);
+			Player p = new HumanPlayer(nextPlayerID);
+			p.setName(getDefaultPlayerName(nextPlayerID++));
 			players.add(p);
 		}
 		return this;
@@ -140,7 +141,7 @@ public class Setup
 
 	/**
 	 * Hinzufügen gewünschter Computergegner
-	 * @param computerPlayers List an Computergegnern
+	 * @param computerPlayers Liste an Computergegnern
 	 * @return Setup Build Komponente
 	 */
 	public Setup withComputerPlayers(List<ComputerPlayer> computerPlayers)
@@ -198,6 +199,11 @@ public class Setup
 			ids[i] = players.get(i).getPlayerID();
 		}
 		return ids;
+	}
+
+	private String getDefaultPlayerName(int id)
+	{
+		return "Spieler " + id;
 	}
 
 	private List<Card> getDefaultDeck()

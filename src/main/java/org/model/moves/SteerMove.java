@@ -4,7 +4,7 @@ import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.MoveResult;
 
-public class SteerMove implements Move
+public non-sealed class SteerMove implements Move
 {
 
     Coordinate target;

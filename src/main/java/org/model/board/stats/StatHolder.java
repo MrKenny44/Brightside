@@ -1,0 +1,187 @@
+package org.model.board.stats;
+
+import java.lang.reflect.Array;
+import java.util.*;
+
+public class StatHolder
+{
+    Map<String, Integer> movesPlayed; /// Im Prinzip, wie viele Karten wurden ausgespielt.
+
+    int lanesSwitched = 0;      /// BroadSide, Steer, Ram, Maneuver
+    int progressWalked = 0;     /// Positiv: Forward, Steer, Hook, Ram, Maneuver
+                                /// Neutral: Forward, Hook, Ram, Maneuver
+                                /// Negativ: Rock, Mine, Ram
+
+    int forwardMovements = 0;   /// Wie viele Felder ist der Spieler nach vorne gekommen.
+    int backwardsMovements = 0; /// Wie viele Felder wurde der Spieler nach hinten geworfen.
+    int sidewaysMovements = 0;  /// Wie viele Felder ist der Spieler zur Seite gesprungen.
+
+    int pathWalked = 0;         /// Summe von Bewegungen in jeglicher Richtung
+    int turnsPlayed = 0;        /// abgeschlossene Spielzüge bis Spielgewinn
+
+
+    /*
+        Beachte: Es werden keine Aussagen über die Auswirkungen der korrespondierenden Züge gemacht.
+                 (z.B. Anzahl der Felder, die ein Schiff tatsächlich zurückgeworfen wird)
+    */
+    int hitsOnShips = 0;        /// Spieler trifft Gegner per  Broadside, Ram, Hook
+    int targetedByShips = 0;    /// Spieler wird getroffen von Broadside, Ram, Hook
+    int clearMines = 0;         /// Spieler entfernt Hindernis (außer Schiff) per Mine
+    int destroyedMines = 0;     /// Spieler entfernt Mine per Mine
+    int destroyedRocks = 0;     /// Spieler entfernt Rock per Mine
+    int damageMines = 0;        /// Spieler trifft Schiff per Mine (direkt/indirekt)
+    int mineCollisions = 0;     /// Spieler wurde durch Mine getroffen (direkt, indirekt, drift)
+    int rockCollisions = 0;     /// Spieler wurde durch Rock getroffen
+
+    int place = 0;              /// Platzierung des Spielers
+
+    List<Long> processingTimes; /// Wenn Bot, Dauer der Berechnung von Moves
+
+    public StatHolder()
+    {
+        movesPlayed = new HashMap<>();
+        processingTimes = new ArrayList<>();
+    }
+
+    public void printGameStats()
+    {
+
+        StringBuilder sb = new StringBuilder();
+
+
+        sb.append("Moves Played:\n");
+        for (Map.Entry<String, Integer> entry : movesPlayed.entrySet())
+        {
+            sb.append(String.format("  %-15s : %d\n", entry.getKey(), entry.getValue()));
+        }
+        sb.append("\n");
+        sb.append(String.format("Progress Walked      : %d\n", progressWalked));
+        sb.append(String.format("Lanes Switched       : %d\n", lanesSwitched));
+        sb.append(String.format("Forward Movements    : %d\n", lanesSwitched));
+        sb.append(String.format("Backwards Movements  : %d\n", lanesSwitched));
+        sb.append(String.format("Sideways Movements   : %d\n", lanesSwitched));
+        sb.append(String.format("Path Walked          : %d\n", progressWalked));
+        sb.append(String.format("Turns Played         : %d\n", turnsPlayed));
+
+        sb.append("\n-- Hits --\n");
+        sb.append(String.format("Hits on Ships        : %d\n", hitsOnShips));
+        sb.append(String.format("shipCollisions       : %d\n", targetedByShips));
+        sb.append(String.format("clearMines           : %d\n", clearMines));
+        sb.append(String.format("damageMines          : %d\n", damageMines));
+        sb.append(String.format("mineCollisions       : %d\n", mineCollisions));
+        sb.append(String.format("rockCollisions       : %d\n", rockCollisions));
+
+        sb.append(String.format("\nFinal Place          : %d\n", place));
+        sb.append("\nProcessing Times (ms):\n");
+        for (int i = 0; i < processingTimes.size(); i++)
+        {
+            sb.append(String.format("  Turn %2d: %d ms\n", i + 1, processingTimes.get(i)));
+        }
+        System.out.println(sb);
+    }
+
+    public Map<String, Integer> movesPlayed()
+    {
+        return movesPlayed;
+    }
+
+    public int lanesSwitched()
+    {
+        return lanesSwitched;
+    }
+
+    public int progressWalked()
+    {
+        return progressWalked;
+    }
+
+    public int forwardMovements()
+    {
+        return forwardMovements;
+    }
+
+    public int backwardsMovements()
+    {
+        return backwardsMovements;
+    }
+
+    public int sidewaysMovements()
+    {
+        return sidewaysMovements;
+    }
+
+    public int pathWalked()
+    {
+        return pathWalked;
+    }
+
+    public int turnsPlayed()
+    {
+        return turnsPlayed;
+    }
+
+    public int hitsOnShips()
+    {
+        return hitsOnShips;
+    }
+
+    public int targetedByShips()
+    {
+        return targetedByShips;
+    }
+
+    public int clearMines()
+    {
+        return clearMines;
+    }
+
+    public int damageMines()
+    {
+        return damageMines;
+    }
+
+    public int mineCollisions()
+    {
+        return mineCollisions;
+    }
+
+    public int rockCollisions()
+    {
+        return rockCollisions;
+    }
+
+    public int place()
+    {
+        return place;
+    }
+
+    public List<Long> processingTimes()
+    {
+        return processingTimes;
+    }
+
+    public Long sumProcessingTime()
+    {
+        Long totalTimes = 0L;
+        for (Long time : processingTimes)
+        {
+            totalTimes += time;
+        }
+        return totalTimes;
+    }
+
+    public Long meanProcessingTime()
+    {
+        return sumProcessingTime() / processingTimes.size();
+    }
+
+    public Long medianProcessingTime()
+    {
+        List<Long> sortedTimes = processingTimes;
+        Collections.sort(sortedTimes);
+        return sortedTimes.get(sortedTimes.size() / 2);
+    }
+
+
+
+}

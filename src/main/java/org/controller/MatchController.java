@@ -4,9 +4,7 @@ import org.memento.Caretaker;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.match.Match;
-import org.model.player.ComputerPlayer;
-import org.model.player.HumanPlayer;
-import org.model.player.Player;
+import org.model.player.*;
 import org.model.moves.Move;
 import org.model.moves.MoveFactory;
 import org.model.cards.*;
@@ -71,51 +69,55 @@ public class MatchController implements ObserverSubject
 
 	public void checkAndHandleNextPlayer()
 	{
-		if(currentPlayerIsComputer() && !computerPlayerProcessing)
+		if(match.isRunning())
 		{
-			notifyObservers(UIState.COMPUTING);
-			computerPlayerProcessing = true;
-			botExecutor.schedule(this::handleComputerPlayer, 1000, TimeUnit.MILLISECONDS);
+			if(currentPlayerIsComputer() && !computerPlayerProcessing)
+			{
+				notifyObservers(UIState.COMPUTING);
+				computerPlayerProcessing = true;
+				botExecutor.schedule(this::handleComputerPlayer, 1000, TimeUnit.MILLISECONDS);
+			}
+			else
+			{
+				notifyObservers(UIState.IDLE);
+			}
 		}
 		else
 		{
-			notifyObservers(UIState.IDLE);
+			match.boardStatistics().printStats();
+			printWinnersList();
 		}
 	}
 
 	public void executeMove()
 	{
-		Card locked = lockedCard;
-		Coordinate[] t = targets;
-		resetGUIParameters();
-		MoveFactory moveFactory = new MoveFactory();
-        Move produced = moveFactory.produceMove(locked, t);
-		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
-		int numberPlayersBefore = match.activePlayers().size();
-        int currentPlayerIDBefore = match.currentPlayer();
-		match.executeMove(produced);
-        int currentPlayerIDAfter = match.currentPlayer();
-		notifyObservers(UIState.IDLE);
-		if(wasWinningMove(numberPlayersBefore))
+		if(match.isRunning())
 		{
-			matchCaretaker.saveState(match);
-			if(playerMadeWinningMove(currentPlayerIDBefore, currentPlayerIDAfter))
+			Card locked = lockedCard;
+			Coordinate[] t = targets;
+			resetGUIParameters();
+			MoveFactory moveFactory = new MoveFactory();
+			Move produced = moveFactory.produceMove(locked, t);
+			match.findPlayerInActives(match.currentPlayer()).loadout().playCard(locked);
+			int numberPlayersBefore = match.activePlayers().size();
+			boolean winning = match.executeMove(produced);
+			notifyObservers(UIState.IDLE);
+			if(somePlayerWon(numberPlayersBefore))
 			{
-				checkAndHandleNextPlayer();
+				matchCaretaker.saveState(match);
+				if(winning)
+				{
+					checkAndHandleNextPlayer();
+				}
 			}
-		}
-		if(isGameOver())
-		{
-			botExecutor.shutdown();
+			if(isGameOver())
+			{
+				botExecutor.shutdown();
+			}
 		}
 	}
 
-    private boolean playerMadeWinningMove(int IDBefore, int IDAfter)
-    {
-        return IDBefore != IDAfter;
-    }
-
-	private boolean wasWinningMove(int numberPlayersBefore)
+	private boolean somePlayerWon(int numberPlayersBefore)
 	{
 		return match.activePlayers().size() != numberPlayersBefore;
 	}
@@ -252,17 +254,18 @@ public class MatchController implements ObserverSubject
 
 	private void handleComputerPlayer()
 	{
-		List<CardMoveRelation> selectedComputerMoves
-				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+		List<CardMoveRelation> selectedComputerMoves = selectMoves();
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
 			currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
-			int numberPlayersBefore = match.activePlayers().size();
-			match.executeMove(relation.move());
+			boolean winning = match.executeMove(relation.move());
 			notifyObservers(UIState.DELAY);
-			if(wasWinningMove(numberPlayersBefore))
+			if(winning && match.isRunning())
 			{
 				matchCaretaker.saveState(match);
+				computerPlayerProcessing = false;
+				checkAndHandleNextPlayer();
+				return;
 			}
 		}
 		computerPlayerProcessing = false;
@@ -270,6 +273,23 @@ public class MatchController implements ObserverSubject
 		{
 			endTurn();
 		}
+		else
+		{
+			match.boardStatistics().printStats();
+			printWinnersList();
+		}
+	}
+
+	private List<CardMoveRelation> selectMoves()
+	{
+		long startingTime = System.currentTimeMillis();
+		List<CardMoveRelation> selectedComputerMoves
+				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+		long endingTime = System.currentTimeMillis();
+		long processingTime = endingTime - startingTime;
+		match.boardStatistics()
+				.collectProcessingTime(currentPlayer().getPlayerID(), processingTime);
+		return selectedComputerMoves;
 	}
 
 	private Card findEquivalentCard(Card played)
@@ -392,9 +412,29 @@ public class MatchController implements ObserverSubject
 		return match.findPlayerByID(id);
 	}
 
-	public boolean isComputerPlayerProcessing()
+	public boolean computerPlayerIsProcessing()
 	{
 		return computerPlayerProcessing;
+	}
+
+	public void pauseMatch()
+	{
+		match.setRunning(false);
+	}
+
+
+	private void printWinnersList()
+	{
+		System.out.println("Gewinner-Liste:");
+		int rank = 1;
+		for (int player : match.board().winners())
+		{
+			Player p = match.findPlayerInActives(player);
+			System.out.println("Platz " + rank++ + "\t"
+					+ p.name()+ " (ID " + p.getPlayerID() + ")");
+		}
+		System.out.println("Loser: " + currentPlayer().name()
+				+ " (ID " + currentPlayer().getPlayerID() + ")");
 	}
 
 }

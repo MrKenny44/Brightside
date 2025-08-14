@@ -3,15 +3,13 @@ package org.model.player.stateDecision;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.match.Match;
-import org.model.player.SimulationSzenario;
+import org.model.SimulationSzenario;
 import org.model.player.state.BotState;
 import org.model.player.state.PainState;
 import org.model.player.state.GainState;
 import org.model.player.strategy.MatchSimulation;
-import org.model.player.stateDecision.*;
 
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,6 +27,7 @@ public class TurnBasedSwitchingTest
         this.decisionStrategy = new TurnBasedSwitching(botStates);
         this.states = decisionStrategy.states();
         this.matchSimulation = new MatchSimulation();
+
     }
 
     @Test
@@ -45,7 +44,7 @@ public class TurnBasedSwitchingTest
             {
                 counter++;
             }
-            for (int _ : match.activePlayers())
+            for (int i = 0 ; i < match.activePlayers().size() ; i++)
             {
                 match.endTurn();
             }
