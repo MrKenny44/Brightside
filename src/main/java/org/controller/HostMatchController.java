@@ -8,150 +8,157 @@ import org.model.player.Player;
 import org.observer.MatchObserver;
 import org.observer.UIState;
 import org.saveload.Persistence;
-import org.util.UnderConstruction;
 
 import java.util.HashMap;
 import java.util.List;
 
 public class HostMatchController implements MatchProxy
 {
+    private final MatchController matchController;
+
+    public HostMatchController(Match match)
+    {
+        matchController = new MatchController(match);
+    }
+
     @Override
     public void setTarget(Coordinate c) {
-        throw new UnderConstruction();
+        matchController.setTarget(c);
     }
 
     @Override
     public void endTurn() {
-        throw new UnderConstruction();
+        matchController.endTurn();
     }
 
     @Override
     public void resetTurn() {
-        throw new UnderConstruction();
+        matchController.resetTurn();
     }
 
     @Override
     public void setHoverTargets(Card card) {
-        throw new UnderConstruction();
+        matchController.setHoverTargets(card);
     }
 
     @Override
     public void pauseMatch() {
-        throw new UnderConstruction();
+        matchController.pauseMatch();
     }
 
     @Override
     public void checkAndHandleNextPlayer() {
-        throw new UnderConstruction();
+        matchController.checkAndHandleNextPlayer();
     }
 
     @Override
     public void chooseCard(Card c) {
-        throw new UnderConstruction();
+        matchController.chooseCard(c);
     }
 
     @Override
     public boolean computerPlayerIsProcessing() {
-        throw new UnderConstruction();
+        return matchController.computerPlayerIsProcessing();
     }
 
     @Override
     public boolean currentPlayerIsHuman() {
-        throw new UnderConstruction();
+        return matchController.currentPlayerIsHuman();
     }
 
     @Override
     public boolean isGameOver() {
-        throw new UnderConstruction();
+        return matchController.isGameOver();
     }
 
     @Override
     public boolean saveMatch(Persistence repo, String matchIdentification) {
-        throw new UnderConstruction();
+        return matchController.saveMatch(repo, matchIdentification);
     }
 
     @Override
     public int requiredFields() {
-        throw new UnderConstruction();
+        return matchController.requiredFields();
     }
 
     @Override
     public int targetIndex() {
-        throw new UnderConstruction();
+        return matchController.targetIndex();
     }
 
     @Override
     public int findPlayerIndex(int playerID) {
-        throw new UnderConstruction();
+        return matchController.findPlayerIndex(playerID);
     }
 
     @Override
     public int findPlayerIndex(Player playerByID) {
-        throw new UnderConstruction();
+        return matchController.findPlayerIndex(playerByID);
     }
 
     @Override
     public String getTranscript() {
-        throw new UnderConstruction();
+        return matchController.getTranscript();
     }
 
     @Override
     public Player currentPlayer() {
-        throw new UnderConstruction();
+        return matchController.currentPlayer();
     }
 
     @Override
     public Player findPlayerByID(int i) {
-        throw new UnderConstruction();
+        return matchController.findPlayerByID(i);
     }
 
     @Override
     public List<Coordinate> possibleTargets() {
-        throw new UnderConstruction();
+        return matchController.possibleTargets();
     }
 
     @Override
     public List<Card> currentHand() {
-        throw new UnderConstruction();
+        return matchController.currentHand();
     }
 
     @Override
     public List<Integer> winners() {
-        throw new UnderConstruction();
+        return matchController.winners();
     }
 
     @Override
     public List<Coordinate> hoverTargets() {
-        throw new UnderConstruction();
+        return matchController.hoverTargets();
     }
 
     @Override
     public HashMap<Coordinate, Entity> board() {
-        throw new UnderConstruction();
+        return matchController.board();
     }
 
     @Override
     public Match getMatch() {
-        throw new UnderConstruction();
+        return matchController.getMatch();
     }
 
     @Override
     public void registerObserver(MatchObserver observer) {
-        throw new UnderConstruction();
+        matchController.registerObserver(observer);
     }
 
     @Override
     public void removeObserver(MatchObserver observer) {
-        throw new UnderConstruction();
+        matchController.removeObserver(observer);
     }
 
     @Override
     public void notifyObservers(UIState UIState) {
-        throw new UnderConstruction();
+        matchController.notifyObservers(UIState);
     }
 
     @Override
     public void close() throws Exception {
         //throw new UnderConstruction();
     }
+
 }
