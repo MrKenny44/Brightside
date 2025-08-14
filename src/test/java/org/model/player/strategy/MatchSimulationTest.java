@@ -116,8 +116,7 @@ public class MatchSimulationTest
                 .withHumanPlayers(2)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
+                .build();
     }
 
 }

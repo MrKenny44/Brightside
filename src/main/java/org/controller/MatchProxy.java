@@ -10,8 +10,7 @@ import org.saveload.Persistence;
 import java.util.HashMap;
 import java.util.List;
 
-public interface MatchProxy extends ObserverSubject
-{
+public interface MatchProxy extends ObserverSubject, AutoCloseable {
     void setTarget(Coordinate c);
 
     void endTurn();

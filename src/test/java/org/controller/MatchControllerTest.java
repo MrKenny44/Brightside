@@ -27,7 +27,9 @@ class MatchControllerTest
 	@BeforeEach
 	void setUp()
 	{
-		matchController = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
+		matchController = new MatchController(
+                new Setup().withRockSpawner(new InactiveRockSpawner()).build()
+        );
 	}
 
 	@AfterEach
@@ -257,11 +259,13 @@ class MatchControllerTest
 		ComputerPlayer p = new ClosedBot(42, new MaximizeGain());
 		List<ComputerPlayer> players = new ArrayList<>();
 		players.add(p);
-		matchController = new Setup()
+		matchController = new MatchController(
+                new Setup()
 				.withHumanPlayers(3)
 				.withComputerPlayers(players)
 				.withStartingPlayer(p)
-				.build();
+				.build()
+        );
 		int currentPlayer = matchController.getMatch().currentPlayer();
 		matchController.checkAndHandleNextPlayer();
 		while (matchController.computerPlayerIsProcessing())
@@ -274,10 +278,12 @@ class MatchControllerTest
 	@Test
 	void if_player_wins_next_player_is_picked()
 	{
-		matchController = new Setup()
+		matchController = new MatchController(
+                new Setup()
 				.withHumanPlayers(3)
 				.withRockSpawner(new InactiveRockSpawner())
-				.build();
+				.build()
+        );
 		int currentPlayerBefore = matchController.getMatch().currentPlayer();
 		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
 		matchController.getMatch().executeMove(move);
@@ -289,10 +295,12 @@ class MatchControllerTest
 	@Test
 	void if_player_wins_last_game_is_over()
 	{
-		matchController = new Setup()
+		matchController = new MatchController(
+                new Setup()
 				.withHumanPlayers(2)
 				.withRockSpawner(new InactiveRockSpawner())
-				.build();
+				.build()
+        );
 		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
 		matchController.getMatch().executeMove(move);
 		matchController.chooseCard(new ForwardTwo());
@@ -302,10 +310,12 @@ class MatchControllerTest
 	@Test
 	void if_target_is_being_set_but_no_card_chosen_nothing_happens()
 	{
-		matchController = new Setup()
+		matchController = new MatchController(
+                new Setup()
 				.withHumanPlayers(2)
 				.withRockSpawner(new InactiveRockSpawner())
-				.build();
+				.build()
+        );
 		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
 		matchController.getMatch().executeMove(move);
 		Coordinate position = matchController.getMatch().currentPlayerPosition();
@@ -319,10 +329,12 @@ class MatchControllerTest
 	@Test
 	void if_target_is_being_set_that_is_not_in_possibles_nothings_happens()
 	{
-		matchController = new Setup()
+		matchController = new MatchController(
+                new Setup()
 				.withHumanPlayers(2)
 				.withRockSpawner(new InactiveRockSpawner())
-				.build();
+				.build()
+        );
 		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
 		matchController.getMatch().executeMove(move);
 		Coordinate position = matchController.getMatch().currentPlayerPosition();

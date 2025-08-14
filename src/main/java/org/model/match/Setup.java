@@ -42,6 +42,45 @@ public class Setup
 	RockSpawner rockSpawner = new RandomRockSpawner();
 	boolean shuffledTurnOrder = false;
 
+
+    /**
+     * Erstellung eines MatchControllers, der das neu erstellte Match enthält,
+     * finaler Aufruf der Build-Verkettung.
+     * @return MatchController, Bindeglied zwischen GUI und Match
+     */
+    public Match build()
+    {
+        if(players.size() <= 1)
+        {
+            int playerCount = board.maxLane(); // Illegal Argument = Default Value
+            withHumanPlayers(playerCount);
+        }
+        if(currentPlayer == null)
+        {
+            currentPlayer = players.getFirst();
+        }
+        reorderPlayers();
+        for(Player p : players)
+        {
+            p.setLoadout(new Loadout(cardSelection));
+        }
+        if(players.size() > board.maxLane())
+        {
+            withBoard(players.size(), board.maxProgress());
+        }
+
+        int[] ids = getPlayerIds();
+        board = new Board(board.maxLane(), board.maxProgress(), rockSpawner);
+        board = board.prepared(ids);
+        // randomize ship order if activated
+        if(shuffledTurnOrder)
+        {
+            reorderPlayers();
+        }
+
+        return new Match(cardSelection, players, board, currentPlayer);
+    }
+
     /**
      * Setzen von einem Kartensatz.
      * @param cards Liste an Karten, die verwendet werden sollen.
@@ -149,46 +188,6 @@ public class Setup
 		insertComputerPlayerIDs(computerPlayers);
 		players.addAll(computerPlayers);
 		return this;
-	}
-
-	/**
-	 * Erstellung eines MatchControllers, der das neu erstellte Match enthält,
-	 * finaler Aufruf der Build-Verkettung.
-	 * @return MatchController, Bindeglied zwischen GUI und Match
-	 */
-	public MatchController build()
-	{
-
-		if(players.size() <= 1)
-		{
-			int playerCount = board.maxLane(); // Illegal Argument = Default Value
-			withHumanPlayers(playerCount);
-		}
-		if(currentPlayer == null)
-		{
-			currentPlayer = players.getFirst();
-		}
-		reorderPlayers();
-		for(Player p : players)
-		{
-			p.setLoadout(new Loadout(cardSelection));
-		}
-		if(players.size() > board.maxLane())
-		{
-			withBoard(players.size(), board.maxProgress());
-		}
-
-		int[] ids = getPlayerIds();
-		board = new Board(board.maxLane(), board.maxProgress(), rockSpawner);
-		board = board.prepared(ids);
-		// randomize ship order if activated
-		if(shuffledTurnOrder)
-		{
-			reorderPlayers();
-		}
-
-		Match match = new Match(cardSelection, players, board, currentPlayer);
-		return new MatchController(match);
 	}
 
 	private int[] getPlayerIds()

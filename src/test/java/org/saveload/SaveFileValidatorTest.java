@@ -96,7 +96,7 @@ class SaveFileValidatorTest
 	@Test
 	void loading_file_with_incomplete_data_should_return_false()
 	{
-		Match match = new Setup().build().getMatch();
+		Match match = new Setup().build();
 		SlotSave slotSave = new SlotSave();
 		String json = slotSave.serialize(match);
 		JsonElement element = JsonParser.parseString(json);
@@ -121,7 +121,7 @@ class SaveFileValidatorTest
 	@Test
 	void loading_file_with_manipulated_data_should_return_false()
 	{
-		Match match = new Setup().build().getMatch();
+		Match match = new Setup().build();
 		SlotSave slotSave = new SlotSave();
 		String json = slotSave.serialize(match);
 		JsonElement element = JsonParser.parseString(json);

@@ -19,7 +19,7 @@ public class MatchTest
 	@BeforeEach
 	void setUp()
 	{
-		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build().getMatch();
+		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
 	}
 
 	@AfterEach
@@ -60,7 +60,7 @@ public class MatchTest
 	@Test
 	public void transcription_when_enabled_should_be_available_after_move()
 	{
-		match = new Setup().build().getMatch();
+		match = new Setup().build();
 		match.executeMove(new ForwardMove(2));
 		assertNotEquals("", match.getTranscript());
 	}

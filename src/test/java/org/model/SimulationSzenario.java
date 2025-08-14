@@ -119,8 +119,7 @@ public class SimulationSzenario
                 .withHumanPlayers(playerCount)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
+                .build();
     }
 
     private Match createMatchWithStartingCPU(int playerCount,
@@ -134,8 +133,7 @@ public class SimulationSzenario
                 .withStartingPlayer(computerPlayers.getFirst())
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
-                .build()
-                .getMatch();
+                .build();
     }
 
     private boolean coordinateIsOccupied(Coordinate coordinate)

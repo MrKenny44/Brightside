@@ -89,7 +89,7 @@ public class MatchController implements MatchProxy
 		}
 	}
 
-	public void executeMove()
+	private void executeMove()
 	{
 		if(match.isRunning())
 		{
@@ -198,7 +198,6 @@ public class MatchController implements MatchProxy
 			targetIndex++;
 			notifyObservers(UIState.COORD);
 		}
-
 	}
 
 	private Coordinate[] removeEmptyElements()
@@ -458,4 +457,8 @@ public class MatchController implements MatchProxy
 				+ " (ID " + currentPlayer().getPlayerID() + ")");
 	}
 
+    @Override
+    public void close() throws Exception {
+
+    }
 }

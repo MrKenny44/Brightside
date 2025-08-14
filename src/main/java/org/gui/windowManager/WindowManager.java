@@ -1,5 +1,6 @@
 package org.gui.windowManager;
 
+import org.controller.MatchController;
 import org.gui.manual.Manual;
 import org.gui.match.MatchFrame;
 import org.gui.match.saveSlots.SaveSlotsDialog;
@@ -282,13 +283,16 @@ public class WindowManager
 			RockSpawner rockSpawner,
 			List<ComputerPlayer> computerPlayerList)
 	{
-		Setup setup = new Setup();
-		this.controller = setup.withBoard(maxLane, maxProgress)
+
+		this.controller = new MatchController(
+                new Setup()
+                .withBoard(maxLane, maxProgress)
 				.withHumanPlayers(playerAmount)
 				.withComputerPlayers(computerPlayerList)
 				.withRockSpawner(rockSpawner)
 				.withRandomizedTurnOrder(randomizedTurnOrder)
-				.build();
+				.build()
+        );
 	}
 
 }

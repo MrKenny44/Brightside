@@ -30,7 +30,7 @@ class MatchValidatorTest
 	void setUp()
 	{
 		validator = new MatchValidator();
-		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build().getMatch();
+		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
 	}
 
 	@Test

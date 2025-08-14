@@ -1,6 +1,7 @@
 package org.cli;
 
 //import org.controller.MatchController;
+import org.controller.MatchController;
 import org.controller.MatchProxy;
 import org.model.board.Coordinate;
 import org.model.board.MeanRockSpawner;
@@ -55,12 +56,13 @@ public class ConsoleUI implements MatchObserver
         players.add(player9);
         ComputerPlayer player10 = new ClosedBot(10, new MaximizeGain());
         players.add(player10);*/
-        controller = new Setup()
+        controller = new MatchController(
+                new Setup()
                 .withHumanPlayers(1)
                 .withComputerPlayers(players)
                 .withBoard(5,6)
                 .withRockSpawner(new MeanRockSpawner())
-                .build();
+                .build());
         controller.registerObserver(this);
 
     }

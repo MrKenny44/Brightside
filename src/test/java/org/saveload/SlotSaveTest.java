@@ -23,7 +23,7 @@ class SlotSaveTest
 	@BeforeEach
 	void setUp()
 	{
-		match = new Setup().build().getMatch();
+		match = new Setup().build();
 		slotSave = new SlotSave();
 		slotSave.save(SlotSave.SAVE_SLOT_DEV, match);
 		loaded = slotSave.load(SlotSave.SAVE_SLOT_DEV);
