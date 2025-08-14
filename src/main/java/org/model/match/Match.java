@@ -39,16 +39,12 @@ public class Match implements MementoOriginator
 	private int numberRounds = 1;
 	private boolean running;
 	private LiveTranscript liveTranscript;
-	//private BoardStatistics boardStatistics;
 
     public Match(List<Card> cardSelection, List<Player> players,
 				 MoveResolver board, Player startingPlayer)
 	{
 		this.cardSelection = cardSelection;
 		this.players = players;
-		//this.boardStatistics = new BoardStatistics(players);
-		BoardStatistics boardStatistics = new BoardStatistics(players);
-
 		this.activePlayers = new ArrayList<>();
 		for(Player p : players)
 		{
@@ -58,6 +54,8 @@ public class Match implements MementoOriginator
 		TranscribingBoard transcribingBoard = new TranscribingBoard(board);
 		this.liveTranscript = transcribingBoard.getTranscript();
 		this.board = transcribingBoard;
+
+		BoardStatistics boardStatistics = new BoardStatistics(players);
 		this.board.setBoardStatistics(boardStatistics);
 
 		this.currentPlayer = startingPlayer.getPlayerID();

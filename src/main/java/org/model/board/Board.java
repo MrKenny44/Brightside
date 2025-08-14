@@ -188,6 +188,7 @@ public class Board implements MoveResolver
 			}
 			else if(obstacleAt(target).isPresent())
 			{
+				boardStatistics.incrementPathMoved(playerID, origin, target);
 				return result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -195,7 +196,6 @@ public class Board implements MoveResolver
 			else
 			{
 				boardStatistics.incrementPathMoved(playerID, origin, target);
-				boardStatistics.incrementMovementBasedOnDirection(playerID, direction);
 				result = result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -225,7 +225,6 @@ public class Board implements MoveResolver
 		else
 		{
 			boardStatistics.incrementPathMoved(playerID, origin, target);
-			boardStatistics.incrementMovementBasedOnDirection(playerID, direction);
 			return this
 				.clear(origin)
 				.placeEntity(target, movedShip);

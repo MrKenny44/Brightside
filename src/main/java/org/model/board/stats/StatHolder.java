@@ -7,14 +7,14 @@ public class StatHolder
 {
     Map<String, Integer> movesPlayed; /// Im Prinzip, wie viele Karten wurden ausgespielt.
 
-    int lanesSwitched = 0;      /// BroadSide, Steer, Ram, Maneuver
-    int progressWalked = 0;     /// Positiv: Forward, Steer, Hook, Ram, Maneuver
-                                /// Neutral: Forward, Hook, Ram, Maneuver
-                                /// Negativ: Rock, Mine, Ram
-
     int forwardMovements = 0;   /// Wie viele Felder ist der Spieler nach vorne gekommen.
+                                /// Per: Forward, Steer, Hook, Ram, Maneuver
+
     int backwardsMovements = 0; /// Wie viele Felder wurde der Spieler nach hinten geworfen.
+                                /// Per: Rock, Mine, Ram, Hook, Broadside, Maneuver, LayMines
+
     int sidewaysMovements = 0;  /// Wie viele Felder ist der Spieler zur Seite gesprungen.
+                                /// Per: Ram, Maneuver, Steer, BroadSide
 
     int pathWalked = 0;         /// Summe von Bewegungen in jeglicher Richtung
     int turnsPlayed = 0;        /// abgeschlossene Spielzüge bis Spielgewinn
@@ -26,9 +26,12 @@ public class StatHolder
     */
     int hitsOnShips = 0;        /// Spieler trifft Gegner per  Broadside, Ram, Hook
     int targetedByShips = 0;    /// Spieler wird getroffen von Broadside, Ram, Hook
-    int clearMines = 0;         /// Spieler entfernt Hindernis (außer Schiff) per Mine
+    int clearMines = 0;
+
+    /// Spieler entfernt Hindernis (außer Schiff) per Mine
     int destroyedMines = 0;     /// Spieler entfernt Mine per Mine
     int destroyedRocks = 0;     /// Spieler entfernt Rock per Mine
+
     int damageMines = 0;        /// Spieler trifft Schiff per Mine (direkt/indirekt)
     int mineCollisions = 0;     /// Spieler wurde durch Mine getroffen (direkt, indirekt, drift)
     int rockCollisions = 0;     /// Spieler wurde durch Rock getroffen
@@ -55,12 +58,11 @@ public class StatHolder
             sb.append(String.format("  %-15s : %d\n", entry.getKey(), entry.getValue()));
         }
         sb.append("\n");
-        sb.append(String.format("Progress Walked      : %d\n", progressWalked));
-        sb.append(String.format("Lanes Switched       : %d\n", lanesSwitched));
-        sb.append(String.format("Forward Movements    : %d\n", lanesSwitched));
-        sb.append(String.format("Backwards Movements  : %d\n", lanesSwitched));
-        sb.append(String.format("Sideways Movements   : %d\n", lanesSwitched));
-        sb.append(String.format("Path Walked          : %d\n", progressWalked));
+        sb.append(String.format("Progress Walked      : %d\n", progressWalked()));
+        sb.append(String.format("Forward Movements    : %d\n", forwardMovements));
+        sb.append(String.format("Backwards Movements  : %d\n", backwardsMovements));
+        sb.append(String.format("Sideways Movements   : %d\n", sidewaysMovements));
+        sb.append(String.format("Path Walked          : %d\n", pathWalked));
         sb.append(String.format("Turns Played         : %d\n", turnsPlayed));
 
         sb.append("\n-- Hits --\n");
@@ -85,14 +87,14 @@ public class StatHolder
         return movesPlayed;
     }
 
-    public int lanesSwitched()
+    /*public int lanesSwitched()
     {
         return lanesSwitched;
-    }
+    }*/
 
     public int progressWalked()
     {
-        return progressWalked;
+        return forwardMovements + backwardsMovements;
     }
 
     public int forwardMovements()
@@ -133,6 +135,14 @@ public class StatHolder
     public int clearMines()
     {
         return clearMines;
+    }
+
+    public int destroyedMines() {
+        return destroyedMines;
+    }
+
+    public int destroyedRocks() {
+        return destroyedRocks;
     }
 
     public int damageMines()

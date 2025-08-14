@@ -79,10 +79,22 @@ public class BoardStatistics
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
-            playerStats.get(playerID).lanesSwitched
-                    += Math.abs(destination.lane() - origin.lane());
-            playerStats.get(playerID).progressWalked
-                    += Math.abs(destination.progress() - origin.progress());
+            int laneDelta = Math.abs(destination.lane() - origin.lane());
+            int progressDifference = destination.progress() - origin.progress();
+            int progressDelta = Math.abs(progressDifference);
+            incrementSidewaysMovement(playerID, laneDelta);
+            if(progressDifference > 0)
+            {
+                incrementForwardMovement(playerID, progressDelta);
+            }
+            else
+            {
+                incrementBackwardsMovement(playerID, progressDelta);
+            }
+
+            /*playerStats.get(playerID).lanesSwitched
+                    += Math.abs(destination.lane() - origin.lane());*/
+            //playerStats.get(playerID).progressWalked += Math.abs(progressDifference);
             //System.out.println("|" + destination.progress() + "-" + origin.progress()
             // + "| = " + playerStats.get(playerID).progressWalked);
             playerStats.get(playerID).pathWalked++;
@@ -136,40 +148,40 @@ public class BoardStatistics
         {
             if(direction.isBackwards())
             {
-                incrementBackwardsMovement(playerID);
+                incrementBackwardsMovement(playerID, 1);
             }
             if(direction.isForwards())
             {
-                incrementForwardMovement(playerID);
+                incrementForwardMovement(playerID, 1);
             }
             if(direction.isSideways())
             {
-                incrementSidewaysMovement(playerID);
+                incrementSidewaysMovement(playerID, 1);
             }
         }
     }
 
-    private void incrementSidewaysMovement(int playerID)
+    private void incrementSidewaysMovement(int playerID, int amount)
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
-            playerStats.get(playerID).sidewaysMovements++;
+            playerStats.get(playerID).sidewaysMovements += amount;
         }
     }
 
-    private void incrementForwardMovement(int playerID)
+    private void incrementForwardMovement(int playerID, int amount)
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
-            playerStats.get(playerID).forwardMovements++;
+            playerStats.get(playerID).forwardMovements += amount;
         }
     }
 
-    private void incrementBackwardsMovement(int playerID)
+    private void incrementBackwardsMovement(int playerID, int amount)
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
-            playerStats.get(playerID).backwardsMovements++;
+            playerStats.get(playerID).backwardsMovements += amount;
         }
     }
 
@@ -197,14 +209,28 @@ public class BoardStatistics
         }
     }
 
+    public Map<Integer, StatHolder> playerStats()
+    {
+        return playerStats;
+    }
+
+    public String findPlayerName(int playerID) {
+        return players.stream()
+                .filter(p -> p.getPlayerID() == playerID)
+                .map(Player::name)
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Invalid playerID: " + playerID));
+    }
+
+
     public void printStats()
     {
 
         System.out.println("-----------------------------------------------------");
+        System.out.println("=== Game Statistics ===\n");
         System.out.println("Rounds : " + roundsPlayed);
         for (int player : playerStats.keySet())
         {
-            System.out.println("=== Game Statistics ===\n");
             System.out.println("Player : " + player);
             playerStats.get(player).printGameStats();
         }

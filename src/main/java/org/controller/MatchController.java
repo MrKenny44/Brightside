@@ -14,7 +14,6 @@ import org.observer.UIState;
 import org.saveload.Persistence;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -37,6 +36,7 @@ public class MatchController implements MatchProxy
 
 	Executor botExecutor = new Executor();
 	volatile boolean computerPlayerProcessing = false;
+	int processingDelay = 1000;
 
 	List<MatchObserver> observers = new ArrayList<>();
 
@@ -76,7 +76,9 @@ public class MatchController implements MatchProxy
 			{
 				notifyObservers(UIState.COMPUTING);
 				computerPlayerProcessing = true;
-				botExecutor.schedule(this::handleComputerPlayer, 1000, TimeUnit.MILLISECONDS);
+				botExecutor.schedule(this::handleComputerPlayer,
+						processingDelay,
+						TimeUnit.MILLISECONDS);
 			}
 			else
 			{
@@ -85,9 +87,11 @@ public class MatchController implements MatchProxy
 		}
 		else
 		{
-			match.boardStatistics().printStats();
-			printWinnersList();
+			botExecutor.shutdown();
+			//match.boardStatistics().printStats();
+			//printWinnersList();
 		}
+
 	}
 
 	private void executeMove()
@@ -110,10 +114,6 @@ public class MatchController implements MatchProxy
 				{
 					checkAndHandleNextPlayer();
 				}
-			}
-			if(isGameOver())
-			{
-				botExecutor.shutdown();
 			}
 		}
 	}
@@ -272,7 +272,10 @@ public class MatchController implements MatchProxy
 	{
 		match.endTurn();
 		resetGUIParameters();
-		matchCaretaker.saveState(match);
+		if(getMatch().isRunning())
+		{
+			matchCaretaker.saveState(match);
+		}
 		checkAndHandleNextPlayer();
 	}
 
@@ -293,15 +296,7 @@ public class MatchController implements MatchProxy
 			}
 		}
 		computerPlayerProcessing = false;
-		if(getMatch().isRunning())
-		{
-			endTurn();
-		}
-		else
-		{
-			match.boardStatistics().printStats();
-			printWinnersList();
-		}
+		endTurn();
 	}
 
 	private List<CardMoveRelation> selectMoves()
@@ -483,4 +478,10 @@ public class MatchController implements MatchProxy
     public void close() throws Exception {
 
     }
+
+	public void setProcessingDelay(int delay)
+	{
+		this.processingDelay = delay;
+	}
+
 }
