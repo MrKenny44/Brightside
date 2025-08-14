@@ -7,58 +7,56 @@ import org.model.match.Match;
 import org.model.player.Player;
 import org.observer.ObserverSubject;
 import org.saveload.Persistence;
-import org.saveload.SlotSave;
-
 import java.util.HashMap;
 import java.util.List;
 
 public interface MatchProxy extends ObserverSubject
 {
-    Match getMatch();
-
-    void checkAndHandleNextPlayer();
-
-    boolean computerPlayerIsProcessing();
-
-    String getTranscript();
-
-    boolean currentPlayerIsHuman();
-
-    Player currentPlayer();
-
-    boolean isGameOver();
-
-    List<Coordinate> possibleTargets();
-
     void setTarget(Coordinate c);
 
     void endTurn();
 
     void resetTurn();
 
-    List<Card> currentHand();
-
-    void chooseCard(Card c);
-
-    int requiredFields();
-
-    HashMap<Coordinate, Entity> board();
-
-    int targetIndex();
-
-    List<Integer> winners();
-
-    boolean saveMatch(Persistence repo, String matchIdentification);
-
-    List<Coordinate> hoverTargets();
-
     void setHoverTargets(Card card);
 
     void pauseMatch();
+
+    void checkAndHandleNextPlayer();
+
+    void chooseCard(Card c);
+
+    boolean computerPlayerIsProcessing();
+
+    boolean currentPlayerIsHuman();
+
+    boolean isGameOver();
+
+    boolean saveMatch(Persistence repo, String matchIdentification);
+
+    int requiredFields();
+
+    int targetIndex();
 
     int findPlayerIndex(int playerID);
 
     int findPlayerIndex(Player playerByID);
 
+    String getTranscript();
+
+    Player currentPlayer();
+
     Player findPlayerByID(int i);
+
+    List<Coordinate> possibleTargets();
+
+    List<Card> currentHand();
+
+    List<Integer> winners();
+
+    List<Coordinate> hoverTargets();
+
+    HashMap<Coordinate, Entity> board();
+
+    Match getMatch();
 }
