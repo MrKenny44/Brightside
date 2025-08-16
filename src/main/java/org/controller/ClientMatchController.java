@@ -7,7 +7,6 @@ import org.model.match.Match;
 import org.model.player.Player;
 import org.observer.MatchObserver;
 import org.observer.UIState;
-import org.saveload.Persistence;
 import org.util.UnderConstruction;
 
 import java.util.HashMap;
@@ -57,11 +56,6 @@ public class ClientMatchController implements MatchProxy
 
     @Override
     public boolean isGameOver() {
-        throw new UnderConstruction();
-    }
-
-    @Override
-    public boolean saveMatch(Persistence repo, String matchIdentification) {
         throw new UnderConstruction();
     }
 

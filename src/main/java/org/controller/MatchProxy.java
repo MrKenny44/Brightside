@@ -33,8 +33,6 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable {
 
     boolean isGameOver();
 
-    boolean saveMatch(Persistence repo, String matchIdentification);
-
     int requiredFields();
 
     Card lockedCard();

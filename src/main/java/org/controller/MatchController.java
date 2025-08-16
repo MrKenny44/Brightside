@@ -11,8 +11,6 @@ import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
 import org.observer.UIState;
-import org.saveload.Persistence;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -323,12 +321,6 @@ public class MatchController implements MatchProxy
 		matchCaretaker.restoreState(match);
 		resetGUIParameters();
 		notifyObservers(UIState.IDLE);
-	}
-
-    @Override
-    public boolean saveMatch(Persistence repo, String matchIdentification)
-	{
-		return repo.save(matchIdentification, match);
 	}
 
     @Override

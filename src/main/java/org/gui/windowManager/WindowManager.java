@@ -13,6 +13,7 @@ import org.model.board.RockSpawner;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
 import org.saveload.FileSave;
+import org.saveload.Persistence;
 import org.saveload.SlotSave;
 import javax.swing.*;
 import java.awt.*;
@@ -133,7 +134,7 @@ public class WindowManager
 	public void saveGame(String slotDigit)
 	{
 		String filename = "saveSlot" + slotDigit + ".json";
-		if(!controller.saveMatch(slotSave, filename))
+		if(!saveMatch(slotSave, filename))
 		{
 			JOptionPane.showMessageDialog(null,
 					"Abgeschlossene Spiele können nicht gespeichert werden.",
@@ -152,7 +153,7 @@ public class WindowManager
 	public void saveGameFile(String filepath)
 	{
 		FileSave fileSave = new FileSave();
-		if(!controller.saveMatch(fileSave, filepath))
+		if(!saveMatch(fileSave, filepath))
 		{
 			JOptionPane.showMessageDialog(null,
 					"Abgeschlossene Spiele können nicht gespeichert werden.",
@@ -193,7 +194,7 @@ public class WindowManager
 		{
 			this.controller = menuController.loadMatch(fileSave, filepath);
 		}
-		catch (RuntimeException e)
+		catch (RuntimeException _)
 		{
 			JOptionPane.showMessageDialog(null, "Speicherstand ist beschädigt.");
 			return;
@@ -294,5 +295,10 @@ public class WindowManager
 				.build()
         );
 	}
+
+    private boolean saveMatch(Persistence repo, String matchIdentification)
+    {
+        return repo.save(matchIdentification, controller.getMatch());
+    }
 
 }
