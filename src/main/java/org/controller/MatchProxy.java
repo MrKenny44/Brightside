@@ -6,7 +6,6 @@ import org.model.entities.Entity;
 import org.model.match.Match;
 import org.model.player.Player;
 import org.observer.ObserverSubject;
-import org.saveload.Persistence;
 import java.util.HashMap;
 import java.util.List;
 
