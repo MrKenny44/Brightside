@@ -11,7 +11,7 @@ public class IncompleteMove
     private Card lockedCard = null;
     private int targetIndex = 0;
     private int requiredFields = 0;
-    Coordinate[] targets = null;
+    private Coordinate[] targets = null;
     private List<Coordinate> possibleTargets = new ArrayList<>();
 
     Card lockedCard()
@@ -117,10 +117,19 @@ public class IncompleteMove
 		clearPossibleTargets();
     }
 
-    void chooseCard(Card chosenCard)
+    void resetTargets(int numberOfTargets)
     {
-        reset();
-        lockInCard(chosenCard);
+        this.targets = new Coordinate[numberOfTargets];
+    }
+
+    int getNumberOfTargets()
+    {
+        return targets.length;
+    }
+
+    Coordinate[] getTargets()
+    {
+        return targets;
     }
 
     void setOrUnsetTarget(Coordinate target)

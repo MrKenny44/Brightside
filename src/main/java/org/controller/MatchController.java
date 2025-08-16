@@ -93,7 +93,7 @@ public class MatchController implements MatchProxy
 		if(match.isRunning())
 		{
 			Card playesCard = moveInProgress.lockedCard();
-			Coordinate[] targetsOfMove = moveInProgress.targets;
+			Coordinate[] targetsOfMove = moveInProgress.getTargets();
 			resetMoveInProgress();
 			MoveFactory moveFactory = new MoveFactory();
 			Move produced = moveFactory.produceMove(playesCard, targetsOfMove);
@@ -157,20 +157,21 @@ public class MatchController implements MatchProxy
         executeMoveIfReady();
 	}
 
+    @Override
     public void executeMoveIfReady()
     {
         if(moveInProgress.isNowComplete())
             { executeMove(); }
     }
 
-	private void setNumberOfTargets(int amount)
+	private void setNumberOfTargets(int numberOfTargets)
 	{
-		moveInProgress.targets = new Coordinate[amount];
-		moveInProgress.setRequiredFields(moveInProgress.targets.length);
+		moveInProgress.resetTargets(numberOfTargets);
+		moveInProgress.setRequiredFields(moveInProgress.getNumberOfTargets());
 		notifyObservers(UIState.COORD);
 	}
 
-    public void setTarget(Coordinate target)
+    private void setTarget(Coordinate target)
     {
         moveInProgress.setOrUnsetTarget(target);
 
@@ -187,7 +188,7 @@ public class MatchController implements MatchProxy
 
     Coordinate[] targets()
 	{
-		return moveInProgress.targets;
+		return moveInProgress.getTargets();
 	}
 
     @Override
