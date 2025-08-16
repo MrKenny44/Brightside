@@ -44,7 +44,7 @@ public class WindowManager
 		menuController = new MenuController();
 	}
 
-	private void createMenu(MenuType menu)
+	private void createMenu()
 	{
 		MenuFrame menuFrame = new MenuFrame(this);
 		menuFrame.setSize(1200,650);
@@ -71,7 +71,7 @@ public class WindowManager
 
 		if(!doesMenuExist())
 		{
-			createMenu(menu);
+			createMenu();
 		}
 		menuFrame.setupMenu(menu);
 		menuFrame.setVisible(true);
