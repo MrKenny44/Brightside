@@ -20,6 +20,95 @@ public class IncompleteMove
         return lockedCard;
     }
 
+    List<Coordinate> possibleTargets()
+    {
+        return possibleTargets;
+    }
+
+    boolean moveIsImpossible()
+    {
+        return possibleTargets.isEmpty() && requiredFields == -1;
+    }
+
+    boolean isNowComplete()
+    {
+        if(noCardIsLocked() || targets == null)
+            { return false; }
+        else return targetIndex == targets.length;
+    }
+
+    int stillRequiredFields()
+    {
+        return requiredFields - targetIndex;
+    }
+
+    void reset()
+    {
+        removeLockedCard();
+		targets = null;
+		resetTargetIndex();
+		setNoFieldsRequired();
+		clearPossibleTargets();
+    }
+
+    Coordinate[] getTargets()
+    {
+        return targets;
+    }
+
+    void setOrUnsetTarget(Coordinate target)
+    {
+        if(noCardIsLocked())
+            { return; }
+
+        if(isImpossibleToTarget(target))
+            { return; }
+
+        for(int i = 0; i < targets.length && targets.length > 1; i++)
+        {
+            // Remove the target, if changed mind (e.g., taking mine back)
+            if(targets[i] != null && targets[i].equals(target))
+            {
+                targets[i] = null;
+                targets = removeEmptyElements();
+                targetIndex--;
+                return;
+            }
+        }
+        chooseTarget(target);
+    }
+
+	void chooseCard(Card chosenCard, Match match)
+    {
+        if(match.isRunning())
+        {
+            reset();
+            lockInCard(chosenCard);
+            setPossibleTargets(chosenCard.possibleTargets(
+                match.board(),
+                match.currentPlayerPosition(),
+                match.currentPlayer())
+            );
+
+            if(noPossibleTargetsExist())
+                { setNoPossibleTargets(); }
+            else
+            {
+                switch (chosenCard)
+                {
+                    case LayMines _ -> setNumberOfTargets(2);
+                    case Ram _, Steer _, Hook _, Maneuver _
+                            -> setNumberOfTargets(1);
+                    default ->
+                    {
+                        // Cards that don't require a target: Forward, Forward2, Broadside L, Broadside R
+                        setNumberOfTargets(0);
+                    }
+                }
+            }
+        }
+    }
+
     private boolean noCardIsLocked()
     {
         return lockedCard == null;
@@ -60,19 +149,32 @@ public class IncompleteMove
         requiredFields = required;
     }
 
-    List<Coordinate> possibleTargets()
+    private Coordinate[] removeEmptyElements()
+	{
+		Coordinate[] targetsCpy = new Coordinate[targets.length];
+		int indexCpy = 0;
+		for (Coordinate target : targets)
+		{
+			if (target != null)
+			    { targetsCpy[indexCpy++] = target; }
+		}
+		return targetsCpy;
+	}
+
+	private void resetTargets(int numberOfTargets)
     {
-        return possibleTargets;
+        this.targets = new Coordinate[numberOfTargets];
     }
 
-    private void setPossibleTargets(List<Coordinate> targets)
+    private void setNumberOfTargets(int numberOfTargets)
     {
-        possibleTargets = targets;
+        resetTargets(numberOfTargets);
+        setRequiredFields(getNumberOfTargets());
     }
 
-    boolean moveIsImpossible()
+    private int getNumberOfTargets()
     {
-        return possibleTargets.isEmpty() && requiredFields == -1;
+        return targets.length;
     }
 
     private boolean noPossibleTargetsExist()
@@ -90,11 +192,9 @@ public class IncompleteMove
         possibleTargets.clear();
     }
 
-    boolean isNowComplete()
+    private void setPossibleTargets(List<Coordinate> targets)
     {
-        if(noCardIsLocked() || targets == null)
-            { return false; }
-        else return targetIndex == targets.length;
+        possibleTargets = targets;
     }
 
     private void chooseTarget(Coordinate target)
@@ -102,105 +202,5 @@ public class IncompleteMove
         targets[targetIndex] = target;
         if(!isNowComplete())
             { incrementTargetIndex(); }
-    }
-
-    int stillRequiredFields()
-    {
-        return requiredFields - targetIndex;
-    }
-
-    void reset()
-    {
-        removeLockedCard();
-		targets = null;
-		resetTargetIndex();
-		setNoFieldsRequired();
-		clearPossibleTargets();
-    }
-
-    private void resetTargets(int numberOfTargets)
-    {
-        this.targets = new Coordinate[numberOfTargets];
-    }
-
-    private void setNumberOfTargets(int numberOfTargets)
-    {
-        resetTargets(numberOfTargets);
-        setRequiredFields(getNumberOfTargets());
-    }
-
-    private int getNumberOfTargets()
-    {
-        return targets.length;
-    }
-
-    Coordinate[] getTargets()
-    {
-        return targets;
-    }
-
-    void setOrUnsetTarget(Coordinate target)
-    {
-        if(noCardIsLocked())
-            { return; }
-
-        if(isImpossibleToTarget(target))
-            { return; }
-
-        for(int i = 0; i < targets.length && targets.length > 1; i++)
-        {
-            // Remove the target, if changed mind (e.g., taking mine back)
-            if(targets[i] != null && targets[i].equals(target))
-            {
-                targets[i] = null;
-                targets = removeEmptyElements();
-                targetIndex--;
-                return;
-            }
-        }
-        chooseTarget(target);
-    }
-
-    private Coordinate[] removeEmptyElements()
-	{
-		Coordinate[] targetsCpy = new Coordinate[targets.length];
-		int indexCpy = 0;
-		for (Coordinate target : targets)
-		{
-			if (target != null)
-			    { targetsCpy[indexCpy++] = target; }
-		}
-		return targetsCpy;
-	}
-
-	void chooseCard(Card chosenCard, Match match)
-    {
-        if(match.isRunning())
-        {
-            reset();
-            lockInCard(chosenCard);
-            setPossibleTargets(chosenCard.possibleTargets(
-                match.board(),
-                match.currentPlayerPosition(),
-                match.currentPlayer())
-            );
-
-            if(noPossibleTargetsExist())
-                { setNoPossibleTargets(); }
-            else
-            {
-                switch (chosenCard)
-                {
-                    case LayMines _ -> setNumberOfTargets(2);
-                    case Ram _, Steer _, Hook _, Maneuver _
-                            -> setNumberOfTargets(1);
-                    default ->
-                    {
-                        // Cards that don't require a target: Forward, Forward2, Broadside L, Broadside R
-                        setNumberOfTargets(0);
-                    }
-                }
-            }
-        }
     }
 }
