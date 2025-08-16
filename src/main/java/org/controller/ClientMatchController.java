@@ -60,17 +60,12 @@ public class ClientMatchController implements MatchProxy
     }
 
     @Override
-    public int requiredFields() {
+    public boolean moveInProgressIsImpossible() {
         throw new UnderConstruction();
     }
 
     @Override
     public Card lockedCard() {
-        throw new UnderConstruction();
-    }
-
-    @Override
-    public int targetIndex() {
         throw new UnderConstruction();
     }
 
@@ -126,6 +121,12 @@ public class ClientMatchController implements MatchProxy
 
     @Override
     public void executeMoveIfReady() {
+        throw new UnderConstruction();
+    }
+
+    @Override
+    public int stillRequiredFields()
+    {
         throw new UnderConstruction();
     }
 

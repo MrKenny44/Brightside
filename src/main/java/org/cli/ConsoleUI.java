@@ -291,7 +291,7 @@ public class ConsoleUI implements MatchObserver
 
     private boolean playingCardIsNotPossible()
     {
-        return controller.possibleTargets().isEmpty() && controller.requiredFields() == -1;
+        return controller.moveInProgressIsImpossible();
     }
 
     private void showBoard()
@@ -306,7 +306,7 @@ public class ConsoleUI implements MatchObserver
 
     private void showCoordNeeded()
     {
-        int amount = controller.requiredFields() - controller.targetIndex();
+        int amount = controller.stillRequiredFields();
         Set<String> possibles = getCoordinatesAsTranscriptAnnotation(controller.possibleTargets());
         Printer.printPossibleTargets(amount, possibles);
         Printer.printBackOption();

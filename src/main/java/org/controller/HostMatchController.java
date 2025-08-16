@@ -67,18 +67,13 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public int requiredFields() {
-        return matchController.requiredFields();
+    public boolean moveInProgressIsImpossible() {
+        throw new UnderConstruction();
     }
 
     @Override
     public Card lockedCard() {
         throw new UnderConstruction();
-    }
-
-    @Override
-    public int targetIndex() {
-        return matchController.targetIndex();
     }
 
     @Override
@@ -134,6 +129,12 @@ public class HostMatchController implements MatchProxy
     @Override
     public void executeMoveIfReady() {
         matchController.executeMoveIfReady();
+    }
+
+    @Override
+    public int stillRequiredFields()
+    {
+        throw new UnderConstruction();
     }
 
     @Override

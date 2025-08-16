@@ -34,11 +34,6 @@ public class IncompleteMove
         lockedCard = null;
     }
 
-    int getTargetIndex()
-    {
-        return targetIndex;
-    }
-
     void decrementTargetIndex()
     {
         targetIndex--;
@@ -52,11 +47,6 @@ public class IncompleteMove
     void resetTargetIndex()
     {
         targetIndex = 0;
-    }
-
-    int getRequiredFields()
-    {
-        return requiredFields;
     }
 
     void setNoPossibleTargets()
@@ -74,7 +64,7 @@ public class IncompleteMove
         requiredFields = required;
     }
 
-    List<Coordinate> getPossibleTargets()
+    List<Coordinate> possibleTargets()
     {
         return possibleTargets;
     }
@@ -82,6 +72,11 @@ public class IncompleteMove
     void setPossibleTargets(List<Coordinate> targets)
     {
         possibleTargets = targets;
+    }
+
+    boolean moveIsImpossible()
+    {
+        return possibleTargets.isEmpty() && requiredFields == -1;
     }
 
     boolean noPossibleTargetsExist()
@@ -97,5 +92,24 @@ public class IncompleteMove
     void clearPossibleTargets()
     {
         possibleTargets.clear();
+    }
+
+    boolean isNowComplete()
+    {
+        if(noCardIsLocked() || targets == null)
+            { return false; }
+        else return targetIndex == targets.length;
+    }
+
+    void chooseTarget(Coordinate target)
+    {
+        targets[targetIndex] = target;
+        if(!isNowComplete())
+            { incrementTargetIndex(); }
+    }
+
+    int stillRequiredFields()
+    {
+        return requiredFields - targetIndex;
     }
 }

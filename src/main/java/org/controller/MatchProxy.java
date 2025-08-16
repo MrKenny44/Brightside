@@ -9,7 +9,8 @@ import org.observer.ObserverSubject;
 import java.util.HashMap;
 import java.util.List;
 
-public interface MatchProxy extends ObserverSubject, AutoCloseable {
+public interface MatchProxy extends ObserverSubject, AutoCloseable
+{
     void setTargetAndExecuteMove(Coordinate c);
 
     void endTurn();
@@ -24,6 +25,8 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable {
 
     void executeMoveIfReady();
 
+    int stillRequiredFields();
+
     void resetGUIParameters();
 
     boolean computerPlayerIsProcessing();
@@ -32,11 +35,9 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable {
 
     boolean isGameOver();
 
-    int requiredFields();
+    boolean moveInProgressIsImpossible();
 
     Card lockedCard();
-
-    int targetIndex();
 
     int findPlayerIndex(int playerID);
 

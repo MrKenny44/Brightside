@@ -44,24 +44,23 @@ class MatchControllerTest
 	{
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
 	void target_coordinate_amount_should_be_based_on_selected_card()
 	{
 		matchController.chooseCardAndExecute(new LayMines());
-		int targetCount = matchController.requiredFields();
+		int targetCount = matchController.stillRequiredFields();
 		assertEquals(2, targetCount);
 		assertEquals(LayMines.class, matchController.lockedCard().getClass());
 
 		matchController.chooseCardAndExecute(new Steer());
-		targetCount = matchController.requiredFields();
+		targetCount = matchController.stillRequiredFields();
 		assertEquals(1, targetCount);
 		assertEquals(Steer.class, matchController.lockedCard().getClass());
 
 		matchController.chooseCardAndExecute(new ForwardOne());
-		targetCount = matchController.requiredFields();
+		targetCount = matchController.stillRequiredFields();
 		assertEquals(0, targetCount);
 		assertNull(matchController.lockedCard());
 	}
@@ -73,7 +72,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -83,7 +81,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -93,7 +90,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -103,7 +99,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -117,7 +112,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -130,7 +124,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -143,7 +136,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -156,7 +148,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -170,7 +161,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 	@Test
@@ -181,7 +171,6 @@ class MatchControllerTest
 
 		assertNull(matchController.lockedCard());
 		assertNull(matchController.targets());
-		assertEquals(0, matchController.targetIndex());
 	}
 
 
@@ -204,7 +193,7 @@ class MatchControllerTest
 	void choosing_card_that_is_not_currently_playable_should_set_requiredFields_to_minus_one()
 	{
 		matchController.chooseCardAndExecute(new Hook());
-		assertEquals(-1, matchController.requiredFields());
+		assertEquals(-1, matchController.stillRequiredFields());
 	}
 
 	@Test

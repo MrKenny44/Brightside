@@ -160,12 +160,8 @@ public class MatchController implements MatchProxy
 
     public void executeMoveIfReady()
     {
-        if(moveInProgress.noCardIsLocked() || moveInProgress.targets == null)
-            return;
-        if(moveInProgress.getTargetIndex() == moveInProgress.targets.length)
-        {
-            executeMove();
-        }
+        if(moveInProgress.isNowComplete())
+            { executeMove(); }
     }
 
 	private void setAmountOfTargets(int amount)
@@ -198,12 +194,9 @@ public class MatchController implements MatchProxy
                 return;
             }
         }
-        moveInProgress.targets[moveInProgress.getTargetIndex()] = target;
-        if (moveInProgress.getTargetIndex() != moveInProgress.targets.length )
-        {
-            moveInProgress.incrementTargetIndex();
-            notifyObservers(UIState.COORD);
-        }
+        moveInProgress.chooseTarget(target);
+        if(!moveInProgress.isNowComplete())
+            { notifyObservers(UIState.COORD); }
     }
 
     @Override
@@ -234,10 +227,10 @@ public class MatchController implements MatchProxy
 	}
 
     @Override
-	public int targetIndex()
-	{
-		return moveInProgress.getTargetIndex();
-	}
+    public int stillRequiredFields()
+    {
+        return moveInProgress.stillRequiredFields();
+    }
 
     @Override
 	public void resetGUIParameters()
@@ -345,14 +338,14 @@ public class MatchController implements MatchProxy
     @Override
 	public List<Coordinate> possibleTargets()
 	{
-		return moveInProgress.getPossibleTargets();
+		return moveInProgress.possibleTargets();
 	}
 
     @Override
-	public int requiredFields()
-	{
-		return moveInProgress.getRequiredFields();
-	}
+    public boolean moveInProgressIsImpossible()
+    {
+        return moveInProgress.moveIsImpossible();
+    }
 
     @Override
     public Card lockedCard()
