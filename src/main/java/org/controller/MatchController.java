@@ -27,7 +27,6 @@ public class MatchController implements MatchProxy
     private final Caretaker matchCaretaker;
 
     private final IncompleteMove moveInProgress = new IncompleteMove();
-    private List<Coordinate> possibleTargets2 = new ArrayList<>();
 
 	private int processingDelay = 1000;
 
