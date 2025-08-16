@@ -22,18 +22,13 @@ import java.util.concurrent.TimeUnit;
  */
 public class MatchController implements MatchProxy
 {
-
 	private final Match match;
     private final Executor botExecutor = new Executor();
     private final Caretaker matchCaretaker;
 
+    private final IncompleteMove moveInProgress = new IncompleteMove();
     private List<Coordinate> possibleTargets = new ArrayList<>();
-    private Coordinate[] targets = null;
 
-	private Card lockedCard = null;
-
-	private int targetIndex = 0;
-	private int requiredFields;
 	private int processingDelay = 1000;
 
     private volatile boolean computerPlayerProcessing = false;
@@ -98,8 +93,8 @@ public class MatchController implements MatchProxy
 	{
 		if(match.isRunning())
 		{
-			Card locked = lockedCard;
-			Coordinate[] t = targets;
+			Card locked = moveInProgress.lockedCard();
+			Coordinate[] t = moveInProgress.targets;
 			resetGUIParameters();
 			MoveFactory moveFactory = new MoveFactory();
 			Move produced = moveFactory.produceMove(locked, t);
@@ -128,7 +123,7 @@ public class MatchController implements MatchProxy
         if(match.isRunning())
         {
             resetGUIParameters();
-            this.lockedCard = chosenCard;
+            moveInProgress.lockInCard(chosenCard);
             possibleTargets = chosenCard.possibleTargets(
                     match.board(),
                     match.currentPlayerPosition(),
@@ -137,7 +132,7 @@ public class MatchController implements MatchProxy
 
             if (possibleTargets.isEmpty())
             {
-                requiredFields = -1; // Error: "No possible target"
+                moveInProgress.setNoPossibleTargets();
             }
             else
             {
@@ -165,9 +160,9 @@ public class MatchController implements MatchProxy
 
     public void executeMoveIfReady()
     {
-        if(lockedCard == null || targets == null)
+        if(moveInProgress.noCardIsLocked() || moveInProgress.targets == null)
             return;
-        if(targetIndex == targets.length)
+        if(moveInProgress.targetIndex() == moveInProgress.targets.length)
         {
             executeMove();
         }
@@ -175,14 +170,14 @@ public class MatchController implements MatchProxy
 
 	private void setAmountOfTargets(int amount)
 	{
-		targets = new Coordinate[amount];
-		requiredFields = targets.length;
+		moveInProgress.targets = new Coordinate[amount];
+		moveInProgress.setRequiredFields(moveInProgress.targets.length);
 		notifyObservers(UIState.COORD);
 	}
 
     public void setTarget(Coordinate target)
     {
-        if(lockedCard == null)
+        if(moveInProgress.noCardIsLocked())
         {
             return;
         }
@@ -192,21 +187,21 @@ public class MatchController implements MatchProxy
             return;
         }
 
-        for (int i = 0; i < targets.length && targets.length > 1; i++)
+        for (int i = 0; i < moveInProgress.targets.length && moveInProgress.targets.length > 1; i++)
         {
             // Remove the target, if changed mind (e.g., taking mine back)
-            if (targets[i] != null && targets[i].equals(target))
+            if(moveInProgress.targets[i] != null && moveInProgress.targets[i].equals(target))
             {
-                targets[i] = null;
-                targets = removeEmptyElements();
-                targetIndex--;
+                moveInProgress.targets[i] = null;
+                moveInProgress.targets = removeEmptyElements();
+                moveInProgress.decrementTargetIndex();
                 return;
             }
         }
-        this.targets[targetIndex] = target;
-        if (targetIndex != targets.length )
+        moveInProgress.targets[moveInProgress.targetIndex()] = target;
+        if (moveInProgress.targetIndex() != moveInProgress.targets.length )
         {
-            targetIndex++;
+            moveInProgress.incrementTargetIndex();
             notifyObservers(UIState.COORD);
         }
     }
@@ -220,9 +215,9 @@ public class MatchController implements MatchProxy
 
 	private Coordinate[] removeEmptyElements()
 	{
-		Coordinate[] targetsCpy = new Coordinate[targets.length];
+		Coordinate[] targetsCpy = new Coordinate[moveInProgress.targets.length];
 		int indexCpy = 0;
-		for (Coordinate target : targets)
+		for (Coordinate target : moveInProgress.targets)
 		{
 			if (target != null)
 			{
@@ -235,22 +230,23 @@ public class MatchController implements MatchProxy
 
     Coordinate[] targets()
 	{
-		return targets;
+		return moveInProgress.targets;
 	}
 
     @Override
 	public int targetIndex()
 	{
-		return targetIndex;
+		return moveInProgress.targetIndex();
 	}
 
     @Override
 	public void resetGUIParameters()
 	{
-		lockedCard = null;
-		targets = null;
-		targetIndex = 0;
-		requiredFields = 0;
+		moveInProgress.removeLockedCard();
+		moveInProgress.targets = null;
+		moveInProgress.resetTargetIndex();
+		moveInProgress.setNoFieldsRequired();
+
 		possibleTargets.clear();
 	}
 
@@ -356,12 +352,13 @@ public class MatchController implements MatchProxy
     @Override
 	public int requiredFields()
 	{
-		return requiredFields;
+		return moveInProgress.requiredFields();
 	}
 
     @Override
-    public Card lockedCard() {
-        return lockedCard;
+    public Card lockedCard()
+    {
+        return moveInProgress.lockedCard();
     }
 
     @Override
