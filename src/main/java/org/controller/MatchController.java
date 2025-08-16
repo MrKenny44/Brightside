@@ -119,35 +119,8 @@ public class MatchController implements MatchProxy
 
     public void chooseCard(Card chosenCard)
     {
-        if(match.isRunning())
-        {
-            resetMoveInProgress();
-            moveInProgress.lockInCard(chosenCard);
-            moveInProgress.setPossibleTargets(chosenCard.possibleTargets(
-                    match.board(),
-                    match.currentPlayerPosition(),
-                    match.currentPlayer())
-            );
-
-            if (moveInProgress.noPossibleTargetsExist())
-            {
-                moveInProgress.setNoPossibleTargets();
-            }
-            else
-            {
-                switch (chosenCard)
-                {
-                    case LayMines _ -> setNumberOfTargets(2);
-                    case Ram _, Steer _, Hook _, Maneuver _
-                            -> setNumberOfTargets(1);
-                    default ->
-                    {
-                        // Cards that don't require a target: Forward, Forward2, Broadside L, Broadside R
-                        setNumberOfTargets(0);
-                    }
-                }
-            }
-        }
+        moveInProgress.chooseCard(chosenCard, match);
+        notifyObservers(UIState.COORD);
     }
 
     @Override
@@ -163,13 +136,6 @@ public class MatchController implements MatchProxy
         if(moveInProgress.isNowComplete())
             { executeMove(); }
     }
-
-	private void setNumberOfTargets(int numberOfTargets)
-	{
-		moveInProgress.resetTargets(numberOfTargets);
-		moveInProgress.setRequiredFields(moveInProgress.getNumberOfTargets());
-		notifyObservers(UIState.COORD);
-	}
 
     private void setTarget(Coordinate target)
     {

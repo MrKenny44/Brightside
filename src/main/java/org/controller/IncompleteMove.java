@@ -1,7 +1,8 @@
 package org.controller;
 
 import org.model.board.Coordinate;
-import org.model.cards.Card;
+import org.model.cards.*;
+import org.model.match.Match;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,42 +20,42 @@ public class IncompleteMove
         return lockedCard;
     }
 
-    boolean noCardIsLocked()
+    private boolean noCardIsLocked()
     {
         return lockedCard == null;
     }
 
-    void lockInCard(Card card)
+    private void lockInCard(Card card)
     {
         lockedCard = card;
     }
 
-    void removeLockedCard()
+    private void removeLockedCard()
     {
         lockedCard = null;
     }
 
-    void incrementTargetIndex()
+    private void incrementTargetIndex()
     {
         targetIndex++;
     }
 
-    void resetTargetIndex()
+    private void resetTargetIndex()
     {
         targetIndex = 0;
     }
 
-    void setNoPossibleTargets()
+    private void setNoPossibleTargets()
     {
         requiredFields = -1;
     }
 
-    void setNoFieldsRequired()
+    private void setNoFieldsRequired()
     {
         requiredFields = 0;
     }
 
-    void setRequiredFields(int required)
+    private void setRequiredFields(int required)
     {
         requiredFields = required;
     }
@@ -64,7 +65,7 @@ public class IncompleteMove
         return possibleTargets;
     }
 
-    void setPossibleTargets(List<Coordinate> targets)
+    private void setPossibleTargets(List<Coordinate> targets)
     {
         possibleTargets = targets;
     }
@@ -74,17 +75,17 @@ public class IncompleteMove
         return possibleTargets.isEmpty() && requiredFields == -1;
     }
 
-    boolean noPossibleTargetsExist()
+    private boolean noPossibleTargetsExist()
     {
         return possibleTargets.isEmpty();
     }
 
-    boolean isImpossibleToTarget(Coordinate target)
+    private boolean isImpossibleToTarget(Coordinate target)
     {
         return !possibleTargets.contains(target);
     }
 
-    void clearPossibleTargets()
+    private void clearPossibleTargets()
     {
         possibleTargets.clear();
     }
@@ -96,7 +97,7 @@ public class IncompleteMove
         else return targetIndex == targets.length;
     }
 
-    void chooseTarget(Coordinate target)
+    private void chooseTarget(Coordinate target)
     {
         targets[targetIndex] = target;
         if(!isNowComplete())
@@ -117,12 +118,18 @@ public class IncompleteMove
 		clearPossibleTargets();
     }
 
-    void resetTargets(int numberOfTargets)
+    private void resetTargets(int numberOfTargets)
     {
         this.targets = new Coordinate[numberOfTargets];
     }
 
-    int getNumberOfTargets()
+    private void setNumberOfTargets(int numberOfTargets)
+    {
+        resetTargets(numberOfTargets);
+        setRequiredFields(getNumberOfTargets());
+    }
+
+    private int getNumberOfTargets()
     {
         return targets.length;
     }
@@ -165,4 +172,35 @@ public class IncompleteMove
 		}
 		return targetsCpy;
 	}
+
+	void chooseCard(Card chosenCard, Match match)
+    {
+        if(match.isRunning())
+        {
+            reset();
+            lockInCard(chosenCard);
+            setPossibleTargets(chosenCard.possibleTargets(
+                match.board(),
+                match.currentPlayerPosition(),
+                match.currentPlayer())
+            );
+
+            if(noPossibleTargetsExist())
+                { setNoPossibleTargets(); }
+            else
+            {
+                switch (chosenCard)
+                {
+                    case LayMines _ -> setNumberOfTargets(2);
+                    case Ram _, Steer _, Hook _, Maneuver _
+                            -> setNumberOfTargets(1);
+                    default ->
+                    {
+                        // Cards that don't require a target: Forward, Forward2, Broadside L, Broadside R
+                        setNumberOfTargets(0);
+                    }
+                }
+            }
+        }
+    }
 }
