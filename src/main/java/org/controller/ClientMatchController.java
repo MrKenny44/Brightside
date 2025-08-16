@@ -15,7 +15,7 @@ import java.util.List;
 public class ClientMatchController implements MatchProxy
 {
     @Override
-    public void setTargetAndExecuteMove(Coordinate c) {
+    public void chooseTargetAndExecuteMoveIfReady(Coordinate c) {
         throw new UnderConstruction();
     }
 
@@ -40,7 +40,7 @@ public class ClientMatchController implements MatchProxy
     }
 
     @Override
-    public void chooseCardAndExecute(Card c) {
+    public void chooseCardAndExecuteIfReady(Card chosenCard) {
         throw new UnderConstruction();
     }
 
@@ -116,11 +116,6 @@ public class ClientMatchController implements MatchProxy
 
     @Override
     public Match getMatch() {
-        throw new UnderConstruction();
-    }
-
-    @Override
-    public void executeMoveIfReady() {
         throw new UnderConstruction();
     }
 

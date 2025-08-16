@@ -11,7 +11,7 @@ import java.util.List;
 
 public interface MatchProxy extends ObserverSubject, AutoCloseable
 {
-    void setTargetAndExecuteMove(Coordinate c);
+    void chooseTargetAndExecuteMoveIfReady(Coordinate c);
 
     void endTurn();
 
@@ -21,9 +21,7 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable
 
     void checkAndHandleNextPlayer();
 
-    void chooseCardAndExecute(Card c);
-
-    void executeMoveIfReady();
+    void chooseCardAndExecuteIfReady(Card chosenCard);
 
     int stillRequiredFields();
 

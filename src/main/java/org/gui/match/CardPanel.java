@@ -72,8 +72,7 @@ public class CardPanel extends JPanel implements MouseListener
 	@Override
 	public void mousePressed(MouseEvent e)
 	{
-		matchPanel.chooseCard(card);
-        matchPanel.executeMoveIfReady();
+		matchPanel.chooseCardAndExecuteIfReady(card);
 	}
 
 	@Override

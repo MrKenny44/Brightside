@@ -22,8 +22,8 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public void setTargetAndExecuteMove(Coordinate c) {
-        matchController.setTargetAndExecuteMove(c);
+    public void chooseTargetAndExecuteMoveIfReady(Coordinate c) {
+        matchController.chooseTargetAndExecuteMoveIfReady(c);
     }
 
     @Override
@@ -47,8 +47,8 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public void chooseCardAndExecute(Card c) {
-        matchController.chooseCardAndExecute(c);
+    public void chooseCardAndExecuteIfReady(Card chosenCard) {
+        matchController.chooseCardAndExecuteIfReady(chosenCard);
     }
 
     @Override
@@ -124,11 +124,6 @@ public class HostMatchController implements MatchProxy
     @Override
     public Match getMatch() {
         return matchController.getMatch();
-    }
-
-    @Override
-    public void executeMoveIfReady() {
-        matchController.executeMoveIfReady();
     }
 
     @Override

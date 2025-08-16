@@ -49,8 +49,7 @@ public class FieldPanel extends JPanel
 			public void mousePressed(MouseEvent e)
 			{
 				super.mousePressed(e);
-				matchPanel.setTarget(new Coordinate(lane, progress));
-                matchPanel.executeMoveIfReady();
+				matchPanel.chooseTargetAnsExecuteIfReady(new Coordinate(lane, progress));
 			}
 
 			@Override

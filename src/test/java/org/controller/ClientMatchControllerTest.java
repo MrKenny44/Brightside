@@ -7,6 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class ClientMatchControllerTest {
 
     @Test
-    void setTargetAndExecuteMove() {
+    void chooseTargetAndExecuteMoveIfReady() {
     }
 }

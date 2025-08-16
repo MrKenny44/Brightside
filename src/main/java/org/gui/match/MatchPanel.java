@@ -125,21 +125,15 @@ public class MatchPanel extends JPanel implements MatchObserver
 		return this.hoverTargets;
 	}
 
-	public void chooseCard(Card card)
+	public void chooseCardAndExecuteIfReady(Card card)
 	{
-		this.controller.chooseCardAndExecute(card);
+		this.controller.chooseCardAndExecuteIfReady(card);
 		this.updateAll();
 	}
 
-    public void executeMoveIfReady()
-    {
-        this.controller.executeMoveIfReady();
-        this.updateAll();
-    }
-
-	public void setTarget (Coordinate target)
+	public void chooseTargetAnsExecuteIfReady(Coordinate target)
 	{
-		controller.setTargetAndExecuteMove(target);
+		controller.chooseTargetAndExecuteMoveIfReady(target);
 		this.updateAll();
 	}
 

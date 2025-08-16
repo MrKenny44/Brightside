@@ -11,6 +11,8 @@ import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
 import org.observer.UIState;
+import org.util.UnderConstruction;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -93,7 +95,7 @@ public class MatchController implements MatchProxy
 		if(match.isRunning())
 		{
 			Card playesCard = moveInProgress.lockedCard();
-			Coordinate[] targetsOfMove = moveInProgress.getTargets();
+			Coordinate[] targetsOfMove = moveInProgress.targets();
 			resetMoveInProgress();
 			MoveFactory moveFactory = new MoveFactory();
 			Move produced = moveFactory.produceMove(playesCard, targetsOfMove);
@@ -117,44 +119,30 @@ public class MatchController implements MatchProxy
 		return match.activePlayers().size() != numberPlayersBefore;
 	}
 
-    public void chooseCard(Card chosenCard)
-    {
-        moveInProgress.chooseCard(chosenCard, match);
-        notifyObservers(UIState.COORD);
-    }
-
     @Override
-	public void chooseCardAndExecute(Card chosenCard)
+	public void chooseCardAndExecuteIfReady(Card chosenCard)
 	{
-        chooseCard(chosenCard);
-        executeMoveIfReady();
+        moveInProgress.chooseCard(chosenCard, match);
+        if(moveInProgress.isNowComplete())
+            { executeMove(); }
+        else
+            { notifyObservers(UIState.COORD); }
 	}
 
     @Override
-    public void executeMoveIfReady()
-    {
-        if(moveInProgress.isNowComplete())
-            { executeMove(); }
-    }
-
-    private void setTarget(Coordinate target)
-    {
+	public void chooseTargetAndExecuteMoveIfReady(Coordinate target)
+	{
         moveInProgress.setOrUnsetTarget(target);
 
-        if(!moveInProgress.isNowComplete())
+        if(moveInProgress.isNowComplete())
+            { executeMove(); }
+        else
             { notifyObservers(UIState.COORD); }
-    }
-
-    @Override
-	public void setTargetAndExecuteMove(Coordinate target)
-	{
-        setTarget(target);
-        executeMoveIfReady();
     }
 
     Coordinate[] targets()
 	{
-		return moveInProgress.getTargets();
+		return moveInProgress.targets();
 	}
 
     @Override
