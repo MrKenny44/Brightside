@@ -10,9 +10,8 @@ import java.util.List;
 public class IncompleteMove
 {
     private Card lockedCard = null;
-    private int targetIndex = 0;
-    private int requiredFields = 0;
-    private Coordinate[] targets = null;
+    private int totalRequiredFields = 0;
+    private List<Coordinate> targets = new ArrayList<>(2);
     private List<Coordinate> possibleTargets = new ArrayList<>();
 
     Card lockedCard()
@@ -27,55 +26,43 @@ public class IncompleteMove
 
     boolean moveIsImpossible()
     {
-        return possibleTargets.isEmpty() && requiredFields == -1;
+        return possibleTargets.size() < totalRequiredFields;
     }
 
     boolean isNowComplete()
     {
-        if(noCardIsLocked() || targets == null)
+        if(lockedCard == null)
             { return false; }
-        else return targetIndex == targets.length;
+        else return stillRequiredFields() == 0;
     }
 
     int stillRequiredFields()
     {
-        return requiredFields - targetIndex;
+        return totalRequiredFields - targets.size();
     }
 
     void reset()
     {
-        removeLockedCard();
-		targets = null;
-		resetTargetIndex();
-		setNoFieldsRequired();
-		clearPossibleTargets();
+        lockedCard = null;
+        targets.clear();
+        totalRequiredFields = 0;
+        possibleTargets.clear();
     }
 
-    Coordinate[] getTargets()
+    Coordinate[] targets()
     {
-        return targets;
+        if(targets.isEmpty())
+            { return null; }
+        else
+           { return targets.toArray(Coordinate[]::new); }
     }
 
     void setOrUnsetTarget(Coordinate target)
     {
-        if(noCardIsLocked())
-            { return; }
-
-        if(isImpossibleToTarget(target))
-            { return; }
-
-        for(int i = 0; i < targets.length && targets.length > 1; i++)
-        {
-            // Remove the target, if changed mind (e.g., taking mine back)
-            if(targets[i] != null && targets[i].equals(target))
-            {
-                targets[i] = null;
-                targets = removeEmptyElements();
-                targetIndex--;
-                return;
-            }
-        }
-        chooseTarget(target);
+        if(targets.contains(target))
+            { targets.remove(target); }
+        else if(stillRequiredFields() > 0)
+            { targets.add(target); }
     }
 
 	void chooseCard(Card chosenCard, Match match)
@@ -83,124 +70,20 @@ public class IncompleteMove
         if(match.isRunning())
         {
             reset();
-            lockInCard(chosenCard);
-            setPossibleTargets(chosenCard.possibleTargets(
-                match.board(),
-                match.currentPlayerPosition(),
-                match.currentPlayer())
-            );
+            lockedCard = chosenCard;
+            possibleTargets = chosenCard.possibleTargets(
+                    match.board(),
+                    match.currentPlayerPosition(),
+                    match.currentPlayer());
 
-            if(noPossibleTargetsExist())
-                { setNoPossibleTargets(); }
-            else
+
+            totalRequiredFields = switch (chosenCard)
             {
-                switch (chosenCard)
-                {
-                    case LayMines _ -> setNumberOfTargets(2);
-                    case Ram _, Steer _, Hook _, Maneuver _
-                            -> setNumberOfTargets(1);
-                    default ->
-                    {
-                        // Cards that don't require a target: Forward, Forward2, Broadside L, Broadside R
-                        setNumberOfTargets(0);
-                    }
-                }
-            }
+                case LayMines _ -> 2;
+                case Ram _, Steer _, Hook _, Maneuver _ -> 1;
+                default -> 0;
+                // ^ Cards that don't require a target: Forward, Forward2, Broadside L, Broadside R
+            };
         }
-    }
-
-    private boolean noCardIsLocked()
-    {
-        return lockedCard == null;
-    }
-
-    private void lockInCard(Card card)
-    {
-        lockedCard = card;
-    }
-
-    private void removeLockedCard()
-    {
-        lockedCard = null;
-    }
-
-    private void incrementTargetIndex()
-    {
-        targetIndex++;
-    }
-
-    private void resetTargetIndex()
-    {
-        targetIndex = 0;
-    }
-
-    private void setNoPossibleTargets()
-    {
-        requiredFields = -1;
-    }
-
-    private void setNoFieldsRequired()
-    {
-        requiredFields = 0;
-    }
-
-    private void setRequiredFields(int required)
-    {
-        requiredFields = required;
-    }
-
-    private Coordinate[] removeEmptyElements()
-	{
-		Coordinate[] targetsCpy = new Coordinate[targets.length];
-		int indexCpy = 0;
-		for (Coordinate target : targets)
-		{
-			if (target != null)
-			    { targetsCpy[indexCpy++] = target; }
-		}
-		return targetsCpy;
-	}
-
-	private void resetTargets(int numberOfTargets)
-    {
-        this.targets = new Coordinate[numberOfTargets];
-    }
-
-    private void setNumberOfTargets(int numberOfTargets)
-    {
-        resetTargets(numberOfTargets);
-        setRequiredFields(getNumberOfTargets());
-    }
-
-    private int getNumberOfTargets()
-    {
-        return targets.length;
-    }
-
-    private boolean noPossibleTargetsExist()
-    {
-        return possibleTargets.isEmpty();
-    }
-
-    private boolean isImpossibleToTarget(Coordinate target)
-    {
-        return !possibleTargets.contains(target);
-    }
-
-    private void clearPossibleTargets()
-    {
-        possibleTargets.clear();
-    }
-
-    private void setPossibleTargets(List<Coordinate> targets)
-    {
-        possibleTargets = targets;
-    }
-
-    private void chooseTarget(Coordinate target)
-    {
-        targets[targetIndex] = target;
-        if(!isNowComplete())
-            { incrementTargetIndex(); }
     }
 }
