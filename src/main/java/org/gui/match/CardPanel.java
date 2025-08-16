@@ -41,7 +41,7 @@ public class CardPanel extends JPanel implements MouseListener
 			{
 				if(hovered && card != null && cardIsStillInHand())
 				{
-					matchPanel.controller().setHoverTargets(card);
+					matchPanel.setHoverTargets(card);
 					matchPanel.boardPanel.updateBoard();
 				}
 			});
@@ -98,7 +98,7 @@ public class CardPanel extends JPanel implements MouseListener
 		hoverTimer.stop();
 		if(!matchPanel.hoverTargets().isEmpty())
 		{
-			matchPanel.controller().setHoverTargets(null);
+			matchPanel.setHoverTargets(null);
 			matchPanel.boardPanel.updateBoard();
 		}
 

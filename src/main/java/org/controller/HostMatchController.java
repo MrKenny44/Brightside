@@ -8,6 +8,7 @@ import org.model.player.Player;
 import org.observer.MatchObserver;
 import org.observer.UIState;
 import org.saveload.Persistence;
+import org.util.UnderConstruction;
 
 import java.util.HashMap;
 import java.util.List;
@@ -34,11 +35,6 @@ public class HostMatchController implements MatchProxy
     @Override
     public void resetTurn() {
         matchController.resetTurn();
-    }
-
-    @Override
-    public void setHoverTargets(Card card) {
-        matchController.setHoverTargets(card);
     }
 
     @Override
@@ -79,6 +75,11 @@ public class HostMatchController implements MatchProxy
     @Override
     public int requiredFields() {
         return matchController.requiredFields();
+    }
+
+    @Override
+    public Card lockedCard() {
+        throw new UnderConstruction();
     }
 
     @Override
@@ -127,11 +128,6 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public List<Coordinate> hoverTargets() {
-        return matchController.hoverTargets();
-    }
-
-    @Override
     public HashMap<Coordinate, Entity> board() {
         return matchController.board();
     }
@@ -144,6 +140,11 @@ public class HostMatchController implements MatchProxy
     @Override
     public void executeMoveIfReady() {
         matchController.executeMoveIfReady();
+    }
+
+    @Override
+    public void resetGUIParameters() {
+        throw new UnderConstruction("Wird wahrscheinlich wieder aus Interface entfernt");
     }
 
     @Override

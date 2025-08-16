@@ -26,17 +26,19 @@ public class MatchController implements MatchProxy
 {
 
 	private final Match match;
-	Card lockedCard = null;
-	Coordinate[] targets = null;
-	int targetIndex = 0;
-	List<Coordinate> possibleTargets = new ArrayList<>();
-	List<Coordinate> hoverTargets = new ArrayList<>();
-	int requiredFields;
-	Caretaker matchCaretaker;
+    private final Executor botExecutor = new Executor();
+    private final Caretaker matchCaretaker;
 
-	Executor botExecutor = new Executor();
-	volatile boolean computerPlayerProcessing = false;
-	int processingDelay = 1000;
+    private List<Coordinate> possibleTargets = new ArrayList<>();
+    private Coordinate[] targets = null;
+
+	private Card lockedCard = null;
+
+	private int targetIndex = 0;
+	private int requiredFields;
+	private int processingDelay = 1000;
+
+    private volatile boolean computerPlayerProcessing = false;
 
 	List<MatchObserver> observers = new ArrayList<>();
 
@@ -147,12 +149,8 @@ public class MatchController implements MatchProxy
                     case Ram _, Steer _, Hook _, Maneuver _
                             -> setAmountOfTargets(1);
                     default ->
-                    { // Forward, Forward2, Broadside L, Broadside R
-						/*
-						targets = new Coordinate[0];
-						executeMove();
-						requiredFields = 0;
-						 */
+                    {
+                        // Cards that don't require a target: Forward, Forward2, Broadside L, Broadside R
                         setAmountOfTargets(0);
                     }
                 }
@@ -236,12 +234,8 @@ public class MatchController implements MatchProxy
 		return targetsCpy;
 	}
 
-	Card lockedCard()
-	{
-		return lockedCard;
-	}
 
-	Coordinate[] targets()
+    Coordinate[] targets()
 	{
 		return targets;
 	}
@@ -252,14 +246,14 @@ public class MatchController implements MatchProxy
 		return targetIndex;
 	}
 
-	private void resetGUIParameters()
+    @Override
+	public void resetGUIParameters()
 	{
 		lockedCard = null;
 		targets = null;
 		targetIndex = 0;
 		requiredFields = 0;
 		possibleTargets.clear();
-		hoverTargets.clear();
 	}
 
 	int rounds()
@@ -374,6 +368,11 @@ public class MatchController implements MatchProxy
 	}
 
     @Override
+    public Card lockedCard() {
+        return lockedCard;
+    }
+
+    @Override
 	public boolean isGameOver()
 	{
 		return !match.isRunning();
@@ -383,34 +382,6 @@ public class MatchController implements MatchProxy
 	public List<Integer> winners()
 	{
 		return match.board().winners();
-	}
-
-    @Override
-	public void setHoverTargets(Card card)
-	{
-		if(lockedCard != null && card != null && !lockedCard.equals(card))
-		{
-			resetGUIParameters();
-		}
-
-		if(card != null)
-		{
-			this.hoverTargets
-					= card.possibleTargets(
-							match.board(),
-							match.currentPlayerPosition(),
-							match.currentPlayer());
-		}
-		else
-		{
-			this.hoverTargets.clear();
-		}
-	}
-
-    @Override
-	public List<Coordinate> hoverTargets()
-	{
-		return hoverTargets;
 	}
 
     @Override

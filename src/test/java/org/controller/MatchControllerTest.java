@@ -217,41 +217,6 @@ class MatchControllerTest
 		assertEquals(2, matchController.rounds());
 	}
 
-	@Test
-	void setting_hover_targets_should_set_hover_targets()
-	{
-		Card c = new ForwardOne();
-		matchController.setHoverTargets(c);
-		List<Coordinate> hoverTargets = matchController.hoverTargets();
-		List<Coordinate> possibleTargets = c.possibleTargets(matchController.getMatch().board(),
-				matchController.getMatch().currentPlayerPosition(),
-				matchController.currentPlayer().getPlayerID());
-
-		assertEquals(hoverTargets.size(), possibleTargets.size());
-		assertEquals(hoverTargets.getFirst(), possibleTargets.getFirst());
-	}
-
-	@Test
-	void hovering_over_nothing_should_remove_hover_targets()
-	{
-		Card c = new LayMines();
-		matchController.chooseCardAndExecute(c);
-		matchController.setHoverTargets(null);
-		assertEquals(0, matchController.hoverTargets().size());
-	}
-
-	@Test
-	void hovering_over_different_card_than_locked_should_reset_gui_parameters()
-	{
-		Card c = new LayMines();
-		matchController.chooseCardAndExecute(c);
-		matchController.setHoverTargets(new ForwardOne());
-		assertEquals(0, matchController.requiredFields());
-		assertEquals(0, matchController.targetIndex());
-		assertEquals(0 , matchController.possibleTargets().size());
-		assertNull(matchController.lockedCard());
-		assertNull(matchController.targets());
-	}
 
 	@Test
 	void if_computer_player_is_starting_player_controller_automatically_handles_its_moves_and_ends_turn_afterwards()

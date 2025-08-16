@@ -17,13 +17,15 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable {
 
     void resetTurn();
 
-    void setHoverTargets(Card card);
-
     void pauseMatch();
 
     void checkAndHandleNextPlayer();
 
     void chooseCardAndExecute(Card c);
+
+    void executeMoveIfReady();
+
+    void resetGUIParameters();
 
     boolean computerPlayerIsProcessing();
 
@@ -34,6 +36,8 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable {
     boolean saveMatch(Persistence repo, String matchIdentification);
 
     int requiredFields();
+
+    Card lockedCard();
 
     int targetIndex();
 
@@ -53,11 +57,7 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable {
 
     List<Integer> winners();
 
-    List<Coordinate> hoverTargets();
-
     HashMap<Coordinate, Entity> board();
 
     Match getMatch();
-
-    void executeMoveIfReady();
 }

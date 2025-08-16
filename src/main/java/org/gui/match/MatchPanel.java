@@ -6,6 +6,7 @@ import org.gui.scoreboard.Scoreboard;
 import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
 import org.model.board.Coordinate;
+import org.model.match.Match;
 import org.model.player.Player;
 import org.model.cards.Card;
 import org.model.entities.Entity;
@@ -17,16 +18,21 @@ import java.awt.*;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MatchPanel extends JPanel implements MatchObserver
 {
-	private final static int SCOREBOARD_WIDTH = 300;
-	private final static int SCOREBOARD_HEIGHT = 100;
+	private static final int SCOREBOARD_WIDTH = 300;
+	private static final int SCOREBOARD_HEIGHT = 100;
 	private static final int LOAD_DELAY = 500;
 
 	private final MatchProxy controller;
+
+    private List<Coordinate> hoverTargets = new ArrayList<>();
+
 	public WindowManager windowManager;
 	public Gallery gallery;
 
@@ -100,7 +106,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 		return this.controller.possibleTargets();
 	}
 
-	public HashMap<Coordinate, Entity> board()
+	public Map<Coordinate, Entity> board()
 	{
 		return this.controller.board();
 	}
@@ -117,7 +123,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 	public List<Coordinate> hoverTargets()
 	{
-		return this.controller.hoverTargets();
+		return this.hoverTargets;
 	}
 
 	public void chooseCard(Card card)
@@ -176,7 +182,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 	public void updateAll()
 	{
-		controller.setHoverTargets(null);
+		setHoverTargets(null);
 		boardPanel.updateBoard();
 		southPanel.updateSouthPanel();
 		scoreboard.update();
@@ -224,5 +230,34 @@ public class MatchPanel extends JPanel implements MatchObserver
 		String[] eachLine = controller.getTranscript().split("\n");
 		return eachLine[eachLine.length - 1];
 	}
+
+    void setHoverTargets(Card card)
+    {
+        Card lockedCard = controller.lockedCard();
+
+        if(lockedCard != null &&
+                card != null &&
+                !lockedCard.equals(card)
+        )
+        {
+            controller.resetGUIParameters();
+            hoverTargets.clear();
+        }
+
+        if(card != null)
+        {
+            Match match = controller.getMatch();
+            this.hoverTargets
+                    = card.possibleTargets(
+                    match.board(),
+                    match.currentPlayerPosition(),
+                    match.currentPlayer());
+        }
+        else
+        {
+            this.hoverTargets.clear();
+        }
+    }
+
 
 }

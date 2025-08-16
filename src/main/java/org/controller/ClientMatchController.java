@@ -31,11 +31,6 @@ public class ClientMatchController implements MatchProxy
     }
 
     @Override
-    public void setHoverTargets(Card card) {
-        throw new UnderConstruction();
-    }
-
-    @Override
     public void pauseMatch() {
         throw new UnderConstruction();
     }
@@ -72,6 +67,11 @@ public class ClientMatchController implements MatchProxy
 
     @Override
     public int requiredFields() {
+        throw new UnderConstruction();
+    }
+
+    @Override
+    public Card lockedCard() {
         throw new UnderConstruction();
     }
 
@@ -121,11 +121,6 @@ public class ClientMatchController implements MatchProxy
     }
 
     @Override
-    public List<Coordinate> hoverTargets() {
-        throw new UnderConstruction();
-    }
-
-    @Override
     public HashMap<Coordinate, Entity> board() {
         throw new UnderConstruction();
     }
@@ -138,6 +133,11 @@ public class ClientMatchController implements MatchProxy
     @Override
     public void executeMoveIfReady() {
         throw new UnderConstruction();
+    }
+
+    @Override
+    public void resetGUIParameters() {
+        throw new UnderConstruction("Wird wahrscheinlich wieder aus Interface entfernt");
     }
 
     @Override
