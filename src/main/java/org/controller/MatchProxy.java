@@ -27,7 +27,7 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable
 
     int stillRequiredFields();
 
-    void resetGUIParameters();
+    void resetMoveInProgress();
 
     boolean computerPlayerIsProcessing();
 

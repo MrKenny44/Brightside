@@ -34,11 +34,6 @@ public class IncompleteMove
         lockedCard = null;
     }
 
-    void decrementTargetIndex()
-    {
-        targetIndex--;
-    }
-
     void incrementTargetIndex()
     {
         targetIndex++;
@@ -112,4 +107,53 @@ public class IncompleteMove
     {
         return requiredFields - targetIndex;
     }
+
+    void reset()
+    {
+        removeLockedCard();
+		targets = null;
+		resetTargetIndex();
+		setNoFieldsRequired();
+		clearPossibleTargets();
+    }
+
+    void chooseCard(Card chosenCard)
+    {
+        reset();
+        lockInCard(chosenCard);
+    }
+
+    void setOrUnsetTarget(Coordinate target)
+    {
+        if(noCardIsLocked())
+            { return; }
+
+        if(isImpossibleToTarget(target))
+            { return; }
+
+        for(int i = 0; i < targets.length && targets.length > 1; i++)
+        {
+            // Remove the target, if changed mind (e.g., taking mine back)
+            if(targets[i] != null && targets[i].equals(target))
+            {
+                targets[i] = null;
+                targets = removeEmptyElements();
+                targetIndex--;
+                return;
+            }
+        }
+        chooseTarget(target);
+    }
+
+    private Coordinate[] removeEmptyElements()
+	{
+		Coordinate[] targetsCpy = new Coordinate[targets.length];
+		int indexCpy = 0;
+		for (Coordinate target : targets)
+		{
+			if (target != null)
+			    { targetsCpy[indexCpy++] = target; }
+		}
+		return targetsCpy;
+	}
 }

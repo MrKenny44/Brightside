@@ -138,7 +138,7 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public void resetGUIParameters() {
+    public void resetMoveInProgress() {
         throw new UnderConstruction("Wird wahrscheinlich wieder aus Interface entfernt");
     }
 

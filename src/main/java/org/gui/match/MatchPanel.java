@@ -19,7 +19,6 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -240,7 +239,7 @@ public class MatchPanel extends JPanel implements MatchObserver
                 !lockedCard.equals(card)
         )
         {
-            controller.resetGUIParameters();
+            controller.resetMoveInProgress();
             hoverTargets.clear();
         }
 
