@@ -1,6 +1,5 @@
 package org.cli;
 
-//import org.controller.MatchController;
 import org.controller.MatchController;
 import org.controller.MatchProxy;
 import org.model.board.Coordinate;
@@ -168,7 +167,7 @@ public class ConsoleUI implements MatchObserver
                 int lane = (char) (coord.charAt(0) - 65 + 1);
                 int progress = Integer.parseInt(coord.substring(1));
                 Coordinate c = new Coordinate(lane, progress);
-                controller.setTargetAndExecuteMove(c);
+                controller.chooseTargetAndExecuteMoveIfReady(c);
             }
             else if(coord.equals("back"))
             {
@@ -256,36 +255,40 @@ public class ConsoleUI implements MatchObserver
 
     private void takeNextCard()
     {
-        if (scanner.hasNext())
+        if(!scanner.hasNext())
+            { return; }
+
+        String card = scanner.next();
+
+        if(card.equals("back"))
         {
-            String card = scanner.next();
-            if(stringIsNumeric(card))
-            {
-                int index = Integer.parseInt(card)-1;
-                if(cardIsInBound(index))
-                {
-                    Card c = controller.currentHand().get(index);
-                    controller.chooseCardAndExecute(c);
-                    if(playingCardIsNotPossible())
-                    {
-                        Printer.printAsWarning("Karte kann nicht gespielt werden.");
-                        showBoard();
-                        showPlayerHand();
-                    }
-                }
-                else
-                {
-                    Printer.printAsWarning("Falsche Eingabe: " + card);
-                    showBoard();
-                    showPlayerHand();
-                }
-            }
-            else if(card.equals("back"))
-            {
-                setUiState(uiState.IDLE);
-                showBoard();
-                showIdleOpportunities();
-            }
+            setUiState(uiState.IDLE);
+            showBoard();
+            showIdleOpportunities();
+            return;
+        }
+
+        if(!stringIsNumeric(card))
+            { return; }
+
+        int index = Integer.parseInt(card) - 1;
+
+        if(!cardIsInBound(index))
+        {
+            Printer.printAsWarning("Falsche Eingabe: " + card);
+            showBoard();
+            showPlayerHand();
+            return;
+        }
+
+        Card c = controller.currentHand().get(index);
+        controller.chooseCardAndExecuteIfReady(c);
+
+        if(playingCardIsNotPossible())
+        {
+            Printer.printAsWarning("Karte kann nicht gespielt werden.");
+            showBoard();
+            showPlayerHand();
         }
     }
 
