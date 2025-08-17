@@ -118,13 +118,16 @@ public class PlayerKeyFigureSystem
                 .withComputerPlayers(selectedComputerPlayers)
                 .withBoard(11, 18)
                 .build();
-        return new MatchController(match, 0);
+        MatchController controller = new MatchController(match);
+        controller.setProcessingDelay(1);
+        return controller;
     }
 
     private void startController(MatchController controller)
     {
         controller.checkAndHandleNextPlayer();
     }
+
 
     private static List<ComputerPlayer> selectAllPossibleCPUPlayers()
     {

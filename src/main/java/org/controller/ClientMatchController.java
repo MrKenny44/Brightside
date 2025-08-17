@@ -60,12 +60,12 @@ public class ClientMatchController implements MatchProxy
     }
 
     @Override
-    public boolean moveIsImpossible() {
+    public boolean moveInProgressIsImpossible() {
         throw new UnderConstruction();
     }
 
     @Override
-    public Card chosenCard() {
+    public Card lockedCard() {
         throw new UnderConstruction();
     }
 
