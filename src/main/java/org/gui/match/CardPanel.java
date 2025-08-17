@@ -20,7 +20,7 @@ public class CardPanel extends JPanel implements MouseListener
 	private Timer hoverTimer;
 	private boolean hovered = false;
 
-	public CardPanel (MatchPanel matchPanel, Card card, boolean clickable)
+	public CardPanel(MatchPanel matchPanel, Card card, boolean clickable)
 	{
 		this.matchPanel = matchPanel;
 		this.card = card;

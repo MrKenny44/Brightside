@@ -93,7 +93,7 @@ public class CardsPanel extends JPanel
 		{
 			case CARD, IDLE -> msg = "Spiele eine Karte, "
 					+ playerName + "!";
-			case COORD -> msg = "Wähle Koordinate(n) auf dem Spielfeld aus"
+			case COORD -> msg = "Wähle Koordinate(n) auf dem Spielfeld aus, "
 					+ playerName + "!";
 
 			case COMPUTING -> msg =  playerName + " (ID " + playerID + ") denkt nach ...";
