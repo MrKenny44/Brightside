@@ -12,7 +12,6 @@ public class IncompleteMove
     private Card lockedCard = null;
     int totalRequiredFields = 0;
     private final List<Coordinate> targets = new ArrayList<>(2);
-    private List<Coordinate> possibleTargets = new ArrayList<>();
 
     Card lockedCard()
     {
