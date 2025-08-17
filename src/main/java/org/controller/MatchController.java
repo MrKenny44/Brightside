@@ -11,7 +11,6 @@ import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
 import org.observer.UIState;
-import org.util.UnderConstruction;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,7 +27,8 @@ public class MatchController implements MatchProxy
     private final Executor botExecutor = new Executor();
     private final Caretaker matchCaretaker;
 
-    private final IncompleteMove moveInProgress = new IncompleteMove();
+    private IncompleteMove moveInProgress = new IncompleteMove();
+    private List<Coordinate> possibleTargets = new ArrayList<>();
 
 	private int processingDelay = 1000;
 
@@ -122,7 +122,15 @@ public class MatchController implements MatchProxy
     @Override
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
 	{
+	    if(!match.isRunning())
+            { return; }
+
         moveInProgress.chooseCard(chosenCard, match);
+        possibleTargets = chosenCard.possibleTargets(
+                match.board(),
+                match.currentPlayerPosition(),
+                match.currentPlayer());
+
         if(moveInProgress.isNowComplete())
             { executeMove(); }
         else
@@ -154,7 +162,8 @@ public class MatchController implements MatchProxy
     @Override
 	public void resetMoveInProgress()
 	{
-	    moveInProgress.reset();
+	    moveInProgress = new IncompleteMove();
+	    possibleTargets.clear();
 	}
 
 	int rounds()
@@ -253,13 +262,13 @@ public class MatchController implements MatchProxy
     @Override
 	public List<Coordinate> possibleTargets()
 	{
-		return moveInProgress.possibleTargets();
+        return possibleTargets;
 	}
 
     @Override
     public boolean moveInProgressIsImpossible()
     {
-        return moveInProgress.moveIsImpossible();
+        return possibleTargets.size() < moveInProgress.totalRequiredFields;
     }
 
     @Override

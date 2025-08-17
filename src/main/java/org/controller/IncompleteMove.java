@@ -10,23 +10,13 @@ import java.util.List;
 public class IncompleteMove
 {
     private Card lockedCard = null;
-    private int totalRequiredFields = 0;
-    private List<Coordinate> targets = new ArrayList<>(2);
+    int totalRequiredFields = 0;
+    private final List<Coordinate> targets = new ArrayList<>(2);
     private List<Coordinate> possibleTargets = new ArrayList<>();
 
     Card lockedCard()
     {
         return lockedCard;
-    }
-
-    List<Coordinate> possibleTargets()
-    {
-        return possibleTargets;
-    }
-
-    boolean moveIsImpossible()
-    {
-        return possibleTargets.size() < totalRequiredFields;
     }
 
     boolean isNowComplete()
@@ -39,14 +29,6 @@ public class IncompleteMove
     int stillRequiredFields()
     {
         return totalRequiredFields - targets.size();
-    }
-
-    void reset()
-    {
-        lockedCard = null;
-        targets.clear();
-        totalRequiredFields = 0;
-        possibleTargets.clear();
     }
 
     Coordinate[] targets()
@@ -67,23 +49,15 @@ public class IncompleteMove
 
 	void chooseCard(Card chosenCard, Match match)
     {
-        if(match.isRunning())
+        targets.clear();
+        lockedCard = chosenCard;
+
+
+        totalRequiredFields = switch (chosenCard)
         {
-            reset();
-            lockedCard = chosenCard;
-            possibleTargets = chosenCard.possibleTargets(
-                    match.board(),
-                    match.currentPlayerPosition(),
-                    match.currentPlayer());
-
-
-            totalRequiredFields = switch (chosenCard)
-            {
-                case LayMines _ -> 2;
-                case Ram _, Steer _, Hook _, Maneuver _ -> 1;
-                default -> 0;
-                // ^ Cards that don't require a target: Forward, Forward2, Broadside L, Broadside R
-            };
-        }
+            case LayMines _ -> 2;
+            case Ram _, Steer _, Hook _, Maneuver _ -> 1;
+            default -> 0;
+        };
     }
 }
