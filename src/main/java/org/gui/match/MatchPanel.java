@@ -226,7 +226,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 
     void setHoverTargets(Card card)
     {
-        Card lockedCard = controller.lockedCard();
+        Card lockedCard = controller.chosenCard();
 
         if(lockedCard != null &&
                 card != null &&

@@ -294,7 +294,7 @@ public class ConsoleUI implements MatchObserver
 
     private boolean playingCardIsNotPossible()
     {
-        return controller.moveInProgressIsImpossible();
+        return controller.moveIsImpossible();
     }
 
     private void showBoard()

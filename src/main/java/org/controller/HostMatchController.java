@@ -67,12 +67,12 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public boolean moveInProgressIsImpossible() {
+    public boolean moveIsImpossible() {
         throw new UnderConstruction();
     }
 
     @Override
-    public Card lockedCard() {
+    public Card chosenCard() {
         throw new UnderConstruction();
     }
 

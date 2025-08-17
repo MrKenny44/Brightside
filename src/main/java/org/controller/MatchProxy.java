@@ -33,9 +33,9 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable
 
     boolean isGameOver();
 
-    boolean moveInProgressIsImpossible();
+    boolean moveIsImpossible();
 
-    Card lockedCard();
+    Card chosenCard();
 
     int findPlayerIndex(int playerID);
 
