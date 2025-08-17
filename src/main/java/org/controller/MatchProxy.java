@@ -8,6 +8,7 @@ import org.model.player.Player;
 import org.observer.ObserverSubject;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 public interface MatchProxy extends ObserverSubject, AutoCloseable
 {
@@ -23,7 +24,7 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable
 
     void chooseCardAndExecuteIfReady(Card chosenCard);
 
-    int stillRequiredFields();
+    int stillRequiredTargets();
 
     void resetMoveInProgress();
 
@@ -35,7 +36,7 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable
 
     boolean moveInProgressIsImpossible();
 
-    Card lockedCard();
+    Optional<Card> chosenCard();
 
     int findPlayerIndex(int playerID);
 

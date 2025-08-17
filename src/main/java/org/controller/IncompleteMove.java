@@ -6,28 +6,34 @@ import org.model.match.Match;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class IncompleteMove
 {
-    private Card lockedCard = null;
-    int totalRequiredFields = 0;
+    private Optional<Card> chosenCard = Optional.empty();
+    private int totalRequiredTargets = 0;
     private final List<Coordinate> targets = new ArrayList<>(2);
 
-    Card lockedCard()
+    Optional<Card> chosenCard()
     {
-        return lockedCard;
+        return chosenCard;
+    }
+
+    int totalRequiredTargets()
+    {
+        return totalRequiredTargets;
     }
 
     boolean isNowComplete()
     {
-        if(lockedCard == null)
+        if(chosenCard.isEmpty())
             { return false; }
-        else return stillRequiredFields() == 0;
+        else return stillRequiredTargets() == 0;
     }
 
-    int stillRequiredFields()
+    int stillRequiredTargets()
     {
-        return totalRequiredFields - targets.size();
+        return totalRequiredTargets - targets.size();
     }
 
     Coordinate[] targets()
@@ -42,17 +48,16 @@ public class IncompleteMove
     {
         if(targets.contains(target))
             { targets.remove(target); }
-        else if(stillRequiredFields() > 0)
+        else if(stillRequiredTargets() > 0)
             { targets.add(target); }
     }
 
 	void chooseCard(Card chosenCard, Match match)
     {
         targets.clear();
-        lockedCard = chosenCard;
+        this.chosenCard = Optional.of(chosenCard);
 
-
-        totalRequiredFields = switch (chosenCard)
+        totalRequiredTargets = switch (chosenCard)
         {
             case LayMines _ -> 2;
             case Ram _, Steer _, Hook _, Maneuver _ -> 1;

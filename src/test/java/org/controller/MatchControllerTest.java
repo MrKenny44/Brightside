@@ -42,7 +42,7 @@ class MatchControllerTest
 	@Test
 	void variables_should_be_null_on_setup()
 	{
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -50,19 +50,19 @@ class MatchControllerTest
 	void target_coordinate_amount_should_be_based_on_selected_card()
 	{
 		matchController.chooseCardAndExecuteIfReady(new LayMines());
-		int targetCount = matchController.stillRequiredFields();
+		int targetCount = matchController.stillRequiredTargets();
 		assertEquals(2, targetCount);
-		assertEquals(LayMines.class, matchController.lockedCard().getClass());
+		assertEquals(LayMines.class, matchController.chosenCard().orElseThrow().getClass());
 
 		matchController.chooseCardAndExecuteIfReady(new Steer());
-		targetCount = matchController.stillRequiredFields();
+		targetCount = matchController.stillRequiredTargets();
 		assertEquals(1, targetCount);
-		assertEquals(Steer.class, matchController.lockedCard().getClass());
+		assertEquals(Steer.class, matchController.chosenCard().orElseThrow().getClass());
 
 		matchController.chooseCardAndExecuteIfReady(new ForwardOne());
-		targetCount = matchController.stillRequiredFields();
+		targetCount = matchController.stillRequiredTargets();
 		assertEquals(0, targetCount);
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 	}
 
 	@Test
@@ -70,7 +70,7 @@ class MatchControllerTest
 	{
 		matchController.chooseCardAndExecuteIfReady(new BroadsideLeft());
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -79,7 +79,7 @@ class MatchControllerTest
 	{
 		matchController.chooseCardAndExecuteIfReady(new BroadsideRight());
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -88,7 +88,7 @@ class MatchControllerTest
 	{
 		matchController.chooseCardAndExecuteIfReady(new ForwardOne());
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -97,7 +97,7 @@ class MatchControllerTest
 	{
 		matchController.chooseCardAndExecuteIfReady(new ForwardTwo());
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -110,7 +110,7 @@ class MatchControllerTest
 		matchController.chooseCardAndExecuteIfReady(new Hook());
 		matchController.chooseTargetAndExecuteMoveIfReady(position);
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -122,7 +122,7 @@ class MatchControllerTest
 		matchController.chooseTargetAndExecuteMoveIfReady(new Coordinate(1, currentPlayerPosition.progress() + 4));
 		matchController.chooseTargetAndExecuteMoveIfReady(new Coordinate(2, currentPlayerPosition.progress() + 4));
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -134,7 +134,7 @@ class MatchControllerTest
 		matchController.chooseCardAndExecuteIfReady(new Maneuver());
 		matchController.chooseTargetAndExecuteMoveIfReady(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -146,7 +146,7 @@ class MatchControllerTest
 		matchController.chooseCardAndExecuteIfReady(new Maneuver());
 		matchController.chooseTargetAndExecuteMoveIfReady(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -159,7 +159,7 @@ class MatchControllerTest
 		matchController.chooseCardAndExecuteIfReady(new Ram());
 		matchController.chooseTargetAndExecuteMoveIfReady(position);
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
@@ -169,7 +169,7 @@ class MatchControllerTest
 		matchController.chooseCardAndExecuteIfReady(new Steer());
 		matchController.chooseTargetAndExecuteMoveIfReady(matchController.possibleTargets().getFirst());
 
-		assertNull(matchController.lockedCard());
+		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 

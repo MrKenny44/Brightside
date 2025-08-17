@@ -309,7 +309,7 @@ public class ConsoleUI implements MatchObserver
 
     private void showCoordNeeded()
     {
-        int amount = controller.stillRequiredFields();
+        int amount = controller.stillRequiredTargets();
         Set<String> possibles = getCoordinatesAsTranscriptAnnotation(controller.possibleTargets());
         Printer.printPossibleTargets(amount, possibles);
         Printer.printBackOption();

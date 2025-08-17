@@ -15,6 +15,7 @@ import org.observer.UIState;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -92,26 +93,29 @@ public class MatchController implements MatchProxy
 
 	private void executeMove()
 	{
-		if(match.isRunning())
-		{
-			Card playesCard = moveInProgress.lockedCard();
-			Coordinate[] targetsOfMove = moveInProgress.targets();
-			resetMoveInProgress();
-			MoveFactory moveFactory = new MoveFactory();
-			Move produced = moveFactory.produceMove(playesCard, targetsOfMove);
-			match.findPlayerInActives(match.currentPlayer()).loadout().playCard(playesCard);
-			int numberPlayersBefore = match.activePlayers().size();
-			boolean winning = match.executeMove(produced);
-			notifyObservers(UIState.IDLE);
-			if(somePlayerWon(numberPlayersBefore))
-			{
-				matchCaretaker.saveState(match);
-				if(winning)
-				{
-					checkAndHandleNextPlayer();
-				}
-			}
-		}
+		if(!match.isRunning())
+		    { return; }
+
+        var playedCard = moveInProgress.chosenCard();
+        if(playedCard.isEmpty())
+            { return; }
+
+        Coordinate[] targetsOfMove = moveInProgress.targets();
+        resetMoveInProgress();
+        MoveFactory moveFactory = new MoveFactory();
+        Move produced = moveFactory.produceMove(playedCard.get(), targetsOfMove);
+        match.findPlayerInActives(match.currentPlayer()).loadout().playCard(playedCard.get());
+        int numberPlayersBefore = match.activePlayers().size();
+        boolean winning = match.executeMove(produced);
+        notifyObservers(UIState.IDLE);
+        if(somePlayerWon(numberPlayersBefore))
+        {
+            matchCaretaker.saveState(match);
+            if(winning)
+            {
+                checkAndHandleNextPlayer();
+            }
+        }
 	}
 
 	private boolean somePlayerWon(int numberPlayersBefore)
@@ -154,9 +158,9 @@ public class MatchController implements MatchProxy
 	}
 
     @Override
-    public int stillRequiredFields()
+    public int stillRequiredTargets()
     {
-        return moveInProgress.stillRequiredFields();
+        return moveInProgress.stillRequiredTargets();
     }
 
     @Override
@@ -268,13 +272,13 @@ public class MatchController implements MatchProxy
     @Override
     public boolean moveInProgressIsImpossible()
     {
-        return possibleTargets.size() < moveInProgress.totalRequiredFields;
+        return possibleTargets.size() < moveInProgress.totalRequiredTargets();
     }
 
     @Override
-    public Card lockedCard()
+    public Optional<Card> chosenCard()
     {
-        return moveInProgress.lockedCard();
+        return moveInProgress.chosenCard();
     }
 
     @Override

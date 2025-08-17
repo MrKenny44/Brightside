@@ -11,6 +11,7 @@ import org.util.UnderConstruction;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 public class HostMatchController implements MatchProxy
 {
@@ -72,7 +73,7 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public Card lockedCard() {
+    public Optional<Card> chosenCard() {
         throw new UnderConstruction();
     }
 
@@ -127,7 +128,7 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public int stillRequiredFields()
+    public int stillRequiredTargets()
     {
         throw new UnderConstruction();
     }

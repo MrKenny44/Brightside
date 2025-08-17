@@ -226,11 +226,11 @@ public class MatchPanel extends JPanel implements MatchObserver
 
     void setHoverTargets(Card card)
     {
-        Card lockedCard = controller.lockedCard();
+        var chosenCard = controller.chosenCard();
 
-        if(lockedCard != null &&
+        if(chosenCard.isPresent() &&
                 card != null &&
-                !lockedCard.equals(card)
+                !chosenCard.get().equals(card)
         )
         {
             controller.resetMoveInProgress();
