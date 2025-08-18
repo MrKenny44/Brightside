@@ -16,6 +16,10 @@ public enum PlayerKeyFigure
     ELEVENTH_PLACE,
     MEDIAN_PLACE;
 
+    /*
+        next to obvious ones:
+        ITERATIONS; NUMBER_INSTANCES;
+     */
 
 
 
