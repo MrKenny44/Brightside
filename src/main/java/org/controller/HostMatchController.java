@@ -118,7 +118,13 @@ public class HostMatchController implements MatchProxy
         return matchController.findPlayerByID(i);
     }
 
-    @Override
+	@Override
+	public List<Coordinate> possibleTargetsForCard(Card card)
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
     public List<Coordinate> possibleTargets()
     {
         return matchController.possibleTargets();

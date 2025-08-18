@@ -111,7 +111,13 @@ public class ClientMatchController implements MatchProxy
         throw new UnderConstruction();
     }
 
-    @Override
+	@Override
+	public List<Coordinate> possibleTargetsForCard(Card card)
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
     public List<Coordinate> possibleTargets()
     {
         throw new UnderConstruction();

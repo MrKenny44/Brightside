@@ -48,7 +48,9 @@ public interface MatchProxy extends ObserverSubject, AutoCloseable
 
     Player findPlayerByID(int i);
 
-    List<Coordinate> possibleTargets();
+	List<Coordinate> possibleTargetsForCard(Card card);
+
+	List<Coordinate> possibleTargets();
 
     List<Card> currentHand();
 

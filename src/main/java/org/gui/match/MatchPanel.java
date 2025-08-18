@@ -6,7 +6,6 @@ import org.gui.scoreboard.Scoreboard;
 import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
 import org.model.board.Coordinate;
-import org.model.match.Match;
 import org.model.player.Player;
 import org.model.cards.Card;
 import org.model.entities.Entity;
@@ -175,7 +174,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 	public void updateAll()
 	{
-		setHoverTargets(null);
+		stopHoveringCard();
 		boardPanel.updateBoard();
 		southPanel.updateSouthPanel();
 		scoreboard.update();
@@ -224,32 +223,26 @@ public class MatchPanel extends JPanel implements MatchObserver
 		return eachLine[eachLine.length - 1];
 	}
 
-    void setHoverTargets(Card card)
-    {
-        var chosenCard = controller.chosenCard();
+	public void stopHoveringCard()
+	{
+		if(!hoverTargets().isEmpty())
+		{
+			this.hoverTargets.clear();
+			boardPanel.updateBoard();
+		}
+	}
 
-        if(chosenCard.isPresent()
-            && card != null
-            && !chosenCard.get().equals(card))
-        {
-            controller.resetMoveInProgress();
-            hoverTargets.clear();
-        }
+	public void hoverCard(Card card)
+	{
+		var chosenCard = controller.chosenCard();
 
-        if(card != null)
-        {
-            Match match = controller.getMatch();
-            this.hoverTargets
-                    = card.possibleTargets(
-                    match.board(),
-                    match.currentPlayerPosition(),
-                    match.currentPlayer());
-        }
-        else
-        {
-            this.hoverTargets.clear();
-        }
-    }
+		if(chosenCard.filter(chosen -> !chosen.equals(card)).isPresent())
+		{
+			controller.resetMoveInProgress();
+			hoverTargets.clear();
+		}
 
-
+		this.hoverTargets = controller.possibleTargetsForCard(card);
+		boardPanel.updateBoard();
+	}
 }

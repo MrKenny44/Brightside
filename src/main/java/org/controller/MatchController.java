@@ -55,11 +55,11 @@ public class MatchController implements MatchProxy
 	}
 
 	@Override
-	public void notifyObservers(UIState UIState)
+	public void notifyObservers(UIState uiState)
 	{
 		for (MatchObserver observer : observers)
 		{
-			observer.update(UIState);
+			observer.update(uiState);
 		}
 	}
 
@@ -267,6 +267,15 @@ public class MatchController implements MatchProxy
 	public Match getMatch()
 	{
 		return match;
+	}
+
+	@Override
+	public List<Coordinate> possibleTargetsForCard(Card card)
+	{
+		return card.possibleTargets(
+			match.board(),
+			match.currentPlayerPosition(),
+			match.currentPlayer());
 	}
 
 	@Override

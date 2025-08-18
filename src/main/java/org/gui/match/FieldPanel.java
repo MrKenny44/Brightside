@@ -71,7 +71,6 @@ public class FieldPanel extends JPanel
 
 	public void updateField()
 	{
-
 		Coordinate c = new Coordinate(lane, progress);
 		this.imgEntity = getEntityImg(matchPanel.board().get(c));
 
