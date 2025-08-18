@@ -100,6 +100,8 @@ public class PlayerKeyFigureSystem
         System.out.println("Creating CSV file");
         String[][] strFigures = formatKeyFiguresToStrings();
 
+
+        //TODO: return list
         String[] keys = PlayerKeyFigure.stringValues();
         String[] keysWithName = new String[keys.length+1];
         keysWithName[0] = "NAME";
@@ -112,16 +114,16 @@ public class PlayerKeyFigureSystem
     {
         PlayerKeyFigure[] keyFigures = PlayerKeyFigure.values();
         String[][] strFigures = new String[accumulatedStatistics.size()][keyFigures.length+1];
-        int col = 0;
+        int row = 0;
         for (String key : accumulatedStatistics.keySet())
         {
-            strFigures[col][0] = key;
+            strFigures[row][0] = key;
             for (PlayerKeyFigure figure : keyFigures)
             {
-                strFigures[col][figure.ordinal()+1] = accumulatedStatistics.get(key)
+                strFigures[row][figure.ordinal()+1] = accumulatedStatistics.get(key)
                     .keyFigures[figure.ordinal()] + "";
             }
-            col++;
+            row++;
         }
         return strFigures;
     }

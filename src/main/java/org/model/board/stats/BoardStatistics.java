@@ -91,12 +91,6 @@ public class BoardStatistics
             {
                 incrementBackwardsMovement(playerID, progressDelta);
             }
-
-            /*playerStats.get(playerID).lanesSwitched
-                    += Math.abs(destination.lane() - origin.lane());*/
-            //playerStats.get(playerID).progressWalked += Math.abs(progressDifference);
-            //System.out.println("|" + destination.progress() + "-" + origin.progress()
-            // + "| = " + playerStats.get(playerID).progressWalked);
             playerStats.get(playerID).pathWalked++;
         }
     }

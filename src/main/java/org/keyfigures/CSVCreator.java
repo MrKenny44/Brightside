@@ -6,17 +6,12 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Date;
-import java.util.Map;
 
 public class CSVCreator
 {
 	public static final String CSV_FOLDER = "src/csv";
 
-	public CSVCreator(Map<String, KeyFigureHolder> information)
-	{
-	}
-
-	public static void writeLineByLine(String[] keys, String[][] vals, boolean quotes)
+	public static void writeLineByLine(String[] keys, String[][] vals, boolean withQuotes)
 	{
 		File directory = new File(CSV_FOLDER);
 		if(!directory.exists() && !directory.mkdir())
@@ -31,7 +26,7 @@ public class CSVCreator
 			writer.writeNext(keys);
 			for(String[] line : vals)
 			{
-				writer.writeNext(line, quotes);
+				writer.writeNext(line, withQuotes);
 			}
 		}
 		catch(IOException e)

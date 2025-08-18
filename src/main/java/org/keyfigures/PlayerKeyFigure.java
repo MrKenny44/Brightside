@@ -18,7 +18,7 @@ public enum PlayerKeyFigure
 
     /*
         next to obvious ones:
-        ITERATIONS; NUMBER_INSTANCES;
+        NAME, ITERATIONS; NUMBER_INSTANCES;
      */
 
 

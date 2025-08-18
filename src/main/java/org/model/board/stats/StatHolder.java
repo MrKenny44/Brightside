@@ -87,11 +87,6 @@ public class StatHolder
         return movesPlayed;
     }
 
-    /*public int lanesSwitched()
-    {
-        return lanesSwitched;
-    }*/
-
     public int progressWalked()
     {
         return forwardMovements + backwardsMovements;
