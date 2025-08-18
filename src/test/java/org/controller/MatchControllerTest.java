@@ -209,18 +209,23 @@ class MatchControllerTest
 		players.add(p);
 		matchController = new MatchController(
                 new Setup()
-				.withHumanPlayers(3)
-				.withComputerPlayers(players)
-				.withStartingPlayer(p)
-				.build()
+					.withHumanPlayers(1)
+					.withComputerPlayers(players)
+					.withStartingPlayer(p)
+					.build()
         );
 		int currentPlayer = matchController.getMatch().currentPlayer();
 		matchController.checkAndHandleNextPlayer();
-		while (matchController.computerPlayerIsProcessing())
+		while(!matchController.playerIsBeingChecked())
 		{
+			Thread.onSpinWait();
 		}
-		int currentplayer2 = matchController.getMatch().currentPlayer();
-		assertNotEquals(currentPlayer, currentplayer2);
+		while (matchController.playerIsBeingChecked() || matchController.computerPlayerIsProcessing())
+		{
+			Thread.onSpinWait();
+		}
+		int currentPlayer2 = matchController.getMatch().currentPlayer();
+		assertNotEquals(currentPlayer, currentPlayer2);
 	}
 
 	@Test

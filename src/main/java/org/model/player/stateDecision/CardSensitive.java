@@ -38,13 +38,10 @@ public class CardSensitive implements StateDecider
         return states.getFirst();
     }
 
-    /**
+    /*
      * F1,F2,S
-     * H,R,M,BL/R,LM
+     * H, R, M, BL/R, LM
      *
-     *
-     * @param match
-     * @return
      */
 
     private boolean minimumAmountOfInteractionsGiven(Match match)

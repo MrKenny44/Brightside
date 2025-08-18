@@ -33,6 +33,7 @@ public class MatchController implements MatchProxy
 	private int processingDelay = 1000;
 
 	private volatile boolean computerPlayerProcessing = false;
+	private volatile boolean checkingPlayer = false;
 
 	List<MatchObserver> observers = new ArrayList<>();
 
@@ -66,6 +67,8 @@ public class MatchController implements MatchProxy
 	@Override
 	public void checkAndHandleNextPlayer()
 	{
+		checkingPlayer = true;
+		computerPlayerProcessing = false;
 		if (match.isRunning())
 		{
 			if (currentPlayerIsComputer() && !computerPlayerProcessing)
@@ -78,6 +81,7 @@ public class MatchController implements MatchProxy
 			}
 			else
 			{
+				checkingPlayer = false;
 				notifyObservers(UIState.IDLE);
 			}
 		}
@@ -195,6 +199,8 @@ public class MatchController implements MatchProxy
 
 	private void handleComputerPlayer()
 	{
+		checkingPlayer = false;
+		//computerPlayerProcessing = true;
 		List<CardMoveRelation> selectedComputerMoves = selectMoves();
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
@@ -204,12 +210,12 @@ public class MatchController implements MatchProxy
 			if (winning && match.isRunning())
 			{
 				matchCaretaker.saveState(match);
-				computerPlayerProcessing = false;
+				//computerPlayerProcessing = false;
 				checkAndHandleNextPlayer();
 				return;
 			}
 		}
-		computerPlayerProcessing = false;
+		//computerPlayerProcessing = false;
 		endTurn();
 	}
 
@@ -355,6 +361,11 @@ public class MatchController implements MatchProxy
 	public boolean computerPlayerIsProcessing()
 	{
 		return computerPlayerProcessing;
+	}
+
+	public boolean playerIsBeingChecked()
+	{
+		return checkingPlayer;
 	}
 
 	@Override

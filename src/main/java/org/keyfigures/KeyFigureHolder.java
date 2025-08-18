@@ -2,23 +2,37 @@ package org.keyfigures;
 
 import org.model.board.stats.StatHolder;
 
+
 import java.util.*;
 
-import static org.keyfigures.KeyFigure.*;
+import static org.keyfigures.PlayerKeyFigure.*;
 
 public class KeyFigureHolder
 {
     List<StatHolder> accumulatedStats;
 
-    Map<KeyFigure, Integer> keyFigures;
+    //Map<PlayerKeyFigure, Integer> keyFigures;
+    int[] keyFigures;
+
 
     int numberOfBotsWithSameStrategy = 1;
 
     public KeyFigureHolder()
     {
         accumulatedStats = new ArrayList<>();
-        keyFigures = new HashMap<>();
+        //keyFigures = new TreeMap<>();
+        keyFigures = new int[PlayerKeyFigure.values().length];
+        initMapWithZeros();
         //keyFigures.put(KeyFigure.)
+    }
+
+    private void initMapWithZeros()
+    {
+        for (PlayerKeyFigure keyFigure : PlayerKeyFigure.values())
+        {
+            //keyFigures.put(keyFigure, 0);
+            keyFigures[keyFigure.ordinal()] = 0;
+        }
     }
 
 
@@ -51,22 +65,26 @@ public class KeyFigureHolder
             int place = stats.place();
             sumOfPlaces += place;
             places.add(place);
-            if(keyFigures.containsKey(KeyFigure.place(place)))
+            keyFigures[PlayerKeyFigure.place(place).ordinal()]++;
+            /*
+            if(keyFigures.containsKey(PlayerKeyFigure.place(place)))
             {
-                keyFigures.put(KeyFigure.place(place)
-                        , keyFigures.get(KeyFigure.place(place)) + 1);
+                keyFigures.put(PlayerKeyFigure.place(place)
+                        , keyFigures.get(PlayerKeyFigure.place(place)) + 1);
             }
             else
             {
-                keyFigures.put(KeyFigure.place(place), 1);
-            }
+                keyFigures.put(PlayerKeyFigure.place(place), 1);
+            }*/
         }
         int mean = sumOfPlaces / numberOfIterations() / numberOfBotsWithSameStrategy;
-        keyFigures.put(AVERAGE_PLACE, mean);
+        keyFigures[AVERAGE_PLACE.ordinal()] = mean;
+        //keyFigures.put(AVERAGE_PLACE, mean);
 
         Collections.sort(places);
         int median = places.get(places.size() / 2);
-        keyFigures.put(MEDIAN_PLACE, median);
+        keyFigures[MEDIAN_PLACE.ordinal()] = median;
+        //keyFigures.put(MEDIAN_PLACE, median);
     }
 
 

@@ -2,7 +2,6 @@ package org.model.player.stateDecision;
 
 import org.model.match.Match;
 import org.model.player.state.BotState;
-import org.model.player.state.WaitingState;
 
 import java.util.List;
 
@@ -25,7 +24,7 @@ public class VicinityAndCardSensitive implements StateDecider
         BotState cardSense = cardSensitive.decideOnState(match);
         if(vicinitySense == cardSense)
         {
-            return vicinitySense;
+            return cardSense;
         }
         return states.getLast();
     }
