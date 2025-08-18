@@ -54,7 +54,6 @@ public class VicinitySensitive implements StateDecider
 
                 }
             }
-
         }
         return false;
     }

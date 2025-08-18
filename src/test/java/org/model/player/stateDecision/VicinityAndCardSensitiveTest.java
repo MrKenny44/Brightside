@@ -25,7 +25,8 @@ public class VicinityAndCardSensitiveTest
         vicinityAndCardSensitive = new VicinityAndCardSensitive(List.of
                 (
                         new GainState(),
-                        new PainState()
+                        new PainState(),
+                        new GainState()
                 ));
     }
 

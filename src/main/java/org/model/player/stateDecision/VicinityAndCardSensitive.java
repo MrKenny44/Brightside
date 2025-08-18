@@ -2,6 +2,7 @@ package org.model.player.stateDecision;
 
 import org.model.match.Match;
 import org.model.player.state.BotState;
+import org.model.player.state.WaitingState;
 
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class VicinityAndCardSensitive implements StateDecider
         {
             return vicinitySense;
         }
-        return states.getFirst();
+        return states.getLast();
     }
 
     public int radius()

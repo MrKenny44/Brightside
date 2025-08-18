@@ -16,6 +16,7 @@ public class Waiting implements BotStrategy
     @Override
     public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
+        //DO ABSOLUTELY NOTHING
         return -1;
     }
 
