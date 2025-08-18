@@ -31,7 +31,9 @@ public class PlayerKeyFigureSystem
         {
             if(nameIsPresentAsKey(cpuPlayer.name()))
             {
-                this.accumulatedStatistics.get(cpuPlayer.name()).incrementNumberOfInstances(1);
+                accumulatedStatistics
+                    .get(cpuPlayer.name())
+                    .incrementNumberOfBotsWithSameStrategy(1);
             }
             else
             {
@@ -79,9 +81,12 @@ public class PlayerKeyFigureSystem
         }
         System.out.println("KeyFigureSystem: \tFinished  " + iterations + " iterations");
         computeKeyFigures();
-        for(String playerName : accumulatedStatistics.keySet())
+        for(Map.Entry<String, KeyFigureHolder> playerNameToStats : accumulatedStatistics.entrySet())
         {
-            System.out.println(playerName + "\t" + accumulatedStatistics.get(playerName).keyFigures);
+            System.out.printf(
+                "%s\t%s%n",
+                playerNameToStats.getKey(),
+                playerNameToStats.getValue().keyFigures);
         }
         System.out.println("KeyFigureSystem: \tFinished creating key figures");
         createCSVFile();

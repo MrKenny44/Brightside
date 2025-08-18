@@ -228,10 +228,9 @@ public class MatchPanel extends JPanel implements MatchObserver
     {
         var chosenCard = controller.chosenCard();
 
-        if(chosenCard.isPresent() &&
-                card != null &&
-                !chosenCard.get().equals(card)
-        )
+        if(chosenCard.isPresent()
+            && card != null
+            && !chosenCard.get().equals(card))
         {
             controller.resetMoveInProgress();
             hoverTargets.clear();

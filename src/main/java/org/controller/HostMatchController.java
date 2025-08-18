@@ -23,107 +23,128 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public void chooseTargetAndExecuteMoveIfReady(Coordinate c) {
+    public void chooseTargetAndExecuteMoveIfReady(Coordinate c)
+    {
         matchController.chooseTargetAndExecuteMoveIfReady(c);
     }
 
     @Override
-    public void endTurn() {
+    public void endTurn()
+    {
         matchController.endTurn();
     }
 
     @Override
-    public void resetTurn() {
+    public void resetTurn()
+    {
         matchController.resetTurn();
     }
 
     @Override
-    public void pauseMatch() {
+    public void pauseMatch()
+    {
         matchController.pauseMatch();
     }
 
     @Override
-    public void checkAndHandleNextPlayer() {
+    public void checkAndHandleNextPlayer()
+    {
         matchController.checkAndHandleNextPlayer();
     }
 
     @Override
-    public void chooseCardAndExecuteIfReady(Card chosenCard) {
+    public void chooseCardAndExecuteIfReady(Card chosenCard)
+    {
         matchController.chooseCardAndExecuteIfReady(chosenCard);
     }
 
     @Override
-    public boolean computerPlayerIsProcessing() {
+    public boolean computerPlayerIsProcessing()
+    {
         return matchController.computerPlayerIsProcessing();
     }
 
     @Override
-    public boolean currentPlayerIsHuman() {
+    public boolean currentPlayerIsHuman()
+    {
         return matchController.currentPlayerIsHuman();
     }
 
     @Override
-    public boolean isGameOver() {
+    public boolean isGameOver()
+    {
         return matchController.isGameOver();
     }
 
     @Override
-    public boolean moveInProgressIsImpossible() {
+    public boolean moveInProgressIsImpossible()
+    {
         throw new UnderConstruction();
     }
 
     @Override
-    public Optional<Card> chosenCard() {
+    public Optional<Card> chosenCard()
+    {
         throw new UnderConstruction();
     }
 
     @Override
-    public int findPlayerIndex(int playerID) {
+    public int findPlayerIndex(int playerID)
+    {
         return matchController.findPlayerIndex(playerID);
     }
 
     @Override
-    public int findPlayerIndex(Player playerByID) {
+    public int findPlayerIndex(Player playerByID)
+    {
         return matchController.findPlayerIndex(playerByID);
     }
 
     @Override
-    public String getTranscript() {
+    public String getTranscript()
+    {
         return matchController.getTranscript();
     }
 
     @Override
-    public Player currentPlayer() {
+    public Player currentPlayer()
+    {
         return matchController.currentPlayer();
     }
 
     @Override
-    public Player findPlayerByID(int i) {
+    public Player findPlayerByID(int i)
+    {
         return matchController.findPlayerByID(i);
     }
 
     @Override
-    public List<Coordinate> possibleTargets() {
+    public List<Coordinate> possibleTargets()
+    {
         return matchController.possibleTargets();
     }
 
     @Override
-    public List<Card> currentHand() {
+    public List<Card> currentHand()
+    {
         return matchController.currentHand();
     }
 
     @Override
-    public List<Integer> winners() {
+    public List<Integer> winners()
+    {
         return matchController.winners();
     }
 
     @Override
-    public HashMap<Coordinate, Entity> board() {
+    public HashMap<Coordinate, Entity> board()
+    {
         return matchController.board();
     }
 
     @Override
-    public Match getMatch() {
+    public Match getMatch()
+    {
         return matchController.getMatch();
     }
 
@@ -134,28 +155,32 @@ public class HostMatchController implements MatchProxy
     }
 
     @Override
-    public void resetMoveInProgress() {
+    public void resetMoveInProgress()
+    {
         throw new UnderConstruction("Wird wahrscheinlich wieder aus Interface entfernt");
     }
 
     @Override
-    public void registerObserver(MatchObserver observer) {
+    public void registerObserver(MatchObserver observer)
+    {
         matchController.registerObserver(observer);
     }
 
     @Override
-    public void removeObserver(MatchObserver observer) {
+    public void removeObserver(MatchObserver observer)
+    {
         matchController.removeObserver(observer);
     }
 
     @Override
-    public void notifyObservers(UIState UIState) {
+    public void notifyObservers(UIState UIState)
+    {
         matchController.notifyObservers(UIState);
     }
 
     @Override
-    public void close() throws Exception {
-        //throw new UnderConstruction();
+    public void close() throws Exception
+    {
     }
 
 }

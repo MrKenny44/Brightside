@@ -214,7 +214,8 @@ public class BoardStatistics
         return playerStats;
     }
 
-    public String findPlayerName(int playerID) {
+    public String findPlayerName(int playerID)
+    {
         return players.stream()
                 .filter(p -> p.getPlayerID() == playerID)
                 .map(Player::name)

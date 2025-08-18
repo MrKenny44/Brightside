@@ -41,14 +41,16 @@ sourceSets {
     }
 }
 
-
 tasks.test {
     useJUnitPlatform()
-    finalizedBy(tasks.jacocoTestReport) //Ruft funktion auf, wenn "./gradlew test" im Terminal eingegeben wird.
+    finalizedBy(tasks.jacocoTestReport, tasks.checkstyleMain, tasks.checkstyleTest)
 }
 
-tasks.jacocoTestReport { //Der Bericht wird immer nach dem Testlauf generiert. Findet man in "/build/reports/tests/test/index.html", coverage unter "/build/reports/jacoco/test/html/index.html"
-    dependsOn(tasks.test) // Die Tests müssen vor dem Bericht ausgeführt werden
+//Der Bericht wird immer nach dem Testlauf generiert.
+// Zu finden unter "/build/reports/tests/test/index.html",
+// Coverage unter "/build/reports/jacoco/test/html/index.html"
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
     reports {
         xml.required.set(false)
         csv.required.set(false)

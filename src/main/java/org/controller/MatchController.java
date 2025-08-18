@@ -85,8 +85,6 @@ public class MatchController implements MatchProxy
 		else
 		{
 			botExecutor.shutdown();
-			//match.boardStatistics().printStats();
-			//printWinnersList();
 		}
 
 	}
@@ -94,11 +92,15 @@ public class MatchController implements MatchProxy
 	private void executeMove()
 	{
 		if(!match.isRunning())
-		    { return; }
+		{
+		    return;
+        }
 
         var playedCard = moveInProgress.chosenCard();
         if(playedCard.isEmpty())
-            { return; }
+        {
+            return;
+        }
 
         Coordinate[] targetsOfMove = moveInProgress.targets();
         resetMoveInProgress();
@@ -127,7 +129,9 @@ public class MatchController implements MatchProxy
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
 	{
 	    if(!match.isRunning())
-            { return; }
+        {
+            return;
+        }
 
         moveInProgress.chooseCard(chosenCard, match);
         possibleTargets = chosenCard.possibleTargets(
@@ -136,9 +140,13 @@ public class MatchController implements MatchProxy
                 match.currentPlayer());
 
         if(moveInProgress.isNowComplete())
-            { executeMove(); }
+        {
+            executeMove();
+        }
         else
-            { notifyObservers(UIState.COORD); }
+        {
+            notifyObservers(UIState.COORD);
+        }
 	}
 
     @Override
@@ -147,9 +155,13 @@ public class MatchController implements MatchProxy
         moveInProgress.setOrUnsetTarget(target);
 
         if(moveInProgress.isNowComplete())
-            { executeMove(); }
+        {
+            executeMove();
+        }
         else
-            { notifyObservers(UIState.COORD); }
+        {
+            notifyObservers(UIState.COORD);
+        }
     }
 
     Coordinate[] targets()
@@ -355,8 +367,8 @@ public class MatchController implements MatchProxy
 	}
 
     @Override
-    public void close() throws Exception {
-
+    public void close() throws Exception
+    {
     }
 
 	public void setProcessingDelay(int delay)

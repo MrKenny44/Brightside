@@ -256,7 +256,9 @@ public class ConsoleUI implements MatchObserver
     private void takeNextCard()
     {
         if(!scanner.hasNext())
-            { return; }
+        {
+            return;
+        }
 
         String card = scanner.next();
 
@@ -269,7 +271,9 @@ public class ConsoleUI implements MatchObserver
         }
 
         if(!stringIsNumeric(card))
-            { return; }
+        {
+            return;
+        }
 
         int index = Integer.parseInt(card) - 1;
 

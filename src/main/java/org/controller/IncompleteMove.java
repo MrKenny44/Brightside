@@ -27,8 +27,13 @@ public class IncompleteMove
     boolean isNowComplete()
     {
         if(chosenCard.isEmpty())
-            { return false; }
-        else return stillRequiredTargets() == 0;
+        {
+            return false;
+        }
+        else
+        {
+            return stillRequiredTargets() == 0;
+        }
     }
 
     int stillRequiredTargets()
@@ -39,17 +44,25 @@ public class IncompleteMove
     Coordinate[] targets()
     {
         if(targets.isEmpty())
-            { return null; }
+        {
+            return null;
+        }
         else
-           { return targets.toArray(Coordinate[]::new); }
+        {
+            return targets.toArray(Coordinate[]::new);
+        }
     }
 
     void setOrUnsetTarget(Coordinate target)
     {
         if(targets.contains(target))
-            { targets.remove(target); }
+        {
+            targets.remove(target);
+        }
         else if(stillRequiredTargets() > 0)
-            { targets.add(target); }
+        {
+            targets.add(target);
+        }
     }
 
 	void chooseCard(Card chosenCard, Match match)

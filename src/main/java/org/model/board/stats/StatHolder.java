@@ -137,11 +137,13 @@ public class StatHolder
         return clearMines;
     }
 
-    public int destroyedMines() {
+    public int destroyedMines()
+    {
         return destroyedMines;
     }
 
-    public int destroyedRocks() {
+    public int destroyedRocks()
+    {
         return destroyedRocks;
     }
 

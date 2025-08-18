@@ -11,12 +11,11 @@ import static org.junit.jupiter.api.Assertions.fail;
 class RemoteMatchTest
 {
     @Test
-    void HostMatchController_can_be_instantiated()
+    void a_host_match_controller_can_be_instantiated()
     {
         MatchProxy host = new HostMatchController(match());
         try(host)
         {
-
         }
         catch (Exception _)
         {

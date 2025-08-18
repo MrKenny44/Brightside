@@ -12,7 +12,7 @@ public class KeyFigureHolder
 
     Map<KeyFigure, Integer> keyFigures;
 
-    int numberOfInstances = 1;              /// Wie viele Bots derselben Strategie benutzt wurden für diese Statistik
+    int numberOfBotsWithSameStrategy = 1;
 
     public KeyFigureHolder()
     {
@@ -22,9 +22,9 @@ public class KeyFigureHolder
     }
 
 
-    void incrementNumberOfInstances(int val)
+    void incrementNumberOfBotsWithSameStrategy(int val)
     {
-        numberOfInstances += val;
+        numberOfBotsWithSameStrategy += val;
     }
 
     void passKeyFigures(StatHolder stats)
@@ -61,7 +61,7 @@ public class KeyFigureHolder
                 keyFigures.put(KeyFigure.place(place), 1);
             }
         }
-        int mean = sumOfPlaces / numberOfIterations() / numberOfInstances;
+        int mean = sumOfPlaces / numberOfIterations() / numberOfBotsWithSameStrategy;
         keyFigures.put(AVERAGE_PLACE, mean);
 
         Collections.sort(places);
