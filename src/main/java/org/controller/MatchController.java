@@ -25,15 +25,14 @@ import java.util.concurrent.TimeUnit;
 public class MatchController implements MatchProxy
 {
 	private final Match match;
-    private final Executor botExecutor = new Executor();
-    private final Caretaker matchCaretaker;
+	private final Executor botExecutor = new Executor();
+	private final Caretaker matchCaretaker;
 
-    private IncompleteMove moveInProgress = new IncompleteMove();
-    private List<Coordinate> possibleTargets = new ArrayList<>();
+	private IncompleteMove moveInProgress = new IncompleteMove();
 
 	private int processingDelay = 1000;
 
-    private volatile boolean computerPlayerProcessing = false;
+	private volatile boolean computerPlayerProcessing = false;
 
 	List<MatchObserver> observers = new ArrayList<>();
 
@@ -58,24 +57,24 @@ public class MatchController implements MatchProxy
 	@Override
 	public void notifyObservers(UIState UIState)
 	{
-		for(MatchObserver observer : observers)
+		for (MatchObserver observer : observers)
 		{
 			observer.update(UIState);
 		}
 	}
 
-    @Override
+	@Override
 	public void checkAndHandleNextPlayer()
 	{
-		if(match.isRunning())
+		if (match.isRunning())
 		{
-			if(currentPlayerIsComputer() && !computerPlayerProcessing)
+			if (currentPlayerIsComputer() && !computerPlayerProcessing)
 			{
 				notifyObservers(UIState.COMPUTING);
 				computerPlayerProcessing = true;
 				botExecutor.schedule(this::handleComputerPlayer,
-						processingDelay,
-						TimeUnit.MILLISECONDS);
+					processingDelay,
+					TimeUnit.MILLISECONDS);
 			}
 			else
 			{
@@ -91,33 +90,33 @@ public class MatchController implements MatchProxy
 
 	private void executeMove()
 	{
-		if(!match.isRunning())
+		if (!match.isRunning())
 		{
-		    return;
-        }
+			return;
+		}
 
-        var playedCard = moveInProgress.chosenCard();
-        if(playedCard.isEmpty())
-        {
-            return;
-        }
+		var playedCard = moveInProgress.chosenCard();
+		if (playedCard.isEmpty())
+		{
+			return;
+		}
 
-        Coordinate[] targetsOfMove = moveInProgress.targets();
-        resetMoveInProgress();
-        MoveFactory moveFactory = new MoveFactory();
-        Move produced = moveFactory.produceMove(playedCard.get(), targetsOfMove);
-        match.findPlayerInActives(match.currentPlayer()).loadout().playCard(playedCard.get());
-        int numberPlayersBefore = match.activePlayers().size();
-        boolean winning = match.executeMove(produced);
-        notifyObservers(UIState.IDLE);
-        if(somePlayerWon(numberPlayersBefore))
-        {
-            matchCaretaker.saveState(match);
-            if(winning)
-            {
-                checkAndHandleNextPlayer();
-            }
-        }
+		Coordinate[] targetsOfMove = moveInProgress.targets();
+		resetMoveInProgress();
+		MoveFactory moveFactory = new MoveFactory();
+		Move produced = moveFactory.produceMove(playedCard.get(), targetsOfMove);
+		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(playedCard.get());
+		int numberPlayersBefore = match.activePlayers().size();
+		boolean winning = match.executeMove(produced);
+		notifyObservers(UIState.IDLE);
+		if (somePlayerWon(numberPlayersBefore))
+		{
+			matchCaretaker.saveState(match);
+			if (winning)
+			{
+				checkAndHandleNextPlayer();
+			}
+		}
 	}
 
 	private boolean somePlayerWon(int numberPlayersBefore)
@@ -125,61 +124,56 @@ public class MatchController implements MatchProxy
 		return match.activePlayers().size() != numberPlayersBefore;
 	}
 
-    @Override
+	@Override
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
 	{
-	    if(!match.isRunning())
-        {
-            return;
-        }
+		if (!match.isRunning())
+		{
+			return;
+		}
 
-        moveInProgress.chooseCard(chosenCard, match);
-        possibleTargets = chosenCard.possibleTargets(
-                match.board(),
-                match.currentPlayerPosition(),
-                match.currentPlayer());
+		moveInProgress.chooseCard(chosenCard, match);
 
-        if(moveInProgress.isNowComplete())
-        {
-            executeMove();
-        }
-        else
-        {
-            notifyObservers(UIState.COORD);
-        }
+		if (moveInProgress.isNowComplete())
+		{
+			executeMove();
+		}
+		else
+		{
+			notifyObservers(UIState.COORD);
+		}
 	}
 
-    @Override
+	@Override
 	public void chooseTargetAndExecuteMoveIfReady(Coordinate target)
 	{
-        moveInProgress.setOrUnsetTarget(target);
+		moveInProgress.setOrUnsetTarget(target);
 
-        if(moveInProgress.isNowComplete())
-        {
-            executeMove();
-        }
-        else
-        {
-            notifyObservers(UIState.COORD);
-        }
-    }
+		if (moveInProgress.isNowComplete())
+		{
+			executeMove();
+		}
+		else
+		{
+			notifyObservers(UIState.COORD);
+		}
+	}
 
-    Coordinate[] targets()
+	Coordinate[] targets()
 	{
 		return moveInProgress.targets();
 	}
 
-    @Override
-    public int stillRequiredTargets()
-    {
-        return moveInProgress.stillRequiredTargets();
-    }
+	@Override
+	public int stillRequiredTargets()
+	{
+		return moveInProgress.stillRequiredTargets();
+	}
 
-    @Override
+	@Override
 	public void resetMoveInProgress()
 	{
-	    moveInProgress = new IncompleteMove();
-	    possibleTargets.clear();
+		moveInProgress = new IncompleteMove();
 	}
 
 	int rounds()
@@ -187,12 +181,12 @@ public class MatchController implements MatchProxy
 		return match.numberRounds();
 	}
 
-    @Override
+	@Override
 	public void endTurn()
 	{
 		match.endTurn();
 		resetMoveInProgress();
-		if(getMatch().isRunning())
+		if (getMatch().isRunning())
 		{
 			matchCaretaker.saveState(match);
 		}
@@ -207,7 +201,7 @@ public class MatchController implements MatchProxy
 			currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
 			boolean winning = match.executeMove(relation.move());
 			notifyObservers(UIState.DELAY);
-			if(winning && match.isRunning())
+			if (winning && match.isRunning())
 			{
 				matchCaretaker.saveState(match);
 				computerPlayerProcessing = false;
@@ -223,11 +217,11 @@ public class MatchController implements MatchProxy
 	{
 		long startingTime = System.currentTimeMillis();
 		List<CardMoveRelation> selectedComputerMoves
-				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+			= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
 		long endingTime = System.currentTimeMillis();
 		long processingTime = endingTime - startingTime;
 		match.boardStatistics()
-				.collectProcessingTime(currentPlayer().getPlayerID(), processingTime);
+			.collectProcessingTime(currentPlayer().getPlayerID(), processingTime);
 		return selectedComputerMoves;
 	}
 
@@ -235,7 +229,7 @@ public class MatchController implements MatchProxy
 	{
 		for (Card c : currentHand())
 		{
-			if(c.getClass().equals(played.getClass()))
+			if (c.getClass().equals(played.getClass()))
 			{
 				return c;
 			}
@@ -243,7 +237,7 @@ public class MatchController implements MatchProxy
 		return null;
 	}
 
-    @Override
+	@Override
 	public void resetTurn()
 	{
 		matchCaretaker.restoreState(match);
@@ -251,67 +245,75 @@ public class MatchController implements MatchProxy
 		notifyObservers(UIState.IDLE);
 	}
 
-    @Override
+	@Override
 	public HashMap<Coordinate, Entity> board()
 	{
 		return match.board().boardLayout();
 	}
 
-    @Override
+	@Override
 	public Player currentPlayer()
 	{
 		return match.findPlayerInActives(match.currentPlayer());
 	}
 
-    @Override
+	@Override
 	public List<Card> currentHand()
 	{
 		return match.findPlayerInActives(match.currentPlayer()).loadout().hand();
 	}
 
-    @Override
+	@Override
 	public Match getMatch()
 	{
 		return match;
 	}
 
-    @Override
+	@Override
 	public List<Coordinate> possibleTargets()
 	{
-        return possibleTargets;
+		return moveInProgress
+			.chosenCard()
+			.map(
+				card ->
+					card.possibleTargets(
+						match.board(),
+						match.currentPlayerPosition(),
+						match.currentPlayer()))
+			.orElse(new ArrayList<>(0));
 	}
 
-    @Override
-    public boolean moveInProgressIsImpossible()
-    {
-        return possibleTargets.size() < moveInProgress.totalRequiredTargets();
-    }
+	@Override
+	public boolean moveInProgressIsImpossible()
+	{
+		return possibleTargets().size() < moveInProgress.totalRequiredTargets();
+	}
 
-    @Override
-    public Optional<Card> chosenCard()
-    {
-        return moveInProgress.chosenCard();
-    }
+	@Override
+	public Optional<Card> chosenCard()
+	{
+		return moveInProgress.chosenCard();
+	}
 
-    @Override
+	@Override
 	public boolean isGameOver()
 	{
 		return !match.isRunning();
 	}
 
-    @Override
+	@Override
 	public List<Integer> winners()
 	{
 		return match.board().winners();
 	}
 
-    @Override
+	@Override
 	public String getTranscript()
 	{
 		return match.getTranscript();
 	}
 
-    @Override
+	@Override
 	public boolean currentPlayerIsHuman()
 	{
 		return currentPlayer() instanceof HumanPlayer;
@@ -322,54 +324,40 @@ public class MatchController implements MatchProxy
 		return currentPlayer() instanceof ComputerPlayer;
 	}
 
-    @Override
+	@Override
 	public int findPlayerIndex(int id)
 	{
 		return match.players().indexOf(match.findPlayerByID(id));
 	}
 
-    @Override
+	@Override
 	public int findPlayerIndex(Player player)
 	{
 		return match.players().indexOf(player);
 	}
 
-    @Override
+	@Override
 	public Player findPlayerByID(int id)
 	{
 		return match.findPlayerByID(id);
 	}
 
-    @Override
+	@Override
 	public boolean computerPlayerIsProcessing()
 	{
 		return computerPlayerProcessing;
 	}
 
-    @Override
+	@Override
 	public void pauseMatch()
 	{
 		match.setRunning(false);
 	}
 
-	private void printWinnersList()
+	@Override
+	public void close() throws Exception
 	{
-		System.out.println("Gewinner-Liste:");
-		int rank = 1;
-		for (int player : match.board().winners())
-		{
-			Player p = match.findPlayerInActives(player);
-			System.out.println("Platz " + rank++ + "\t"
-					+ p.name()+ " (ID " + p.getPlayerID() + ")");
-		}
-		System.out.println("Loser: " + currentPlayer().name()
-				+ " (ID " + currentPlayer().getPlayerID() + ")");
 	}
-
-    @Override
-    public void close() throws Exception
-    {
-    }
 
 	public void setProcessingDelay(int delay)
 	{
