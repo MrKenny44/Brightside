@@ -24,9 +24,9 @@ public class VicinityAndCardSensitive implements StateDecider
         BotState cardSense = cardSensitive.decideOnState(match);
         if(vicinitySense == cardSense)
         {
-            return vicinitySense;
+            return cardSense;
         }
-        return states.getFirst();
+        return states.getLast();
     }
 
     public int radius()

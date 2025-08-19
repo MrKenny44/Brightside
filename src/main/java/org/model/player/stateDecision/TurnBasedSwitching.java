@@ -2,8 +2,6 @@ package org.model.player.stateDecision;
 
 import org.model.match.Match;
 import org.model.player.state.BotState;
-import org.model.player.state.GainState;
-import org.model.player.state.PainState;
 
 import java.util.List;
 

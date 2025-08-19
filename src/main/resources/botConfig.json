@@ -62,7 +62,8 @@
         "states" :
         [
           "org.model.player.state.GainState",
-          "org.model.player.state.PainState"
+          "org.model.player.state.PainState",
+          "org.model.player.state.WaitingState"
         ],
         "strategyDescription" : "Dieser Gegner kombiniert die Strategien von Leuchtturm und Tunnelblick."
       },

@@ -3,6 +3,7 @@ package org.keyfigures;
 import org.botconfig.BotConfigElement;
 import org.botconfig.BotConfigLoader;
 import org.controller.MatchController;
+import org.model.board.BalancedRockSpawner;
 import org.model.board.stats.BoardStatistics;
 import org.model.board.stats.StatHolder;
 import org.model.match.Match;
@@ -11,10 +12,7 @@ import org.model.player.AdaptiveBot;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class PlayerKeyFigureSystem
 {
@@ -40,7 +38,6 @@ public class PlayerKeyFigureSystem
                 KeyFigureHolder holder = new KeyFigureHolder();
                 this.accumulatedStatistics.put(cpuPlayer.name(), holder);
             }
-
         }
         this.selectedComputerPlayers = cpuPlayers;
     }
@@ -52,13 +49,9 @@ public class PlayerKeyFigureSystem
 
     public static void main(String[] args)
     {
-
-        //List<ComputerPlayer> cpuPlayers = selectAllPossibleClosedBots();
-        //cpuPlayers.addAll(selectAllPossibleClosedBots());
-        List<ComputerPlayer> cpuPlayers = selectAllPossibleCPUPlayers();
-        PlayerKeyFigureSystem test = new PlayerKeyFigureSystem(3, cpuPlayers);
+        List<ComputerPlayer> cpuPlayers = selectAllPossibleClosedBots();
+        PlayerKeyFigureSystem test = new PlayerKeyFigureSystem(1, cpuPlayers);
         test.runSimulations();
-        //Thread.getAllStackTraces().keySet().forEach(System.out::println);
     }
 
     public void runSimulations()
@@ -105,6 +98,34 @@ public class PlayerKeyFigureSystem
     public void createCSVFile()
     {
         System.out.println("Creating CSV file");
+        String[][] strFigures = formatKeyFiguresToStrings();
+
+
+        //TODO: return list
+        String[] keys = PlayerKeyFigure.stringValues();
+        String[] keysWithName = new String[keys.length+1];
+        keysWithName[0] = "NAME";
+		System.arraycopy(keys, 0, keysWithName, 1, keys.length);
+        CSVCreator.writeLineByLine(keysWithName, strFigures, false);
+        System.out.println("CSV file has been created!");
+    }
+
+    private String[][] formatKeyFiguresToStrings()
+    {
+        PlayerKeyFigure[] keyFigures = PlayerKeyFigure.values();
+        String[][] strFigures = new String[accumulatedStatistics.size()][keyFigures.length+1];
+        int row = 0;
+        for (String key : accumulatedStatistics.keySet())
+        {
+            strFigures[row][0] = key;
+            for (PlayerKeyFigure figure : keyFigures)
+            {
+                strFigures[row][figure.ordinal()+1] = accumulatedStatistics.get(key)
+                    .keyFigures[figure.ordinal()] + "";
+            }
+            row++;
+        }
+        return strFigures;
     }
 
     private void extractStatistics(BoardStatistics statistics)
@@ -120,9 +141,10 @@ public class PlayerKeyFigureSystem
     private MatchController setupMatchAndController()
     {
         Match match = new Setup()
-                .withComputerPlayers(selectedComputerPlayers)
-                .withBoard(11, 18)
-                .build();
+            .withComputerPlayers(selectedComputerPlayers)
+            .withRockSpawner(new BalancedRockSpawner())
+            .withBoard(11, 18)
+            .build();
         MatchController controller = new MatchController(match);
         controller.setProcessingDelay(1);
         return controller;
