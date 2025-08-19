@@ -1,6 +1,11 @@
 package org.model.player;
 
+import org.model.cards.Card;
 import org.model.match.Loadout;
+import org.util.UnderConstruction;
+
+import java.util.List;
+import java.util.Optional;
 
 public class HumanPlayer implements Player
 {
@@ -46,5 +51,23 @@ public class HumanPlayer implements Player
     {
         this.name = name;
     }
+
+	@Override
+	public void discardFromHand(Card card)
+	{
+		loadout.discardFromHand(card);
+	}
+
+	@Override
+	public List<Card> hand()
+	{
+		return loadout.hand();
+	}
+
+	@Override
+	public Optional<Card> handCard(int cardInHand)
+	{
+		return loadout.handCard(cardInHand);
+	}
 
 }

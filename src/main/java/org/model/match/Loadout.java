@@ -1,9 +1,8 @@
 package org.model.match;
 
 import org.model.cards.*;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+
+import java.util.*;
 
 public class Loadout
 {
@@ -21,10 +20,10 @@ public class Loadout
 		this.drawCards(Math.min(startingLoadout.size(), 3));
 	}
 
-	static Loadout withTestHand(List<Card> cardsOnHand)
+	static Loadout withTestHand(Card... cardsOnHand)
 	{
 		var testLoadout = new Loadout(new ArrayList<>());
-		testLoadout.setHand(cardsOnHand);
+		testLoadout.setHand(new ArrayList<>(Arrays.asList(cardsOnHand)));
 		return testLoadout;
 	}
 
@@ -108,4 +107,26 @@ public class Loadout
 		this.discardPile = discardPile;
 	}
 
+	public void discardFromHand(Card card)
+	{
+		hand.remove(card);
+		discardPile.add(card);
+	}
+
+	public boolean hasCardNumberNInHand(int n)
+	{
+		return hand.size() > n;
+	}
+
+	public Optional<Card> handCard(int cardInHand)
+	{
+		try
+		{
+			return Optional.of(hand.get(cardInHand));
+		}
+		catch(IndexOutOfBoundsException _)
+		{
+			return Optional.empty();
+		}
+	}
 }

@@ -40,7 +40,7 @@ class SlotSaveTest
 	@Test
 	void current_player_should_stay_the_same_after_saving_and_loading()
 	{
-		assertEquals(match.currentPlayer(), loaded.currentPlayer());
+		assertEquals(match.currentTurn(), loaded.currentTurn());
 	}
 
 	@Test
@@ -97,27 +97,27 @@ class SlotSaveTest
 	@Test
 	void current_player_loadout_should_stay_the_same_after_saving_and_loading()
 	{
-		List<String> handBefore = match.findPlayerInActives(match.currentPlayer()).loadout().hand()
+		List<String> handBefore = match.findPlayerInActives(match.currentTurn()).loadout().hand()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> drawPileBefore = match.findPlayerInActives(match.currentPlayer()).loadout().getDrawPile()
+		List<String> drawPileBefore = match.findPlayerInActives(match.currentTurn()).loadout().getDrawPile()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> discardPileBefore = match.findPlayerInActives(match.currentPlayer()).loadout().getDiscardPile()
+		List<String> discardPileBefore = match.findPlayerInActives(match.currentTurn()).loadout().getDiscardPile()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> handAfter = match.findPlayerInActives(match.currentPlayer()).loadout().hand()
+		List<String> handAfter = match.findPlayerInActives(match.currentTurn()).loadout().hand()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> drawPileAfter = match.findPlayerInActives(match.currentPlayer()).loadout().getDrawPile()
+		List<String> drawPileAfter = match.findPlayerInActives(match.currentTurn()).loadout().getDrawPile()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> discardPileAfter  = match.findPlayerInActives(match.currentPlayer()).loadout().getDiscardPile()
+		List<String> discardPileAfter  = match.findPlayerInActives(match.currentTurn()).loadout().getDiscardPile()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();

@@ -688,7 +688,8 @@ public class Board implements MoveResolver
 		throw new RuntimeException("Asked for ship that is not on board.");
 	}
 
-	private Optional<Ship> shipAt(Coordinate coordinate)
+	@Override
+	public Optional<Ship> shipAt(Coordinate coordinate)
 	{
 		return this
 				.at(coordinate)

@@ -8,6 +8,7 @@ import org.util.T2;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * <p>Repräsentiert jede Klasse, die Spielzüge auswerten kann, primär das {@link Board}.</p>
@@ -40,4 +41,6 @@ public interface MoveResolver
     void setBoardStatistics(BoardStatistics boardStatistics);
 
     BoardStatistics boardStatistics();
+
+	Optional<Ship> shipAt(Coordinate coordinate);
 }

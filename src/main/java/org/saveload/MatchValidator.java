@@ -29,7 +29,7 @@ public class MatchValidator
 
 	private boolean currentPlayerIsValid(Match match)
 	{
-		int currentPlayer = match.currentPlayer();
+		int currentPlayer = match.currentTurn();
 		if(!match.activePlayers().contains(currentPlayer))
 		{
 			return false;
@@ -189,7 +189,7 @@ public class MatchValidator
 	private boolean numberTurnsIsValid(Match match)
 	{
 		int numberTurns = match.numberTurns();
-		int currentPlayerIndex = match.activePlayers().indexOf(match.currentPlayer());
+		int currentPlayerIndex = match.activePlayers().indexOf(match.currentTurn());
 		return numberTurns >= 0
 				&& numberTurns < match.activePlayers().size()
 				&& numberTurns == currentPlayerIndex;

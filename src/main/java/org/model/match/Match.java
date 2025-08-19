@@ -6,14 +6,17 @@ import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
 import org.model.board.stats.BoardStatistics;
+import org.model.entities.Ship;
 import org.model.moves.Move;
 import org.model.cards.*;
+import org.model.moves.MoveFactory;
 import org.saveload.AutoSaving;
 import org.saveload.SlotSave;
 import org.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match
@@ -27,7 +30,7 @@ import java.util.List;
  */
 public class Match implements MementoOriginator
 {
-	private int currentPlayer;
+	private int currentTurn;
 	private MoveResolver board;
 	private List<Integer> activePlayers;
 	private List<Player> players;
@@ -56,8 +59,8 @@ public class Match implements MementoOriginator
 		BoardStatistics boardStatistics = new BoardStatistics(players);
 		this.board.setBoardStatistics(boardStatistics);
 
-		this.currentPlayer = startingPlayer.getPlayerID();
-		numberTurns = activePlayers.indexOf(currentPlayer);
+		this.currentTurn = startingPlayer.getPlayerID();
+		numberTurns = activePlayers.indexOf(currentTurn);
 
 		this.running = true;
 		AutoSaving.autoSave(this);
@@ -68,9 +71,9 @@ public class Match implements MementoOriginator
 		boolean winning = false;
 		if(isRunning())
 		{
-			board = board.makeMove(move, currentPlayer);
-			board.boardStatistics().incrementMovePlayed(move, currentPlayer);
-			if(board.winners().contains(currentPlayer))
+			board = board.makeMove(move, currentTurn);
+			board.boardStatistics().incrementMovePlayed(move, currentTurn);
+			if(board.winners().contains(currentTurn))
 			{
 				winning = true;
 				endTurn();
@@ -84,15 +87,15 @@ public class Match implements MementoOriginator
 	{
 		if(isRunning())
 		{
-			findPlayerInActives(currentPlayer).loadout().drawCards(2);
-			board.boardStatistics().incrementTurnsPlayed(currentPlayer);
+			findPlayerInActives(currentTurn).loadout().drawCards(2);
+			board.boardStatistics().incrementTurnsPlayed(currentTurn);
 			if(removeWinnerCurrentPlayer())
 			{
-				setCurrentPlayer(activePlayers.get((numberTurns) % activePlayers.size()));
+				setCurrentTurn(activePlayers.get((numberTurns) % activePlayers.size()));
 			}
 			else
 			{
-				setCurrentPlayer(activePlayers.get((numberTurns + 1) % activePlayers.size()));
+				setCurrentTurn(activePlayers.get((numberTurns + 1) % activePlayers.size()));
 				numberTurns++;
 			}
 			if(roundFinished())
@@ -149,7 +152,7 @@ public class Match implements MementoOriginator
 
 	private boolean removeWinnerCurrentPlayer()
 	{
-		if (board.winners().contains(currentPlayer))
+		if (board.winners().contains(currentTurn))
 		{
 			activePlayers.remove(numberTurns);
 			return true;
@@ -159,12 +162,12 @@ public class Match implements MementoOriginator
 
 	public Coordinate currentPlayerPosition()
 	{
-		return board.findShip(currentPlayer).e1();
+		return board.findShip(currentTurn).e1();
 	}
 
-	public int currentPlayer()
+	public int currentTurn()
 	{
-		return currentPlayer;
+		return currentTurn;
 	}
 
 	public MoveResolver board()
@@ -214,9 +217,9 @@ public class Match implements MementoOriginator
 		return activePlayers;
 	}
 
-	public void setCurrentPlayer(int currentPlayer)
+	public void setCurrentTurn(int currentTurn)
 	{
-		this.currentPlayer = currentPlayer;
+		this.currentTurn = currentTurn;
 	}
 
 	public void setBoard(MoveResolver board)
@@ -298,7 +301,7 @@ public class Match implements MementoOriginator
 		MatchMemento matchMemento = (MatchMemento) memento;
 		SlotSave slotSave = new SlotSave();
 		Match matchState = slotSave.deserialize(JsonParser.parseString(matchMemento.getState()));
-		this.setCurrentPlayer(matchState.currentPlayer());
+		this.setCurrentTurn(matchState.currentTurn());
 		this.setBoard(matchState.board());
 		this.setPlayers(new ArrayList<>(matchState.players()));
 		this.setActivePlayers(new ArrayList<>(matchState.activePlayers()));
@@ -310,6 +313,39 @@ public class Match implements MementoOriginator
 		this.board.setBoardStatistics(matchState.board().boardStatistics());
 	}
 
+	private Player currentPlayer()
+	{
+		return findPlayerInActives(currentTurn);
+	}
 
+	public void currentPlayerPlayCard(int cardInHand, Coordinate[] targets)
+	{
+		var currentPlayer = currentPlayer();
+		var playedCardFromHand = currentPlayer.handCard(cardInHand);
 
+		if(playedCardFromHand.isEmpty())
+		{
+			return;
+		}
+
+		var playedCard = playedCardFromHand.get();
+		var moveFactory = new MoveFactory();
+		var move = moveFactory.produceMove(playedCard, targets);
+
+		if(board.canMakeMove(move, currentTurn).isValid())
+		{
+			board = board.makeMove(move, currentTurn);
+			currentPlayer.discardFromHand(playedCard);
+		}
+	}
+
+	public List<Card> currentPlayerHand()
+	{
+		return currentPlayer().hand();
+	}
+
+	public Optional<Ship> shipAtCoordinate(Coordinate coordinate)
+	{
+		return board.shipAt(coordinate);
+	}
 }

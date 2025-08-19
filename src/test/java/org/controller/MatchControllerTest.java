@@ -214,7 +214,7 @@ class MatchControllerTest
 					.withStartingPlayer(p)
 					.build()
         );
-		int currentPlayer = matchController.getMatch().currentPlayer();
+		int currentPlayer = matchController.getMatch().currentTurn();
 		matchController.checkAndHandleNextPlayer();
 		while(!matchController.playerIsBeingChecked())
 		{
@@ -224,7 +224,7 @@ class MatchControllerTest
 		{
 			Thread.onSpinWait();
 		}
-		int currentPlayer2 = matchController.getMatch().currentPlayer();
+		int currentPlayer2 = matchController.getMatch().currentTurn();
 		assertNotEquals(currentPlayer, currentPlayer2);
 	}
 
@@ -237,11 +237,11 @@ class MatchControllerTest
 				.withRockSpawner(new InactiveRockSpawner())
 				.build()
         );
-		int currentPlayerBefore = matchController.getMatch().currentPlayer();
+		int currentPlayerBefore = matchController.getMatch().currentTurn();
 		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
 		matchController.getMatch().executeMove(move);
 		matchController.chooseCardAndExecuteIfReady(new ForwardTwo());
-		int currentPlayerAfter = matchController.getMatch().currentPlayer();
+		int currentPlayerAfter = matchController.getMatch().currentTurn();
 		assertNotEquals(currentPlayerBefore, currentPlayerAfter);
 	}
 

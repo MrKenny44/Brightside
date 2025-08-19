@@ -139,7 +139,7 @@ public class SetupTest
 				.withStartingPlayer(setup.players.get(1))
 				.withStartingPlayer(p).build();
 
-		assertEquals(p.getPlayerID(), match.currentPlayer());
+		assertEquals(p.getPlayerID(), match.currentTurn());
 	}
 
 	@Test
@@ -167,7 +167,7 @@ public class SetupTest
 	void after_shuffling_of_players_list_starting_player_is_first_in_list()
 	{
 		Match match = setup.withHumanPlayers(5).build();
-		assertEquals(match.currentPlayer(), match.players().getFirst().getPlayerID());
+		assertEquals(match.currentTurn(), match.players().getFirst().getPlayerID());
 	}
 
 	@Test

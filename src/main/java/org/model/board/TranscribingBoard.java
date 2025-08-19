@@ -8,6 +8,7 @@ import org.util.T2;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 
 /**
@@ -86,6 +87,12 @@ public class TranscribingBoard implements MoveResolver
 	public BoardStatistics boardStatistics()
 	{
 		return this.delegate.boardStatistics();
+	}
+
+	@Override
+	public Optional<Ship> shipAt(Coordinate coordinate)
+	{
+		return delegate.shipAt(coordinate);
 	}
 
 	@Override

@@ -1,13 +1,16 @@
 package org.model.player;
 
+import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
 import org.model.player.state.BotState;
 import org.model.player.state.GainState;
 import org.model.player.stateDecision.StateDecider;
 import org.model.player.strategy.CardMoveRelation;
+import org.util.UnderConstruction;
 
 import java.util.List;
+import java.util.Optional;
 
 public class AdaptiveBot implements ComputerPlayer
 {
@@ -100,7 +103,25 @@ public class AdaptiveBot implements ComputerPlayer
         this.name = name;
     }
 
-    public StateDecider stateDecider()
+	@Override
+	public void discardFromHand(Card card)
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
+	public List<Card> hand()
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
+	public Optional<Card> handCard(int cardInHand)
+	{
+		throw new UnderConstruction();
+	}
+
+	public StateDecider stateDecider()
     {
         return stateDeciderStrategy;
     }

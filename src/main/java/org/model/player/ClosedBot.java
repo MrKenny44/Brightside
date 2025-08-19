@@ -1,11 +1,14 @@
 package org.model.player;
 
+import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.CardMoveRelation;
+import org.util.UnderConstruction;
 
 import java.util.List;
+import java.util.Optional;
 
 public class ClosedBot implements ComputerPlayer
 {
@@ -69,7 +72,25 @@ public class ClosedBot implements ComputerPlayer
         this.name = name;
     }
 
-    @Override
+	@Override
+	public void discardFromHand(Card card)
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
+	public List<Card> hand()
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
+	public Optional<Card> handCard(int cardInHand)
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
     public void setID(int id)
     {
         this.playerID = id;

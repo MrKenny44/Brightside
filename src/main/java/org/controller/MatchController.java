@@ -109,7 +109,7 @@ public class MatchController implements MatchProxy
 		resetMoveInProgress();
 		MoveFactory moveFactory = new MoveFactory();
 		Move produced = moveFactory.produceMove(playedCard.get(), targetsOfMove);
-		match.findPlayerInActives(match.currentPlayer()).loadout().playCard(playedCard.get());
+		match.findPlayerInActives(match.currentTurn()).loadout().playCard(playedCard.get());
 		int numberPlayersBefore = match.activePlayers().size();
 		boolean winning = match.executeMove(produced);
 		notifyObservers(UIState.IDLE);
@@ -260,13 +260,13 @@ public class MatchController implements MatchProxy
 	@Override
 	public Player currentPlayer()
 	{
-		return match.findPlayerInActives(match.currentPlayer());
+		return match.findPlayerInActives(match.currentTurn());
 	}
 
 	@Override
 	public List<Card> currentHand()
 	{
-		return match.findPlayerInActives(match.currentPlayer()).loadout().hand();
+		return match.findPlayerInActives(match.currentTurn()).loadout().hand();
 	}
 
 	@Override
@@ -281,7 +281,7 @@ public class MatchController implements MatchProxy
 		return card.possibleTargets(
 			match.board(),
 			match.currentPlayerPosition(),
-			match.currentPlayer());
+			match.currentTurn());
 	}
 
 	@Override
@@ -294,7 +294,7 @@ public class MatchController implements MatchProxy
 					card.possibleTargets(
 						match.board(),
 						match.currentPlayerPosition(),
-						match.currentPlayer()))
+						match.currentTurn()))
 			.orElse(new ArrayList<>(0));
 	}
 

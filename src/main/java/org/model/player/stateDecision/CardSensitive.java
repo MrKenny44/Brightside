@@ -46,10 +46,10 @@ public class CardSensitive implements StateDecider
 
     private boolean minimumAmountOfInteractionsGiven(Match match)
     {
-        List<Card> hand = match.findPlayerInActives(match.currentPlayer()).loadout().hand();
+        List<Card> hand = match.findPlayerInActives(match.currentTurn()).loadout().hand();
         int actualAmount = 0;
         Coordinate playerPosition = match.currentPlayerPosition();
-        int player = match.currentPlayer();
+        int player = match.currentTurn();
         for (Card c : hand)
         {
             if (interactionCards.contains(c.getClass().getSimpleName()))

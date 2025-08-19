@@ -34,13 +34,13 @@ class MatchValidatorTest
 	}
 
 	@Test
-	void if_currentPlayer_is_active_validate_should_return_true()
+	void if_currentTurn_is_active_validate_should_return_true()
 	{
 		assertTrue(validator.validate(match));
 	}
 
 	@Test
-	void if_currentPlayer_is_not_in_actives_validate_should_return_false()
+	void if_currentTurn_is_not_in_actives_validate_should_return_false()
 	{
 		int player;
 		do
@@ -49,12 +49,12 @@ class MatchValidatorTest
 		}
 		while (match.activePlayers().contains(player));
 
-		match.setCurrentPlayer(player);
+		match.setCurrentTurn(player);
 		assertFalse(validator.validate(match));
 	}
 
 	@Test
-	void if_currentPlayer_is_null_validate_should_return_false()
+	void if_currentTurn_is_null_validate_should_return_false()
 	{
 		SlotSave slotSave = new SlotSave();
 		String matchJSON = slotSave.serialize(match);
@@ -63,15 +63,15 @@ class MatchValidatorTest
 	}
 
 	@Test
-	void if_currentPlayer_is_in_players_list_validate_should_return_true()
+	void if_currentTurn_is_in_players_list_validate_should_return_true()
 	{
 		assertTrue(validator.validate(match));
 	}
 
 	@Test
-	void if_currentPlayer_is_not_in_players_list_validate_should_return_false()
+	void if_currentTurn_is_not_in_players_list_validate_should_return_false()
 	{
-		match.players().remove(match.findPlayerInActives(match.currentPlayer()));
+		match.players().remove(match.findPlayerInActives(match.currentTurn()));
 		assertFalse(validator.validate(match));
 	}
 
@@ -152,7 +152,7 @@ class MatchValidatorTest
 	@Test
 	void if_player_is_active_and_in_winners_validate_should_return_false()
 	{
-		int winner = match.currentPlayer();
+		int winner = match.currentTurn();
 		SlotSave slotSave = new SlotSave();
 		String matchJSON = slotSave.serialize(match);
 		JsonObject jsonObject = JsonParser.parseString(matchJSON).getAsJsonObject();
@@ -171,7 +171,7 @@ class MatchValidatorTest
 	@Test
 	void if_player_has_won_and_is_still_active_validate_should_return_false()
 	{
-		int winner = match.currentPlayer();
+		int winner = match.currentTurn();
 		match.executeMove(new ForwardMove(match.board().maxProgress()));
 		SlotSave slotSave = new SlotSave();
 		String matchJSON = slotSave.serialize(match);
@@ -214,7 +214,7 @@ class MatchValidatorTest
 	@Test
 	void if_numberTurns_is_not_equals_to_current_player_index_validate_should_return_false()
 	{
-		match.setNumberTurns(match.activePlayers().indexOf(match.currentPlayer())+1);
+		match.setNumberTurns(match.activePlayers().indexOf(match.currentTurn())+1);
 		assertFalse(validator.validate(match));
 	}
 
