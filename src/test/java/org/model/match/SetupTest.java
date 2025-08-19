@@ -7,7 +7,6 @@ import org.model.cards.*;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
-import org.model.player.Player;
 import org.model.player.strategy.MaximizeGain;
 
 import java.util.ArrayList;
@@ -123,7 +122,7 @@ public class SetupTest
 		List<Card> cards1= List.of(new BroadsideLeft(), new Ram(), new ForwardOne(), new Maneuver(), new Hook());
 		List<Card> cards2= List.of(new Steer(), new ForwardOne());
 		Match match = setup.withCards(cards1).withCards(cards2).build();
-		assertEquals(cards2, match.cardSelection());
+		assertEquals(cards2, match.startingLoadout());
 	}
 
 	@Test

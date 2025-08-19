@@ -160,7 +160,7 @@ public class MatchValidator
 		for (Player player : match.players())
 		{
 			List<String> cards = new ArrayList<>();
-			for (Card c : match.cardSelection())
+			for (Card c : match.startingLoadout())
 			{
 				cards.add(c.getClass().getSimpleName());
 			}

@@ -24,19 +24,19 @@ public class SimulationSzenario
     private final MatchSimulation matchSimulation;
     private int playerId = 10000;
 
-    public SimulationSzenario(int playerCount, Card...cardSelection)
+    public SimulationSzenario(int playerCount, Card... startingLoadout)
     {
         matchSimulation = new MatchSimulation();
-        matchSimulation.createSimulation(createMatch(playerCount, cardSelection));
+        matchSimulation.createSimulation(createMatch(playerCount, startingLoadout));
     }
 
     public SimulationSzenario(int playerCount,
                                int cpuPlayersCount,
-                               Card...cardSelection)
+                               Card... startingLoadout)
     {
         matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(createMatchWithStartingCPU(playerCount,
-                createCPUPlayers(cpuPlayersCount), cardSelection));
+                createCPUPlayers(cpuPlayersCount), startingLoadout));
     }
 
     private List<ComputerPlayer> createCPUPlayers(int amount)

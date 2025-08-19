@@ -20,6 +20,36 @@ class MatchTest
 		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
 	}
 
+	/*
+	This commented-out test documents what the Match class is actually supposed to do:
+	Drive the interaction between players, their cards, and the board.
+	It does not currently do any of this, this test fails.
+	Right now, the functionality that belongs here is only served
+	(unsuccessfully) by MatchController, which is to say: the user interface.
+	This test passing marks the milestone of solving that mistake.
+
+	@Test
+	void when_a_player_successfully_plays_a_card_they_no_longer_have_it_in_their_hand()
+	{
+		var idOfPlayer = 0;
+		var board = new Board(5, 5)
+			.placeEntity(new Coordinate(2,2), new Ship(idOfPlayer));
+
+		var cardsOnHand = new ArrayList<>(Arrays.<Card>asList(new ForwardOne()));
+		var testLoadout = Loadout.withTestHand(cardsOnHand);
+
+		var player = new HumanPlayer(idOfPlayer, testLoadout);
+		var players = new ArrayList<Player>(Arrays.asList(player));
+
+		var match = new Match(new ArrayList<>(), players, board, player);
+		var noTargetsNeeded = new Coordinate[]{};
+
+		match.currentPlayerPlayCard(0, noTargetsNeeded);
+
+		assertEquals(0, match.currentPlayerHand().size());
+	}
+	*/
+
 	@Test
 	void ending_a_turn_counts_toward_the_number_of_recorded_turns()
 	{

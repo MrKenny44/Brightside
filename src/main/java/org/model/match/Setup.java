@@ -38,7 +38,7 @@ public class Setup
 	Player currentPlayer;
 	Board board = getDefaultBoard();
 	List<Player> players = new ArrayList<>();
-	List<Card> startingDrawPile = getDefaultDeck();
+	List<Card> startingLoadout = getDefaultDeck();
 	RockSpawner rockSpawner = new RandomRockSpawner();
 	boolean shuffledTurnOrder = false;
 
@@ -62,7 +62,7 @@ public class Setup
         reorderPlayers();
         for(Player p : players)
         {
-            p.setLoadout(new Loadout(startingDrawPile));
+            p.setLoadout(new Loadout(startingLoadout));
         }
         if(players.size() > board.maxLane())
         {
@@ -78,7 +78,7 @@ public class Setup
             reorderPlayers();
         }
 
-        return new Match(startingDrawPile, players, board, currentPlayer);
+        return new Match(startingLoadout, players, board, currentPlayer);
     }
 
     /**
@@ -90,7 +90,7 @@ public class Setup
     {
         if(cards != null && !cards.isEmpty())
         {
-            this.startingDrawPile = cards;
+            this.startingLoadout = cards;
         }
         return this;
     }
@@ -137,6 +137,12 @@ public class Setup
 		}
 
 		this.board = new Board(maxLane, maxProgress);
+		return this;
+	}
+
+	Setup withBoard(Board board)
+	{
+		this.board = board;
 		return this;
 	}
 

@@ -8,9 +8,6 @@ import org.model.board.*;
 import org.model.board.stats.BoardStatistics;
 import org.model.moves.Move;
 import org.model.cards.*;
-import org.model.player.AdaptiveBot;
-import org.model.player.ClosedBot;
-import org.model.player.ComputerPlayer;
 import org.saveload.AutoSaving;
 import org.saveload.SlotSave;
 import org.model.player.Player;
@@ -34,16 +31,17 @@ public class Match implements MementoOriginator
 	private MoveResolver board;
 	private List<Integer> activePlayers;
 	private List<Player> players;
-	private List<Card> cardSelection;
+	// The starting loadout is recorded here to check against when validating a match
+	private List<Card> startingLoadout;
 	private int numberTurns;
 	private int numberRounds = 1;
 	private boolean running;
 	private LiveTranscript liveTranscript;
 
-    public Match(List<Card> cardSelection, List<Player> players,
+    public Match(List<Card> startingLoadout, List<Player> players,
 				 MoveResolver board, Player startingPlayer)
 	{
-		this.cardSelection = cardSelection;
+		this.startingLoadout = startingLoadout;
 		this.players = players;
 		this.activePlayers = new ArrayList<>();
 		for(Player p : players)
@@ -236,14 +234,14 @@ public class Match implements MementoOriginator
 		this.activePlayers = activePlayers;
 	}
 
-	public List<Card> cardSelection()
+	public List<Card> startingLoadout()
 	{
-		return cardSelection;
+		return startingLoadout;
 	}
 
-	public void setCardSelection(List<Card> cardSelection)
+	public void setStartingLoadout(List<Card> startingLoadout)
 	{
-		this.cardSelection = cardSelection;
+		this.startingLoadout = startingLoadout;
 	}
 
 	public void setNumberTurns(int numberTurns)
@@ -304,7 +302,7 @@ public class Match implements MementoOriginator
 		this.setBoard(matchState.board());
 		this.setPlayers(new ArrayList<>(matchState.players()));
 		this.setActivePlayers(new ArrayList<>(matchState.activePlayers()));
-		this.setCardSelection(new ArrayList<>(matchState.cardSelection()));
+		this.setStartingLoadout(new ArrayList<>(matchState.startingLoadout()));
 		this.setNumberTurns(matchState.numberTurns());
 		this.setNumberRounds(matchState.numberRounds());
 		this.setRunning(true);

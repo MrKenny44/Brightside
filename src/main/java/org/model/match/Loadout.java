@@ -12,13 +12,20 @@ public class Loadout
 	private List<Card> hand;
 	private List<Card> discardPile;
 
-public Loadout(List<Card> startingDrawPile)
+	public Loadout(List<Card> startingLoadout)
 	{
 		this.hand = new ArrayList<>();
 		this.discardPile = new ArrayList<>();
-		this.drawPile = new ArrayList<>(startingDrawPile);
+		this.drawPile = new ArrayList<>(startingLoadout);
 		this.shuffleDrawPile();
-		this.drawCards(Math.min(startingDrawPile.size(), 3));
+		this.drawCards(Math.min(startingLoadout.size(), 3));
+	}
+
+	static Loadout withTestHand(List<Card> cardsOnHand)
+	{
+		var testLoadout = new Loadout(new ArrayList<>());
+		testLoadout.setHand(cardsOnHand);
+		return testLoadout;
 	}
 
 	public Card chooseCard(int cardNumber)
