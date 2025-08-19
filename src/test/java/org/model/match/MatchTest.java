@@ -1,6 +1,5 @@
 package org.model.match;
 
-import com.google.gson.JsonElement;
 import org.junit.jupiter.api.*;
 import org.memento.MatchMemento;
 import org.model.board.Coordinate;
@@ -11,9 +10,8 @@ import org.model.player.Player;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MatchTest
+class MatchTest
 {
-
 	Match match;
 
 	@BeforeEach
@@ -22,14 +20,8 @@ public class MatchTest
 		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
 	}
 
-	@AfterEach
-	void tearDown()
-	{
-		this.match = null;
-	}
-
 	@Test
-	void end_Turn_should_increase_NumberTurns()
+	void ending_a_turn_counts_toward_the_number_of_recorded_turns()
 	{
 		int correct = (match.numberTurns() + 1) % match.activePlayers().size();
 		match.endTurn();
@@ -38,7 +30,7 @@ public class MatchTest
 	}
 
 	@Test
-	void end_Turn_Should_Go_To_Next_Player()
+	void ending_a_turn_results_in_the_next_player_having_the_turn()
 	{
 		int player1 = match.currentPlayer();
 		match.endTurn();
@@ -48,9 +40,9 @@ public class MatchTest
 
 
 	@Test
-	void end_Last_Turn_should_increase_NumberRounds()
+	void ending_the_last_turn_in_a_round_counts_toward_the_recorded_number_of_rounds()
 	{
-		for(int i= 0; i<match.activePlayers().size();i++)
+		for(int i = 0; i < match.activePlayers().size(); i++)
 		{
 			match.endTurn();
 		}
@@ -58,7 +50,7 @@ public class MatchTest
 	}
 
 	@Test
-	public void transcription_when_enabled_should_be_available_after_move()
+	void transcription_when_enabled_is_available_after_move()
 	{
 		match = new Setup().build();
 		match.executeMove(new ForwardMove(2));
@@ -66,7 +58,7 @@ public class MatchTest
 	}
 
 	@Test
-	public void loading_memento_should_return_correct_state()
+	void loading_memento_should_return_correct_state()
 	{
 		MatchMemento matchMemento = (MatchMemento) match.stateInMemento();
 		String json = matchMemento.getState();
@@ -77,7 +69,7 @@ public class MatchTest
 	}
 
 	@Test
-	public void winning_player_should_be_removed_from_active_players()
+	void a_winning_player_is_no_longer_an_active_player()
 	{
 		int activePLayer = match.currentPlayer();
 		match.executeMove(new ForwardMove(match.board().maxProgress()));
@@ -85,7 +77,7 @@ public class MatchTest
 	}
 
 	@Test
-	public void when_all_players_but_one_become_winners_the_match_should_end()
+	void when_all_players_but_one_become_winners_the_match_ends()
 	{
 		while(match.activePlayers().size()!=1)
 		{
@@ -96,7 +88,7 @@ public class MatchTest
 
 
 	@Test
-	public void ramming_another_player_into_goal_should_let_them_win()
+	void ramming_another_player_into_goal_should_let_them_win()
 	{
 		int player = match.currentPlayer();
 		match.executeMove(new ForwardMove(match.board().maxProgress()-1));
@@ -108,7 +100,7 @@ public class MatchTest
 	}
 
 	@Test
-	void if_player_id_is_present_find_player_in_actives_finds_player()
+	void an_active_player_can_be_found_by_their_id()
 	{
 		Player actualPlayer = match.findPlayerInActives(match.currentPlayer());
 		assertEquals(match.currentPlayer(), actualPlayer.getPlayerID());
@@ -137,5 +129,4 @@ public class MatchTest
 		Player player = match.findPlayerByID(notAPlayer);
 		assertNull(player);
 	}
-
 }
