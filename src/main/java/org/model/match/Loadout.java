@@ -12,18 +12,18 @@ public class Loadout
 	private List<Card> hand;
 	private List<Card> discardPile;
 
-	public Loadout(List<Card> cardSelection)
+public Loadout(List<Card> startingDrawPile)
 	{
 		this.hand = new ArrayList<>();
 		this.discardPile = new ArrayList<>();
-		this.drawPile = new ArrayList<>(cardSelection);
+		this.drawPile = new ArrayList<>(startingDrawPile);
 		this.shuffleDrawPile();
-		this.drawCards(Math.min(cardSelection.size(), 3));
+		this.drawCards(Math.min(startingDrawPile.size(), 3));
 	}
 
 	public Card chooseCard(int cardNumber)
 	{
-		if(hand.isEmpty() ||cardNumber < 0 || cardNumber >= hand.size())
+		if(hand.isEmpty() || cardNumber < 0 || cardNumber >= hand.size())
 		{
 			return null;
 		}
