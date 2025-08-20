@@ -75,7 +75,7 @@ public class SlotSave implements Persistence
 	@Override
 	public boolean save(String slot, Match match)
 	{
-		if(!match.isRunning())
+		if(match.isOver())
 		{
 			return false;
 		}

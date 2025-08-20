@@ -251,7 +251,7 @@ class MatchTest
 
 		testedMatch.executeMove(new CheatSkipToFinishLine());
 		testedMatch.executeMove(new CheatSkipToFinishLine());
-		assertFalse(testedMatch.isRunning());
+		assertTrue(testedMatch.isOver());
 	}
 
 

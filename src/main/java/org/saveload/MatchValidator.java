@@ -203,7 +203,7 @@ public class MatchValidator
 
 	private boolean matchIsRunning(Match match)
 	{
-		return match.isRunning();
+		return !match.isOver();
 	}
 
 }

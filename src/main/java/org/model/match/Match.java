@@ -71,7 +71,7 @@ public class Match implements MementoOriginator
 	public boolean executeMove(Move move)
 	{
 		boolean winning = false;
-		if(isRunning())
+		if(!isOver())
 		{
 			board = board.makeMove(move, currentTurn);
 			board.boardStatistics().incrementMovePlayed(move, currentTurn);
@@ -87,7 +87,7 @@ public class Match implements MementoOriginator
 
 	public void endTurn()
 	{
-		if(isRunning())
+		if(!isOver())
 		{
 			findPlayerInActives(currentTurn).loadout().drawCards(2);
 			board.boardStatistics().incrementTurnsPlayed(currentTurn);
@@ -269,9 +269,9 @@ public class Match implements MementoOriginator
 		this.running = running;
 	}
 
-	public boolean isRunning()
+	public boolean isOver()
 	{
-		return running;
+		return !running;
 	}
 
 	public BoardStatistics boardStatistics()

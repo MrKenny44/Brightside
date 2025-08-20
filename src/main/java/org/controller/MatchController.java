@@ -67,7 +67,7 @@ public class MatchController
 	{
 		checkingPlayer = true;
 		computerPlayerProcessing = false;
-		if (match.isRunning())
+		if (!match.isOver())
 		{
 			if (currentPlayerIsComputer() && !computerPlayerProcessing)
 			{
@@ -92,7 +92,7 @@ public class MatchController
 
 	private void executeMove()
 	{
-		if (!match.isRunning())
+		if (match.isOver())
 		{
 			return;
 		}
@@ -133,7 +133,7 @@ public class MatchController
 
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
 	{
-		if (!match.isRunning())
+		if (match.isOver())
 		{
 			return;
 		}
@@ -188,7 +188,7 @@ public class MatchController
 	{
 		match.endTurn();
 		resetMoveInProgress();
-		if (getMatch().isRunning())
+		if(!getMatch().isOver())
 		{
 			matchCaretaker.saveState(match);
 		}
@@ -205,7 +205,7 @@ public class MatchController
 			currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
 			boolean winning = match.executeMove(relation.move());
 			notifyObservers(UIState.DELAY);
-			if (winning && match.isRunning())
+			if (winning && !match.isOver())
 			{
 				matchCaretaker.saveState(match);
 				//computerPlayerProcessing = false;
@@ -301,7 +301,7 @@ public class MatchController
 
 	public boolean isGameOver()
 	{
-		return !match.isRunning();
+		return match.isOver();
 	}
 
 	public List<Integer> winners()

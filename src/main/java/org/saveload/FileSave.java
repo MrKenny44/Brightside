@@ -46,7 +46,7 @@ public class FileSave implements Persistence
 	@Override
 	public boolean save(String path, Match match)
 	{
-		if(!match.isRunning())
+		if(match.isOver())
 		{
 			System.err.println("Match is not running. Cant save finished match.");
 			return false;
