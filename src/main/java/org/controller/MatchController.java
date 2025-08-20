@@ -28,6 +28,7 @@ public class MatchController
 {
 	private final Match match;
 	private final Executor botExecutor = new Executor();
+	private boolean isPaused = false;
 	private final Caretaker matchCaretaker;
 
 	private IncompleteMove moveInProgress = new IncompleteMove();
@@ -67,7 +68,7 @@ public class MatchController
 	{
 		checkingPlayer = true;
 		computerPlayerProcessing = false;
-		if (!match.isOver())
+		if(!isPaused)
 		{
 			if (currentPlayerIsComputer() && !computerPlayerProcessing)
 			{
@@ -92,7 +93,7 @@ public class MatchController
 
 	private void executeMove()
 	{
-		if (match.isOver())
+		if(isPaused)
 		{
 			return;
 		}
@@ -133,7 +134,7 @@ public class MatchController
 
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
 	{
-		if (match.isOver())
+		if(isPaused)
 		{
 			return;
 		}
@@ -179,19 +180,15 @@ public class MatchController
 		moveInProgress = new IncompleteMove();
 	}
 
-	int rounds()
-	{
-		return match.numberRounds();
-	}
-
 	public void endTurn()
 	{
+		if(isPaused)
+		{
+			return;
+		}
 		match.endTurn();
 		resetMoveInProgress();
-		if(!getMatch().isOver())
-		{
-			matchCaretaker.saveState(match);
-		}
+		matchCaretaker.saveState(match);
 		checkAndHandleNextPlayer();
 	}
 
@@ -221,7 +218,7 @@ public class MatchController
 	{
 		long startingTime = System.currentTimeMillis();
 		List<CardMoveRelation> selectedComputerMoves
-			= ((ComputerPlayer) currentPlayer()).getOptimalMoves(getMatch());
+			= ((ComputerPlayer) currentPlayer()).getOptimalMoves(match);
 		long endingTime = System.currentTimeMillis();
 		long processingTime = endingTime - startingTime;
 		match.boardStatistics()
@@ -261,11 +258,6 @@ public class MatchController
 	public List<Card> currentHand()
 	{
 		return match.findPlayerInActives(match.currentTurn()).loadout().hand();
-	}
-
-	private Match getMatch()
-	{
-		return match;
 	}
 
 	public List<Coordinate> possibleTargetsForCard(Card card)
@@ -351,7 +343,7 @@ public class MatchController
 
 	public void pauseMatch()
 	{
-		match.setRunning(false);
+		isPaused = true;
 	}
 
 	public void setProcessingDelay(int delay)
