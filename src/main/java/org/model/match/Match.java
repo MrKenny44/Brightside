@@ -6,6 +6,7 @@ import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
 import org.model.board.stats.BoardStatistics;
+import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
 import org.model.cards.*;
@@ -314,11 +315,6 @@ public class Match implements MementoOriginator
 		this.board.setBoardStatistics(matchState.board().boardStatistics());
 	}
 
-	private Player currentPlayer()
-	{
-		return findPlayerInActives(currentTurn);
-	}
-
 	public void currentPlayerPlayCard(int cardInHand, Coordinate[] targets)
 	{
 		var currentPlayer = currentPlayer();
@@ -347,5 +343,25 @@ public class Match implements MementoOriginator
 	public int currentPlayerHandSize()
 	{
 		return currentPlayer().handSize();
+	}
+
+	private Player currentPlayer()
+	{
+		return findPlayerInActives(currentTurn);
+	}
+
+	public int maxLane()
+	{
+		return board.maxLane();
+	}
+
+	public int maxProgress()
+	{
+		return board.maxProgress();
+	}
+
+	public void placeEntity(Coordinate position, Entity entity)
+	{
+		board.placeEntity(position, entity);
 	}
 }

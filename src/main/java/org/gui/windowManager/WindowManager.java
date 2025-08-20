@@ -53,8 +53,8 @@ public class WindowManager
 
 	public void createGame()
 	{
-		int progress = this.controller.getMatch().board().maxProgress();
-		int lane = this.controller.getMatch().board().maxLane();
+		int progress = controller.maxProgress();
+		int lane = controller.maxLane();
 
 		this.matchFrame = new MatchFrame(this, this.controller, progress, lane);
 		this.matchFrame.setSize(this.windowWidth, this.windowHeight);
@@ -297,7 +297,7 @@ public class WindowManager
 
     private boolean saveMatch(Persistence repo, String matchIdentification)
     {
-        return repo.save(matchIdentification, controller.getMatch());
+    	return controller.saveMatch(repo, matchIdentification);
     }
 
 }

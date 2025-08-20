@@ -27,14 +27,6 @@ class MatchTest
 		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
 	}
 
-	/*
-	This commented-out test documents what the Match class is actually supposed to do:
-	Drive the interaction between players, their cards, and the board.
-	It does not currently do any of this, this test fails.
-	Right now, the functionality that belongs here is only served
-	(unsuccessfully) by MatchController, which is to say: the user interface.
-	This test passing marks the milestone of solving that mistake.
-	*/
 	@Test
 	void when_a_player_successfully_plays_a_card_they_no_longer_have_it_in_their_hand()
 	{

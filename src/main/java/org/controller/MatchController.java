@@ -2,7 +2,9 @@ package org.controller;
 
 import org.memento.Caretaker;
 import org.model.board.Coordinate;
+import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
+import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.player.*;
 import org.model.moves.Move;
@@ -11,6 +13,7 @@ import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
 import org.observer.UIState;
+import org.saveload.Persistence;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -117,6 +120,11 @@ public class MatchController
 				checkAndHandleNextPlayer();
 			}
 		}
+	}
+
+	void executeMove(Move move)
+	{
+		match.executeMove(move);
 	}
 
 	private boolean somePlayerWon(int numberPlayersBefore)
@@ -256,7 +264,7 @@ public class MatchController
 		return match.findPlayerInActives(match.currentTurn()).loadout().hand();
 	}
 
-	public Match getMatch()
+	private Match getMatch()
 	{
 		return match;
 	}
@@ -347,12 +355,48 @@ public class MatchController
 		match.setRunning(false);
 	}
 
-	public void close() throws Exception
-	{
-	}
-
 	public void setProcessingDelay(int delay)
 	{
 		this.processingDelay = delay;
+	}
+
+	public List<Integer> activePlayers()
+	{
+		return match.activePlayers();
+	}
+
+	public int maxLane()
+	{
+		return match.maxLane();
+	}
+
+	public int maxProgress()
+	{
+		return match.maxProgress();
+	}
+
+	public boolean saveMatch(Persistence repo, String matchIdentification)
+	{
+		return repo.save(matchIdentification, match);
+	}
+
+	public BoardStatistics boardStatistics()
+	{
+		return match.boardStatistics();
+	}
+
+	public Coordinate currentPlayerPosition()
+	{
+		return match.currentPlayerPosition();
+	}
+
+	void placeEntity(Coordinate position, Entity entity)
+	{
+		match.placeEntity(position, entity);
+	}
+
+	int currentTurn()
+	{
+		return match.currentTurn();
 	}
 }

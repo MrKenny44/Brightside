@@ -67,7 +67,7 @@ public class PlayerKeyFigureSystem
             {
                 Thread.onSpinWait();
             }
-            BoardStatistics statistics = controller.getMatch().boardStatistics();
+            BoardStatistics statistics = controller.boardStatistics();
             extractStatistics(statistics);
 
             currentIteration++;
