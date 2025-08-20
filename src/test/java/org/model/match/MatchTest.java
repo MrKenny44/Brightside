@@ -7,6 +7,7 @@ import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.ForwardOne;
 import org.model.entities.Ship;
+import org.model.moves.CheatSkipToFinishLine;
 import org.model.moves.ForwardMove;
 import org.model.moves.RamMove;
 import org.model.player.HumanPlayer;
@@ -182,15 +183,34 @@ class MatchTest
 		assertNotEquals(player1, player2);
 	}
 
+	@Test
+	void ending_all_turns_in_a_round_results_in_the_first_player_having_the_turn_again()
+	{
+		var testedMatch = new Setup().withHumanPlayers(2).build();
+
+		assertEquals(1, testedMatch.currentTurn());
+		assertEquals(1, testedMatch.numberRounds());
+
+		testedMatch.endTurn();
+		testedMatch.endTurn();
+
+		assertEquals(1, testedMatch.currentTurn());
+		assertEquals(2, testedMatch.numberRounds());
+	}
 
 	@Test
-	void ending_the_last_turn_in_a_round_counts_toward_the_recorded_number_of_rounds()
+	void when_a_player_wins_then_the_next_player_has_the_turn()
 	{
-		for(int i = 0; i < match.activePlayers().size(); i++)
-		{
-			match.endTurn();
-		}
-		assertEquals(2,match.numberRounds());
+		var testedMatch = new Setup()
+				.withHumanPlayers(3)
+				.withRockSpawner(new InactiveRockSpawner())
+				.build();
+
+		int currentPlayerBefore = testedMatch.currentTurn();
+		var move = new CheatSkipToFinishLine();
+		testedMatch.executeMove(move);
+		int currentPlayerAfter = testedMatch.currentTurn();
+		assertNotEquals(currentPlayerBefore, currentPlayerAfter);
 	}
 
 	@Test
@@ -223,11 +243,15 @@ class MatchTest
 	@Test
 	void when_all_players_but_one_become_winners_the_match_ends()
 	{
-		while(match.activePlayers().size()!=1)
-		{
-			match.executeMove(new ForwardMove(match.board().maxProgress()));
-		}
-		assertFalse(match.isRunning());
+		var testedMatch
+			= new Setup()
+				.withHumanPlayers(3)
+				.withRockSpawner(new InactiveRockSpawner())
+				.build();
+
+		testedMatch.executeMove(new CheatSkipToFinishLine());
+		testedMatch.executeMove(new CheatSkipToFinishLine());
+		assertFalse(testedMatch.isRunning());
 	}
 
 

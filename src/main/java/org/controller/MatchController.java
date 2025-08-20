@@ -4,7 +4,6 @@ import org.memento.Caretaker;
 import org.model.board.Coordinate;
 import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
-import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.player.*;
 import org.model.moves.Move;

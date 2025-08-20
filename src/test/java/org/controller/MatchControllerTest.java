@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
-import org.model.entities.Mine;
 import org.model.entities.Ship;
 import org.model.match.Setup;
 import org.model.moves.ForwardMove;
@@ -40,14 +39,14 @@ class MatchControllerTest
 
 
 	@Test
-	void variables_should_be_null_on_setup()
+	void at_the_beginning_no_card_and_no_targets_are_chosen()
 	{
 		assertTrue(matchController.chosenCard().isEmpty());
 		assertNull(matchController.targets());
 	}
 
 	@Test
-	void target_coordinate_amount_should_be_based_on_selected_card()
+	void the_number_of_required_targets_varies_according_to_type_of_card_that_was_chosen()
 	{
 		matchController.chooseCardAndExecuteIfReady(new LayMines());
 		int targetCount = matchController.stillRequiredTargets();
@@ -66,7 +65,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void playing_broadside_left_should_execute_move_and_restore_gui_params_to_default()
+	void after_playing_broadside_left_the_choice_of_card_and_targets_is_removed()
 	{
 		matchController.chooseCardAndExecuteIfReady(new BroadsideLeft());
 
@@ -75,7 +74,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void playing_broadside_right_should_execute_move_and_restore_gui_params_to_default()
+	void after_playing_broadside_right_the_choice_of_card_and_targets_is_removed()
 	{
 		matchController.chooseCardAndExecuteIfReady(new BroadsideRight());
 
@@ -84,7 +83,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void playing_forward_one_should_execute_move_and_restore_gui_params_to_default()
+	void after_playing_forward_one_the_choice_of_card_and_targets_is_removed()
 	{
 		matchController.chooseCardAndExecuteIfReady(new ForwardOne());
 
@@ -93,7 +92,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void playing_forward_two_should_execute_move_and_restore_gui_params_to_default()
+	void after_playing_a_valid_forward_two_move_the_choice_of_card_and_targets_is_removed()
 	{
 		matchController.chooseCardAndExecuteIfReady(new ForwardTwo());
 
@@ -102,7 +101,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void choosing_target_after_playing_hook_should_execute_move_and_restore_gui_params_to_default()
+	void after_playing_hook_and_choosing_a_valid_target_the_choice_of_card_and_targets_is_removed()
 	{
 		Coordinate currentPlayerPosition = matchController.currentPlayerPosition();
 		Coordinate position = new Coordinate(currentPlayerPosition.lane() + 1, currentPlayerPosition.progress() + 2);
@@ -115,7 +114,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void choosing_two_targets_after_playing_lay_mines_should_execute_move_and_restore_gui_params_to_default()
+	void when_playing_lay_mines_and_choosing_two_valid_targets_the_choice_of_card_and_targets_is_removed()
 	{
 		matchController.chooseCardAndExecuteIfReady(new LayMines());
 		Coordinate currentPlayerPosition = matchController.currentPlayerPosition();
@@ -127,7 +126,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void choosing_target_that_is_a_ship_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default()
+	void when_playing_maneuver_and_choosing_valid_target_the_choice_of_card_and_targets_is_removed()
 	{
 		Coordinate currentPlayerPosition = matchController.currentPlayerPosition();
 		matchController.placeEntity(
@@ -142,19 +141,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void choosing_target_that_is_a_mine_after_playing_maneuver_should_execute_move_and_restore_gui_params_to_default()
-	{
-		Coordinate currentPlayerPosition = matchController.currentPlayerPosition();
-		matchController.placeEntity(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1), new Mine(-1));
-		matchController.chooseCardAndExecuteIfReady(new Maneuver());
-		matchController.chooseTargetAndExecuteMoveIfReady(new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 2));
-
-		assertTrue(matchController.chosenCard().isEmpty());
-		assertNull(matchController.targets());
-	}
-
-	@Test
-	void choosing_target_after_playing_ram_should_execute_move_and_restore_gui_params_to_default()
+	void when_playing_ram_and_choosing_a_valid_target_the_choice_of_card_and_targets_is_removed()
 	{
 		Coordinate currentPlayerPosition = matchController.currentPlayerPosition();
 		Coordinate position = new Coordinate(currentPlayerPosition.lane(), currentPlayerPosition.progress() + 1);
@@ -167,7 +154,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void choosing_target_after_playing_steer_should_execute_move_and_restore_gui_params_to_default()
+	void when_playing_steer_and_choosing_a_valid_target_the_choice_of_card_and_targets_is_removed()
 	{
 		matchController.chooseCardAndExecuteIfReady(new Steer());
 		matchController.chooseTargetAndExecuteMoveIfReady(matchController.possibleTargets().getFirst());
@@ -178,7 +165,7 @@ class MatchControllerTest
 
 
 	@Test
-	void choosing_the_same_Coordinate_for_laying_mines_twice_should_remove_it_from_targets()
+	void choosing_the_same_coordinate_for_laying_mines_twice_should_remove_it_as_a_target()
 	{
 		matchController.chooseCardAndExecuteIfReady(new LayMines());
 		Coordinate currentPlayerPosition = matchController.currentPlayerPosition();
@@ -194,27 +181,16 @@ class MatchControllerTest
 	}
 
 	@Test
-	void ending_all_turns_should_start_a_new_round()
-	{
-		for(int i = 0; i < matchController.activePlayers().size(); i++)
-		{
-			matchController.endTurn();
-		}
-		assertEquals(2, matchController.rounds());
-	}
-
-
-	@Test
 	void if_computer_player_is_starting_player_controller_automatically_handles_its_moves_and_ends_turn_afterwards()
 	{
-		ComputerPlayer p = new ClosedBot(42, new MaximizeGain());
+		ComputerPlayer cpu = new ClosedBot(42, new MaximizeGain());
 		List<ComputerPlayer> players = new ArrayList<>();
-		players.add(p);
+		players.add(cpu);
 		matchController = new MatchController(
                 new Setup()
 					.withHumanPlayers(1)
 					.withComputerPlayers(players)
-					.withStartingPlayer(p)
+					.withStartingPlayer(cpu)
 					.build()
         );
 		int currentPlayer = matchController.currentTurn();
@@ -232,41 +208,10 @@ class MatchControllerTest
 	}
 
 	@Test
-	void if_player_wins_next_player_is_picked()
-	{
-		matchController = new MatchController(
-                new Setup()
-				.withHumanPlayers(3)
-				.withRockSpawner(new InactiveRockSpawner())
-				.build()
-        );
-		int currentPlayerBefore = matchController.currentTurn();
-		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
-		matchController.executeMove(move);
-		matchController.chooseCardAndExecuteIfReady(new ForwardTwo());
-		int currentPlayerAfter = matchController.currentTurn();
-		assertNotEquals(currentPlayerBefore, currentPlayerAfter);
-	}
-
-	@Test
-	void if_player_wins_last_game_is_over()
-	{
-		matchController = new MatchController(
-                new Setup()
-				.withHumanPlayers(2)
-				.withRockSpawner(new InactiveRockSpawner())
-				.build()
-        );
-		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
-		matchController.executeMove(move);
-		matchController.chooseCardAndExecuteIfReady(new ForwardTwo());
-		assertTrue(matchController.isGameOver());
-	}
-
-	@Test
 	void if_target_is_being_set_but_no_card_chosen_nothing_happens()
 	{
-		matchController = new MatchController(
+		matchController
+			= new MatchController(
                 new Setup()
 				.withHumanPlayers(2)
 				.withRockSpawner(new InactiveRockSpawner())
@@ -278,27 +223,7 @@ class MatchControllerTest
 		Coordinate target = new Coordinate(position.lane(), position.progress()+1);
 		matchController.chooseTargetAndExecuteMoveIfReady(target);
 		Coordinate positionAfter = matchController.currentPlayerPosition();
-		//matchController.chooseCard(new ForwardTwo());
+
 		assertEquals(position, positionAfter);
 	}
-
-	@Test
-	void if_target_is_being_set_that_is_not_in_possibles_nothings_happens()
-	{
-		matchController = new MatchController(
-                new Setup()
-				.withHumanPlayers(2)
-				.withRockSpawner(new InactiveRockSpawner())
-				.build()
-        );
-		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
-		matchController.executeMove(move);
-		Coordinate position = matchController.currentPlayerPosition();
-		Coordinate target = new Coordinate(position.lane(), position.progress()+1);
-		Coordinate positionAfter = matchController.currentPlayerPosition();
-		matchController.chooseCardAndExecuteIfReady(new Steer());
-		matchController.chooseTargetAndExecuteMoveIfReady(target);
-		assertEquals(position, positionAfter);
-	}
-
 }

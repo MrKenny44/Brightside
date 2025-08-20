@@ -504,6 +504,20 @@ public class Board implements MoveResolver
 		return this;
 	}
 
+	public MoveResult canSkipToFinishLine(int id)
+	{
+		return MoveResult.VALID;
+	}
+
+	public Board skipToFinishLine(int id)
+	{
+		var originAndShip = findShip(id);
+		var origin = originAndShip.e1();
+		var ship = originAndShip.e2();
+		return this.clear(origin)
+			.placeEntity(new Coordinate(origin.lane(), maxProgress), ship);
+	}
+
 	private boolean isInvalidPositionForShip(Coordinate target)
 	{
 		return shipAt(target).isPresent() || !positionIsInBounds(target);
@@ -703,5 +717,6 @@ public class Board implements MoveResolver
 				.at(coordinate)
 				.filter(Entity::isObstacle);
 	}
+
 
 }

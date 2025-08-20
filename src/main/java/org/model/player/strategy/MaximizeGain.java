@@ -4,6 +4,7 @@ import org.model.board.Coordinate;
 import org.model.match.Match;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
+import org.util.UnderConstruction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,6 +58,8 @@ public class MaximizeGain implements BotStrategy
                     -> evaluateNonLinearMovement(previous, current, 2 * costOfCard);
             case RamMove _, SteerMove _
                     -> evaluateNonLinearMovement(previous, current, costOfCard);
+			case CheatSkipToFinishLine _ ->
+				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         };
 
         score += evaluateEndPosition(previous, current);

@@ -3,6 +3,7 @@ package org.model.board;
 import org.junit.jupiter.api.Assertions;
 import org.model.entities.*;
 import org.junit.jupiter.api.Test;
+import org.model.moves.CheatSkipToFinishLine;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -500,6 +501,16 @@ class BoardTest
 			Coordinate target = new Coordinate(2, 10);
 			board.maneuverShip(2, target);
 		});
+	}
+
+	@Test void
+	skipping_a_ship_onto_a_free_space_on_the_finish_line_removes_it_from_the_board()
+	{
+		var board = new Board(5, 5, new InactiveRockSpawner())
+			.placeEntity(new Coordinate(2,1), new Ship(0))
+			.makeMove(new CheatSkipToFinishLine(), 0);
+
+		assertTrue(board.winners().contains(0));
 	}
 
 }

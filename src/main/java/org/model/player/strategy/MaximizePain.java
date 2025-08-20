@@ -8,6 +8,7 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
+import org.util.UnderConstruction;
 
 import java.util.*;
 
@@ -69,6 +70,8 @@ public class MaximizePain implements BotStrategy
             case HookMove _ -> score = evaluateHookMove(move, previous, current);
             case LayMinesMove _ -> score = evaluateLayMinesMove(move, previous, current);
             case RamMove _ -> score = evaluateRamMove(move, previous, current);
+			case CheatSkipToFinishLine _ ->
+				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         }
         score += progressChangeOfCurrentlyWinningPlayer(previous, current);
         //score += evaluateEndPosition(previous, current);
