@@ -146,7 +146,7 @@ public class PlayerKeyFigureSystem
             .withBoard(11, 18)
             .build();
         MatchController controller = new MatchController(match);
-        controller.setProcessingDelay(1);
+        controller.setBotThinkTimeMs(1);
         return controller;
     }
 

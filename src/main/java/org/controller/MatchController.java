@@ -33,7 +33,7 @@ public class MatchController
 
 	private IncompleteMove moveInProgress = new IncompleteMove();
 
-	private int processingDelay = 1000;
+	private int botThinkTimeMs = 1000;
 
 	private volatile boolean computerPlayerProcessing = false;
 	private volatile boolean checkingPlayer = false;
@@ -75,7 +75,7 @@ public class MatchController
 				notifyObservers(UIState.COMPUTING);
 				computerPlayerProcessing = true;
 				botExecutor.schedule(this::handleComputerPlayer,
-					processingDelay,
+					botThinkTimeMs,
 					TimeUnit.MILLISECONDS);
 			}
 			else
@@ -346,9 +346,9 @@ public class MatchController
 		isPaused = true;
 	}
 
-	public void setProcessingDelay(int delay)
+	public void setBotThinkTimeMs(int delay)
 	{
-		this.processingDelay = delay;
+		this.botThinkTimeMs = delay;
 	}
 
 	public List<Integer> activePlayers()
