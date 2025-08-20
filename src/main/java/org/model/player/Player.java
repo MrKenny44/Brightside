@@ -24,5 +24,5 @@ public interface Player
 
 	int handSize();
 
-	Optional<Card> handCard(int cardInHand);
+	boolean isHolding(Card playedCard);
 }

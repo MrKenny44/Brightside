@@ -12,6 +12,7 @@ import org.model.moves.ForwardMove;
 import org.model.moves.RamMove;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
+import org.model.cards.ForwardTwo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +36,8 @@ class MatchTest
 		var board = new Board(5, 5)
 			.placeEntity(new Coordinate(2,2), new Ship(idOfPlayer));
 
-		var testLoadout = Loadout.withTestHand(new ForwardOne());
+		var fwdInHand = new ForwardOne();
+		var testLoadout = Loadout.withTestHand(fwdInHand);
 
 		var player = new HumanPlayer(idOfPlayer, testLoadout);
 		var players = new ArrayList<Player>(List.of(player));
@@ -43,7 +45,7 @@ class MatchTest
 		var testedMatch = new Match(new ArrayList<>(), players, board, player);
 		var noTargetsNeeded = new Coordinate[]{};
 
-		testedMatch.currentPlayerPlayCard(0, noTargetsNeeded);
+		testedMatch.currentPlayerPlayCard(fwdInHand, noTargetsNeeded);
 
 		assertEquals(0, testedMatch.currentPlayerHandSize());
 	}
@@ -63,7 +65,7 @@ class MatchTest
 		var testedMatch = new Match(new ArrayList<>(), players, board, player);
 		var noTargetsNeeded = new Coordinate[]{};
 
-		testedMatch.currentPlayerPlayCard(1, noTargetsNeeded);
+		testedMatch.currentPlayerPlayCard(new ForwardTwo(), noTargetsNeeded);
 
 		assertEquals(1, testedMatch.currentPlayerHandSize());
 	}
@@ -85,7 +87,7 @@ class MatchTest
 		var testedMatch = new Match(new ArrayList<>(), players, board, player);
 		var noTargetsNeeded = new Coordinate[]{};
 
-		testedMatch.currentPlayerPlayCard(1, noTargetsNeeded);
+		testedMatch.currentPlayerPlayCard(new ForwardTwo(), noTargetsNeeded);
 
 		assertTrue(
 			testedMatch
@@ -107,7 +109,8 @@ class MatchTest
 		var board = new Board(5, 5)
 			.placeEntity(originalShipPosition, new Ship(idOfPlayer));
 
-		var testLoadout = Loadout.withTestHand(new ForwardOne());
+		var fwdInHand = new ForwardOne();
+		var testLoadout = Loadout.withTestHand(fwdInHand);
 
 		var player = new HumanPlayer(idOfPlayer, testLoadout);
 		var players = new ArrayList<Player>(List.of(player));
@@ -115,7 +118,7 @@ class MatchTest
 		var testedMatch = new Match(new ArrayList<>(), players, board, player);
 		var noTargetsNeeded = new Coordinate[]{};
 
-		testedMatch.currentPlayerPlayCard(0, noTargetsNeeded);
+		testedMatch.currentPlayerPlayCard(fwdInHand, noTargetsNeeded);
 
 		assertTrue(
 			testedMatch
@@ -140,7 +143,8 @@ class MatchTest
 			.placeEntity(originalShipPosition, new Ship(idOfPlayer))
 			.placeEntity(targetShipPosition, new Ship(idOfOtherPlayer));
 
-		var testLoadout = Loadout.withTestHand(new ForwardOne());
+		var fwdInHand = new ForwardOne();
+		var testLoadout = Loadout.withTestHand(fwdInHand);
 
 		var player = new HumanPlayer(idOfPlayer, testLoadout);
 		var players = new ArrayList<Player>(List.of(player));
@@ -148,7 +152,7 @@ class MatchTest
 		var testedMatch = new Match(new ArrayList<>(), players, board, player);
 		var noTargetsNeeded = new Coordinate[]{};
 
-		testedMatch.currentPlayerPlayCard(0, noTargetsNeeded);
+		testedMatch.currentPlayerPlayCard(fwdInHand, noTargetsNeeded);
 
 		assertTrue(
 			testedMatch
@@ -163,6 +167,28 @@ class MatchTest
 				.isPresent());
 
 		assertEquals(1, player.hand().size());
+	}
+
+	@Test
+	void the_current_player_has_won_if_they_reached_the_finish_line()
+	{
+		var idOfPlayer = 0;
+		var originalShipPosition = new Coordinate(2, 4);
+		var board = new Board(5, 5)
+			.placeEntity(originalShipPosition, new Ship(idOfPlayer));
+
+		var fwdInHand = new ForwardOne();
+		var testLoadout = Loadout.withTestHand(fwdInHand);
+
+		var player = new HumanPlayer(idOfPlayer, testLoadout);
+		var players = new ArrayList<Player>(List.of(player));
+
+		var testedMatch = new Match(new ArrayList<>(), players, board, player);
+		var noTargetsNeeded = new Coordinate[]{};
+
+		testedMatch.currentPlayerPlayCard(fwdInHand, noTargetsNeeded);
+
+		assertTrue(testedMatch.currentPlayerHasWon());
 	}
 
 	@Test

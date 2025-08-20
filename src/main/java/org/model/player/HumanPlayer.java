@@ -71,9 +71,9 @@ public class HumanPlayer implements Player
 	}
 
 	@Override
-	public Optional<Card> handCard(int cardInHand)
+	public boolean isHolding(Card card)
 	{
-		return loadout.handCard(cardInHand);
+		return loadout.isHolding(card);
 	}
 
 }

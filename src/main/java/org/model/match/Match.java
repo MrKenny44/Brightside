@@ -39,7 +39,7 @@ public class Match implements MementoOriginator
 	private List<Card> startingLoadout;
 	private int numberTurns;
 	private int numberRounds = 1;
-	private boolean running;
+	private boolean isOver;
 	private LiveTranscript liveTranscript;
 	private final MoveFactory moveFactory = new MoveFactory();
 
@@ -64,7 +64,7 @@ public class Match implements MementoOriginator
 		this.currentTurn = startingPlayer.getPlayerID();
 		numberTurns = activePlayers.indexOf(currentTurn);
 
-		this.running = true;
+		this.isOver = false;
 		AutoSaving.autoSave(this);
 	}
 
@@ -107,7 +107,7 @@ public class Match implements MementoOriginator
 
 			if(activePlayers.size() <= 1)
 			{
-				setRunning(false);
+				setOver(true);
 			}
 			else
 			{
@@ -148,7 +148,7 @@ public class Match implements MementoOriginator
 
 		if(activePlayers.size() == 1)
 		{
-			setRunning(false);
+			setOver(true);
 		}
 	}
 
@@ -264,14 +264,14 @@ public class Match implements MementoOriginator
 		return numberTurns == activePlayers.size();
 	}
 
-	public void setRunning(boolean running)
+	private void setOver(boolean isOver)
 	{
-		this.running = running;
+		this.isOver = isOver;
 	}
 
 	public boolean isOver()
 	{
-		return !running;
+		return isOver;
 	}
 
 	public BoardStatistics boardStatistics()
@@ -310,28 +310,24 @@ public class Match implements MementoOriginator
 		this.setStartingLoadout(new ArrayList<>(matchState.startingLoadout()));
 		this.setNumberTurns(matchState.numberTurns());
 		this.setNumberRounds(matchState.numberRounds());
-		this.setRunning(true);
+		this.setOver(false);
 		//this.setBoardStatistics(matchState.boardStatistics());
 		this.board.setBoardStatistics(matchState.board().boardStatistics());
 	}
 
-	public void currentPlayerPlayCard(int cardInHand, Coordinate[] targets)
+	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
 	{
-		var currentPlayer = currentPlayer();
-		var playedCardFromHand = currentPlayer.handCard(cardInHand);
-
-		if(playedCardFromHand.isEmpty())
+		if(!currentPlayer().isHolding(playedCard))
 		{
 			return;
 		}
 
-		var playedCard = playedCardFromHand.get();
 		var move = moveFactory.produceMove(playedCard, targets);
 
 		if(board.canMakeMove(move, currentTurn).isValid())
 		{
 			board = board.makeMove(move, currentTurn);
-			currentPlayer.discardFromHand(playedCard);
+			currentPlayer().discardFromHand(playedCard);
 		}
 	}
 
@@ -363,5 +359,10 @@ public class Match implements MementoOriginator
 	public void placeEntity(Coordinate position, Entity entity)
 	{
 		board.placeEntity(position, entity);
+	}
+
+	public boolean currentPlayerHasWon()
+	{
+		return board.winners().contains(currentPlayer().getPlayerID());
 	}
 }

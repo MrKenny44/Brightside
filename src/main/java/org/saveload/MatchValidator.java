@@ -24,7 +24,7 @@ public class MatchValidator
 				&& cardsAreValid(match)
 				&& numberTurnsIsValid(match)
 				&& numberRoundsIsValid(match)
-				&& matchIsRunning(match);
+				&& matchIsNotOver(match);
 	}
 
 	private boolean currentPlayerIsValid(Match match)
@@ -201,7 +201,7 @@ public class MatchValidator
 		return numberRounds > 0;
 	}
 
-	private boolean matchIsRunning(Match match)
+	private boolean matchIsNotOver(Match match)
 	{
 		return !match.isOver();
 	}

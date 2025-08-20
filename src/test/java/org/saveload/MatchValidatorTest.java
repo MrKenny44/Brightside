@@ -183,23 +183,12 @@ class MatchValidatorTest
 	}
 
 	@Test
-	void if_match_is_not_running_validate_should_return_false()
+	void if_match_is_over_validate_should_return_false()
 	{
 		SlotSave slotSave = new SlotSave();
 		String matchJSON = slotSave.serialize(match);
 		JsonObject jsonObject = JsonParser.parseString(matchJSON).getAsJsonObject();
-		jsonObject.addProperty("running", false);
-		match = slotSave.deserialize(jsonObject);
-		assertFalse(validator.validate(match));
-	}
-
-	@Test
-	void if_running_is_null_validate_should_return_false()
-	{
-		SlotSave slotSave = new SlotSave();
-		String matchJSON = slotSave.serialize(match);
-		JsonObject jsonObject = JsonParser.parseString(matchJSON).getAsJsonObject();
-		jsonObject.add("running", JsonNull.INSTANCE);
+		jsonObject.addProperty("isOver", true);
 		match = slotSave.deserialize(jsonObject);
 		assertFalse(validator.validate(match));
 	}

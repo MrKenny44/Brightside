@@ -122,7 +122,7 @@ public class AdaptiveBot implements ComputerPlayer
 	}
 
 	@Override
-	public Optional<Card> handCard(int cardInHand)
+	public boolean isHolding(Card playedCard)
 	{
 		throw new UnderConstruction();
 	}

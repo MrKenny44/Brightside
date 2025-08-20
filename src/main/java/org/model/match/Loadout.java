@@ -129,4 +129,9 @@ public class Loadout
 	{
 		return hand.size();
 	}
+
+	public boolean isHolding(Card card)
+	{
+		return hand.contains(card);
+	}
 }

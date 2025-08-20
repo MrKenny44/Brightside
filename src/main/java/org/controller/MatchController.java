@@ -6,8 +6,6 @@ import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
 import org.model.match.Match;
 import org.model.player.*;
-import org.model.moves.Move;
-import org.model.moves.MoveFactory;
 import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
@@ -99,32 +97,24 @@ public class MatchController
 		}
 
 		var playedCard = moveInProgress.chosenCard();
-		if (playedCard.isEmpty())
+
+		if(playedCard.isEmpty())
 		{
 			return;
 		}
 
 		Coordinate[] targetsOfMove = moveInProgress.targets();
+		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
 		resetMoveInProgress();
-		MoveFactory moveFactory = new MoveFactory();
-		Move produced = moveFactory.produceMove(playedCard.get(), targetsOfMove);
-		match.findPlayerInActives(match.currentTurn()).loadout().playCard(playedCard.get());
-		int numberPlayersBefore = match.activePlayers().size();
-		boolean winning = match.executeMove(produced);
-		notifyObservers(UIState.IDLE);
-		if (somePlayerWon(numberPlayersBefore))
-		{
-			matchCaretaker.saveState(match);
-			if (winning)
-			{
-				checkAndHandleNextPlayer();
-			}
-		}
-	}
 
-	private boolean somePlayerWon(int numberPlayersBefore)
-	{
-		return match.activePlayers().size() != numberPlayersBefore;
+		notifyObservers(UIState.IDLE);
+
+		if(match.currentPlayerHasWon())
+		{
+			match.endTurn();
+			matchCaretaker.saveState(match);
+			checkAndHandleNextPlayer();
+		}
 	}
 
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
