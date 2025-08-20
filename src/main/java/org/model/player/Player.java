@@ -22,5 +22,7 @@ public interface Player
 
 	List<Card> hand();
 
+	int handSize();
+
 	Optional<Card> handCard(int cardInHand);
 }

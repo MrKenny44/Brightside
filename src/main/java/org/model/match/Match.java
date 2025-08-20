@@ -339,13 +339,13 @@ public class Match implements MementoOriginator
 		}
 	}
 
-	public List<Card> currentPlayerHand()
-	{
-		return currentPlayer().hand();
-	}
-
 	public Optional<Ship> shipAtCoordinate(Coordinate coordinate)
 	{
 		return board.shipAt(coordinate);
+	}
+
+	public int currentPlayerHandSize()
+	{
+		return currentPlayer().handSize();
 	}
 }

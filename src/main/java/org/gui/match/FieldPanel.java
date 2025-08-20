@@ -1,6 +1,6 @@
 package org.gui.match;
 
-import org.controller.MatchProxy;
+import org.controller.MatchController;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
@@ -92,7 +92,7 @@ public class FieldPanel extends JPanel
 
 	private BufferedImage getEntityImg(Entity entity)
 	{
-		MatchProxy controller = matchPanel.controller();
+		MatchController controller = matchPanel.controller();
 		this.entity = entity;
 		switch (entity)
 		{

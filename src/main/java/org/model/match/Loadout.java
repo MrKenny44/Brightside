@@ -113,11 +113,6 @@ public class Loadout
 		discardPile.add(card);
 	}
 
-	public boolean hasCardNumberNInHand(int n)
-	{
-		return hand.size() > n;
-	}
-
 	public Optional<Card> handCard(int cardInHand)
 	{
 		try
@@ -128,5 +123,10 @@ public class Loadout
 		{
 			return Optional.empty();
 		}
+	}
+
+	public int handSize()
+	{
+		return hand.size();
 	}
 }

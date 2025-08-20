@@ -65,6 +65,12 @@ public class HumanPlayer implements Player
 	}
 
 	@Override
+	public int handSize()
+	{
+		return loadout.handSize();
+	}
+
+	@Override
 	public Optional<Card> handCard(int cardInHand)
 	{
 		return loadout.handCard(cardInHand);

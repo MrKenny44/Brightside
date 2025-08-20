@@ -52,7 +52,7 @@ class MatchTest
 
 		testedMatch.currentPlayerPlayCard(0, noTargetsNeeded);
 
-		assertEquals(0, testedMatch.currentPlayerHand().size());
+		assertEquals(0, testedMatch.currentPlayerHandSize());
 	}
 
 	@Test
@@ -72,7 +72,7 @@ class MatchTest
 
 		testedMatch.currentPlayerPlayCard(1, noTargetsNeeded);
 
-		assertEquals(1, testedMatch.currentPlayerHand().size());
+		assertEquals(1, testedMatch.currentPlayerHandSize());
 	}
 
 	@Test

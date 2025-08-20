@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
  * Informationen an die grafische Oberfläche.</p>
  */
-public class MatchController implements MatchProxy
+public class MatchController
 {
 	private final Match match;
 	private final Executor botExecutor = new Executor();
@@ -43,19 +43,16 @@ public class MatchController implements MatchProxy
 		this.matchCaretaker = new Caretaker(match);
 	}
 
-	@Override
 	public void registerObserver(MatchObserver observer)
 	{
 		observers.add(observer);
 	}
 
-	@Override
 	public void removeObserver(MatchObserver observer)
 	{
 		observers.remove(observer);
 	}
 
-	@Override
 	public void notifyObservers(UIState uiState)
 	{
 		for (MatchObserver observer : observers)
@@ -64,7 +61,6 @@ public class MatchController implements MatchProxy
 		}
 	}
 
-	@Override
 	public void checkAndHandleNextPlayer()
 	{
 		checkingPlayer = true;
@@ -128,7 +124,6 @@ public class MatchController implements MatchProxy
 		return match.activePlayers().size() != numberPlayersBefore;
 	}
 
-	@Override
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
 	{
 		if (!match.isRunning())
@@ -148,7 +143,6 @@ public class MatchController implements MatchProxy
 		}
 	}
 
-	@Override
 	public void chooseTargetAndExecuteMoveIfReady(Coordinate target)
 	{
 		moveInProgress.setOrUnsetTarget(target);
@@ -168,13 +162,11 @@ public class MatchController implements MatchProxy
 		return moveInProgress.targets();
 	}
 
-	@Override
 	public int stillRequiredTargets()
 	{
 		return moveInProgress.stillRequiredTargets();
 	}
 
-	@Override
 	public void resetMoveInProgress()
 	{
 		moveInProgress = new IncompleteMove();
@@ -185,7 +177,6 @@ public class MatchController implements MatchProxy
 		return match.numberRounds();
 	}
 
-	@Override
 	public void endTurn()
 	{
 		match.endTurn();
@@ -243,7 +234,6 @@ public class MatchController implements MatchProxy
 		return null;
 	}
 
-	@Override
 	public void resetTurn()
 	{
 		matchCaretaker.restoreState(match);
@@ -251,31 +241,26 @@ public class MatchController implements MatchProxy
 		notifyObservers(UIState.IDLE);
 	}
 
-	@Override
 	public HashMap<Coordinate, Entity> board()
 	{
 		return match.board().boardLayout();
 	}
 
-	@Override
 	public Player currentPlayer()
 	{
 		return match.findPlayerInActives(match.currentTurn());
 	}
 
-	@Override
 	public List<Card> currentHand()
 	{
 		return match.findPlayerInActives(match.currentTurn()).loadout().hand();
 	}
 
-	@Override
 	public Match getMatch()
 	{
 		return match;
 	}
 
-	@Override
 	public List<Coordinate> possibleTargetsForCard(Card card)
 	{
 		return card.possibleTargets(
@@ -284,7 +269,6 @@ public class MatchController implements MatchProxy
 			match.currentTurn());
 	}
 
-	@Override
 	public List<Coordinate> possibleTargets()
 	{
 		return moveInProgress
@@ -298,37 +282,31 @@ public class MatchController implements MatchProxy
 			.orElse(new ArrayList<>(0));
 	}
 
-	@Override
 	public boolean moveInProgressIsImpossible()
 	{
 		return possibleTargets().size() < moveInProgress.totalRequiredTargets();
 	}
 
-	@Override
 	public Optional<Card> chosenCard()
 	{
 		return moveInProgress.chosenCard();
 	}
 
-	@Override
 	public boolean isGameOver()
 	{
 		return !match.isRunning();
 	}
 
-	@Override
 	public List<Integer> winners()
 	{
 		return match.board().winners();
 	}
 
-	@Override
 	public String getTranscript()
 	{
 		return match.getTranscript();
 	}
 
-	@Override
 	public boolean currentPlayerIsHuman()
 	{
 		return currentPlayer() instanceof HumanPlayer;
@@ -339,25 +317,21 @@ public class MatchController implements MatchProxy
 		return currentPlayer() instanceof ComputerPlayer;
 	}
 
-	@Override
 	public int findPlayerIndex(int id)
 	{
 		return match.players().indexOf(match.findPlayerByID(id));
 	}
 
-	@Override
 	public int findPlayerIndex(Player player)
 	{
 		return match.players().indexOf(player);
 	}
 
-	@Override
 	public Player findPlayerByID(int id)
 	{
 		return match.findPlayerByID(id);
 	}
 
-	@Override
 	public boolean computerPlayerIsProcessing()
 	{
 		return computerPlayerProcessing;
@@ -368,13 +342,11 @@ public class MatchController implements MatchProxy
 		return checkingPlayer;
 	}
 
-	@Override
 	public void pauseMatch()
 	{
 		match.setRunning(false);
 	}
 
-	@Override
 	public void close() throws Exception
 	{
 	}
@@ -383,5 +355,4 @@ public class MatchController implements MatchProxy
 	{
 		this.processingDelay = delay;
 	}
-
 }

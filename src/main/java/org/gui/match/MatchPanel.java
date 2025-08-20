@@ -1,6 +1,6 @@
 package org.gui.match;
 
-import org.controller.MatchProxy;
+import org.controller.MatchController;
 import org.gui.util.Gallery;
 import org.gui.scoreboard.Scoreboard;
 import org.gui.util.GameFonts;
@@ -27,7 +27,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 	private static final int SCOREBOARD_HEIGHT = 100;
 	private static final int LOAD_DELAY = 500;
 
-	private final MatchProxy controller;
+	private final MatchController controller;
 
     private List<Coordinate> hoverTargets = new ArrayList<>();
 
@@ -43,7 +43,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 	Timer tileChangeTimer;
 
 	public MatchPanel(
-			MatchProxy controller,
+			MatchController controller,
 			WindowManager windowManager,
 			int boardWidth,
 			int boardHeight)
@@ -114,7 +114,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 		return this.controller.currentHand();
 	}
 
-	public MatchProxy controller()
+	public MatchController controller()
 	{
 		return this.controller;
 	}

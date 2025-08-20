@@ -116,6 +116,12 @@ public class AdaptiveBot implements ComputerPlayer
 	}
 
 	@Override
+	public int handSize()
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
 	public Optional<Card> handCard(int cardInHand)
 	{
 		throw new UnderConstruction();

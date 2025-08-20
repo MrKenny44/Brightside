@@ -7,7 +7,6 @@ import org.gui.match.saveSlots.SaveSlotsDialog;
 import org.gui.menu.MenuFrame;
 import org.gui.menu.MenuType;
 import org.gui.menu.loadSlots.LoadSlotsDialog;
-import org.controller.MatchProxy;
 import org.controller.MenuController;
 import org.model.board.RockSpawner;
 import org.model.match.Setup;
@@ -24,7 +23,7 @@ import java.util.List;
 public class WindowManager
 {
 	private final MenuController menuController;
-	private MatchProxy controller;
+	private MatchController controller;
 	private MenuFrame menuFrame = null;
 	private MatchFrame matchFrame = null;
 	private final SlotSave slotSave;
