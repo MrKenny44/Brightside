@@ -122,11 +122,6 @@ public class MatchController
 		}
 	}
 
-	private void executeMove(Move move)
-	{
-		match.executeMove(move);
-	}
-
 	private boolean somePlayerWon(int numberPlayersBefore)
 	{
 		return match.activePlayers().size() != numberPlayersBefore;
