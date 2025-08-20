@@ -4,11 +4,11 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
+import org.model.board.Direction;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.entities.Ship;
 import org.model.match.Setup;
-import org.model.moves.ForwardMove;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
@@ -208,7 +208,7 @@ class MatchControllerTest
 	}
 
 	@Test
-	void if_target_is_being_set_but_no_card_chosen_nothing_happens()
+	void when_trying_to_choose_a_target_but_no_card_then_no_move_is_made_and_the_target_is_not_chosen()
 	{
 		matchController
 			= new MatchController(
@@ -217,13 +217,13 @@ class MatchControllerTest
 				.withRockSpawner(new InactiveRockSpawner())
 				.build()
         );
-		ForwardMove move = new ForwardMove(Setup.minimumBoardProgress-2);
-		matchController.executeMove(move);
+
 		Coordinate position = matchController.currentPlayerPosition();
-		Coordinate target = new Coordinate(position.lane(), position.progress()+1);
+		Coordinate target = position.plus(Direction.FORWARD);
 		matchController.chooseTargetAndExecuteMoveIfReady(target);
 		Coordinate positionAfter = matchController.currentPlayerPosition();
 
 		assertEquals(position, positionAfter);
+		assertNull(matchController.targets());
 	}
 }

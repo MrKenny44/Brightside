@@ -122,7 +122,7 @@ public class MatchController
 		}
 	}
 
-	void executeMove(Move move)
+	private void executeMove(Move move)
 	{
 		match.executeMove(move);
 	}
