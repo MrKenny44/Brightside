@@ -118,8 +118,8 @@ public class SouthPanel extends JPanel
 		int drawPileSize = loadout.getDrawPile().size();
 		int discardPileSize = loadout.getDiscardPile().size();
 
-		drawPileNumber.setText(""+drawPileSize);
-		discardPileNumber.setText(""+discardPileSize);
+		drawPileNumber.setText(Integer.toString(drawPileSize));
+		discardPileNumber.setText(Integer.toString(discardPileSize));
 		this.revalidate();
 		this.repaint();
 	}
