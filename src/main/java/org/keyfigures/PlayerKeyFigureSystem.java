@@ -24,7 +24,12 @@ public class PlayerKeyFigureSystem
 
     private final String printPrefix = "KeyFigureSystem: \t";
 
-
+    /// # Folgende Bots existieren:
+    /// - Closed: Navi Pirat
+    /// - TurnBased: Mal-so-mal-so Zwei Drittel Terror
+    /// - Vicinity/Card: Leuchtturm Tunnelblick Stratege
+    /// - WaitForOpportunity: KomBo
+    /// - PhaseDriven: Spätzünder Spielverderber Zweistein
 
     public PlayerKeyFigureSystem(int iterations, List<ComputerPlayer> cpuPlayers)
     {
@@ -35,11 +40,14 @@ public class PlayerKeyFigureSystem
 
     public static void main(String[] args)
     {
-        List<ComputerPlayer> computerPlayers = selectCPUPlayersOnlyIncludes(List.of("Navi", "Pirat"));
+        //List<ComputerPlayer> cpuPlayers = selectCPUPlayersOnlyIncludes(List.of("Navi", "Pirat", "Leuchtturm", "Spielverderber", "KomBo"));
+        List<ComputerPlayer> cpuPlayers = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder", "Stratege", "Zweistein", "KomBo"));
+        cpuPlayers.addAll(selectCPUPlayersOnlyIncludes(Collections.singletonList("KomBo")));
         //List<ComputerPlayer> cpuPlayers = selectAllPossibleClosedBots();
         //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
-        List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(1, computerPlayers);
+        //List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
+        PlayerKeyFigureSystem keyFigureSystem
+            = new PlayerKeyFigureSystem(1, cpuPlayers);
         keyFigureSystem.runSimulations();
     }
 
@@ -97,6 +105,7 @@ public class PlayerKeyFigureSystem
             playerKeyFigures[PLACE.ordinal()] = holder.place() + "";
             playerKeyFigures[MEAN_PROCESSING_TIME.ordinal()] = holder.meanProcessingTime() + "";
             playerKeyFigures[MEDIAN_PROCESSING_TIME.ordinal()] = holder.medianProcessingTime() + "";
+            playerKeyFigures[Q3_PROCESSING_TIME.ordinal()] = holder.q3ProcessingTime() + "";
             playerKeyFigures[PATH_WALKED.ordinal()] = holder.pathWalked() + "";
             playerKeyFigures[TURNS_PLAYED.ordinal()] = holder.turnsPlayed() + "";
             playerKeyFigures[FORWARD_MOVEMENTS.ordinal()] = holder.forwardMovements() + "";
@@ -113,7 +122,8 @@ public class PlayerKeyFigureSystem
             values[currStatisticIndex] = playerKeyFigures;
             currStatisticIndex++;
         }
-        System.out.println(printPrefix + "Writing CSV file records for iteration: " + currentIteration);
+        System.out.println(printPrefix
+            + "Writing CSV file records for iteration: " + currentIteration);
         csv.writeLineByLine(values, false, false);
     }
 
@@ -166,6 +176,7 @@ public class PlayerKeyFigureSystem
         BotConfigLoader config = new BotConfigLoader();
         for (BotConfigElement bot : config.elements())
         {
+            System.out.print(bot.displayName() + " ");
             ComputerPlayer cpu = bot.createComputerPlayer();
             cpuPlayers.add(cpu);
         }

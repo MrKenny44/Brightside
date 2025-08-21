@@ -1,6 +1,5 @@
 package org.model.board.stats;
 
-import java.lang.reflect.Array;
 import java.util.*;
 
 public class StatHolder
@@ -187,6 +186,13 @@ public class StatHolder
         List<Long> sortedTimes = processingTimes;
         Collections.sort(sortedTimes);
         return sortedTimes.get(sortedTimes.size() / 2);
+    }
+
+    public Long q3ProcessingTime()
+    {
+        List<Long> sortedTimes = processingTimes;
+        Collections.sort(sortedTimes);
+        return sortedTimes.get((int) ((sortedTimes.size() * 0.75)));
     }
 
 

@@ -13,10 +13,7 @@ public class WaitForOpportunity implements StateDecider
 
     private final List<BotState> states;
 
-    private final int minimumOfRoundsPassed = 2;
-    private final int minimumAmountOfCards = 7;
-
-    public WaitForOpportunity(List<BotState> states)
+	public WaitForOpportunity(List<BotState> states)
     {
         this.states = states;
     }
@@ -25,14 +22,12 @@ public class WaitForOpportunity implements StateDecider
     @Override
     public BotState decideOnState(Match match)
     {
+        int minimumAmountOfCards = Math.min(7, match.startingLoadout().size() * 3/5);
         Player currentPlayer = match.activePlayerByID(match.currentTurn());
         int playerProgress = match.currentPlayerPosition().progress();
         int maxProgress = match.board().maxProgress();
-        if(match.numberRounds() < minimumOfRoundsPassed)
-        {
-            return new WaitingState();
-        }
-        if(currentPlayer.loadout().hand().size() < minimumAmountOfCards
+
+		if(currentPlayer.loadout().hand().size() < minimumAmountOfCards
                 && playerProgress <= (maxProgress - (maxProgress/3)))
         {
             return new WaitingState();
