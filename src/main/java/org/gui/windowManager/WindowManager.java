@@ -45,10 +45,9 @@ public class WindowManager
 
 	private void createMenu()
 	{
-		MenuFrame menuFrame = new MenuFrame(this);
+		menuFrame = new MenuFrame(this);
 		menuFrame.setSize(1200,650);
 		menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-		this.menuFrame = menuFrame;
 	}
 
 	public void createGame()

@@ -1,5 +1,6 @@
 package org.gui.match;
 
+import org.controller.MatchController;
 import org.gui.menu.MenuType;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
@@ -17,16 +18,19 @@ public class NavigationPanel extends JPanel
 	private static final Color MOUSE_ENTERED_BUTTON_COLOR = Gallery.SIGNATURE_BLUE;
 	private static final int BUTTON_WIDTH = 200;
 	private static final int BUTTON_HEIGHT = 40;
+	private static final Gallery gallery = Gallery.galleryInstance();
+	private final MatchController matchController;
+	private final MatchPanel matchPanel;
 
 	private JButton transcriptToClipboard;
 
-	Gallery gallery = Gallery.galleryInstance();
 
 	boolean buttonIsClickable = true;
 
-	public NavigationPanel(MatchPanel matchPanel)
+	public NavigationPanel(MatchPanel matchPanel, MatchController matchController)
 	{
-
+		this.matchPanel = matchPanel;
+		this.matchController = matchController;
 		this.setLayout(new FlowLayout(FlowLayout.LEFT));
 
 		this.setOpaque(false);
@@ -34,23 +38,23 @@ public class NavigationPanel extends JPanel
 		back.setIcon(gallery.getIcon(1));
 		back.addActionListener(_ ->
 		{
-			matchPanel.controller().pauseMatch();
-			matchPanel.windowManager.closeSaveSlotsDialog();
-			matchPanel.windowManager.closeManualDialog();
-			matchPanel.windowManager.showMenu(MenuType.MAIN);
+			matchController.pauseMatch();
+			matchPanel.windowManager().closeSaveSlotsDialog();
+			matchPanel.windowManager().closeManualDialog();
+			matchPanel.windowManager().showMenu(MenuType.MAIN);
 		});
 
 		JButton save = createButton("Spiel speichern");
 		save.setIcon(gallery.getIcon(4));
-		save.addActionListener(_ -> matchPanel.windowManager.showSaveSlots());
+		save.addActionListener(_ -> matchPanel.windowManager().showSaveSlots());
 		JButton rules = createButton("Spielregeln");
 		rules.setIcon(gallery.getIcon(2));
-		rules.addActionListener(_ -> matchPanel.windowManager.showManuel());
+		rules.addActionListener(_ -> matchPanel.windowManager().showManuel());
 		JButton reverse = createButton("Zug zurücksetzen");
 		reverse.setIcon(gallery.getIcon(0));
 		reverse.addActionListener(_ ->
 		{
-			if(buttonIsClickable && !matchPanel.controller().isGameOver())
+			if(buttonIsClickable && !matchController.isGameOver())
 			{
 				reverse.setBackground(new Color(86, 215, 97));
 				matchPanel.resetTurn();
@@ -60,7 +64,7 @@ public class NavigationPanel extends JPanel
 				reverse.setBackground(Color.RED);
 			}
 		});
-		JButton endTurn = configEndTurnButton(matchPanel);
+		JButton endTurn = configEndTurnButton();
 
 
 		transcriptToClipboard = createButton("Transkript");
@@ -76,13 +80,13 @@ public class NavigationPanel extends JPanel
 		this.add(transcriptToClipboard);
 	}
 
-	JButton configEndTurnButton(MatchPanel matchPanel)
+	JButton configEndTurnButton()
 	{
 		JButton endTurn = createButton("Zug beenden");
 		endTurn.setIcon(gallery.getIcon(3));
 		endTurn.addActionListener(_ ->
 		{
-			if (buttonIsClickable && !matchPanel.controller().isGameOver())
+			if (buttonIsClickable && !matchController.isGameOver())
 			{
 				endTurn.setBackground(new Color(86, 215, 97));
 				matchPanel.endTurn();

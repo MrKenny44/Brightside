@@ -22,19 +22,20 @@ public class SouthPanel extends JPanel
 	private static final int DRAW_PANEL_WIDTH = 400;
 	private static final int DRAW_PANEL_HEIGHT = 250;
 
+	private final transient Gallery gallery = Gallery.galleryInstance();
+	private final transient BufferedImage cardBack = Gallery.loadPicture("/cards/CardBack.png");
+	private final transient MatchController controller;
+
 	private final CardsPanel cardsPanel;
-	private final Gallery gallery = Gallery.galleryInstance();
 	private final JLabel drawPileNumber = new JLabel();
 	private final JLabel discardPileNumber = new JLabel();
-	private final BufferedImage cardBack = Gallery.loadPicture("/cards/CardBack.png");
-	private final MatchController controller;
 
 	public SouthPanel(MatchPanel matchPanel, MatchController controller)
 	{
 		this.controller = controller;
 		this.setLayout(new BorderLayout());
 		this.setOpaque(false);
-		this.cardsPanel = new CardsPanel(matchPanel);
+		this.cardsPanel = new CardsPanel(matchPanel, controller);
 
 		setupPiles();
 
@@ -94,7 +95,7 @@ public class SouthPanel extends JPanel
 		JLabel textLabel = new JLabel(text);
 		textLabel.setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
 		textLabel.setForeground(Color.BLACK);
-		textLabel.setHorizontalAlignment(JLabel.CENTER);
+		textLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		textPanel.add(textLabel);
 		pile.add(textPanel, BorderLayout.NORTH);
 
@@ -118,8 +119,8 @@ public class SouthPanel extends JPanel
 		int drawPileSize = loadout.getDrawPile().size();
 		int discardPileSize = loadout.getDiscardPile().size();
 
-		drawPileNumber.setText(""+drawPileSize);
-		discardPileNumber.setText(""+discardPileSize);
+		drawPileNumber.setText(Integer.toString(drawPileSize));
+		discardPileNumber.setText(Integer.toString(discardPileSize));
 		this.revalidate();
 		this.repaint();
 	}
