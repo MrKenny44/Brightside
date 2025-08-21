@@ -14,129 +14,109 @@ import org.model.player.ComputerPlayer;
 
 import java.util.*;
 
+import static org.keyfigures.PlayerKeyFigure.*;
+
 public class PlayerKeyFigureSystem
 {
     int iterations;
     List<ComputerPlayer> selectedComputerPlayers;
+    CSVCreator csv;
 
-    Map<String, KeyFigureHolder> accumulatedStatistics;
+    private final String printPrefix = "KeyFigureSystem: \t";
+
+
 
     public PlayerKeyFigureSystem(int iterations, List<ComputerPlayer> cpuPlayers)
     {
         this.iterations = iterations;
-        this.accumulatedStatistics = new HashMap<>();
-        for (ComputerPlayer cpuPlayer : cpuPlayers)
-        {
-            if(nameIsPresentAsKey(cpuPlayer.name()))
-            {
-                accumulatedStatistics
-                    .get(cpuPlayer.name())
-                    .incrementNumberOfBotsWithSameStrategy(1);
-            }
-            else
-            {
-                KeyFigureHolder holder = new KeyFigureHolder();
-                this.accumulatedStatistics.put(cpuPlayer.name(), holder);
-            }
-        }
         this.selectedComputerPlayers = cpuPlayers;
-    }
-
-    private boolean nameIsPresentAsKey(String name)
-    {
-        return accumulatedStatistics.containsKey(name);
+        csv = new CSVCreator();
     }
 
     public static void main(String[] args)
     {
-        List<ComputerPlayer> cpuPlayers = selectAllPossibleClosedBots();
-        PlayerKeyFigureSystem test = new PlayerKeyFigureSystem(1, cpuPlayers);
-        test.runSimulations();
+        List<ComputerPlayer> computerPlayers = selectCPUPlayersOnlyIncludes(List.of("Navi", "Pirat"));
+        //List<ComputerPlayer> cpuPlayers = selectAllPossibleClosedBots();
+        //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
+        List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
+        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(1, computerPlayers);
+        keyFigureSystem.runSimulations();
     }
 
-    public void runSimulations()
+    private void runSimulations()
     {
         int currentIteration = 1;
+        createCSVFile();
         while(currentIteration <= iterations)
         {
-            System.out.println("KeyFigureSystem: \tPlaying Game Nr " + currentIteration);
+            System.out.println(printPrefix + "Playing Game Nr " + currentIteration);
 
             MatchController controller = setupMatchAndController();
-			controller.startMatch();
-			while (!controller.isGameOver())
+            controller.startMatch();
+
+            while (!controller.isGameOver())
             {
                 Thread.onSpinWait();
             }
+
             BoardStatistics statistics = controller.boardStatistics();
-            extractStatistics(statistics);
+            extractStatisticsAndWriteCSV(statistics, currentIteration);
 
             currentIteration++;
         }
-        System.out.println("KeyFigureSystem: \tFinished  " + iterations + " iterations");
-        computeKeyFigures();
-        for(Map.Entry<String, KeyFigureHolder> playerNameToStats : accumulatedStatistics.entrySet())
-        {
-            System.out.printf(
-                "%s\t%s%n",
-                playerNameToStats.getKey(),
-                playerNameToStats.getValue().keyFigures);
-        }
-        System.out.println("KeyFigureSystem: \tFinished creating key figures");
-        createCSVFile();
-        System.out.println("KeyFigureSystem: \tCSV-file created");
-
+        csv.closeWriter();
+        System.out.println(printPrefix + "Finished  " + iterations + " iterations");
     }
 
-    public void computeKeyFigures()
+
+
+    private void createCSVFile()
     {
-        for(KeyFigureHolder holder : accumulatedStatistics.values())
-        {
-            holder.createKeyFigures();
-        }
-    }
-
-    public void createCSVFile()
-    {
-        System.out.println("Creating CSV file");
-        String[][] strFigures = formatKeyFiguresToStrings();
-
-
-        //TODO: return list
+        System.out.println(printPrefix + "Creating CSV file");
         String[] keys = PlayerKeyFigure.stringValues();
-        String[] keysWithName = new String[keys.length+1];
-        keysWithName[0] = "NAME";
-		System.arraycopy(keys, 0, keysWithName, 1, keys.length);
-        CSVCreator.writeLineByLine(keysWithName, strFigures, false);
-        System.out.println("CSV file has been created!");
+        csv.createCSVFile(keys);
+        System.out.println(printPrefix + "CSV file has been created!");
     }
 
-    private String[][] formatKeyFiguresToStrings()
-    {
-        PlayerKeyFigure[] keyFigures = PlayerKeyFigure.values();
-        String[][] strFigures = new String[accumulatedStatistics.size()][keyFigures.length+1];
-        int row = 0;
-        for (String key : accumulatedStatistics.keySet())
-        {
-            strFigures[row][0] = key;
-            for (PlayerKeyFigure figure : keyFigures)
-            {
-                strFigures[row][figure.ordinal()+1] = accumulatedStatistics.get(key)
-                    .keyFigures[figure.ordinal()] + "";
-            }
-            row++;
-        }
-        return strFigures;
-    }
 
-    private void extractStatistics(BoardStatistics statistics)
+    private void extractStatisticsAndWriteCSV(BoardStatistics statistics, int currentIteration)
     {
+        int numberPlayers = selectedComputerPlayers.size();
+        int numberKeys = PlayerKeyFigure.values().length;
+        String[][] values = new String[numberPlayers][numberKeys];
+
+        int currStatisticIndex = 0;
         for(int id : statistics.playerStats().keySet())
         {
             StatHolder holder = statistics.playerStats().get(id);
+            String[] playerKeyFigures = new String[numberKeys];
+
             String playerName = statistics.findPlayerName(id);
-            accumulatedStatistics.get(playerName).passKeyFigures(holder);
+            playerKeyFigures[NAME.ordinal()] = playerName;
+            playerKeyFigures[ITERATION.ordinal()] = currentIteration + "";
+            playerKeyFigures[PLACE.ordinal()] = holder.place() + "";
+            playerKeyFigures[MEAN_PROCESSING_TIME.ordinal()] = holder.meanProcessingTime() + "";
+            playerKeyFigures[MEDIAN_PROCESSING_TIME.ordinal()] = holder.medianProcessingTime() + "";
+            playerKeyFigures[PATH_WALKED.ordinal()] = holder.pathWalked() + "";
+            playerKeyFigures[TURNS_PLAYED.ordinal()] = holder.turnsPlayed() + "";
+            playerKeyFigures[FORWARD_MOVEMENTS.ordinal()] = holder.forwardMovements() + "";
+            playerKeyFigures[SIDEWAYS_MOVEMENTS.ordinal()] = holder.sidewaysMovements() + "";
+            playerKeyFigures[BACKWARDS_MOVEMENTS.ordinal()] = holder.backwardsMovements() + "";
+            playerKeyFigures[HITS_ON_SHIPS.ordinal()] = holder.hitsOnShips() + "";
+            playerKeyFigures[TARGETED_BY_SHIPS.ordinal()] = holder.targetedByShips() + "";
+            playerKeyFigures[CLEAR_MINES.ordinal()] = holder.clearMines() + "";
+            playerKeyFigures[DESTROYED_MINES.ordinal()] = holder.destroyedMines() + "";
+            playerKeyFigures[DESTROYED_ROCKS.ordinal()] = holder.destroyedRocks() + "";
+            playerKeyFigures[DAMAGE_MINES.ordinal()] = holder.damageMines() + "";
+            playerKeyFigures[MINE_COLLISIONS.ordinal()] = holder.mineCollisions() + "";
+            playerKeyFigures[ROCK_COLLISIONS.ordinal()] = holder.rockCollisions() + "";
+            values[currStatisticIndex] = playerKeyFigures;
+            currStatisticIndex++;
         }
+        System.out.println(printPrefix + "Writing CSV file records for iteration: " + currentIteration);
+        csv.writeLineByLine(values, false, false);
     }
+
 
     private MatchController setupMatchAndController()
     {
@@ -148,8 +128,39 @@ public class PlayerKeyFigureSystem
         return new MatchController(match, 1);
     }
 
+    private static List<ComputerPlayer> selectCPUPlayersWithExclusion(List<String> excludedNames)
+    {
+        List<ComputerPlayer> cpuPlayers = new ArrayList<>();
+        BotConfigLoader config = new BotConfigLoader();
+        for (BotConfigElement bot : config.elements())
+        {
+            if(!excludedNames.contains(bot.displayName()))
+            {
+                ComputerPlayer cpu = bot.createComputerPlayer();
+                cpuPlayers.add(cpu);
+            }
+        }
+        return cpuPlayers;
+    }
 
-	private static List<ComputerPlayer> selectAllPossibleCPUPlayers()
+    private static List<ComputerPlayer> selectCPUPlayersOnlyIncludes(List<String> includedNames)
+    {
+        List<ComputerPlayer> cpuPlayers = new ArrayList<>();
+        BotConfigLoader config = new BotConfigLoader();
+        for (BotConfigElement bot : config.elements())
+        {
+            if(includedNames.contains(bot.displayName()))
+            {
+                ComputerPlayer cpu = bot.createComputerPlayer();
+                cpuPlayers.add(cpu);
+            }
+        }
+        return cpuPlayers;
+    }
+
+
+
+    private static List<ComputerPlayer> selectAllCPUPlayers()
     {
         List<ComputerPlayer> cpuPlayers = new ArrayList<>();
         BotConfigLoader config = new BotConfigLoader();
@@ -161,9 +172,9 @@ public class PlayerKeyFigureSystem
         return cpuPlayers;
     }
 
-    private static List<ComputerPlayer> selectAllPossibleClosedBots()
+    private static List<ComputerPlayer> selectAllClosedBots()
     {
-        List<ComputerPlayer> cpuPlayers = selectAllPossibleCPUPlayers();
+        List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
         List<ComputerPlayer> selected = new ArrayList<>();
         for (ComputerPlayer bot : cpuPlayers)
         {
@@ -175,9 +186,9 @@ public class PlayerKeyFigureSystem
         return selected;
     }
 
-    private static List<ComputerPlayer> selectAllPossibleAdaptiveBots()
+    private static List<ComputerPlayer> selectAllPAdaptiveBots()
     {
-        List<ComputerPlayer> cpuPlayers = selectAllPossibleCPUPlayers();
+        List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
         List<ComputerPlayer> selected = new ArrayList<>();
         for (ComputerPlayer bot : cpuPlayers)
         {
@@ -188,6 +199,4 @@ public class PlayerKeyFigureSystem
         }
         return selected;
     }
-
-
 }

@@ -9,24 +9,41 @@ import java.util.Date;
 
 public class CSVCreator
 {
-	public static final String CSV_FOLDER = "src/csv";
+	private final String CSV_FOLDER = "src/csv";
+	private String fileName;
+	private CSVWriter writer;
 
-	public static void writeLineByLine(String[] keys, String[][] vals, boolean withQuotes)
+
+	public void closeWriter()
 	{
-		File directory = new File(CSV_FOLDER);
-		if(!directory.exists() && !directory.mkdir())
+		try
 		{
-			throw new RuntimeException("Couldn't create folder " + CSV_FOLDER);
+			writer.close();
+		}
+		catch(IOException e)
+		{
+			throw new RuntimeException(e);
 		}
 
-		String fileName = new Date().getTime() + ".csv";
-		File file = new File(CSV_FOLDER + File.separator + fileName);
-		try (CSVWriter writer = new CSVWriter(new FileWriter(file)))
+	}
+
+	public void writeLineByLine(String[][] vals, boolean withQuotes, boolean closeAfter)
+	{
+		if(fileName == null || writer == null)
 		{
-			writer.writeNext(keys);
+			throw new IllegalStateException("CSV file has not been created");
+		}
+		try
+		{
 			for(String[] line : vals)
 			{
 				writer.writeNext(line, withQuotes);
+			}
+			writer.flush();
+
+			if(closeAfter)
+			{
+				writer.close();
 			}
 		}
 		catch(IOException e)
@@ -34,5 +51,28 @@ public class CSVCreator
 			throw new RuntimeException(e);
 		}
 	}
+
+	public void createCSVFile(String[] keys)
+	{
+		File directory = new File(CSV_FOLDER);
+		if(!directory.exists() && !directory.mkdir())
+		{
+			throw new RuntimeException("Couldn't create folder " + CSV_FOLDER);
+		}
+		fileName = new Date().getTime() + ".csv";
+		File file = new File(CSV_FOLDER + File.separator + fileName);
+		try
+		{
+			writer = new CSVWriter(new FileWriter(file));
+			writer.writeNext(keys);
+			writer.flush();
+		}
+		catch(IOException e)
+		{
+			throw new RuntimeException(e);
+		}
+	}
+
+
 
 }

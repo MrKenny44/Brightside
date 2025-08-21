@@ -31,7 +31,7 @@ public class MatchController
 
 	private IncompleteMove ongoingMove = new IncompleteMove();
 
-	private int botThinkTimeMs = 1000;
+	private int botSchedulingDelay = 1000;
 
 	private volatile boolean computerPlayerProcessing = false;
 	private volatile boolean checkingPlayer = false;
@@ -44,10 +44,10 @@ public class MatchController
 		this.matchCaretaker = new Caretaker(match);
 	}
 
-	public MatchController(Match match, int botThinkTimeMs)
+	public MatchController(Match match, int botSchedulingDelay)
 	{
 		this(match);
-		this.botThinkTimeMs = botThinkTimeMs;
+		this.botSchedulingDelay = botSchedulingDelay;
 	}
 
 	public void registerObserver(MatchObserver observer)
@@ -77,15 +77,20 @@ public class MatchController
 	{
 		checkingPlayer = true;
 		computerPlayerProcessing = false;
-		if(!isPaused)
+		if(isPaused ||  isGameOver())
+		{
+			botExecutor.shutdown();
+		}
+		else
 		{
 			if (currentPlayerIsComputer() && !computerPlayerProcessing)
 			{
 				notifyObservers(UIState.COMPUTING);
 				computerPlayerProcessing = true;
 				botExecutor.schedule(this::handleComputerPlayer,
-					botThinkTimeMs,
+					botSchedulingDelay,
 					TimeUnit.MILLISECONDS);
+
 			}
 			else
 			{
@@ -93,11 +98,6 @@ public class MatchController
 				notifyObservers(UIState.IDLE);
 			}
 		}
-		else
-		{
-			botExecutor.shutdown();
-		}
-
 	}
 
 	private void executeMove()
