@@ -103,8 +103,8 @@ public class FieldPanel extends JPanel
 			case Ship ship ->
 			{
 				int playerIndex
-						= controller
-							.findPlayerIndex((controller.activePlayerByID(ship.playerID())));
+						= matchController
+							.findPlayerIndex((matchController.activePlayerByID(ship.playerID())));
 				showsShipOfCurrentPlayer
 					= ( playerIndex == matchController
 					.findPlayerIndex(matchController.currentPlayer()));
