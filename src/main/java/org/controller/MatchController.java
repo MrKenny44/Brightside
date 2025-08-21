@@ -54,7 +54,7 @@ public class MatchController
 		observers.remove(observer);
 	}
 
-	public void notifyObservers(UIState uiState)
+	private void notifyObservers(UIState uiState)
 	{
 		for (MatchObserver observer : observers)
 		{

@@ -68,6 +68,7 @@ public class Match implements MementoOriginator
 		AutoSaving.autoSave(this);
 	}
 
+	@Deprecated
 	public boolean executeMove(Move move)
 	{
 		boolean winning = false;
