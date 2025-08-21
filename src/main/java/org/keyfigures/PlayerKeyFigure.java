@@ -22,6 +22,11 @@ public enum PlayerKeyFigure
 	MINE_COLLISIONS,
 	ROCK_COLLISIONS;
 
+	/* average ranking during match
+	* inactive turns
+	* amount of times a bot has been first
+	*
+	*/
 
 	public static String[] stringValues()
 	{
