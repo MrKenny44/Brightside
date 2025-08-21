@@ -9,6 +9,7 @@ import org.model.player.*;
 import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
+import org.observer.ObserverSubject;
 import org.observer.UIState;
 import org.saveload.Persistence;
 
@@ -21,8 +22,13 @@ import java.util.concurrent.TimeUnit;
 /**
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
  * Informationen an die grafische Oberfläche.</p>
+ *
+ * <p>Die Klasse ist Teil des <strong>Observer Patterns</strong>. Als {@link ObserverSubject}
+ * verwaltet diese Klasse die {@link MatchObserver}. Dahingehend registrieren sich Observer bei dem
+ * MatchController wodurch sie bei Änderungen des internen Zustands benachrichtigt und automatisch
+ * aktualisiert werden.</p>
  */
-public class MatchController
+public class MatchController implements ObserverSubject
 {
 	private final Match match;
 	private final Executor botExecutor = new Executor();
@@ -50,27 +56,30 @@ public class MatchController
 		this.botSchedulingDelay = botSchedulingDelay;
 	}
 
+	@Override
 	public void registerObserver(MatchObserver observer)
 	{
 		observers.add(observer);
 	}
 
+	@Override
 	public void removeObserver(MatchObserver observer)
 	{
 		observers.remove(observer);
 	}
 
-	public void startMatch()
-	{
-		checkAndHandleNextPlayer();
-	}
-
-	private void notifyObservers(UIState uiState)
+	@Override
+	public void notifyObservers(UIState uiState)
 	{
 		for (MatchObserver observer : observers)
 		{
 			observer.update(uiState);
 		}
+	}
+
+	public void startMatch()
+	{
+		checkAndHandleNextPlayer();
 	}
 
 	private void checkAndHandleNextPlayer()

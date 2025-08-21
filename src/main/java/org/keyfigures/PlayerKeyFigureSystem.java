@@ -40,8 +40,14 @@ public class PlayerKeyFigureSystem
 
     public static void main(String[] args)
     {
-        //List<ComputerPlayer> cpuPlayers = selectCPUPlayersOnlyIncludes(List.of("Navi", "Pirat", "Leuchtturm", "Spielverderber", "Mal-so-mal-so", "Tunnelblick", "KomBo"));
-        //List<ComputerPlayer> cpuPlayers = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder", "Stratege", "Zweistein", "KomBo"));
+        /*List<ComputerPlayer> cpuPlayers
+            = selectCPUPlayersOnlyIncludes(List.of(
+                "Navi", "Pirat",
+            "Leuchtturm", "Spielverderber",
+            "Mal-so-mal-so", "Tunnelblick", "KomBo")); */
+        //List<ComputerPlayer> cpuPlayers
+        // = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
+        //    "Stratege", "Zweistein", "KomBo"));
         //cpuPlayers.addAll(selectCPUPlayersOnlyIncludes(Collections.singletonList("KomBo")));
         List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
         //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
