@@ -47,7 +47,7 @@ public class PlayerKeyFigureSystem
         //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
         //List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
         PlayerKeyFigureSystem keyFigureSystem
-            = new PlayerKeyFigureSystem(30, cpuPlayers);
+            = new PlayerKeyFigureSystem(5, cpuPlayers);
         keyFigureSystem.runSimulations();
     }
 

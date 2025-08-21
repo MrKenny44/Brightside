@@ -17,17 +17,16 @@ public class MoveTree
 
     MoveTreeNode highestScoreNode;
 
-    BotStrategy strategy;
+    private BotStrategy strategy;
 
     // tree optimization parameters
-    private final int minimumScore = -10;
-    public final int decisionThreshold = 1;
-    private int maxNumberOfSequentialMoves = 7;
+    private int minimumScore = -10; /// min. Score damit der Tree einen weiteren Knoten erzeugt.
+    private int decisionThreshold = 1; /// min. Score damit ein Move ausgespielt wird
+    private int maxNumberOfSequentialMoves = 7; /// Maximale Anzahl an Moves die gespielt werden
 
-    boolean containsWinningMove = false;
-    public int currentNumberOfNodes = 0;
+    private boolean containsWinningMove = false;
 
-    boolean timeout = false;
+    private boolean timeout = false;
 
     public MoveTree(MatchSimulation matchSimulation, BotStrategy botStrategy)
     {
@@ -43,13 +42,41 @@ public class MoveTree
                     BotStrategy botStrategy,
                     int maxNumberOfSequentialMoves)
     {
+        init(botStrategy);
+        this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
+        startTimer(10);
+        buildTree(root, matchSimulation);
+    }
+
+    public MoveTree(MatchSimulation matchSimulation,
+                    BotStrategy botStrategy,
+                    int maxNumberOfSequentialMoves, int minimumScore)
+    {
+        init(botStrategy);
+        this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
+        this.minimumScore = minimumScore;
+        startTimer(10);
+        buildTree(root, matchSimulation);
+    }
+
+    public MoveTree(MatchSimulation matchSimulation,
+                    BotStrategy botStrategy,
+                    int maxNumberOfSequentialMoves, int minimumScore, int decisionThreshold)
+    {
+        init(botStrategy);
+        this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
+        this.minimumScore = minimumScore;
+        this.decisionThreshold = decisionThreshold;
+        startTimer(10);
+        buildTree(root, matchSimulation);
+    }
+
+    private void init(BotStrategy botStrategy)
+    {
         this.root = new MoveTreeNode(null);
         this.root.setScore(0);
         this.highestScoreNode = root;
         this.strategy = botStrategy;
-        this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
-        startTimer(10);
-        buildTree(root, matchSimulation);
     }
 
     public void startTimer(int delay)
@@ -72,7 +99,6 @@ public class MoveTree
     {
         if(!timeout)
         {
-            currentNumberOfNodes++;
             if(containsWinningMove)
             {
                 return;
