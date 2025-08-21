@@ -296,7 +296,7 @@ class MatchTest
 	@Test
 	void an_active_player_can_be_found_by_their_id()
 	{
-		Player actualPlayer = match.findPlayerInActives(match.currentTurn());
+		Player actualPlayer = match.activePlayerByID(match.currentTurn());
 		assertEquals(match.currentTurn(), actualPlayer.getPlayerID());
 	}
 
@@ -304,15 +304,15 @@ class MatchTest
 	void if_player_id_is_not_present_find_player_in_actives_returns_null()
 	{
 		int notAPlayer = 452342342;
-		Player actualPlayer = match.findPlayerInActives(notAPlayer);
+		Player actualPlayer = match.activePlayerByID(notAPlayer);
 		assertNull(actualPlayer);
 	}
 
 	@Test
 	void if_player_id_is_present_find_player_by_id_finds_player()
 	{
-		Player actualPlayer = match.findPlayerInActives(match.currentTurn());
-		Player player = match.findPlayerByID(actualPlayer.getPlayerID());
+		Player actualPlayer = match.activePlayerByID(match.currentTurn());
+		Player player = match.activePlayerByID(actualPlayer.getPlayerID());
 		assertEquals(actualPlayer, player);
 	}
 
@@ -320,7 +320,7 @@ class MatchTest
 	void if_player_id_is_not_present_find_player_by_id_returns_null()
 	{
 		int notAPlayer = 452342342;
-		Player player = match.findPlayerByID(notAPlayer);
+		Player player = match.activePlayerByID(notAPlayer);
 		assertNull(player);
 	}
 }

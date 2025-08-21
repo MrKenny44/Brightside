@@ -288,7 +288,7 @@ public class ConsoleUI implements MatchObserver
     private void showBoard()
     {
         Printer.printBoard(
-                controller.activePlayers(),
+                controller.allActivePlayerIDs(),
                 controller.board(),
                 controller.maxLane(),
                 controller.maxProgress());

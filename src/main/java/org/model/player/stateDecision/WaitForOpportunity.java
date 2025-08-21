@@ -25,7 +25,7 @@ public class WaitForOpportunity implements StateDecider
     @Override
     public BotState decideOnState(Match match)
     {
-        Player currentPlayer = match.findPlayerInActives(match.currentTurn());
+        Player currentPlayer = match.activePlayerByID(match.currentTurn());
         int playerProgress = match.currentPlayerPosition().progress();
         int maxProgress = match.board().maxProgress();
         if(match.numberRounds() < minimumOfRoundsPassed)

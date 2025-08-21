@@ -100,7 +100,7 @@ public class MoveTreeTest
                 new ForwardOne(), new ForwardOne());
         matchSim.createSimulation(match);
         matchSim.getSimulation()
-                .findPlayerInActives(matchSim.getSimulation().currentTurn())
+                .activePlayerByID(matchSim.getSimulation().currentTurn())
                 .loadout()
                 .drawCards(10);
         MoveTree moveTree = new MoveTree(matchSim, botStrategy, 4);

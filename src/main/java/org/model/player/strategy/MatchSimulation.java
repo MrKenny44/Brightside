@@ -36,7 +36,7 @@ public class MatchSimulation
         if(actualCard != null)
         {
             simulation.executeMove(move);
-            simulation.findPlayerInActives(simulation.currentTurn())
+            simulation.activePlayerByID(simulation.currentTurn())
                     .loadout()
                     .playCard(actualCard);
         }
@@ -61,7 +61,7 @@ public class MatchSimulation
     {
         Map<Card, List<Move>> moveMap = new HashMap<>();
         MoveFactory mf = new MoveFactory();
-        List<Card> hand = simulation.findPlayerInActives(simulation.currentTurn())
+        List<Card> hand = simulation.activePlayerByID(simulation.currentTurn())
                 .loadout()
                 .hand();
         if(hand == null || hand.isEmpty())
@@ -107,7 +107,7 @@ public class MatchSimulation
 
     private Card findEquivalentCard(Card played)
     {
-        for (Card c : simulation.findPlayerInActives(simulation.currentTurn())
+        for (Card c : simulation.activePlayerByID(simulation.currentTurn())
                 .loadout()
                 .hand())
         {

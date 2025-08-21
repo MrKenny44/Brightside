@@ -145,9 +145,7 @@ public class PlayerKeyFigureSystem
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();
-        MatchController controller = new MatchController(match);
-        controller.setBotThinkTimeMs(1);
-        return controller;
+        return new MatchController(match, 1);
     }
 
 

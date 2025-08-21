@@ -90,7 +90,7 @@ public class Match implements MementoOriginator
 	{
 		if(!isOver())
 		{
-			findPlayerInActives(currentTurn).loadout().drawCards(2);
+			activePlayerByID(currentTurn).loadout().drawCards(2);
 			board.boardStatistics().incrementTurnsPlayed(currentTurn);
 			if(removeWinnerCurrentPlayer())
 			{
@@ -117,7 +117,7 @@ public class Match implements MementoOriginator
 		}
 	}
 
-	public Player findPlayerInActives(int id)
+	public Player activePlayerByID(int id)
 	{
 		for(Player player : players)
 		{
@@ -201,18 +201,6 @@ public class Match implements MementoOriginator
 	public List<Player> players()
 	{
 		return players;
-	}
-
-	public Player findPlayerByID(int id)
-	{
-		for (Player player : players)
-		{
-			if (player.getPlayerID() == id)
-			{
-				return player;
-			}
-		}
-		return null;
 	}
 
 	public List<Integer> activePlayers()
@@ -344,7 +332,7 @@ public class Match implements MementoOriginator
 
 	private Player currentPlayer()
 	{
-		return findPlayerInActives(currentTurn);
+		return activePlayerByID(currentTurn);
 	}
 
 	public int maxLane()

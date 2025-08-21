@@ -44,6 +44,12 @@ public class MatchController
 		this.matchCaretaker = new Caretaker(match);
 	}
 
+	public MatchController(Match match, int botThinkTimeMs)
+	{
+		this(match);
+		this.botThinkTimeMs = botThinkTimeMs;
+	}
+
 	public void registerObserver(MatchObserver observer)
 	{
 		observers.add(observer);
@@ -183,6 +189,10 @@ public class MatchController
 		checkAndHandleNextPlayer();
 	}
 
+	// Playing cards should be the concern of the Match.
+	// The part of this that is not observer notifications, saving, or scheduling,
+	// should not be here.
+	@Deprecated
 	private void handleComputerPlayer()
 	{
 		checkingPlayer = false;
@@ -205,6 +215,8 @@ public class MatchController
 		endTurn();
 	}
 
+	// Separate out the deferral to bot decision-making and scheduling
+	@Deprecated
 	private List<CardMoveRelation> selectMoves()
 	{
 		long startingTime = System.currentTimeMillis();
@@ -217,6 +229,9 @@ public class MatchController
 		return selectedComputerMoves;
 	}
 
+	// If it becomes necessary to find a card in a bot's hand, that is _like_ a given card
+	// - but not identical - then that should go in loadout
+	@Deprecated
 	private Card findEquivalentCard(Card played)
 	{
 		for (Card c : currentHand())
@@ -243,12 +258,14 @@ public class MatchController
 
 	public Player currentPlayer()
 	{
-		return match.findPlayerInActives(match.currentTurn());
+		return match.activePlayerByID(match.currentTurn());
 	}
 
+	// Callers should just call currentPlayer().hand()
+	@Deprecated
 	public List<Card> currentHand()
 	{
-		return match.findPlayerInActives(match.currentTurn()).loadout().hand();
+		return match.activePlayerByID(match.currentTurn()).loadout().hand();
 	}
 
 	public List<Coordinate> possibleTargetsForCard(Card card)
@@ -299,17 +316,17 @@ public class MatchController
 
 	public boolean currentPlayerIsHuman()
 	{
-		return currentPlayer() instanceof HumanPlayer;
+		return currentPlayer().isHuman();
 	}
 
 	public boolean currentPlayerIsComputer()
 	{
-		return currentPlayer() instanceof ComputerPlayer;
+		return currentPlayer().isComputer();
 	}
 
 	public int findPlayerIndex(int id)
 	{
-		return match.players().indexOf(match.findPlayerByID(id));
+		return match.players().indexOf(match.activePlayerByID(id));
 	}
 
 	public int findPlayerIndex(Player player)
@@ -317,17 +334,20 @@ public class MatchController
 		return match.players().indexOf(player);
 	}
 
-	public Player findPlayerByID(int id)
+	public Player activePlayerByID(int id)
 	{
-		return match.findPlayerByID(id);
+		return match.activePlayerByID(id);
 	}
 
 	public boolean computerPlayerIsProcessing()
 	{
 		return computerPlayerProcessing;
 	}
-
-	public boolean playerIsBeingChecked()
+	
+	// If only the tests need to know this, then no one needs to know this.
+	// These guard flags look like a haphazard synchronization lock anyway.
+	@Deprecated
+	boolean playerIsBeingChecked()
 	{
 		return checkingPlayer;
 	}
@@ -337,12 +357,7 @@ public class MatchController
 		isPaused = true;
 	}
 
-	public void setBotThinkTimeMs(int delay)
-	{
-		this.botThinkTimeMs = delay;
-	}
-
-	public List<Integer> activePlayers()
+	public List<Integer> allActivePlayerIDs()
 	{
 		return match.activePlayers();
 	}

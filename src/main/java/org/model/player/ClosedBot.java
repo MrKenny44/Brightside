@@ -8,7 +8,6 @@ import org.model.player.strategy.CardMoveRelation;
 import org.util.UnderConstruction;
 
 import java.util.List;
-import java.util.Optional;
 
 public class ClosedBot implements ComputerPlayer
 {
@@ -94,6 +93,18 @@ public class ClosedBot implements ComputerPlayer
 	public boolean isHolding(Card playedCard)
 	{
 		throw new UnderConstruction();
+	}
+
+	@Override
+	public boolean isHuman()
+	{
+		return true;
+	}
+
+	@Override
+	public boolean isComputer()
+	{
+		return true;
 	}
 
 	@Override

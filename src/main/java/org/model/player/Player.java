@@ -4,7 +4,6 @@ import org.model.cards.Card;
 import org.model.match.Loadout;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface Player
 {
@@ -25,4 +24,8 @@ public interface Player
 	int handSize();
 
 	boolean isHolding(Card playedCard);
+
+	boolean isHuman();
+
+	boolean isComputer();
 }

@@ -127,6 +127,18 @@ public class AdaptiveBot implements ComputerPlayer
 		throw new UnderConstruction();
 	}
 
+	@Override
+	public boolean isHuman()
+	{
+		return false;
+	}
+
+	@Override
+	public boolean isComputer()
+	{
+		return true;
+	}
+
 	public StateDecider stateDecider()
     {
         return stateDeciderStrategy;

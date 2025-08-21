@@ -7,6 +7,7 @@ import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
@@ -236,14 +237,9 @@ public class Printer
 
     private static int calculateBoardSpacing(List<Integer> activePlayers)
     {
-        int max = activePlayers.getFirst();
-        for (int playerID : activePlayers)
-        {
-            if (playerID > max)
-            {
-                max = playerID;
-            }
-        }
+        int max = activePlayers.stream()
+        	.max(Comparator.comparingInt(a -> a))
+        	.orElse(0);
         int maxLength = String.valueOf(max).length();
         if(maxLength % 2 != 0)
         {

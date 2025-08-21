@@ -71,7 +71,7 @@ class MatchValidatorTest
 	@Test
 	void if_currentTurn_is_not_in_players_list_validate_should_return_false()
 	{
-		match.players().remove(match.findPlayerInActives(match.currentTurn()));
+		match.players().remove(match.activePlayerByID(match.currentTurn()));
 		assertFalse(validator.validate(match));
 	}
 

@@ -55,7 +55,7 @@ public class Scoreboard extends JPanel
 		for (int i : winners)
 		{
 			int index
-					= controller.findPlayerIndex(controller.findPlayerByID(i));
+					= controller.findPlayerIndex(controller.activePlayerByID(i));
 			ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(index));
 			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
 			rank ++;
@@ -64,7 +64,7 @@ public class Scoreboard extends JPanel
 		if(controller.isGameOver())
 		{
 			int index
-					= controller.findPlayerIndex(controller.activePlayers().getFirst());
+					= controller.findPlayerIndex(controller.allActivePlayerIDs().getFirst());
 			ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(index));
 			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
 		}

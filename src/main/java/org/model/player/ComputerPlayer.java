@@ -1,7 +1,6 @@
 package org.model.player;
 
 import org.model.match.Match;
-import org.model.moves.Move;
 import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;

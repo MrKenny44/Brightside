@@ -76,4 +76,16 @@ public class HumanPlayer implements Player
 		return loadout.isHolding(card);
 	}
 
+	@Override
+	public boolean isHuman()
+	{
+		return true;
+	}
+
+	@Override
+	public boolean isComputer()
+	{
+		return false;
+	}
+
 }
