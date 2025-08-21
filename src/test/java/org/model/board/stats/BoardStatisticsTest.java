@@ -802,7 +802,7 @@ public class BoardStatisticsTest
                 .build();
         MatchController controller = new MatchController(szenario.getSimulation());
         int playerID = szenario.getCurrentPlayer();
-        controller.checkAndHandleNextPlayer();
+        controller.startMatch();
         while (controller.computerPlayerIsProcessing())
         {
             // WAIT FOR PROCESSING
@@ -818,7 +818,7 @@ public class BoardStatisticsTest
                 .build();
         MatchController controller = new MatchController(szenario.getSimulation());
         int playerID = szenario.getCurrentPlayer();
-        controller.checkAndHandleNextPlayer();
+        controller.startMatch();
         while (!controller.isGameOver())
         {
             // WAIT FOR PROCESSING

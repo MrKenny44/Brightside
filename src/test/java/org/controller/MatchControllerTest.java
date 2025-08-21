@@ -194,7 +194,7 @@ class MatchControllerTest
 					.build()
         );
 		int currentPlayer = matchController.currentTurn();
-		matchController.checkAndHandleNextPlayer();
+		matchController.startMatch();
 		while(!matchController.playerIsBeingChecked())
 		{
 			Thread.onSpinWait();

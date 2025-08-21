@@ -84,7 +84,6 @@ public class MatchPanel extends JPanel implements MatchObserver
 		tileChangeTimer = new Timer(LOAD_DELAY, (ActionEvent _) -> this.updateBoardAnimation());
 		tileChangeTimer.start();
 
-		controller.checkAndHandleNextPlayer();
 	}
 
 	@Override
@@ -238,7 +237,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 		if(chosenCard.filter(chosen -> !chosen.equals(card)).isPresent())
 		{
-			controller.resetMoveInProgress();
+			controller.resetOngoingMove();
 			hoverTargets.clear();
 		}
 

@@ -62,8 +62,8 @@ public class PlayerKeyFigureSystem
             System.out.println("KeyFigureSystem: \tPlaying Game Nr " + currentIteration);
 
             MatchController controller = setupMatchAndController();
-            startController(controller);
-            while (!controller.isGameOver())
+			controller.startMatch();
+			while (!controller.isGameOver())
             {
                 Thread.onSpinWait();
             }
@@ -150,13 +150,8 @@ public class PlayerKeyFigureSystem
         return controller;
     }
 
-    private void startController(MatchController controller)
-    {
-        controller.checkAndHandleNextPlayer();
-    }
 
-
-    private static List<ComputerPlayer> selectAllPossibleCPUPlayers()
+	private static List<ComputerPlayer> selectAllPossibleCPUPlayers()
     {
         List<ComputerPlayer> cpuPlayers = new ArrayList<>();
         BotConfigLoader config = new BotConfigLoader();

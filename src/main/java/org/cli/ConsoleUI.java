@@ -73,7 +73,7 @@ public class ConsoleUI implements MatchObserver
             }
         }
         Printer.printMsg("Spiel gestartet", true);
-        controller.checkAndHandleNextPlayer();
+        controller.startMatch();
         while (running)
         {
             if (!controller.computerPlayerIsProcessing())

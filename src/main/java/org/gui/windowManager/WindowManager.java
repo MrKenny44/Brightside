@@ -59,6 +59,7 @@ public class WindowManager
 		this.matchFrame = new MatchFrame(this, this.controller, progress, lane);
 		this.matchFrame.setSize(this.windowWidth, this.windowHeight);
 		showMatch();
+		controller.startMatch();
 	}
 
 	public void showMenu(MenuType menu)

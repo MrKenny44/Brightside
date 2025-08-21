@@ -29,7 +29,7 @@ public class MatchController
 	private boolean isPaused = false;
 	private final Caretaker matchCaretaker;
 
-	private IncompleteMove moveInProgress = new IncompleteMove();
+	private IncompleteMove ongoingMove = new IncompleteMove();
 
 	private int botThinkTimeMs = 1000;
 
@@ -54,6 +54,11 @@ public class MatchController
 		observers.remove(observer);
 	}
 
+	public void startMatch()
+	{
+		checkAndHandleNextPlayer();
+	}
+
 	private void notifyObservers(UIState uiState)
 	{
 		for (MatchObserver observer : observers)
@@ -62,7 +67,7 @@ public class MatchController
 		}
 	}
 
-	public void checkAndHandleNextPlayer()
+	private void checkAndHandleNextPlayer()
 	{
 		checkingPlayer = true;
 		computerPlayerProcessing = false;
@@ -96,16 +101,16 @@ public class MatchController
 			return;
 		}
 
-		var playedCard = moveInProgress.chosenCard();
+		var playedCard = ongoingMove.chosenCard();
 
 		if(playedCard.isEmpty())
 		{
 			return;
 		}
 
-		Coordinate[] targetsOfMove = moveInProgress.targets();
+		Coordinate[] targetsOfMove = ongoingMove.targets();
 		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
-		resetMoveInProgress();
+		resetOngoingMove();
 
 		notifyObservers(UIState.IDLE);
 
@@ -124,9 +129,9 @@ public class MatchController
 			return;
 		}
 
-		moveInProgress.chooseCard(chosenCard, match);
+		ongoingMove.chooseCard(chosenCard, match);
 
-		if (moveInProgress.isNowComplete())
+		if (ongoingMove.isNowComplete())
 		{
 			executeMove();
 		}
@@ -138,9 +143,9 @@ public class MatchController
 
 	public void chooseTargetAndExecuteMoveIfReady(Coordinate target)
 	{
-		moveInProgress.setOrUnsetTarget(target);
+		ongoingMove.setOrUnsetTarget(target);
 
-		if (moveInProgress.isNowComplete())
+		if (ongoingMove.isNowComplete())
 		{
 			executeMove();
 		}
@@ -150,19 +155,20 @@ public class MatchController
 		}
 	}
 
+	@Deprecated
 	Coordinate[] targets()
 	{
-		return moveInProgress.targets();
+		return ongoingMove.targets();
 	}
 
 	public int stillRequiredTargets()
 	{
-		return moveInProgress.stillRequiredTargets();
+		return ongoingMove.stillRequiredTargets();
 	}
 
-	public void resetMoveInProgress()
+	public void resetOngoingMove()
 	{
-		moveInProgress = new IncompleteMove();
+		ongoingMove = new IncompleteMove();
 	}
 
 	public void endTurn()
@@ -172,7 +178,7 @@ public class MatchController
 			return;
 		}
 		match.endTurn();
-		resetMoveInProgress();
+		resetOngoingMove();
 		matchCaretaker.saveState(match);
 		checkAndHandleNextPlayer();
 	}
@@ -226,7 +232,7 @@ public class MatchController
 	public void resetTurn()
 	{
 		matchCaretaker.restoreState(match);
-		resetMoveInProgress();
+		resetOngoingMove();
 		notifyObservers(UIState.IDLE);
 	}
 
@@ -255,7 +261,7 @@ public class MatchController
 
 	public List<Coordinate> possibleTargets()
 	{
-		return moveInProgress
+		return ongoingMove
 			.chosenCard()
 			.map(
 				card ->
@@ -268,12 +274,12 @@ public class MatchController
 
 	public boolean moveInProgressIsImpossible()
 	{
-		return possibleTargets().size() < moveInProgress.totalRequiredTargets();
+		return possibleTargets().size() < ongoingMove.totalRequiredTargets();
 	}
 
 	public Optional<Card> chosenCard()
 	{
-		return moveInProgress.chosenCard();
+		return ongoingMove.chosenCard();
 	}
 
 	public boolean isGameOver()
