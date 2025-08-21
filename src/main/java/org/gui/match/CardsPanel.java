@@ -1,5 +1,6 @@
 package org.gui.match;
 
+import org.controller.MatchController;
 import org.gui.util.LayoutUtils;
 import org.gui.util.Gallery;
 import org.gui.util.GameFonts;
@@ -16,6 +17,7 @@ public class CardsPanel extends JPanel
     private static final int SCROLL_INCREMENT = 30;
 
 	private final MatchPanel matchPanel;
+	private final MatchController matchController;
 	private JPanel innerPanel;
 
 	JButton informationMessage;
@@ -23,9 +25,10 @@ public class CardsPanel extends JPanel
 
 	boolean clickable;
 
-	public CardsPanel(MatchPanel matchPanel)
+	public CardsPanel(MatchPanel matchPanel, MatchController matchController)
 	{
 		this.matchPanel = matchPanel;
+		this.matchController = matchController;
 		this.setLayout(new BorderLayout());
         Gallery gallery = Gallery.galleryInstance();
         this.setMinimumSize(new Dimension(0, gallery.scaleHeight(CardPanel.CARD_HEIGHT+20)));
@@ -72,7 +75,7 @@ public class CardsPanel extends JPanel
 
 		for(Card c: playerHand)
 		{
-			innerPanel.add(new CardPanel(this.matchPanel, c, clickable));
+			innerPanel.add(new CardPanel(this.matchPanel, c, matchController, clickable));
 		}
 		this.revalidate();
 		this.repaint();
@@ -86,8 +89,8 @@ public class CardsPanel extends JPanel
 	public void setInfoMsg(UIState uiState)
 	{
 		String msg = "";
-		String playerName = matchPanel.controller().currentPlayer().name();
-		int playerID = matchPanel.controller().currentPlayer().getPlayerID();
+		String playerName = matchController.currentPlayer().name();
+		int playerID = matchController.currentPlayer().getPlayerID();
 
 		switch(uiState)
 		{

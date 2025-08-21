@@ -27,12 +27,13 @@ public class MatchPanel extends JPanel implements MatchObserver
 	private static final int SCOREBOARD_HEIGHT = 100;
 	private static final int LOAD_DELAY = 500;
 
-	private final MatchController controller;
+	private static final Gallery gallery = Gallery.galleryInstance();
 
-    private List<Coordinate> hoverTargets = new ArrayList<>();
+	private final transient MatchController controller;
+	private final transient WindowManager windowManager;
 
-	public WindowManager windowManager;
-	public Gallery gallery;
+    private transient List<Coordinate> hoverTargets = new ArrayList<>();
+
 
 	NavigationPanel navPanel;
 	BoardPanel boardPanel;
@@ -50,11 +51,10 @@ public class MatchPanel extends JPanel implements MatchObserver
 	{
 		this.controller = controller;
 		this.controller.registerObserver(this);
-
 		this.windowManager = windowManager;
-		gallery = Gallery.galleryInstance();
-		navPanel = new NavigationPanel(this);
-		boardPanel = new BoardPanel(this, boardWidth, boardHeight);
+
+		navPanel = new NavigationPanel(this, controller);
+		boardPanel = new BoardPanel(this, controller, boardWidth, boardHeight);
 		southPanel = new SouthPanel(this, controller);
 
 		this.setLayout(new BorderLayout());
@@ -113,14 +113,14 @@ public class MatchPanel extends JPanel implements MatchObserver
 		return this.controller.currentHand();
 	}
 
-	public MatchController controller()
-	{
-		return this.controller;
-	}
-
 	public List<Coordinate> hoverTargets()
 	{
 		return this.hoverTargets;
+	}
+
+	public WindowManager windowManager()
+	{
+		return this.windowManager;
 	}
 
 	public void chooseCardAndExecuteIfReady(Card card)

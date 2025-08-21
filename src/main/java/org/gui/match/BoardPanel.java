@@ -1,5 +1,6 @@
 package org.gui.match;
 
+import org.controller.MatchController;
 import org.gui.util.Gallery;
 import javax.swing.*;
 import java.awt.*;
@@ -13,12 +14,15 @@ public class BoardPanel extends JPanel
 	private final int boardWidth;
 	private final int boardHeight;
 	private final MatchPanel matchPanel;
+	private final transient MatchController matchController;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	final int tileSize = gallery.scaleWidth(64);
 
-	public BoardPanel(MatchPanel matchPanel, int boardWidth, int boardHeight)
+	public BoardPanel(MatchPanel matchPanel, MatchController matchController,
+					  int boardWidth, int boardHeight)
 	{
 		this.matchPanel = matchPanel;
+		this.matchController = matchController;
 		this.boardWidth = boardWidth;
 		this.boardHeight = boardHeight;
 
@@ -53,7 +57,8 @@ public class BoardPanel extends JPanel
 		{
 			for(int progress = 1; progress <= boardWidth; progress++)
 			{
-				FieldPanel field = new FieldPanel(matchPanel, lane,progress,this);
+				FieldPanel field = new FieldPanel(matchPanel,
+					matchController, lane,progress,this);
 				this.add(field);
 			}
 		}

@@ -1,5 +1,6 @@
 package org.gui.match;
 
+import org.controller.MatchController;
 import org.gui.util.Gallery;
 import org.model.cards.Card;
 import org.gui.util.TileSheet;
@@ -16,13 +17,16 @@ public class CardPanel extends JPanel implements MouseListener
 
 	private final transient Card card;
 	private final transient Gallery gallery = Gallery.galleryInstance();
+	private final transient MatchController matchController;
 	private final MatchPanel matchPanel;
 	private Timer hoverTimer;
 	private boolean hovered = false;
 
-	public CardPanel(MatchPanel matchPanel, Card card, boolean clickable)
+	public CardPanel(MatchPanel matchPanel, Card card,
+					 MatchController matchController, boolean clickable)
 	{
 		this.matchPanel = matchPanel;
+		this.matchController = matchController;
 		this.card = card;
 		this.setFocusable(true);
 		this.requestFocusInWindow();
@@ -53,7 +57,7 @@ public class CardPanel extends JPanel implements MouseListener
 	{
 		super.paintComponent(g);
 		g.drawImage(
-			matchPanel.gallery.cards.get(card.getClass().toString()),
+			gallery.cards.get(card.getClass().toString()),
 			0,
 			0,
 			gallery.scaleWidth(CARD_WIDTH),
@@ -99,6 +103,6 @@ public class CardPanel extends JPanel implements MouseListener
 
 	private boolean cardIsStillInHand()
 	{
-		return matchPanel.controller().currentHand().contains(card);
+		return matchController.currentHand().contains(card);
 	}
 }

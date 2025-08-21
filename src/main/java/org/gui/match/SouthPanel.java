@@ -34,7 +34,7 @@ public class SouthPanel extends JPanel
 		this.controller = controller;
 		this.setLayout(new BorderLayout());
 		this.setOpaque(false);
-		this.cardsPanel = new CardsPanel(matchPanel);
+		this.cardsPanel = new CardsPanel(matchPanel, controller);
 
 		setupPiles();
 
