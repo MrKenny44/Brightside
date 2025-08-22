@@ -206,7 +206,6 @@ public class MatchController implements ObserverSubject
 	private void handleComputerPlayer()
 	{
 		checkingPlayer = false;
-		//computerPlayerProcessing = true;
 		List<CardMoveRelation> selectedComputerMoves = selectMoves();
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
@@ -217,12 +216,10 @@ public class MatchController implements ObserverSubject
 			if (winning && !match.isOver())
 			{
 				matchCaretaker.saveState(match);
-				//computerPlayerProcessing = false;
 				checkAndHandleNextPlayer();
 				return;
 			}
 		}
-		//computerPlayerProcessing = false;
 		endTurn();
 	}
 
@@ -240,10 +237,6 @@ public class MatchController implements ObserverSubject
 			.collectProcessingTime(currentPlayer().getPlayerID(), tr.millis());
 		return selectedComputerMoves;
 	}
-
-	// If it becomes necessary to find a card in a bot's hand, that is _like_ a given card
-	// - but not identical - then that should go in loadout
-	@Deprecated
 
 
 	public void resetTurn()
@@ -263,11 +256,9 @@ public class MatchController implements ObserverSubject
 		return match.activePlayerByID(match.currentTurn());
 	}
 
-	// Callers should just call currentPlayer().hand()
-	@Deprecated
 	public List<Card> currentHand()
 	{
-		return match.activePlayerByID(match.currentTurn()).loadout().hand();
+		return currentPlayer().hand();
 	}
 
 	public List<Coordinate> possibleTargetsForCard(Card card)
@@ -398,4 +389,10 @@ public class MatchController implements ObserverSubject
 	{
 		return match.currentTurn();
 	}
+
+	public int totalPlayerCount()
+	{
+		return match.players().size();
+	}
+
 }

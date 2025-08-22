@@ -171,6 +171,16 @@ public class StatHolder
         return processingTimes;
     }
 
+    public int cardsPlayed()
+    {
+        int amount = 0;
+        for(String move : movesPlayed.keySet())
+        {
+            amount += movesPlayed.get(move);
+        }
+        return amount;
+    }
+
     public Long sumProcessingTime()
     {
         Long totalTimes = 0L;
@@ -199,7 +209,5 @@ public class StatHolder
         Collections.sort(sortedTimes);
         return sortedTimes.get((int) ((sortedTimes.size() * 0.75)));
     }
-
-
 
 }

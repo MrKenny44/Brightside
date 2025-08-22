@@ -1,0 +1,112 @@
+package org.gui.match;
+
+import org.controller.MatchController;
+import org.gui.util.Gallery;
+import org.gui.util.GameFonts;
+import org.model.board.stats.StatHolder;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+import java.awt.*;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Map;
+
+import static org.gui.match.StatisticColumn.*;
+
+public class StatisticsPanel extends JPanel
+{
+	private final MatchController controller;
+
+	private final String[] columnNames = StatisticColumn.allTitles();
+
+	private static final Gallery gallery = Gallery.galleryInstance();
+
+	public StatisticsPanel(MatchController controller)
+	{
+		this.controller = controller;
+		this.setLayout(new BorderLayout());
+		this.setOpaque(false);
+		this.setMaximumSize(new Dimension(gallery.scaleWidth(200), gallery.scaleHeight(200)));
+		this.setBorder(null);
+
+		DefaultTableModel model = new DefaultTableModel(statistics(), columnNames);
+		JTable table = new JTable(model);
+		table.setOpaque(false);
+		table.setFillsViewportHeight(true);
+		table.setRowHeight(gallery.scaleHeight(50));
+
+		DefaultTableCellRenderer center = new DefaultTableCellRenderer();
+		center.setHorizontalAlignment(SwingConstants.CENTER);
+
+		for (int i = 0; i < table.getColumnCount(); i++)
+		{
+			table.getColumnModel().getColumn(i).setCellRenderer(center);
+			table.getColumnModel().getColumn(i)
+				.setPreferredWidth((gallery.scaleWidth(50)));
+		}
+
+		table.setOpaque(false);
+		((DefaultTableCellRenderer)table.getDefaultRenderer(Object.class)).setOpaque(false);
+		JTableHeader header = table.getTableHeader();
+		header.setOpaque(false);
+
+		JScrollPane scrollPane = new JScrollPane(table);
+		scrollPane.setOpaque(false);
+		scrollPane.getViewport().setOpaque(false);
+		scrollPane.setBorder(null);
+
+		JLabel winnerText = new JLabel("Game Over");
+		winnerText.setHorizontalAlignment(SwingConstants.CENTER);
+		winnerText.setVerticalAlignment(SwingConstants.CENTER);
+		winnerText.setFont(gallery.getFont(GameFonts.GAME_OVER_FONT));
+		winnerText.setForeground(Color.BLACK);
+
+		JPanel eastPadding = new JPanel();
+		eastPadding.setPreferredSize(new Dimension(gallery.scaleWidth(10), 0));
+		eastPadding.setOpaque(false);
+
+		JPanel westPadding = new JPanel();
+		westPadding.setPreferredSize(new Dimension(gallery.scaleWidth(10), 0));
+		westPadding.setOpaque(false);
+
+		this.add(eastPadding, BorderLayout.EAST);
+		this.add(westPadding, BorderLayout.WEST);
+		this.add(winnerText, BorderLayout.NORTH);
+		this.add(scrollPane, BorderLayout.CENTER);
+	}
+
+	private Object[][] statistics()
+	{
+		int playerCount = controller.totalPlayerCount();
+		int numberOfCols = columnNames.length;
+		Object[][] stats = new Object[playerCount][numberOfCols];
+
+		int i = 0;
+		Map<Integer, StatHolder> playerStats = controller.boardStatistics().playerStats();
+		for(int id : playerStats.keySet())
+		{
+			Object[] stat = new Object[numberOfCols];
+			stat[PLACE.ordinal()] = playerStats.get(id).place();
+			stat[NAME.ordinal()] = controller.boardStatistics().findPlayerName(id);
+			stat[ID.ordinal()] = id;
+			stat[TURNS.ordinal()] = playerStats.get(id).turnsPlayed();
+			stat[TARGET.ordinal()] = playerStats.get(id).targetedByShips()
+				+ playerStats.get(id).mineCollisions();
+			stat[HITS.ordinal()] = playerStats.get(id).hitsOnShips()
+				+ playerStats.get(id).damageMines();
+			stat[ROCKS.ordinal()] = playerStats.get(id).destroyedRocks();
+			stat[MINES.ordinal()] = playerStats.get(id).destroyedMines();
+			stat[CARDS.ordinal()] = playerStats.get(id).cardsPlayed();
+
+			stats[i] = stat;
+			i++;
+		}
+		Arrays.sort(stats, Comparator.comparingInt(o -> (Integer) o[PLACE.ordinal()]));
+		return stats;
+	}
+
+
+}

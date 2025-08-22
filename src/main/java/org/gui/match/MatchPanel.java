@@ -190,12 +190,11 @@ public class MatchPanel extends JPanel implements MatchObserver
 		southPanel.removeAll();
 		centerContainer.setLayout(new BorderLayout());
 		navPanel.showTranskript();
-		JLabel winnerText = new JLabel("Game Over");
-		winnerText.setHorizontalAlignment(SwingConstants.CENTER);
-		winnerText.setVerticalAlignment(SwingConstants.CENTER);
-		winnerText.setFont(gallery.getFont(GameFonts.GAME_OVER_FONT));
-		winnerText.setForeground(Color.BLACK);
-		centerContainer.add(winnerText, BorderLayout.CENTER);
+		this.remove(scoreboard);
+		StatisticsPanel statisticsPanel = new StatisticsPanel(controller);
+		centerContainer.add(statisticsPanel, BorderLayout.CENTER);
+		this.revalidate();
+		this.repaint();
 	}
 
 	@Override

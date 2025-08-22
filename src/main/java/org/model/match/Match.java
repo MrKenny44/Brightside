@@ -300,7 +300,6 @@ public class Match implements MementoOriginator
 		this.setNumberTurns(matchState.numberTurns());
 		this.setNumberRounds(matchState.numberRounds());
 		this.setOver(false);
-		//this.setBoardStatistics(matchState.boardStatistics());
 		this.board.setBoardStatistics(matchState.board().boardStatistics());
 	}
 
@@ -317,6 +316,7 @@ public class Match implements MementoOriginator
 		{
 			board = board.makeMove(move, currentTurn);
 			currentPlayer().discardFromHand(playedCard);
+			board.boardStatistics().incrementMovePlayed(move, currentTurn);
 		}
 	}
 
