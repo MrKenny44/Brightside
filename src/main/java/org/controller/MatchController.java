@@ -9,6 +9,7 @@ import org.model.player.*;
 import org.model.cards.*;
 import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
+import org.observer.ObserverSubject;
 import org.observer.UIState;
 import org.saveload.Persistence;
 
@@ -21,8 +22,13 @@ import java.util.concurrent.TimeUnit;
 /**
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
  * Informationen an die grafische Oberfläche.</p>
+ *
+ * <p>Die Klasse ist Teil des <strong>Observer Patterns</strong>. Als {@link ObserverSubject}
+ * verwaltet diese Klasse die {@link MatchObserver}. Dahingehend registrieren sich Observer bei dem
+ * MatchController wodurch sie bei Änderungen des internen Zustands benachrichtigt und automatisch
+ * aktualisiert werden.</p>
  */
-public class MatchController
+public class MatchController implements ObserverSubject
 {
 	private final Match match;
 	private final Executor botExecutor = new Executor();
@@ -31,7 +37,7 @@ public class MatchController
 
 	private IncompleteMove ongoingMove = new IncompleteMove();
 
-	private int botThinkTimeMs = 1000;
+	private int botSchedulingDelay = 1000;
 
 	private volatile boolean computerPlayerProcessing = false;
 	private volatile boolean checkingPlayer = false;
@@ -44,28 +50,26 @@ public class MatchController
 		this.matchCaretaker = new Caretaker(match);
 	}
 
-	public MatchController(Match match, int botThinkTimeMs)
+	public MatchController(Match match, int botSchedulingDelay)
 	{
 		this(match);
-		this.botThinkTimeMs = botThinkTimeMs;
+		this.botSchedulingDelay = botSchedulingDelay;
 	}
 
+	@Override
 	public void registerObserver(MatchObserver observer)
 	{
 		observers.add(observer);
 	}
 
+	@Override
 	public void removeObserver(MatchObserver observer)
 	{
 		observers.remove(observer);
 	}
 
-	public void startMatch()
-	{
-		checkAndHandleNextPlayer();
-	}
-
-	private void notifyObservers(UIState uiState)
+	@Override
+	public void notifyObservers(UIState uiState)
 	{
 		for (MatchObserver observer : observers)
 		{
@@ -73,19 +77,29 @@ public class MatchController
 		}
 	}
 
+	public void startMatch()
+	{
+		checkAndHandleNextPlayer();
+	}
+
 	private void checkAndHandleNextPlayer()
 	{
 		checkingPlayer = true;
 		computerPlayerProcessing = false;
-		if(!isPaused)
+		if(isPaused ||  isGameOver())
+		{
+			botExecutor.shutdown();
+		}
+		else
 		{
 			if (currentPlayerIsComputer() && !computerPlayerProcessing)
 			{
 				notifyObservers(UIState.COMPUTING);
 				computerPlayerProcessing = true;
 				botExecutor.schedule(this::handleComputerPlayer,
-					botThinkTimeMs,
+					botSchedulingDelay,
 					TimeUnit.MILLISECONDS);
+
 			}
 			else
 			{
@@ -93,11 +107,6 @@ public class MatchController
 				notifyObservers(UIState.IDLE);
 			}
 		}
-		else
-		{
-			botExecutor.shutdown();
-		}
-
 	}
 
 	private void executeMove()

@@ -28,31 +28,15 @@ public class WaitForOpportunityTest
                 ));
     }
 
-    @Test
-    void if_2_rounds_have_not_passed_yet_state_is_waiting_state()
-    {
-        Match match = new SimulationSzenario(2,new ForwardOne())
-                .build()
-                .getSimulation();
-        match.endTurn();
-        match.endTurn();
-        BotState state = waitForOpportunity.decideOnState(match);
-        assertEquals(WaitingState.class, state.getClass());
-    }
-
 
     @Test
-    void if_2_rounds_have_passed_and_minimum_of_cards_on_hand_reached_state_is_gain_state()
+    void if_minimum_of_cards_on_hand_reached_state_is_gain_state()
     {
         Match match = new SimulationSzenario(2,new ForwardOne(),new ForwardOne(),
                 new ForwardOne(),new ForwardOne(),new ForwardOne(), new ForwardOne(), new ForwardOne())
                 .draw(20)
                 .build()
                 .getSimulation();
-        match.endTurn();
-        match.endTurn();
-        match.endTurn();
-        match.endTurn();
         BotState state = waitForOpportunity.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }
@@ -60,27 +44,17 @@ public class WaitForOpportunityTest
     @Test
     void if_amount_of_cards_on_hand_is_below_minimum_state_is_waiting_state()
     {
-        Match match = new SimulationSzenario(2,new ForwardOne(),new ForwardOne(),
-                new ForwardOne(),new ForwardOne())
+        Match match = new SimulationSzenario(2,
+            new ForwardOne(),new ForwardOne(),
+            new ForwardOne(),new ForwardOne(),
+            new ForwardOne(),new ForwardOne(),
+            new ForwardOne(),new ForwardOne())
                 .build()
                 .getSimulation();
-        match.endTurn();
-        match.endTurn();
-        match.endTurn();
-        match.endTurn();
         BotState state = waitForOpportunity.decideOnState(match);
         assertEquals(WaitingState.class, state.getClass());
     }
 
-    @Test
-    void if_amount_of_cards_on_hand_is_below_minimum_and_not_enough_rounds_have_passed_state_is_waiting_state()
-    {
-        Match match = new SimulationSzenario(2,new ForwardOne(),new ForwardOne())
-                .build()
-                .getSimulation();
-        BotState state = waitForOpportunity.decideOnState(match);
-        assertEquals(WaitingState.class, state.getClass());
-    }
 
     @Test
     void if_player_is_near_goal_state_is_gain_state()
@@ -89,10 +63,6 @@ public class WaitForOpportunityTest
                 .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
                 .build()
                 .getSimulation();
-        match.endTurn();
-        match.endTurn();
-        match.endTurn();
-        match.endTurn();
         BotState state = waitForOpportunity.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }
