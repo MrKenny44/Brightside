@@ -125,6 +125,18 @@ public class Loadout
 		}
 	}
 
+	public Card findEquivalentCard(Card played)
+	{
+		for (Card c : hand())
+		{
+			if (c.getClass().equals(played.getClass()))
+			{
+				return c;
+			}
+		}
+		return null;
+	}
+
 	public int handSize()
 	{
 		return hand.size();

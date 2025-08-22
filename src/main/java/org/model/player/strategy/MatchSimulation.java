@@ -107,16 +107,11 @@ public class MatchSimulation
 
     private Card findEquivalentCard(Card played)
     {
-        for (Card c : simulation.activePlayerByID(simulation.currentTurn())
-                .loadout()
-                .hand())
-        {
-            if(c.getClass().equals(played.getClass()))
-            {
-                return c;
-            }
-        }
-        return null;
+        return simulation
+            .activePlayerByID(simulation
+            .currentTurn())
+            .loadout()
+            .findEquivalentCard(played);
     }
 
     public int getCurrentPlayer()

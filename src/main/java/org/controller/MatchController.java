@@ -210,7 +210,8 @@ public class MatchController implements ObserverSubject
 		List<CardMoveRelation> selectedComputerMoves = selectMoves();
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
-			currentPlayer().loadout().playCard(findEquivalentCard(relation.card()));
+			Card equivalentCard = currentPlayer().loadout().findEquivalentCard(relation.card());
+			currentPlayer().loadout().playCard(equivalentCard);
 			boolean winning = match.executeMove(relation.move());
 			notifyObservers(UIState.DELAY);
 			if (winning && !match.isOver())
@@ -243,17 +244,7 @@ public class MatchController implements ObserverSubject
 	// If it becomes necessary to find a card in a bot's hand, that is _like_ a given card
 	// - but not identical - then that should go in loadout
 	@Deprecated
-	private Card findEquivalentCard(Card played)
-	{
-		for (Card c : currentHand())
-		{
-			if (c.getClass().equals(played.getClass()))
-			{
-				return c;
-			}
-		}
-		return null;
-	}
+
 
 	public void resetTurn()
 	{
