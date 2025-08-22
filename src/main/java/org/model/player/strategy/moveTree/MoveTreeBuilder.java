@@ -25,7 +25,7 @@ public class MoveTreeBuilder
 		return this;
 	}
 
-	public MoveTreeBuilder withdecisionThreshold(int decisionThreshold)
+	public MoveTreeBuilder withDecisionThreshold(int decisionThreshold)
 	{
 		this.decisionThreshold = decisionThreshold;
 		return this;

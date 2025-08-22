@@ -19,9 +19,8 @@ public class ClosedBot implements ComputerPlayer
 
     public ClosedBot(int playerID, Loadout loadout, BotStrategy strategy)
     {
-        this.playerID = playerID;
+		this(playerID, strategy);
         this.loadout = loadout;
-        this.strategy = strategy;
     }
 
     public ClosedBot(int playerID, BotStrategy strategy)
@@ -74,31 +73,31 @@ public class ClosedBot implements ComputerPlayer
 	@Override
 	public void discardFromHand(Card card)
 	{
-		throw new UnderConstruction();
+		loadout.discardFromHand(card);
 	}
 
 	@Override
 	public List<Card> hand()
 	{
-		throw new UnderConstruction();
+		return loadout.hand();
 	}
 
 	@Override
 	public int handSize()
 	{
-		throw new UnderConstruction();
+		return loadout.handSize();
 	}
 
 	@Override
 	public boolean isHolding(Card playedCard)
 	{
-		throw new UnderConstruction();
+		return loadout.isHolding(playedCard);
 	}
 
 	@Override
 	public boolean isHuman()
 	{
-		return true;
+		return false;
 	}
 
 	@Override

@@ -124,7 +124,7 @@ public class MoveTreeTest
         Match match = createMatch(new ForwardOne());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder()
-            .withdecisionThreshold(10)
+            .withDecisionThreshold(10)
             .build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
         List<CardMoveRelation> shouldBeEmpty = moveTree.findSmartestMoves();

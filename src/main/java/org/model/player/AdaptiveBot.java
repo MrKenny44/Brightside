@@ -7,12 +7,12 @@ import org.model.player.state.BotState;
 import org.model.player.state.GainState;
 import org.model.player.stateDecision.StateDecider;
 import org.model.player.strategy.CardMoveRelation;
-import org.util.UnderConstruction;
 
 import java.util.List;
 
 // As of now, this class is never instantiated.
 // Why is that?
+// Note: Is instantiated through bot config loader but without usage of constructor
 @Deprecated
 public class AdaptiveBot implements ComputerPlayer
 {
@@ -25,17 +25,14 @@ public class AdaptiveBot implements ComputerPlayer
 
     public AdaptiveBot(int playerID, Loadout loadout, StateDecider stateDeciderStrategy)
     {
-        this.playerID = playerID;
+		this(playerID, stateDeciderStrategy);
         this.loadout = loadout;
-        this.state = new GainState();
-        this.stateDeciderStrategy = stateDeciderStrategy;
     }
 
     public AdaptiveBot(int playerID, StateDecider stateDeciderStrategy)
     {
+		this(stateDeciderStrategy);
         this.playerID = playerID;
-        this.state = new GainState();
-        this.stateDeciderStrategy = stateDeciderStrategy;
     }
 
     public AdaptiveBot(StateDecider stateDeciderStrategy)
@@ -55,6 +52,16 @@ public class AdaptiveBot implements ComputerPlayer
     {
         this.state = stateDeciderStrategy.decideOnState(match);
     }
+
+	public StateDecider stateDecider()
+	{
+		return stateDeciderStrategy;
+	}
+
+	public List<BotState> states()
+	{
+		return stateDecider().states();
+	}
 
     /**
      *
@@ -108,25 +115,25 @@ public class AdaptiveBot implements ComputerPlayer
 	@Override
 	public void discardFromHand(Card card)
 	{
-		throw new UnderConstruction();
+		loadout.discardFromHand(card);
 	}
 
 	@Override
 	public List<Card> hand()
 	{
-		throw new UnderConstruction();
+		return loadout.hand();
 	}
 
 	@Override
 	public int handSize()
 	{
-		throw new UnderConstruction();
+		return loadout.handSize();
 	}
 
 	@Override
 	public boolean isHolding(Card playedCard)
 	{
-		throw new UnderConstruction();
+		return loadout.isHolding(playedCard);
 	}
 
 	@Override
@@ -141,13 +148,5 @@ public class AdaptiveBot implements ComputerPlayer
 		return true;
 	}
 
-	public StateDecider stateDecider()
-    {
-        return stateDeciderStrategy;
-    }
 
-    public List<BotState> states()
-    {
-        return stateDecider().states();
-    }
 }
