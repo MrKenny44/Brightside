@@ -111,18 +111,21 @@ public class MoveTreeTest
                 .drawCards(10);
         MoveTree moveTree = new MoveTreeBuilder()
             .withMinimumScore(4)
+            .withMaxSequentialMoves(5)
             .build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
 
-        assertEquals(moveTree.getMaxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot())-1);
+        assertEquals(moveTree.maxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot())-1);
     }
 
     @Test
     void if_best_move_is_below_decision_threshold_no_moves_are_selected()
     {
-        Match match = createMatch(new LayMines());
+        Match match = createMatch(new ForwardOne());
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder()
+            .withdecisionThreshold(10)
+            .build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
         List<CardMoveRelation> shouldBeEmpty = moveTree.findSmartestMoves();
         assertTrue(shouldBeEmpty.isEmpty());

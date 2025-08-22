@@ -24,7 +24,6 @@ public class MoveTree
     private int minimumScore = -10; /// min. Score damit der Tree einen weiteren Knoten erzeugt.
     private int decisionThreshold = 1; /// min. Score damit ein Move ausgespielt wird
     private int maxNumberOfSequentialMoves = 7; /// Maximale Anzahl an Moves die gespielt werden
-    private int timeoutS = 10;
 
     private boolean containsWinningMove = false;
 
@@ -186,7 +185,7 @@ public class MoveTree
         }
     }
 
-    public int getMaxNumberOfSequentialMoves()
+    public int maxNumberOfSequentialMoves()
     {
         return maxNumberOfSequentialMoves;
     }
