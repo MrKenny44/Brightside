@@ -8,6 +8,7 @@ import org.model.player.strategy.*;
 import java.util.*;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 public class MoveTree
@@ -23,69 +24,35 @@ public class MoveTree
     private int minimumScore = -10; /// min. Score damit der Tree einen weiteren Knoten erzeugt.
     private int decisionThreshold = 1; /// min. Score damit ein Move ausgespielt wird
     private int maxNumberOfSequentialMoves = 7; /// Maximale Anzahl an Moves die gespielt werden
+    private int timeoutS = 10;
 
     private boolean containsWinningMove = false;
 
-    private boolean timeout = false;
+    private volatile boolean timeout = false;
 
-    public MoveTree(MatchSimulation matchSimulation, BotStrategy botStrategy)
+    private ScheduledExecutorService timerScheduler;
+    private ScheduledFuture<?> timeoutFuture;
+
+    public MoveTree(BotStrategy botStrategy, int maxNumberOfSequentialMoves,
+                    int minimumScore, int decisionThreshold)
     {
         this.root = new MoveTreeNode(null);
         this.root.setScore(0);
         this.highestScoreNode = root;
         this.strategy = botStrategy;
-        startTimer(10);
-        buildTree(root, matchSimulation);
-    }
-
-    public MoveTree(MatchSimulation matchSimulation,
-                    BotStrategy botStrategy,
-                    int maxNumberOfSequentialMoves)
-    {
-        init(botStrategy);
-        this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
-        startTimer(10);
-        buildTree(root, matchSimulation);
-    }
-
-    public MoveTree(MatchSimulation matchSimulation,
-                    BotStrategy botStrategy,
-                    int maxNumberOfSequentialMoves, int minimumScore)
-    {
-        init(botStrategy);
-        this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
-        this.minimumScore = minimumScore;
-        startTimer(10);
-        buildTree(root, matchSimulation);
-    }
-
-    public MoveTree(MatchSimulation matchSimulation,
-                    BotStrategy botStrategy,
-                    int maxNumberOfSequentialMoves, int minimumScore, int decisionThreshold)
-    {
-        init(botStrategy);
         this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
         this.minimumScore = minimumScore;
         this.decisionThreshold = decisionThreshold;
-        startTimer(10);
-        buildTree(root, matchSimulation);
-    }
-
-    private void init(BotStrategy botStrategy)
-    {
-        this.root = new MoveTreeNode(null);
-        this.root.setScore(0);
-        this.highestScoreNode = root;
-        this.strategy = botStrategy;
     }
 
     public void startTimer(int delay)
     {
-        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-        scheduler.schedule(() ->
+        timeout = false;
+        timerScheduler = Executors.newSingleThreadScheduledExecutor();
+        timeoutFuture = timerScheduler.schedule(() ->
         {
             timeout = true;
-            scheduler.shutdown();
+            timerScheduler.shutdown();
         }, delay, TimeUnit.SECONDS);
     }
 
@@ -183,6 +150,9 @@ public class MoveTree
 
     public List<CardMoveRelation> findSmartestMoves()
     {
+        shutDownTimeoutIfActive();
+
+
         findHighestScoreNode(root);
         List<CardMoveRelation> moveSequence = new ArrayList<>();
         MoveTreeNode node = highestScoreNode;
@@ -240,6 +210,18 @@ public class MoveTree
         for (MoveTreeNode child : node.getChildren())
         {
             printTree(child, prefix + "   ");
+        }
+    }
+
+    void shutDownTimeoutIfActive()
+    {
+        if (timeoutFuture != null && !timeoutFuture.isDone())
+        {
+            timeoutFuture.cancel(false);
+        }
+        if (timerScheduler != null && !timerScheduler.isShutdown())
+        {
+            timerScheduler.shutdown();
         }
     }
 

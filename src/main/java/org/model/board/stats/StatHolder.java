@@ -17,7 +17,7 @@ public class StatHolder
 
     int pathWalked = 0;         /// Summe von Bewegungen in jeglicher Richtung
     int turnsPlayed = 0;        /// abgeschlossene Spielzüge bis Spielgewinn
-
+    int inactiveTurns = 0;      /// Spielzüge, in denen kein Move erfolgte
 
     /*
         Beachte: Es werden keine Aussagen über die Auswirkungen der korrespondierenden Züge gemacht.
@@ -114,6 +114,11 @@ public class StatHolder
     public int turnsPlayed()
     {
         return turnsPlayed;
+    }
+
+    public int inactiveTurns()
+    {
+        return inactiveTurns;
     }
 
     public int hitsOnShips()

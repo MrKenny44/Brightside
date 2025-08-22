@@ -8,6 +8,7 @@ import org.model.board.stats.BoardStatistics;
 import org.model.board.stats.StatHolder;
 import org.model.match.Match;
 import org.model.match.Setup;
+import org.model.moves.*;
 import org.model.player.AdaptiveBot;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
@@ -114,6 +115,7 @@ public class PlayerKeyFigureSystem
             playerKeyFigures[Q3_PROCESSING_TIME.ordinal()] = holder.q3ProcessingTime() + "";
             playerKeyFigures[PATH_WALKED.ordinal()] = holder.pathWalked() + "";
             playerKeyFigures[TURNS_PLAYED.ordinal()] = holder.turnsPlayed() + "";
+            playerKeyFigures[INACTIVE_TURNS.ordinal()] = holder.inactiveTurns() + "";
             playerKeyFigures[FORWARD_MOVEMENTS.ordinal()] = holder.forwardMovements() + "";
             playerKeyFigures[SIDEWAYS_MOVEMENTS.ordinal()] = holder.sidewaysMovements() + "";
             playerKeyFigures[BACKWARDS_MOVEMENTS.ordinal()] = holder.backwardsMovements() + "";
@@ -125,12 +127,31 @@ public class PlayerKeyFigureSystem
             playerKeyFigures[DAMAGE_MINES.ordinal()] = holder.damageMines() + "";
             playerKeyFigures[MINE_COLLISIONS.ordinal()] = holder.mineCollisions() + "";
             playerKeyFigures[ROCK_COLLISIONS.ordinal()] = holder.rockCollisions() + "";
+            addMoveCounts(playerKeyFigures, holder);
             values[currStatisticIndex] = playerKeyFigures;
             currStatisticIndex++;
         }
         System.out.println(printPrefix
             + "Writing CSV file records for iteration: " + currentIteration);
         csv.writeLineByLine(values, false, false);
+    }
+
+    private void addMoveCounts(String[] playerKeyFigures, StatHolder holder)
+    {
+        playerKeyFigures[LAY_MINES_MOVES.ordinal()] = holder.movesPlayed()
+            .get(LayMinesMove.class.getSimpleName()) + "";
+        playerKeyFigures[FORWARD_MOVES.ordinal()] = holder.movesPlayed()
+            .get(ForwardMove.class.getSimpleName()) + "";
+        playerKeyFigures[BROADSIDE_MOVES.ordinal()] = holder.movesPlayed()
+            .get(BroadsideMove.class.getSimpleName()) + "";
+        playerKeyFigures[RAM_MOVES.ordinal()] = holder.movesPlayed()
+            .get(RamMove.class.getSimpleName()) + "";
+        playerKeyFigures[MANEUVER_MOVES.ordinal()] = holder.movesPlayed()
+            .get(ManeuverMove.class.getSimpleName()) + "";
+        playerKeyFigures[STEER_MOVES.ordinal()] = holder.movesPlayed()
+            .get(SteerMove.class.getSimpleName()) + "";
+        playerKeyFigures[HOOK_MOVES.ordinal()] = holder.movesPlayed()
+            .get(HookMove.class.getSimpleName()) + "";
     }
 
 

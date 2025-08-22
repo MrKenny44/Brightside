@@ -4,6 +4,7 @@ import org.model.board.Coordinate;
 import org.model.match.Match;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
+import org.model.player.strategy.moveTree.MoveTreeBuilder;
 import org.util.UnderConstruction;
 
 import java.util.ArrayList;
@@ -28,7 +29,9 @@ public class MaximizeGain implements BotStrategy
     {
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
-        MoveTree moveTree = new MoveTree(matchSimulation, this);
+        //MoveTree moveTree = new MoveTree(matchSimulation, this);
+        MoveTree moveTree = new MoveTreeBuilder()
+            .build(matchSimulation, this);
 
         return moveTree.findSmartestMoves();
     }

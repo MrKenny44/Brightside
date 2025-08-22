@@ -5,7 +5,6 @@ import org.model.board.Direction;
 import org.model.moves.Move;
 import org.model.player.Player;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,6 +55,14 @@ public class BoardStatistics
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
             playerStats.get(playerID).turnsPlayed++;
+        }
+    }
+
+    public void incrementInactiveTurns(int playerID)
+    {
+        if(playerStatsIsSet() && playerStats.get(playerID) != null)
+        {
+            playerStats.get(playerID).inactiveTurns++;
         }
     }
 

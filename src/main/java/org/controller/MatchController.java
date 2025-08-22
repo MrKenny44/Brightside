@@ -12,6 +12,7 @@ import org.observer.MatchObserver;
 import org.observer.ObserverSubject;
 import org.observer.UIState;
 import org.saveload.Persistence;
+import org.util.StopwatchUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -224,17 +225,18 @@ public class MatchController implements ObserverSubject
 		endTurn();
 	}
 
-	// Separate out the deferral to bot decision-making and scheduling
-	@Deprecated
+
 	private List<CardMoveRelation> selectMoves()
 	{
-		long startingTime = System.currentTimeMillis();
-		List<CardMoveRelation> selectedComputerMoves
-			= ((ComputerPlayer) currentPlayer()).getOptimalMoves(match);
-		long endingTime = System.currentTimeMillis();
-		long processingTime = endingTime - startingTime;
+		StopwatchUtils.TimedResult<List<CardMoveRelation>> tr
+			= StopwatchUtils.time(() -> ((ComputerPlayer) currentPlayer()).getOptimalMoves(match));
+		List<CardMoveRelation> selectedComputerMoves = tr.result();
+		if(selectedComputerMoves.isEmpty())
+		{
+			match.boardStatistics().incrementInactiveTurns(currentPlayer().getPlayerID());
+		}
 		match.boardStatistics()
-			.collectProcessingTime(currentPlayer().getPlayerID(), processingTime);
+			.collectProcessingTime(currentPlayer().getPlayerID(), tr.millis());
 		return selectedComputerMoves;
 	}
 
