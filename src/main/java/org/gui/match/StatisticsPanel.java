@@ -24,7 +24,6 @@ public class StatisticsPanel extends JPanel
 
 	private static final Gallery gallery = Gallery.galleryInstance();
 
-
 	public StatisticsPanel(MatchController controller)
 	{
 		this.controller = controller;
@@ -33,7 +32,8 @@ public class StatisticsPanel extends JPanel
 		this.setMaximumSize(new Dimension(gallery.scaleWidth(200), gallery.scaleHeight(200)));
 		this.setBorder(null);
 
-		DefaultTableModel model = new DefaultTableModel(statistics(), columnNames) {
+		DefaultTableModel model = new DefaultTableModel(statistics(), columnNames)
+		{
 			@Override
 			public boolean isCellEditable(int row, int column)
 			{
@@ -68,12 +68,6 @@ public class StatisticsPanel extends JPanel
 		scrollPane.setBorder(null);
 		scrollPane.setViewportBorder(null);
 
-		JLabel winnerText = new JLabel("Game Over");
-		winnerText.setHorizontalAlignment(SwingConstants.CENTER);
-		winnerText.setVerticalAlignment(SwingConstants.CENTER);
-		winnerText.setFont(gallery.getFont(GameFonts.GAME_OVER_FONT));
-		winnerText.setForeground(Color.BLACK);
-
 		JPanel eastPadding = new JPanel();
 		eastPadding.setPreferredSize(new Dimension(gallery.scaleWidth(10), 0));
 		eastPadding.setOpaque(false);
@@ -84,8 +78,18 @@ public class StatisticsPanel extends JPanel
 
 		this.add(eastPadding, BorderLayout.EAST);
 		this.add(westPadding, BorderLayout.WEST);
-		this.add(winnerText, BorderLayout.NORTH);
+		this.add(winnerText(), BorderLayout.NORTH);
 		this.add(scrollPane, BorderLayout.CENTER);
+	}
+
+	private JLabel winnerText()
+	{
+		JLabel winnerText = new JLabel("Game Over");
+		winnerText.setHorizontalAlignment(SwingConstants.CENTER);
+		winnerText.setVerticalAlignment(SwingConstants.CENTER);
+		winnerText.setFont(gallery.getFont(GameFonts.GAME_OVER_FONT));
+		winnerText.setForeground(Color.BLACK);
+		return winnerText;
 	}
 
 	private Object[][] statistics()
