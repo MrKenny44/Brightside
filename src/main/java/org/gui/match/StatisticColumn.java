@@ -6,11 +6,12 @@ public enum StatisticColumn
 	NAME("Name"),
 	ID("ID"),
 	TURNS("Anzahl Züge"),
-	TARGET("Ziel von Schiffen"),
+	CARDS("Gespielte Karten"),
 	HITS("Getroffene Schiffe"),
+	TARGET("Ziel von Schiffen"),
 	ROCKS("Zerstörte Felsen"),
 	MINES("Zerstörte Minen"),
-	CARDS("Gespielte Karten")
+	COLLISIONS("Kollisionen mit Hindernissen")
 	;
 
 	private final String title;

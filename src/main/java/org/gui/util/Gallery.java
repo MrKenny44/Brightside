@@ -59,7 +59,7 @@ public class Gallery
 
 	public static final Color SIGNATURE_BLUE = new Color(0, 76, 108);
 	public static final Color DARK_BLUE_TEXT = new Color(0, 13, 77);
-
+	public static final Color TRANSPARENT_GREY = new Color(213, 213, 213, 200);
 
 	GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
 	GraphicsDevice gd = ge.getDefaultScreenDevice();

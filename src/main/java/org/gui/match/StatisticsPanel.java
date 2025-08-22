@@ -24,6 +24,7 @@ public class StatisticsPanel extends JPanel
 
 	private static final Gallery gallery = Gallery.galleryInstance();
 
+
 	public StatisticsPanel(MatchController controller)
 	{
 		this.controller = controller;
@@ -32,14 +33,23 @@ public class StatisticsPanel extends JPanel
 		this.setMaximumSize(new Dimension(gallery.scaleWidth(200), gallery.scaleHeight(200)));
 		this.setBorder(null);
 
-		DefaultTableModel model = new DefaultTableModel(statistics(), columnNames);
+		DefaultTableModel model = new DefaultTableModel(statistics(), columnNames) {
+			@Override
+			public boolean isCellEditable(int row, int column)
+			{
+				return false;
+			}
+		};
 		JTable table = new JTable(model);
 		table.setOpaque(false);
 		table.setFillsViewportHeight(true);
 		table.setRowHeight(gallery.scaleHeight(50));
+		table.setBorder(null);
+		table.setShowGrid(false);
 
 		DefaultTableCellRenderer center = new DefaultTableCellRenderer();
 		center.setHorizontalAlignment(SwingConstants.CENTER);
+		center.setBackground(Gallery.TRANSPARENT_GREY);
 
 		for (int i = 0; i < table.getColumnCount(); i++)
 		{
@@ -48,7 +58,6 @@ public class StatisticsPanel extends JPanel
 				.setPreferredWidth((gallery.scaleWidth(50)));
 		}
 
-		table.setOpaque(false);
 		((DefaultTableCellRenderer)table.getDefaultRenderer(Object.class)).setOpaque(false);
 		JTableHeader header = table.getTableHeader();
 		header.setOpaque(false);
@@ -57,6 +66,7 @@ public class StatisticsPanel extends JPanel
 		scrollPane.setOpaque(false);
 		scrollPane.getViewport().setOpaque(false);
 		scrollPane.setBorder(null);
+		scrollPane.setViewportBorder(null);
 
 		JLabel winnerText = new JLabel("Game Over");
 		winnerText.setHorizontalAlignment(SwingConstants.CENTER);
@@ -100,7 +110,8 @@ public class StatisticsPanel extends JPanel
 			stat[ROCKS.ordinal()] = playerStats.get(id).destroyedRocks();
 			stat[MINES.ordinal()] = playerStats.get(id).destroyedMines();
 			stat[CARDS.ordinal()] = playerStats.get(id).cardsPlayed();
-
+			stat[COLLISIONS.ordinal()] = playerStats.get(id).rockCollisions()
+				+ playerStats.get(id).mineCollisions();
 			stats[i] = stat;
 			i++;
 		}

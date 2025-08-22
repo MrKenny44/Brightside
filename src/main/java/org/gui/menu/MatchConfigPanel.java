@@ -44,7 +44,6 @@ public class MatchConfigPanel extends JPanel
     Gallery gallery = Gallery.galleryInstance();
     WindowManager windowManager;
 
-    private final Color TRANSPARENT_GREY = new Color(213, 213, 213, 200);
 
     private final Dimension containerDimension
             = new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(1000));
@@ -139,7 +138,7 @@ public class MatchConfigPanel extends JPanel
     {
         settingsContainer = new JPanel();
         settingsContainer.setLayout(new BorderLayout());
-        settingsContainer.setBackground(TRANSPARENT_GREY);
+        settingsContainer.setBackground(Gallery.TRANSPARENT_GREY);
         settingsContainer.setPreferredSize(containerDimension);
         settingsContainer.setMaximumSize(containerDimension);
     }
