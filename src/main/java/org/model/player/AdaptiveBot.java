@@ -10,8 +10,10 @@ import org.model.player.strategy.CardMoveRelation;
 import org.util.UnderConstruction;
 
 import java.util.List;
-import java.util.Optional;
 
+// As of now, this class is never instantiated.
+// Why is that?
+@Deprecated
 public class AdaptiveBot implements ComputerPlayer
 {
 
