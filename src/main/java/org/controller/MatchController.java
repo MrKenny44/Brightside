@@ -145,7 +145,7 @@ public class MatchController implements ObserverSubject
 			return;
 		}
 
-		ongoingMove.chooseCard(chosenCard, match);
+		ongoingMove.chooseCard(chosenCard);
 
 		if (ongoingMove.isNowComplete())
 		{
@@ -171,7 +171,6 @@ public class MatchController implements ObserverSubject
 		}
 	}
 
-	@Deprecated
 	Coordinate[] targets()
 	{
 		return ongoingMove.targets();

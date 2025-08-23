@@ -58,7 +58,7 @@ public class IncompleteMove
         }
     }
 
-	void chooseCard(Card chosenCard, Match match)
+	void chooseCard(Card chosenCard)
     {
         targets.clear();
         this.chosenCard = Optional.of(chosenCard);
