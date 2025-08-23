@@ -32,11 +32,6 @@ public class TranscribingBoard implements Board
 		this.transcript = new LiveTranscript();
 	}
 
-	public LiveTranscript getTranscript2()
-	{
-		return this.transcript;
-	}
-
 	@Override
 	public Board makeMove(Move move, int playerID)
 	{
