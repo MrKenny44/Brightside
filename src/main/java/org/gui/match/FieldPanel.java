@@ -100,13 +100,11 @@ public class FieldPanel extends JPanel
 		this.entity = entity;
 		switch (entity)
 		{
-			case Ship ship ->
+			case Ship(int playerID) ->
 			{
-				int playerIndex
-						= matchController
-							.findPlayerIndex((matchController.activePlayerByID(ship.playerID())));
-				showsShipOfCurrentPlayer
-					= ( playerIndex == matchController
+				int playerIndex = matchController
+					.findPlayerIndex((matchController.activePlayerByID(playerID)));
+				showsShipOfCurrentPlayer = ( playerIndex == matchController
 					.findPlayerIndex(matchController.currentPlayer()));
 
 				return gallery.shipAtlas.get(playerIndex);
