@@ -1,7 +1,7 @@
 package org.model.cards;
 
 import org.model.board.Coordinate;
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 import org.model.moves.ManeuverMove;
 import org.model.board.Direction;
 
@@ -13,7 +13,7 @@ public non-sealed class Maneuver implements Card
 
 	@Override
 	public List<Coordinate> possibleTargets(
-			MoveResolver board,
+			Board board,
 			Coordinate playerPosition,
 			int player)
 	{

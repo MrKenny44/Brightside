@@ -1,6 +1,6 @@
 package org.model.moves;
 
-import org.model.board.Board;
+import org.model.board.GameBoard;
 import org.model.board.Direction;
 import org.model.board.MoveResult;
 
@@ -15,13 +15,13 @@ public non-sealed class BroadsideMove implements Move
 	}
 
 	@Override
-	public  Board playOn(Board board, int playerID)
+	public GameBoard playOn(GameBoard board, int playerID)
 	{
 		return board.shoot(playerID, direction);
 	}
 
 	@Override
-	public MoveResult canPlayOn(Board board, int playerID)
+	public MoveResult canPlayOn(GameBoard board, int playerID)
 	{
 		return board.canShoot();
 	}

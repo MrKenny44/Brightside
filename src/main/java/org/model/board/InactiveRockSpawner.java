@@ -18,7 +18,7 @@ public class InactiveRockSpawner implements RockSpawner
 	 * @return Das unveränderte Spielbrett
 	 */
 	@Override
-	public Board spawnRock(Board board)
+	public GameBoard spawnRock(GameBoard board)
 	{
 		return board;
 	}
@@ -34,7 +34,7 @@ public class InactiveRockSpawner implements RockSpawner
 	 * @return Das unveränderte Spielbrett
 	 */
 	@Override
-	public Board prepareRocks(Board board)
+	public GameBoard prepareRocks(GameBoard board)
 	{
 		return board;
 	}

@@ -32,7 +32,7 @@ public class RandomRockSpawner implements RockSpawner
 	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen ist
 	 * @return Das veränderte Spielbrett
 	 */
-	public Board spawnRock(Board board)
+	public GameBoard spawnRock(GameBoard board)
 	{
 		return spawnRockAhead(board, lowestProgress(board), random);
 	}

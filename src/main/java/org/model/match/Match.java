@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * <p>Match verwaltet die {@link Player} und das {@link Board}. In dem Zusammenhang ist Match
+ * <p>Match verwaltet die {@link Player} und das {@link GameBoard}. In dem Zusammenhang ist Match
  * dafür verantwortlich, anzusagen, wann welcher Spieler dran ist und hält Schritt über
  * die Runden-/, und Zuganzahl.</p>
  *
@@ -32,7 +32,7 @@ import java.util.Optional;
 public class Match implements MementoOriginator
 {
 	private int currentTurn;
-	private MoveResolver board;
+	private Board board;
 	private List<Integer> activePlayers;
 	private List<Player> players;
 	// The starting loadout is recorded here to check against when validating a match
@@ -40,11 +40,10 @@ public class Match implements MementoOriginator
 	private int numberTurns;
 	private int numberRounds = 1;
 	private boolean isOver;
-	private LiveTranscript liveTranscript;
 	private final MoveFactory moveFactory = new MoveFactory();
 
 	public Match(List<Card> startingLoadout, List<Player> players,
-				 MoveResolver board, Player startingPlayer)
+				 Board board, Player startingPlayer)
 	{
 		this.startingLoadout = startingLoadout;
 		this.players = players;
@@ -55,7 +54,6 @@ public class Match implements MementoOriginator
 		}
 
 		TranscribingBoard transcribingBoard = new TranscribingBoard(board);
-		this.liveTranscript = transcribingBoard.getTranscript();
 		this.board = transcribingBoard;
 
 		BoardStatistics boardStatistics = new BoardStatistics(players);
@@ -173,18 +171,14 @@ public class Match implements MementoOriginator
 		return currentTurn;
 	}
 
-	public MoveResolver board()
+	public Board board()
 	{
 		return board;
 	}
 
-	public String getTranscript()
+	public String transcribe()
 	{
-		if(liveTranscript == null)
-		{
-			throw new IllegalStateException("Transcript has not been initialized");
-		}
-		return liveTranscript.toString();
+		return board.transcribe();
 	}
 
 
@@ -213,7 +207,7 @@ public class Match implements MementoOriginator
 		this.currentTurn = currentTurn;
 	}
 
-	public void setBoard(MoveResolver board)
+	public void setBoard(Board board)
 	{
 		this.board = board;
 	}

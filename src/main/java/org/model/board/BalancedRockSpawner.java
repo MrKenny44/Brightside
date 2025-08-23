@@ -34,7 +34,7 @@ public class BalancedRockSpawner implements RockSpawner
 	 * @return Das veränderte Spielbrett
 	 */
 	@Override
-	public Board spawnRock(Board board)
+	public GameBoard spawnRock(GameBoard board)
 	{
 		var shouldMessWithFirstPlayer = random.nextBoolean();
 

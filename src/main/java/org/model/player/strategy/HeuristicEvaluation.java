@@ -1,7 +1,7 @@
 package org.model.player.strategy;
 
 import org.model.board.Coordinate;
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Rock;
@@ -14,7 +14,7 @@ public class HeuristicEvaluation
     public static final int cardPlayedFactor = 1;
 
     static boolean hasObstacleInLane(int playerLane, int playerProgress,
-                                      MoveResolver simulation, int obstacleRange)
+									 Board simulation, int obstacleRange)
     {
         for (Coordinate obstacle : simulation.boardLayout().keySet())
         {

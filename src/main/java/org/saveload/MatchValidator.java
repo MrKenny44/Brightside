@@ -1,7 +1,7 @@
 package org.saveload;
 
 import org.model.board.Coordinate;
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.match.Match;
@@ -48,7 +48,7 @@ public class MatchValidator
 
 	private boolean boardIsValid(Match match)
 	{
-		MoveResolver board = match.board();
+		Board board = match.board();
 		return boardIsNotNull(board)
 				&& boardHasMinimumDimensions(board)
 				&& boardLayoutIsValid(board)
@@ -56,18 +56,18 @@ public class MatchValidator
 
 	}
 
-	private boolean boardIsNotNull(MoveResolver board)
+	private boolean boardIsNotNull(Board board)
 	{
 		return board != null;
 	}
 
-	private boolean boardHasMinimumDimensions(MoveResolver board)
+	private boolean boardHasMinimumDimensions(Board board)
 	{
 		return board.maxLane() >= Setup.minimumBoardLane
 				&& board.maxProgress() >= Setup.minimumBoardProgress;
 	}
 
-	private boolean boardLayoutIsValid(MoveResolver board)
+	private boolean boardLayoutIsValid(Board board)
 	{
 		HashMap<Coordinate, Entity> boardLayout = board.boardLayout();
 		if(boardLayout == null)
@@ -90,7 +90,7 @@ public class MatchValidator
 		return true;
 	}
 
-	private boolean coordinateOutOfBounds(Coordinate coordinate, MoveResolver board)
+	private boolean coordinateOutOfBounds(Coordinate coordinate, Board board)
 	{
 		return coordinate.lane() > board.maxLane()
 				|| coordinate.lane() < 1
@@ -98,7 +98,7 @@ public class MatchValidator
 				|| coordinate.progress() < 1;
 	}
 
-	private boolean boardHasWinnerShip(MoveResolver board)
+	private boolean boardHasWinnerShip(Board board)
 	{
 		for (int player : board.winners())
 		{
@@ -118,7 +118,7 @@ public class MatchValidator
 
 	private boolean activePlayersAreValid(Match match)
 	{
-		MoveResolver board = match.board();
+		Board board = match.board();
 
 		for (int player : match.activePlayers())
 		{

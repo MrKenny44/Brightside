@@ -42,7 +42,7 @@ public class MeanRockSpawner implements RockSpawner
 	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen ist
 	 * @return Das veränderte Spielbrett
 	 */
-	public Board spawnRock(Board board)
+	public GameBoard spawnRock(GameBoard board)
 	{
 		var positionsInFrontOfFurthestShips = positionsInFrontOfFurthestShips(board);
 
@@ -58,7 +58,7 @@ public class MeanRockSpawner implements RockSpawner
 		}
 	}
 
-	List<Coordinate> positionsInFrontOfFurthestShips(Board board)
+	List<Coordinate> positionsInFrontOfFurthestShips(GameBoard board)
 	{
 		var highestProgress = highestProgress(board);
 

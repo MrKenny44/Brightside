@@ -36,7 +36,7 @@ public class Setup
 	private int nextPlayerID = playerIDStart;
 
 	Player currentPlayer;
-	Board board = getDefaultBoard();
+	GameBoard board = getDefaultBoard();
 	List<Player> players = new ArrayList<>();
 	List<Card> startingLoadout = getDefaultDeck();
 	RockSpawner rockSpawner = new RandomRockSpawner();
@@ -70,7 +70,7 @@ public class Setup
         }
 
         int[] ids = getPlayerIds();
-        board = new Board(board.maxLane(), board.maxProgress(), rockSpawner);
+        board = new GameBoard(board.maxLane(), board.maxProgress(), rockSpawner);
         board = board.prepared(ids);
         // randomize ship order if activated
         if(shuffledTurnOrder)
@@ -120,7 +120,7 @@ public class Setup
 	}
 
 	/**
-	 * Board mit gewünschter Größe erzeugen.
+	 * GameBoard mit gewünschter Größe erzeugen.
 	 * @param maxLane Lane Dimension
 	 * @param maxProgress Progress Dimension
 	 * @return Setup Build Komponente
@@ -136,11 +136,11 @@ public class Setup
 			maxProgress = minimumBoardProgress;
 		}
 
-		this.board = new Board(maxLane, maxProgress);
+		this.board = new GameBoard(maxLane, maxProgress);
 		return this;
 	}
 
-	Setup withBoard(Board board)
+	Setup withBoard(GameBoard board)
 	{
 		this.board = board;
 		return this;
@@ -243,9 +243,9 @@ public class Setup
 		}
 	}
 
-	private Board getDefaultBoard()
+	private GameBoard getDefaultBoard()
 	{
-		return new Board(minimumBoardLane,minimumBoardProgress);
+		return new GameBoard(minimumBoardLane,minimumBoardProgress);
 	}
 
 	private void insertComputerPlayerIDs(List<ComputerPlayer> players)

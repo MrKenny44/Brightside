@@ -1,7 +1,7 @@
 package org.model.cards;
 
 import org.model.board.Coordinate;
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 
 import java.util.List;
 
@@ -16,5 +16,5 @@ public sealed interface Card
         Ram,
         Steer
 {
-    List<Coordinate> possibleTargets(MoveResolver board, Coordinate playerPosition, int player);
+    List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player);
 }

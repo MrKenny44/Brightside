@@ -16,30 +16,29 @@ import java.util.Optional;
  * festgehalten werden.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse als auch
- * ein "normales" {@link Board} können hinter dem Interface {@link MoveResolver} stehen.
- * Das TranscribingBoard enthält selbst einen {@link MoveResolver} und reicht alle Aufrufe
- * nach dem Transkribieren an diesen weiter. So muss das {@link Board} keine Belange des Transpripts
- * enthalten, sondern kann einfach mit dieser Klasse dekoriert werden.</p>
+ * ein "normales" {@link GameBoard} können hinter dem Interface {@link Board} stehen.
+ * Das TranscribingBoard enthält selbst einen {@link Board} und reicht alle Aufrufe
+ * nach dem Transkribieren an diesen weiter. So muss das {@link GameBoard} keine Belange des
+ * Transkripts enthalten, sondern kann einfach mit dieser Klasse dekoriert werden.</p>
  */
-public class TranscribingBoard implements MoveResolver
+public class TranscribingBoard implements Board
 {
+	private final Board delegate;
+	private final LiveTranscript transcript;
 
-	MoveResolver delegate;
-	LiveTranscript transcript;
-
-	public TranscribingBoard(MoveResolver toDecorate)
+	public TranscribingBoard(Board toDecorate)
 	{
 		this.delegate = toDecorate;
 		this.transcript = new LiveTranscript();
 	}
 
-	public LiveTranscript getTranscript()
+	public LiveTranscript getTranscript2()
 	{
 		return this.transcript;
 	}
 
 	@Override
-	public MoveResolver makeMove(Move move, int playerID)
+	public Board makeMove(Move move, int playerID)
 	{
 		if(delegate.canMakeMove(move, playerID).isValid())
 		{
@@ -65,7 +64,7 @@ public class TranscribingBoard implements MoveResolver
 	}
 
 	@Override
-	public MoveResolver placeEntity(Coordinate position, Entity placedEntity)
+	public Board placeEntity(Coordinate position, Entity placedEntity)
 	{
 		delegate.placeEntity(position, placedEntity);
 		return this;
@@ -96,13 +95,19 @@ public class TranscribingBoard implements MoveResolver
 	}
 
 	@Override
+	public String transcribe()
+	{
+		return transcript.toString();
+	}
+
+	@Override
 	public T2<Coordinate, Ship> findShip(int playerID)
 	{
 		return delegate.findShip(playerID);
 	}
 
 	@Override
-	public MoveResolver driftMines()
+	public Board driftMines()
 	{
 		delegate.driftMines();
 		return this;

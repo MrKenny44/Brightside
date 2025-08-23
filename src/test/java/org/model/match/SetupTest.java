@@ -86,7 +86,7 @@ public class SetupTest
 	void building_with_transcription_should_initialize_transcription()
 	{
 		Match match = setup.build();
-		assertNotNull(match.getTranscript());
+		assertNotNull(match.transcribe());
 	}
 
 	@Test

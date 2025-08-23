@@ -2,7 +2,7 @@ package org.model.player.strategy;
 
 import com.google.gson.JsonParser;
 import org.model.board.Coordinate;
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 import org.model.cards.Card;
 import org.model.cards.LayMines;
 import org.model.entities.Entity;
@@ -124,7 +124,7 @@ public class MatchSimulation
         return simulation.currentPlayerPosition();
     }
 
-    public MoveResolver getBoard()
+    public Board getBoard()
     {
         return simulation.board();
     }
@@ -143,7 +143,7 @@ public class MatchSimulation
     {
         if (!getBoardLayout().containsKey(coordinate))
         {
-            throw new RuntimeException("Board layout does not contain coordinate");
+            throw new RuntimeException("GameBoard layout does not contain coordinate");
         }
         if (!getBoardLayout().get(coordinate).isShip())
         {

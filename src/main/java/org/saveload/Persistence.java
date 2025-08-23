@@ -3,7 +3,7 @@ package org.saveload;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 import org.model.match.Match;
 import org.model.board.RockSpawner;
 import org.model.cards.Card;
@@ -46,8 +46,8 @@ public interface Persistence
 				.registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
 				.registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
 				.registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
-				.registerTypeAdapter(MoveResolver.class,
-						new PolymorphicDeSerializer<MoveResolver>())
+				.registerTypeAdapter(Board.class,
+						new PolymorphicDeSerializer<Board>())
 				.registerTypeAdapter(Player.class, new PolymorphicDeSerializer<Player>())
 				.registerTypeAdapter(BotStrategy.class, new PolymorphicDeSerializer<BotStrategy>())
 				.registerTypeAdapter(BotState.class, new PolymorphicDeSerializer<BotState>())

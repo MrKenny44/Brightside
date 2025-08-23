@@ -108,15 +108,10 @@ public class CardsPanel extends JPanel
 
 	public void setTranscriptMessage(String msg)
 	{
-		String warning = "";
-		String prefix = "";
-		if(!msg.isEmpty())
-		{
-			prefix = "Letzter Spielzug: ";
-			warning = "<span style='color:red;'> &nbsp; &nbsp; &nbsp; "
-					+ "(Warnung: Zughistorie nach Reset/Save nicht mehr funktionsfähig)</span>";
-		}
-		transcriptMessage.setText(LayoutUtils.createJLabelText(prefix + msg + warning));
+		var prefix = msg.isEmpty()
+			? ""
+			: "Letzter Spielzug: ";
+		transcriptMessage.setText(LayoutUtils.createJLabelText(prefix + msg));
 	}
 
 

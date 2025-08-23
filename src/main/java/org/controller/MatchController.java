@@ -303,7 +303,7 @@ public class MatchController implements ObserverSubject
 
 	public String getTranscript()
 	{
-		return match.getTranscript();
+		return match.transcribe();
 	}
 
 	public boolean currentPlayerIsHuman()

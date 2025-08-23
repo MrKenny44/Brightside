@@ -1,7 +1,7 @@
 package org.model.cards;
 
 import org.model.board.Coordinate;
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 import org.model.moves.LayMinesMove;
 
 import java.util.ArrayList;
@@ -13,9 +13,9 @@ public non-sealed class LayMines  implements Card
     private final int minesRange = 4;
 
     @Override
-    public List<Coordinate> possibleTargets(MoveResolver board,
-                                            Coordinate playerPosition,
-                                            int player)
+    public List<Coordinate> possibleTargets(Board board,
+											Coordinate playerPosition,
+											int player)
     {
         List<Coordinate> possibleTargets = new ArrayList<>();
         for(int i = 1; i < board.maxLane(); i++)

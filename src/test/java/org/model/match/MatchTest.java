@@ -2,7 +2,7 @@ package org.model.match;
 
 import org.junit.jupiter.api.*;
 import org.memento.MatchMemento;
-import org.model.board.Board;
+import org.model.board.GameBoard;
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.ForwardOne;
@@ -33,7 +33,7 @@ class MatchTest
 	void when_a_player_successfully_plays_a_card_they_no_longer_have_it_in_their_hand()
 	{
 		var idOfPlayer = 0;
-		var board = new Board(5, 5)
+		var board = new GameBoard(5, 5)
 			.placeEntity(new Coordinate(2,2), new Ship(idOfPlayer));
 
 		var fwdInHand = new ForwardOne();
@@ -54,7 +54,7 @@ class MatchTest
 	void when_a_player_tries_playing_a_card_they_do_not_hold_then_the_card_stays_on_their_hand()
 	{
 		var idOfPlayer = 0;
-		var board = new Board(5, 5)
+		var board = new GameBoard(5, 5)
 			.placeEntity(new Coordinate(2,2), new Ship(idOfPlayer));
 
 		var testLoadout = Loadout.withTestHand(new ForwardOne());
@@ -76,7 +76,7 @@ class MatchTest
 		var idOfPlayer = 0;
 		var originalShipPosition = new Coordinate(2,2);
 		var targetShipPosition = new Coordinate(2,3);
-		var board = new Board(5, 5)
+		var board = new GameBoard(5, 5)
 			.placeEntity(originalShipPosition, new Ship(idOfPlayer));
 
 		var testLoadout = Loadout.withTestHand(new ForwardOne());
@@ -106,7 +106,7 @@ class MatchTest
 		var idOfPlayer = 0;
 		var originalShipPosition = new Coordinate(2,2);
 		var targetShipPosition = new Coordinate(2,3);
-		var board = new Board(5, 5)
+		var board = new GameBoard(5, 5)
 			.placeEntity(originalShipPosition, new Ship(idOfPlayer));
 
 		var fwdInHand = new ForwardOne();
@@ -139,7 +139,7 @@ class MatchTest
 		var originalShipPosition = new Coordinate(2,2);
 		var targetShipPosition = new Coordinate(2,3);
 
-		var board = new Board(5, 5)
+		var board = new GameBoard(5, 5)
 			.placeEntity(originalShipPosition, new Ship(idOfPlayer))
 			.placeEntity(targetShipPosition, new Ship(idOfOtherPlayer));
 
@@ -174,7 +174,7 @@ class MatchTest
 	{
 		var idOfPlayer = 0;
 		var originalShipPosition = new Coordinate(2, 4);
-		var board = new Board(5, 5)
+		var board = new GameBoard(5, 5)
 			.placeEntity(originalShipPosition, new Ship(idOfPlayer));
 
 		var fwdInHand = new ForwardOne();
@@ -244,7 +244,7 @@ class MatchTest
 	{
 		match = new Setup().build();
 		match.executeMove(new ForwardMove(2));
-		assertNotEquals("", match.getTranscript());
+		assertNotEquals("", match.transcribe());
 	}
 
 	@Test

@@ -23,7 +23,7 @@ public interface RockSpawner
 	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen ist
 	 * @return Das veränderte Spielbrett
 	 */
-	Board spawnRock(Board board);
+	GameBoard spawnRock(GameBoard board);
 
 	/**
 	 * <p>Dient dazu, zu Spielbeginn Felsen auf dem Spielbrett zu verteilen.</p>
@@ -36,7 +36,7 @@ public interface RockSpawner
 	 * @param board Das Spielbrett, auf dem Felsen zu verteilen sind.
 	 * @return Das veränderte Spielbrett
 	 */
-	default Board prepareRocks(Board board)
+	default GameBoard prepareRocks(GameBoard board)
 	{
 		var numberOfRocks = (board.maxLane() * board.maxProgress()) / 18;
 		for(int i=0; i<numberOfRocks; i++)
@@ -48,7 +48,7 @@ public interface RockSpawner
 	}
 
 
-	default Board spawnRockAhead(Board board, int minProgress, RandomGenerator random)
+	default GameBoard spawnRockAhead(GameBoard board, int minProgress, RandomGenerator random)
 	{
 		var maxLane = board.maxLane();
 		var maxProgress = board.maxProgress();
@@ -67,7 +67,7 @@ public interface RockSpawner
 		return board.placeEntity(targetCoordinate, new Rock());
 	}
 
-	default int highestProgress(Board board)
+	default int highestProgress(GameBoard board)
 	{
 		return board.boardLayout().entrySet().stream()
 				.filter(entry -> entry.getValue().isShip())
@@ -77,7 +77,7 @@ public interface RockSpawner
 				.orElse(1);
 	}
 
-	default int lowestProgress(Board board)
+	default int lowestProgress(GameBoard board)
 	{
 		return board.boardLayout().entrySet().stream()
 				.filter(entry -> entry.getValue().isShip())

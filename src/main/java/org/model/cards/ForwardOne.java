@@ -2,7 +2,7 @@ package org.model.cards;
 
 import org.model.board.Coordinate;
 import org.model.board.Direction;
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 import org.model.moves.ForwardMove;
 
 import java.util.ArrayList;
@@ -13,7 +13,7 @@ public non-sealed class ForwardOne implements Card
 
 	@Override
 	public List<Coordinate> possibleTargets(
-			MoveResolver board,
+			Board board,
 			Coordinate playerPosition,
 			int player)
 	{

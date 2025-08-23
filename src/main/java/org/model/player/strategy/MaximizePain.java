@@ -2,7 +2,7 @@ package org.model.player.strategy;
 
 import org.model.board.Coordinate;
 import org.model.board.Direction;
-import org.model.board.MoveResolver;
+import org.model.board.Board;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.match.Match;
@@ -304,7 +304,7 @@ public class MaximizePain implements BotStrategy
 
 
     private boolean createdObstacleForEnemy(Coordinate position,
-                                            MoveResolver simulation , int obstacleRange)
+											Board simulation , int obstacleRange)
     {
         return hasObstacleInLane(position.lane(), position.progress(), simulation, obstacleRange);
     }
@@ -327,7 +327,7 @@ public class MaximizePain implements BotStrategy
     }
 
 
-    private HashMap<Integer, Coordinate> enemyPositions(MoveResolver board, int currentPlayerId)
+    private HashMap<Integer, Coordinate> enemyPositions(Board board, int currentPlayerId)
     {
         HashMap<Integer, Coordinate> playerPositions = new HashMap<>();
         for (Coordinate c :  board.boardLayout().keySet())
@@ -344,7 +344,7 @@ public class MaximizePain implements BotStrategy
         return playerPositions;
     }
 
-    private int countShipsOnCoordinates(Coordinate[] coordinates, MoveResolver simulation)
+    private int countShipsOnCoordinates(Coordinate[] coordinates, Board simulation)
     {
         int count = 0;
         for (Coordinate coordinate : coordinates)
@@ -358,19 +358,19 @@ public class MaximizePain implements BotStrategy
         return count;
     }
 
-    private boolean boardCoordinateIsOccupied(Coordinate coordinate, MoveResolver simulation)
+    private boolean boardCoordinateIsOccupied(Coordinate coordinate, Board simulation)
     {
         Optional<Entity> entity = Optional.ofNullable(simulation.boardLayout().get(coordinate));
         return entity.isPresent();
     }
 
-    private boolean boardCoordinateHasShip(Coordinate coordinate, MoveResolver simulation)
+    private boolean boardCoordinateHasShip(Coordinate coordinate, Board simulation)
     {
         return simulation.boardLayout().get(coordinate).isShip();
     }
 
     private Coordinate findShipBasedOnDirection(Direction direction, Coordinate startPosition,
-                                                MoveResolver simulation)
+                                                Board simulation)
     {
         Coordinate nextPos = direction.appliedTo(startPosition);
         while(nextPos.lane() <= simulation.maxLane()
@@ -388,7 +388,7 @@ public class MaximizePain implements BotStrategy
         return null;
     }
 
-    private Coordinate findMostProgressedPlayer(Coordinate ownPosition, MoveResolver simulation)
+    private Coordinate findMostProgressedPlayer(Coordinate ownPosition, Board simulation)
     {
         Coordinate winnerPosition
                 = new Coordinate(simulation.maxLane()/2, simulation.maxProgress());
