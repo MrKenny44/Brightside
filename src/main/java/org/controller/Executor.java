@@ -19,6 +19,10 @@ public class Executor
 
     public void shutdown()
     {
+        if (future != null && !future.isDone())
+        {
+            future.cancel(false);
+        }
         executor.shutdown();
     }
 

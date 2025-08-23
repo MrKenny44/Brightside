@@ -89,6 +89,7 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
+			boardStatistics().incrementTurnsPlayed(currentTurn());
 			if (currentPlayerIsComputer())
 			{
 				notifyObservers(UIState.COMPUTING);
@@ -148,6 +149,7 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
+			//TODO: should only notify if human player
 			notifyObservers(UIState.COORD);
 		}
 	}
@@ -189,8 +191,15 @@ public class MatchController implements ObserverSubject
 		}
 		match.endTurn();
 		resetOngoingMove();
-		matchCaretaker.saveState(match);
-		checkAndHandleNextPlayer();
+		if(isGameOver())
+		{
+			notifyObservers(UIState.GAME_OVER);
+		}
+		else
+		{
+			matchCaretaker.saveState(match);
+			checkAndHandleNextPlayer();
+		}
 	}
 
 	// Playing cards should be the concern of the Match.
@@ -203,17 +212,27 @@ public class MatchController implements ObserverSubject
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
 			Card equivalentCard = currentPlayer().loadout().findEquivalentCard(relation.card());
+
+			/*
+			something like:
+			match.currentPlayerPlayCard(equivalentCard, move)
+			 */
 			currentPlayer().loadout().playCard(equivalentCard);
 			boolean winning = match.executeMove(relation.move());
+
 			notifyObservers(UIState.DELAY);
-			if (winning && !match.isOver())
+			/*if (winning && !match.isOver())
 			{
-				matchCaretaker.saveState(match);
-				checkAndHandleNextPlayer();
-				return;
-			}
+				//endTurn();
+				//checkAndHandleNextPlayer();
+				break;//return;
+			}*/
 		}
-		endTurn();
+		if(!match.isOver())
+		{
+			endTurn();
+		}
+
 	}
 
 
