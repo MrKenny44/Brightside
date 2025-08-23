@@ -23,7 +23,7 @@ public interface ObserverSubject
 
     /**
      * Benachrichtigung aller Observer über eine Änderung des Zustands.
-     * @param UIState Aktualisierter Zustand einer GUI-Komponente.
+     * @param uiState Aktualisierter Zustand einer GUI-Komponente.
      */
-    void notifyObservers(UIState UIState);
+    void notifyObservers(UIState uiState);
 }
