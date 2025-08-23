@@ -68,7 +68,7 @@ public class Manual extends JDialog
 
 		for(ManualElement me: manualElements)
 		{
-			scrollPanel.add(new ManualPanel(me.title, me.text, me.loadImages()));
+			scrollPanel.add(new ManualPanel(me.title(), me.text(), loadImages(me.picPath())));
 		}
 
 		JScrollPane jspPane = new JScrollPane(scrollPanel);
@@ -113,5 +113,18 @@ public class Manual extends JDialog
 			logger.warning(ioException.getMessage());
 		}
 		return manualElements;
+	}
+
+	private BufferedImage[] loadImages(List<String> picPath)
+	{
+		BufferedImage[] pics;
+		int length = picPath.size();
+		pics = new BufferedImage[length];
+
+		for(int i = 0; i < length; i++)
+		{
+			pics[i] = Gallery.loadPicture(picPath.get(i));
+		}
+		return pics;
 	}
 }
