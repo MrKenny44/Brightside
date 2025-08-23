@@ -160,12 +160,7 @@ class MatchControllerTest
         );
 		int currentPlayer = matchController.currentTurn();
 		matchController.startMatch();
-		while(!matchController.playerIsBeingChecked())
-		{
-			Thread.onSpinWait();
-		}
-		while (matchController.playerIsBeingChecked()
-			|| matchController.computerPlayerIsProcessing())
+		while(!matchController.botScheduledFuture().isDone())
 		{
 			Thread.onSpinWait();
 		}

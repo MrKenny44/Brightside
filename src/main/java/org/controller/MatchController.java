@@ -15,6 +15,7 @@ import org.saveload.Persistence;
 import org.util.StopwatchUtils;
 
 import java.util.*;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -35,10 +36,9 @@ public class MatchController implements ObserverSubject
 
 	private IncompleteMove ongoingMove = new IncompleteMove();
 
-	private int botSchedulingDelay = 1000;
+	private int botSchedulingDelayMS = 1000;
 
 	private volatile boolean computerPlayerProcessing = false;
-	private volatile boolean checkingPlayer = false;
 
 	List<MatchObserver> observers = new ArrayList<>();
 
@@ -48,10 +48,10 @@ public class MatchController implements ObserverSubject
 		this.matchCaretaker = new Caretaker(match);
 	}
 
-	public MatchController(Match match, int botSchedulingDelay)
+	public MatchController(Match match, int botSchedulingDelayMS)
 	{
 		this(match);
-		this.botSchedulingDelay = botSchedulingDelay;
+		this.botSchedulingDelayMS = botSchedulingDelayMS;
 	}
 
 	@Override
@@ -82,7 +82,6 @@ public class MatchController implements ObserverSubject
 
 	private void checkAndHandleNextPlayer()
 	{
-		checkingPlayer = true;
 		computerPlayerProcessing = false;
 		if(isPaused ||  isGameOver())
 		{
@@ -90,18 +89,17 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
-			if (currentPlayerIsComputer() && !computerPlayerProcessing)
+			if (currentPlayerIsComputer())
 			{
 				notifyObservers(UIState.COMPUTING);
 				computerPlayerProcessing = true;
 				botExecutor.schedule(this::handleComputerPlayer,
-					botSchedulingDelay,
+					botSchedulingDelayMS,
 					TimeUnit.MILLISECONDS);
 
 			}
 			else
 			{
-				checkingPlayer = false;
 				notifyObservers(UIState.IDLE);
 			}
 		}
@@ -201,7 +199,6 @@ public class MatchController implements ObserverSubject
 	@Deprecated
 	private void handleComputerPlayer()
 	{
-		checkingPlayer = false;
 		List<CardMoveRelation> selectedComputerMoves = selectMoves();
 		for (CardMoveRelation relation : selectedComputerMoves)
 		{
@@ -332,14 +329,6 @@ public class MatchController implements ObserverSubject
 	{
 		return computerPlayerProcessing;
 	}
-	
-	// If only the tests need to know this, then no one needs to know this.
-	// These guard flags look like a haphazard synchronization lock anyway.
-	@Deprecated
-	boolean playerIsBeingChecked()
-	{
-		return checkingPlayer;
-	}
 
 	public void pauseMatch()
 	{
@@ -389,6 +378,11 @@ public class MatchController implements ObserverSubject
 	public int totalPlayerCount()
 	{
 		return match.players().size();
+	}
+
+	ScheduledFuture<?> botScheduledFuture()
+	{
+		return botExecutor.future();
 	}
 
 }
