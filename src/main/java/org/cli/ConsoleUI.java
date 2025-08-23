@@ -55,7 +55,7 @@ public class ConsoleUI implements MatchObserver
         Printer.printStartScreen();
         Printer.printMsg("'start' - Spiel starten", true);
         Printer.printMsg("'exit' - Spiel beenden", true);
-        Scanner scanner = new Scanner(System.in);
+        scanner = new Scanner(System.in);
         while(!running)
         {
             if(scanner.hasNextLine())
@@ -80,13 +80,11 @@ public class ConsoleUI implements MatchObserver
             {
                 switch (uiState)
                 {
-                    case IDLE ->
-                    {
-                        takeNextAction();
-                    }
+                    case IDLE -> takeNextAction();
                     case CARD -> takeNextCard();
                     case COORD -> takeNextCoord();
-                }
+					default -> throw new IllegalStateException("Unexpected value: " + uiState);
+				}
             }
         }
         showGameOver();
@@ -103,7 +101,7 @@ public class ConsoleUI implements MatchObserver
     public void update(UIState uiState)
     {
         setUiState(uiState);
-        if(uiState != this.uiState.COMPUTING)
+        if(uiState != UIState.COMPUTING)
         {
             Printer.printMsg("================ UPDATING ================", true);
             if(!controller.getTranscript().isEmpty())
@@ -119,7 +117,8 @@ public class ConsoleUI implements MatchObserver
                 case IDLE -> showIdleOpportunities();
                 case CARD -> showPlayerHand();
                 case COORD -> showCoordNeeded();
-            }
+				default -> throw new IllegalStateException("Unexpected value: " + uiState);
+			}
         }
         else
         {
@@ -128,9 +127,10 @@ public class ConsoleUI implements MatchObserver
                 case COMPUTING ->
                     Printer.printMsg("standby: bot S"
                         + controller.currentPlayer().getPlayerID()
-                        + " calculates best decisions", true);
+                        + " calculates best decisions", false);
                 case DELAY -> delayProcess();
-            }
+				default -> throw new IllegalStateException("Unexpected value: " + uiState);
+			}
         }
 
         if(controller.isGameOver())
@@ -155,7 +155,7 @@ public class ConsoleUI implements MatchObserver
             }
             else if(coord.equals("back"))
             {
-                setUiState(uiState.IDLE);
+                setUiState(UIState.IDLE);
                 showBoard();
                 showIdleOpportunities();
             }
@@ -178,7 +178,7 @@ public class ConsoleUI implements MatchObserver
                 switch (action)
                 {
                     case "1":
-                        setUiState(uiState.CARD);
+                        setUiState(UIState.CARD);
                         showBoard();
                         showPlayerHand();
                         break;
@@ -248,7 +248,7 @@ public class ConsoleUI implements MatchObserver
 
         if(card.equals("back"))
         {
-            setUiState(uiState.IDLE);
+            setUiState(UIState.IDLE);
             showBoard();
             showIdleOpportunities();
             return;
@@ -336,15 +336,15 @@ public class ConsoleUI implements MatchObserver
             Integer.parseInt(str);
             return true;
         }
-        catch (NumberFormatException e)
+        catch (NumberFormatException _)
         {
             return false;
         }
     }
 
-    private void setUiState(UIState UIState)
+    private void setUiState(UIState uiState)
     {
-        this.uiState = UIState;
+        this.uiState = uiState;
     }
 
     private boolean cardIsInBound(int card)

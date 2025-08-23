@@ -7,12 +7,16 @@ import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
 
+import java.io.PrintStream;
 import java.util.*;
 
 public class Printer
 {
 
-    static final String shipASCII
+	private Printer()
+	{}
+
+    static final String SHIP_ASCII
         =
             """
                                             |
@@ -36,7 +40,7 @@ public class Printer
                              `'._______________________.'
                     """;
 
-    static final String brightsideASCII
+    static final String BRIGHTSIDE_ASCII
         =
             """
                     ______      _       _     _       _     _     \s
@@ -63,85 +67,87 @@ public class Printer
 
     static final String LEFT_SPACING = "\t  ";
     static final String LEFT_SPACING_DELIMITER = "\t |";
+	static final PrintStream PRINT_STREAM = System.out;
 
-    static String textbf(String msg)
+	static String textBf(String msg)
     {
         return BOLD + msg + RESET;
     }
 
     static void printAsWarning(String msg)
     {
-        System.out.println(textbf(RED_COLOR + msg));
+		PRINT_STREAM.println(textBf(RED_COLOR + msg));
     }
 
     static void printMsg(String msg, boolean bold)
     {
         if (bold)
         {
-            System.out.println(textbf(msg));
+			PRINT_STREAM.println(textBf(msg));
         }
         else
         {
-            System.out.println(msg);
+			PRINT_STREAM.println(msg);
         }
 
     }
 
     static void printCurrentPlayer(int playerID)
     {
-        System.out.println(playerAsString(playerID));
+		PRINT_STREAM.println(playerAsString(playerID));
     }
 
     static void printIdleOptions()
     {
-        System.out.println(PLAY_CARD);
-        System.out.println(END_TURN);
-        System.out.println(RESET_TURN);
-        System.out.println(END_GAME);
+		PRINT_STREAM.println(PLAY_CARD);
+		PRINT_STREAM.println(END_TURN);
+		PRINT_STREAM.println(RESET_TURN);
+		PRINT_STREAM.println(END_GAME);
     }
 
     static void printBackOption()
     {
-        System.out.println(BACK);
+		PRINT_STREAM.println(BACK);
     }
 
     static void printPossibleTargets(int amount, Set<String> possibles)
     {
-        System.out.println("Es werden noch " + amount + " Koordinate(n) benötigt");
-        System.out.println("Gib " + textbf("eine")
+		PRINT_STREAM.println("Es werden noch " + amount + " Koordinate(n) benötigt");
+        PRINT_STREAM.println("Gib " + textBf("eine")
             + " Koordinate nach dem folgendem Schema ein: G7 ");
-        System.out.println("Folgende Koordinaten können für die gewählte Karte ausgewählt werden:");
-        System.out.println(possibles);
+        PRINT_STREAM.println("Folgende Koordinaten können für "
+			+ "die gewählte Karte ausgewählt werden:");
+        PRINT_STREAM.println(possibles);
     }
 
     static void printPlayerHand(List<Card> hand)
     {
         printMsg("Karte per Ziffer auswählen!", true);
-        System.out.println(currentHandAsString(hand));
+        PRINT_STREAM.println(currentHandAsString(hand));
     }
 
     static void printStartScreen()
     {
-        System.out.println(shipASCII);
-        System.out.println(brightsideASCII);
+        PRINT_STREAM.println(SHIP_ASCII);
+        PRINT_STREAM.println(BRIGHTSIDE_ASCII);
     }
 
     static void printEndScreen(List<Integer> winners, int lastPlaceID)
     {
-        System.out.println(textbf(END));
-        System.out.println(winnersAsString(winners, lastPlaceID));
+        PRINT_STREAM.println(textBf(END));
+        PRINT_STREAM.println(winnersAsString(winners, lastPlaceID));
     }
 
     static void printBoard(List<Integer> activePlayers
         , Map<Coordinate, Entity> boardLayout
         , int maxLane, int maxProgress)
     {
-        System.out.println(boardAsString(activePlayers, boardLayout, maxLane, maxProgress));
+        PRINT_STREAM.println(boardAsString(activePlayers, boardLayout, maxLane, maxProgress));
     }
 
     static void printLastMove(String transcript)
     {
-        System.out.println(textbf("Zuletzt gespielter Spielzug: ")
+        PRINT_STREAM.println(textBf("Zuletzt gespielter Spielzug: ")
             + latestTranscriptInput(transcript));
     }
 
@@ -157,7 +163,7 @@ public class Printer
     private static String currentHandAsString(List<Card> hand)
     {
         StringBuilder sb = new StringBuilder();
-        sb.append(Printer.textbf("Handkarten:\n"));
+        sb.append(Printer.textBf("Handkarten:\n"));
         for(int i = 0; i < hand.size(); i++)
         {
             Card c = hand.get(i);
