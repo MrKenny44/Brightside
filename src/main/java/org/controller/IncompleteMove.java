@@ -43,14 +43,7 @@ public class IncompleteMove
 
     Coordinate[] targets()
     {
-        if(targets.isEmpty())
-        {
-            return null;
-        }
-        else
-        {
-            return targets.toArray(Coordinate[]::new);
-        }
+		return targets.toArray(Coordinate[]::new);
     }
 
     void setOrUnsetTarget(Coordinate target)
