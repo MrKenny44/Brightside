@@ -14,10 +14,7 @@ import org.observer.UIState;
 import org.saveload.Persistence;
 import org.util.StopwatchUtils;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -245,7 +242,7 @@ public class MatchController implements ObserverSubject
 		notifyObservers(UIState.IDLE);
 	}
 
-	public HashMap<Coordinate, Entity> board()
+	public Map<Coordinate, Entity> board()
 	{
 		return match.board().boardLayout();
 	}

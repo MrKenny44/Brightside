@@ -7,10 +7,7 @@ import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
 
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class Printer
 {
@@ -136,7 +133,7 @@ public class Printer
     }
 
     static void printBoard(List<Integer> activePlayers
-        , HashMap<Coordinate, Entity> boardLayout
+        , Map<Coordinate, Entity> boardLayout
         , int maxLane, int maxProgress)
     {
         System.out.println(boardAsString(activePlayers, boardLayout, maxLane, maxProgress));
@@ -185,7 +182,7 @@ public class Printer
     }
 
     private static String boardAsString(List<Integer> activePlayers
-        , HashMap<Coordinate, Entity> boardLayout
+        , Map<Coordinate, Entity> boardLayout
         , int maxLane, int maxProgress)
     {
         int spacing = calculateBoardSpacing(activePlayers);
