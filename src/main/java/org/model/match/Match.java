@@ -89,7 +89,6 @@ public class Match implements MementoOriginator
 		if(!isOver())
 		{
 			activePlayerByID(currentTurn).loadout().drawCards(2);
-			board.boardStatistics().incrementTurnsPlayed(currentTurn);
 			if(removeWinnerCurrentPlayer())
 			{
 				setCurrentTurn(activePlayers.get((numberTurns) % activePlayers.size()));
@@ -297,6 +296,7 @@ public class Match implements MementoOriginator
 		this.board.setBoardStatistics(matchState.board().boardStatistics());
 	}
 
+	//TODO: removing winners in active players?
 	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
 	{
 		if(!currentPlayer().isHolding(playedCard))

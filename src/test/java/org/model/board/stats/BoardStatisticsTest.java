@@ -555,12 +555,13 @@ public class BoardStatisticsTest
     /// TURNS PLAYED
 
     @Test
-    void after_ending_turn_TurnsPlayed_is_incremented()
+    void at_begin_of_each_turn_TurnsPlayed_is_incremented()
     {
         szenario = new SimulationSzenario(2, new ForwardOne())
                 .build();
+        MatchController controller = new MatchController(szenario.getSimulation());
+        controller.startMatch();
         int playerID = szenario.getCurrentPlayer();
-        szenario.getSimulation().endTurn();
         assertEquals(1, playerStats(playerID).turnsPlayed());
     }
 
