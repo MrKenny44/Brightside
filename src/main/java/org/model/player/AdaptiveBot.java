@@ -10,10 +10,6 @@ import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
 
-// As of now, this class is never instantiated.
-// Why is that?
-// Note: Is instantiated through bot config loader but without usage of constructor
-@Deprecated
 public class AdaptiveBot implements ComputerPlayer
 {
 
@@ -22,18 +18,6 @@ public class AdaptiveBot implements ComputerPlayer
     private BotState state;
     private final StateDecider stateDeciderStrategy;
     private String name;
-
-    public AdaptiveBot(int playerID, Loadout loadout, StateDecider stateDeciderStrategy)
-    {
-		this(playerID, stateDeciderStrategy);
-        this.loadout = loadout;
-    }
-
-    public AdaptiveBot(int playerID, StateDecider stateDeciderStrategy)
-    {
-		this(stateDeciderStrategy);
-        this.playerID = playerID;
-    }
 
     public AdaptiveBot(StateDecider stateDeciderStrategy)
     {
@@ -62,14 +46,6 @@ public class AdaptiveBot implements ComputerPlayer
 	{
 		return stateDecider().states();
 	}
-
-    /**
-     *
-     * Umgebung
-     * Hand
-     * Eigene Spielposition
-     *
-     */
 
     @Override
     public void setID(int id)

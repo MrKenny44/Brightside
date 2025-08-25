@@ -1,0 +1,38 @@
+package org.botconfig;
+
+import org.model.player.state.*;
+import org.model.player.stateDecision.*;
+import org.model.player.strategy.*;
+import org.model.player.strategy.BotStrategy;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+public class BotRegistry
+{
+
+	public static final Map<String, Supplier<BotStrategy>> STRATEGY_FACTORIES = Map.of(
+		"MaximizeGain", MaximizeGain::new,
+		"MaximizePain", MaximizePain::new
+	);
+
+	public static final Map<String, Function<List<BotState>, StateDecider>> DECIDER_FACTORIES
+		= Map.of(
+		"TurnBasedSwitching", TurnBasedSwitching::new,
+		"CardSensitive", CardSensitive::new,
+		"VicinitySensitive", VicinitySensitive::new,
+		"VicinityAndCardSensitive", VicinityAndCardSensitive::new,
+		"WaitForOpportunity", WaitForOpportunity::new,
+		"Dummy", Dummy::new
+	);
+
+	public static final Map<String, Supplier<BotState>> STATE_FACTORIES = Map.of(
+		"GainState", GainState::new,
+		"PainState", PainState::new,
+		"WaitingState", WaitingState::new
+	);
+
+
+}

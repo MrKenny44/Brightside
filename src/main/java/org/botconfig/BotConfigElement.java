@@ -3,16 +3,18 @@ package org.botconfig;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import org.model.player.AdaptiveBot;
+import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.stateDecision.PhaseDriven;
 import org.model.player.stateDecision.StateDecider;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.state.*;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 public record BotConfigElement(Class<? extends ComputerPlayer> botType,
                                String displayName,
@@ -26,7 +28,7 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
     {
         try
         {
-            Object botInstance;
+            ComputerPlayer botInstance;
 
             if (this.strategy() == null || this.strategy().isBlank())
             {
@@ -34,21 +36,22 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
                         + this.displayName());
             }
 
-            if (botType.getSimpleName().equals("ClosedBot"))
+            if (botType.getSimpleName().equals(ClosedBot.class.getSimpleName()))
             {
                 botInstance = createClosedInstance();
             }
-            else if (botType.getSimpleName().equals("AdaptiveBot"))
+            else if (botType.getSimpleName().equals(AdaptiveBot.class.getSimpleName()))
             {
                 botInstance = createAdaptiveInstance();
             }
             else
             {
-                throw new IllegalArgumentException("Unknown bot type: " + botType);
+                throw new IllegalArgumentException("Unknown bot type: " + botType
+                    + ". May not be registered in BotRegistry");
             }
 
-            ((ComputerPlayer) botInstance).setName(this.displayName());
-            return (ComputerPlayer) botInstance;
+            botInstance.setName(this.displayName());
+            return botInstance;
 
         }
         catch (Exception e)
@@ -58,113 +61,106 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
         }
     }
 
-    Object createClosedInstance() throws
-            ClassNotFoundException,
-            NoSuchMethodException,
-            InvocationTargetException,
-            InstantiationException,
-            IllegalAccessException
+
+    ClosedBot createClosedInstance()
     {
-        Object botInstance;
-        Class<?> strategyClass = Class.forName(this.strategy());
-        Object strategyInstance = strategyClass.getDeclaredConstructor().newInstance();
-
-        if (!(strategyInstance instanceof BotStrategy))
+        Supplier<BotStrategy> factory = BotRegistry.STRATEGY_FACTORIES.get(this.strategy());
+        if (factory == null)
         {
-            throw new IllegalArgumentException("Strategy is not instance of BotStrategy");
+            throw new IllegalArgumentException("Unknown strategy: " + this.strategy()
+                + ". May not be registered in BotRegistry");
         }
-
-        BotStrategy botStrategy = (BotStrategy) strategyInstance;
-
-        Constructor<? extends ComputerPlayer> constructor
-                = botType.getConstructor(BotStrategy.class);
-        botInstance = constructor.newInstance(botStrategy);
-        return botInstance;
+        BotStrategy botStrategy = factory.get();
+        try
+        {
+            return new ClosedBot(botStrategy);
+        }
+        catch (Exception e)
+        {
+            throw new RuntimeException(e);
+        }
     }
 
-    Object createAdaptiveInstance() throws
-            ClassNotFoundException,
-            NoSuchMethodException,
-            InvocationTargetException,
-            InstantiationException,
-            IllegalAccessException
+    AdaptiveBot createAdaptiveInstance()
     {
-        Object botInstance;
         List<BotState> stateList = new ArrayList<>();
-        for (String stateClassName : this.states())
+        if (this.states() != null)
         {
-            Class<?> stateClass = Class.forName(stateClassName);
-            Object stateInstance = stateClass.getDeclaredConstructor().newInstance();
-            if (!(stateInstance instanceof BotState))
+            for (String stateKey : this.states())
             {
-                throw new IllegalArgumentException(
-                        "State is not instance of State interface");
+                Supplier<BotState> stateFactory = BotRegistry.STATE_FACTORIES.get(stateKey);
+                if (stateFactory == null)
+                {
+                    throw new IllegalArgumentException("Unknown state: " + stateKey
+                        + ". May not be registered in BotRegistry");
+                }
+                stateList.add(stateFactory.get());
             }
-            stateList.add((BotState) stateInstance);
         }
 
-        Class<?> deciderClass = Class.forName(this.strategy());
-        Constructor<?> deciderConstructor = deciderClass.getConstructor(List.class);
-        Object stateDecider;
-        if(deciderClass.equals(PhaseDriven.class))
+        StateDecider stateDecider;
+        if (this.strategy().equals(PhaseDriven.class.getSimpleName()))
         {
-            stateDecider = constructPhaseDriven(deciderConstructor);
+            stateDecider = constructPhaseDriven();
         }
         else
         {
-            stateDecider = deciderConstructor.newInstance(stateList);
+            Function<List<BotState>, StateDecider> factory
+                = BotRegistry.DECIDER_FACTORIES.get(this.strategy());
+            if (factory == null)
+            {
+                throw new IllegalArgumentException("Unknown decider: " + this.strategy()
+                    + ". May not be registered in BotRegistry");
+            }
+            stateDecider = factory.apply(stateList);
         }
 
-        if (!(stateDecider instanceof StateDecider))
+        try
         {
-            throw new IllegalArgumentException("Strategy is not instance of StateDecider");
+            return new AdaptiveBot(stateDecider);
         }
-
-        StateDecider decider = (StateDecider) stateDecider;
-
-        Constructor<? extends ComputerPlayer> constructor
-                = botType.getConstructor(StateDecider.class);
-        botInstance = constructor.newInstance(decider);
-        return botInstance;
+        catch (Exception e)
+        {
+            throw new RuntimeException(e);
+        }
     }
 
-    Object constructPhaseDriven(Constructor<?> deciderConstructor) throws
-            ClassNotFoundException,
-            NoSuchMethodException,
-            InvocationTargetException,
-            InstantiationException,
-            IllegalAccessException
+    StateDecider constructPhaseDriven()
     {
         List<StateDecider> phaseDecisions = new ArrayList<>();
         for (JsonElement element : this.phases())
         {
-            JsonObject jsonObject = element.getAsJsonObject();
-            String phaseStrategy = jsonObject.get("strategy").getAsString();
-            if(phaseStrategy.equals("PhaseDriven"))
+            JsonObject obj = element.getAsJsonObject();
+            String deciderKey = obj.get("strategy").getAsString();
+            if (deciderKey.equals(PhaseDriven.class.getSimpleName()))
             {
-                throw new IllegalArgumentException("PhaseDriven can not be nested.");
+                throw new IllegalArgumentException("This instance cannot be nested.");
             }
-            JsonArray phaseStates = jsonObject.get("states").getAsJsonArray();
-            List<BotState> phaseStateList = new ArrayList<>();
-            for (JsonElement stateElement : phaseStates)
-            {
-                String stateName = stateElement.getAsString();
-                Class<?> stateClass = Class.forName(stateName);
-                Object stateInstance = stateClass.getDeclaredConstructor().newInstance();
-                if (!(stateInstance instanceof BotState))
-                {
-                    throw new IllegalArgumentException(
-                            "State is not instance of State interface");
-                }
-                phaseStateList.add((BotState) stateInstance);
-            }
-            Class<?> phaseClass = Class.forName(phaseStrategy);
-            Constructor<?> phaseConstructor = phaseClass.getConstructor(List.class);
-            Object phaseDecision = phaseConstructor.newInstance(phaseStateList);
-            phaseDecisions.add((StateDecider) phaseDecision);
-        }
-        return deciderConstructor.newInstance(phaseDecisions);
-    }
 
+            List<BotState> states = new ArrayList<>();
+            for (JsonElement stateElem : obj.getAsJsonArray("states"))
+            {
+                String stateKey = stateElem.getAsString();
+                Supplier<BotState> stateFactory = BotRegistry.STATE_FACTORIES.get(stateKey);
+                if (stateFactory == null)
+                {
+                    throw new IllegalArgumentException("Unknown state: " + stateKey
+                        + ". May not be registered in BotRegistry");
+                }
+                states.add(stateFactory.get());
+            }
+
+            Function<List<BotState>, StateDecider> deciderFactory
+                = BotRegistry.DECIDER_FACTORIES.get(deciderKey);
+            if (deciderFactory == null)
+            {
+                throw new IllegalArgumentException("Unknown decider: " + deciderKey
+                    + ". May not be registered in BotRegistry");
+            }
+
+            phaseDecisions.add(deciderFactory.apply(states));
+        }
+        return new PhaseDriven(phaseDecisions);
+    }
 }
 
