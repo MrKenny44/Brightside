@@ -31,7 +31,7 @@ public class Loadout
 	{
 		if(hand.isEmpty() || cardNumber < 0 || cardNumber >= hand.size())
 		{
-			return null;
+			throw new IllegalArgumentException("Invalid card number");
 		}
 		else
 		{

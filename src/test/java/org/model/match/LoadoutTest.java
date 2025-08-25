@@ -92,10 +92,10 @@ class LoadoutTest
 	@Test
 	void choosing_card_out_of_bounds_return_null()
 	{
-		assertNull(loadoutInit.chooseCard(loadoutInit.hand().size()));
-		assertNull(loadoutInit.chooseCard(-1));
+		assertThrows(IllegalArgumentException.class , () -> loadoutInit.chooseCard(loadoutInit.hand().size()));
+		assertThrows(IllegalArgumentException.class , () -> loadoutInit.chooseCard(-1));
 		loadoutInit.setHand(new ArrayList<>());
-		assertNull(loadoutInit.chooseCard(1));
+		assertThrows(IllegalArgumentException.class , () -> loadoutInit.chooseCard(1));
 	}
 
 }
