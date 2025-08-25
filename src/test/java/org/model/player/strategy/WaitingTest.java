@@ -3,6 +3,7 @@ package org.model.player.strategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.cards.ForwardOne;
+import org.model.match.MatchSimulation;
 import org.model.moves.ForwardMove;
 import org.model.moves.Move;
 import org.model.SimulationSzenario;

@@ -2,6 +2,7 @@ package org.model.player.strategy;
 
 import org.controller.IncompleteMove;
 import org.model.match.Match;
+import org.model.match.MatchSimulation;
 import org.model.moves.Move;
 
 import java.util.List;

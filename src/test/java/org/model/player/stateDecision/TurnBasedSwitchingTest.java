@@ -7,7 +7,7 @@ import org.model.SimulationSzenario;
 import org.model.player.state.BotState;
 import org.model.player.state.PainState;
 import org.model.player.state.GainState;
-import org.model.player.strategy.MatchSimulation;
+import org.model.match.MatchSimulation;
 
 
 import java.util.List;

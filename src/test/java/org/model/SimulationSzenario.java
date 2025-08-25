@@ -12,7 +12,7 @@ import org.model.match.Setup;
 import org.model.moves.ForwardMove;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
-import org.model.player.strategy.MatchSimulation;
+import org.model.match.MatchSimulation;
 import org.model.player.strategy.MaximizeGain;
 
 import java.util.ArrayList;

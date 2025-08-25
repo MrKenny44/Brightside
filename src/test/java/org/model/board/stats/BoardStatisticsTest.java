@@ -9,7 +9,7 @@ import org.model.cards.BroadsideLeft;
 import org.model.cards.*;
 import org.model.match.Setup;
 import org.model.moves.*;
-import org.model.player.strategy.MatchSimulation;
+import org.model.match.MatchSimulation;
 
 import static org.junit.jupiter.api.Assertions.*;
 

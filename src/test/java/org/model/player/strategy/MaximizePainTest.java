@@ -6,14 +6,12 @@ import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
+import org.model.match.MatchSimulation;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.SimulationSzenario;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

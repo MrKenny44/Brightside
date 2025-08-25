@@ -6,6 +6,7 @@ import org.model.board.GameBoard;
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.ForwardOne;
+import org.model.cards.Ram;
 import org.model.entities.Ship;
 import org.model.moves.CheatSkipToFinishLine;
 import org.model.moves.ForwardMove;
@@ -22,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class MatchTest
 {
 	Match match;
+
 
 	@BeforeEach
 	void setUp()
@@ -227,14 +229,15 @@ class MatchTest
 	@Test
 	void when_a_player_wins_then_the_next_player_has_the_turn()
 	{
+
 		var testedMatch = new Setup()
-				.withHumanPlayers(3)
-				.withRockSpawner(new InactiveRockSpawner())
-				.build();
+			.withHumanPlayers(3)
+			.withRockSpawner(new InactiveRockSpawner())
+			.build();
 
 		int currentPlayerBefore = testedMatch.currentTurn();
 		var move = new CheatSkipToFinishLine();
-		testedMatch.executeMove(move);
+		testedMatch.executeCheatMove(new ForwardOne(), move);
 		int currentPlayerAfter = testedMatch.currentTurn();
 		assertNotEquals(currentPlayerBefore, currentPlayerAfter);
 	}
@@ -243,7 +246,7 @@ class MatchTest
 	void transcription_when_enabled_is_available_after_move()
 	{
 		match = new Setup().build();
-		match.executeMove(new ForwardMove(2));
+		match.executeCheatMove(new ForwardTwo(), new ForwardMove(2));
 		assertNotEquals("", match.transcribe());
 	}
 
@@ -262,7 +265,7 @@ class MatchTest
 	void a_winning_player_is_no_longer_an_active_player()
 	{
 		int activePLayer = match.currentTurn();
-		match.executeMove(new ForwardMove(match.board().maxProgress()));
+		match.executeCheatMove(new ForwardOne(), new ForwardMove(match.board().maxProgress()));
 		assertFalse(match.activePlayers().contains(activePLayer));
 	}
 
@@ -271,12 +274,13 @@ class MatchTest
 	{
 		var testedMatch
 			= new Setup()
-				.withHumanPlayers(3)
-				.withRockSpawner(new InactiveRockSpawner())
-				.build();
+			.withCards(List.of(new ForwardOne(), new ForwardOne()))
+			.withHumanPlayers(3)
+			.withRockSpawner(new InactiveRockSpawner())
+			.build();
 
-		testedMatch.executeMove(new CheatSkipToFinishLine());
-		testedMatch.executeMove(new CheatSkipToFinishLine());
+		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
+		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
 		assertTrue(testedMatch.isOver());
 	}
 
@@ -285,11 +289,11 @@ class MatchTest
 	void ramming_another_player_into_goal_should_let_them_win()
 	{
 		int player = match.currentTurn();
-		match.executeMove(new ForwardMove(match.board().maxProgress()-1));
+		match.executeCheatMove(new ForwardOne(), new ForwardMove(match.board().maxProgress()-1));
 		Coordinate player1 = match.currentPlayerPosition();
 		match.endTurn();
-		match.executeMove(new ForwardMove(match.board().maxProgress()-2));
-		match.executeMove(new RamMove(player1));
+		match.executeCheatMove(new ForwardOne(), new ForwardMove(match.board().maxProgress()-2));
+		match.executeCheatMove(new Ram(), new RamMove(player1));
 		assertFalse(match.activePlayers().contains(player));
 	}
 

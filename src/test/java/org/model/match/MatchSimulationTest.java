@@ -1,15 +1,12 @@
-package org.model.player.strategy;
+package org.model.match;
 
 import org.controller.IncompleteMove;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
-import org.model.match.Match;
 import org.model.player.Player;
-import org.model.match.Setup;
 import org.model.moves.ForwardMove;
-import org.model.moves.Move;
 
 import java.util.List;
 
@@ -54,10 +51,10 @@ public class MatchSimulationTest
     }
 
     @Test
-    void when_calculating_all_possible_moves_having_boardsideRight_and_valid_hook_createMoveList_returns_two_moves()
+    void when_calculating_all_possible_moves_having_boardSideRight_and_valid_hook_createMoveList_returns_two_moves()
     {
         Match match = createMatch(new BroadsideRight(), new Hook());
-        match.executeMove(new ForwardMove(2));
+        match.executeCheatMove(new ForwardTwo(), new ForwardMove(2));
         match.endTurn();
 
         matchSimulation.createSimulation(match);

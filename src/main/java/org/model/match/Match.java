@@ -66,22 +66,20 @@ public class Match implements MementoOriginator
 		AutoSaving.autoSave(this);
 	}
 
-	@Deprecated
-	public boolean executeMove(Move move)
+
+	void executeCheatMove(Card card, Move move)
 	{
-		boolean winning = false;
 		if(!isOver())
 		{
 			board = board.makeMove(move, currentTurn);
+			currentPlayer().discardFromHand(card);
 			boardStatistics().ifPresent((stats) -> stats.incrementMovePlayed(move, currentTurn));
 			if(board.winners().contains(currentTurn))
 			{
-				winning = true;
 				endTurn();
 			}
 			removeWinners();
 		}
-		return winning;
 	}
 
 
@@ -247,7 +245,7 @@ public class Match implements MementoOriginator
 		return numberTurns == activePlayers.size();
 	}
 
-	private void setOver(boolean isOver)
+	public void setOver(boolean isOver)
 	{
 		this.isOver = isOver;
 	}

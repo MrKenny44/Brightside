@@ -8,6 +8,7 @@ import org.model.cards.LayMines;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.match.Match;
+import org.model.match.MatchSimulation;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
 import org.model.player.strategy.moveTree.MoveTreeBuilder;
