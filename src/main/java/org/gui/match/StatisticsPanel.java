@@ -97,29 +97,31 @@ public class StatisticsPanel extends JPanel
 		int playerCount = controller.totalPlayerCount();
 		int numberOfCols = columnNames.length;
 		Object[][] stats = new Object[playerCount][numberOfCols];
-
-		int i = 0;
-		Map<Integer, StatHolder> playerStats = controller.boardStatistics().playerStats();
-		for(int id : playerStats.keySet())
+		if(controller.boardStatistics().isPresent())
 		{
-			Object[] stat = new Object[numberOfCols];
-			stat[PLACE.ordinal()] = playerStats.get(id).place();
-			stat[NAME.ordinal()] = controller.boardStatistics().findPlayerName(id);
-			stat[ID.ordinal()] = id;
-			stat[TURNS.ordinal()] = playerStats.get(id).turnsPlayed();
-			stat[TARGET.ordinal()] = playerStats.get(id).targetedByShips()
-				+ playerStats.get(id).mineCollisions();
-			stat[HITS.ordinal()] = playerStats.get(id).hitsOnShips()
-				+ playerStats.get(id).damageMines();
-			stat[ROCKS.ordinal()] = playerStats.get(id).destroyedRocks();
-			stat[MINES.ordinal()] = playerStats.get(id).destroyedMines();
-			stat[CARDS.ordinal()] = playerStats.get(id).cardsPlayed();
-			stat[COLLISIONS.ordinal()] = playerStats.get(id).rockCollisions()
-				+ playerStats.get(id).mineCollisions();
-			stats[i] = stat;
-			i++;
+			int i = 0;
+			Map<Integer, StatHolder> playerStats = controller.boardStatistics().get().playerStats();
+			for(int id : playerStats.keySet())
+			{
+				Object[] stat = new Object[numberOfCols];
+				stat[PLACE.ordinal()] = playerStats.get(id).place();
+				stat[NAME.ordinal()] = controller.boardStatistics().get().findPlayerName(id);
+				stat[ID.ordinal()] = id;
+				stat[TURNS.ordinal()] = playerStats.get(id).turnsPlayed();
+				stat[TARGET.ordinal()] = playerStats.get(id).targetedByShips()
+					+ playerStats.get(id).mineCollisions();
+				stat[HITS.ordinal()] = playerStats.get(id).hitsOnShips()
+					+ playerStats.get(id).damageMines();
+				stat[ROCKS.ordinal()] = playerStats.get(id).destroyedRocks();
+				stat[MINES.ordinal()] = playerStats.get(id).destroyedMines();
+				stat[CARDS.ordinal()] = playerStats.get(id).cardsPlayed();
+				stat[COLLISIONS.ordinal()] = playerStats.get(id).rockCollisions()
+					+ playerStats.get(id).mineCollisions();
+				stats[i] = stat;
+				i++;
+			}
+			Arrays.sort(stats, Comparator.comparingInt(o -> (Integer) o[PLACE.ordinal()]));
 		}
-		Arrays.sort(stats, Comparator.comparingInt(o -> (Integer) o[PLACE.ordinal()]));
 		return stats;
 	}
 

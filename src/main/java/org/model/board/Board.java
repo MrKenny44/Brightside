@@ -40,7 +40,7 @@ public interface Board
 
     void setBoardStatistics(BoardStatistics boardStatistics);
 
-    BoardStatistics boardStatistics();
+    Optional<BoardStatistics> boardStatistics();
 
 	Optional<Ship> shipAt(Coordinate coordinate);
 

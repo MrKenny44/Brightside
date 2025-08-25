@@ -89,7 +89,7 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
-			boardStatistics().incrementTurnsPlayed(currentTurn());
+			boardStatistics().ifPresent((stats) -> stats.incrementTurnsPlayed(currentTurn()));
 			if (currentPlayerIsComputer())
 			{
 				notifyObservers(UIState.COMPUTING);
@@ -242,10 +242,10 @@ public class MatchController implements ObserverSubject
 		List<CardMoveRelation> selectedComputerMoves = tr.result();
 		if(selectedComputerMoves.isEmpty())
 		{
-			match.boardStatistics().incrementInactiveTurns(currentPlayer().getPlayerID());
+			boardStatistics().ifPresent((stats) -> stats.incrementInactiveTurns(currentTurn()));
 		}
-		match.boardStatistics()
-			.collectProcessingTime(currentPlayer().getPlayerID(), tr.millis());
+		boardStatistics().ifPresent((stats)
+			-> stats.collectProcessingTime(currentTurn(), tr.millis()));
 		return selectedComputerMoves;
 	}
 
@@ -373,7 +373,7 @@ public class MatchController implements ObserverSubject
 		return repo.save(matchIdentification, match);
 	}
 
-	public BoardStatistics boardStatistics()
+	public Optional<BoardStatistics> boardStatistics()
 	{
 		return match.boardStatistics();
 	}

@@ -76,7 +76,6 @@ public class MoveTree
             }
 
             Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
-
             if(moveMap.isEmpty())
             {
                 return;

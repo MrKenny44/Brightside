@@ -1,7 +1,6 @@
 package org.model.board.stats;
 
 import org.model.board.Coordinate;
-import org.model.board.Direction;
 import org.model.moves.Move;
 import org.model.player.Player;
 
@@ -102,6 +101,12 @@ public class BoardStatistics
         }
     }
 
+    public void incrementMineStats(int targetID, int placerID)
+    {
+        incrementMineCollisions(targetID);
+        incrementDamageMines(placerID);
+    }
+
     public void incrementClearMines(int playerID, boolean isMine)
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
@@ -118,7 +123,7 @@ public class BoardStatistics
         }
     }
 
-    public void incrementDamageMines(int playerID)
+    private void incrementDamageMines(int playerID)
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
@@ -140,25 +145,6 @@ public class BoardStatistics
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
             playerStats.get(playerID).rockCollisions++;
-        }
-    }
-
-    public void incrementMovementBasedOnDirection(int playerID, Direction direction)
-    {
-        if(playerStatsIsSet() && playerStats.get(playerID) != null)
-        {
-            if(direction.isBackwards())
-            {
-                incrementBackwardsMovement(playerID, 1);
-            }
-            if(direction.isForwards())
-            {
-                incrementForwardMovement(playerID, 1);
-            }
-            if(direction.isSideways())
-            {
-                incrementSidewaysMovement(playerID, 1);
-            }
         }
     }
 

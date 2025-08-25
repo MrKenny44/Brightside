@@ -837,11 +837,12 @@ public class BoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .build();
         int playerID = szenario.getCurrentPlayer();
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 60);
+        BoardStatistics statistics = szenario.getSimulation().boardStatistics().orElseThrow();
+        statistics.collectProcessingTime(playerID, 10);
+        statistics.collectProcessingTime(playerID, 10);
+        statistics.collectProcessingTime(playerID, 10);
+        statistics.collectProcessingTime(playerID, 10);
+        statistics.collectProcessingTime(playerID, 60);
         assertEquals(20, playerStats(playerID).meanProcessingTime());
     }
 
@@ -851,12 +852,13 @@ public class BoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .build();
         int playerID = szenario.getCurrentPlayer();
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10); // index 3 von 6!
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 11);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 8);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 9);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 9);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 12);
+        BoardStatistics statistics = szenario.getSimulation().boardStatistics().orElseThrow();
+        statistics.collectProcessingTime(playerID, 10); // index 3 von 6!
+        statistics.collectProcessingTime(playerID, 11);
+        statistics.collectProcessingTime(playerID, 8);
+        statistics.collectProcessingTime(playerID, 9);
+        statistics.collectProcessingTime(playerID, 9);
+        statistics.collectProcessingTime(playerID, 12);
         assertEquals(10, playerStats(playerID).medianProcessingTime());
     }
 
@@ -864,7 +866,7 @@ public class BoardStatisticsTest
     {
         return szenario
                 .getSimulation()
-                .boardStatistics()
+                .boardStatistics().orElseThrow()
                 .playerStats
                 .get(szenario.getCurrentPlayer())
                 .movesPlayed()
@@ -875,7 +877,7 @@ public class BoardStatisticsTest
     {
         return szenario
                 .getSimulation()
-                .boardStatistics()
+                .boardStatistics().orElseThrow()
                 .playerStats
                 .get(id);
     }

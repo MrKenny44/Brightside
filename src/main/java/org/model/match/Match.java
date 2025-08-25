@@ -73,7 +73,7 @@ public class Match implements MementoOriginator
 		if(!isOver())
 		{
 			board = board.makeMove(move, currentTurn);
-			board.boardStatistics().incrementMovePlayed(move, currentTurn);
+			boardStatistics().ifPresent((stats) -> stats.incrementMovePlayed(move, currentTurn));
 			if(board.winners().contains(currentTurn))
 			{
 				winning = true;
@@ -131,7 +131,7 @@ public class Match implements MementoOriginator
 		numberTurns = 0;
 		board = board.driftMines();
 		numberRounds++;
-		board.boardStatistics().setRoundsPlayed(numberRounds);
+		boardStatistics().ifPresent((stats) -> stats.setRoundsPlayed(numberRounds));
 	}
 
 	private void removeWinners()
@@ -256,7 +256,12 @@ public class Match implements MementoOriginator
 		return isOver;
 	}
 
-	public BoardStatistics boardStatistics()
+	public int test()
+	{
+		return 0;
+	}
+
+	public Optional<BoardStatistics> boardStatistics()
 	{
 		return board.boardStatistics();
 	}
@@ -293,7 +298,7 @@ public class Match implements MementoOriginator
 		this.setNumberTurns(matchState.numberTurns());
 		this.setNumberRounds(matchState.numberRounds());
 		this.setOver(false);
-		this.board.setBoardStatistics(matchState.board().boardStatistics());
+		this.board.setBoardStatistics(matchState.boardStatistics().orElse(null));
 	}
 
 	//TODO: removing winners in active players?
@@ -310,7 +315,7 @@ public class Match implements MementoOriginator
 		{
 			board = board.makeMove(move, currentTurn);
 			currentPlayer().discardFromHand(playedCard);
-			board.boardStatistics().incrementMovePlayed(move, currentTurn);
+			boardStatistics().ifPresent((stats) -> stats.incrementMovePlayed(move, currentTurn));
 		}
 	}
 

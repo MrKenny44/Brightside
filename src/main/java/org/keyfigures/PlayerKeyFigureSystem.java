@@ -74,7 +74,7 @@ public class PlayerKeyFigureSystem
                 Thread.onSpinWait();
             }
 
-            BoardStatistics statistics = controller.boardStatistics();
+            BoardStatistics statistics = controller.boardStatistics().orElseThrow();
             extractStatisticsAndWriteCSV(statistics, currentIteration);
 
             currentIteration++;
