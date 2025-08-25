@@ -2,7 +2,6 @@ package org.model.player;
 
 import org.controller.IncompleteMove;
 import org.model.match.Match;
-import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
 

@@ -7,7 +7,6 @@ import org.model.match.Match;
 import org.model.player.state.BotState;
 import org.model.player.state.GainState;
 import org.model.player.stateDecision.StateDecider;
-import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
 

@@ -5,8 +5,6 @@ import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
 import org.model.player.strategy.BotStrategy;
-import org.model.player.strategy.CardMoveRelation;
-import org.util.UnderConstruction;
 
 import java.util.List;
 
