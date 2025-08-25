@@ -1,5 +1,6 @@
 package org.model.player;
 
+import org.controller.IncompleteMove;
 import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
@@ -26,7 +27,7 @@ public class AdaptiveBot implements ComputerPlayer
     }
 
     @Override
-    public List<CardMoveRelation> getOptimalMoves(Match match)
+    public List<IncompleteMove> getOptimalMoves(Match match)
     {
         decideState(match);
         return state.strategy().findOptimalMoveSequence(match);

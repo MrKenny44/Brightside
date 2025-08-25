@@ -95,6 +95,7 @@ public class SimulationSzenario
         return this;
     }
 
+
     public SimulationSzenario draw(int howMany)
     {
         matchSimulation

@@ -1,6 +1,7 @@
 package org.model.player.strategy;
 
 import com.google.gson.JsonParser;
+import org.controller.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.board.Board;
 import org.model.cards.Card;
@@ -55,9 +56,41 @@ public class MatchSimulation
     }
 
 
+    public List<IncompleteMove> createMoveComponentsList()
+    {
+        List<IncompleteMove> moveComps = new ArrayList<>();
+        List<Card> playerHand = simulation.activePlayerByID(simulation.currentTurn()).hand();
+        if(simulation.currentPlayerHandSize() == 0)
+        {
+            return moveComps;
+        }
+        for (Card c : playerHand)
+        {
+            IncompleteMove move = new IncompleteMove();
+            move.chooseCard(c);
+            int possibleTargets = getPossibleTargets(c).size();
+            for (int i = 0; i < possibleTargets; i++)
+            {
+                if(move.stillRequiredTargets() > 0)
+                {
+                    move.setOrUnsetTarget(getPossibleTargets(c).get(i));
+                }
 
+                if(move.isNowComplete())
+                {
+                    moveComps.add(move);
+                    if(i < possibleTargets - 1)
+                    {
+                        move = new IncompleteMove();
+                        move.chooseCard(c);
+                    }
+                }
+            }
+        }
+        return moveComps;
+    }
 
-    public Map<Card, List<Move>> createMoveMap()
+    /*public Map<Card, List<Move>> createMoveMap()
     {
         Map<Card, List<Move>> moveMap = new HashMap<>();
         MoveFactory mf = new MoveFactory();
@@ -103,7 +136,7 @@ public class MatchSimulation
             moves.addAll(moveMap.get(c));
         }
         return moves;
-    }
+    }*/
 
     private Card findEquivalentCard(Card played)
     {

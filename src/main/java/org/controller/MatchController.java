@@ -7,7 +7,6 @@ import org.model.entities.Entity;
 import org.model.match.Match;
 import org.model.player.*;
 import org.model.cards.*;
-import org.model.player.strategy.CardMoveRelation;
 import org.observer.MatchObserver;
 import org.observer.ObserverSubject;
 import org.observer.UIState;
@@ -207,17 +206,20 @@ public class MatchController implements ObserverSubject
 	@Deprecated
 	private void handleComputerPlayer()
 	{
-		List<CardMoveRelation> selectedComputerMoves = selectMoves();
-		for (CardMoveRelation relation : selectedComputerMoves)
+		List<IncompleteMove> selectedComputerMoves = selectMoves();
+		for (IncompleteMove move : selectedComputerMoves)
 		{
-			Card equivalentCard = currentPlayer().loadout().findEquivalentCard(relation.card());
+			Card equivalentCard = currentPlayer().loadout()
+				.findEquivalentCard(move.chosenCard().orElseThrow());
 
 			/*
 			something like:
 			match.currentPlayerPlayCard(equivalentCard, move)
 			 */
-			currentPlayer().loadout().playCard(equivalentCard);
-			boolean winning = match.executeMove(relation.move());
+			//currentPlayer().loadout().playCard(equivalentCard);
+			//boolean winning = match.executeMove(move.move());
+
+			match.currentPlayerPlayCard(equivalentCard, move.targets());
 
 			notifyObservers(UIState.DELAY);
 			/*if (winning && !match.isOver())
@@ -235,11 +237,11 @@ public class MatchController implements ObserverSubject
 	}
 
 
-	private List<CardMoveRelation> selectMoves()
+	private List<IncompleteMove> selectMoves()
 	{
-		StopwatchUtils.TimedResult<List<CardMoveRelation>> tr
+		StopwatchUtils.TimedResult<List<IncompleteMove>> tr
 			= StopwatchUtils.time(() -> ((ComputerPlayer) currentPlayer()).getOptimalMoves(match));
-		List<CardMoveRelation> selectedComputerMoves = tr.result();
+		List<IncompleteMove> selectedComputerMoves = tr.result();
 		if(selectedComputerMoves.isEmpty())
 		{
 			boardStatistics().ifPresent((stats) -> stats.incrementInactiveTurns(currentTurn()));

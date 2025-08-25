@@ -1,6 +1,8 @@
 package org.model.player.strategy;
 
+import org.controller.IncompleteMove;
 import org.model.board.Coordinate;
+import org.model.cards.LayMines;
 import org.model.match.Match;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
@@ -25,13 +27,12 @@ public class MaximizeGain implements BotStrategy
     final int laneBoundsLayMines = 2;
 
     @Override
-    public List<CardMoveRelation> findOptimalMoveSequence(Match match)
+    public List<IncompleteMove> findOptimalMoveSequence(Match match)
     {
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder()
             .build(matchSimulation, this);
-
         return moveTree.findSmartestMoves();
     }
 
@@ -69,29 +70,26 @@ public class MaximizeGain implements BotStrategy
     }
 
     @Override
-    public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
+    public List<IncompleteMove> layMinesFilter(List<IncompleteMove> all, MatchSimulation simulation)
     {
         int leftBound = simulation.getCurrentPlayerPosition().lane() - laneBoundsLayMines;
         int rightBound = simulation.getCurrentPlayerPosition().lane() + laneBoundsLayMines;
-        List<Move> shortenedLayMinesMoves = new ArrayList<>();
-        for (Move move : all)
+        List<IncompleteMove> movesToBeRemoved = new ArrayList<>();
+        for (IncompleteMove move : all)
         {
-            int targetsInBoundCunter = 0;
-            Coordinate[] targets = ((LayMinesMove) move).getTargets();
-            for (Coordinate target : targets)
+            if(move.chosenCard().isPresent() && move.chosenCard().get() instanceof LayMines)
             {
-                if(target.lane() >= leftBound && target.lane() <= rightBound)
+                for (Coordinate target : move.targets())
                 {
-                    targetsInBoundCunter++;
-                    if(targetsInBoundCunter == targets.length)
+                    if(target.lane() < leftBound || target.lane() > rightBound)
                     {
-                        shortenedLayMinesMoves.add(move);
+                        movesToBeRemoved.add(move);
                         break;
                     }
                 }
             }
         }
-        return shortenedLayMinesMoves;
+        return movesToBeRemoved;
     }
 
 

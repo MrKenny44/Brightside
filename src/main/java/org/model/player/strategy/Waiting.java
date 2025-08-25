@@ -1,5 +1,6 @@
 package org.model.player.strategy;
 
+import org.controller.IncompleteMove;
 import org.model.match.Match;
 import org.model.moves.Move;
 
@@ -8,7 +9,7 @@ import java.util.List;
 public class Waiting implements BotStrategy
 {
     @Override
-    public List<CardMoveRelation> findOptimalMoveSequence(Match match)
+    public List<IncompleteMove> findOptimalMoveSequence(Match match)
     {
         return List.of();
     }
