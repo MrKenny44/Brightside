@@ -13,6 +13,7 @@ import org.observer.UIState;
 import org.saveload.Persistence;
 import org.util.StopwatchUtils;
 
+import javax.swing.*;
 import java.util.*;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -93,6 +94,8 @@ public class MatchController implements ObserverSubject
 			{
 				notifyObservers(UIState.COMPUTING);
 				computerPlayerProcessing = true;
+				//SwingUtilities.invokeLater(() ->);
+
 				botExecutor.schedule(this::handleComputerPlayer,
 					botSchedulingDelayMS,
 					TimeUnit.MILLISECONDS);
@@ -200,44 +203,25 @@ public class MatchController implements ObserverSubject
 		}
 	}
 
-	// Playing cards should be the concern of the Match.
-	// The part of this that is not observer notifications, saving, or scheduling,
-	// should not be here.
-	@Deprecated
+
 	private void handleComputerPlayer()
 	{
-		List<IncompleteMove> selectedComputerMoves = selectMoves();
+		List<IncompleteMove> selectedComputerMoves = selectComputerMoves();
 		for (IncompleteMove move : selectedComputerMoves)
 		{
 			Card equivalentCard = currentPlayer().loadout()
 				.findEquivalentCard(move.chosenCard().orElseThrow());
-
-			/*
-			something like:
-			match.currentPlayerPlayCard(equivalentCard, move)
-			 */
-			//currentPlayer().loadout().playCard(equivalentCard);
-			//boolean winning = match.executeMove(move.move());
-
 			match.currentPlayerPlayCard(equivalentCard, move.targets());
-
 			notifyObservers(UIState.DELAY);
-			/*if (winning && !match.isOver())
-			{
-				//endTurn();
-				//checkAndHandleNextPlayer();
-				break;//return;
-			}*/
 		}
 		if(!match.isOver())
 		{
 			endTurn();
 		}
-
 	}
 
 
-	private List<IncompleteMove> selectMoves()
+	private List<IncompleteMove> selectComputerMoves()
 	{
 		StopwatchUtils.TimedResult<List<IncompleteMove>> tr
 			= StopwatchUtils.time(() -> ((ComputerPlayer) currentPlayer()).getOptimalMoves(match));

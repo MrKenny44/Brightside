@@ -79,7 +79,6 @@ public class MoveTree
                 return;
             }
 
-            //Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
             List<IncompleteMove> moveComponents = matchSimulation.createMoveComponentsList();
             if(moveComponents.isEmpty())
             {
@@ -95,9 +94,6 @@ public class MoveTree
                 node.addChild(child);
                 MatchSimulation nextSimulation = new MatchSimulation();
                 nextSimulation.createSimulation(matchSimulation.getSimulation());
-                //nextSimulation.executeMove(move.chosenCard().orElseThrow(), move.targets());
-
-
 
                 Move completeMove = moveFactory
                     .produceMove(move.chosenCard().orElseThrow(), move.targets());
@@ -114,33 +110,6 @@ public class MoveTree
                     buildTree(child, nextSimulation);
                 }
             }
-            /*
-            for (Card card : moveMap.keySet())
-            {
-                if(card.getClass().equals(LayMines.class))
-                {
-                    moveMap.put(card,strategy.layMinesFilter(moveMap.get(card), matchSimulation));
-                }
-                for (Move move : moveMap.get(card))
-                {
-                    MoveTreeNode child = new MoveTreeNode(node);
-                    child.setMove(move);
-                    child.setCard(card);
-                    node.addChild(child);
-                    MatchSimulation nextSimulation = new MatchSimulation();
-                    nextSimulation.createSimulation(matchSimulation.getSimulation());
-                    nextSimulation.executeMove(card, move);
-                    int childScore = node.getScore()
-                            + strategy.evaluateMove(move, matchSimulation, nextSimulation);
-                    child.setScore(childScore);
-                    int currHeight = getNumberOfParents(node);
-                    if(childScore >= currentMinScore(currHeight)
-                            && currHeight < maxNumberOfSequentialMoves)
-                    {
-                        buildTree(child, nextSimulation);
-                    }
-                }
-            }*/
         }
     }
 
@@ -181,8 +150,6 @@ public class MoveTree
     public List<IncompleteMove> findSmartestMoves()
     {
         shutDownTimeoutIfActive();
-
-
         findHighestScoreNode(root);
         List<IncompleteMove> moveSequence = new ArrayList<>();
         MoveTreeNode node = highestScoreNode;

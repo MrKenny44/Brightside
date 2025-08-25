@@ -7,9 +7,15 @@ import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.BroadsideLeft;
 import org.model.cards.*;
+import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.match.MatchSimulation;
+import org.model.player.ClosedBot;
+import org.model.player.ComputerPlayer;
+import org.model.player.strategy.Waiting;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -565,6 +571,27 @@ public class BoardStatisticsTest
         assertEquals(1, playerStats(playerID).turnsPlayed());
     }
 
+    /// INACTIVE TURNS
+
+    @Test
+    void if_player_does_not_play_a_move_in_turn_inactiveTurns_is_incremented()
+    {
+        ComputerPlayer inactive = new ClosedBot(new Waiting());
+        Match match = new Setup()
+            .withHumanPlayers(1)
+            .withComputerPlayers(List.of(inactive))
+            .withStartingPlayer(inactive)
+            .build();
+        MatchController controller = new MatchController(match);
+        controller.startMatch();
+        while(controller.computerPlayerIsProcessing())
+        {
+            Thread.onSpinWait();
+        }
+        assertEquals(1, controller.boardStatistics().get().playerStats().get(inactive.getPlayerID())
+            .inactiveTurns());
+    }
+
     /// HITS ON SHIPS
 
     @Test
@@ -861,6 +888,8 @@ public class BoardStatisticsTest
         statistics.collectProcessingTime(playerID, 12);
         assertEquals(10, playerStats(playerID).medianProcessingTime());
     }
+
+
 
     private int findCountOfMove (String simpleName)
     {

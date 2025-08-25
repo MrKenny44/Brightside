@@ -81,6 +81,7 @@ public class PlayerKeyFigureSystem
         }
         csv.closeWriter();
         System.out.println(printPrefix + "Finished  " + iterations + " iterations");
+        System.exit(0);
     }
 
 
@@ -203,7 +204,6 @@ public class PlayerKeyFigureSystem
         BotConfigLoader config = new BotConfigLoader();
         for (BotConfigElement bot : config.elements())
         {
-            System.out.print(bot.displayName() + " ");
             ComputerPlayer cpu = bot.createComputerPlayer();
             cpuPlayers.add(cpu);
         }

@@ -31,7 +31,6 @@ public enum PlayerKeyFigure
 	HOOK_MOVES;
 
 	/* average ranking during match
-	 * inactive turns
 	 * amount of times a bot has been first
 	 *
 	 */

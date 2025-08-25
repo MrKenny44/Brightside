@@ -160,6 +160,10 @@ class MatchControllerTest
         );
 		int currentPlayer = matchController.currentTurn();
 		matchController.startMatch();
+		while(matchController.botScheduledFuture() == null)
+		{
+			Thread.onSpinWait();
+		}
 		while(!matchController.botScheduledFuture().isDone())
 		{
 			Thread.onSpinWait();
