@@ -109,7 +109,7 @@ public class MoveTreeTest
                 .drawCards(10);
         MoveTree moveTree = new MoveTreeBuilder()
             .withMinimumScore(4)
-            .withMaxSequentialMoves(5)
+            .withMaxSequentialMoves(3)
             .build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
 
