@@ -101,8 +101,6 @@ public class MoveTreeTest
     void if_node_depth_reaches_highest_possible_sequential_moves_node_does_not_create_child_nodes()
     {
         Match match = createMatch(new ForwardOne(), new ForwardOne(),
-                new ForwardOne(), new ForwardOne(),
-                new ForwardOne(), new ForwardOne(),
                 new ForwardOne(), new ForwardOne());
         matchSim.createSimulation(match);
         matchSim.getSimulation()

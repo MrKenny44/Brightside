@@ -88,7 +88,6 @@ public class BotConfigLoader
             }
 
             JsonArray stateDeciders = obj.getAsJsonArray("stateDeciders");
-            //JsonObject[] stateDeciders = new JsonObject[stateDecidersArray.size()];
 
             elements.add(new BotConfigElement(botType,
                     name, description, strategy, states, stateDeciders));

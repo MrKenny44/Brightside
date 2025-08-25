@@ -29,7 +29,6 @@ public class MaximizeGain implements BotStrategy
     {
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
-        //MoveTree moveTree = new MoveTree(matchSimulation, this);
         MoveTree moveTree = new MoveTreeBuilder()
             .build(matchSimulation, this);
 

@@ -97,7 +97,6 @@ public class MatchController implements ObserverSubject
 				botExecutor.schedule(this::handleComputerPlayer,
 					botSchedulingDelayMS,
 					TimeUnit.MILLISECONDS);
-
 			}
 			else
 			{
@@ -149,7 +148,7 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
-			//TODO: should only notify if human player
+			//TODO: should only notify if human player and if card is playable at all
 			notifyObservers(UIState.COORD);
 		}
 	}

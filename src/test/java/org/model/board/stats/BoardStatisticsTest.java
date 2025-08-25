@@ -815,9 +815,12 @@ public class BoardStatisticsTest
     @Test
     void cpu_players_amount_of_processing_times_equals_the_amount_of_turnsPlayed()
     {
-        szenario = new SimulationSzenario(0, 2, new ForwardOne(), new ForwardTwo())
-                .build();
-        MatchController controller = new MatchController(szenario.getSimulation());
+        szenario = new SimulationSzenario(0, 2,
+            new ForwardTwo(), new ForwardTwo(),
+            new ForwardTwo(), new ForwardTwo())
+            .draw(4)
+            .build();
+        MatchController controller = new MatchController(szenario.getSimulation(), 0);
         int playerID = szenario.getCurrentPlayer();
         controller.startMatch();
         while (!controller.isGameOver())

@@ -22,13 +22,13 @@ public class MaximizePain implements BotStrategy
     final int distanceFactor = 3;
 
     // influences score based on dealt damage
-    public final int damageFactor = 5;
+    final int damageFactor = 5;
 
     // positive influences on score
-    private final int createdObstacleFactor = 3;
+    final int createdObstacleFactor = 3;
 
     // restricts the number of lay mines moves that are being evaluated
-    public final int layMinesAmount = 5;
+    final int layMinesAmount = 5;
 
 
     @Override
@@ -36,7 +36,6 @@ public class MaximizePain implements BotStrategy
     {
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
-        //MoveTree moveTree = new MoveTree(matchSimulation, this);
         MoveTree moveTree = new MoveTreeBuilder()
             .build(matchSimulation, this);
         return moveTree.findSmartestMoves();

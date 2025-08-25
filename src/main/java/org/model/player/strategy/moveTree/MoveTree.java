@@ -109,8 +109,6 @@ public class MoveTree
                 }
             }
         }
-
-
     }
 
     private int currentMinScore(int currentHeight)
