@@ -94,7 +94,9 @@ public class MatchController implements ObserverSubject
 			{
 				notifyObservers(UIState.COMPUTING);
 				computerPlayerProcessing = true;
-				//SwingUtilities.invokeLater(() ->);
+				//SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
+				//					botSchedulingDelayMS,
+				//					TimeUnit.MILLISECONDS));
 
 				botExecutor.schedule(this::handleComputerPlayer,
 					botSchedulingDelayMS,
@@ -129,9 +131,7 @@ public class MatchController implements ObserverSubject
 
 		if(match.currentPlayerHasWon())
 		{
-			match.endTurn();
-			matchCaretaker.saveState(match);
-			checkAndHandleNextPlayer();
+			endTurn();
 		}
 	}
 
@@ -199,8 +199,8 @@ public class MatchController implements ObserverSubject
 		else
 		{
 			matchCaretaker.saveState(match);
-			checkAndHandleNextPlayer();
 		}
+		checkAndHandleNextPlayer();
 	}
 
 
@@ -209,15 +209,15 @@ public class MatchController implements ObserverSubject
 		List<IncompleteMove> selectedComputerMoves = selectComputerMoves();
 		for (IncompleteMove move : selectedComputerMoves)
 		{
-			Card equivalentCard = currentPlayer().loadout()
-				.findEquivalentCard(move.chosenCard().orElseThrow());
-			match.currentPlayerPlayCard(equivalentCard, move.targets());
-			notifyObservers(UIState.DELAY);
+			if(!match.currentPlayerHasWon())
+			{
+				Card equivalentCard = currentPlayer().loadout()
+					.findEquivalentCard(move.chosenCard().orElseThrow());
+				match.currentPlayerPlayCard(equivalentCard, move.targets());
+				notifyObservers(UIState.DELAY);
+			}
 		}
-		if(!match.isOver())
-		{
-			endTurn();
-		}
+		endTurn();
 	}
 
 

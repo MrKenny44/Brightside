@@ -14,7 +14,20 @@ public class Executor
 
     public void schedule(Runnable task, long delay, TimeUnit unit)
     {
-        future = executor.schedule(task, delay, unit);
+        Runnable wrapped = () ->
+        {
+            try
+            {
+                task.run();
+            }
+            catch (Throwable t)
+            {
+                System.err.println("Uncaught exception in scheduled task: " + t);
+                t.printStackTrace();
+                throw t;
+            }
+        };
+        future = executor.schedule(wrapped, delay, unit);
     }
 
     public void shutdown()

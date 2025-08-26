@@ -721,7 +721,6 @@ public class GameBoard implements Board
 				return new T2<>(entry.getKey(), (Ship) entry.getValue());
 			}
 		}
-
 		throw new RuntimeException("Asked for ship that is not on board.");
 	}
 

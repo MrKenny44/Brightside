@@ -39,7 +39,7 @@ public class Match implements MementoOriginator
 	private List<Card> startingLoadout;
 	private int numberTurns;
 	private int numberRounds = 1;
-	private boolean isOver;
+	private volatile boolean isOver;
 	private final MoveFactory moveFactory = new MoveFactory();
 
 	public Match(List<Card> startingLoadout, List<Player> players,
@@ -82,7 +82,6 @@ public class Match implements MementoOriginator
 		}
 	}
 
-
 	public void endTurn()
 	{
 		if(!isOver())
@@ -101,7 +100,6 @@ public class Match implements MementoOriginator
 			{
 				endRound();
 			}
-
 			if(activePlayers.size() <= 1)
 			{
 				setOver(true);
@@ -300,7 +298,6 @@ public class Match implements MementoOriginator
 		this.board.setBoardStatistics(matchState.boardStatistics().orElse(null));
 	}
 
-	//TODO: removing winners in active players?
 	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
 	{
 		if(!currentPlayer().isHolding(playedCard))

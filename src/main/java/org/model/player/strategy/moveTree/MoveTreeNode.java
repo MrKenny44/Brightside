@@ -5,6 +5,7 @@ import org.model.cards.Card;
 import org.model.moves.Move;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class MoveTreeNode
@@ -90,7 +91,9 @@ public class MoveTreeNode
         }
         else
         {
-            return move.getClass().getSimpleName() + " " + score;
+            return move.chosenCard().get().getClass().getSimpleName() + "\n"
+                + Arrays.toString(move.targets()) + "\n"
+                + score;
         }
 
 

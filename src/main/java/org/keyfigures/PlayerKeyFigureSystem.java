@@ -46,15 +46,14 @@ public class PlayerKeyFigureSystem
                 "Navi", "Pirat",
             "Leuchtturm", "Spielverderber",
             "Mal-so-mal-so", "Tunnelblick", "KomBo")); */
-        //List<ComputerPlayer> cpuPlayers
-        // = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
-        //    "Stratege", "Zweistein", "KomBo"));
+        List<ComputerPlayer> cpuPlayers
+            = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
+                "Stratege", "Zwei Drittel Terror"));
         //cpuPlayers.addAll(selectCPUPlayersOnlyIncludes(Collections.singletonList("KomBo")));
-        List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
+        //List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
         //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
         //List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        PlayerKeyFigureSystem keyFigureSystem
-            = new PlayerKeyFigureSystem(5, cpuPlayers);
+        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(30, cpuPlayers);
         keyFigureSystem.runSimulations();
     }
 
@@ -163,7 +162,7 @@ public class PlayerKeyFigureSystem
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();
-        return new MatchController(match, 1);
+        return new MatchController(match, 0);
     }
 
     private static List<ComputerPlayer> selectCPUPlayersWithExclusion(List<String> excludedNames)
