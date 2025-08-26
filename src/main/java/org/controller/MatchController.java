@@ -13,7 +13,6 @@ import org.observer.UIState;
 import org.saveload.Persistence;
 import org.util.StopwatchUtils;
 
-import javax.swing.*;
 import java.util.*;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -92,7 +91,7 @@ public class MatchController implements ObserverSubject
 			boardStatistics().ifPresent((stats) -> stats.incrementTurnsPlayed(currentTurn()));
 			if (currentPlayerIsComputer())
 			{
-				notifyObservers(UIState.COMPUTING);
+				notifyObservers(UIState.BOT_IS_COMPUTING);
 				computerPlayerProcessing = true;
 				//SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
 				//					botSchedulingDelayMS,
@@ -104,7 +103,7 @@ public class MatchController implements ObserverSubject
 			}
 			else
 			{
-				notifyObservers(UIState.IDLE);
+				notifyObservers(UIState.PLAYER_IS_CHOOSING_ACTION);
 			}
 		}
 	}
@@ -127,7 +126,7 @@ public class MatchController implements ObserverSubject
 		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
 		resetOngoingMove();
 
-		notifyObservers(UIState.IDLE);
+		notifyObservers(UIState.PLAYER_IS_CHOOSING_ACTION);
 
 		if(match.currentPlayerHasWon())
 		{
@@ -151,7 +150,7 @@ public class MatchController implements ObserverSubject
 		else
 		{
 			//TODO: should only notify if human player and if card is playable at all
-			notifyObservers(UIState.COORD);
+			notifyObservers(UIState.PLAYER_IS_CHOOSING_TARGETS);
 		}
 	}
 
@@ -165,7 +164,7 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
-			notifyObservers(UIState.COORD);
+			notifyObservers(UIState.PLAYER_IS_CHOOSING_TARGETS);
 		}
 	}
 
@@ -194,7 +193,7 @@ public class MatchController implements ObserverSubject
 		resetOngoingMove();
 		if(isGameOver())
 		{
-			notifyObservers(UIState.GAME_OVER);
+			notifyObservers(UIState.MATCH_IS_OVER);
 		}
 		else
 		{
@@ -214,7 +213,7 @@ public class MatchController implements ObserverSubject
 				Card equivalentCard = currentPlayer().loadout()
 					.findEquivalentCard(move.chosenCard().orElseThrow());
 				match.currentPlayerPlayCard(equivalentCard, move.targets());
-				notifyObservers(UIState.DELAY);
+				notifyObservers(UIState.BOT_IS_DELAYING_MOVE);
 			}
 		}
 		endTurn();
@@ -240,7 +239,7 @@ public class MatchController implements ObserverSubject
 	{
 		matchCaretaker.restoreState(match);
 		resetOngoingMove();
-		notifyObservers(UIState.IDLE);
+		notifyObservers(UIState.PLAYER_IS_CHOOSING_ACTION);
 	}
 
 	public Map<Coordinate, Entity> board()

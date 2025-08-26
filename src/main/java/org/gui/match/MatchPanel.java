@@ -3,7 +3,6 @@ package org.gui.match;
 import org.controller.MatchController;
 import org.gui.util.Gallery;
 import org.gui.scoreboard.Scoreboard;
-import org.gui.util.GameFonts;
 import org.gui.windowManager.WindowManager;
 import org.model.board.Coordinate;
 import org.model.player.Player;
@@ -203,7 +202,7 @@ public class MatchPanel extends JPanel implements MatchObserver
         toggleGUIElements(controller.currentPlayerIsHuman());
 		updateAll();
 		southPanel.updateInformationText(uIState, latestTranscriptInput());
-		if (uIState == UIState.DELAY)
+		if (uIState == UIState.BOT_IS_DELAYING_MOVE)
 		{
 			delayProcess();
 		}
