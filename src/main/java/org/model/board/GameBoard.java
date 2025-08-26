@@ -448,8 +448,6 @@ public class GameBoard implements Board
 		return MoveResult.VALID;
 	}
 
-	//TODO: if player chooses own positon for ram
-	// rammingDirection throws NoSuchElementException: No value present
 	public GameBoard ram(int id, Coordinate target)
 	{
 		if(canRam(id, target).isValid())

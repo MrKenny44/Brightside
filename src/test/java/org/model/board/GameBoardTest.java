@@ -406,6 +406,17 @@ class GameBoardTest
 	}
 
 	@Test void
+	a_ship_cannot_ram_itself()
+	{
+		var shipsPosition = new Coordinate(4, 4);
+		var board = new GameBoard(5, 10)
+			.placeEntity(shipsPosition, new Ship(0))
+			.ram(0, shipsPosition);
+
+		assertTrue(board.shipAt(shipsPosition).isPresent());
+	}
+
+	@Test void
 	a_ship_hooking_another_ship_is_moved_forward_by_two_units_of_progress_while_the_victim_is_moved_back_by_one_unit_of_progress()
 	{
 		var attackerPosition = new Coordinate(2,2);
@@ -484,7 +495,7 @@ class GameBoardTest
 	}
 
 	@Test void
-	if_every_position_on_last_progress_is_occupied_mean_rock_spawning_still_handles_respawn_correctly_which_means_spawner_does_not_try_to_spawn_beyond_board_dimensions()
+	if_every_position_on_last_progress_is_occupied_mean_rock_spawning_still_does_not_try_to_spawn_beyond_board_dimensions()
 	{
 		assertDoesNotThrow(() ->
 		{
