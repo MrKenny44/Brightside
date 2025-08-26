@@ -1,7 +1,7 @@
 package org.gui.match;
 
 import org.controller.MatchController;
-import org.gui.util.Gallery;
+import org.gui.assets.Gallery;
 import org.gui.scoreboard.Scoreboard;
 import org.gui.windowManager.WindowManager;
 import org.model.board.Coordinate;

@@ -1,4 +1,4 @@
-package org.gui.util;
+package org.gui.assets;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

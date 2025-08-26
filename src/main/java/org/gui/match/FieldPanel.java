@@ -1,7 +1,7 @@
 package org.gui.match;
 
 import org.controller.MatchController;
-import org.gui.util.Gallery;
+import org.gui.assets.Gallery;
 import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
@@ -79,7 +79,7 @@ public class FieldPanel extends JPanel
 		Coordinate c = new Coordinate(lane, progress);
 		this.imgEntity = getEntityImg(matchPanel.board().get(c));
 
-		List<Coordinate> possibleTargets = matchPanel.possibleTargets();
+		List<Coordinate> possibleTargets = matchController.possibleTargets();
 		List<Coordinate> hoverTargets = matchPanel.hoverTargets();
 
 		if ((possibleTargets != null && possibleTargets.contains(c))

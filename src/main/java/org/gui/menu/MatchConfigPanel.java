@@ -1,8 +1,8 @@
 package org.gui.menu;
 
-import org.gui.util.Gallery;
-import org.gui.util.GameFonts;
-import org.gui.util.LayoutUtils;
+import org.gui.assets.Gallery;
+import org.gui.assets.GameFonts;
+import org.gui.assets.LayoutUtils;
 import org.botconfig.BotConfigElement;
 import org.botconfig.BotConfigLoader;
 import org.gui.windowManager.WindowManager;
@@ -17,8 +17,8 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
-import static org.gui.util.GameFonts.MENU_FONT;
-import static org.gui.util.LayoutUtils.*;
+import static org.gui.assets.GameFonts.MENU_FONT;
+import static org.gui.assets.LayoutUtils.*;
 
 public class MatchConfigPanel extends JPanel
 {

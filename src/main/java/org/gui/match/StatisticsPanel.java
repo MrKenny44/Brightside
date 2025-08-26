@@ -1,8 +1,8 @@
 package org.gui.match;
 
 import org.controller.MatchController;
-import org.gui.util.Gallery;
-import org.gui.util.GameFonts;
+import org.gui.assets.Gallery;
+import org.gui.assets.GameFonts;
 import org.model.board.stats.StatHolder;
 
 import javax.swing.*;

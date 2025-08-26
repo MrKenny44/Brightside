@@ -1,6 +1,6 @@
 package org.gui.match.saveSlots;
 
-import org.gui.util.Gallery;
+import org.gui.assets.Gallery;
 import org.gui.windowManager.WindowManager;
 import org.saveload.SlotSave;
 

@@ -1,4 +1,4 @@
-package org.gui.util;
+package org.gui.assets;
 
 import org.model.cards.*;
 

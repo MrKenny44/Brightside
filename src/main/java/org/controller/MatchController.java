@@ -34,6 +34,7 @@ public class MatchController implements ObserverSubject
 	private final Caretaker matchCaretaker;
 
 	private IncompleteMove ongoingMove = new IncompleteMove();
+	private Optional<Card> hoveredCard = Optional.empty();
 
 	private int botSchedulingDelayMS = 1000;
 
@@ -141,6 +142,8 @@ public class MatchController implements ObserverSubject
 			return;
 		}
 
+		stopHoveringCard();
+
 		ongoingMove.chooseCard(chosenCard);
 
 		if (ongoingMove.isNowComplete())
@@ -183,6 +186,16 @@ public class MatchController implements ObserverSubject
 		ongoingMove = new IncompleteMove();
 	}
 
+	public void hoverCard(Card card)
+	{
+		hoveredCard = Optional.of(card);
+	}
+
+	public void stopHoveringCard()
+	{
+		hoveredCard = Optional.empty();
+	}
+
 	public void endTurn()
 	{
 		if(isPaused)
@@ -218,7 +231,6 @@ public class MatchController implements ObserverSubject
 		}
 		endTurn();
 	}
-
 
 	private List<IncompleteMove> selectComputerMoves()
 	{
@@ -267,15 +279,29 @@ public class MatchController implements ObserverSubject
 
 	public List<Coordinate> possibleTargets()
 	{
-		return ongoingMove
-			.chosenCard()
-			.map(
-				card ->
-					card.possibleTargets(
-						match.board(),
-						match.currentPlayerPosition(),
-						match.currentTurn()))
-			.orElse(new ArrayList<>(0));
+		var chosenCard = ongoingMove.chosenCard();
+		if(chosenCard.isPresent())
+		{
+			return chosenCard
+				.get()
+				.possibleTargets(
+					match.board(),
+					match.currentPlayerPosition(),
+					match.currentTurn());
+		}
+		else if(hoveredCard.isPresent())
+		{
+			return hoveredCard
+				.get()
+				.possibleTargets(
+					match.board(),
+					match.currentPlayerPosition(),
+					match.currentTurn());
+		}
+		else
+		{
+			return new ArrayList<>(0);
+		}
 	}
 
 	public boolean moveInProgressIsImpossible()

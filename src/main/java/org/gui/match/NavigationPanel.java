@@ -2,8 +2,8 @@ package org.gui.match;
 
 import org.controller.MatchController;
 import org.gui.menu.MenuType;
-import org.gui.util.Gallery;
-import org.gui.util.GameFonts;
+import org.gui.assets.Gallery;
+import org.gui.assets.GameFonts;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
