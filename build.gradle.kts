@@ -47,7 +47,7 @@ tasks.test {
     finalizedBy(tasks.jacocoTestReport, tasks.checkstyleMain, tasks.checkstyleTest)
 }
 
-//Der Bericht wird immer nach dem Testlauf generiert.
+// Der Bericht wird immer nach dem Testlauf generiert.
 // Zu finden unter "/build/reports/tests/test/index.html",
 // Coverage unter "/build/reports/jacoco/test/html/index.html"
 tasks.jacocoTestReport {
@@ -81,4 +81,12 @@ tasks.withType<Checkstyle> {
         xml.required.set(false)
         html.required.set(true)
     }
+}
+
+tasks.register<JavaExec>("simulate") {
+    description = "Simulates the bot players and collects statistics on their behaviour."
+    group = "application"
+
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("org.keyfigures.PlayerKeyFigureSystem")
 }
