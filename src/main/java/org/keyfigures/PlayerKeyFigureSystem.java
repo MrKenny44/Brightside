@@ -41,20 +41,15 @@ public class PlayerKeyFigureSystem
 
     public static void main(String[] args)
     {
-
-        /*List<ComputerPlayer> cpuPlayers
-            = selectCPUPlayersOnlyIncludes(List.of(
-                "Navi", "Pirat",
-            "Leuchtturm", "Spielverderber",
-            "Mal-so-mal-so", "Tunnelblick", "KomBo")); */
-        /*List<ComputerPlayer> cpuPlayers
-            = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
-                "Stratege", "Zwei Drittel Terror"));*/
-        //cpuPlayers.addAll(selectCPUPlayersOnlyIncludes(Collections.singletonList("KomBo")));
-        List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
+        //List<ComputerPlayer> cpuPlayers
+        // = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
+        // "Stratege", "Zwei Drittel Terror"));
+        List<ComputerPlayer> cpuPlayers
+            = selectCPUPlayersWithExclusion(List.of("KomBo", "Zweistein"));
+        //List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
         //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
         //List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(5, cpuPlayers);
+        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(3, cpuPlayers);
         keyFigureSystem.runSimulations();
     }
 
@@ -147,6 +142,9 @@ public class PlayerKeyFigureSystem
             playerKeyFigures[NAME.ordinal()] = playerName;
             playerKeyFigures[ITERATION.ordinal()] = currentIteration + "";
             playerKeyFigures[PLACE.ordinal()] = holder.place() + "";
+            playerKeyFigures[AVG_PLACE.ordinal()] = holder.averagePlaceDuringMatch() + "";
+            playerKeyFigures[AVG_PLACE_IN_ACTIVES.ordinal()] = holder.averagePlaceInActives() + "";
+            playerKeyFigures[TIMES_PLAYER_LEAD.ordinal()] = holder.amountOfLeadingPositions() + "";
             playerKeyFigures[MEAN_PROCESSING_TIME.ordinal()] = holder.meanProcessingTime() + "";
             playerKeyFigures[MEDIAN_PROCESSING_TIME.ordinal()] = holder.medianProcessingTime() + "";
             playerKeyFigures[Q3_PROCESSING_TIME.ordinal()] = holder.q3ProcessingTime() + "";

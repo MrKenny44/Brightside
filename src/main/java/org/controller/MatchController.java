@@ -89,7 +89,6 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
-			boardStatistics().ifPresent((stats) -> stats.incrementTurnsPlayed(currentTurn()));
 			if (currentPlayerIsComputer())
 			{
 				notifyObservers(UIState.BOT_IS_COMPUTING);

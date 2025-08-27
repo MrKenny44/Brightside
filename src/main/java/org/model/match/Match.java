@@ -87,6 +87,9 @@ public class Match implements MementoOriginator
 		if(!isOver())
 		{
 			activePlayerByID(currentTurn).loadout().drawCards(2);
+			boardStatistics().ifPresent(
+				(stats) -> stats.collectPlaceAtEndOfTurn(currentTurn, board()));
+			boardStatistics().ifPresent((stats) -> stats.incrementTurnsPlayed(currentTurn()));
 			if(removeWinnerCurrentPlayer())
 			{
 				setCurrentTurn(activePlayers.get((numberTurns) % activePlayers.size()));

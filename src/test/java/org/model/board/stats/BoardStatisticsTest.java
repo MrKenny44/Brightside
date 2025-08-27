@@ -561,13 +561,12 @@ public class BoardStatisticsTest
     /// TURNS PLAYED
 
     @Test
-    void at_begin_of_each_turn_TurnsPlayed_is_incremented()
+    void at_end_of_each_turn_TurnsPlayed_is_incremented()
     {
         szenario = new SimulationSzenario(2, new ForwardOne())
                 .build();
-        MatchController controller = new MatchController(szenario.getSimulation());
-        controller.startMatch();
         int playerID = szenario.getCurrentPlayer();
+        szenario.getSimulation().endTurn();
         assertEquals(1, playerStats(playerID).turnsPlayed());
     }
 
@@ -820,6 +819,41 @@ public class BoardStatisticsTest
         szenario.executeMove(new ForwardOne(), new ForwardMove(1));
         assertEquals(2, playerStats(szenario.getCurrentPlayer()).place());
     }
+
+    /// AVERAGE PLACE and AVERAGE PLACE IN ACTIVES
+
+    @Test
+    void places_at_the_end_of_a_turn_are_properly_added_into_a_list_with_the_size_of_turnsPlayed()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+            .build();
+        int playerID = szenario.getCurrentPlayer();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(Setup.minimumBoardProgress));
+        assertEquals(playerStats(playerID).turnsPlayed(),
+            playerStats(playerID).placesAtEndOfTurn().size());
+        assertEquals(playerStats(playerID).turnsPlayed(),
+            playerStats(playerID).placesAtEndOfTurnInActives().size());
+    }
+
+
+    //TODO: avg + leading
+    /*
+    @Test
+    void aaa()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+            .forwardCurrentPlayer(2)
+            .build();
+        szenario.getSimulation().endTurn();
+        int playerID = szenario.getCurrentPlayer();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(3));
+        szenario.getSimulation().endTurn();
+        System.out.println(playerStats(playerID).placesAtEndOfTurn);
+        assertEquals(1, playerStats(playerID).averagePlaceDuringMatch());
+
+    }*/
+
+    /// TIMES PLAYER WAS LEADING
 
     /// PROCESSING TIMES
 
