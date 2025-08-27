@@ -1,14 +1,12 @@
-package org.model.player.strategy;
+package org.model.match;
 
+import org.controller.IncompleteMove;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
-import org.model.match.Match;
 import org.model.player.Player;
-import org.model.match.Setup;
 import org.model.moves.ForwardMove;
-import org.model.moves.Move;
 
 import java.util.List;
 
@@ -39,28 +37,28 @@ public class MatchSimulationTest
     {
         Match match = createMatch(new ForwardOne(), new Steer(), new ForwardTwo());
         matchSimulation.createSimulation(match);
-        List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
         assertEquals(4, moves.size());
     }
 
     @Test
-    void when_calculating_all_possible_moves_having_ram_maneuver_broadsideLeft_createMoveList_returns_four_moves()
+    void when_calculating_all_possible_moves_having_ram_maneuver_broadsideLeft_createMoveList_returns_three_moves()
     {
         Match match = createMatch(new Ram(), new Maneuver(), new BroadsideLeft());
         matchSimulation.createSimulation(match);
-        List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
         assertEquals(3, moves.size());
     }
 
     @Test
-    void when_calculating_all_possible_moves_having_boardsideRight_and_valid_hook_createMoveList_returns_two_moves()
+    void when_calculating_all_possible_moves_having_boardSideRight_and_valid_hook_createMoveList_returns_two_moves()
     {
         Match match = createMatch(new BroadsideRight(), new Hook());
-        match.executeMove(new ForwardMove(2));
+        match.executeCheatMove(new ForwardTwo(), new ForwardMove(2));
         match.endTurn();
 
         matchSimulation.createSimulation(match);
-        List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
         assertEquals(2, moves.size());
     }
 
@@ -69,7 +67,7 @@ public class MatchSimulationTest
     {
         Match match = createMatch(new LayMines());
         matchSimulation.createSimulation(match);
-        List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
         assertEquals(10, moves.size());
     }
 
@@ -78,7 +76,7 @@ public class MatchSimulationTest
     {
         Match match = createMatch(new Hook(), new Hook());
         matchSimulation.createSimulation(match);
-        List<Move> moves = matchSimulation.extractMovesFromMap(matchSimulation.createMoveMap());
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
         assertTrue(moves.isEmpty());
     }
 

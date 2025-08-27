@@ -7,9 +7,15 @@ import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.BroadsideLeft;
 import org.model.cards.*;
+import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
-import org.model.player.strategy.MatchSimulation;
+import org.model.match.MatchSimulation;
+import org.model.player.ClosedBot;
+import org.model.player.ComputerPlayer;
+import org.model.player.strategy.Waiting;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -555,13 +561,35 @@ public class BoardStatisticsTest
     /// TURNS PLAYED
 
     @Test
-    void after_ending_turn_TurnsPlayed_is_incremented()
+    void at_begin_of_each_turn_TurnsPlayed_is_incremented()
     {
         szenario = new SimulationSzenario(2, new ForwardOne())
                 .build();
+        MatchController controller = new MatchController(szenario.getSimulation());
+        controller.startMatch();
         int playerID = szenario.getCurrentPlayer();
-        szenario.getSimulation().endTurn();
         assertEquals(1, playerStats(playerID).turnsPlayed());
+    }
+
+    /// INACTIVE TURNS
+
+    @Test
+    void if_player_does_not_play_a_move_in_turn_inactiveTurns_is_incremented()
+    {
+        ComputerPlayer inactive = new ClosedBot(new Waiting());
+        Match match = new Setup()
+            .withHumanPlayers(1)
+            .withComputerPlayers(List.of(inactive))
+            .withStartingPlayer(inactive)
+            .build();
+        MatchController controller = new MatchController(match);
+        controller.startMatch();
+        while(controller.computerPlayerIsProcessing())
+        {
+            Thread.onSpinWait();
+        }
+        assertEquals(1, controller.boardStatistics().get().playerStats().get(inactive.getPlayerID())
+            .inactiveTurns());
     }
 
     /// HITS ON SHIPS
@@ -814,9 +842,12 @@ public class BoardStatisticsTest
     @Test
     void cpu_players_amount_of_processing_times_equals_the_amount_of_turnsPlayed()
     {
-        szenario = new SimulationSzenario(0, 2, new ForwardOne(), new ForwardTwo())
-                .build();
-        MatchController controller = new MatchController(szenario.getSimulation());
+        szenario = new SimulationSzenario(0, 2,
+            new ForwardTwo(), new ForwardTwo(),
+            new ForwardTwo(), new ForwardTwo())
+            .draw(4)
+            .build();
+        MatchController controller = new MatchController(szenario.getSimulation(), 0);
         int playerID = szenario.getCurrentPlayer();
         controller.startMatch();
         while (!controller.isGameOver())
@@ -833,11 +864,12 @@ public class BoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .build();
         int playerID = szenario.getCurrentPlayer();
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 60);
+        BoardStatistics statistics = szenario.getSimulation().boardStatistics().orElseThrow();
+        statistics.collectProcessingTime(playerID, 10);
+        statistics.collectProcessingTime(playerID, 10);
+        statistics.collectProcessingTime(playerID, 10);
+        statistics.collectProcessingTime(playerID, 10);
+        statistics.collectProcessingTime(playerID, 60);
         assertEquals(20, playerStats(playerID).meanProcessingTime());
     }
 
@@ -847,20 +879,23 @@ public class BoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .build();
         int playerID = szenario.getCurrentPlayer();
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 10); // index 3 von 6!
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 11);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 8);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 9);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 9);
-        szenario.getSimulation().boardStatistics().collectProcessingTime(playerID, 12);
+        BoardStatistics statistics = szenario.getSimulation().boardStatistics().orElseThrow();
+        statistics.collectProcessingTime(playerID, 10); // index 3 von 6!
+        statistics.collectProcessingTime(playerID, 11);
+        statistics.collectProcessingTime(playerID, 8);
+        statistics.collectProcessingTime(playerID, 9);
+        statistics.collectProcessingTime(playerID, 9);
+        statistics.collectProcessingTime(playerID, 12);
         assertEquals(10, playerStats(playerID).medianProcessingTime());
     }
+
+
 
     private int findCountOfMove (String simpleName)
     {
         return szenario
                 .getSimulation()
-                .boardStatistics()
+                .boardStatistics().orElseThrow()
                 .playerStats
                 .get(szenario.getCurrentPlayer())
                 .movesPlayed()
@@ -871,7 +906,7 @@ public class BoardStatisticsTest
     {
         return szenario
                 .getSimulation()
-                .boardStatistics()
+                .boardStatistics().orElseThrow()
                 .playerStats
                 .get(id);
     }

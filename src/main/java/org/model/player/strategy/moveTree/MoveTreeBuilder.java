@@ -1,7 +1,7 @@
 package org.model.player.strategy.moveTree;
 
 import org.model.player.strategy.BotStrategy;
-import org.model.player.strategy.MatchSimulation;
+import org.model.match.MatchSimulation;
 
 public class MoveTreeBuilder
 {

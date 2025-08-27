@@ -78,7 +78,7 @@ public class TranscribingBoard implements Board
 	}
 
 	@Override
-	public BoardStatistics boardStatistics()
+	public Optional<BoardStatistics> boardStatistics()
 	{
 		return this.delegate.boardStatistics();
 	}

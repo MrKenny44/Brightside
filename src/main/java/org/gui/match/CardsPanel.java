@@ -94,13 +94,14 @@ public class CardsPanel extends JPanel
 
 		switch(uiState)
 		{
-			case CARD, IDLE -> msg = "Spiele eine Karte, "
+			case PLAYER_IS_CHOOSING_CARD, PLAYER_IS_CHOOSING_ACTION -> msg = "Spiele eine Karte, "
 					+ playerName + "!";
-			case COORD -> msg = "Wähle Koordinate(n) auf dem Spielfeld aus, "
+			case PLAYER_IS_CHOOSING_TARGETS -> msg = "Wähle Koordinate(n) auf dem Spielfeld aus, "
 					+ playerName + "!";
 
-			case COMPUTING -> msg =  playerName + " (ID " + playerID + ") denkt nach ...";
-			case DELAY -> msg = playerName + " (ID " + playerID + ") macht seinen Zug!";
+			case BOT_IS_COMPUTING -> msg =  playerName + " (ID " + playerID + ") denkt nach ...";
+			case BOT_IS_DELAYING_MOVE
+				-> msg = playerName + " (ID " + playerID + ") macht seinen Zug!";
 		}
 		informationMessage.setText(msg);
 	}

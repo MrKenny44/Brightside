@@ -1,8 +1,9 @@
 package org.model.player.strategy.moveTree;
 
-import org.model.cards.Card;
-import org.model.cards.LayMines;
+import org.controller.IncompleteMove;
+import org.model.match.MatchSimulation;
 import org.model.moves.Move;
+import org.model.moves.MoveFactory;
 import org.model.player.strategy.*;
 
 import java.util.*;
@@ -32,6 +33,8 @@ public class MoveTree
     private ScheduledExecutorService timerScheduler;
     private ScheduledFuture<?> timeoutFuture;
 
+    MoveFactory moveFactory;
+
     public MoveTree(BotStrategy botStrategy, int maxNumberOfSequentialMoves,
                     int minimumScore, int decisionThreshold)
     {
@@ -42,6 +45,7 @@ public class MoveTree
         this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
         this.minimumScore = minimumScore;
         this.decisionThreshold = decisionThreshold;
+        moveFactory = new MoveFactory();
     }
 
     public void startTimer(int delay)
@@ -69,48 +73,44 @@ public class MoveTree
             {
                 return;
             }
-            if(node.getScore() >= HeuristicEvaluation.winningScore)
+            if(node.score() >= HeuristicEvaluation.winningScore)
             {
                 containsWinningMove = true;
                 return;
             }
 
-            Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
-
-            if(moveMap.isEmpty())
+            List<IncompleteMove> moveComponents = matchSimulation.createMoveComponentsList();
+            if(moveComponents.isEmpty())
             {
                 return;
             }
 
-            for (Card card : moveMap.keySet())
+            moveComponents.removeAll(strategy.layMinesFilter(moveComponents, matchSimulation));
+
+            for(IncompleteMove move : moveComponents)
             {
-                if(card.getClass().equals(LayMines.class))
+                MoveTreeNode child = new MoveTreeNode(node);
+                child.setMove(move);
+                node.addChild(child);
+                MatchSimulation nextSimulation = new MatchSimulation();
+                nextSimulation.createSimulation(matchSimulation.getSimulation());
+
+                Move completeMove = moveFactory
+                    .produceMove(move.chosenCard().orElseThrow(), move.targets());
+
+                nextSimulation.executeMove(move.chosenCard().orElseThrow(), completeMove);
+
+                int childScore = node.score()
+                    + strategy.evaluateMove(completeMove, matchSimulation, nextSimulation);
+                child.setScore(childScore);
+                int currHeight = getNumberOfParents(node);
+                if(childScore >= currentMinScore(currHeight)
+                    && currHeight < maxNumberOfSequentialMoves)
                 {
-                    moveMap.put(card,strategy.layMinesFilter(moveMap.get(card), matchSimulation));
-                }
-                for (Move move : moveMap.get(card))
-                {
-                    MoveTreeNode child = new MoveTreeNode(node);
-                    child.setMove(move);
-                    child.setCard(card);
-                    node.addChild(child);
-                    MatchSimulation nextSimulation = new MatchSimulation();
-                    nextSimulation.createSimulation(matchSimulation.getSimulation());
-                    nextSimulation.executeMove(card, move);
-                    int childScore = node.getScore()
-                            + strategy.evaluateMove(move, matchSimulation, nextSimulation);
-                    child.setScore(childScore);
-                    int currHeight = getNumberOfParents(node);
-                    if(childScore >= currentMinScore(currHeight)
-                            && currHeight < maxNumberOfSequentialMoves)
-                    {
-                        buildTree(child, nextSimulation);
-                    }
+                    buildTree(child, nextSimulation);
                 }
             }
         }
-
-
     }
 
     private int currentMinScore(int currentHeight)
@@ -126,7 +126,7 @@ public class MoveTree
         while(node.hasParent())
         {
             parents++;
-            node = node.getParent();
+            node = node.parent();
         }
         return parents;
     }
@@ -139,7 +139,7 @@ public class MoveTree
             return height;
         }
 
-        for(MoveTreeNode n : node.getChildren())
+        for(MoveTreeNode n : node.children())
         {
             height = Math.max(height, getTreeHeight(n));
         }
@@ -147,23 +147,19 @@ public class MoveTree
     }
 
 
-    public List<CardMoveRelation> findSmartestMoves()
+    public List<IncompleteMove> findSmartestMoves()
     {
         shutDownTimeoutIfActive();
-
-
         findHighestScoreNode(root);
-        List<CardMoveRelation> moveSequence = new ArrayList<>();
+        List<IncompleteMove> moveSequence = new ArrayList<>();
         MoveTreeNode node = highestScoreNode;
 
-        if(node.getScore() >= decisionThreshold)
+        if(node.score() >= decisionThreshold)
         {
             do
             {
-                CardMoveRelation cardMoveRelation
-                    = new CardMoveRelation(node.getCard(), node.getMove());
-                moveSequence.addFirst(cardMoveRelation);
-                node = node.getParent();
+                moveSequence.addFirst(node.move());
+                node = node.parent();
             }
             while (node.hasParent());
         }
@@ -172,13 +168,13 @@ public class MoveTree
 
     private void findHighestScoreNode(MoveTreeNode node)
     {
-        if(node.getScore() > highestScoreNode.getScore())
+        if(node.score() > highestScoreNode.score())
         {
             highestScoreNode = node;
         }
         if(node.hasChildren())
         {
-            for (MoveTreeNode child : node.getChildren())
+            for (MoveTreeNode child : node.children())
             {
                 findHighestScoreNode(child);
             }
@@ -197,7 +193,7 @@ public class MoveTree
             return;
         }
 
-        if (node.getParent() == null)
+        if (node.parent() == null)
         {
             System.out.println("ROOOT");
         }
@@ -206,7 +202,7 @@ public class MoveTree
             System.out.println(prefix + "└─ " + node);
         }
 
-        for (MoveTreeNode child : node.getChildren())
+        for (MoveTreeNode child : node.children())
         {
             printTree(child, prefix + "   ");
         }

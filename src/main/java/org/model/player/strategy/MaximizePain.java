@@ -1,11 +1,14 @@
 package org.model.player.strategy;
 
+import org.controller.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.board.Board;
+import org.model.cards.LayMines;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.match.Match;
+import org.model.match.MatchSimulation;
 import org.model.moves.*;
 import org.model.player.strategy.moveTree.MoveTree;
 import org.model.player.strategy.moveTree.MoveTreeBuilder;
@@ -22,21 +25,20 @@ public class MaximizePain implements BotStrategy
     final int distanceFactor = 3;
 
     // influences score based on dealt damage
-    public final int damageFactor = 5;
+    final int damageFactor = 5;
 
     // positive influences on score
-    private final int createdObstacleFactor = 3;
+    final int createdObstacleFactor = 3;
 
     // restricts the number of lay mines moves that are being evaluated
-    public final int layMinesAmount = 5;
+    final int layMinesAmount = 5;
 
 
     @Override
-    public List<CardMoveRelation> findOptimalMoveSequence(Match match)
+    public List<IncompleteMove> findOptimalMoveSequence(Match match)
     {
         MatchSimulation matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(match);
-        //MoveTree moveTree = new MoveTree(matchSimulation, this);
         MoveTree moveTree = new MoveTreeBuilder()
             .build(matchSimulation, this);
         return moveTree.findSmartestMoves();
@@ -80,28 +82,74 @@ public class MaximizePain implements BotStrategy
         //score += evaluateEndPosition(previous, current);
         return score;
     }
-
+/*
     @Override
-    public List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
+    public List<IncompleteMove> layMinesFilter(List<IncompleteMove> all, MatchSimulation simulation)
     {
         Collections.shuffle(all);
-        List<Move> filtered = new ArrayList<>();
-        for (Move move : all)
+        List<IncompleteMove> movesToBeRemoved = new ArrayList<>();
+        List<IncompleteMove> oneHits = new ArrayList<>();
+        Optional<IncompleteMove> doubleHit = Optional.empty();
+        int counter = 0;
+        for (IncompleteMove move : all)
         {
-            Coordinate[] targets = ((LayMinesMove) move).getTargets();
-            int enemyCount = countShipsOnCoordinates(targets, simulation.getBoard());
-            if(enemyCount == targets.length)
+            if(move.chosenCard().isPresent() && move.chosenCard().get() instanceof LayMines)
             {
-                List<Move> perfectMove = new ArrayList<>();
-                perfectMove.add(move);
-                return perfectMove;
-            }
-            else if (enemyCount > 0 && filtered.size() <= layMinesAmount)
-            {
-                filtered.add(move);
+                int enemyCount = countShipsOnCoordinates(move.targets(), simulation.getBoard());
+                movesToBeRemoved.add(move);
+                if(enemyCount == 2)
+                {
+                    doubleHit = Optional.of(move);
+                }
+                else if (enemyCount == 1 && counter < layMinesAmount)
+                {
+                    oneHits.add(move);
+                    counter++;
+                }
             }
         }
-        return filtered;
+
+        if(doubleHit.isPresent())
+        {
+            movesToBeRemoved.remove(doubleHit.get());
+            return movesToBeRemoved;
+        }
+        else if(!oneHits.isEmpty())
+        {
+            movesToBeRemoved.removeAll(oneHits);
+        }
+        return movesToBeRemoved;
+    }
+
+    */
+    @Override
+    public List<IncompleteMove> layMinesFilter(List<IncompleteMove> all, MatchSimulation simulation)
+    {
+        Collections.shuffle(all);
+
+        List<IncompleteMove> layMinesMoves = all.stream()
+            .filter(m -> m.chosenCard().orElse(null) instanceof LayMines)
+            .toList();
+
+        Optional<IncompleteMove> doubleHit = layMinesMoves.stream()
+            .filter(m -> countShipsOnCoordinates(m.targets(), simulation.getBoard()) == 2)
+            .findFirst();
+
+        if (doubleHit.isPresent())
+        {
+            return layMinesMoves.stream()
+                .filter(m -> m != doubleHit.get())
+                .toList();
+        }
+
+        List<IncompleteMove> oneHits = layMinesMoves.stream()
+            .filter(m -> countShipsOnCoordinates(m.targets(), simulation.getBoard()) == 1)
+            .limit(layMinesAmount)
+            .toList();
+
+        return layMinesMoves.stream()
+            .filter(m -> !oneHits.contains(m))
+            .toList();
     }
 
     private int evaluateBroadsideMove(Move move, MatchSimulation previous, MatchSimulation current)

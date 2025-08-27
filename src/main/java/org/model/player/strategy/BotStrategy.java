@@ -1,6 +1,8 @@
 package org.model.player.strategy;
 
+import org.controller.IncompleteMove;
 import org.model.match.Match;
+import org.model.match.MatchSimulation;
 import org.model.moves.Move;
 
 import java.util.List;
@@ -8,13 +10,14 @@ import java.util.List;
 public interface BotStrategy
 {
 
-    List<CardMoveRelation> findOptimalMoveSequence(Match match);
+    List<IncompleteMove> findOptimalMoveSequence(Match match);
 
     int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current);
 
-    default List<Move> layMinesFilter(List<Move> all, MatchSimulation simulation)
+    default List<IncompleteMove> layMinesFilter(List<IncompleteMove> all,
+                                                MatchSimulation simulation)
     {
-        return all;
+        return List.of();
     }
 
 }

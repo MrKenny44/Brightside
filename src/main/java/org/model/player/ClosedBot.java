@@ -1,11 +1,10 @@
 package org.model.player;
 
+import org.controller.IncompleteMove;
 import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
 import org.model.player.strategy.BotStrategy;
-import org.model.player.strategy.CardMoveRelation;
-import org.util.UnderConstruction;
 
 import java.util.List;
 
@@ -53,7 +52,7 @@ public class ClosedBot implements ComputerPlayer
     }
 
     @Override
-    public List<CardMoveRelation> getOptimalMoves(Match match)
+    public List<IncompleteMove> getOptimalMoves(Match match)
     {
         return strategy.findOptimalMoveSequence(match);
     }

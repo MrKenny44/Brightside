@@ -1,17 +1,17 @@
 package org.model.player.strategy;
 
+import org.controller.IncompleteMove;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
+import org.model.match.MatchSimulation;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.SimulationSzenario;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -269,63 +269,40 @@ public class MaximizePainTest
 
 
     @Test
-    void lay_mines_filter_that_only_has_one_enemy_target_has_a_restricted_list_size()
+    void lay_mines_filter_that_only_has_one_enemy_target_removes_all_with_no_target()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .withShipCloseBy(0,4)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
-        List<Move> layMinesMoves = new ArrayList<>();
-        for(Card card : moveMap.keySet())
-        {
-            if(card.getClass().equals(LayMines.class))
-            {
-                layMinesMoves.addAll(moveMap.get(card));
-            }
-        }
-        List<Move> filtered = maximizePain.layMinesFilter(layMinesMoves, matchSimulation);
-        assertTrue(!filtered.isEmpty() && filtered.size() <= maximizePain.layMinesAmount);
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
+        assertEquals(6, removes.size());
     }
 
     @Test
-    void lay_mines_filter_that_has_more_than_one_enemy_target_has_only_one_move_in_list()
+    void lay_mines_filter_that_has_more_than_one_enemy_target_has_every_other_lay_mines_in_list()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .withShipCloseBy(0,4)
                 .withShipCloseBy(1,4)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
-        List<Move> layMinesMoves = new ArrayList<>();
-        for(Card card : moveMap.keySet())
-        {
-            if(card.getClass().equals(LayMines.class))
-            {
-                layMinesMoves.addAll(moveMap.get(card));
-            }
-        }
-        List<Move> filtered = maximizePain.layMinesFilter(layMinesMoves, matchSimulation);
-        assertEquals(1, filtered.size());
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
+        moves.removeAll(removes);
+        assertEquals(9, removes.size());
     }
 
     @Test
-    void lay_mines_filter_that_has_no_one_enemy_target_has_no_move()
+    void lay_mines_filter_that_has_no_enemy_target_has_all_lay_mines_moves()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
-        List<Move> layMinesMoves = new ArrayList<>();
-        for(Card card : moveMap.keySet())
-        {
-            if(card.getClass().equals(LayMines.class))
-            {
-                layMinesMoves.addAll(moveMap.get(card));
-            }
-        }
-        List<Move> filtered = maximizePain.layMinesFilter(layMinesMoves, matchSimulation);
-        assertTrue(filtered.isEmpty());
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
+        assertEquals(10, removes.size());
     }
 
     @Test

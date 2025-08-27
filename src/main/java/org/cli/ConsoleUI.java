@@ -80,9 +80,9 @@ public class ConsoleUI implements MatchObserver
             {
                 switch (uiState)
                 {
-                    case IDLE -> takeNextAction();
-                    case CARD -> takeNextCard();
-                    case COORD -> takeNextCoord();
+                    case PLAYER_IS_CHOOSING_ACTION -> takeNextAction();
+                    case PLAYER_IS_CHOOSING_CARD -> takeNextCard();
+                    case PLAYER_IS_CHOOSING_TARGETS -> takeNextCoord();
 					default -> throw new IllegalStateException("Unexpected value: " + uiState);
 				}
             }
@@ -101,7 +101,7 @@ public class ConsoleUI implements MatchObserver
     public void update(UIState uiState)
     {
         setUiState(uiState);
-        if(uiState != UIState.COMPUTING)
+        if(uiState != UIState.BOT_IS_COMPUTING)
         {
             Printer.printMsg("================ UPDATING ================", true);
             if(!controller.getTranscript().isEmpty())
@@ -114,9 +114,9 @@ public class ConsoleUI implements MatchObserver
         {
             switch (uiState)
             {
-                case IDLE -> showIdleOpportunities();
-                case CARD -> showPlayerHand();
-                case COORD -> showCoordNeeded();
+                case PLAYER_IS_CHOOSING_ACTION -> showIdleOpportunities();
+                case PLAYER_IS_CHOOSING_CARD -> showPlayerHand();
+                case PLAYER_IS_CHOOSING_TARGETS -> showCoordNeeded();
 				default -> throw new IllegalStateException("Unexpected value: " + uiState);
 			}
         }
@@ -124,11 +124,11 @@ public class ConsoleUI implements MatchObserver
         {
             switch (uiState)
             {
-                case COMPUTING ->
+                case BOT_IS_COMPUTING ->
                     Printer.printMsg("standby: bot S"
                         + controller.currentPlayer().getPlayerID()
                         + " calculates best decisions", false);
-                case DELAY -> delayProcess();
+                case BOT_IS_DELAYING_MOVE -> delayProcess();
 				default -> throw new IllegalStateException("Unexpected value: " + uiState);
 			}
         }
@@ -155,7 +155,7 @@ public class ConsoleUI implements MatchObserver
             }
             else if(coord.equals("back"))
             {
-                setUiState(UIState.IDLE);
+                setUiState(UIState.PLAYER_IS_CHOOSING_ACTION);
                 showBoard();
                 showIdleOpportunities();
             }
@@ -178,7 +178,7 @@ public class ConsoleUI implements MatchObserver
                 switch (action)
                 {
                     case "1":
-                        setUiState(UIState.CARD);
+                        setUiState(UIState.PLAYER_IS_CHOOSING_CARD);
                         showBoard();
                         showPlayerHand();
                         break;
@@ -248,7 +248,7 @@ public class ConsoleUI implements MatchObserver
 
         if(card.equals("back"))
         {
-            setUiState(UIState.IDLE);
+            setUiState(UIState.PLAYER_IS_CHOOSING_ACTION);
             showBoard();
             showIdleOpportunities();
             return;

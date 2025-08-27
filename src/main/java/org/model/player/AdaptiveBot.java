@@ -1,19 +1,15 @@
 package org.model.player;
 
+import org.controller.IncompleteMove;
 import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
 import org.model.player.state.BotState;
 import org.model.player.state.GainState;
 import org.model.player.stateDecision.StateDecider;
-import org.model.player.strategy.CardMoveRelation;
 
 import java.util.List;
 
-// As of now, this class is never instantiated.
-// Why is that?
-// Note: Is instantiated through bot config loader but without usage of constructor
-@Deprecated
 public class AdaptiveBot implements ComputerPlayer
 {
 
@@ -23,18 +19,6 @@ public class AdaptiveBot implements ComputerPlayer
     private final StateDecider stateDeciderStrategy;
     private String name;
 
-    public AdaptiveBot(int playerID, Loadout loadout, StateDecider stateDeciderStrategy)
-    {
-		this(playerID, stateDeciderStrategy);
-        this.loadout = loadout;
-    }
-
-    public AdaptiveBot(int playerID, StateDecider stateDeciderStrategy)
-    {
-		this(stateDeciderStrategy);
-        this.playerID = playerID;
-    }
-
     public AdaptiveBot(StateDecider stateDeciderStrategy)
     {
         this.state = new GainState();
@@ -42,7 +26,7 @@ public class AdaptiveBot implements ComputerPlayer
     }
 
     @Override
-    public List<CardMoveRelation> getOptimalMoves(Match match)
+    public List<IncompleteMove> getOptimalMoves(Match match)
     {
         decideState(match);
         return state.strategy().findOptimalMoveSequence(match);
@@ -62,14 +46,6 @@ public class AdaptiveBot implements ComputerPlayer
 	{
 		return stateDecider().states();
 	}
-
-    /**
-     *
-     * Umgebung
-     * Hand
-     * Eigene Spielposition
-     *
-     */
 
     @Override
     public void setID(int id)

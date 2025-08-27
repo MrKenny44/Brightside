@@ -46,15 +46,14 @@ public class PlayerKeyFigureSystem
                 "Navi", "Pirat",
             "Leuchtturm", "Spielverderber",
             "Mal-so-mal-so", "Tunnelblick", "KomBo")); */
-        //List<ComputerPlayer> cpuPlayers
-        // = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
-        //    "Stratege", "Zweistein", "KomBo"));
+        List<ComputerPlayer> cpuPlayers
+            = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
+                "Stratege", "Zwei Drittel Terror"));
         //cpuPlayers.addAll(selectCPUPlayersOnlyIncludes(Collections.singletonList("KomBo")));
-        List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
+        //List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
         //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
         //List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        PlayerKeyFigureSystem keyFigureSystem
-            = new PlayerKeyFigureSystem(5, cpuPlayers);
+        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(30, cpuPlayers);
         keyFigureSystem.runSimulations();
     }
 
@@ -74,13 +73,14 @@ public class PlayerKeyFigureSystem
                 Thread.onSpinWait();
             }
 
-            BoardStatistics statistics = controller.boardStatistics();
+            BoardStatistics statistics = controller.boardStatistics().orElseThrow();
             extractStatisticsAndWriteCSV(statistics, currentIteration);
 
             currentIteration++;
         }
         csv.closeWriter();
         System.out.println(printPrefix + "Finished  " + iterations + " iterations");
+        System.exit(0);
     }
 
 
@@ -162,7 +162,7 @@ public class PlayerKeyFigureSystem
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();
-        return new MatchController(match, 1);
+        return new MatchController(match, 0);
     }
 
     private static List<ComputerPlayer> selectCPUPlayersWithExclusion(List<String> excludedNames)
@@ -203,7 +203,6 @@ public class PlayerKeyFigureSystem
         BotConfigLoader config = new BotConfigLoader();
         for (BotConfigElement bot : config.elements())
         {
-            System.out.print(bot.displayName() + " ");
             ComputerPlayer cpu = bot.createComputerPlayer();
             cpuPlayers.add(cpu);
         }

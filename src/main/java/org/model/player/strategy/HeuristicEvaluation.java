@@ -6,6 +6,7 @@ import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
+import org.model.match.MatchSimulation;
 
 public class HeuristicEvaluation
 {

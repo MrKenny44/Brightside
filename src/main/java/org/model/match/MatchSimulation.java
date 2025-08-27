@@ -1,21 +1,18 @@
-package org.model.player.strategy;
+package org.model.match;
 
 import com.google.gson.JsonParser;
+import org.controller.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.board.Board;
 import org.model.cards.Card;
-import org.model.cards.LayMines;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
-import org.model.match.Match;
 import org.model.moves.Move;
-import org.model.moves.MoveFactory;
 import org.saveload.SlotSave;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class MatchSimulation
 {
@@ -35,10 +32,7 @@ public class MatchSimulation
         Card actualCard = findEquivalentCard(played);
         if(actualCard != null)
         {
-            simulation.executeMove(move);
-            simulation.activePlayerByID(simulation.currentTurn())
-                    .loadout()
-                    .playCard(actualCard);
+            simulation.executeCheatMove(actualCard, move);
         }
     }
 
@@ -55,54 +49,38 @@ public class MatchSimulation
     }
 
 
-
-
-    public Map<Card, List<Move>> createMoveMap()
+    public List<IncompleteMove> createMoveComponentsList()
     {
-        Map<Card, List<Move>> moveMap = new HashMap<>();
-        MoveFactory mf = new MoveFactory();
-        List<Card> hand = simulation.activePlayerByID(simulation.currentTurn())
-                .loadout()
-                .hand();
-        if(hand == null || hand.isEmpty())
+        List<IncompleteMove> moveComps = new ArrayList<>();
+        List<Card> playerHand = simulation.activePlayerByID(simulation.currentTurn()).hand();
+        if(simulation.currentPlayerHandSize() == 0)
         {
-            return moveMap;
+            return moveComps;
         }
-        for (Card c : hand)
+        for (Card c : playerHand)
         {
-            List<Move> moves = new ArrayList<>();
-            List<Coordinate> possibleTargets = getPossibleTargets(c);
-            if(c.getClass().equals(LayMines.class))
+            IncompleteMove move = new IncompleteMove();
+            move.chooseCard(c);
+            int possibleTargets = getPossibleTargets(c).size();
+            for (int i = 0; i < possibleTargets; i++)
             {
-                for (int i = 0; i < possibleTargets.size()-1; i = i+2)
+                if(move.stillRequiredTargets() > 0)
                 {
-                    Move move = mf.produceMove(c,
-                            new Coordinate[]{possibleTargets.get(i),
-                            possibleTargets.get(i+1)});
-                    moves.add(move);
+                    move.setOrUnsetTarget(getPossibleTargets(c).get(i));
+                }
+
+                if(move.isNowComplete())
+                {
+                    moveComps.add(move);
+                    if(i < possibleTargets - 1)
+                    {
+                        move = new IncompleteMove();
+                        move.chooseCard(c);
+                    }
                 }
             }
-            else
-            {
-                for(Coordinate coord : possibleTargets)
-                {
-                    Move move = mf.produceMove(c, new Coordinate[]{coord});
-                    moves.add(move);
-                }
-            }
-            moveMap.put(c, moves);
         }
-        return moveMap;
-    }
-
-    public List<Move> extractMovesFromMap(Map<Card, List<Move>> moveMap)
-    {
-        List<Move> moves = new ArrayList<>();
-        for (Card c : moveMap.keySet())
-        {
-            moves.addAll(moveMap.get(c));
-        }
-        return moves;
+        return moveComps;
     }
 
     private Card findEquivalentCard(Card played)

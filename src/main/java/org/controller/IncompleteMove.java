@@ -14,7 +14,7 @@ public class IncompleteMove
     private int totalRequiredTargets = 0;
     private final List<Coordinate> targets = new ArrayList<>(2);
 
-    Optional<Card> chosenCard()
+    public Optional<Card> chosenCard()
     {
         return chosenCard;
     }
@@ -24,7 +24,7 @@ public class IncompleteMove
         return totalRequiredTargets;
     }
 
-    boolean isNowComplete()
+    public boolean isNowComplete()
     {
         if(chosenCard.isEmpty())
         {
@@ -36,17 +36,17 @@ public class IncompleteMove
         }
     }
 
-    int stillRequiredTargets()
+    public int stillRequiredTargets()
     {
         return totalRequiredTargets - targets.size();
     }
 
-    Coordinate[] targets()
+    public Coordinate[] targets()
     {
 		return targets.toArray(Coordinate[]::new);
     }
 
-    void setOrUnsetTarget(Coordinate target)
+    public void setOrUnsetTarget(Coordinate target)
     {
         if(targets.contains(target))
         {
@@ -58,7 +58,7 @@ public class IncompleteMove
         }
     }
 
-	void chooseCard(Card chosenCard)
+	public void chooseCard(Card chosenCard)
     {
         targets.clear();
         this.chosenCard = Optional.of(chosenCard);

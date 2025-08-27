@@ -7,7 +7,6 @@ import org.gui.match.saveSlots.SaveSlotsDialog;
 import org.gui.menu.MenuFrame;
 import org.gui.menu.MenuType;
 import org.gui.menu.loadSlots.LoadSlotsDialog;
-import org.controller.MenuController;
 import org.model.board.RockSpawner;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
@@ -22,7 +21,6 @@ import java.util.List;
 
 public class WindowManager
 {
-	private final MenuController menuController;
 	private MatchController controller;
 	private MenuFrame menuFrame = null;
 	private MatchFrame matchFrame = null;
@@ -40,7 +38,6 @@ public class WindowManager
 	public WindowManager()
 	{
 		this.slotSave = new SlotSave();
-		menuController = new MenuController();
 	}
 
 	private void createMenu()
@@ -173,7 +170,7 @@ public class WindowManager
 		String filename = "saveSlot" + slotDigit + ".json";
 		try
 		{
-			this.controller = menuController.loadMatch(slotSave, filename);
+			this.controller = new MatchController(slotSave.load(filename));
 		}
 		catch (RuntimeException e)
 		{
@@ -191,7 +188,7 @@ public class WindowManager
 		FileSave fileSave = new FileSave();
 		try
 		{
-			this.controller = menuController.loadMatch(fileSave, filepath);
+			this.controller = new MatchController(fileSave.load(filepath));
 		}
 		catch (RuntimeException _)
 		{

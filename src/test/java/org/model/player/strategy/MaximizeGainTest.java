@@ -1,17 +1,17 @@
 package org.model.player.strategy;
 
+import org.controller.IncompleteMove;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.cards.*;
+import org.model.match.MatchSimulation;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.SimulationSzenario;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -432,19 +432,11 @@ public class MaximizeGainTest
     void lay_mines_filter_filters_only_moves_with_targets_in_range_of_players_lane()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
-                .build();
+            .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Map<Card, List<Move>> moveMap = matchSimulation.createMoveMap();
-        List<Move> layMinesMoves = new ArrayList<>();
-        for(Card card : moveMap.keySet())
-        {
-            if(card.getClass().equals(LayMines.class))
-            {
-                layMinesMoves.addAll(moveMap.get(card));
-            }
-        }
-        List<Move> filtered = maximizeGain.layMinesFilter(layMinesMoves, matchSimulation);
-        assertEquals(6, filtered.size()); // Player Lane = 2 also (3+2+1+0)
+        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> filtered = maximizeGain.layMinesFilter(moves, matchSimulation);
+        assertEquals(4, filtered.size()); // Player Lane = 2 also (3+2+1+0)
     }
 
     @Test

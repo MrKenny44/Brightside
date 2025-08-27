@@ -8,6 +8,7 @@ import com.google.gson.stream.JsonReader;
 import org.model.player.AdaptiveBot;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
+import org.model.player.stateDecision.PhaseDriven;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -16,11 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+
 public class BotConfigLoader
 {
 
     private static final String BOT_FILE = "/botConfig.json";
     private final List<BotConfigElement> elements;
+
 
     public BotConfigLoader()
     {
@@ -40,8 +43,10 @@ public class BotConfigLoader
             JsonObject computerPlayers
                     = jsonElement.getAsJsonObject().get("computerplayers").getAsJsonObject();
 
-            JsonArray closedBots = computerPlayers.getAsJsonArray("ClosedBot");
-            JsonArray adaptiveBots = computerPlayers.getAsJsonArray("AdaptiveBot");
+            JsonArray closedBots
+                = computerPlayers.getAsJsonArray(ClosedBot.class.getSimpleName());
+            JsonArray adaptiveBots
+                = computerPlayers.getAsJsonArray(AdaptiveBot.class.getSimpleName());
 
             elements.addAll(readClosedBots(closedBots));
             elements.addAll(readAdaptiveBots(adaptiveBots));
@@ -80,18 +85,26 @@ public class BotConfigLoader
             String description = obj.get("strategyDescription").getAsString();
             String strategy = obj.get("strategy").getAsString();
 
-            JsonArray statesArray = obj.getAsJsonArray("states");
-            String[] states = new String[statesArray.size()];
-            for (int i = 0; i < statesArray.size(); i++)
+            JsonArray stateDeciders = obj.getAsJsonArray("stateDeciders");
+
+            if(!Objects.equals(strategy, PhaseDriven.class.getSimpleName()))
             {
-                states[i] = statesArray.get(i).getAsString();
+                JsonArray statesArray = obj.getAsJsonArray("states");
+                String[] states = new String[statesArray.size()];
+
+                for (int i = 0; i < statesArray.size(); i++)
+                {
+                    states[i] = statesArray.get(i).getAsString();
+                }
+                elements.add(new BotConfigElement(botType,
+                    name, description, strategy, states, stateDeciders));
+            }
+            else
+            {
+                elements.add(new BotConfigElement(botType,
+                    name, description, strategy, null, stateDeciders));
             }
 
-            JsonArray stateDeciders = obj.getAsJsonArray("stateDeciders");
-            //JsonObject[] stateDeciders = new JsonObject[stateDecidersArray.size()];
-
-            elements.add(new BotConfigElement(botType,
-                    name, description, strategy, states, stateDeciders));
         }
         return elements;
     }

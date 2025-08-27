@@ -1,9 +1,11 @@
 package org.model.player.strategy.moveTree;
 
+import org.controller.IncompleteMove;
 import org.model.cards.Card;
 import org.model.moves.Move;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class MoveTreeNode
@@ -13,8 +15,10 @@ public class MoveTreeNode
     private List<MoveTreeNode> children;
 
     private Card card;
-    private Move move;
+    //private Move move;
     private int score;
+
+    private IncompleteMove move;
 
 
     public MoveTreeNode(MoveTreeNode parent)
@@ -28,7 +32,7 @@ public class MoveTreeNode
         children.add(child);
     }
 
-    public List<MoveTreeNode> getChildren()
+    public List<MoveTreeNode> children()
     {
         return children;
     }
@@ -38,17 +42,17 @@ public class MoveTreeNode
         return  !children.isEmpty();
     }
 
-    public Move getMove()
+    public IncompleteMove move()
     {
         return move;
     }
 
-    public void setMove(Move move)
+    public void setMove(IncompleteMove move)
     {
         this.move = move;
     }
 
-    public MoveTreeNode getParent()
+    public MoveTreeNode parent()
     {
         return parent;
     }
@@ -63,7 +67,7 @@ public class MoveTreeNode
         this.score = score;
     }
 
-    public int getScore()
+    public int score()
     {
         return score;
     }
@@ -73,7 +77,7 @@ public class MoveTreeNode
         this.card = card;
     }
 
-    public Card getCard()
+    public Card card()
     {
         return card;
     }
@@ -87,7 +91,9 @@ public class MoveTreeNode
         }
         else
         {
-            return move.getClass().getSimpleName() + " " + score;
+            return move.chosenCard().get().getClass().getSimpleName() + "\n"
+                + Arrays.toString(move.targets()) + "\n"
+                + score;
         }
 
 

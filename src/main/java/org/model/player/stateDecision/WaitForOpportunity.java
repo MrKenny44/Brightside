@@ -27,7 +27,7 @@ public class WaitForOpportunity implements StateDecider
         int playerProgress = match.currentPlayerPosition().progress();
         int maxProgress = match.board().maxProgress();
 
-		if(currentPlayer.loadout().hand().size() < minimumAmountOfCards
+		if(currentPlayer.handSize() < minimumAmountOfCards
                 && playerProgress <= (maxProgress - (maxProgress/3)))
         {
             return new WaitingState();

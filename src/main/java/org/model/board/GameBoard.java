@@ -38,7 +38,7 @@ public class GameBoard implements Board
 
 	private RockSpawner rockSpawner = new RandomRockSpawner();
 
-	private BoardStatistics boardStatistics = new BoardStatistics();
+	private BoardStatistics boardStatistics;
 
 	public GameBoard(int maxLane, int maxProgress, RockSpawner rockSpawningStrategy)
 	{
@@ -112,9 +112,9 @@ public class GameBoard implements Board
 	}
 
 	@Override
-	public BoardStatistics boardStatistics()
+	public Optional<BoardStatistics> boardStatistics()
 	{
-		return boardStatistics;
+		return Optional.ofNullable(boardStatistics);
 	}
 
 	@Override
@@ -188,14 +188,18 @@ public class GameBoard implements Board
 			}
 			else if(obstacleAt(target).isPresent())
 			{
-				boardStatistics.incrementPathMoved(playerID, origin, target);
+				Coordinate finalOrigin = origin;
+				boardStatistics().ifPresent((stats)
+					-> stats.incrementPathMoved(playerID, finalOrigin, target));
 				return result
 					.clear(origin)
 					.placeEntity(target, movedShip);
 			}
 			else
 			{
-				boardStatistics.incrementPathMoved(playerID, origin, target);
+				Coordinate finalOrigin = origin;
+				boardStatistics().ifPresent((stats)
+					-> stats.incrementPathMoved(playerID, finalOrigin, target));
 				result = result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -224,7 +228,8 @@ public class GameBoard implements Board
 		}
 		else
 		{
-			boardStatistics.incrementPathMoved(playerID, origin, target);
+			boardStatistics().ifPresent((stats)
+				-> stats.incrementPathMoved(playerID, origin, target));
 			return this
 				.clear(origin)
 				.placeEntity(target, movedShip);
@@ -263,7 +268,8 @@ public class GameBoard implements Board
 			var origin = originAndShip.e1();
 			var movedShip = originAndShip.e2();
 
-			boardStatistics.incrementPathMoved(id, origin, target);
+			boardStatistics().ifPresent((stats)
+				-> stats.incrementPathMoved(id, origin, target));
 			clear(origin);
 			placeEntity(target, movedShip);
 		}
@@ -292,8 +298,10 @@ public class GameBoard implements Board
 			if(hitShip.isPresent())
 			{
 				hitShipId = Optional.of(hitShip.get().playerID());
-				boardStatistics.incrementHitsOnShips(id);
-				boardStatistics.incrementShipCollisions(hitShip.get().playerID());
+				boardStatistics().ifPresent((stats)
+					-> stats.incrementHitsOnShips(id));
+				boardStatistics().ifPresent((stats)
+					-> stats.incrementShipCollisions(hitShip.get().playerID()));
 				break;
 			}
 		}
@@ -409,7 +417,9 @@ public class GameBoard implements Board
 		{
 			clear(origin);
 			placeEntity(target, movingShip);
-			boardStatistics.incrementPathMoved(id, origin, target);
+
+			boardStatistics().ifPresent((stats)
+				-> stats.incrementPathMoved(id, origin, target));
 		}
 
 		return this;
@@ -452,8 +462,11 @@ public class GameBoard implements Board
 
 			moveShip(targetID, rammingDirection);
 			moveShip(id, rammingDirection.opposite());
-			boardStatistics.incrementHitsOnShips(id);
-			boardStatistics.incrementShipCollisions(targetID);
+
+			boardStatistics().ifPresent((stats)
+				-> stats.incrementHitsOnShips(id));
+			boardStatistics().ifPresent((stats)
+				-> stats.incrementShipCollisions(targetID));
 		}
 
 		return this;
@@ -497,8 +510,11 @@ public class GameBoard implements Board
 			var victimMovement = Direction.BACKWARD;
 			moveShip(id, ownMovement);
 			moveShip(targetID, victimMovement);
-			boardStatistics.incrementHitsOnShips(id);
-			boardStatistics.incrementShipCollisions(targetID);
+
+			boardStatistics().ifPresent((stats)
+				-> stats.incrementHitsOnShips(id));
+			boardStatistics().ifPresent((stats)
+				-> stats.incrementShipCollisions(targetID));
 		}
 
 		return this;
@@ -552,7 +568,8 @@ public class GameBoard implements Board
 			if (isOnLastProgress(placedShipID) && !winners.contains(placedShipID))
 			{
 				winners.add(placedShipID);
-				boardStatistics.setPlace(placedShipID);
+				boardStatistics().ifPresent((stats)
+					-> stats.setPlace(placedShipID));
 				var shipPosition = findShip(placedShipID).e1();
 				this.clear(shipPosition);
 			}
@@ -580,21 +597,25 @@ public class GameBoard implements Board
 			case MINE_LANDS_ON_MINE ->
 			{
 				boardLayout.remove(position);
-				boardStatistics.incrementClearMines(((Mine) placedEntity).playerID(), true);
+				boardStatistics().ifPresent((stats)
+					-> stats.incrementClearMines(((Mine) placedEntity).playerID(), true));
 			}
 
 			case MINE_LANDS_ON_ROCK ->
 			{
 				boardLayout.remove(position);
-				boardStatistics.incrementClearMines(((Mine) placedEntity).playerID(), false);
+				boardStatistics().ifPresent((stats)
+					-> stats.incrementClearMines(((Mine) placedEntity).playerID(), false));
 				spawnRock();
 			}
 
 			case MINE_LANDS_ON_SHIP ->
 			{
 				var shipID = ((Ship) preexistingEntity).playerID();
-				boardStatistics.incrementMineCollisions(shipID);
-				boardStatistics.incrementDamageMines(((Mine) placedEntity).playerID());
+
+
+				boardStatistics().ifPresent((stats)
+					-> stats.incrementMineStats(shipID, ((Mine) placedEntity).playerID()));
 				setBack(shipID);
 			}
 
@@ -602,15 +623,15 @@ public class GameBoard implements Board
 			{
 				boardLayout.put(position, placedEntity);
 				var shipID = ((Ship) placedEntity).playerID();
-				boardStatistics.incrementMineCollisions(shipID);
-				boardStatistics.incrementDamageMines(((Mine) preexistingEntity).playerID());
+				boardStatistics().ifPresent((stats)
+					-> stats.incrementMineStats(shipID, ((Mine) preexistingEntity).playerID()));
 				setBack(shipID);
 			}
 			case SHIP_LANDS_ON_ROCK ->
 			{
 				boardLayout.put(position, placedEntity);
 				var shipID = ((Ship) placedEntity).playerID();
-				boardStatistics.incrementRockCollisions(shipID);
+				boardStatistics().ifPresent((stats) -> stats.incrementRockCollisions(shipID));
 				setBack(shipID);
 				spawnRock();
 			}
@@ -698,7 +719,6 @@ public class GameBoard implements Board
 				return new T2<>(entry.getKey(), (Ship) entry.getValue());
 			}
 		}
-
 		throw new RuntimeException("Asked for ship that is not on board.");
 	}
 
