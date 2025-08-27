@@ -10,7 +10,8 @@ public enum StatisticColumn
 	TARGET("Ziel von Schiffen"),
 	ROCKS("Zerstörte Felsen"),
 	MINES("Zerstörte Minen"),
-	COLLISIONS("Kollisionen mit Hindernissen")
+	COLLISIONS("Getroffene Hindernisse"),
+	PATH_WALKED("Zurückgelegte Strecke")
 	;
 
 	private final String title;
