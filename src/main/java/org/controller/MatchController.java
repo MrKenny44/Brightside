@@ -13,6 +13,7 @@ import org.observer.UIState;
 import org.saveload.Persistence;
 import org.util.StopwatchUtils;
 
+import javax.swing.*;
 import java.util.*;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -93,13 +94,13 @@ public class MatchController implements ObserverSubject
 			{
 				notifyObservers(UIState.BOT_IS_COMPUTING);
 				computerPlayerProcessing = true;
-				//SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
-				//					botSchedulingDelayMS,
-				//					TimeUnit.MILLISECONDS));
+				SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
+									botSchedulingDelayMS,
+									TimeUnit.MILLISECONDS));
 
-				botExecutor.schedule(this::handleComputerPlayer,
+				/*botExecutor.schedule(this::handleComputerPlayer,
 					botSchedulingDelayMS,
-					TimeUnit.MILLISECONDS);
+					TimeUnit.MILLISECONDS);*/
 			}
 			else
 			{

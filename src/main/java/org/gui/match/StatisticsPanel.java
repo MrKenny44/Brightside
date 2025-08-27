@@ -105,8 +105,8 @@ public class StatisticsPanel extends JPanel
 			{
 				Object[] stat = new Object[numberOfCols];
 				stat[PLACE.ordinal()] = playerStats.get(id).place();
-				stat[NAME.ordinal()] = controller.boardStatistics().get().findPlayerName(id);
-				stat[ID.ordinal()] = id;
+				stat[NAME.ordinal()] = controller.boardStatistics().get().findPlayerName(id)
+					+ " (ID " + id + ")";
 				stat[TURNS.ordinal()] = playerStats.get(id).turnsPlayed();
 				stat[TARGET.ordinal()] = playerStats.get(id).targetedByShips()
 					+ playerStats.get(id).mineCollisions();
@@ -124,6 +124,5 @@ public class StatisticsPanel extends JPanel
 		}
 		return stats;
 	}
-
 
 }

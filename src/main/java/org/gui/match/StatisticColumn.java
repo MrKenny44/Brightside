@@ -4,7 +4,6 @@ public enum StatisticColumn
 {
 	PLACE("Platz"),
 	NAME("Name"),
-	ID("ID"),
 	TURNS("Anzahl Züge"),
 	CARDS("Gespielte Karten"),
 	HITS("Getroffene Schiffe"),
