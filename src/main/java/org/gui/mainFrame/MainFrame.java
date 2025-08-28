@@ -1,12 +1,18 @@
-package org.gui.menu;
+package org.gui.mainFrame;
 
+import org.controller.MatchController;
+import org.gui.match.MatchPanel;
+import org.gui.menu.LocalPanel;
+import org.gui.menu.MatchConfigPanel;
+import org.gui.menu.MenuPanel;
+import org.gui.menu.MenuType;
 import org.gui.util.Gallery;
 import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class MenuFrame extends JFrame
+public class MainFrame extends JFrame
 {
 	private static final Gallery gallery = Gallery.galleryInstance();
 
@@ -16,7 +22,7 @@ public class MenuFrame extends JFrame
 	private JPanel settingsPanel;
 	private MenuPanel menuPanel;
 
-	public MenuFrame(WindowManager windowManager)
+	public MainFrame(WindowManager windowManager)
 	{
 		this.setTitle("Brightside");
 		this.setIconImage(Gallery.loadPicture("/icons/Conf.png"));
@@ -60,6 +66,13 @@ public class MenuFrame extends JFrame
 		update();
 	}
 
+	public void setupGame(MatchController controller)
+	{
+		this.backgroundPanel.removeAll();
+		this.backgroundPanel.add(getMatchPanel(controller));
+		update();
+	}
+
 	public void setupSettings()
 	{
 		this.backgroundPanel.removeAll();
@@ -90,5 +103,11 @@ public class MenuFrame extends JFrame
 	{
 		settingsPanel = new MatchConfigPanel(windowManager);
 		return settingsPanel;
+	}
+
+	private MatchPanel getMatchPanel(MatchController controller)
+	{
+		return new MatchPanel(controller, windowManager,
+			controller.maxProgress(), controller.maxLane());
 	}
 }

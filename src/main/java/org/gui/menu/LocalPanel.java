@@ -68,7 +68,6 @@ public class LocalPanel extends JPanel
 	private void startNewGame()
 	{
 		windowManager.closeLoadSlotsDialog();
-		windowManager.closeMatch();
 		windowManager.showGameSettings();
 	}
 
