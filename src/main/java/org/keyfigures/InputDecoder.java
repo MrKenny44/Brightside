@@ -76,7 +76,8 @@ public class InputDecoder
 			sc.nextLine();
 			if(value < 1)
 			{
-				System.out.println("Ungültige Eingabe " + value + ", nutze Default Konfiguration: " + fallback);
+				System.out.println("Ungültige Eingabe " + value + ", nutze Default Konfiguration: "
+					+ fallback);
 				return fallback;
 			}
 			return value;
