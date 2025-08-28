@@ -1,7 +1,5 @@
 package org.keyfigures;
 
-import org.botconfig.BotConfigElement;
-import org.botconfig.BotConfigLoader;
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
 import org.model.board.stats.BoardStatistics;
@@ -9,8 +7,6 @@ import org.model.board.stats.StatHolder;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
-import org.model.player.AdaptiveBot;
-import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.util.StopwatchUtils;
 
@@ -21,16 +17,9 @@ import static org.keyfigures.PlayerKeyFigure.*;
 
 public class PlayerKeyFigureSystem
 {
-    int iterations;
-    List<ComputerPlayer> selectedComputerPlayers;
-    CSVCreator csv;
-
-    /// # Folgende Bots existieren:
-    /// - Closed: Navi Pirat
-    /// - TurnBased: Mal-so-mal-so Zwei Drittel Terror
-    /// - Vicinity/Card: Leuchtturm Tunnelblick Stratege
-    /// - WaitForOpportunity: KomBo
-    /// - PhaseDriven: Spätzünder Spielverderber Zweistein
+    private final int iterations;
+    private final List<ComputerPlayer> selectedComputerPlayers;
+    private final CSVCreator csv;
 
     public PlayerKeyFigureSystem(int iterations, List<ComputerPlayer> cpuPlayers)
     {
@@ -41,15 +30,12 @@ public class PlayerKeyFigureSystem
 
     public static void main(String[] args)
     {
-        //List<ComputerPlayer> cpuPlayers
-        // = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
-        // "Stratege", "Zwei Drittel Terror"));
-        List<ComputerPlayer> cpuPlayers
-            = selectCPUPlayersWithExclusion(List.of("KomBo", "Zweistein"));
-        //List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
-        //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
-        //List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(3, cpuPlayers);
+        InputDecoder decoder = new InputDecoder();
+        decoder.start();
+        int iterations = decoder.iterations;
+        List<ComputerPlayer> cpuPlayers = decoder.selectedCPUPlayers;
+
+        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(iterations, cpuPlayers);
         keyFigureSystem.runSimulations();
     }
 
@@ -112,7 +98,6 @@ public class PlayerKeyFigureSystem
             Thread.onSpinWait();
         }
     }
-
 
     private void createCSVFile()
     {
@@ -196,78 +181,6 @@ public class PlayerKeyFigureSystem
             .withBoard(11, 18)
             .build();
         return new MatchController(match, 0);
-    }
-
-    private static List<ComputerPlayer> selectCPUPlayersWithExclusion(List<String> excludedNames)
-    {
-        List<ComputerPlayer> cpuPlayers = new ArrayList<>();
-        BotConfigLoader config = new BotConfigLoader();
-        for (BotConfigElement bot : config.elements())
-        {
-            if(!excludedNames.contains(bot.displayName()))
-            {
-                ComputerPlayer cpu = bot.createComputerPlayer();
-                cpuPlayers.add(cpu);
-            }
-        }
-        return cpuPlayers;
-    }
-
-    private static List<ComputerPlayer> selectCPUPlayersOnlyIncludes(List<String> includedNames)
-    {
-        List<ComputerPlayer> cpuPlayers = new ArrayList<>();
-        BotConfigLoader config = new BotConfigLoader();
-        for (BotConfigElement bot : config.elements())
-        {
-            if(includedNames.contains(bot.displayName()))
-            {
-                ComputerPlayer cpu = bot.createComputerPlayer();
-                cpuPlayers.add(cpu);
-            }
-        }
-        return cpuPlayers;
-    }
-
-
-
-    private static List<ComputerPlayer> selectAllCPUPlayers()
-    {
-        List<ComputerPlayer> cpuPlayers = new ArrayList<>();
-        BotConfigLoader config = new BotConfigLoader();
-        for (BotConfigElement bot : config.elements())
-        {
-            ComputerPlayer cpu = bot.createComputerPlayer();
-            cpuPlayers.add(cpu);
-        }
-        return cpuPlayers;
-    }
-
-    private static List<ComputerPlayer> selectAllClosedBots()
-    {
-        List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        List<ComputerPlayer> selected = new ArrayList<>();
-        for (ComputerPlayer bot : cpuPlayers)
-        {
-            if (bot instanceof ClosedBot)
-            {
-                selected.add(bot);
-            }
-        }
-        return selected;
-    }
-
-    private static List<ComputerPlayer> selectAllPAdaptiveBots()
-    {
-        List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        List<ComputerPlayer> selected = new ArrayList<>();
-        for (ComputerPlayer bot : cpuPlayers)
-        {
-            if (bot instanceof AdaptiveBot)
-            {
-                selected.add(bot);
-            }
-        }
-        return selected;
     }
 
     private void logHeader(int currentIteration)
