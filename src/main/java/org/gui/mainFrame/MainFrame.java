@@ -1,22 +1,25 @@
-package org.gui.menu;
+package org.gui.mainFrame;
 
+import org.controller.MatchController;
+import org.gui.match.MatchPanel;
+import org.gui.menu.LocalPanel;
+import org.gui.menu.MatchConfigPanel;
+import org.gui.menu.MenuPanel;
+import org.gui.menu.MenuType;
 import org.gui.assets.Gallery;
 import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class MenuFrame extends JFrame
+public class MainFrame extends JFrame
 {
 	private static final Gallery gallery = Gallery.galleryInstance();
 
-	private final WindowManager windowManager;
+	private final transient WindowManager windowManager;
 	private final JPanel backgroundPanel;
-	private LocalPanel localPanel;
-	private JPanel settingsPanel;
-	private MenuPanel menuPanel;
 
-	public MenuFrame(WindowManager windowManager)
+	public MainFrame(WindowManager windowManager)
 	{
 		this.setTitle("Brightside");
 		this.setIconImage(Gallery.loadPicture("/icons/Conf.png"));
@@ -39,16 +42,16 @@ public class MenuFrame extends JFrame
 		this.add(backgroundPanel);
 	}
 
-	public void setupMenu(MenuType menu)
+	public void setupMenu(MenuType menuType)
 	{
-		this.backgroundPanel.removeAll();
-		switch (menu)
+		JPanel menu;
+		switch (menuType)
 		{
-			case MAIN -> this.backgroundPanel.add(getMainMenu(), BorderLayout.CENTER);
-			case LOCAL -> this.backgroundPanel.add(getLocalPanel(), BorderLayout.CENTER);
+			case MAIN -> menu = getMainMenu();
+			case LOCAL -> menu = getLocalPanel();
 			case ONLINE ->
 			{
-				this.backgroundPanel.add(getMainMenu(), BorderLayout.CENTER);
+				menu = getMainMenu();
 				JOptionPane.showMessageDialog(
 						this,
 						"Coming soon!",
@@ -56,14 +59,30 @@ public class MenuFrame extends JFrame
 						JOptionPane.INFORMATION_MESSAGE
 				);
 			}
+			default ->
+			{
+				return;
+			}
 		}
+
+		this.backgroundPanel.removeAll();
+		this.backgroundPanel.add(menu, BorderLayout.CENTER);
+		update();
+	}
+
+	public void setupGame(MatchController controller)
+	{
+		MatchPanel matchPanel = getMatchPanel(controller);
+		this.backgroundPanel.removeAll();
+		this.backgroundPanel.add(matchPanel);
 		update();
 	}
 
 	public void setupSettings()
 	{
+		JPanel settingPanel = setSettingsPanelToLocal();
 		this.backgroundPanel.removeAll();
-		this.backgroundPanel.add(setSettingsPanelToLocal(), BorderLayout.CENTER);
+		this.backgroundPanel.add(settingPanel, BorderLayout.CENTER);
 		update();
 	}
 
@@ -76,19 +95,22 @@ public class MenuFrame extends JFrame
 
 	private LocalPanel getLocalPanel()
 	{
-		localPanel = new LocalPanel(windowManager);
-		return localPanel;
+		return new LocalPanel(windowManager);
 	}
 
 	private MenuPanel getMainMenu()
 	{
-		menuPanel = new MenuPanel(windowManager);
-		return menuPanel;
+		return new MenuPanel(windowManager);
 	}
 
 	private JPanel setSettingsPanelToLocal()
 	{
-		settingsPanel = new MatchConfigPanel(windowManager);
-		return settingsPanel;
+		return new MatchConfigPanel(windowManager);
+	}
+
+	private MatchPanel getMatchPanel(MatchController controller)
+	{
+		return new MatchPanel(controller, windowManager,
+			controller.maxProgress(), controller.maxLane());
 	}
 }

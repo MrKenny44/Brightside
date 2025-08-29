@@ -33,21 +33,19 @@ public class ConsoleUI implements MatchObserver
     {
         scanner = new Scanner(System.in);
         List<ComputerPlayer> players = new ArrayList<>();
-        ComputerPlayer player3 = new ClosedBot(202, new MaximizeGain());
+        ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
         players.add(player3);
-        ComputerPlayer player4 = new ClosedBot(203, new MaximizeGain());
+        ComputerPlayer player4 = new ClosedBot(new MaximizeGain());
         players.add(player4);
-        ComputerPlayer player5 = new ClosedBot(204, new MaximizeGain());
+        ComputerPlayer player5 = new ClosedBot(new MaximizeGain());
         players.add(player5);
         controller = new MatchController(
                 new Setup()
                 .withHumanPlayers(1)
                 .withComputerPlayers(players)
-                .withBoard(5,6)
                 .withRockSpawner(new MeanRockSpawner())
                 .build());
         controller.registerObserver(this);
-
     }
 
     public void run()
@@ -83,7 +81,6 @@ public class ConsoleUI implements MatchObserver
                     case PLAYER_IS_CHOOSING_ACTION -> takeNextAction();
                     case PLAYER_IS_CHOOSING_CARD -> takeNextCard();
                     case PLAYER_IS_CHOOSING_TARGETS -> takeNextCoord();
-					default -> throw new IllegalStateException("Unexpected value: " + uiState);
 				}
             }
         }
@@ -117,7 +114,6 @@ public class ConsoleUI implements MatchObserver
                 case PLAYER_IS_CHOOSING_ACTION -> showIdleOpportunities();
                 case PLAYER_IS_CHOOSING_CARD -> showPlayerHand();
                 case PLAYER_IS_CHOOSING_TARGETS -> showCoordNeeded();
-				default -> throw new IllegalStateException("Unexpected value: " + uiState);
 			}
         }
         else
@@ -129,7 +125,6 @@ public class ConsoleUI implements MatchObserver
                         + controller.currentPlayer().getPlayerID()
                         + " calculates best decisions", false);
                 case BOT_IS_DELAYING_MOVE -> delayProcess();
-				default -> throw new IllegalStateException("Unexpected value: " + uiState);
 			}
         }
 

@@ -4,14 +4,14 @@ public enum StatisticColumn
 {
 	PLACE("Platz"),
 	NAME("Name"),
-	ID("ID"),
 	TURNS("Anzahl Züge"),
 	CARDS("Gespielte Karten"),
 	HITS("Getroffene Schiffe"),
 	TARGET("Ziel von Schiffen"),
 	ROCKS("Zerstörte Felsen"),
 	MINES("Zerstörte Minen"),
-	COLLISIONS("Kollisionen mit Hindernissen")
+	COLLISIONS("Getroffene Hindernisse"),
+	PATH_WALKED("Zurückgelegte Strecke")
 	;
 
 	private final String title;

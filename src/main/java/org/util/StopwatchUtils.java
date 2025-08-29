@@ -20,4 +20,13 @@ public class StopwatchUtils
 		long end = System.nanoTime();
 		return new TimedResult<>(result, end - start);
 	}
+
+	public static TimedResult<Void> time(Runnable runnable)
+	{
+		long start = System.nanoTime();
+		runnable.run();
+		long end = System.nanoTime();
+		return new TimedResult<>(null, end - start);
+	}
+
 }

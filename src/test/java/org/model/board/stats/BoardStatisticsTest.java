@@ -561,13 +561,12 @@ public class BoardStatisticsTest
     /// TURNS PLAYED
 
     @Test
-    void at_begin_of_each_turn_TurnsPlayed_is_incremented()
+    void at_end_of_each_turn_TurnsPlayed_is_incremented()
     {
         szenario = new SimulationSzenario(2, new ForwardOne())
                 .build();
-        MatchController controller = new MatchController(szenario.getSimulation());
-        controller.startMatch();
         int playerID = szenario.getCurrentPlayer();
+        szenario.getSimulation().endTurn();
         assertEquals(1, playerStats(playerID).turnsPlayed());
     }
 
@@ -821,7 +820,107 @@ public class BoardStatisticsTest
         assertEquals(2, playerStats(szenario.getCurrentPlayer()).place());
     }
 
-    /// PROCESSING TIMES
+    /// placesAtEndOfTurn und placesAtEndOfTurnInActives
+
+    @Test
+    void places_at_the_end_of_a_turn_are_properly_added_into_a_list_with_the_size_of_turnsPlayed()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+            .build();
+        int playerID = szenario.getCurrentPlayer();
+        szenario.executeMove(new ForwardOne(), new ForwardMove(Setup.minimumBoardProgress));
+        assertEquals(playerStats(playerID).turnsPlayed(),
+            playerStats(playerID).placesAtEndOfTurn().size());
+        assertEquals(playerStats(playerID).turnsPlayed(),
+            playerStats(playerID).placesAtEndOfTurnInActives().size());
+    }
+
+	@Test
+	void places_at_the_end_of_a_turn_are_correctly_added_into_the_specified_lists()
+	{
+		szenario = new SimulationSzenario(2, new ForwardTwo())
+			.withShipCloseBy(1,1)
+			.build();
+		int playerID = szenario.getCurrentPlayer();
+		szenario.getSimulation().endTurn();
+		szenario.getSimulation().endTurn();
+		szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
+		szenario.getSimulation().endTurn();
+
+		assertEquals(List.of(2,1), playerStats(playerID).placesAtEndOfTurn());
+		assertEquals(List.of(2,1), playerStats(playerID).placesAtEndOfTurnInActives());
+	}
+
+	@Test
+	void place_gets_correctly_added_into_the_places_at_the_end_of_a_turn_list_when_somebody_wins()
+	{
+		szenario = new SimulationSzenario(3, new ForwardOne(), new ForwardOne())
+			.build();
+
+		// round 1
+		szenario.getSimulation().endTurn();
+		szenario.getSimulation().endTurn();
+		szenario.getSimulation().endTurn();
+
+		// round 2
+		szenario.executeMove(new ForwardOne(), new ForwardMove(20));
+		int playerID = szenario.getCurrentPlayer();
+		szenario.getSimulation().endTurn();
+		szenario.getSimulation().endTurn();
+
+		assertEquals(List.of(1, 2), playerStats(playerID).placesAtEndOfTurn());
+		assertEquals(List.of(1, 1), playerStats(playerID).placesAtEndOfTurnInActives());
+	}
+
+	///  AVG_PLACE und AVG_PLACE_IN_ACTIVES
+
+    @Test
+    void avg_place_is_calculated_correctly()
+    {
+        szenario = new SimulationSzenario(2, new ForwardOne())
+            .build();
+
+		int playerID = szenario.getCurrentPlayer();
+		playerStats(playerID).placesAtEndOfTurn = List.of(1,2,3,4);
+		playerStats(playerID).turnsPlayed = 4;
+		assertEquals(2, playerStats(playerID).averagePlaceDuringMatch());
+
+		playerStats(playerID).placesAtEndOfTurn = List.of(1,2,3);
+		playerStats(playerID).turnsPlayed = 3;
+		assertEquals(2, playerStats(playerID).averagePlaceDuringMatch());
+    }
+
+	@Test
+	void avg_place_in_actives_is_calculated_correctly()
+	{
+		szenario = new SimulationSzenario(2, new ForwardOne())
+			.build();
+
+		int playerID = szenario.getCurrentPlayer();
+		playerStats(playerID).placesAtEndOfTurnInActives = List.of(1,2,3,4);
+		playerStats(playerID).turnsPlayed = 4;
+		assertEquals(2, playerStats(playerID).averagePlaceInActives());
+
+		playerStats(playerID).placesAtEndOfTurnInActives = List.of(1,2,3);
+		playerStats(playerID).turnsPlayed = 3;
+		assertEquals(2, playerStats(playerID).averagePlaceInActives());
+	}
+
+    /// TIMES PLAYER WAS LEADING
+
+	@Test
+	void times_player_lead_is_incremented_correctly_when_a_player_ends_the_turn_while_being_first_place()
+	{
+		szenario = new SimulationSzenario(2, new ForwardOne())
+			.build();
+
+		int playerID = szenario.getCurrentPlayer();
+		playerStats(playerID).placesAtEndOfTurnInActives = List.of(1,2,3,1,4);
+		playerStats(playerID).turnsPlayed = playerStats(playerID).placesAtEndOfTurnInActives.size();
+		assertEquals(2, playerStats(playerID).amountOfLeadingPositions());
+	}
+
+	/// PROCESSING TIMES
 
     @Test
     void if_player_is_cpu_computing_times_are_collected_in_processingTimes()

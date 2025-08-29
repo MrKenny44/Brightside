@@ -35,7 +35,13 @@ public class StatHolder
     int mineCollisions = 0;     /// Spieler wurde durch Mine getroffen (direkt, indirekt, drift)
     int rockCollisions = 0;     /// Spieler wurde durch Rock getroffen
 
-    int place = 0;              /// Platzierung des Spielers
+    int place = 0;
+
+    /// Platzierung des Spielers
+    List<Integer> placesAtEndOfTurn;    /// gesammelte Platzierungen des Spielers am Ende des Zuges
+    List<Integer> placesAtEndOfTurnInActives;   /// gesammelte Platzierungen des Spielers am
+                                                /// Ende des Zuges relativ zu allen aktiven Spielern
+
 
     List<Long> processingTimes; /// Wenn Bot, Dauer der Berechnung von Moves
 
@@ -43,6 +49,8 @@ public class StatHolder
     {
         movesPlayed = new HashMap<>();
         processingTimes = new ArrayList<>();
+        placesAtEndOfTurn = new ArrayList<>();
+        placesAtEndOfTurnInActives = new ArrayList<>();
     }
 
     public void printGameStats()
@@ -171,6 +179,16 @@ public class StatHolder
         return processingTimes;
     }
 
+    public List<Integer> placesAtEndOfTurn()
+    {
+        return placesAtEndOfTurn;
+    }
+
+    public List<Integer> placesAtEndOfTurnInActives()
+    {
+        return placesAtEndOfTurnInActives;
+    }
+
     public int cardsPlayed()
     {
         int amount = 0;
@@ -208,6 +226,30 @@ public class StatHolder
         List<Long> sortedTimes = processingTimes;
         Collections.sort(sortedTimes);
         return sortedTimes.get((int) ((sortedTimes.size() * 0.75)));
+    }
+
+    public int averagePlaceDuringMatch()
+    {
+        return placesAtEndOfTurn
+            .stream()
+            .mapToInt(Integer::intValue)
+            .sum() / turnsPlayed;
+    }
+
+    public int averagePlaceInActives()
+    {
+        return placesAtEndOfTurnInActives
+            .stream()
+            .mapToInt(Integer::intValue)
+            .sum() / turnsPlayed;
+    }
+
+    public int amountOfLeadingPositions()
+    {
+        return (int) placesAtEndOfTurnInActives
+            .stream()
+            .filter((value) -> value == 1)
+            .count();
     }
 
 }
