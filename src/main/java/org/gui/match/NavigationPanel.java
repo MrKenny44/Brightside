@@ -125,14 +125,14 @@ public class NavigationPanel extends JPanel implements Update
 		return endTurn;
 	}
 
-	public void showTranscriptButton()
+	private void showTranscriptButton()
 	{
 		transcriptToClipboard.setVisible(true);
 	}
 
 	private void hideTranscriptButton()
 	{
-		transcriptToClipboard.setVisible(true);
+		transcriptToClipboard.setVisible(false);
 	}
 
 	private JButton createButton(String buttonTxt)

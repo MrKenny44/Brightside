@@ -4,8 +4,6 @@ import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.scoreboard.Scoreboard;
 import org.gui.windowManager.WindowManager;
-import org.observer.MatchObserver;
-import org.observer.UIState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +11,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-public class MatchPanel extends JPanel implements MatchObserver, Update
+public class MatchPanel extends JPanel implements Update
 {
 	private static final int SCOREBOARD_WIDTH = 300;
 	private static final int SCOREBOARD_HEIGHT = 100;
@@ -39,9 +37,8 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 			int boardHeight)
 	{
 		this.controller = controller;
-		this.controller.registerObserver(this);
 
-		NavigationPanel navPanel = new NavigationPanel(this, controller, windowManager);
+		var navPanel = new NavigationPanel(this, controller, windowManager);
 		boardPanel = new BoardPanel(this, controller, boardWidth, boardHeight);
 		southPanel = new SouthPanel(this, controller);
 
@@ -72,9 +69,12 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 		children.add(navPanel);
 		children.add(boardPanel);
 		children.add(southPanel);
+		children.add(scoreboard);
 
 		tileChangeTimer = new Timer(LOAD_DELAY, (ActionEvent _) -> this.animateBoard());
 		tileChangeTimer.start();
+
+		updateAll();
 	}
 
 	@Override
@@ -92,9 +92,10 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 	@Override
 	public void updateAll()
 	{
-		boardPanel.updateBoard();
-		southPanel.updateSouthPanel();
-		scoreboard.updateScoreBoard();
+		updateNavigationPanel();
+		updateBoard();
+		updateSouthPanel();
+		updateScoreBoard();
 
 		if(controller.isGameOver())
 		{
@@ -112,16 +113,6 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 		centerContainer.add(statisticsPanel, BorderLayout.CENTER);
 		this.revalidate();
 		this.repaint();
-	}
-
-	@Override
-	public void update(UIState uiState)
-	{
-        updateAll();
-		if (uiState == UIState.BOT_IS_DELAYING_MOVE)
-		{
-			delayProcess();
-		}
 	}
 
 	public void updateBoard()
@@ -144,12 +135,18 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 	@Override
 	public void updateSouthPanel()
 	{
-		southPanel.updateSouthPanel();
+		for(var child : children)
+		{
+			child.updateSouthPanel();
+		}
 	}
 
 	@Override
 	public void updateScoreBoard()
 	{
-		scoreboard.updateScoreBoard();
+		for(var child : children)
+		{
+			child.updateScoreBoard();
+		}
 	}
 }

@@ -4,6 +4,8 @@ import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BoardPanel extends JPanel implements Update
 {
@@ -17,9 +19,13 @@ public class BoardPanel extends JPanel implements Update
 	private final transient MatchController matchController;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	final int tileSize = gallery.scaleWidth(64);
+	private List<Update> children = new ArrayList<>();
 
-	public BoardPanel(Update updateMediator, MatchController matchController,
-					  int boardWidth, int boardHeight)
+	public BoardPanel(
+		Update updateMediator,
+		MatchController matchController,
+		int boardWidth,
+		int boardHeight)
 	{
 		this.updateMediator = updateMediator;
 		this.matchController = matchController;
@@ -60,6 +66,7 @@ public class BoardPanel extends JPanel implements Update
 				FieldPanel field = new FieldPanel(updateMediator,
 					matchController, lane,progress,this);
 				this.add(field);
+				children.add(field);
 			}
 		}
 	}
@@ -72,15 +79,18 @@ public class BoardPanel extends JPanel implements Update
 	@Override
 	public void updateNavigationPanel()
 	{
-
+		for(var child : children)
+		{
+			child.updateNavigationPanel();
+		}
 	}
 
 	@Override
 	public void updateBoard()
 	{
-		for(Component fp : this.getComponents())
+		for(var child : children)
 		{
-			((FieldPanel) fp).updateField();
+			child.updateBoard();
 		}
 		repaint();
 		revalidate();
@@ -89,12 +99,18 @@ public class BoardPanel extends JPanel implements Update
 	@Override
 	public void updateSouthPanel()
 	{
-
+		for(var child : children)
+		{
+			child.updateSouthPanel();
+		}
 	}
 
 	@Override
 	public void updateScoreBoard()
 	{
-
+		for(var child : children)
+		{
+			child.updateScoreBoard();
+		}
 	}
 }

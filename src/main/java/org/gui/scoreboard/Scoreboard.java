@@ -3,13 +3,15 @@ package org.gui.scoreboard;
 import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
+import org.gui.match.Update;
+
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
-public class Scoreboard extends JPanel
+public class Scoreboard extends JPanel implements Update
 {
 	int border = 15;
 	JTable scoreboardTable;
@@ -71,6 +73,25 @@ public class Scoreboard extends JPanel
 		this.scoreboardTable = new JTable(model);
 	}
 
+	@Override
+	public void updateNavigationPanel()
+	{
+		// No children to update
+	}
+
+	@Override
+	public void updateBoard()
+	{
+		// No children to update
+	}
+
+	@Override
+	public void updateSouthPanel()
+	{
+		// No children to update
+	}
+
+	@Override
 	public void updateScoreBoard()
 	{
 		if(controller.winners().isEmpty())
