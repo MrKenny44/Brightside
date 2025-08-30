@@ -30,12 +30,12 @@ public class SouthPanel extends JPanel
 	private final JLabel drawPileNumber = new JLabel();
 	private final JLabel discardPileNumber = new JLabel();
 
-	public SouthPanel(Update matchPanel, MatchController controller)
+	public SouthPanel(Update updateMediator, MatchController controller)
 	{
 		this.controller = controller;
 		this.setLayout(new BorderLayout());
 		this.setOpaque(false);
-		this.cardsPanel = new CardsPanel(matchPanel, controller);
+		this.cardsPanel = new CardsPanel(updateMediator, controller);
 
 		setupPiles();
 

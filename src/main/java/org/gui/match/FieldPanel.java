@@ -31,7 +31,7 @@ public class FieldPanel extends JPanel
 	private boolean showsShipOfCurrentPlayer = false;
 
 
-	public FieldPanel(Update matchPanel, MatchController matchController,
+	public FieldPanel(Update updateMediator, MatchController matchController,
 					  int lane, int progress, BoardPanel board)
 	{
 		this.matchController = matchController;
@@ -54,7 +54,7 @@ public class FieldPanel extends JPanel
 				super.mousePressed(e);
 				var target = new Coordinate(lane, progress);
 				matchController.chooseTargetAndExecuteMoveIfReady(target);
-				matchPanel.updateAll();
+				updateMediator.updateAll();
 			}
 
 			@Override

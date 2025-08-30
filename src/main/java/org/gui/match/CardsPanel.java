@@ -17,7 +17,7 @@ public class CardsPanel extends JPanel
     private static final int SCROLL_INCREMENT = 30;
 
 	private final transient MatchController matchController;
-	private final Update matchPanel;
+	private final Update updateMediator;
 	private JPanel innerPanel;
 
 	JButton informationMessage;
@@ -25,9 +25,9 @@ public class CardsPanel extends JPanel
 
 	boolean clickable;
 
-	public CardsPanel(Update matchPanel, MatchController matchController)
+	public CardsPanel(Update updateMediator, MatchController matchController)
 	{
-		this.matchPanel = matchPanel;
+		this.updateMediator = updateMediator;
 		this.matchController = matchController;
 		this.setLayout(new BorderLayout());
         Gallery gallery = Gallery.galleryInstance();
@@ -75,7 +75,7 @@ public class CardsPanel extends JPanel
 
 		for(Card c: playerHand)
 		{
-			innerPanel.add(new CardPanel(this.matchPanel, c, matchController, clickable));
+			innerPanel.add(new CardPanel(this.updateMediator, c, matchController, clickable));
 		}
 		this.revalidate();
 		this.repaint();

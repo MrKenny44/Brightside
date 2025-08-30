@@ -18,14 +18,14 @@ public class CardPanel extends JPanel implements MouseListener
 	private final transient Card card;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	private final transient MatchController matchController;
-	private final Update matchPanel;
+	private final Update updateMediator;
 	private Timer hoverTimer;
 	private boolean hovered = false;
 
-	public CardPanel(Update matchPanel, Card card,
+	public CardPanel(Update updateMediator, Card card,
 					 MatchController matchController, boolean clickable)
 	{
-		this.matchPanel = matchPanel;
+		this.updateMediator = updateMediator;
 		this.matchController = matchController;
 		this.card = card;
 		this.setFocusable(true);
@@ -46,7 +46,7 @@ public class CardPanel extends JPanel implements MouseListener
 				if(hovered && card != null && cardIsStillInHand())
 				{
 					matchController.hoverCard(card);
-					matchPanel.updateBoard();
+					updateMediator.updateBoard();
 				}
 			});
 			hoverTimer.setRepeats(false);
@@ -77,7 +77,7 @@ public class CardPanel extends JPanel implements MouseListener
 	public void mousePressed(MouseEvent e)
 	{
 		matchController.chooseCardAndExecuteIfReady(card);
-		matchPanel.updateAll();
+		updateMediator.updateAll();
 	}
 
 	@Override
@@ -101,7 +101,7 @@ public class CardPanel extends JPanel implements MouseListener
 		hovered = false;
 		hoverTimer.stop();
 		matchController.stopHoveringCard();
-		matchPanel.updateBoard();
+		updateMediator.updateBoard();
 	}
 
 	private boolean cardIsStillInHand()

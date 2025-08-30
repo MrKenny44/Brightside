@@ -23,18 +23,18 @@ public class NavigationPanel extends JPanel
 	private static final int BUTTON_HEIGHT = 40;
 	private static final Gallery gallery = Gallery.galleryInstance();
 	private final MatchController matchController;
-	private final Update matchPanel;
+	private final Update updateMediator;
 
 	private final JButton transcriptToClipboard;
 
 	boolean buttonIsClickable = true;
 
 	public NavigationPanel(
-		Update matchPanel,
+		Update updateMediator,
 		MatchController matchController,
 		WindowManager windowManager)
 	{
-		this.matchPanel = matchPanel;
+		this.updateMediator = updateMediator;
 		this.matchController = matchController;
 		this.setLayout(new FlowLayout(FlowLayout.LEFT));
 
@@ -63,7 +63,7 @@ public class NavigationPanel extends JPanel
 			{
 				reverse.setBackground(new Color(86, 215, 97));
 				matchController.resetTurn();
-				matchPanel.updateAll();
+				updateMediator.updateAll();
 			}
 			else
 			{
@@ -115,7 +115,7 @@ public class NavigationPanel extends JPanel
 			{
 				endTurn.setBackground(new Color(86, 215, 97));
 				matchController.endTurn();
-				matchPanel.updateAll();
+				updateMediator.updateAll();
 			}
 			else
 			{

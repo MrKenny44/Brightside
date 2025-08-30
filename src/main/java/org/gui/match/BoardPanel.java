@@ -13,15 +13,15 @@ public class BoardPanel extends JPanel
 	private int currentLoop = 0;
 	private final int boardWidth;
 	private final int boardHeight;
-	private final Update matchPanel;
+	private final Update updateMediator;
 	private final transient MatchController matchController;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	final int tileSize = gallery.scaleWidth(64);
 
-	public BoardPanel(Update matchPanel, MatchController matchController,
+	public BoardPanel(Update updateMediator, MatchController matchController,
 					  int boardWidth, int boardHeight)
 	{
-		this.matchPanel = matchPanel;
+		this.updateMediator = updateMediator;
 		this.matchController = matchController;
 		this.boardWidth = boardWidth;
 		this.boardHeight = boardHeight;
@@ -57,7 +57,7 @@ public class BoardPanel extends JPanel
 		{
 			for(int progress = 1; progress <= boardWidth; progress++)
 			{
-				FieldPanel field = new FieldPanel(matchPanel,
+				FieldPanel field = new FieldPanel(updateMediator,
 					matchController, lane,progress,this);
 				this.add(field);
 			}
