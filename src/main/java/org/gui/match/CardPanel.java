@@ -18,11 +18,11 @@ public class CardPanel extends JPanel implements MouseListener
 	private final transient Card card;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	private final transient MatchController matchController;
-	private final MatchPanel matchPanel;
+	private final Update matchPanel;
 	private Timer hoverTimer;
 	private boolean hovered = false;
 
-	public CardPanel(MatchPanel matchPanel, Card card,
+	public CardPanel(Update matchPanel, Card card,
 					 MatchController matchController, boolean clickable)
 	{
 		this.matchPanel = matchPanel;

@@ -30,7 +30,7 @@ public class SouthPanel extends JPanel
 	private final JLabel drawPileNumber = new JLabel();
 	private final JLabel discardPileNumber = new JLabel();
 
-	public SouthPanel(MatchPanel matchPanel, MatchController controller)
+	public SouthPanel(Update matchPanel, MatchController controller)
 	{
 		this.controller = controller;
 		this.setLayout(new BorderLayout());

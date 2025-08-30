@@ -17,7 +17,7 @@ public class CardsPanel extends JPanel
     private static final int SCROLL_INCREMENT = 30;
 
 	private final transient MatchController matchController;
-	private final MatchPanel matchPanel;
+	private final Update matchPanel;
 	private JPanel innerPanel;
 
 	JButton informationMessage;
@@ -25,7 +25,7 @@ public class CardsPanel extends JPanel
 
 	boolean clickable;
 
-	public CardsPanel(MatchPanel matchPanel, MatchController matchController)
+	public CardsPanel(Update matchPanel, MatchController matchController)
 	{
 		this.matchPanel = matchPanel;
 		this.matchController = matchController;
