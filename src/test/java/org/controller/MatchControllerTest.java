@@ -230,6 +230,6 @@ class MatchControllerTest
 
 		controller.stopHoveringCard();
 
-		assertEquals(maneuverTargetPositions, controller.possibleTargets());
+		assertTrue(controller.possibleTargets().isEmpty());
 	}
 }

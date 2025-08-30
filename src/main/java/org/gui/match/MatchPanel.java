@@ -31,14 +31,11 @@ public class MatchPanel extends JPanel implements MatchObserver
 	private final transient MatchController controller;
 	private final transient WindowManager windowManager;
 
-    private transient List<Coordinate> hoverTargets = new ArrayList<>();
-
-
-	NavigationPanel navPanel;
-	BoardPanel boardPanel;
-	SouthPanel southPanel;
-	Scoreboard scoreboard;
-	JPanel centerContainer;
+	private final NavigationPanel navPanel;
+	private final BoardPanel boardPanel;
+	private final SouthPanel southPanel;
+	private final Scoreboard scoreboard;
+	private final JPanel centerContainer;
 
 	Timer tileChangeTimer;
 
