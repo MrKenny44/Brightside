@@ -4,8 +4,6 @@ import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.scoreboard.Scoreboard;
 import org.gui.windowManager.WindowManager;
-import org.observer.MatchObserver;
-import org.observer.UIState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +38,7 @@ public class MatchPanel extends JPanel implements Update
 	{
 		this.controller = controller;
 
-		NavigationPanel navPanel = new NavigationPanel(this, controller, windowManager);
+		var navPanel = new NavigationPanel(this, controller, windowManager);
 		boardPanel = new BoardPanel(this, controller, boardWidth, boardHeight);
 		southPanel = new SouthPanel(this, controller);
 
@@ -94,9 +92,10 @@ public class MatchPanel extends JPanel implements Update
 	@Override
 	public void updateAll()
 	{
-		boardPanel.updateBoard();
-		southPanel.updateSouthPanel();
-		scoreboard.updateScoreBoard();
+		updateNavigationPanel();
+		updateBoard();
+		updateSouthPanel();
+		updateScoreBoard();
 
 		if(controller.isGameOver())
 		{
@@ -136,12 +135,18 @@ public class MatchPanel extends JPanel implements Update
 	@Override
 	public void updateSouthPanel()
 	{
-		southPanel.updateSouthPanel();
+		for(var child : children)
+		{
+			child.updateSouthPanel();
+		}
 	}
 
 	@Override
 	public void updateScoreBoard()
 	{
-		scoreboard.updateScoreBoard();
+		for(var child : children)
+		{
+			child.updateScoreBoard();
+		}
 	}
 }
