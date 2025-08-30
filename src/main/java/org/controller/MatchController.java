@@ -184,6 +184,7 @@ public class MatchController implements ObserverSubject
 
 	public void hoverCard(Card card)
 	{
+		resetOngoingMove();
 		hoveredCard = Optional.of(card);
 	}
 
@@ -263,14 +264,6 @@ public class MatchController implements ObserverSubject
 	public List<Card> currentHand()
 	{
 		return currentPlayer().hand();
-	}
-
-	public List<Coordinate> possibleTargetsForCard(Card card)
-	{
-		return card.possibleTargets(
-			match.board(),
-			match.currentPlayerPosition(),
-			match.currentTurn());
 	}
 
 	public List<Coordinate> possibleTargets()

@@ -114,7 +114,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 	public List<Coordinate> hoverTargets()
 	{
-		return this.hoverTargets;
+		return controller.possibleTargets();
 	}
 
 	public WindowManager windowManager()
@@ -222,24 +222,13 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 	public void stopHoveringCard()
 	{
-		if(!hoverTargets().isEmpty())
-		{
-			this.hoverTargets.clear();
-			boardPanel.updateBoard();
-		}
+		controller.stopHoveringCard();
+		boardPanel.updateBoard();
 	}
 
 	public void hoverCard(Card card)
 	{
-		var chosenCard = controller.chosenCard();
-
-		if(chosenCard.filter(chosen -> !chosen.equals(card)).isPresent())
-		{
-			controller.resetOngoingMove();
-			hoverTargets.clear();
-		}
-
-		this.hoverTargets = controller.possibleTargetsForCard(card);
+		controller.hoverCard(card);
 		boardPanel.updateBoard();
 	}
 }
