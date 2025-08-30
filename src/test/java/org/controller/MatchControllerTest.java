@@ -5,12 +5,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
+import org.model.board.GameBoard;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
+import org.model.entities.Mine;
 import org.model.entities.Ship;
+import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
+import org.model.player.HumanPlayer;
+import org.model.player.Player;
 import org.model.player.strategy.MaximizeGain;
 
 import java.util.ArrayList;
@@ -170,5 +175,61 @@ class MatchControllerTest
 		}
 		int currentPlayer2 = matchController.currentTurn();
 		assertNotEquals(currentPlayer, currentPlayer2);
+	}
+
+	@Test
+	void when_choosing_a_card_the_possible_moves_correspond_to_the_moves_that_card_enables()
+	{
+		var steerCard = new Steer();
+		var startingLoadout = new ArrayList<>(List.of((Card)steerCard));
+		var shipPosition = new Coordinate(2,3);
+		var expectedTargetPositions
+			= List.of(
+				shipPosition.plus(Direction.FORWARD_RIGHT),
+				shipPosition.plus(Direction.FORWARD_LEFT));
+		var player = new HumanPlayer(0);
+		var players = new ArrayList<>(List.of((Player)player));
+		var board = new GameBoard(5, 10, new InactiveRockSpawner())
+			.placeEntity(shipPosition, new Ship(0));
+		var match = new Match(startingLoadout, players, board, player);
+		var controller = new MatchController(match);
+
+		controller.chooseCardAndExecuteIfReady(steerCard);
+
+		assertEquals(expectedTargetPositions, controller.possibleTargets());
+	}
+
+	@Test
+	void when_hovering_a_card_the_possible_moves_correspond_to_the_move_that_card_enables_instead_of_the_chosen_card()
+	{
+		var steerCard = new Steer();
+		var maneuverCard = new Maneuver();
+		var startingLoadout = new ArrayList<>(List.of(steerCard, maneuverCard));
+		var shipPosition = new Coordinate(2,3);
+		var steerTargetPositions
+			= List.of(
+				shipPosition.plus(Direction.FORWARD_RIGHT),
+				shipPosition.plus(Direction.FORWARD_LEFT));
+		var maneuverTargetPositions
+			= List.of(
+				shipPosition
+					.plus(Direction.FORWARD)
+					.plus(Direction.FORWARD));
+		var player = new HumanPlayer(0);
+		var players = new ArrayList<>(List.of((Player)player));
+		var board = new GameBoard(5, 10, new InactiveRockSpawner())
+			.placeEntity(shipPosition, new Ship(0))
+			.placeEntity(shipPosition.plus(Direction.FORWARD), new Mine(0));
+		var match = new Match(startingLoadout, players, board, player);
+		var controller = new MatchController(match);
+
+		controller.chooseCardAndExecuteIfReady(maneuverCard);
+		controller.hoverCard(steerCard);
+
+		assertEquals(steerTargetPositions, controller.possibleTargets());
+
+		controller.stopHoveringCard();
+
+		assertEquals(maneuverTargetPositions, controller.possibleTargets());
 	}
 }

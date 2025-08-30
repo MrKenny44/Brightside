@@ -2,10 +2,7 @@ package org.controller;
 
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
-import org.model.board.Direction;
-import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
-import org.model.match.Setup;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -167,6 +164,4 @@ class IncompleteMoveTest
 
 		assertEquals(0,incompleteMove.targets().length);
 	}
-	//Welche Karte?
-	//Welche Ziele
 }

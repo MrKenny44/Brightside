@@ -279,6 +279,16 @@ public class MatchController implements ObserverSubject
 
 	public List<Coordinate> possibleTargets()
 	{
+		if(hoveredCard.isPresent())
+		{
+			return hoveredCard
+				.get()
+				.possibleTargets(
+					match.board(),
+					match.currentPlayerPosition(),
+					match.currentTurn());
+		}
+
 		var chosenCard = ongoingMove.chosenCard();
 		if(chosenCard.isPresent())
 		{
@@ -289,19 +299,8 @@ public class MatchController implements ObserverSubject
 					match.currentPlayerPosition(),
 					match.currentTurn());
 		}
-		else if(hoveredCard.isPresent())
-		{
-			return hoveredCard
-				.get()
-				.possibleTargets(
-					match.board(),
-					match.currentPlayerPosition(),
-					match.currentTurn());
-		}
-		else
-		{
-			return new ArrayList<>(0);
-		}
+
+		return new ArrayList<>(0);
 	}
 
 	public boolean moveInProgressIsImpossible()
