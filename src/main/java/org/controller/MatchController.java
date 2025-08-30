@@ -97,10 +97,6 @@ public class MatchController implements ObserverSubject
 				SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
 									botSchedulingDelayMS,
 									TimeUnit.MILLISECONDS));
-
-				/*botExecutor.schedule(this::handleComputerPlayer,
-					botSchedulingDelayMS,
-					TimeUnit.MILLISECONDS);*/
 			}
 			else
 			{
@@ -224,7 +220,7 @@ public class MatchController implements ObserverSubject
 			if(!match.currentPlayerHasWon())
 			{
 				Card equivalentCard = currentPlayer().loadout()
-					.findEquivalentCard(move.chosenCard().orElseThrow());
+					.findEquivalentCard(move.chosenCard().orElseThrow()).orElseThrow();
 				match.currentPlayerPlayCard(equivalentCard, move.targets());
 				notifyObservers(UIState.BOT_IS_DELAYING_MOVE);
 			}

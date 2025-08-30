@@ -125,16 +125,16 @@ public class Loadout
 		}
 	}
 
-	public Card findEquivalentCard(Card played)
+	public Optional<Card> findEquivalentCard(Card played)
 	{
 		for (Card c : hand())
 		{
 			if (c.getClass().equals(played.getClass()))
 			{
-				return c;
+				return Optional.of(c);
 			}
 		}
-		return null;
+		return Optional.empty();
 	}
 
 	public int handSize()

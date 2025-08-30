@@ -1,8 +1,6 @@
 package org.model.player.strategy.moveTree;
 
 import org.controller.IncompleteMove;
-import org.model.cards.Card;
-import org.model.moves.Move;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,15 +9,11 @@ import java.util.List;
 public class MoveTreeNode
 {
 
-    private MoveTreeNode parent;
-    private List<MoveTreeNode> children;
-
-    private Card card;
-    //private Move move;
-    private int score;
+    private final MoveTreeNode parent;
+    private final List<MoveTreeNode> children;
 
     private IncompleteMove move;
-
+    private int score;
 
     public MoveTreeNode(MoveTreeNode parent)
     {
@@ -70,16 +64,6 @@ public class MoveTreeNode
     public int score()
     {
         return score;
-    }
-
-    public void setCard(Card card)
-    {
-        this.card = card;
-    }
-
-    public Card card()
-    {
-        return card;
     }
 
     @Override

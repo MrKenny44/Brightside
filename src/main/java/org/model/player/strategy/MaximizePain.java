@@ -79,49 +79,9 @@ public class MaximizePain implements BotStrategy
 				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         }
         score += progressChangeOfCurrentlyWinningPlayer(previous, current);
-        //score += evaluateEndPosition(previous, current);
         return score;
     }
-/*
-    @Override
-    public List<IncompleteMove> layMinesFilter(List<IncompleteMove> all, MatchSimulation simulation)
-    {
-        Collections.shuffle(all);
-        List<IncompleteMove> movesToBeRemoved = new ArrayList<>();
-        List<IncompleteMove> oneHits = new ArrayList<>();
-        Optional<IncompleteMove> doubleHit = Optional.empty();
-        int counter = 0;
-        for (IncompleteMove move : all)
-        {
-            if(move.chosenCard().isPresent() && move.chosenCard().get() instanceof LayMines)
-            {
-                int enemyCount = countShipsOnCoordinates(move.targets(), simulation.getBoard());
-                movesToBeRemoved.add(move);
-                if(enemyCount == 2)
-                {
-                    doubleHit = Optional.of(move);
-                }
-                else if (enemyCount == 1 && counter < layMinesAmount)
-                {
-                    oneHits.add(move);
-                    counter++;
-                }
-            }
-        }
 
-        if(doubleHit.isPresent())
-        {
-            movesToBeRemoved.remove(doubleHit.get());
-            return movesToBeRemoved;
-        }
-        else if(!oneHits.isEmpty())
-        {
-            movesToBeRemoved.removeAll(oneHits);
-        }
-        return movesToBeRemoved;
-    }
-
-    */
     @Override
     public List<IncompleteMove> layMinesFilter(List<IncompleteMove> all, MatchSimulation simulation)
     {
@@ -451,21 +411,5 @@ public class MaximizePain implements BotStrategy
             }
         }
         return winnerPosition;
-    }
-
-
-    public int evaluateEndPosition(MatchSimulation previous, MatchSimulation current)
-    {
-        Coordinate positionBefore = previous.getCurrentPlayerPosition();
-        Coordinate positionAfter = current.getCurrentPlayerPosition();
-        int score = 0;
-
-        if(!positionBefore.equals(positionAfter))
-        {
-            score += evaluatePositionBehind(current);
-            score += evaluatePositionsInFront(current);
-        }
-
-        return score;
     }
 }

@@ -74,7 +74,7 @@ public class Match implements MementoOriginator
 			board = board.makeMove(move, currentTurn);
 			currentPlayer().discardFromHand(card);
 			boardStatistics().ifPresent((stats) -> stats.incrementMovePlayed(move, currentTurn));
-			if(board.winners().contains(currentTurn))
+			if(currentPlayerHasWon())
 			{
 				endTurn();
 			}

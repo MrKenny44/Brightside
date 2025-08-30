@@ -13,6 +13,7 @@ import org.saveload.SlotSave;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 public class MatchSimulation
 {
@@ -29,11 +30,8 @@ public class MatchSimulation
 
     public void executeMove(Card played, Move move)
     {
-        Card actualCard = findEquivalentCard(played);
-        if(actualCard != null)
-        {
-            simulation.executeCheatMove(actualCard, move);
-        }
+        Optional<Card> actualCard = findEquivalentCard(played);
+		actualCard.ifPresent(card -> simulation.executeCheatMove(card, move));
     }
 
     private List<Coordinate> getPossibleTargets(Card c)
@@ -83,7 +81,7 @@ public class MatchSimulation
         return moveComps;
     }
 
-    private Card findEquivalentCard(Card played)
+    private Optional<Card> findEquivalentCard(Card played)
     {
         return simulation
             .activePlayerByID(simulation

@@ -16,8 +16,8 @@ public class CardsPanel extends JPanel
 
     private static final int SCROLL_INCREMENT = 30;
 
+	private final transient MatchController matchController;
 	private final MatchPanel matchPanel;
-	private final MatchController matchController;
 	private JPanel innerPanel;
 
 	JButton informationMessage;
