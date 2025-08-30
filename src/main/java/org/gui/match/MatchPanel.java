@@ -13,7 +13,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-public class MatchPanel extends JPanel implements MatchObserver, Update
+public class MatchPanel extends JPanel implements Update
 {
 	private static final int SCOREBOARD_WIDTH = 300;
 	private static final int SCOREBOARD_HEIGHT = 100;
@@ -39,7 +39,6 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 			int boardHeight)
 	{
 		this.controller = controller;
-		this.controller.registerObserver(this);
 
 		NavigationPanel navPanel = new NavigationPanel(this, controller, windowManager);
 		boardPanel = new BoardPanel(this, controller, boardWidth, boardHeight);
@@ -72,9 +71,12 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 		children.add(navPanel);
 		children.add(boardPanel);
 		children.add(southPanel);
+		children.add(scoreboard);
 
 		tileChangeTimer = new Timer(LOAD_DELAY, (ActionEvent _) -> this.animateBoard());
 		tileChangeTimer.start();
+
+		updateAll();
 	}
 
 	@Override
@@ -112,16 +114,6 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 		centerContainer.add(statisticsPanel, BorderLayout.CENTER);
 		this.revalidate();
 		this.repaint();
-	}
-
-	@Override
-	public void update(UIState uiState)
-	{
-        updateAll();
-		if (uiState == UIState.BOT_IS_DELAYING_MOVE)
-		{
-			delayProcess();
-		}
 	}
 
 	public void updateBoard()
