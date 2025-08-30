@@ -22,6 +22,9 @@ public class WindowManager
 	private MatchController controller;
 	private MainFrame mainFrame = null;
 	private final SlotSave slotSave;
+	private static final String FILE_NAME_PREFIX = "saveSlot";
+	private static final String DATA_TYP = ".json";
+	private static final String ERROR_TITLE = "Fehler";
 
 	JDialog saveSlotsDialog;
 	JDialog loadSlotsDialog;
@@ -88,12 +91,12 @@ public class WindowManager
 
 	public void saveGame(String slotDigit)
 	{
-		String filename = "saveSlot" + slotDigit + ".json";
+		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
 		if(!saveMatch(slotSave, filename))
 		{
 			JOptionPane.showMessageDialog(null,
 					"Abgeschlossene Spiele können nicht gespeichert werden.",
-					"Fehler",
+				ERROR_TITLE,
 					JOptionPane.ERROR_MESSAGE);
 		}
 		else
@@ -112,21 +115,21 @@ public class WindowManager
 		{
 			JOptionPane.showMessageDialog(null,
 					"Abgeschlossene Spiele können nicht gespeichert werden.",
-					"Fehler",
+				ERROR_TITLE,
 					JOptionPane.ERROR_MESSAGE);
 		}
 		else
 		{
 			JOptionPane.showMessageDialog(null,
 					"Speichern erfolgreich!",
-					"Erfolg",
+				ERROR_TITLE,
 					JOptionPane.INFORMATION_MESSAGE);
 		}
 	}
 
 	public void loadGame(String slotDigit)
 	{
-		String filename = "saveSlot" + slotDigit + ".json";
+		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
 		try
 		{
 			this.controller = new MatchController(slotSave.load(filename));
@@ -135,7 +138,7 @@ public class WindowManager
 		{
 			JOptionPane.showMessageDialog(null,
 					"Speicherstand ist beschädigt.",
-					"Fehler",
+				ERROR_TITLE,
 					JOptionPane.ERROR_MESSAGE);
 			return;
 		}
@@ -159,7 +162,7 @@ public class WindowManager
 
 	public boolean deleteGameFile(String slotDigit)
 	{
-		String filename = "saveSlot" + slotDigit + ".json";
+		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
 		File file = new File(SlotSave.SAVE_FOLDER + "/" + filename);
 		return file.delete();
 	}
