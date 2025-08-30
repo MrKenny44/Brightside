@@ -5,6 +5,7 @@ import org.gui.assets.Gallery;
 import org.model.cards.Card;
 import org.gui.assets.TileSheet;
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
@@ -14,6 +15,7 @@ public class CardPanel extends JPanel implements MouseListener
 	public static final int CARD_WIDTH = (int) (TileSheet.CARD_WIDTH * 0.55);
 	public static final int CARD_HEIGHT =(int) (TileSheet.CARD_HEIGHT * 0.55);
 	private static final int LOAD_DELAY = 500;
+	private static final int HOVER_DISTANCE = 10;
 
 	private final transient Card card;
 	private final transient Gallery gallery = Gallery.galleryInstance();
@@ -33,7 +35,7 @@ public class CardPanel extends JPanel implements MouseListener
 		this.setPreferredSize(
 				new Dimension(
 						gallery.scaleWidth((CARD_WIDTH)),
-						gallery.scaleHeight(CARD_HEIGHT)));
+						gallery.scaleHeight(CARD_HEIGHT + HOVER_DISTANCE)));
 		this.setOpaque(false);
 		this.setLayout(new FlowLayout(FlowLayout.CENTER));
 		if (clickable)
@@ -51,19 +53,6 @@ public class CardPanel extends JPanel implements MouseListener
 			});
 			hoverTimer.setRepeats(false);
 		}
-	}
-
-	@Override
-	public void paintComponent(Graphics g)
-	{
-		super.paintComponent(g);
-		g.drawImage(
-			gallery.cards.get(card.getClass().toString()),
-			0,
-			0,
-			gallery.scaleWidth(CARD_WIDTH),
-			gallery.scaleHeight(CARD_HEIGHT), null
-		);
 	}
 
 
@@ -87,25 +76,45 @@ public class CardPanel extends JPanel implements MouseListener
 	}
 
 	@Override
-	public void mouseEntered(MouseEvent e)
-	{
-		this.setCursor(new Cursor(Cursor.HAND_CURSOR));
+	public void mouseEntered(MouseEvent e) {
+		setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		hovered = true;
 		hoverTimer.restart();
+		repaint();
 	}
 
 	@Override
-	public void mouseExited(MouseEvent e)
-	{
-		this.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+	public void mouseExited(MouseEvent e) {
+		setCursor(Cursor.getDefaultCursor());
 		hovered = false;
 		hoverTimer.stop();
 		matchController.stopHoveringCard();
 		updateMediator.updateBoard();
+		repaint();
+	}
+
+	@Override
+	protected void paintComponent(Graphics g) {
+		super.paintComponent(g);
+		int y = HOVER_DISTANCE;
+
+		if(hovered)
+		{
+			y = 0;
+		}
+		g.drawImage(
+			gallery.cards.get(card.getClass().toString()),
+			0,
+			y, // Bild nach oben verschieben
+			gallery.scaleWidth(CARD_WIDTH),
+			gallery.scaleHeight(CARD_HEIGHT),
+			null
+		);
 	}
 
 	private boolean cardIsStillInHand()
 	{
 		return matchController.currentHand().contains(card);
 	}
+
 }

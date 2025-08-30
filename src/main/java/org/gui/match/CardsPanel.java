@@ -17,6 +17,7 @@ public class CardsPanel extends JPanel implements Update
 
 	private final transient MatchController matchController;
 	private final Update updateMediator;
+	private final Gallery gallery = Gallery.galleryInstance();
 	private JPanel innerPanel;
 
 	JButton informationMessage;
@@ -29,18 +30,19 @@ public class CardsPanel extends JPanel implements Update
 		this.updateMediator = updateMediator;
 		this.matchController = matchController;
 		this.setLayout(new BorderLayout());
-        Gallery gallery = Gallery.galleryInstance();
-        this.setMinimumSize(new Dimension(0, gallery.scaleHeight(CardPanel.CARD_HEIGHT+20)));
-		this.setPreferredSize(new Dimension(0, gallery.scaleHeight(CardPanel.CARD_HEIGHT+20)));
-		this.setMaximumSize(new Dimension(0, gallery.scaleHeight(CardPanel.CARD_HEIGHT)));
+		this.setPreferredSize(
+			new Dimension(
+				0,
+				gallery.scaleHeight(CardPanel.CARD_HEIGHT + 80)
+			));
 
 
 		informationMessage = LayoutUtils.configureInvisibleButton("",
-				800, 30, GameFonts.BUTTON_FONT);
+				gallery.scaleHeight(800), gallery.scaleHeight(30), GameFonts.BUTTON_FONT);
 		this.add(informationMessage, BorderLayout.NORTH);
 
 		transcriptMessage = LayoutUtils.configureInvisibleButton("",
-				800, 30, GameFonts.BUTTON_FONT);
+				gallery.scaleHeight(800), gallery.scaleHeight(30), GameFonts.BUTTON_FONT);
 		this.add(transcriptMessage, BorderLayout.SOUTH);
 
 		this.setOpaque(false);
@@ -51,10 +53,16 @@ public class CardsPanel extends JPanel implements Update
 	private void setup()
 	{
 		innerPanel = new JPanel();
+		innerPanel.setPreferredSize(
+			new Dimension(0,
+				gallery.scaleHeight(CardPanel.CARD_HEIGHT + 20)
+			));
 		innerPanel.setOpaque(false);
 
 		JScrollPane jspPane = new JScrollPane(innerPanel);
 		jspPane.setOpaque(false);
+		jspPane.setViewportBorder(null);
+		jspPane.setBorder(null);
 
 		jspPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
 		jspPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
