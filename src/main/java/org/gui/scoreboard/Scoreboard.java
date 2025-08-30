@@ -23,7 +23,7 @@ public class Scoreboard extends JPanel
 		this.controller = controller;
 		this.gallery = Gallery.galleryInstance();
 		this.setLayout(new BorderLayout());
-		update();
+		updateScoreBoard();
 	}
 
 	private void fillScoreboard()
@@ -71,7 +71,7 @@ public class Scoreboard extends JPanel
 		this.scoreboardTable = new JTable(model);
 	}
 
-	public void update()
+	public void updateScoreBoard()
 	{
 		if(controller.winners().isEmpty())
 		{

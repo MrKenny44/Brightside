@@ -11,7 +11,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-public class MatchPanel extends JPanel implements MatchObserver
+public class MatchPanel extends JPanel implements MatchObserver, Update
 {
 	private static final int SCOREBOARD_WIDTH = 300;
 	private static final int SCOREBOARD_HEIGHT = 100;
@@ -20,7 +20,6 @@ public class MatchPanel extends JPanel implements MatchObserver
 	private static final Gallery gallery = Gallery.galleryInstance();
 
 	private final transient MatchController controller;
-	private final transient WindowManager windowManager;
 
 	private final NavigationPanel navPanel;
 	private final BoardPanel boardPanel;
@@ -38,9 +37,8 @@ public class MatchPanel extends JPanel implements MatchObserver
 	{
 		this.controller = controller;
 		this.controller.registerObserver(this);
-		this.windowManager = windowManager;
 
-		navPanel = new NavigationPanel(this, controller);
+		navPanel = new NavigationPanel(this, controller, windowManager);
 		boardPanel = new BoardPanel(this, controller, boardWidth, boardHeight);
 		southPanel = new SouthPanel(this, controller);
 
@@ -80,21 +78,17 @@ public class MatchPanel extends JPanel implements MatchObserver
 		g.drawImage(gallery.backgrounds.getFirst(), 0, 0, getWidth(), getHeight(), this);
 	}
 
-	public WindowManager windowManager()
-	{
-		return this.windowManager;
-	}
-
 	public void animateBoard()
 	{
 		boardPanel.animateFrame();
 	}
 
+	@Override
 	public void updateAll()
 	{
 		boardPanel.updateBoard();
 		southPanel.updateSouthPanel();
-		scoreboard.update();
+		scoreboard.updateScoreBoard();
 
 		if(controller.isGameOver())
 		{
@@ -107,7 +101,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 		centerContainer.removeAll();
 		southPanel.removeAll();
 		centerContainer.setLayout(new BorderLayout());
-		navPanel.showTranskript();
+		navPanel.showTranscript();
 		this.remove(scoreboard);
 		StatisticsPanel statisticsPanel = new StatisticsPanel(controller);
 		centerContainer.add(statisticsPanel, BorderLayout.CENTER);
@@ -116,12 +110,12 @@ public class MatchPanel extends JPanel implements MatchObserver
 	}
 
 	@Override
-	public void update(UIState uIState)
+	public void update(UIState uiState)
 	{
         toggleGUIElements(controller.currentPlayerIsHuman());
 		updateAll();
-		southPanel.updateInformationText(uIState, latestTranscriptInput());
-		if (uIState == UIState.BOT_IS_DELAYING_MOVE)
+		southPanel.updateInformationText(uiState, latestTranscriptInput());
+		if (uiState == UIState.BOT_IS_DELAYING_MOVE)
 		{
 			delayProcess();
 		}
@@ -129,7 +123,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 
 	private void toggleGUIElements(boolean grandAccess)
 	{
-		navPanel.changeButtonClickabillity(grandAccess);
+		navPanel.changeButtonClickability(grandAccess);
 		southPanel.changeCardClickability(grandAccess);
 	}
 
@@ -142,5 +136,17 @@ public class MatchPanel extends JPanel implements MatchObserver
 	public void updateBoard()
 	{
 		boardPanel.updateBoard();
+	}
+
+	@Override
+	public void updateSouthPanel()
+	{
+		southPanel.updateSouthPanel();
+	}
+
+	@Override
+	public void updateScoreBoard()
+	{
+		scoreboard.updateScoreBoard();
 	}
 }

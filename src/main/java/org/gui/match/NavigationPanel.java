@@ -4,6 +4,7 @@ import org.controller.MatchController;
 import org.gui.menu.MenuType;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
+import org.gui.windowManager.WindowManager;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
@@ -22,14 +23,16 @@ public class NavigationPanel extends JPanel
 	private static final int BUTTON_HEIGHT = 40;
 	private static final Gallery gallery = Gallery.galleryInstance();
 	private final MatchController matchController;
-	private final MatchPanel matchPanel;
+	private final Update matchPanel;
 
-	private JButton transcriptToClipboard;
-
+	private final JButton transcriptToClipboard;
 
 	boolean buttonIsClickable = true;
 
-	public NavigationPanel(MatchPanel matchPanel, MatchController matchController)
+	public NavigationPanel(
+		Update matchPanel,
+		MatchController matchController,
+		WindowManager windowManager)
 	{
 		this.matchPanel = matchPanel;
 		this.matchController = matchController;
@@ -41,17 +44,17 @@ public class NavigationPanel extends JPanel
 		back.addActionListener(_ ->
 		{
 			matchController.pauseMatch();
-			matchPanel.windowManager().closeSaveSlotsDialog();
-			matchPanel.windowManager().closeManualDialog();
-			matchPanel.windowManager().showMenu(MenuType.MAIN);
+			windowManager.closeSaveSlotsDialog();
+			windowManager.closeManualDialog();
+			windowManager.showMenu(MenuType.MAIN);
 		});
 
 		JButton save = createButton("Spiel speichern");
 		save.setIcon(gallery.getIcon(4));
-		save.addActionListener(_ -> matchPanel.windowManager().showSaveSlots());
+		save.addActionListener(_ -> windowManager.showSaveSlots());
 		JButton rules = createButton("Spielregeln");
 		rules.setIcon(gallery.getIcon(2));
-		rules.addActionListener(_ -> matchPanel.windowManager().showManuel());
+		rules.addActionListener(_ -> windowManager.showManuel());
 		JButton reverse = createButton("Zug zurücksetzen");
 		reverse.setIcon(gallery.getIcon(0));
 		reverse.addActionListener(_ ->
@@ -102,7 +105,7 @@ public class NavigationPanel extends JPanel
 		);
 	}
 
-	JButton configEndTurnButton()
+	private JButton configEndTurnButton()
 	{
 		JButton endTurn = createButton("Zug beenden");
 		endTurn.setIcon(gallery.getIcon(3));
@@ -122,12 +125,12 @@ public class NavigationPanel extends JPanel
 		return endTurn;
 	}
 
-	public void showTranskript()
+	public void showTranscript()
 	{
 		transcriptToClipboard.setVisible(true);
 	}
 
-	JButton createButton(String buttonTxt)
+	private JButton createButton(String buttonTxt)
 	{
 		JButton button = new JButton(buttonTxt);
 		button.setBackground(NavigationPanel.BACKGROUND_BUTTON_COLOR);
@@ -158,7 +161,7 @@ public class NavigationPanel extends JPanel
 		return button;
 	}
 
-	public void changeButtonClickabillity(boolean clickable)
+	public void changeButtonClickability(boolean clickable)
 	{
 		this.buttonIsClickable = clickable;
 	}
