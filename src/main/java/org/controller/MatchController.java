@@ -217,11 +217,11 @@ public class MatchController implements ObserverSubject
 		List<IncompleteMove> selectedComputerMoves = selectComputerMoves();
 		for (IncompleteMove move : selectedComputerMoves)
 		{
-			if(!match.currentPlayerHasWon())
+			Optional<Card> equivalentCard = currentPlayer().loadout()
+				.findEquivalentCard(move.chosenCard().orElseThrow());
+			if(!match.currentPlayerHasWon() && equivalentCard.isPresent())
 			{
-				Card equivalentCard = currentPlayer().loadout()
-					.findEquivalentCard(move.chosenCard().orElseThrow()).orElseThrow();
-				match.currentPlayerPlayCard(equivalentCard, move.targets());
+				match.currentPlayerPlayCard(equivalentCard.get(), move.targets());
 				notifyObservers(UIState.BOT_IS_DELAYING_MOVE);
 			}
 		}
