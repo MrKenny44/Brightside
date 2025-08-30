@@ -14,7 +14,7 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.util.List;
 
-public class FieldPanel extends JPanel
+public class FieldPanel extends JPanel implements Update
 {
 
 	private transient BufferedImage imgEntity = null;
@@ -22,8 +22,8 @@ public class FieldPanel extends JPanel
 
 	private final BoardPanel boardPanel;
 
-	private final int lane;
-	private final int progress;
+	final int lane;
+	final int progress;
 
 	private final transient MatchController matchController;
 	private final transient Gallery gallery = Gallery.galleryInstance();
@@ -31,8 +31,12 @@ public class FieldPanel extends JPanel
 	private boolean showsShipOfCurrentPlayer = false;
 
 
-	public FieldPanel(Update updateMediator, MatchController matchController,
-					  int lane, int progress, BoardPanel board)
+	public FieldPanel(
+		Update updateMediator,
+		MatchController matchController,
+		int lane,
+		int progress,
+		BoardPanel board)
 	{
 		this.matchController = matchController;
 		this.lane = lane;
@@ -41,7 +45,7 @@ public class FieldPanel extends JPanel
 
 		this.markerImage = gallery.markerAtlas.getFirst();
 
-		updateField();
+		updateHover();
 		this.setPreferredSize(new Dimension(board.tileSize, board.tileSize));
 		this.setMinimumSize(new Dimension(board.tileSize, board.tileSize));
 		this.setMaximumSize(new Dimension(board.tileSize, board.tileSize));
@@ -67,14 +71,14 @@ public class FieldPanel extends JPanel
 			@Override
 			public void mouseExited(MouseEvent e)
 			{
-				updateField();
+				updateHover();
 				repaint();
 			}
 		});
 	}
 
 
-	public void updateField()
+	private void updateHover()
 	{
 		Coordinate coordinate = new Coordinate(lane, progress);
 		this.imgEntity = getEntityImg(matchController.board().get(coordinate));
@@ -153,5 +157,29 @@ public class FieldPanel extends JPanel
 		}
 
 		g.drawImage(this.imgEntity, 0,0,boardPanel.tileSize, boardPanel.tileSize, null);
+	}
+
+	@Override
+	public void updateNavigationPanel()
+	{
+		// No children to update
+	}
+
+	@Override
+	public void updateBoard()
+	{
+		updateHover();
+	}
+
+	@Override
+	public void updateSouthPanel()
+	{
+		// No children to update
+	}
+
+	@Override
+	public void updateScoreBoard()
+	{
+		// No children to update
 	}
 }
