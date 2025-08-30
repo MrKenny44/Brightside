@@ -13,12 +13,12 @@ public class BoardPanel extends JPanel
 	private int currentLoop = 0;
 	private final int boardWidth;
 	private final int boardHeight;
-	private final MatchPanel matchPanel;
+	private final Update matchPanel;
 	private final transient MatchController matchController;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	final int tileSize = gallery.scaleWidth(64);
 
-	public BoardPanel(MatchPanel matchPanel, MatchController matchController,
+	public BoardPanel(Update matchPanel, MatchController matchController,
 					  int boardWidth, int boardHeight)
 	{
 		this.matchPanel = matchPanel;

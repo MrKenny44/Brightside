@@ -29,13 +29,11 @@ public class FieldPanel extends JPanel
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	private transient BufferedImage markerImage;
 	private boolean showsShipOfCurrentPlayer = false;
-	private final MatchPanel matchPanel;
 
 
-	public FieldPanel(MatchPanel matchPanel, MatchController matchController,
+	public FieldPanel(Update matchPanel, MatchController matchController,
 					  int lane, int progress, BoardPanel board)
 	{
-		this.matchPanel = matchPanel;
 		this.matchController = matchController;
 		this.lane = lane;
 		this.progress = progress;
