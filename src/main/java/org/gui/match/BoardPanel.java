@@ -64,7 +64,7 @@ public class BoardPanel extends JPanel
 		}
 	}
 
-	public void updateBoardAnimation()
+	public void animateFrame()
 	{
 		updateTile();
 	}

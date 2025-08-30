@@ -203,18 +203,12 @@ class MatchControllerTest
 	void when_hovering_a_card_the_possible_moves_correspond_to_the_move_that_card_enables_instead_of_the_chosen_card()
 	{
 		var steerCard = new Steer();
-		var maneuverCard = new Maneuver();
-		var startingLoadout = new ArrayList<>(List.of(steerCard, maneuverCard));
+		var startingLoadout = new ArrayList<>(List.of((Card)steerCard));
 		var shipPosition = new Coordinate(2,3);
 		var steerTargetPositions
 			= List.of(
 				shipPosition.plus(Direction.FORWARD_RIGHT),
 				shipPosition.plus(Direction.FORWARD_LEFT));
-		var maneuverTargetPositions
-			= List.of(
-				shipPosition
-					.plus(Direction.FORWARD)
-					.plus(Direction.FORWARD));
 		var player = new HumanPlayer(0);
 		var players = new ArrayList<>(List.of((Player)player));
 		var board = new GameBoard(5, 10, new InactiveRockSpawner())
@@ -223,13 +217,10 @@ class MatchControllerTest
 		var match = new Match(startingLoadout, players, board, player);
 		var controller = new MatchController(match);
 
-		controller.chooseCardAndExecuteIfReady(maneuverCard);
 		controller.hoverCard(steerCard);
-
-		assertEquals(steerTargetPositions, controller.possibleTargets());
+		assertEquals(steerTargetPositions, controller.hoveredPossibleTargets());
 
 		controller.stopHoveringCard();
-
-		assertTrue(controller.possibleTargets().isEmpty());
+		assertTrue(controller.hoveredPossibleTargets().isEmpty());
 	}
 }

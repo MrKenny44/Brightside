@@ -4,21 +4,12 @@ import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.scoreboard.Scoreboard;
 import org.gui.windowManager.WindowManager;
-import org.model.board.Coordinate;
-import org.model.player.Player;
-import org.model.cards.Card;
-import org.model.entities.Entity;
 import org.observer.MatchObserver;
 import org.observer.UIState;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
 import java.awt.event.ActionEvent;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 public class MatchPanel extends JPanel implements MatchObserver
 {
@@ -77,7 +68,7 @@ public class MatchPanel extends JPanel implements MatchObserver
 		this.add(southPanel, BorderLayout.SOUTH);
 		this.add(scoreboard, BorderLayout.EAST);
 
-		tileChangeTimer = new Timer(LOAD_DELAY, (ActionEvent _) -> this.updateBoardAnimation());
+		tileChangeTimer = new Timer(LOAD_DELAY, (ActionEvent _) -> this.animateBoard());
 		tileChangeTimer.start();
 
 	}
@@ -89,87 +80,18 @@ public class MatchPanel extends JPanel implements MatchObserver
 		g.drawImage(gallery.backgrounds.getFirst(), 0, 0, getWidth(), getHeight(), this);
 	}
 
-	public Player currentPlayer()
-	{
-		return this.controller.currentPlayer();
-	}
-
-	public List<Coordinate> possibleTargets()
-	{
-		return this.controller.possibleTargets();
-	}
-
-	public Map<Coordinate, Entity> board()
-	{
-		return this.controller.board();
-	}
-
-	public List<Card> currentHand()
-	{
-		return this.controller.currentHand();
-	}
-
-	public List<Coordinate> hoverTargets()
-	{
-		return controller.possibleTargets();
-	}
-
 	public WindowManager windowManager()
 	{
 		return this.windowManager;
 	}
 
-	public void chooseCardAndExecuteIfReady(Card card)
+	public void animateBoard()
 	{
-		this.controller.chooseCardAndExecuteIfReady(card);
-		this.updateAll();
-	}
-
-	public void chooseTargetAnsExecuteIfReady(Coordinate target)
-	{
-		controller.chooseTargetAndExecuteMoveIfReady(target);
-		this.updateAll();
-	}
-
-	public void resetTurn()
-	{
-		this.controller.resetTurn();
-		this.updateAll();
-	}
-
-	public void endTurn()
-	{
-		this.controller.endTurn();
-		this.updateAll();
-	}
-
-	public void transcriptToClipboard()
-	{
-		String transkript = controller.getTranscript();
-		if (transkript.isEmpty())
-		{
-			transkript = "Bitte beenden Sie zuerst den Zug, bevor Sie das Transkript kopieren";
-		}
-		StringSelection stringSelection = new StringSelection(transkript);
-		Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
-		clipboard.setContents(stringSelection, null);
-
-		JOptionPane.showMessageDialog(
-				this,
-				"Das Transkript befindet sich nun in der Zwischenablage",
-				"Transkript",
-				JOptionPane.INFORMATION_MESSAGE
-		);
-	}
-
-	public void updateBoardAnimation()
-	{
-		boardPanel.updateBoardAnimation();
+		boardPanel.animateFrame();
 	}
 
 	public void updateAll()
 	{
-		stopHoveringCard();
 		boardPanel.updateBoard();
 		southPanel.updateSouthPanel();
 		scoreboard.update();
@@ -205,27 +127,20 @@ public class MatchPanel extends JPanel implements MatchObserver
 		}
 	}
 
-	void toggleGUIElements(boolean grandAccess)
+	private void toggleGUIElements(boolean grandAccess)
 	{
 		navPanel.changeButtonClickabillity(grandAccess);
 		southPanel.changeCardClickability(grandAccess);
 	}
 
-	public String latestTranscriptInput()
+	private String latestTranscriptInput()
 	{
 		String[] eachLine = controller.getTranscript().split("\n");
 		return eachLine[eachLine.length - 1];
 	}
 
-	public void stopHoveringCard()
+	public void updateBoard()
 	{
-		controller.stopHoveringCard();
-		boardPanel.updateBoard();
-	}
-
-	public void hoverCard(Card card)
-	{
-		controller.hoverCard(card);
 		boardPanel.updateBoard();
 	}
 }

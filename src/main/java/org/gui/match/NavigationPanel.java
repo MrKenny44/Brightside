@@ -8,6 +8,8 @@ import org.gui.assets.GameFonts;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -57,7 +59,8 @@ public class NavigationPanel extends JPanel
 			if(buttonIsClickable && !matchController.isGameOver())
 			{
 				reverse.setBackground(new Color(86, 215, 97));
-				matchPanel.resetTurn();
+				matchController.resetTurn();
+				matchPanel.updateAll();
 			}
 			else
 			{
@@ -69,7 +72,7 @@ public class NavigationPanel extends JPanel
 
 		transcriptToClipboard = createButton("Transkript");
 		transcriptToClipboard.setIcon(gallery.getIcon(5)); // choose your icon
-		transcriptToClipboard.addActionListener(_ -> matchPanel.transcriptToClipboard());
+		transcriptToClipboard.addActionListener(_ -> transcriptToClipboard());
 		transcriptToClipboard.setVisible(false);
 
 		this.add(back);
@@ -78,6 +81,25 @@ public class NavigationPanel extends JPanel
 		this.add(reverse);
 		this.add(endTurn);
 		this.add(transcriptToClipboard);
+	}
+
+	private void transcriptToClipboard()
+	{
+		String transcript = matchController.getTranscript();
+		if(transcript.isEmpty())
+		{
+			transcript = "Bitte beenden Sie zuerst den Zug, bevor Sie das Transkript kopieren";
+		}
+		StringSelection stringSelection = new StringSelection(transcript);
+		Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+		clipboard.setContents(stringSelection, null);
+
+		JOptionPane.showMessageDialog(
+				this,
+				"Das Transkript befindet sich nun in der Zwischenablage",
+				"Transkript",
+				JOptionPane.INFORMATION_MESSAGE
+		);
 	}
 
 	JButton configEndTurnButton()
@@ -89,7 +111,8 @@ public class NavigationPanel extends JPanel
 			if (buttonIsClickable && !matchController.isGameOver())
 			{
 				endTurn.setBackground(new Color(86, 215, 97));
-				matchPanel.endTurn();
+				matchController.endTurn();
+				matchPanel.updateAll();
 			}
 			else
 			{

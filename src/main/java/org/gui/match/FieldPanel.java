@@ -54,7 +54,9 @@ public class FieldPanel extends JPanel
 			public void mousePressed(MouseEvent e)
 			{
 				super.mousePressed(e);
-				matchPanel.chooseTargetAnsExecuteIfReady(new Coordinate(lane, progress));
+				var target = new Coordinate(lane, progress);
+				matchController.chooseTargetAndExecuteMoveIfReady(target);
+				matchPanel.updateAll();
 			}
 
 			@Override
@@ -76,14 +78,17 @@ public class FieldPanel extends JPanel
 
 	public void updateField()
 	{
-		Coordinate c = new Coordinate(lane, progress);
-		this.imgEntity = getEntityImg(matchPanel.board().get(c));
+		Coordinate coordinate = new Coordinate(lane, progress);
+		this.imgEntity = getEntityImg(matchController.board().get(coordinate));
 
 		List<Coordinate> possibleTargets = matchController.possibleTargets();
-		List<Coordinate> hoverTargets = matchPanel.hoverTargets();
 
-		if ((possibleTargets != null && possibleTargets.contains(c))
-				|| (hoverTargets != null && hoverTargets.contains(c)))
+		if(possibleTargets.isEmpty())
+		{
+			possibleTargets = matchController.hoveredPossibleTargets();
+		}
+
+		if(possibleTargets.contains(coordinate))
 		{
 			markerImage = gallery.markerAtlas.get(2);
 			this.setCursor(new Cursor(Cursor.HAND_CURSOR));

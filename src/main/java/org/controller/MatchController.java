@@ -138,8 +138,6 @@ public class MatchController implements ObserverSubject
 			return;
 		}
 
-		stopHoveringCard();
-
 		ongoingMove.chooseCard(chosenCard);
 
 		if (ongoingMove.isNowComplete())
@@ -184,7 +182,6 @@ public class MatchController implements ObserverSubject
 
 	public void hoverCard(Card card)
 	{
-		resetOngoingMove();
 		hoveredCard = Optional.of(card);
 	}
 
@@ -268,28 +265,25 @@ public class MatchController implements ObserverSubject
 
 	public List<Coordinate> possibleTargets()
 	{
-		if(hoveredCard.isPresent())
-		{
-			return hoveredCard
-				.get()
-				.possibleTargets(
-					match.board(),
-					match.currentPlayerPosition(),
-					match.currentTurn());
-		}
-
 		var chosenCard = ongoingMove.chosenCard();
-		if(chosenCard.isPresent())
-		{
-			return chosenCard
-				.get()
-				.possibleTargets(
-					match.board(),
-					match.currentPlayerPosition(),
-					match.currentTurn());
-		}
+		return chosenCard
+			.map(this::possibleTargetsForCard)
+			.orElse(new ArrayList<>(0));
+	}
 
-		return new ArrayList<>(0);
+	public List<Coordinate> hoveredPossibleTargets()
+	{
+		return hoveredCard
+			.map(this::possibleTargetsForCard)
+			.orElse(new ArrayList<>(0));
+	}
+
+	private List<Coordinate> possibleTargetsForCard(Card card)
+	{
+		return card.possibleTargets(
+			match.board(),
+			match.currentPlayerPosition(),
+			match.currentTurn());
 	}
 
 	public boolean moveInProgressIsImpossible()
