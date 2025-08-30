@@ -76,7 +76,8 @@ public class CardPanel extends JPanel implements MouseListener
 	}
 
 	@Override
-	public void mouseEntered(MouseEvent e) {
+	public void mouseEntered(MouseEvent e)
+	{
 		setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		hovered = true;
 		hoverTimer.restart();
@@ -84,7 +85,8 @@ public class CardPanel extends JPanel implements MouseListener
 	}
 
 	@Override
-	public void mouseExited(MouseEvent e) {
+	public void mouseExited(MouseEvent e)
+	{
 		setCursor(Cursor.getDefaultCursor());
 		hovered = false;
 		hoverTimer.stop();
@@ -94,7 +96,8 @@ public class CardPanel extends JPanel implements MouseListener
 	}
 
 	@Override
-	protected void paintComponent(Graphics g) {
+	protected void paintComponent(Graphics g)
+	{
 		super.paintComponent(g);
 		int y = HOVER_DISTANCE;
 
