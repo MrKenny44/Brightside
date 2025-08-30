@@ -144,6 +144,7 @@ class MatchControllerTest
 		matchController.chooseCardAndExecuteIfReady(new Steer());
 		matchController.chooseTargetAndExecuteMoveIfReady(matchController
 			.possibleTargets()
+			.orElseThrow()
 			.getFirst());
 
 		assertTrue(matchController.chosenCard().isEmpty());
@@ -196,7 +197,7 @@ class MatchControllerTest
 
 		controller.chooseCardAndExecuteIfReady(steerCard);
 
-		assertEquals(expectedTargetPositions, controller.possibleTargets());
+		assertEquals(expectedTargetPositions, controller.possibleTargets().orElseThrow());
 	}
 
 	@Test
@@ -218,7 +219,7 @@ class MatchControllerTest
 		var controller = new MatchController(match);
 
 		controller.hoverCard(steerCard);
-		assertEquals(steerTargetPositions, controller.hoveredPossibleTargets());
+		assertEquals(steerTargetPositions, controller.hoveredPossibleTargets().orElseThrow());
 
 		controller.stopHoveringCard();
 		assertTrue(controller.hoveredPossibleTargets().isEmpty());

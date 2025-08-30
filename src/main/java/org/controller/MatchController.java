@@ -122,6 +122,7 @@ public class MatchController implements ObserverSubject
 		Coordinate[] targetsOfMove = ongoingMove.targets();
 		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
 		resetOngoingMove();
+		stopHoveringCard();
 
 		notifyObservers(UIState.PLAYER_IS_CHOOSING_ACTION);
 
@@ -198,6 +199,7 @@ public class MatchController implements ObserverSubject
 		}
 		match.endTurn();
 		resetOngoingMove();
+		stopHoveringCard();
 		if(isGameOver())
 		{
 			notifyObservers(UIState.MATCH_IS_OVER);
@@ -233,9 +235,9 @@ public class MatchController implements ObserverSubject
 		List<IncompleteMove> selectedComputerMoves = tr.result();
 		if(selectedComputerMoves.isEmpty())
 		{
-			boardStatistics().ifPresent((stats) -> stats.incrementInactiveTurns(currentTurn()));
+			boardStatistics().ifPresent(stats -> stats.incrementInactiveTurns(currentTurn()));
 		}
-		boardStatistics().ifPresent((stats)
+		boardStatistics().ifPresent(stats
 			-> stats.collectProcessingTime(currentTurn(), tr.millis()));
 		return selectedComputerMoves;
 	}
@@ -263,19 +265,17 @@ public class MatchController implements ObserverSubject
 		return currentPlayer().hand();
 	}
 
-	public List<Coordinate> possibleTargets()
+	public Optional<List<Coordinate>> possibleTargets()
 	{
 		var chosenCard = ongoingMove.chosenCard();
 		return chosenCard
-			.map(this::possibleTargetsForCard)
-			.orElse(new ArrayList<>(0));
+			.map(this::possibleTargetsForCard);
 	}
 
-	public List<Coordinate> hoveredPossibleTargets()
+	public Optional<List<Coordinate>> hoveredPossibleTargets()
 	{
 		return hoveredCard
-			.map(this::possibleTargetsForCard)
-			.orElse(new ArrayList<>(0));
+			.map(this::possibleTargetsForCard);
 	}
 
 	private List<Coordinate> possibleTargetsForCard(Card card)
@@ -288,7 +288,14 @@ public class MatchController implements ObserverSubject
 
 	public boolean moveInProgressIsImpossible()
 	{
-		return possibleTargets().size() < ongoingMove.totalRequiredTargets();
+		if(possibleTargets().isPresent())
+		{
+			return possibleTargets().get().size() < ongoingMove.totalRequiredTargets();
+		}
+		else
+		{
+			return false;
+		}
 	}
 
 	public Optional<Card> chosenCard()

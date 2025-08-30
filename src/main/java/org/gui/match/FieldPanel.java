@@ -81,14 +81,12 @@ public class FieldPanel extends JPanel
 		Coordinate coordinate = new Coordinate(lane, progress);
 		this.imgEntity = getEntityImg(matchController.board().get(coordinate));
 
-		List<Coordinate> possibleTargets = matchController.possibleTargets();
+		var highlightedTargets
+			= matchController.hoveredPossibleTargets()
+				.orElse(matchController.possibleTargets()
+					.orElse(List.of()));
 
-		if(possibleTargets.isEmpty())
-		{
-			possibleTargets = matchController.hoveredPossibleTargets();
-		}
-
-		if(possibleTargets.contains(coordinate))
+		if(highlightedTargets.contains(coordinate))
 		{
 			markerImage = gallery.markerAtlas.get(2);
 			this.setCursor(new Cursor(Cursor.HAND_CURSOR));

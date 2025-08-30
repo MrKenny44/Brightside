@@ -140,7 +140,9 @@ public class ConsoleUI implements MatchObserver
         {
             String coord = scanner.next();
             Set<String> possiblesAnnotations
-                = getCoordinatesAsTranscriptAnnotation(controller.possibleTargets());
+                = getCoordinatesAsTranscriptAnnotation(
+                	controller.possibleTargets()
+						.orElse(List.of()));
             if(possiblesAnnotations.contains(coord))
             {
                 int lane = (char) (coord.charAt(0) - 65 + 1);
@@ -293,7 +295,10 @@ public class ConsoleUI implements MatchObserver
     private void showCoordNeeded()
     {
         int amount = controller.stillRequiredTargets();
-        Set<String> possibles = getCoordinatesAsTranscriptAnnotation(controller.possibleTargets());
+        Set<String> possibles
+        	= getCoordinatesAsTranscriptAnnotation(
+        		controller.possibleTargets()
+					.orElse(List.of()));
         Printer.printPossibleTargets(amount, possibles);
         Printer.printBackOption();
     }
