@@ -288,8 +288,4 @@ public class Printer
         String[] eachLine = transcript.split("\n");
         return eachLine[eachLine.length - 1];
     }
-
-
-
-
 }

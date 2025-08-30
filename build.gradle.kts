@@ -89,4 +89,6 @@ tasks.register<JavaExec>("simulate") {
 
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("org.keyfigures.PlayerKeyFigureSystem")
+
+    standardInput = System.`in`
 }

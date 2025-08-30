@@ -1,7 +1,5 @@
 package org.keyfigures;
 
-import org.botconfig.BotConfigElement;
-import org.botconfig.BotConfigLoader;
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
 import org.model.board.stats.BoardStatistics;
@@ -9,28 +7,19 @@ import org.model.board.stats.StatHolder;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
-import org.model.player.AdaptiveBot;
-import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
+import org.util.StopwatchUtils;
 
+import java.time.Duration;
 import java.util.*;
 
 import static org.keyfigures.PlayerKeyFigure.*;
 
 public class PlayerKeyFigureSystem
 {
-    int iterations;
-    List<ComputerPlayer> selectedComputerPlayers;
-    CSVCreator csv;
-
-    private final String printPrefix = "KeyFigureSystem: \t";
-
-    /// # Folgende Bots existieren:
-    /// - Closed: Navi Pirat
-    /// - TurnBased: Mal-so-mal-so Zwei Drittel Terror
-    /// - Vicinity/Card: Leuchtturm Tunnelblick Stratege
-    /// - WaitForOpportunity: KomBo
-    /// - PhaseDriven: Spätzünder Spielverderber Zweistein
+    private final int iterations;
+    private final List<ComputerPlayer> selectedComputerPlayers;
+    private final CSVCreator csv;
 
     public PlayerKeyFigureSystem(int iterations, List<ComputerPlayer> cpuPlayers)
     {
@@ -41,19 +30,12 @@ public class PlayerKeyFigureSystem
 
     public static void main(String[] args)
     {
-        /*List<ComputerPlayer> cpuPlayers
-            = selectCPUPlayersOnlyIncludes(List.of(
-                "Navi", "Pirat",
-            "Leuchtturm", "Spielverderber",
-            "Mal-so-mal-so", "Tunnelblick", "KomBo")); */
-        List<ComputerPlayer> cpuPlayers
-            = selectCPUPlayersOnlyIncludes(List.of("Navi", "Spätzünder",
-                "Stratege", "Zwei Drittel Terror"));
-        //cpuPlayers.addAll(selectCPUPlayersOnlyIncludes(Collections.singletonList("KomBo")));
-        //List<ComputerPlayer> cpuPlayers = selectAllClosedBots();
-        //List<ComputerPlayer> cpuPlayers = selectAllPossibleAdaptiveBots();
-        //List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(30, cpuPlayers);
+        InputDecoder decoder = new InputDecoder();
+        decoder.start();
+        int iterations = decoder.iterations;
+        List<ComputerPlayer> cpuPlayers = decoder.selectedCPUPlayers;
+
+        PlayerKeyFigureSystem keyFigureSystem = new PlayerKeyFigureSystem(iterations, cpuPlayers);
         keyFigureSystem.runSimulations();
     }
 
@@ -61,36 +43,71 @@ public class PlayerKeyFigureSystem
     {
         int currentIteration = 1;
         createCSVFile();
-        while(currentIteration <= iterations)
+        while (currentIteration <= iterations)
         {
-            System.out.println(printPrefix + "Playing Game Nr " + currentIteration);
+            logHeader(currentIteration);
 
             MatchController controller = setupMatchAndController();
             controller.startMatch();
 
-            while (!controller.isGameOver())
-            {
-                Thread.onSpinWait();
-            }
+            StopwatchUtils.TimedResult<Void> tr
+                = StopwatchUtils.time(() -> waitForGameOver(controller));
+
+            int remainingIterations = iterations - currentIteration;
+            logRuntime(tr.millis(), remainingIterations);
 
             BoardStatistics statistics = controller.boardStatistics().orElseThrow();
             extractStatisticsAndWriteCSV(statistics, currentIteration);
 
+            logCSV(currentIteration);
+
             currentIteration++;
         }
+
         csv.closeWriter();
-        System.out.println(printPrefix + "Finished  " + iterations + " iterations");
+        System.out.println(" KeyFigureSystem > Finished " + iterations + " iterations");
+        System.out.println("-------------------------------------------------");
+
         System.exit(0);
     }
 
+    private String formattedRemainingTime(long  iterationRuntimeMs, int remainingIterations)
+    {
+        Duration duration = Duration.ofMillis(iterationRuntimeMs * remainingIterations);
+        long hh = duration.toHours();
+        long mm = duration.toMinutesPart();
+        long ss = duration.toSecondsPart();
+        long ms = duration.toMillisPart();
+        return String.format("%02dH:%02dM:%02dS:%02dMS", hh, mm, ss, ms);
+    }
 
+    private String formattedRuntime(long  iterationRuntimeMs)
+    {
+        Duration duration = Duration.ofMillis(iterationRuntimeMs);
+        long hh = duration.toHours();
+        long mm = duration.toMinutesPart();
+        long ss = duration.toSecondsPart();
+        long ms = duration.toMillisPart();
+        return String.format("%02dH:%02dM:%02dS:%02dMS", hh, mm, ss, ms);
+    }
+
+    private void waitForGameOver(MatchController controller)
+    {
+        while (!controller.isGameOver())
+        {
+            Thread.onSpinWait();
+        }
+    }
 
     private void createCSVFile()
     {
-        System.out.println(printPrefix + "Creating CSV file");
+        System.out.println("\n-------------------------------------------------");
+        System.out.println(" KeyFigureSystem");
+        System.out.println("-------------------------------------------------");
+        System.out.println(" > Creating CSV file");
         String[] keys = PlayerKeyFigure.stringValues();
         csv.createCSVFile(keys);
-        System.out.println(printPrefix + "CSV file has been created!");
+        System.out.println(" > CSV file has been created!");
     }
 
 
@@ -110,6 +127,9 @@ public class PlayerKeyFigureSystem
             playerKeyFigures[NAME.ordinal()] = playerName;
             playerKeyFigures[ITERATION.ordinal()] = currentIteration + "";
             playerKeyFigures[PLACE.ordinal()] = holder.place() + "";
+            playerKeyFigures[AVG_PLACE.ordinal()] = holder.averagePlaceDuringMatch() + "";
+            playerKeyFigures[AVG_PLACE_IN_ACTIVES.ordinal()] = holder.averagePlaceInActives() + "";
+            playerKeyFigures[TIMES_PLAYER_LEAD.ordinal()] = holder.amountOfLeadingPositions() + "";
             playerKeyFigures[MEAN_PROCESSING_TIME.ordinal()] = holder.meanProcessingTime() + "";
             playerKeyFigures[MEDIAN_PROCESSING_TIME.ordinal()] = holder.medianProcessingTime() + "";
             playerKeyFigures[Q3_PROCESSING_TIME.ordinal()] = holder.q3ProcessingTime() + "";
@@ -131,8 +151,6 @@ public class PlayerKeyFigureSystem
             values[currStatisticIndex] = playerKeyFigures;
             currStatisticIndex++;
         }
-        System.out.println(printPrefix
-            + "Writing CSV file records for iteration: " + currentIteration);
         csv.writeLineByLine(values, false, false);
     }
 
@@ -165,75 +183,25 @@ public class PlayerKeyFigureSystem
         return new MatchController(match, 0);
     }
 
-    private static List<ComputerPlayer> selectCPUPlayersWithExclusion(List<String> excludedNames)
+    private void logHeader(int currentIteration)
     {
-        List<ComputerPlayer> cpuPlayers = new ArrayList<>();
-        BotConfigLoader config = new BotConfigLoader();
-        for (BotConfigElement bot : config.elements())
-        {
-            if(!excludedNames.contains(bot.displayName()))
-            {
-                ComputerPlayer cpu = bot.createComputerPlayer();
-                cpuPlayers.add(cpu);
-            }
-        }
-        return cpuPlayers;
+        System.out.println("\n-------------------------------------------------");
+        System.out.println(" KeyFigureSystem");
+        System.out.println("-------------------------------------------------");
+        System.out.printf(" > Playing Game:              %d / %d%n", currentIteration, iterations);
     }
 
-    private static List<ComputerPlayer> selectCPUPlayersOnlyIncludes(List<String> includedNames)
+    private void logRuntime(long runtimeMs, int remainingIterations)
     {
-        List<ComputerPlayer> cpuPlayers = new ArrayList<>();
-        BotConfigLoader config = new BotConfigLoader();
-        for (BotConfigElement bot : config.elements())
-        {
-            if(includedNames.contains(bot.displayName()))
-            {
-                ComputerPlayer cpu = bot.createComputerPlayer();
-                cpuPlayers.add(cpu);
-            }
-        }
-        return cpuPlayers;
+        System.out.printf(" > Runtime:                   %s%n", formattedRuntime(runtimeMs));
+        System.out.printf(" > Estimated remaining time:  %s%n",
+            formattedRemainingTime(runtimeMs, remainingIterations));
     }
 
-
-
-    private static List<ComputerPlayer> selectAllCPUPlayers()
+    private void logCSV(int currentIteration)
     {
-        List<ComputerPlayer> cpuPlayers = new ArrayList<>();
-        BotConfigLoader config = new BotConfigLoader();
-        for (BotConfigElement bot : config.elements())
-        {
-            ComputerPlayer cpu = bot.createComputerPlayer();
-            cpuPlayers.add(cpu);
-        }
-        return cpuPlayers;
+        System.out.printf(" > Writing CSV records for:   Iteration %d%n", currentIteration);
+        System.out.println("-------------------------------------------------");
     }
 
-    private static List<ComputerPlayer> selectAllClosedBots()
-    {
-        List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        List<ComputerPlayer> selected = new ArrayList<>();
-        for (ComputerPlayer bot : cpuPlayers)
-        {
-            if (bot instanceof ClosedBot)
-            {
-                selected.add(bot);
-            }
-        }
-        return selected;
-    }
-
-    private static List<ComputerPlayer> selectAllPAdaptiveBots()
-    {
-        List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-        List<ComputerPlayer> selected = new ArrayList<>();
-        for (ComputerPlayer bot : cpuPlayers)
-        {
-            if (bot instanceof AdaptiveBot)
-            {
-                selected.add(bot);
-            }
-        }
-        return selected;
-    }
 }

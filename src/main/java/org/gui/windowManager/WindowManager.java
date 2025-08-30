@@ -2,9 +2,8 @@ package org.gui.windowManager;
 
 import org.controller.MatchController;
 import org.gui.manual.Manual;
-import org.gui.match.MatchFrame;
 import org.gui.match.saveSlots.SaveSlotsDialog;
-import org.gui.menu.MenuFrame;
+import org.gui.mainFrame.MainFrame;
 import org.gui.menu.MenuType;
 import org.gui.menu.loadSlots.LoadSlotsDialog;
 import org.model.board.RockSpawner;
@@ -14,7 +13,6 @@ import org.saveload.FileSave;
 import org.saveload.Persistence;
 import org.saveload.SlotSave;
 import javax.swing.*;
-import java.awt.*;
 import java.io.File;
 
 import java.util.List;
@@ -22,12 +20,8 @@ import java.util.List;
 public class WindowManager
 {
 	private MatchController controller;
-	private MenuFrame menuFrame = null;
-	private MatchFrame matchFrame = null;
+	private MainFrame mainFrame = null;
 	private final SlotSave slotSave;
-
-	final int windowWidth = Math.min(1200, Toolkit.getDefaultToolkit().getScreenSize().width);
-	final int windowHeight = Math.min(800, Toolkit.getDefaultToolkit().getScreenSize().height);
 
 	JDialog saveSlotsDialog;
 	JDialog loadSlotsDialog;
@@ -38,39 +32,21 @@ public class WindowManager
 	public WindowManager()
 	{
 		this.slotSave = new SlotSave();
-	}
-
-	private void createMenu()
-	{
-		menuFrame = new MenuFrame(this);
-		menuFrame.setSize(1200,650);
-		menuFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		mainFrame = new MainFrame(this);
+		mainFrame.setSize(1200,650);
+		mainFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 	}
 
 	public void createGame()
 	{
-		int progress = controller.maxProgress();
-		int lane = controller.maxLane();
-
-		this.matchFrame = new MatchFrame(this, this.controller, progress, lane);
-		this.matchFrame.setSize(this.windowWidth, this.windowHeight);
-		showMatch();
+		mainFrame.setupGame(controller);
 		controller.startMatch();
 	}
 
 	public void showMenu(MenuType menu)
 	{
-		if (doesMatchExist())
-		{
-			matchFrame.setVisible(false);
-		}
-
-		if(!doesMenuExist())
-		{
-			createMenu();
-		}
-		menuFrame.setupMenu(menu);
-		menuFrame.setVisible(true);
+		mainFrame.setupMenu(menu);
+		mainFrame.setVisible(true);
   	}
 
 	public void showSaveSlots()
@@ -104,27 +80,10 @@ public class WindowManager
 		}
 	}
 
-	public void showMatch()
-	{
-		if (doesMatchExist())
-		{
-			matchFrame.setVisible(true);
-		}
-		else
-		{
-			createGame();
-			matchFrame.setVisible(true);
-		}
-
-		if (doesMenuExist())
-		{
-			menuFrame.setVisible(false);
-		}
-	}
 
 	public void showGameSettings()
 	{
-		menuFrame.setupSettings();
+		mainFrame.setupSettings();
 	}
 
 	public void saveGame(String slotDigit)
@@ -172,7 +131,7 @@ public class WindowManager
 		{
 			this.controller = new MatchController(slotSave.load(filename));
 		}
-		catch (RuntimeException e)
+		catch (RuntimeException _)
 		{
 			JOptionPane.showMessageDialog(null,
 					"Speicherstand ist beschädigt.",
@@ -203,16 +162,6 @@ public class WindowManager
 		String filename = "saveSlot" + slotDigit + ".json";
 		File file = new File(SlotSave.SAVE_FOLDER + "/" + filename);
 		return file.delete();
-	}
-
-	private boolean doesMenuExist ()
-	{
-		return menuFrame != null;
-	}
-
-	public boolean doesMatchExist ()
-	{
-		return matchFrame != null;
 	}
 
 	public void gameSettings(
@@ -260,15 +209,6 @@ public class WindowManager
 		{
 			settings.dispose();
 			settings = null;
-		}
-	}
-
-	public void closeMatch()
-	{
-		if (matchFrame != null)
-		{
-			matchFrame.dispose();
-			matchFrame = null;
 		}
 	}
 

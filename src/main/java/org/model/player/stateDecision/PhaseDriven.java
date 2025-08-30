@@ -20,8 +20,11 @@ public class PhaseDriven implements StateDecider
     public BotState decideOnState(Match match)
     {
         int playerProgress = match.currentPlayerPosition().progress();
-        int phaseRange = (int) Math.ceil((double) match.maxProgress() / stateDeciders.size());
-        int idx = playerProgress / phaseRange;
+        int phaseRange = phaseRange(match);
+        int idx = playerProgress % phaseRange == 0
+            ? playerProgress / phaseRange - 1
+            : playerProgress / phaseRange;
+
         if (idx >= stateDeciders.size())
         {
             idx = stateDeciders.size() - 1;
@@ -39,6 +42,11 @@ public class PhaseDriven implements StateDecider
     public List<StateDecider> stateDeciders()
     {
         return stateDeciders;
+    }
+
+    int phaseRange(Match match)
+    {
+        return match.maxProgress() / stateDeciders.size();
     }
 
 

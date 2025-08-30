@@ -13,6 +13,7 @@ import org.observer.UIState;
 import org.saveload.Persistence;
 import org.util.StopwatchUtils;
 
+import javax.swing.*;
 import java.util.*;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -34,6 +35,7 @@ public class MatchController implements ObserverSubject
 	private final Caretaker matchCaretaker;
 
 	private IncompleteMove ongoingMove = new IncompleteMove();
+	private Optional<Card> hoveredCard = Optional.empty();
 
 	private int botSchedulingDelayMS = 1000;
 
@@ -88,18 +90,13 @@ public class MatchController implements ObserverSubject
 		}
 		else
 		{
-			boardStatistics().ifPresent((stats) -> stats.incrementTurnsPlayed(currentTurn()));
 			if (currentPlayerIsComputer())
 			{
 				notifyObservers(UIState.BOT_IS_COMPUTING);
 				computerPlayerProcessing = true;
-				//SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
-				//					botSchedulingDelayMS,
-				//					TimeUnit.MILLISECONDS));
-
-				botExecutor.schedule(this::handleComputerPlayer,
-					botSchedulingDelayMS,
-					TimeUnit.MILLISECONDS);
+				SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
+									botSchedulingDelayMS,
+									TimeUnit.MILLISECONDS));
 			}
 			else
 			{
@@ -140,6 +137,8 @@ public class MatchController implements ObserverSubject
 		{
 			return;
 		}
+
+		stopHoveringCard();
 
 		ongoingMove.chooseCard(chosenCard);
 
@@ -183,6 +182,16 @@ public class MatchController implements ObserverSubject
 		ongoingMove = new IncompleteMove();
 	}
 
+	public void hoverCard(Card card)
+	{
+		hoveredCard = Optional.of(card);
+	}
+
+	public void stopHoveringCard()
+	{
+		hoveredCard = Optional.empty();
+	}
+
 	public void endTurn()
 	{
 		if(isPaused)
@@ -211,14 +220,13 @@ public class MatchController implements ObserverSubject
 			if(!match.currentPlayerHasWon())
 			{
 				Card equivalentCard = currentPlayer().loadout()
-					.findEquivalentCard(move.chosenCard().orElseThrow());
+					.findEquivalentCard(move.chosenCard().orElseThrow()).orElseThrow();
 				match.currentPlayerPlayCard(equivalentCard, move.targets());
 				notifyObservers(UIState.BOT_IS_DELAYING_MOVE);
 			}
 		}
 		endTurn();
 	}
-
 
 	private List<IncompleteMove> selectComputerMoves()
 	{
@@ -267,15 +275,29 @@ public class MatchController implements ObserverSubject
 
 	public List<Coordinate> possibleTargets()
 	{
-		return ongoingMove
-			.chosenCard()
-			.map(
-				card ->
-					card.possibleTargets(
-						match.board(),
-						match.currentPlayerPosition(),
-						match.currentTurn()))
-			.orElse(new ArrayList<>(0));
+		var chosenCard = ongoingMove.chosenCard();
+		if(chosenCard.isPresent())
+		{
+			return chosenCard
+				.get()
+				.possibleTargets(
+					match.board(),
+					match.currentPlayerPosition(),
+					match.currentTurn());
+		}
+		else if(hoveredCard.isPresent())
+		{
+			return hoveredCard
+				.get()
+				.possibleTargets(
+					match.board(),
+					match.currentPlayerPosition(),
+					match.currentTurn());
+		}
+		else
+		{
+			return new ArrayList<>(0);
+		}
 	}
 
 	public boolean moveInProgressIsImpossible()

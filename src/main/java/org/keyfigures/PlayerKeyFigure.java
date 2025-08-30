@@ -5,6 +5,9 @@ public enum PlayerKeyFigure
 	NAME,
 	ITERATION,
 	PLACE,
+	AVG_PLACE,
+	AVG_PLACE_IN_ACTIVES,
+	TIMES_PLAYER_LEAD,
 	MEAN_PROCESSING_TIME,
 	MEDIAN_PROCESSING_TIME,
 	Q3_PROCESSING_TIME,
@@ -28,7 +31,8 @@ public enum PlayerKeyFigure
 	RAM_MOVES,
 	MANEUVER_MOVES,
 	STEER_MOVES,
-	HOOK_MOVES;
+	HOOK_MOVES
+	;
 
 	/* average ranking during match
 	 * amount of times a bot has been first

@@ -4,8 +4,8 @@ import org.gui.windowManager.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 
-import static org.gui.util.LayoutUtils.*;
-import static org.gui.util.GameFonts.MENU_FONT;
+import static org.gui.assets.LayoutUtils.*;
+import static org.gui.assets.GameFonts.MENU_FONT;
 
 
 public class LocalPanel extends JPanel
@@ -68,7 +68,6 @@ public class LocalPanel extends JPanel
 	private void startNewGame()
 	{
 		windowManager.closeLoadSlotsDialog();
-		windowManager.closeMatch();
 		windowManager.showGameSettings();
 	}
 

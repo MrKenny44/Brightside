@@ -1,8 +1,8 @@
 package org.gui.menu;
 
-import org.gui.util.Gallery;
-import org.gui.util.GameFonts;
-import org.gui.util.LayoutUtils;
+import org.gui.assets.Gallery;
+import org.gui.assets.GameFonts;
+import org.gui.assets.LayoutUtils;
 import org.botconfig.BotConfigElement;
 import org.botconfig.BotConfigLoader;
 import org.gui.windowManager.WindowManager;
@@ -17,22 +17,22 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
-import static org.gui.util.GameFonts.MENU_FONT;
-import static org.gui.util.LayoutUtils.*;
+import static org.gui.assets.GameFonts.MENU_FONT;
+import static org.gui.assets.LayoutUtils.*;
 
 public class MatchConfigPanel extends JPanel
 {
-    private final int maxLaneSize = Setup.maximumBoardLane;
-    private final int maxProgressSize = Setup.maximumBoardProgress;
-    private HashMap<String, RockSpawner> rockSpawnerPossibilities;
-    private List<BotConfigElement> botConfigurations;
+    private static final int MAX_LANE_SIZE = Setup.maximumBoardLane;
+    private static final int MAX_PROGRESS_SIZE = Setup.maximumBoardProgress;
+    private final transient  HashMap<String, RockSpawner> rockSpawnerPossibilities;
+    private transient List<BotConfigElement> botConfigurations;
     private List<JComboBox<String>> selectedCPUValues = new ArrayList<>();
 
     private int lanes = Setup.minimumBoardLane;
     private int progress = Setup.minimumBoardProgress;
     private int playerAmount = Setup.minimumPlayerAmount;
-    private List<ComputerPlayer> computerPlayerList = new ArrayList<>();
-    private RockSpawner rockSpawner = new BalancedRockSpawner();
+    private final List<ComputerPlayer> computerPlayerList = new ArrayList<>();
+    private transient RockSpawner rockSpawner = new BalancedRockSpawner();
     private boolean randomizedTurnOrder = false;
 
     private JPanel boardSettingsPanel;
@@ -41,8 +41,8 @@ public class MatchConfigPanel extends JPanel
     private JPanel playerAmountPanel;
     private JPanel settingsContainer;
 
-    Gallery gallery = Gallery.galleryInstance();
-    WindowManager windowManager;
+    private final transient Gallery gallery = Gallery.galleryInstance();
+    private final transient WindowManager windowManager;
 
 
     private final Dimension containerDimension
@@ -89,7 +89,7 @@ public class MatchConfigPanel extends JPanel
 
         // Spieler Container mit Scrollbar
         cpuScrollerContentPanel = new JPanel();
-        cpuScrollerContentPanel.setLayout(new GridLayout(maxLaneSize,1));
+        cpuScrollerContentPanel.setLayout(new GridLayout(MAX_LANE_SIZE,1));
 
         // Lane + Progress
         JPanel laneSpinnerPanel = configureLaneSettings();
@@ -197,7 +197,7 @@ public class MatchConfigPanel extends JPanel
     JPanel configureLaneSettings()
     {
         JSpinner laneSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardLane,
-                Setup.minimumBoardLane, maxLaneSize, 1));
+                Setup.minimumBoardLane, MAX_LANE_SIZE, 1));
         laneSpinner.setBackground(Color.WHITE);
         laneSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
         {
@@ -211,7 +211,7 @@ public class MatchConfigPanel extends JPanel
     JPanel configureProgressSettings()
     {
         JSpinner progressSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardProgress,
-                Setup.minimumBoardProgress, maxProgressSize, 1));
+                Setup.minimumBoardProgress, MAX_PROGRESS_SIZE, 1));
         progressSpinner.addChangeListener(
                 _ -> progress = (int) progressSpinner.getValue());
         progressSpinner.setBorder(new LineBorder(Gallery.SIGNATURE_BLUE, 3));
@@ -440,7 +440,6 @@ public class MatchConfigPanel extends JPanel
                 int random = new Random().nextInt(botConfigurations.size())+2;
                 comboBox.setSelectedIndex(random);
                 selected = random;
-                //System.out.println(comboBox.getSelectedIndex() +" "+   selected);
             }
             if (selected !=0)
             {
@@ -496,8 +495,8 @@ public class MatchConfigPanel extends JPanel
                 this.randomizedTurnOrder,
                 this.rockSpawner,
                 this.computerPlayerList);
-        this.windowManager.showMatch();
         this.windowManager.closeGameSettings();
+        this.windowManager.createGame();
     }
 
 }
