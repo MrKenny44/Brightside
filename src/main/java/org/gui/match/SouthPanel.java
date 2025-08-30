@@ -5,12 +5,13 @@ import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.model.match.Loadout;
 import org.gui.assets.TileSheet;
-import org.observer.UIState;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SouthPanel extends JPanel implements Update
 {
@@ -26,16 +27,21 @@ public class SouthPanel extends JPanel implements Update
 	private final transient BufferedImage cardBack = Gallery.loadPicture("/cards/CardBack.png");
 	private final transient MatchController controller;
 
-	private final CardsPanel cardsPanel;
+	//private final CardsPanel cardsPanel;
 	private final JLabel drawPileNumber = new JLabel();
 	private final JLabel discardPileNumber = new JLabel();
+
+	private final List<Update> children = new ArrayList<>();
+
 
 	public SouthPanel(Update updateMediator, MatchController controller)
 	{
 		this.controller = controller;
 		this.setLayout(new BorderLayout());
 		this.setOpaque(false);
-		this.cardsPanel = new CardsPanel(updateMediator, controller);
+		var cardsPanel = new CardsPanel(updateMediator, controller);
+
+		this.children.add(cardsPanel);
 
 		setupPiles();
 
@@ -128,39 +134,38 @@ public class SouthPanel extends JPanel implements Update
 	@Override
 	public void updateNavigationPanel()
 	{
-
+		for(var child : children)
+		{
+			child.updateNavigationPanel();
+		}
 	}
 
 	@Override
 	public void updateBoard()
 	{
-
+		for(var child : children)
+		{
+			child.updateBoard();
+		}
 	}
 
 	@Override
 	public void updateSouthPanel()
 	{
-		this.cardsPanel.updateCards();
 		updatePiles();
+
+		for(var child : children)
+		{
+			child.updateSouthPanel();
+		}
 	}
 
 	@Override
 	public void updateScoreBoard()
 	{
-
+		for(var child : children)
+		{
+			child.updateScoreBoard();
+		}
 	}
-
-	public void changeCardClickability(boolean clickable)
-	{
-		cardsPanel.changeCardClickability(clickable);
-	}
-
-	public void updateInformationText(UIState uiState, String transcriptMsg)
-	{
-		cardsPanel.setInfoMsg(uiState);
-		cardsPanel.setTranscriptMessage(transcriptMsg);
-	}
-
-
-
 }

@@ -5,13 +5,12 @@ import org.gui.assets.LayoutUtils;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.model.cards.*;
-import org.observer.UIState;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
-public class CardsPanel extends JPanel
+public class CardsPanel extends JPanel implements Update
 {
 
     private static final int SCROLL_INCREMENT = 30;
@@ -86,36 +85,68 @@ public class CardsPanel extends JPanel
 		this.clickable = clickable;
 	}
 
-	public void setInfoMsg(UIState uiState)
+	@Override
+	public void updateNavigationPanel()
 	{
-		String msg = "";
-		String playerName = matchController.currentPlayer().name();
-		int playerID = matchController.currentPlayer().getPlayerID();
+		// No children to update
+	}
 
-		switch(uiState)
+	@Override
+	public void updateBoard()
+	{
+		// No children to update
+	}
+
+	@Override
+	public void updateSouthPanel()
+	{
+		changeCardClickability(matchController.currentPlayerIsHuman());
+		updateInputPrompt();
+		updatePreviousMoveText();
+		updateCards();
+	}
+
+	public void updateInputPrompt()
+	{
+		var playerName = matchController.currentPlayer().name();
+		final String msg;
+
+		if(matchController.isGameOver())
 		{
-			case PLAYER_IS_CHOOSING_CARD, PLAYER_IS_CHOOSING_ACTION -> msg = "Spiele eine Karte, "
-					+ playerName + "!";
-			case PLAYER_IS_CHOOSING_TARGETS -> msg = "Wähle Koordinate(n) auf dem Spielfeld aus, "
-					+ playerName + "!";
-
-			case BOT_IS_COMPUTING -> msg =  playerName + " (ID " + playerID + ") denkt nach ...";
-			case BOT_IS_DELAYING_MOVE
-				-> msg = playerName + " (ID " + playerID + ") macht seinen Zug!";
+			msg = "Spiel beendet.";
 		}
+		else if(matchController.currentPlayerIsComputer())
+		{
+			msg = "Computergegner %s macht seinen Zug...".formatted(playerName);
+
+		}
+		else if(matchController.chosenCard().isEmpty())
+		{
+			msg = "Spiele eine Karte, %s!".formatted(playerName);
+		}
+		else
+		{
+			msg = "Wähle dein/e Zielfeld/er auf dem Spielfeld aus, %s!".formatted(playerName);
+		}
+
 		informationMessage.setText(msg);
 	}
 
-
-	public void setTranscriptMessage(String msg)
+	@Override
+	public void updateScoreBoard()
 	{
-		var prefix = msg.isEmpty()
-			? ""
-			: "Letzter Spielzug: ";
-		transcriptMessage.setText(LayoutUtils.createJLabelText(prefix + msg));
+		// No children to update
 	}
 
+	private void updatePreviousMoveText()
+	{
+		var eachLine = matchController.getTranscript().split("\n");
+		var lastLine = eachLine[eachLine.length - 1];
 
+		var text = lastLine.isEmpty()
+			? ""
+			: "Letzter Spielzug: %s".formatted(lastLine);
 
-
+		transcriptMessage.setText(LayoutUtils.createJLabelText(text));
+	}
 }

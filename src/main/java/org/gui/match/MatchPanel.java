@@ -117,24 +117,11 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 	@Override
 	public void update(UIState uiState)
 	{
-        toggleGUIElements(controller.currentPlayerIsHuman());
-		updateAll();
-		southPanel.updateInformationText(uiState, latestTranscriptInput());
+        updateAll();
 		if (uiState == UIState.BOT_IS_DELAYING_MOVE)
 		{
 			delayProcess();
 		}
-	}
-
-	private void toggleGUIElements(boolean grandAccess)
-	{
-		southPanel.changeCardClickability(grandAccess);
-	}
-
-	private String latestTranscriptInput()
-	{
-		String[] eachLine = controller.getTranscript().split("\n");
-		return eachLine[eachLine.length - 1];
 	}
 
 	public void updateBoard()
