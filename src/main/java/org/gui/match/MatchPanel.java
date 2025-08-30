@@ -7,6 +7,8 @@ import org.gui.windowManager.WindowManager;
 import org.observer.MatchObserver;
 import org.observer.UIState;
 
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -21,7 +23,8 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 
 	private final transient MatchController controller;
 
-	private final NavigationPanel navPanel;
+	private final List<Update> children = new ArrayList<>();
+
 	private final BoardPanel boardPanel;
 	private final SouthPanel southPanel;
 	private final Scoreboard scoreboard;
@@ -38,7 +41,7 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 		this.controller = controller;
 		this.controller.registerObserver(this);
 
-		navPanel = new NavigationPanel(this, controller, windowManager);
+		NavigationPanel navPanel = new NavigationPanel(this, controller, windowManager);
 		boardPanel = new BoardPanel(this, controller, boardWidth, boardHeight);
 		southPanel = new SouthPanel(this, controller);
 
@@ -66,9 +69,12 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 		this.add(southPanel, BorderLayout.SOUTH);
 		this.add(scoreboard, BorderLayout.EAST);
 
+		children.add(navPanel);
+		children.add(boardPanel);
+		children.add(southPanel);
+
 		tileChangeTimer = new Timer(LOAD_DELAY, (ActionEvent _) -> this.animateBoard());
 		tileChangeTimer.start();
-
 	}
 
 	@Override
@@ -101,7 +107,6 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 		centerContainer.removeAll();
 		southPanel.removeAll();
 		centerContainer.setLayout(new BorderLayout());
-		navPanel.showTranscript();
 		this.remove(scoreboard);
 		StatisticsPanel statisticsPanel = new StatisticsPanel(controller);
 		centerContainer.add(statisticsPanel, BorderLayout.CENTER);
@@ -123,7 +128,6 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 
 	private void toggleGUIElements(boolean grandAccess)
 	{
-		navPanel.changeButtonClickability(grandAccess);
 		southPanel.changeCardClickability(grandAccess);
 	}
 
@@ -135,7 +139,19 @@ public class MatchPanel extends JPanel implements MatchObserver, Update
 
 	public void updateBoard()
 	{
-		boardPanel.updateBoard();
+		for(var child : children)
+		{
+			child.updateBoard();
+		}
+	}
+
+	@Override
+	public void updateNavigationPanel()
+	{
+		for(var child : children)
+		{
+			child.updateNavigationPanel();
+		}
 	}
 
 	@Override

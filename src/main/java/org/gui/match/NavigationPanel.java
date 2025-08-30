@@ -14,7 +14,7 @@ import java.awt.datatransfer.StringSelection;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-public class NavigationPanel extends JPanel
+public class NavigationPanel extends JPanel implements Update
 {
 	private static final Color BACKGROUND_BUTTON_COLOR = new Color(255, 255, 255);
 	private static final Color BOARDER_BUTTON_COLOR = new Color(255, 255, 255);
@@ -125,7 +125,12 @@ public class NavigationPanel extends JPanel
 		return endTurn;
 	}
 
-	public void showTranscript()
+	public void showTranscriptButton()
+	{
+		transcriptToClipboard.setVisible(true);
+	}
+
+	private void hideTranscriptButton()
 	{
 		transcriptToClipboard.setVisible(true);
 	}
@@ -166,4 +171,36 @@ public class NavigationPanel extends JPanel
 		this.buttonIsClickable = clickable;
 	}
 
+	@Override
+	public void updateNavigationPanel()
+	{
+		if(matchController.isGameOver())
+		{
+			showTranscriptButton();
+		}
+		else
+		{
+			hideTranscriptButton();
+		}
+
+		changeButtonClickability(matchController.currentPlayerIsHuman());
+	}
+
+	@Override
+	public void updateBoard()
+	{
+		// No children to update
+	}
+
+	@Override
+	public void updateSouthPanel()
+	{
+		// No children to update
+	}
+
+	@Override
+	public void updateScoreBoard()
+	{
+		// No children to update
+	}
 }

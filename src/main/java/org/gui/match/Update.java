@@ -6,8 +6,11 @@ public interface Update
 	{
 		updateBoard();
 		updateSouthPanel();
+		updateNavigationPanel();
 		updateScoreBoard();
 	}
+
+	void updateNavigationPanel();
 
 	void updateBoard();
 

@@ -12,7 +12,7 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class SouthPanel extends JPanel
+public class SouthPanel extends JPanel implements Update
 {
 	private static final double SCALAR = 0.55;
 	private static final int CARD_WIDTH = (int) (TileSheet.CARD_WIDTH * SCALAR);
@@ -125,10 +125,29 @@ public class SouthPanel extends JPanel
 		this.repaint();
 	}
 
+	@Override
+	public void updateNavigationPanel()
+	{
+
+	}
+
+	@Override
+	public void updateBoard()
+	{
+
+	}
+
+	@Override
 	public void updateSouthPanel()
 	{
 		this.cardsPanel.updateCards();
 		updatePiles();
+	}
+
+	@Override
+	public void updateScoreBoard()
+	{
+
 	}
 
 	public void changeCardClickability(boolean clickable)

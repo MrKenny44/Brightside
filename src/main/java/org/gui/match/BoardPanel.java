@@ -5,7 +5,7 @@ import org.gui.assets.Gallery;
 import javax.swing.*;
 import java.awt.*;
 
-public class BoardPanel extends JPanel
+public class BoardPanel extends JPanel implements Update
 {
 	int currentWaveTile;
 	int currentRockTile;
@@ -69,6 +69,13 @@ public class BoardPanel extends JPanel
 		updateTile();
 	}
 
+	@Override
+	public void updateNavigationPanel()
+	{
+
+	}
+
+	@Override
 	public void updateBoard()
 	{
 		for(Component fp : this.getComponents())
@@ -77,5 +84,17 @@ public class BoardPanel extends JPanel
 		}
 		repaint();
 		revalidate();
+	}
+
+	@Override
+	public void updateSouthPanel()
+	{
+
+	}
+
+	@Override
+	public void updateScoreBoard()
+	{
+
 	}
 }
