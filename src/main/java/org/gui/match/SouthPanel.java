@@ -25,7 +25,7 @@ public class SouthPanel extends JPanel implements Update
 
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	private final transient BufferedImage cardBack = Gallery.loadPicture("/cards/CardBack.png");
-	private final transient MatchController controller;
+	private final transient MatchController matchController;
 
 	//private final CardsPanel cardsPanel;
 	private final JLabel drawPileNumber = new JLabel();
@@ -34,12 +34,12 @@ public class SouthPanel extends JPanel implements Update
 	private final List<Update> children = new ArrayList<>();
 
 
-	public SouthPanel(Update updateMediator, MatchController controller)
+	public SouthPanel(Update updateMediator, MatchController matchController)
 	{
-		this.controller = controller;
+		this.matchController = matchController;
 		this.setLayout(new BorderLayout());
 		this.setOpaque(false);
-		var cardsPanel = new CardsPanel(updateMediator, controller);
+		var cardsPanel = new CardsPanel(updateMediator, matchController);
 
 		this.children.add(cardsPanel);
 
@@ -121,7 +121,7 @@ public class SouthPanel extends JPanel implements Update
 
 	private void updatePiles()
 	{
-		Loadout loadout = controller.currentPlayer().loadout();
+		Loadout loadout = matchController.currentPlayer().loadout();
 		int drawPileSize = loadout.getDrawPile().size();
 		int discardPileSize = loadout.getDiscardPile().size();
 
@@ -146,7 +146,14 @@ public class SouthPanel extends JPanel implements Update
 	@Override
 	public void updateSouthPanel()
 	{
-		updatePiles();
+		if(matchController.isGameOver())
+		{
+			removeAll();
+		}
+		else
+		{
+			updatePiles();
+		}
 
 		revalidate();
 		repaint();

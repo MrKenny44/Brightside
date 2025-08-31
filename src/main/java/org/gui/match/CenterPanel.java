@@ -13,14 +13,11 @@ public class CenterPanel extends JPanel implements Update
 	private final MatchController matchController;
 
 	CenterPanel(
-		Update updateMediator,
 		MatchController matchController,
-		int boardWidth,
-		int boardHeight)
+		BoardPanel boardPanel)
 	{
 		this.matchController = matchController;
 
-		var boardPanel = new BoardPanel(updateMediator, matchController, boardWidth, boardHeight);
 		children.add(boardPanel);
 
 		// Vertical alignment

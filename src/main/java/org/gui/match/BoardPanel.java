@@ -4,6 +4,7 @@ import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,6 +12,8 @@ public class BoardPanel extends JPanel implements Update
 {
 	int currentWaveTile;
 	int currentRockTile;
+
+	private static final int ANIMATION_DELAY_MS = 500;
 
 	private int currentLoop = 0;
 	private final int boardWidth;
@@ -42,6 +45,9 @@ public class BoardPanel extends JPanel implements Update
 
 		currentWaveTile = 0;
 		currentRockTile = 0;
+
+		var tileChangeTimer = new Timer(ANIMATION_DELAY_MS, _ -> animateFrame());
+		tileChangeTimer.start();
 	}
 
 	private void updateTile()

@@ -13,28 +13,36 @@ import java.util.List;
 
 public class Scoreboard extends JPanel implements Update
 {
-	int border = 15;
-	JTable scoreboardTable;
-	transient MatchController controller;
-	Gallery gallery;
-	String[] columnNames = {"Platz", "Spieler"};
-	String[][] values;
+	public static final int SCOREBOARD_WIDTH = 300;
+	public static final int SCOREBOARD_HEIGHT = 100;
+	private static final int BORDER = 15;
+	private static final String[] COLUMN_NAMES = {"Platz", "Spieler"};
+
+	private JTable scoreboardTable;
+	private final transient MatchController controller;
+	private final Gallery gallery;
 
 	public Scoreboard(MatchController controller)
 	{
 		this.controller = controller;
 		this.gallery = Gallery.galleryInstance();
 		this.setLayout(new BorderLayout());
+
+		setPreferredSize(
+			new Dimension(
+				gallery.scaleWidth(SCOREBOARD_WIDTH),
+				gallery.scaleHeight(SCOREBOARD_HEIGHT)));
+
 		updateScoreboard();
 	}
 
 	private void fillScoreboard()
 	{
 		List<Integer> winners = controller.winners();
-		values = new String[winners.size()][columnNames.length];
+
 		int rank = 1;
 
-		DefaultTableModel model = new DefaultTableModel(columnNames, 0)
+		DefaultTableModel model = new DefaultTableModel(COLUMN_NAMES, 0)
 		{
 			@Override
 			public boolean isCellEditable(int row, int column)
@@ -104,7 +112,7 @@ public class Scoreboard extends JPanel implements Update
 			this.setOpaque(false);
 			this.removeAll();
 			this.fillScoreboard();
-			this.setBorder(BorderFactory.createEmptyBorder(border, border, border, border));
+			this.setBorder(BorderFactory.createEmptyBorder(BORDER, BORDER, BORDER, BORDER));
 
 			DefaultTableCellRenderer defaultTableCellRenderer = new DefaultTableCellRenderer();
 			defaultTableCellRenderer.setHorizontalAlignment(SwingConstants.CENTER);
