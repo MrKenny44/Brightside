@@ -40,6 +40,8 @@ public class MatchPanel extends JPanel implements Update
 		children.add(scoreboard);
 
 		updateAll();
+
+		new Timer(33, _ -> updateAll()).start();
 	}
 
 	@Override
@@ -55,6 +57,7 @@ public class MatchPanel extends JPanel implements Update
 		if(controller.isGameOver())
 		{
 			remove(scoreboard);
+			children.remove(scoreboard);
 
 			revalidate();
 			repaint();
