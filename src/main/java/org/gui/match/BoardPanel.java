@@ -24,21 +24,17 @@ public class BoardPanel extends JPanel implements Update
 	final int tileSize = gallery.scaleWidth(64);
 	private final List<Update> children = new ArrayList<>();
 
-	public BoardPanel(
-		Update updateMediator,
-		MatchController matchController,
-		int boardWidth,
-		int boardHeight)
+	public BoardPanel(Update updateMediator, MatchController matchController)
 	{
 		this.updateMediator = updateMediator;
 		this.matchController = matchController;
-		this.boardWidth = boardWidth;
-		this.boardHeight = boardHeight;
+		this.boardWidth = matchController.maxProgress();
+		this.boardHeight = matchController.maxLane();
 
 		this.setLayout(new GridLayout(boardHeight, boardWidth));
 		this.setOpaque(false);
-		this.setPreferredSize(new Dimension(boardWidth* tileSize, boardHeight* tileSize));
-		this.setBounds(0, 0, boardWidth* tileSize, boardHeight* tileSize);
+		this.setPreferredSize(new Dimension(boardWidth * tileSize, boardHeight * tileSize));
+		this.setBounds(0, 0, boardWidth * tileSize, boardHeight * tileSize);
 
 
 		initFields();

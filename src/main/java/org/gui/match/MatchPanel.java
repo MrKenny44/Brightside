@@ -17,17 +17,13 @@ public class MatchPanel extends JPanel implements Update
 	private final Scoreboard scoreboard;
 	private final List<Update> children = new ArrayList<>();
 
-	public MatchPanel(
-		MatchController matchController,
-		WindowManager windowManager,
-		int boardWidth,
-		int boardHeight)
+	public MatchPanel(MatchController matchController, WindowManager windowManager)
 	{
 		this.controller = matchController;
 
 		var navPanel = new NavigationPanel(this, matchController, windowManager);
 		var southPanel = new SouthPanel(this, matchController);
-		BoardPanel boardPanel = new BoardPanel(this, matchController, boardWidth, boardHeight);
+		var boardPanel = new BoardPanel(this, matchController);
 		var centerPanel = new CenterPanel(matchController, boardPanel);
 		scoreboard = new Scoreboard(matchController);
 

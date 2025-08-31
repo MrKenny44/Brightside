@@ -12,9 +12,7 @@ public class CenterPanel extends JPanel implements Update
 	private final List<Update> children = new ArrayList<>();
 	private final MatchController matchController;
 
-	CenterPanel(
-		MatchController matchController,
-		BoardPanel boardPanel)
+	CenterPanel(MatchController matchController, BoardPanel boardPanel)
 	{
 		this.matchController = matchController;
 
@@ -52,8 +50,8 @@ public class CenterPanel extends JPanel implements Update
 			add(statisticsPanel, BorderLayout.CENTER);
 		}
 
-		repaint();
 		revalidate();
+		repaint();
 
 		Update.updateBoardPanelForAll(children);
 	}

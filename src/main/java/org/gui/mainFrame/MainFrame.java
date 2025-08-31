@@ -110,7 +110,6 @@ public class MainFrame extends JFrame
 
 	private MatchPanel getMatchPanel(MatchController controller)
 	{
-		return new MatchPanel(controller, windowManager,
-			controller.maxProgress(), controller.maxLane());
+		return new MatchPanel(controller, windowManager);
 	}
 }
