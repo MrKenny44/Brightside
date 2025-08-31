@@ -127,26 +127,20 @@ public class SouthPanel extends JPanel implements Update
 
 		drawPileNumber.setText(Integer.toString(drawPileSize));
 		discardPileNumber.setText(Integer.toString(discardPileSize));
-		this.revalidate();
-		this.repaint();
+		revalidate();
+		repaint();
 	}
 
 	@Override
 	public void updateNavigationPanel()
 	{
-		for(var child : children)
-		{
-			child.updateNavigationPanel();
-		}
+		Update.updateNavigationPanelForAll(children);
 	}
 
 	@Override
 	public void updateBoard()
 	{
-		for(var child : children)
-		{
-			child.updateBoard();
-		}
+		Update.updateBoardPanelForAll(children);
 	}
 
 	@Override
@@ -154,18 +148,15 @@ public class SouthPanel extends JPanel implements Update
 	{
 		updatePiles();
 
-		for(var child : children)
-		{
-			child.updateSouthPanel();
-		}
+		revalidate();
+		repaint();
+
+		Update.updateSouthPanelForAll(children);
 	}
 
 	@Override
-	public void updateScoreBoard()
+	public void updateScoreboard()
 	{
-		for(var child : children)
-		{
-			child.updateScoreBoard();
-		}
+		Update.updateScoreboardForAll(children);
 	}
 }

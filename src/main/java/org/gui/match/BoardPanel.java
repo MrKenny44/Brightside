@@ -19,7 +19,7 @@ public class BoardPanel extends JPanel implements Update
 	private final transient MatchController matchController;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	final int tileSize = gallery.scaleWidth(64);
-	private List<Update> children = new ArrayList<>();
+	private final List<Update> children = new ArrayList<>();
 
 	public BoardPanel(
 		Update updateMediator,
@@ -53,8 +53,8 @@ public class BoardPanel extends JPanel implements Update
 			currentLoop = 0;
 		}
 		currentLoop ++;
-		repaint();
 		revalidate();
+		repaint();
 	}
 
 	private void initFields()
@@ -79,38 +79,24 @@ public class BoardPanel extends JPanel implements Update
 	@Override
 	public void updateNavigationPanel()
 	{
-		for(var child : children)
-		{
-			child.updateNavigationPanel();
-		}
+		Update.updateNavigationPanelForAll(children);
 	}
 
 	@Override
 	public void updateBoard()
 	{
-		for(var child : children)
-		{
-			child.updateBoard();
-		}
-		repaint();
-		revalidate();
+		Update.updateBoardPanelForAll(children);
 	}
 
 	@Override
 	public void updateSouthPanel()
 	{
-		for(var child : children)
-		{
-			child.updateSouthPanel();
-		}
+		Update.updateSouthPanelForAll(children);
 	}
 
 	@Override
-	public void updateScoreBoard()
+	public void updateScoreboard()
 	{
-		for(var child : children)
-		{
-			child.updateScoreBoard();
-		}
+		Update.updateScoreboardForAll(children);
 	}
 }

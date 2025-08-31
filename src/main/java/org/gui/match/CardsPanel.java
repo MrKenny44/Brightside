@@ -84,8 +84,8 @@ public class CardsPanel extends JPanel implements Update
 		{
 			innerPanel.add(new CardPanel(this.updateMediator, c, matchController, clickable));
 		}
-		this.revalidate();
-		this.repaint();
+		revalidate();
+		repaint();
 	}
 
 	public void changeCardClickability(boolean clickable)
@@ -112,6 +112,9 @@ public class CardsPanel extends JPanel implements Update
 		updateInputPrompt();
 		updatePreviousMoveText();
 		updateCards();
+
+		revalidate();
+		repaint();
 	}
 
 	public void updateInputPrompt()
@@ -141,7 +144,7 @@ public class CardsPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateScoreBoard()
+	public void updateScoreboard()
 	{
 		// No children to update
 	}

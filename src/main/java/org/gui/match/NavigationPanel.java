@@ -184,6 +184,9 @@ public class NavigationPanel extends JPanel implements Update
 		}
 
 		changeButtonClickability(matchController.currentPlayerIsHuman());
+
+		revalidate();
+		repaint();
 	}
 
 	@Override
@@ -199,7 +202,7 @@ public class NavigationPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateScoreBoard()
+	public void updateScoreboard()
 	{
 		// No children to update
 	}

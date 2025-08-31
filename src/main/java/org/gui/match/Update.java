@@ -1,5 +1,7 @@
 package org.gui.match;
 
+import java.util.List;
+
 public interface Update
 {
 	default void updateAll()
@@ -7,7 +9,7 @@ public interface Update
 		updateBoard();
 		updateSouthPanel();
 		updateNavigationPanel();
-		updateScoreBoard();
+		updateScoreboard();
 	}
 
 	void updateNavigationPanel();
@@ -16,5 +18,37 @@ public interface Update
 
 	void updateSouthPanel();
 
-	void updateScoreBoard();
+	void updateScoreboard();
+
+	static void updateNavigationPanelForAll(List<Update> children)
+	{
+		for(var child : children)
+		{
+			child.updateNavigationPanel();
+		}
+	}
+
+	static void updateBoardPanelForAll(List<Update> children)
+	{
+		for(var child : children)
+		{
+			child.updateBoard();
+		}
+	}
+
+	static void updateSouthPanelForAll(List<Update> children)
+	{
+		for(var child : children)
+		{
+			child.updateSouthPanel();
+		}
+	}
+
+	static void updateScoreboardForAll(List<Update> children)
+	{
+		for(var child : children)
+		{
+			child.updateScoreboard();
+		}
+	}
 }

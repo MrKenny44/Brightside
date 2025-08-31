@@ -5,7 +5,6 @@ import org.gui.assets.Gallery;
 import org.model.cards.Card;
 import org.gui.assets.TileSheet;
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
@@ -81,6 +80,7 @@ public class CardPanel extends JPanel implements MouseListener
 		setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		hovered = true;
 		hoverTimer.restart();
+		revalidate();
 		repaint();
 	}
 
@@ -92,6 +92,7 @@ public class CardPanel extends JPanel implements MouseListener
 		hoverTimer.stop();
 		matchController.stopHoveringCard();
 		updateMediator.updateBoard();
+		revalidate();
 		repaint();
 	}
 

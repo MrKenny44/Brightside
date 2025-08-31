@@ -26,7 +26,6 @@ public class MatchPanel extends JPanel implements Update
 	private final BoardPanel boardPanel;
 	private final SouthPanel southPanel;
 	private final Scoreboard scoreboard;
-	private final JPanel centerContainer;
 
 	Timer tileChangeTimer;
 
@@ -47,26 +46,16 @@ public class MatchPanel extends JPanel implements Update
 		scoreboard.setPreferredSize(new Dimension(gallery.scaleWidth(SCOREBOARD_WIDTH),
 				gallery.scaleHeight(SCOREBOARD_HEIGHT)));
 
-		centerContainer = new JPanel();
-		// Vertical alignment
-		centerContainer.setLayout(new BoxLayout(centerContainer, BoxLayout.Y_AXIS));
-		centerContainer.setOpaque(false);
 
-        // Wrapper Panel contains BoardPanel, so that it doesn't fill the entire screen
-		JPanel wrapperPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-		wrapperPanel.setOpaque(false);
-		wrapperPanel.add(boardPanel);
-
-		centerContainer.add(Box.createVerticalGlue()); // Top placeholder for centering
-		centerContainer.add(wrapperPanel);             // Insert GridPanel
-		centerContainer.add(Box.createVerticalGlue()); // Bottom placeholder for centering
+		var centerPanel = new CenterPanel(this, controller, boardWidth, boardHeight);
 
 		this.add(navPanel, BorderLayout.NORTH);
-		this.add(centerContainer, BorderLayout.CENTER);
+		this.add(centerPanel, BorderLayout.CENTER);
 		this.add(southPanel, BorderLayout.SOUTH);
 		this.add(scoreboard, BorderLayout.EAST);
 
 		children.add(navPanel);
+		children.add(centerPanel);
 		children.add(boardPanel);
 		children.add(southPanel);
 		children.add(scoreboard);
@@ -95,7 +84,7 @@ public class MatchPanel extends JPanel implements Update
 		updateNavigationPanel();
 		updateBoard();
 		updateSouthPanel();
-		updateScoreBoard();
+		updateScoreboard();
 
 		if(controller.isGameOver())
 		{
@@ -105,48 +94,33 @@ public class MatchPanel extends JPanel implements Update
 
 	public void gameOver()
 	{
-		centerContainer.removeAll();
 		southPanel.removeAll();
-		centerContainer.setLayout(new BorderLayout());
-		this.remove(scoreboard);
-		StatisticsPanel statisticsPanel = new StatisticsPanel(controller);
-		centerContainer.add(statisticsPanel, BorderLayout.CENTER);
-		this.revalidate();
-		this.repaint();
+		remove(scoreboard);
+
+		revalidate();
+		repaint();
 	}
 
 	public void updateBoard()
 	{
-		for(var child : children)
-		{
-			child.updateBoard();
-		}
+		Update.updateBoardPanelForAll(children);
 	}
 
 	@Override
 	public void updateNavigationPanel()
 	{
-		for(var child : children)
-		{
-			child.updateNavigationPanel();
-		}
+		Update.updateNavigationPanelForAll(children);
 	}
 
 	@Override
 	public void updateSouthPanel()
 	{
-		for(var child : children)
-		{
-			child.updateSouthPanel();
-		}
+		Update.updateSouthPanelForAll(children);
 	}
 
 	@Override
-	public void updateScoreBoard()
+	public void updateScoreboard()
 	{
-		for(var child : children)
-		{
-			child.updateScoreBoard();
-		}
+		Update.updateScoreboardForAll(children);
 	}
 }

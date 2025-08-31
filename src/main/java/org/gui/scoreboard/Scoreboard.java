@@ -25,7 +25,7 @@ public class Scoreboard extends JPanel implements Update
 		this.controller = controller;
 		this.gallery = Gallery.galleryInstance();
 		this.setLayout(new BorderLayout());
-		updateScoreBoard();
+		updateScoreboard();
 	}
 
 	private void fillScoreboard()
@@ -92,37 +92,41 @@ public class Scoreboard extends JPanel implements Update
 	}
 
 	@Override
-	public void updateScoreBoard()
+	public void updateScoreboard()
 	{
 		if(controller.winners().isEmpty())
 		{
 			this.setVisible(false);
-			return;
+		}
+		else
+		{
+			this.setVisible(true);
+			this.setOpaque(false);
+			this.removeAll();
+			this.fillScoreboard();
+			this.setBorder(BorderFactory.createEmptyBorder(border, border, border, border));
+
+			DefaultTableCellRenderer defaultTableCellRenderer = new DefaultTableCellRenderer();
+			defaultTableCellRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+			scoreboardTable.getColumnModel().getColumn(0).setCellRenderer(defaultTableCellRenderer);
+			scoreboardTable.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
+			scoreboardTable
+				.getTableHeader()
+				.setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
+
+			// Higher lines for images
+			this.scoreboardTable.setRowHeight(50);
+			scoreboardTable.setOpaque(false);
+			scoreboardTable.setBackground(new Color(255, 255, 255, 100));
+
+			JScrollPane jsp = new JScrollPane(scoreboardTable);
+			jsp.setOpaque(false);
+			jsp.getViewport().setOpaque(false);
+			jsp.getViewport().setBackground(new Color(255, 255, 255, 100));
+			this.add(jsp, BorderLayout.CENTER);
 		}
 
-		this.setVisible(true);
-		this.setOpaque(false);
-		this.removeAll();
-		this.fillScoreboard();
-		this.setBorder(BorderFactory.createEmptyBorder(border, border, border, border));
-
-		DefaultTableCellRenderer defaultTableCellRenderer = new DefaultTableCellRenderer();
-		defaultTableCellRenderer.setHorizontalAlignment(SwingConstants.CENTER);
-		scoreboardTable.getColumnModel().getColumn(0).setCellRenderer(defaultTableCellRenderer);
-		scoreboardTable.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
-		scoreboardTable.getTableHeader().setFont(gallery.getFont(GameFonts.SCOREBOARD_HEADER_FONT));
-
-		// Higher lines for images
-		this.scoreboardTable.setRowHeight(50);
-		scoreboardTable.setOpaque(false);
-		scoreboardTable.setBackground(new Color(255, 255, 255, 100));
-
-		JScrollPane jsp = new JScrollPane(scoreboardTable);
-		jsp.setOpaque(false);
-		jsp.getViewport().setOpaque(false);
-		jsp.getViewport().setBackground(new Color(255, 255, 255, 100));
-		this.add(jsp, BorderLayout.CENTER);
-		this.revalidate();
-		this.repaint();
+		revalidate();
+		repaint();
 	}
 }

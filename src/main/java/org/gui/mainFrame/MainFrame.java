@@ -89,8 +89,8 @@ public class MainFrame extends JFrame
 
 	public void update()
 	{
-		this.revalidate();
-		this.repaint();
+		revalidate();
+		repaint();
 	}
 
 	private LocalPanel getLocalPanel()

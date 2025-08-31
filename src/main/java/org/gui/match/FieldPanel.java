@@ -65,6 +65,7 @@ public class FieldPanel extends JPanel implements Update
 			public void mouseEntered(MouseEvent e)
 			{
 				markerImage = gallery.markerAtlas.get(1);
+				revalidate();
 				repaint();
 			}
 
@@ -169,6 +170,8 @@ public class FieldPanel extends JPanel implements Update
 	public void updateBoard()
 	{
 		updateHover();
+		repaint();
+		revalidate();
 	}
 
 	@Override
@@ -178,7 +181,7 @@ public class FieldPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateScoreBoard()
+	public void updateScoreboard()
 	{
 		// No children to update
 	}
