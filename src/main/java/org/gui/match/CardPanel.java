@@ -19,15 +19,14 @@ public class CardPanel extends JPanel implements MouseListener, Update
 	private final transient Card card;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	private final transient MatchController matchController;
-	private final Update updateMediator;
+	private final transient Update updateMediator;
 	private boolean shouldNotHighlight = false;
-	private boolean mouseWasOverCardBefore = false;
 
 	public CardPanel(
 		Update updateMediator,
 		Card card,
-		MatchController matchController,
-		boolean clickable)
+		MatchController matchController
+	)
 	{
 		this.updateMediator = updateMediator;
 		this.matchController = matchController;
@@ -40,10 +39,7 @@ public class CardPanel extends JPanel implements MouseListener, Update
 						gallery.scaleHeight(CARD_HEIGHT + HIGHLIGHT_DISPLACEMENT_PXL)));
 		this.setOpaque(false);
 		this.setLayout(new FlowLayout(FlowLayout.CENTER));
-
 		this.addMouseListener(this);
-
-		// noticeMouseHover();
 	}
 
 
@@ -56,8 +52,11 @@ public class CardPanel extends JPanel implements MouseListener, Update
 	@Override
 	public void mousePressed(MouseEvent e)
 	{
-		matchController.chooseCardAndExecuteIfReady(card);
-		updateMediator.updateAll();
+		if(matchController.currentPlayerIsHuman())
+		{
+			matchController.chooseCardAndExecuteIfReady(card);
+			updateMediator.updateAll();
+		}
 	}
 
 	@Override
@@ -115,8 +114,6 @@ public class CardPanel extends JPanel implements MouseListener, Update
 	@Override
 	public void updateSouthPanel()
 	{
-		//noticeMouseHover();
-
 		shouldNotHighlight = matchController
 			.chosenCard()
 			.filter(chosen -> chosen.equals(card))
@@ -129,31 +126,9 @@ public class CardPanel extends JPanel implements MouseListener, Update
 		// No children to update
 	}
 
-	private void noticeMouseHover2()
-	{
-		var mouseIsOverCardNow = mouseIsOverCard();
-
-		if(!mouseWasOverCardBefore && mouseIsOverCardNow)
-		{
-			matchController.hoverCard(card);
-			updateMediator.updateBoard();
-		}
-		else if(mouseWasOverCardBefore && !mouseIsOverCardNow)
-		{
-			matchController.stopHoveringCard();
-			updateMediator.updateBoard();
-		}
-
-		mouseWasOverCardBefore = mouseIsOverCardNow;
-	}
-
 	public boolean isOf(Card card)
 	{
 		return this.card.equals(card);
 	}
 
-	private boolean mouseIsOverCard()
-	{
-		return getMousePosition(true) != null;
-	}
 }

@@ -85,7 +85,7 @@ public class CardsPanel extends JPanel implements Update
 		{
 			cardPanels.putActiveIfNoneMatch(
 				panel -> panel.isOf(card),
-				() -> new CardPanel(this.updateMediator, card, matchController, clickable));
+				() -> new CardPanel(this.updateMediator, card, matchController));
 		}
 
 		// Activate panels where the corresponding card is on hand:
