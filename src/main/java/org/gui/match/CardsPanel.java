@@ -5,9 +5,11 @@ import org.gui.assets.Layout;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.model.cards.*;
+import org.util.Pool;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class CardsPanel extends JPanel implements Update
@@ -20,6 +22,9 @@ public class CardsPanel extends JPanel implements Update
 	private final Gallery gallery = Gallery.galleryInstance();
 	private JPanel innerPanel;
 
+	private final Pool<CardPanel> cardPanels = new Pool<>();
+	private final List<Update> children = new ArrayList<>();
+
 	JButton informationMessage;
 	JButton transcriptMessage;
 
@@ -29,6 +34,7 @@ public class CardsPanel extends JPanel implements Update
 	{
 		this.updateMediator = updateMediator;
 		this.matchController = matchController;
+
 		this.setLayout(new BorderLayout());
 		this.setPreferredSize(
 			new Dimension(
@@ -76,14 +82,32 @@ public class CardsPanel extends JPanel implements Update
 
 	public void updateCards()
 	{
-		List<Card> playerHand = matchController.currentHand();
+		var playerHand = matchController.currentHand();
 
-		innerPanel.removeAll();
-
-		for(Card c: playerHand)
+		// Add new panel to pool if no panel existed for it at all:
+		for(var card : playerHand)
 		{
-			innerPanel.add(new CardPanel(this.updateMediator, c, matchController, clickable));
+			cardPanels.putActiveIfNoneMatch(
+				panel -> panel.isOf(card),
+				() -> new CardPanel(this.updateMediator, card, matchController, clickable));
 		}
+
+		// Activate panels where the corresponding card is on hand:
+		cardPanels.activateWhere(
+			panel -> playerHand.stream().anyMatch(card -> panel.isOf(card)));
+
+		// Deactivate panels where the corresponding card is not on hand:
+		cardPanels.deactivateWhere(
+			panel -> playerHand.stream().noneMatch(card -> panel.isOf(card)));
+
+		// Reset, so only active panels are shown.
+		innerPanel.removeAll();
+		for(var activePanel : cardPanels.actives())
+		{
+			innerPanel.add(activePanel);
+			children.add(activePanel);
+		}
+
 		revalidate();
 		repaint();
 	}
@@ -96,13 +120,13 @@ public class CardsPanel extends JPanel implements Update
 	@Override
 	public void updateNavigationPanel()
 	{
-		// No children to update
+		Update.updateNavigationPanelForAll(children);
 	}
 
 	@Override
 	public void updateBoard()
 	{
-		// No children to update
+		Update.updateBoardPanelForAll(children);
 	}
 
 	@Override
@@ -115,6 +139,8 @@ public class CardsPanel extends JPanel implements Update
 
 		revalidate();
 		repaint();
+
+		Update.updateSouthPanelForAll(children);
 	}
 
 	public void updateInputPrompt()
@@ -146,7 +172,7 @@ public class CardsPanel extends JPanel implements Update
 	@Override
 	public void updateScoreboard()
 	{
-		// No children to update
+		Update.updateScoreboardForAll(children);
 	}
 
 	private void updatePreviousMoveText()

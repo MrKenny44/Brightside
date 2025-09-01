@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import org.model.match.Match;
 import org.controller.MatchController;
+import org.util.UnderConstruction;
 
 import java.io.*;
 
@@ -99,6 +100,24 @@ public class FileSave implements Persistence
 		}
 
 		return match;
+	}
+
+	@Override
+	public boolean autosave(Match match)
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
+	public Match loadAutosave()
+	{
+		throw new UnderConstruction();
+	}
+
+	@Override
+	public boolean delete(String identifier)
+	{
+		throw new UnderConstruction();
 	}
 
 

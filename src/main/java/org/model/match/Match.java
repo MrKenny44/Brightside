@@ -88,8 +88,8 @@ public class Match implements MementoOriginator
 		{
 			activePlayerByID(currentTurn).loadout().drawCards(2);
 			boardStatistics().ifPresent(
-				(stats) -> stats.collectPlaceAtEndOfTurn(currentTurn, board()));
-			boardStatistics().ifPresent((stats) -> stats.incrementTurnsPlayed(currentTurn()));
+				stats -> stats.collectPlaceAtEndOfTurn(currentTurn, board()));
+			boardStatistics().ifPresent(stats -> stats.incrementTurnsPlayed(currentTurn()));
 			if(removeWinnerCurrentPlayer())
 			{
 				setCurrentTurn(activePlayers.get((numberTurns) % activePlayers.size()));
@@ -99,10 +99,12 @@ public class Match implements MementoOriginator
 				setCurrentTurn(activePlayers.get((numberTurns + 1) % activePlayers.size()));
 				numberTurns++;
 			}
+
 			if(roundFinished())
 			{
 				endRound();
 			}
+
 			if(activePlayers.size() <= 1)
 			{
 				setOver(true);
@@ -131,7 +133,7 @@ public class Match implements MementoOriginator
 		numberTurns = 0;
 		board = board.driftMines();
 		numberRounds++;
-		boardStatistics().ifPresent((stats) -> stats.setRoundsPlayed(numberRounds));
+		boardStatistics().ifPresent(stats -> stats.setRoundsPlayed(numberRounds));
 	}
 
 	private void removeWinners()

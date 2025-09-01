@@ -134,13 +134,26 @@ public class SlotSave implements Persistence
 		return match;
 	}
 
+	@Override
+	public boolean autosave(Match match)
+	{
+		return false;
+	}
+
+	@Override
+	public Match loadAutosave()
+	{
+		return null;
+	}
+
 
 	/**
 	 * Löscht den Inhalt eines Speicherslots.
-	 * @param slot ausgewählter Speicherslot.
+	 * @param identifier ausgewählter Speicherslot.
 	 * @return true, wenn Speicherinhalt erfolgreich gelöscht wurde.
 	 */
-	public boolean delete(String slot)
+	@Override
+	public boolean delete(String identifier)
 	{
 		try
 		{
@@ -150,7 +163,7 @@ public class SlotSave implements Persistence
 				throw new FileNotFoundException();
 			}
 
-			File file = new File(SAVE_FOLDER, slot);
+			File file = new File(SAVE_FOLDER, identifier);
 			return file.delete();
 
 		}

@@ -35,6 +35,12 @@ public interface Persistence
 
 	Match load(String identifier);
 
+	boolean autosave(Match match);
+
+	Match loadAutosave();
+
+	boolean delete(String identifier);
+
 	/**
 	 * @return GSON-Objekt für das Handling von JSON-Speicherdateien
 	 */
@@ -55,4 +61,5 @@ public interface Persistence
 						new PolymorphicDeSerializer<StateDecider>())
 				.create();
 	}
+
 }
