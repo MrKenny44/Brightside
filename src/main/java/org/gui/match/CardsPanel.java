@@ -2,7 +2,6 @@ package org.gui.match;
 
 import org.controller.MatchController;
 import org.gui.assets.Layout;
-import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.util.Pool;
 
@@ -20,7 +19,6 @@ public class CardsPanel extends JPanel implements Update
 
 	private final transient MatchController matchController;
 	private final transient Update updateMediator;
-	private final transient Gallery gallery = Gallery.galleryInstance();
 	private JPanel innerPanel;
 
 	private final transient Pool<CardPanel> cardPanels = new Pool<>();
@@ -37,11 +35,6 @@ public class CardsPanel extends JPanel implements Update
 		this.matchController = matchController;
 
 		this.setLayout(new BorderLayout());
-		this.setPreferredSize(
-			new Dimension(
-				0,
-				panelHeight()
-			));
 
 
 		informationMessage = Layout.configureInvisibleButton("",
@@ -182,11 +175,5 @@ public class CardsPanel extends JPanel implements Update
 			: "Letzter Spielzug: %s".formatted(lastLine);
 
 		transcriptMessage.setText(Layout.createJLabelText(text));
-	}
-
-	private int panelHeight()
-	{
-		int cardHeight = gallery.scaleHeight(CardPanel.CARD_HEIGHT);
-		return gallery.scaleHeight(TEXT_FIELD_HEIGHT * 2) + cardHeight;
 	}
 }
