@@ -1,4 +1,4 @@
-package org.keyfigures;
+package org.simulation;
 
 import java.io.File;
 import java.io.FileWriter;

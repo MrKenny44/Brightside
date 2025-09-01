@@ -1,4 +1,4 @@
-package org.keyfigures;
+package org.simulation;
 
 public enum SimulationStatistic
 {

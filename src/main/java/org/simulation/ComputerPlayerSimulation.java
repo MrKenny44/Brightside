@@ -1,4 +1,4 @@
-package org.keyfigures;
+package org.simulation;
 
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
@@ -13,7 +13,7 @@ import org.util.Stopwatch;
 import java.time.Duration;
 import java.util.*;
 
-import static org.keyfigures.SimulationStatistic.*;
+import static org.simulation.SimulationStatistic.*;
 
 public class ComputerPlayerSimulation
 {
