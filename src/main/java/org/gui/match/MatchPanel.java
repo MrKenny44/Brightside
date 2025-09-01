@@ -17,6 +17,9 @@ public class MatchPanel extends JPanel implements Update
 	private final Scoreboard scoreboard;
 	private final List<Update> children = new ArrayList<>();
 
+	private static final int UPDATE_FPS = 30;
+	private static final int UPDATE_INTERVAL_MS = 1_000 / UPDATE_FPS;
+
 	public MatchPanel(MatchController matchController, WindowManager windowManager)
 	{
 		this.controller = matchController;
@@ -41,7 +44,7 @@ public class MatchPanel extends JPanel implements Update
 
 		updateAll();
 
-		new Timer(33, _ -> updateAll()).start();
+		new Timer(UPDATE_INTERVAL_MS, _ -> updateAll()).start();
 	}
 
 	@Override
