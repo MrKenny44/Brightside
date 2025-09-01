@@ -4,7 +4,6 @@ import org.controller.MatchController;
 import org.gui.assets.Layout;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
-import org.model.cards.*;
 import org.util.Pool;
 
 import javax.swing.*;
@@ -16,13 +15,15 @@ public class CardsPanel extends JPanel implements Update
 {
 
     private static final int SCROLL_INCREMENT = 30;
+	private static final int TEXT_FIELD_HEIGHT = 30;
+	private static final int TEXT_FIELD_WIDTH = 800;
 
 	private final transient MatchController matchController;
-	private final Update updateMediator;
-	private final Gallery gallery = Gallery.galleryInstance();
+	private final transient Update updateMediator;
+	private final transient Gallery gallery = Gallery.galleryInstance();
 	private JPanel innerPanel;
 
-	private final Pool<CardPanel> cardPanels = new Pool<>();
+	private final transient Pool<CardPanel> cardPanels = new Pool<>();
 	private final List<Update> children = new ArrayList<>();
 
 	JButton informationMessage;
@@ -39,16 +40,16 @@ public class CardsPanel extends JPanel implements Update
 		this.setPreferredSize(
 			new Dimension(
 				0,
-				gallery.scaleHeight(CardPanel.CARD_HEIGHT + 80)
+				panelHeight()
 			));
 
 
 		informationMessage = Layout.configureInvisibleButton("",
-				gallery.scaleHeight(800), gallery.scaleHeight(30), GameFonts.BUTTON_FONT);
+				TEXT_FIELD_WIDTH, TEXT_FIELD_HEIGHT, GameFonts.BUTTON_FONT);
 		this.add(informationMessage, BorderLayout.NORTH);
 
 		transcriptMessage = Layout.configureInvisibleButton("",
-				gallery.scaleHeight(800), gallery.scaleHeight(30), GameFonts.BUTTON_FONT);
+				TEXT_FIELD_WIDTH, TEXT_FIELD_HEIGHT, GameFonts.BUTTON_FONT);
 		this.add(transcriptMessage, BorderLayout.SOUTH);
 
 		this.setOpaque(false);
@@ -90,11 +91,11 @@ public class CardsPanel extends JPanel implements Update
 
 		// Activate panels where the corresponding card is on hand:
 		cardPanels.activateWhere(
-			panel -> playerHand.stream().anyMatch(card -> panel.isOf(card)));
+			panel -> playerHand.stream().anyMatch(panel::isOf));
 
 		// Deactivate panels where the corresponding card is not on hand:
 		cardPanels.deactivateWhere(
-			panel -> playerHand.stream().noneMatch(card -> panel.isOf(card)));
+			panel -> playerHand.stream().noneMatch(panel::isOf));
 
 		// Reset, so only active panels are shown.
 		innerPanel.removeAll();
@@ -181,5 +182,11 @@ public class CardsPanel extends JPanel implements Update
 			: "Letzter Spielzug: %s".formatted(lastLine);
 
 		transcriptMessage.setText(Layout.createJLabelText(text));
+	}
+
+	private int panelHeight()
+	{
+		int cardHeight = gallery.scaleHeight(CardPanel.CARD_HEIGHT);
+		return gallery.scaleHeight(TEXT_FIELD_HEIGHT * 2) + cardHeight;
 	}
 }

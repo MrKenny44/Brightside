@@ -61,6 +61,7 @@ public class Manual extends JDialog
 	private void setup()
 	{
 		JPanel scrollPanel = new JPanel();
+		scrollPanel.setBackground(Color.GRAY);
 		scrollPanel.setLayout(new BoxLayout(scrollPanel, BoxLayout.Y_AXIS));
 		scrollPanel.setBorder(
 				BorderFactory.createEmptyBorder(BORDER, BORDER, BORDER, BORDER));

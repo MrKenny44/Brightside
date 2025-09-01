@@ -9,11 +9,11 @@ import java.awt.event.MouseEvent;
 
 public class Layout
 {
+    public static final Gallery gallery = Gallery.galleryInstance();
+
 	private Layout()
 	{
 	}
-
-    public static Gallery gallery = Gallery.galleryInstance();
 
     public static void addEmptyCellsHorizontal(JPanel panel, int amount)
     {
@@ -68,6 +68,7 @@ public class Layout
 
         button.addMouseListener(new MouseAdapter()
         {
+            @Override
             public void mouseEntered(MouseEvent e)
             {
                 button.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -75,6 +76,7 @@ public class Layout
                 button.setForeground(Color.WHITE);
             }
 
+            @Override
             public void mouseExited(MouseEvent e)
             {
                 button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
