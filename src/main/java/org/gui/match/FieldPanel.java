@@ -29,6 +29,7 @@ public class FieldPanel extends JPanel implements Update
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	private transient BufferedImage markerImage;
 	private boolean showsShipOfCurrentPlayer = false;
+	private boolean mouseOverField = false;
 
 
 	public FieldPanel(
@@ -64,7 +65,7 @@ public class FieldPanel extends JPanel implements Update
 			@Override
 			public void mouseEntered(MouseEvent e)
 			{
-				markerImage = gallery.markerAtlas.get(1);
+				mouseOverField = true;
 				revalidate();
 				repaint();
 			}
@@ -72,6 +73,7 @@ public class FieldPanel extends JPanel implements Update
 			@Override
 			public void mouseExited(MouseEvent e)
 			{
+				mouseOverField = false;
 				updateHover();
 				repaint();
 			}
@@ -93,6 +95,10 @@ public class FieldPanel extends JPanel implements Update
 		{
 			markerImage = gallery.markerAtlas.get(2);
 			this.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		}
+		else if(mouseOverField)
+		{
+			markerImage = gallery.markerAtlas.get(1);
 		}
 		else
 		{
