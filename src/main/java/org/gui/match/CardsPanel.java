@@ -53,10 +53,6 @@ public class CardsPanel extends JPanel implements Update
 	private void setup()
 	{
 		innerPanel = new JPanel();
-		innerPanel.setPreferredSize(
-			new Dimension(0,
-				gallery.scaleHeight(CardPanel.CARD_HEIGHT + 20)
-			));
 		innerPanel.setOpaque(false);
 
 		JScrollPane jspPane = new JScrollPane(innerPanel);
