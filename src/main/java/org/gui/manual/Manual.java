@@ -25,8 +25,8 @@ public class Manual extends JDialog
 	private static final String MANUAL_FILE = "/Manual.json";
 	private static final Gallery gallery = Gallery.galleryInstance();
 	private static final int BORDER = gallery.scaleWidth(5);
-	private static final int MANUAL_WIDTH = 1700;
-	private static final int MANUAL_HEIGHT = 700;
+	private static final int MANUAL_WIDTH = 1600;
+	private static final int MANUAL_HEIGHT = 1080;
 	private static final int TASKBAR_SIZE = 20;
 	private static final int SCROLL_INCREMENT = 30;
 
@@ -42,7 +42,7 @@ public class Manual extends JDialog
 			}
 		});
 		this.setAlwaysOnTop(true);
-		this.setSize(
+		this.setPreferredSize(
 			new Dimension(
 				gallery.scaleWidth(MANUAL_WIDTH),
 				gallery.scaleHeight(MANUAL_HEIGHT)));
