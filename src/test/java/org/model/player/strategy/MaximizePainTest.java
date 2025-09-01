@@ -1,6 +1,6 @@
 package org.model.player.strategy;
 
-import org.controller.IncompleteMove;
+import org.model.moves.IncompleteMove;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;

@@ -3,7 +3,7 @@ package org.gui.manual;
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
 import org.gui.assets.Gallery;
-import org.gui.windowManager.WindowManager;
+import org.gui.windowing.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;

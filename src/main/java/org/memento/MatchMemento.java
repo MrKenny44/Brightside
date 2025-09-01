@@ -13,7 +13,7 @@ import org.model.match.Match;
  * des dazugehörigen Spielzugs beliebig zu jedem Zeitpunkt
  * erfolgen und ermöglicht es dem Spieler seinen Zug von vorne zu beginnen.</p>
  */
-public class MatchMemento implements IMemento
+public class MatchMemento implements Memento
 {
 	private String stateJSON;
 

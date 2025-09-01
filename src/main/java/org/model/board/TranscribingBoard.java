@@ -24,12 +24,12 @@ import java.util.Optional;
 public class TranscribingBoard implements Board
 {
 	private final Board delegate;
-	private final LiveTranscript transcript;
+	private final Transcript transcript;
 
 	public TranscribingBoard(Board toDecorate)
 	{
 		this.delegate = toDecorate;
-		this.transcript = new LiveTranscript();
+		this.transcript = new Transcript();
 	}
 
 	@Override

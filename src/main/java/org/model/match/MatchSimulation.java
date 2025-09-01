@@ -1,7 +1,7 @@
 package org.model.match;
 
 import com.google.gson.JsonParser;
-import org.controller.IncompleteMove;
+import org.model.moves.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.board.Board;
 import org.model.cards.Card;

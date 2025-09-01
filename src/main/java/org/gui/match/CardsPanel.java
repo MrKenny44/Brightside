@@ -1,7 +1,7 @@
 package org.gui.match;
 
 import org.controller.MatchController;
-import org.gui.assets.LayoutUtils;
+import org.gui.assets.Layout;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.model.cards.*;
@@ -37,11 +37,11 @@ public class CardsPanel extends JPanel implements Update
 			));
 
 
-		informationMessage = LayoutUtils.configureInvisibleButton("",
+		informationMessage = Layout.configureInvisibleButton("",
 				gallery.scaleHeight(800), gallery.scaleHeight(30), GameFonts.BUTTON_FONT);
 		this.add(informationMessage, BorderLayout.NORTH);
 
-		transcriptMessage = LayoutUtils.configureInvisibleButton("",
+		transcriptMessage = Layout.configureInvisibleButton("",
 				gallery.scaleHeight(800), gallery.scaleHeight(30), GameFonts.BUTTON_FONT);
 		this.add(transcriptMessage, BorderLayout.SOUTH);
 
@@ -158,6 +158,6 @@ public class CardsPanel extends JPanel implements Update
 			? ""
 			: "Letzter Spielzug: %s".formatted(lastLine);
 
-		transcriptMessage.setText(LayoutUtils.createJLabelText(text));
+		transcriptMessage.setText(Layout.createJLabelText(text));
 	}
 }

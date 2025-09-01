@@ -1,13 +1,13 @@
 package org.model.player.strategy;
 
-import org.controller.IncompleteMove;
+import org.model.moves.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.cards.LayMines;
 import org.model.match.Match;
 import org.model.match.MatchSimulation;
 import org.model.moves.*;
-import org.model.player.strategy.moveTree.MoveTree;
-import org.model.player.strategy.moveTree.MoveTreeBuilder;
+import org.model.player.strategy.move_tree.MoveTree;
+import org.model.player.strategy.move_tree.MoveTreeBuilder;
 import org.util.UnderConstruction;
 
 import java.util.ArrayList;

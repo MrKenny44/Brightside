@@ -3,6 +3,7 @@ package org.controller;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.cards.*;
+import org.model.moves.IncompleteMove;
 
 import static org.junit.jupiter.api.Assertions.*;
 

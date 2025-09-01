@@ -1,6 +1,6 @@
 package org.model.player;
 
-import org.controller.IncompleteMove;
+import org.model.moves.IncompleteMove;
 import org.model.match.Match;
 
 import java.util.List;

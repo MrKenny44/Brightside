@@ -2,7 +2,7 @@ package org.gui.menu;
 
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
-import org.botconfig.BotConfigElement;
+import org.bot_config.BotConfigElement;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

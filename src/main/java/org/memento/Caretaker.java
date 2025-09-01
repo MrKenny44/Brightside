@@ -2,7 +2,7 @@ package org.memento;
 
 /**
  * <p>Diese Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>:
- * Agiert als Aufbewahrer des {@link IMemento} Interfaces. Der Aufbewahrer hat die Aufgabe,
+ * Agiert als Aufbewahrer des {@link Memento} Interfaces. Der Aufbewahrer hat die Aufgabe,
  * das aktuelle Memento Objekt zu halten. Dabei ist wichtig,
  * dass hier lediglich das Interface gehalten wird. Somit ist ausgeschlossen, dass diese Klasse
  * den internen Speicherstand des Mementos manipulieren kann. Zudem bedient sich der Aufbewahrer
@@ -12,7 +12,7 @@ package org.memento;
  */
 public class Caretaker
 {
-	private IMemento memento;
+	private Memento memento;
 
 	public Caretaker(MementoOriginator originator)
 	{

@@ -8,7 +8,7 @@ package org.memento;
  */
 public interface MementoOriginator
 {
-    IMemento stateInMemento();
+    Memento stateInMemento();
 
-    void stateFromMemento(IMemento memento);
+    void stateFromMemento(Memento memento);
 }

@@ -14,7 +14,7 @@ public class BoardStatistics
     int roundsPlayed = 1;
 
     List<Player> players;
-    Map<Integer, StatHolder> playerStats;
+    Map<Integer, PlayerStatistics> playerStats;
 
     int winnerCount = 0;
 
@@ -25,9 +25,9 @@ public class BoardStatistics
 
         for (Player player : players)
         {
-            StatHolder statHolder = new StatHolder();
-            playerStats.put(player.getPlayerID(), statHolder);
-            statHolder.place = players.size();
+            PlayerStatistics playerStatistics = new PlayerStatistics();
+            playerStats.put(player.getPlayerID(), playerStatistics);
+            playerStatistics.place = players.size();
         }
     }
 
@@ -223,7 +223,7 @@ public class BoardStatistics
 			.count();
     }
 
-    public Map<Integer, StatHolder> playerStats()
+    public Map<Integer, PlayerStatistics> playerStats()
     {
         return playerStats;
     }

@@ -1,8 +1,8 @@
 package org.gui.menu;
 
 import org.gui.assets.Gallery;
-import org.gui.assets.LayoutUtils;
-import org.gui.windowManager.WindowManager;
+import org.gui.assets.Layout;
+import org.gui.windowing.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 
@@ -22,11 +22,11 @@ public class MenuPanel extends JPanel
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setOpaque(false);
 
-        LayoutUtils.addEmptyCellsVertical(this, 2);
+        Layout.addEmptyCellsVertical(this, 2);
         JPanel buttonPanel = configureButtons();
-        LayoutUtils.packagePanelHorizontally(this,
+        Layout.packagePanelHorizontally(this,
             buttonPanel, 1,6);
-        LayoutUtils.addEmptyCellsVertical(this, 1);
+        Layout.addEmptyCellsVertical(this, 1);
 
     }
 
@@ -36,33 +36,33 @@ public class MenuPanel extends JPanel
         buttonPanel.setLayout(new GridLayout(12, 1));
         buttonPanel.setOpaque(false);
 
-        LayoutUtils.addEmptyCellsVertical(buttonPanel, 5);
+        Layout.addEmptyCellsVertical(buttonPanel, 5);
 
-        JButton localButton = LayoutUtils.configureButton("Lokal spielen",
+        JButton localButton = Layout.configureButton("Lokal spielen",
             _ -> windowManager.showMenu(MenuType.LOCAL),
             400,55,
             gallery.getFont(MENU_FONT));
         buttonPanel.add(localButton);
 
-        LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
+        Layout.addEmptyCellsVertical(buttonPanel, 1);
 
-        JButton onlineButton = LayoutUtils.configureButton("Online spielen",
+        JButton onlineButton = Layout.configureButton("Online spielen",
             _ -> windowManager.showMenu(MenuType.ONLINE),
             400,55,
             gallery.getFont(MENU_FONT));
         buttonPanel.add(onlineButton);
 
-        LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
+        Layout.addEmptyCellsVertical(buttonPanel, 1);
 
-        JButton manualButton = LayoutUtils.configureButton("Spielanleitung",
+        JButton manualButton = Layout.configureButton("Spielanleitung",
             _ -> windowManager.showManuel(),
             400,55,
             gallery.getFont(MENU_FONT));
         buttonPanel.add(manualButton);
 
-        LayoutUtils.addEmptyCellsVertical(buttonPanel, 1);
+        Layout.addEmptyCellsVertical(buttonPanel, 1);
 
-        JButton exitButton = LayoutUtils.configureButton("Beenden",
+        JButton exitButton = Layout.configureButton("Beenden",
             _ -> System.exit(0),
             400,55,
             gallery.getFont(MENU_FONT));

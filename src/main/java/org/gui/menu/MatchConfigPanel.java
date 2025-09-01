@@ -2,10 +2,10 @@ package org.gui.menu;
 
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
-import org.gui.assets.LayoutUtils;
-import org.botconfig.BotConfigElement;
-import org.botconfig.BotConfigLoader;
-import org.gui.windowManager.WindowManager;
+import org.gui.assets.Layout;
+import org.bot_config.BotConfigElement;
+import org.bot_config.BotConfigLoader;
+import org.gui.windowing.WindowManager;
 import org.model.board.*;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
@@ -18,7 +18,7 @@ import java.util.*;
 import java.util.List;
 
 import static org.gui.assets.GameFonts.MENU_FONT;
-import static org.gui.assets.LayoutUtils.*;
+import static org.gui.assets.Layout.*;
 
 public class MatchConfigPanel extends JPanel
 {
@@ -65,10 +65,10 @@ public class MatchConfigPanel extends JPanel
 
         this.setOpaque(false);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        LayoutUtils.addEmptyCellsVertical(this, 1);
-        LayoutUtils.packagePanelHorizontally(this, settingsContent(),
+        Layout.addEmptyCellsVertical(this, 1);
+        Layout.packagePanelHorizontally(this, settingsContent(),
                 4, 1);
-        LayoutUtils.addEmptyCellsVertical(this, 1);
+        Layout.addEmptyCellsVertical(this, 1);
     }
 
     JPanel settingsContent()
@@ -163,10 +163,10 @@ public class MatchConfigPanel extends JPanel
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 
-        JButton backButton = LayoutUtils.configureButton(
+        JButton backButton = Layout.configureButton(
                 "Zurück", _ -> windowManager.showMenu(MenuType.LOCAL),
                 180, 55, gallery.getFont(MENU_FONT));
-        JButton start = LayoutUtils.configureButton("Starten",
+        JButton start = Layout.configureButton("Starten",
                 _ ->
                 {
                     setupCPUPlayers();
@@ -188,7 +188,7 @@ public class MatchConfigPanel extends JPanel
                 },
                 180, 55, gallery.getFont(MENU_FONT));
         buttonPanel.add(backButton);
-        LayoutUtils.addEmptyCellsHorizontal(buttonPanel, 1);
+        Layout.addEmptyCellsHorizontal(buttonPanel, 1);
         buttonPanel.add(start);
         buttonPanel.setOpaque(false);
         return buttonPanel;
@@ -226,7 +226,7 @@ public class MatchConfigPanel extends JPanel
         boardSettingsPanel.add(scrollPane);
 
         // Bot Information Button
-        JButton botInformation = LayoutUtils.configureButton(
+        JButton botInformation = Layout.configureButton(
                 "Informationen über Computergegner",
                 _ -> createAndShowBotInfo(),
                 570,

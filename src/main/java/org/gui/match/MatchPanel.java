@@ -3,7 +3,7 @@ package org.gui.match;
 import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.scoreboard.Scoreboard;
-import org.gui.windowManager.WindowManager;
+import org.gui.windowing.WindowManager;
 
 import java.util.ArrayList;
 import java.util.List;

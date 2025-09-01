@@ -1,6 +1,6 @@
 package org.model.match;
 
-import org.controller.IncompleteMove;
+import org.model.moves.IncompleteMove;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.InactiveRockSpawner;
@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MatchSimulationTest
+class MatchSimulationTest
 {
 
     MatchSimulation matchSimulation;

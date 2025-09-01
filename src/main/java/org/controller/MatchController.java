@@ -5,13 +5,14 @@ import org.model.board.Coordinate;
 import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
 import org.model.match.Match;
+import org.model.moves.IncompleteMove;
 import org.model.player.*;
 import org.model.cards.*;
 import org.observer.MatchObserver;
 import org.observer.ObserverSubject;
 import org.observer.UIState;
 import org.saveload.Persistence;
-import org.util.StopwatchUtils;
+import org.util.Stopwatch;
 
 import javax.swing.*;
 import java.util.*;
@@ -230,8 +231,8 @@ public class MatchController implements ObserverSubject
 
 	private List<IncompleteMove> selectComputerMoves()
 	{
-		StopwatchUtils.TimedResult<List<IncompleteMove>> tr
-			= StopwatchUtils.time(() -> ((ComputerPlayer) currentPlayer()).getOptimalMoves(match));
+		Stopwatch.TimedResult<List<IncompleteMove>> tr
+			= Stopwatch.time(() -> ((ComputerPlayer) currentPlayer()).getOptimalMoves(match));
 		List<IncompleteMove> selectedComputerMoves = tr.result();
 		if(selectedComputerMoves.isEmpty())
 		{

@@ -1,10 +1,10 @@
 package org.gui.menu;
 
-import org.gui.windowManager.WindowManager;
+import org.gui.windowing.WindowManager;
 import javax.swing.*;
 import java.awt.*;
 
-import static org.gui.assets.LayoutUtils.*;
+import static org.gui.assets.Layout.*;
 import static org.gui.assets.GameFonts.MENU_FONT;
 
 

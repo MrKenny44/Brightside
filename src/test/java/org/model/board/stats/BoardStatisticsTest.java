@@ -1001,7 +1001,7 @@ public class BoardStatisticsTest
                 .get(simpleName);
     }
 
-    private StatHolder playerStats(int id)
+    private PlayerStatistics playerStats(int id)
     {
         return szenario
                 .getSimulation()

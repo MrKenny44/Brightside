@@ -4,7 +4,7 @@ import org.controller.MatchController;
 import org.gui.menu.MenuType;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
-import org.gui.windowManager.WindowManager;
+import org.gui.windowing.WindowManager;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;

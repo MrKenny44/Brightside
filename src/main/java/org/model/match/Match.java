@@ -1,7 +1,7 @@
 package org.model.match;
 
 import com.google.gson.JsonParser;
-import org.memento.IMemento;
+import org.memento.Memento;
 import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
@@ -271,7 +271,7 @@ public class Match implements MementoOriginator
 	 * @return {@link MatchMemento} Objekt.
 	 */
 	@Override
-	public IMemento stateInMemento()
+	public Memento stateInMemento()
 	{
 		SlotSave slotSave = new SlotSave();
 		String matchJson = slotSave.serialize(this);
@@ -285,7 +285,7 @@ public class Match implements MementoOriginator
 	 * @param memento Früherer Match Zustand.
 	 */
 	@Override
-	public void stateFromMemento(IMemento memento)
+	public void stateFromMemento(Memento memento)
 	{
 		MatchMemento matchMemento = (MatchMemento) memento;
 		SlotSave slotSave = new SlotSave();

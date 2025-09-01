@@ -3,7 +3,7 @@ package org.gui.match;
 import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
-import org.model.board.stats.StatHolder;
+import org.model.board.stats.PlayerStatistics;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -101,7 +101,8 @@ public class StatisticsPanel extends JPanel
 		if(controller.boardStatistics().isPresent())
 		{
 			int i = 0;
-			Map<Integer, StatHolder> playerStats = controller.boardStatistics().get().playerStats();
+			Map<Integer, PlayerStatistics> playerStats
+				= controller.boardStatistics().get().playerStats();
 			for(int id : playerStats.keySet())
 			{
 				Object[] stat = new Object[numberOfCols];
