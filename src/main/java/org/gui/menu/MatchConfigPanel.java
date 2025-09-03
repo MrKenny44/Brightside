@@ -41,6 +41,7 @@ public class MatchConfigPanel extends JPanel
     private JPanel playerAmountPanel;
     private JPanel settingsContainer;
 
+    private final Random randomGenerator = new Random();
     private final transient Gallery gallery = Gallery.galleryInstance();
     private final transient WindowManager windowManager;
 
@@ -346,8 +347,8 @@ public class MatchConfigPanel extends JPanel
         JComboBox<String> comboBox = comboBox(possibilities);
         comboBox.addActionListener( _ ->
         {
-            String choice = (String) comboBox.getSelectedItem();
-            randomizedTurnOrder = !choice.equals("Linear");
+            Optional<String> choice = Optional.ofNullable((String) comboBox.getSelectedItem());
+            randomizedTurnOrder = !choice.orElseThrow().equals("Linear");
         });
         comboBox.setFont(gallery.getFont(GameFonts.SCOREBOARD_FONT));
         comboBoxPanel.add(comboBox);
@@ -437,7 +438,7 @@ public class MatchConfigPanel extends JPanel
             int selected = comboBox.getSelectedIndex();
             if(selected == 1) // wenn zufällig
             {
-                int random = new Random().nextInt(botConfigurations.size())+2;
+                int random = randomGenerator.nextInt(botConfigurations.size())+2;
                 comboBox.setSelectedIndex(random);
                 selected = random;
             }

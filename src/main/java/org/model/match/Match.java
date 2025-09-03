@@ -53,8 +53,7 @@ public class Match implements MementoOriginator
 			activePlayers.add(p.getPlayerID());
 		}
 
-		TranscribingBoard transcribingBoard = new TranscribingBoard(board);
-		this.board = transcribingBoard;
+		this.board = new TranscribingBoard(board);
 
 		BoardStatistics boardStatistics = new BoardStatistics(players);
 		this.board.setBoardStatistics(boardStatistics);
@@ -73,7 +72,8 @@ public class Match implements MementoOriginator
 		{
 			board = board.makeMove(move, currentTurn);
 			currentPlayer().discardFromHand(card);
-			boardStatistics().ifPresent((stats) -> stats.incrementMovePlayed(move, currentTurn));
+			boardStatistics().ifPresent(stats
+				-> stats.incrementMovePlayed(move, currentTurn));
 			if(currentPlayerHasWon())
 			{
 				endTurn();
@@ -316,7 +316,8 @@ public class Match implements MementoOriginator
 		{
 			board = board.makeMove(move, currentTurn);
 			currentPlayer().discardFromHand(playedCard);
-			boardStatistics().ifPresent((stats) -> stats.incrementMovePlayed(move, currentTurn));
+			boardStatistics().ifPresent(stats
+				-> stats.incrementMovePlayed(move, currentTurn));
 			if(!currentPlayerHasWon())
 			{
 				removeWinners();
