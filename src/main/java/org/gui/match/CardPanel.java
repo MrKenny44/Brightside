@@ -11,13 +11,16 @@ import java.awt.event.MouseListener;
 
 public class CardPanel extends JPanel implements MouseListener, Update
 {
-	private static final int CARD_WIDTH = (int) (TileSheet.CARD_WIDTH * 0.55);
-	private static final int CARD_HEIGHT = (int) (TileSheet.CARD_HEIGHT * 0.55);
-	private static final int HIGHLIGHT_DISPLACEMENT_PXL = 30;
+
+	private static final Gallery gallery = Gallery.galleryInstance();
+	private static final int CARD_WIDTH = gallery.scaleWidth(
+		(int) (TileSheet.CARD_WIDTH * 0.55));
+	private static final int CARD_HEIGHT = gallery.scaleWidth(
+		(int) (TileSheet.CARD_HEIGHT * 0.55));
+	private static final int HIGHLIGHT_DISPLACEMENT_HEIGHT_PXL = gallery.scaleHeight(30);
 
 
 	private final transient Card card;
-	private final transient Gallery gallery = Gallery.galleryInstance();
 	private final transient MatchController matchController;
 	private final transient Update updateMediator;
 	private boolean shouldNotHighlight = false;
@@ -33,11 +36,10 @@ public class CardPanel extends JPanel implements MouseListener, Update
 		this.card = card;
 		this.setFocusable(true);
 		this.requestFocusInWindow();
-		this.setPreferredSize(
-				new Dimension(
-						gallery.scaleWidth((CARD_WIDTH)),
-						gallery.scaleHeight(CARD_HEIGHT)
-							+ gallery.scaleHeight(HIGHLIGHT_DISPLACEMENT_PXL)));
+		this.setPreferredSize(new Dimension
+			(
+				CARD_WIDTH, CARD_HEIGHT + HIGHLIGHT_DISPLACEMENT_HEIGHT_PXL
+			));
 		this.setOpaque(false);
 		this.addMouseListener(this);
 	}
@@ -88,13 +90,13 @@ public class CardPanel extends JPanel implements MouseListener, Update
 		super.paintComponent(g);
 		int y = shouldNotHighlight
 			? 0
-			: gallery.scaleHeight(HIGHLIGHT_DISPLACEMENT_PXL);
+			: HIGHLIGHT_DISPLACEMENT_HEIGHT_PXL;
 		g.drawImage(
 			gallery.cards.get(card.getClass().toString()),
 			0,
 			y, // Bild nach oben verschieben
-			gallery.scaleWidth(CARD_WIDTH),
-			gallery.scaleHeight(CARD_HEIGHT),
+			CARD_WIDTH,
+			CARD_HEIGHT,
 			null
 		);
 	}

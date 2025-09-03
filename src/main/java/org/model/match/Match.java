@@ -35,7 +35,6 @@ public class Match implements MementoOriginator
 	private Board board;
 	private List<Integer> activePlayers;
 	private List<Player> players;
-	// The starting loadout is recorded here to check against when validating a match
 	private List<Card> startingLoadout;
 	private int numberTurns;
 	private int numberRounds = 1;
@@ -89,7 +88,8 @@ public class Match implements MementoOriginator
 			activePlayerByID(currentTurn).loadout().drawCards(2);
 			boardStatistics().ifPresent(
 				stats -> stats.collectPlaceAtEndOfTurn(currentTurn, board()));
-			boardStatistics().ifPresent(stats -> stats.incrementTurnsPlayed(currentTurn()));
+			boardStatistics().ifPresent(stats
+				-> stats.incrementTurnsPlayed(currentTurn()));
 			if(removeWinnerCurrentPlayer())
 			{
 				setCurrentTurn(activePlayers.get((numberTurns) % activePlayers.size()));

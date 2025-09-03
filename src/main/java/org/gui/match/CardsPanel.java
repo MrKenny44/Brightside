@@ -1,6 +1,7 @@
 package org.gui.match;
 
 import org.controller.MatchController;
+import org.gui.assets.Gallery;
 import org.gui.assets.Layout;
 import org.gui.assets.GameFonts;
 import org.util.Pool;
@@ -13,9 +14,10 @@ import java.util.List;
 public class CardsPanel extends JPanel implements Update
 {
 
+	private static final Gallery gallery = Gallery.galleryInstance();
     private static final int SCROLL_INCREMENT = 30;
-	private static final int TEXT_FIELD_HEIGHT = 30;
-	private static final int TEXT_FIELD_WIDTH = 800;
+	private static final int TEXT_FIELD_HEIGHT = gallery.scaleHeight(30);
+	private static final int TEXT_FIELD_WIDTH = gallery.scaleWidth(800);
 
 	private final transient MatchController matchController;
 	private final transient Update updateMediator;
