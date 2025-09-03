@@ -36,8 +36,8 @@ public class CardPanel extends JPanel implements MouseListener, Update
 		this.setPreferredSize(
 				new Dimension(
 						gallery.scaleWidth((CARD_WIDTH)),
-						gallery.scaleHeight(CARD_HEIGHT) +
-							gallery.scaleHeight(HIGHLIGHT_DISPLACEMENT_PXL)));
+						gallery.scaleHeight(CARD_HEIGHT)
+							+ gallery.scaleHeight(HIGHLIGHT_DISPLACEMENT_PXL)));
 		this.setOpaque(false);
 		this.addMouseListener(this);
 	}
