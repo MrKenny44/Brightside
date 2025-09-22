@@ -11,6 +11,7 @@ import org.model.cards.*;
 import org.observer.MatchObserver;
 import org.observer.ObserverSubject;
 import org.observer.UIState;
+import org.saveload.AutoSaving;
 import org.saveload.Persistence;
 import org.saveload.SlotSave;
 import org.util.Stopwatch;
@@ -52,7 +53,8 @@ public class MatchController implements ObserverSubject
 		this.match = match;
 		this.matchCaretaker = new Caretaker(match);
 		this.autoSave = autoSave;
-		autoSave.save(Persistence.SAVE_SLOT_AUTO, match);
+		AutoSaving.autoSave(match);
+		//autoSave.save(Persistence.SAVE_SLOT_AUTO, match);
 	}
 
 	public MatchController(Match match, Persistence autosave, int botSchedulingDelayMS)
