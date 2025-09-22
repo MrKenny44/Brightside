@@ -103,18 +103,6 @@ public class FileSave implements Persistence
 	}
 
 	@Override
-	public boolean autosave(Match match)
-	{
-		throw new UnderConstruction();
-	}
-
-	@Override
-	public Match loadAutosave()
-	{
-		throw new UnderConstruction();
-	}
-
-	@Override
 	public boolean delete(String identifier)
 	{
 		throw new UnderConstruction();

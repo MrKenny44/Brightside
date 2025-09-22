@@ -36,10 +36,9 @@ public class CardPanel extends JPanel implements MouseListener, Update
 		this.card = card;
 		this.setFocusable(true);
 		this.requestFocusInWindow();
-		this.setPreferredSize(new Dimension
-			(
-				CARD_WIDTH, CARD_HEIGHT + HIGHLIGHT_DISPLACEMENT_HEIGHT_PXL
-			));
+		this.setPreferredSize(new Dimension(
+			CARD_WIDTH, CARD_HEIGHT + HIGHLIGHT_DISPLACEMENT_HEIGHT_PXL
+		));
 		this.setOpaque(false);
 		this.addMouseListener(this);
 	}

@@ -134,18 +134,6 @@ public class SlotSave implements Persistence
 		return match;
 	}
 
-	@Override
-	public boolean autosave(Match match)
-	{
-		return false;
-	}
-
-	@Override
-	public Match loadAutosave()
-	{
-		return null;
-	}
-
 
 	/**
 	 * Löscht den Inhalt eines Speicherslots.

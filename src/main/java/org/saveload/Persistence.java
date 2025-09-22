@@ -35,10 +35,6 @@ public interface Persistence
 
 	Match load(String identifier);
 
-	boolean autosave(Match match);
-
-	Match loadAutosave();
-
 	boolean delete(String identifier);
 
 	/**
