@@ -61,7 +61,7 @@ public class Match implements MementoOriginator
 		numberTurns = activePlayers.indexOf(currentTurn);
 
 		this.isOver = false;
-		AutoSaving.autoSave(this);
+		// AutoSaving.autoSave(this);
 	}
 
 
@@ -248,7 +248,7 @@ public class Match implements MementoOriginator
 		return numberTurns == activePlayers.size();
 	}
 
-	public void setOver(boolean isOver)
+	private void setOver(boolean isOver)
 	{
 		this.isOver = isOver;
 	}

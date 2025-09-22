@@ -9,6 +9,7 @@ import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ComputerPlayer;
 import org.util.Stopwatch;
+import org.saveload.SlotSave;
 
 import java.time.Duration;
 import java.util.*;
@@ -181,7 +182,7 @@ public class ComputerPlayerSimulation
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();
-        return new MatchController(match, 0);
+        return new MatchController(match, new SlotSave(), 0);
     }
 
     private void logHeader(int currentIteration)

@@ -33,7 +33,7 @@ class SaveFileValidatorTest
 	{
 		this.saveFileValidator = null;
 		SlotSave slotSave = new SlotSave();
-		slotSave.delete(SlotSave.SAVE_SLOT_DEV);
+		slotSave.delete(Persistence.SAVE_SLOT_DEV);
 	}
 
 	@Test

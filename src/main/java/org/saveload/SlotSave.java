@@ -21,19 +21,6 @@ import java.io.*;
 public class SlotSave implements Persistence
 {
 
-	/**
-	 * Dateikennung der json Datei der automatischen Speicherung.
-	 */
-	public static final String SAVE_SLOT_AUTO = "autosave.json";
-	/**
-	 * Dateikennung für json Datei der Speicherung für Entwicklungszwecke.
-	 */
-	public static final String SAVE_SLOT_DEV = "saveSlotDev.json";
-	/**
-	 * Ort, an denen sich die mit den Save-Slots verbundenen Speicherdateien befinden.
-	 */
-	public static final String SAVE_FOLDER = "src/savefiles";
-
 	private final Gson gson;
 
 	public SlotSave()
@@ -82,13 +69,14 @@ public class SlotSave implements Persistence
 
 		try
 		{
-			File directory = new File(SlotSave.SAVE_FOLDER);
+			File directory = new File(Persistence.SAVE_FOLDER);
 			if (!directory.exists() && !directory.mkdirs())
 			{
-				throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER);
+				throw new FileNotFoundException(
+					"Could not create folder: " + Persistence.SAVE_FOLDER);
 			}
 
-			File file = new File(SlotSave.SAVE_FOLDER, slot);
+			File file = new File(Persistence.SAVE_FOLDER, slot);
 			try (FileWriter writer = new FileWriter(file))
 			{
 				writer.write(loadAutoSaveJson());
@@ -165,13 +153,13 @@ public class SlotSave implements Persistence
 	{
 		try
 		{
-			File autoSave = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
+			File autoSave = new File(Persistence.SAVE_FOLDER, Persistence.SAVE_SLOT_AUTO);
 			if(!autoSave.exists())
 			{
 				throw new FileNotFoundException("Auto save file not found.");
 			}
 
-			File directory = new File(SlotSave.SAVE_FOLDER);
+			File directory = new File(Persistence.SAVE_FOLDER);
 			if (!directory.exists())
 			{
 				throw new IOException("directory does not exist.");

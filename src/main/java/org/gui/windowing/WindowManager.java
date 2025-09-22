@@ -132,7 +132,7 @@ public class WindowManager
 		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
 		try
 		{
-			this.controller = new MatchController(slotSave.load(filename));
+			this.controller = new MatchController(slotSave.load(filename), new SlotSave());
 		}
 		catch (RuntimeException _)
 		{
@@ -150,7 +150,7 @@ public class WindowManager
 		FileSave fileSave = new FileSave();
 		try
 		{
-			this.controller = new MatchController(fileSave.load(filepath));
+			this.controller = new MatchController(fileSave.load(filepath), new SlotSave());
 		}
 		catch (RuntimeException _)
 		{
@@ -163,7 +163,7 @@ public class WindowManager
 	public boolean deleteGameFile(String slotDigit)
 	{
 		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
-		File file = new File(SlotSave.SAVE_FOLDER + "/" + filename);
+		File file = new File(Persistence.SAVE_FOLDER + "/" + filename);
 		return file.delete();
 	}
 
@@ -231,7 +231,8 @@ public class WindowManager
 				.withComputerPlayers(computerPlayerList)
 				.withRockSpawner(rockSpawner)
 				.withRandomizedTurnOrder(randomizedTurnOrder)
-				.build()
+				.build(),
+				new SlotSave()
         );
 	}
 

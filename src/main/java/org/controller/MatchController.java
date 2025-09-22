@@ -12,6 +12,7 @@ import org.observer.MatchObserver;
 import org.observer.ObserverSubject;
 import org.observer.UIState;
 import org.saveload.Persistence;
+import org.saveload.SlotSave;
 import org.util.Stopwatch;
 
 import javax.swing.*;
@@ -38,21 +39,25 @@ public class MatchController implements ObserverSubject
 	private IncompleteMove ongoingMove = new IncompleteMove();
 	private Optional<Card> hoveredCard = Optional.empty();
 
+	private final Persistence autoSave;
+
 	private int botSchedulingDelayMS = 1000;
 
 	private volatile boolean computerPlayerProcessing = false;
 
 	List<MatchObserver> observers = new ArrayList<>();
 
-	public MatchController(Match match)
+	public MatchController(Match match, Persistence autoSave)
 	{
 		this.match = match;
 		this.matchCaretaker = new Caretaker(match);
+		this.autoSave = autoSave;
+		autoSave.save(Persistence.SAVE_SLOT_AUTO, match);
 	}
 
-	public MatchController(Match match, int botSchedulingDelayMS)
+	public MatchController(Match match, Persistence autosave, int botSchedulingDelayMS)
 	{
-		this(match);
+		this(match, autosave);
 		this.botSchedulingDelayMS = botSchedulingDelayMS;
 	}
 

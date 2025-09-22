@@ -17,6 +17,7 @@ import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
 import org.model.player.strategy.MaximizeGain;
+import org.saveload.DummyPersistence;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +33,8 @@ class MatchControllerTest
 	void setUp()
 	{
 		matchController = new MatchController(
-                new Setup().withRockSpawner(new InactiveRockSpawner()).build()
+                new Setup().withRockSpawner(new InactiveRockSpawner()).build(),
+                new DummyPersistence()
         );
 	}
 
@@ -162,7 +164,8 @@ class MatchControllerTest
 					.withHumanPlayers(1)
 					.withComputerPlayers(players)
 					.withStartingPlayer(cpu)
-					.build()
+					.build(),
+				new DummyPersistence()
         );
 		int currentPlayer = matchController.currentTurn();
 		matchController.startMatch();
@@ -193,7 +196,7 @@ class MatchControllerTest
 		var board = new GameBoard(5, 10, new InactiveRockSpawner())
 			.placeEntity(shipPosition, new Ship(0));
 		var match = new Match(startingLoadout, players, board, player);
-		var controller = new MatchController(match);
+		var controller = new MatchController(match, new DummyPersistence());
 
 		controller.chooseCardAndExecuteIfReady(steerCard);
 
@@ -216,7 +219,7 @@ class MatchControllerTest
 			.placeEntity(shipPosition, new Ship(0))
 			.placeEntity(shipPosition.plus(Direction.FORWARD), new Mine(0));
 		var match = new Match(startingLoadout, players, board, player);
-		var controller = new MatchController(match);
+		var controller = new MatchController(match, new DummyPersistence());
 
 		controller.hoverCard(steerCard);
 		assertEquals(steerTargetPositions, controller.hoveredPossibleTargets().orElseThrow());

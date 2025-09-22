@@ -4,7 +4,7 @@ import org.gui.assets.Layout;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.gui.windowing.WindowManager;
-import org.saveload.SlotSave;
+import org.saveload.Persistence;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileFilter;
@@ -176,14 +176,14 @@ public class LoadSlotsDialog extends JDialog
 
 	public void autoLoad()
 	{
-		windowManager.loadGameFile(SlotSave.SAVE_FOLDER + "/" + SlotSave.SAVE_SLOT_AUTO);
+		windowManager.loadGameFile(Persistence.SAVE_FOLDER + "/" + Persistence.SAVE_SLOT_AUTO);
 		windowManager.closeLoadSlotsDialog();
 	}
 
 	private boolean doesFileExist(String slotDigit)
 	{
 		String filename = "saveSlot" + slotDigit + ".json";
-		File file = new File(SlotSave.SAVE_FOLDER + "/" + filename);
+		File file = new File(Persistence.SAVE_FOLDER + "/" + filename);
 		return file.exists();
 	}
 

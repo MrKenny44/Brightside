@@ -31,6 +31,21 @@ import org.model.player.strategy.BotStrategy;
 public interface Persistence
 {
 
+	/**
+	 * Dateikennung der json Datei der automatischen Speicherung.
+	 */
+	String SAVE_SLOT_AUTO = "autosave.json";
+
+	/**
+	 * Dateikennung für json Datei der Speicherung für Entwicklungszwecke.
+	 */
+	String SAVE_SLOT_DEV = "saveSlotDev.json";
+
+	/**
+	 * Ort, an denen sich die mit den Save-Slots verbundenen Speicherdateien befinden.
+	 */
+	String SAVE_FOLDER = "src/savefiles";
+
 	boolean save(String identifier, Match match);
 
 	Match load(String identifier);

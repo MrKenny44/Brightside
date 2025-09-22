@@ -17,12 +17,13 @@ public class AutoSaving
 		String matchJson = slotSave.serialize(match);
 		try
 		{
-			File directory = new File(SlotSave.SAVE_FOLDER);
+			File directory = new File(Persistence.SAVE_FOLDER);
 			if (!directory.exists() && !directory.mkdirs())
 			{
-				throw new FileNotFoundException("Could not create folder: " + SlotSave.SAVE_FOLDER);
+				throw new FileNotFoundException(
+					"Could not create folder: " + Persistence.SAVE_FOLDER);
 			}
-			File file = new File(SlotSave.SAVE_FOLDER, SlotSave.SAVE_SLOT_AUTO);
+			File file = new File(Persistence.SAVE_FOLDER, Persistence.SAVE_SLOT_AUTO);
 			try (FileWriter writer = new FileWriter(file))
 			{
 				writer.write(matchJson);

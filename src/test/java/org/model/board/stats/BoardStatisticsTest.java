@@ -14,6 +14,7 @@ import org.model.match.MatchSimulation;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.Waiting;
+import org.saveload.DummyPersistence;
 
 import java.util.List;
 
@@ -581,7 +582,7 @@ public class BoardStatisticsTest
             .withComputerPlayers(List.of(inactive))
             .withStartingPlayer(inactive)
             .build();
-        MatchController controller = new MatchController(match);
+        MatchController controller = new MatchController(match, new DummyPersistence());
         controller.startMatch();
         while(controller.computerPlayerIsProcessing())
         {
@@ -927,7 +928,8 @@ public class BoardStatisticsTest
     {
         szenario = new SimulationSzenario(1, 1, new ForwardOne(), new ForwardTwo())
                 .build();
-        MatchController controller = new MatchController(szenario.getSimulation());
+        MatchController controller
+        	= new MatchController(szenario.getSimulation(), new DummyPersistence());
         int playerID = szenario.getCurrentPlayer();
         controller.startMatch();
         while (controller.computerPlayerIsProcessing())
@@ -946,7 +948,8 @@ public class BoardStatisticsTest
             new ForwardTwo(), new ForwardTwo())
             .draw(4)
             .build();
-        MatchController controller = new MatchController(szenario.getSimulation(), 0);
+        MatchController controller
+        	= new MatchController(szenario.getSimulation(), new DummyPersistence(), 0);
         int playerID = szenario.getCurrentPlayer();
         controller.startMatch();
         while (!controller.isGameOver())
