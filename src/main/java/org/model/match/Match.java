@@ -1,6 +1,7 @@
 package org.model.match;
 
 import com.google.gson.JsonParser;
+import org.de_serialization.DeSerializer;
 import org.memento.Memento;
 import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
@@ -260,8 +261,8 @@ public class Match implements MementoOriginator
 	@Override
 	public Memento stateInMemento()
 	{
-		FileSystemPersistence slotSave = new FileSystemPersistence();
-		String matchJson = slotSave.serialize(this);
+		var deSerializer = new DeSerializer();
+		String matchJson = deSerializer.serialize(this);
 		MatchMemento memento = new MatchMemento();
 		memento.setState(matchJson);
 		return memento;
@@ -276,8 +277,9 @@ public class Match implements MementoOriginator
 	public void stateFromMemento(Memento memento)
 	{
 		MatchMemento matchMemento = (MatchMemento) memento;
-		FileSystemPersistence slotSave = new FileSystemPersistence();
-		Match matchState = slotSave.deserialize(JsonParser.parseString(matchMemento.getState()));
+		var deSerializer = new DeSerializer();
+		Match matchState
+			= deSerializer.deserialize(JsonParser.parseString(matchMemento.getState()));
 		this.setCurrentTurn(matchState.currentTurn());
 		this.setBoard(matchState.board());
 		this.setPlayers(new ArrayList<>(matchState.players()));

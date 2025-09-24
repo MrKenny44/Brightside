@@ -2,9 +2,10 @@ package org.saveload;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
+import org.de_serialization.DeSerializer;
+import org.de_serialization.SaveFileValidator;
 import org.model.match.Match;
 import org.util.UnderConstruction;
 
@@ -12,15 +13,11 @@ import java.io.*;
 
 public class FileSystemPersistence implements Persistence
 {
-	private final Gson gson;
-
-	public FileSystemPersistence()
-	{
-		this.gson = getGson();
-	}
+	private final DeSerializer deSerializer = new DeSerializer();
 
 	/**
 	 * Sichert JSON-Format eines Matches in einen Speicherslot.
+	 *
 	 * @param slot ausgewählter Speicherslot
 	 * @param match Match Zustand, der gesichert werden soll.
 	 * @return true, wenn Match erfolgreich gespeichert wurde.
@@ -57,6 +54,7 @@ public class FileSystemPersistence implements Persistence
 
 	/**
 	 * Lädt Match aus einem Speicherslot.
+	 *
 	 * @param slot ausgewählter Speicherslot.
 	 * @return Match, konvertiert aus JSON Format.
 	 */
@@ -77,7 +75,7 @@ public class FileSystemPersistence implements Persistence
 			try (JsonReader reader = new JsonReader(new FileReader(file)))
 			{
 				JsonElement jsonElement = JsonParser.parseReader(reader);
-				match = deserialize(jsonElement);
+				match = deSerializer.deserialize(jsonElement);
 			}
 		}
 		catch (IOException e)
@@ -90,6 +88,7 @@ public class FileSystemPersistence implements Persistence
 
 	/**
 	 * Löscht den Inhalt eines Speicherslots.
+	 *
 	 * @param identifier ausgewählter Speicherslot.
 	 * @return true, wenn Speicherinhalt erfolgreich gelöscht wurde.
 	 */
@@ -116,6 +115,7 @@ public class FileSystemPersistence implements Persistence
 
 	/**
 	 * Sichert JSON-Format eines Matches in eine externe Datei.
+	 *
 	 * @param path Absoluter Pfad, an dem die Datei gespeichert werden soll.
 	 * @param match Match, das gesichert werden soll.
 	 * @return true, wenn das Match erfolgreich gespeichert wurde.
@@ -147,6 +147,7 @@ public class FileSystemPersistence implements Persistence
 
 	/**
 	 * Lädt Match aus einer Speicherdatei.
+	 *
 	 * @param path Absoluter Pfad der Datei.
 	 * @return Match, konvertiert aus JSON-Format.
 	 */
@@ -166,7 +167,7 @@ public class FileSystemPersistence implements Persistence
 			try (JsonReader reader = new JsonReader(new FileReader(file)))
 			{
 				JsonElement jsonElement = JsonParser.parseReader(reader);
-				match = deserialize(jsonElement);
+				match = deSerializer.deserialize(jsonElement);
 			}
 		}
 		catch (IOException e)
@@ -181,16 +182,6 @@ public class FileSystemPersistence implements Persistence
 	public boolean deleteFile(String identifier)
 	{
 		throw new UnderConstruction();
-	}
-
-	/**
-	 * Umwandlung von Json zu Match
-	 * @param jsonElement Match Json
-	 * @return Match Objekt
-	 */
-	public Match deserialize(JsonElement jsonElement)
-	{
-		return gson.fromJson(jsonElement, Match.class);
 	}
 
 	String loadAutoSaveJson()
@@ -212,8 +203,8 @@ public class FileSystemPersistence implements Persistence
 			try (JsonReader reader = new JsonReader(new FileReader(autoSave)))
 			{
 				JsonElement jsonElement = JsonParser.parseReader(reader);
-				Match matchAuto = deserialize(jsonElement);
-				return serialize(matchAuto);
+				Match matchAuto = deSerializer.deserialize(jsonElement);
+				return deSerializer.serialize(matchAuto);
 			}
 		}
 		catch (IOException e)
@@ -222,19 +213,7 @@ public class FileSystemPersistence implements Persistence
 		}
 	}
 
-	/**
-	 * Umwandlung von Match in Json
-	 * @param match - soll serialisiert werden
-	 * @return Json String vom Match
-	 */
-	public String serialize(Match match)
-	{
-		String json = gson.toJson(match, Match.class);
-		JsonObject jsonObject = JsonParser.parseString(json).getAsJsonObject();
-		SHA256 sha256 = new SHA256();
-		jsonObject.addProperty("hash", sha256.encodeText(json));
-		return gson.toJson(jsonObject);
-	}
+
 
 
 }

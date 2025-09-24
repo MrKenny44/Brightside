@@ -1,6 +1,7 @@
 package org.model.match;
 
 import com.google.gson.JsonParser;
+import org.de_serialization.DeSerializer;
 import org.model.moves.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.board.Board;
@@ -23,9 +24,9 @@ public class MatchSimulation
 
     public void createSimulation(Match match)
     {
-        FileSystemPersistence slotSave = new FileSystemPersistence();
-        String matchJson = slotSave.serialize(match);
-        simulation = slotSave.deserialize(JsonParser.parseString(matchJson));
+        var deSerializer = new DeSerializer();
+        String matchJson = deSerializer.serialize(match);
+        simulation = deSerializer.deserialize(JsonParser.parseString(matchJson));
     }
 
     public void executeMove(Card played, Move move)

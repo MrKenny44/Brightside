@@ -3,6 +3,7 @@ package org.saveload;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import org.de_serialization.PolymorphicDeSerializer;
 import org.model.board.Board;
 import org.model.match.Match;
 import org.model.board.RockSpawner;

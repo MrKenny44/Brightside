@@ -1,5 +1,6 @@
 package org.saveload;
 
+import org.de_serialization.DeSerializer;
 import org.model.match.Match;
 
 import java.io.File;
@@ -12,8 +13,8 @@ public class AutoSaving
 
 	public static void autoSave(Match match)
 	{
-		FileSystemPersistence slotSave = new FileSystemPersistence();
-		String matchJson = slotSave.serialize(match);
+		var deSerializer = new DeSerializer();
+		String matchJson = deSerializer.serialize(match);
 		try
 		{
 			File directory = new File(Persistence.SAVE_FOLDER);

@@ -1,6 +1,8 @@
 package org.saveload;
 
 import com.google.gson.*;
+import org.de_serialization.DeSerializer;
+import org.de_serialization.SaveFileValidator;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -97,8 +99,8 @@ class SaveFileValidatorTest
 	void loading_file_with_incomplete_data_should_return_false()
 	{
 		Match match = new Setup().build();
-		FileSystemPersistence slotSave = new FileSystemPersistence();
-		String json = slotSave.serialize(match);
+		var deSerializer = new DeSerializer();
+		String json = deSerializer.serialize(match);
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
 		Set<String> keys = jsonObj.keySet();
@@ -122,8 +124,8 @@ class SaveFileValidatorTest
 	void loading_file_with_manipulated_data_should_return_false()
 	{
 		Match match = new Setup().build();
-		FileSystemPersistence slotSave = new FileSystemPersistence();
-		String json = slotSave.serialize(match);
+		var deSerializer = new DeSerializer();
+		String json = deSerializer.serialize(match);
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
 		Set<String> keys = jsonObj.keySet();
