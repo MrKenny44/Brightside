@@ -40,8 +40,11 @@ public class Match implements MementoOriginator
 	private int numberRounds = 1;
 	private final MoveFactory moveFactory = new MoveFactory();
 
-	public Match(List<Card> startingLoadout, List<Player> players,
-				 Board board, Player startingPlayer)
+	public Match(
+		List<Card> startingLoadout,
+		List<Player> players,
+		Board board,
+		Player startingPlayer)
 	{
 		this.startingLoadout = startingLoadout;
 		this.players = players;
@@ -58,8 +61,6 @@ public class Match implements MementoOriginator
 
 		this.currentTurn = startingPlayer.getPlayerID();
 		numberTurns = activePlayers.indexOf(currentTurn);
-
-		// AutoSaving.autoSave(this);
 	}
 
 
@@ -268,6 +269,7 @@ public class Match implements MementoOriginator
 
 	/**
 	 * Stellt einen früheren Zustand aus einem Memento Objekt wieder her.
+	 *
 	 * @param memento Früherer Match Zustand.
 	 */
 	@Override
