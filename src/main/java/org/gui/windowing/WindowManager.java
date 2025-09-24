@@ -21,7 +21,7 @@ public class WindowManager
 {
 	private MatchController controller;
 	private MainWindow mainWindow = null;
-	private final Persistence slotSave = new FileSystemPersistence();
+	private final Persistence persistence = new FileSystemPersistence();
 	private static final String FILE_NAME_PREFIX = "saveSlot";
 	private static final String DATA_TYP = ".json";
 	private static final String ERROR_TITLE = "Fehler";
@@ -91,7 +91,7 @@ public class WindowManager
 	public void saveGame(String slotDigit)
 	{
 		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
-		if(!saveMatchSlot(slotSave, filename))
+		if(!saveMatchSlot(persistence, filename))
 		{
 			JOptionPane.showMessageDialog(null,
 					"Abgeschlossene Spiele können nicht gespeichert werden.",
@@ -132,7 +132,7 @@ public class WindowManager
 		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
 		try
 		{
-			this.controller = new MatchController(slotSave.loadSlot(filename), slotSave);
+			this.controller = new MatchController(persistence.loadSlot(filename), persistence);
 		}
 		catch (RuntimeException _)
 		{
@@ -232,7 +232,7 @@ public class WindowManager
 				.withRockSpawner(rockSpawner)
 				.withRandomizedTurnOrder(randomizedTurnOrder)
 				.build(),
-				slotSave
+			persistence
         );
 	}
 

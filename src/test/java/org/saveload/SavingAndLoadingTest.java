@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SavingAndLoadingTest
 {
-	Persistence slotSave;
+	Persistence persistence;
 	Match matchBeforeLoad;
 	Match matchAfterLoad;
 
@@ -23,15 +23,15 @@ class SavingAndLoadingTest
 	void setUp()
 	{
 		matchBeforeLoad = new Setup().build();
-		slotSave = new FileSystemPersistence();
-		slotSave.saveSlot(Persistence.SAVE_SLOT_DEV, matchBeforeLoad);
-		matchAfterLoad = slotSave.loadSlot(Persistence.SAVE_SLOT_DEV);
+		persistence = new FileSystemPersistence();
+		persistence.saveSlot(Persistence.SAVE_SLOT_DEV, matchBeforeLoad);
+		matchAfterLoad = persistence.loadSlot(Persistence.SAVE_SLOT_DEV);
 	}
 
 	@AfterEach
 	void tearDown()
 	{
-		slotSave.deleteSlot(Persistence.SAVE_SLOT_DEV);
+		persistence.deleteSlot(Persistence.SAVE_SLOT_DEV);
 		matchBeforeLoad = null;
 		matchAfterLoad = null;
 	}
@@ -128,17 +128,17 @@ class SavingAndLoadingTest
 	@Test
 	void saving_a_file_and_deleting_it_afterwards_should_return_true_in_both_scenarios()
 	{
-		assertTrue(slotSave.saveSlot(Persistence.SAVE_SLOT_DEV, matchBeforeLoad));
-		assertTrue(slotSave.deleteSlot(Persistence.SAVE_SLOT_DEV));
+		assertTrue(persistence.saveSlot(Persistence.SAVE_SLOT_DEV, matchBeforeLoad));
+		assertTrue(persistence.deleteSlot(Persistence.SAVE_SLOT_DEV));
 	}
 
 
 	@Test
 	void saving_a_file_then_deleting_it_and_then_saving_it_again_should_work()
 	{
-		slotSave.saveSlot(Persistence.SAVE_SLOT_DEV, matchBeforeLoad);
-		slotSave.deleteSlot(Persistence.SAVE_SLOT_DEV);
-		assertTrue(slotSave.saveSlot(Persistence.SAVE_SLOT_DEV, matchBeforeLoad));
+		persistence.saveSlot(Persistence.SAVE_SLOT_DEV, matchBeforeLoad);
+		persistence.deleteSlot(Persistence.SAVE_SLOT_DEV);
+		assertTrue(persistence.saveSlot(Persistence.SAVE_SLOT_DEV, matchBeforeLoad));
 	}
 
 	@Test

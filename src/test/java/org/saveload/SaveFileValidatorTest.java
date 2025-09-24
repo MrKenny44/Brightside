@@ -32,8 +32,8 @@ class SaveFileValidatorTest
 	void tearDown()
 	{
 		this.saveFileValidator = null;
-		Persistence slotSave = new FileSystemPersistence();
-		slotSave.deleteSlot(Persistence.SAVE_SLOT_DEV);
+		Persistence persistence = new FileSystemPersistence();
+		persistence.deleteSlot(Persistence.SAVE_SLOT_DEV);
 	}
 
 	@Test
