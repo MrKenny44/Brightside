@@ -13,7 +13,7 @@ import org.model.player.state.BotState;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotStrategy;
 
-
+// TODO: After unifying persistence classes, edit javadoc
 /**
  * <p>Dieses Interface wird zur Implementierung von persistenten Speicherungstechniken für die
  * {@link Match} Speicherung verwendet.</p>
@@ -46,11 +46,11 @@ public interface Persistence
 	 */
 	String SAVE_FOLDER = "src/savefiles";
 
-	boolean save(String identifier, Match match);
+	boolean saveSlot(String identifier, Match match);
 
-	Match load(String identifier);
+	Match loadSlot(String identifier);
 
-	boolean delete(String identifier);
+	boolean deleteSlot(String identifier);
 
 	/**
 	 * @return GSON-Objekt für das Handling von JSON-Speicherdateien
@@ -73,4 +73,9 @@ public interface Persistence
 				.create();
 	}
 
+	boolean saveFile(String identifier, Match match);
+
+	Match loadFile(String identifier);
+
+	boolean deleteFile(String identifier);
 }

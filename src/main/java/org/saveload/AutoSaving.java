@@ -7,13 +7,12 @@ import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 
-
 public class AutoSaving
 {
 
 	public static void autoSave(Match match)
 	{
-		SlotSave slotSave = new SlotSave();
+		FileSystemPersistence slotSave = new FileSystemPersistence();
 		String matchJson = slotSave.serialize(match);
 		try
 		{

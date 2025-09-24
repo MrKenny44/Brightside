@@ -8,19 +8,37 @@ import javax.naming.OperationNotSupportedException;
 public class DummyPersistence implements Persistence
 {
 	@Override
-	public boolean save(String identifier, Match match)
+	public boolean saveSlot(String identifier, Match match)
 	{
 		return true;
 	}
 
 	@Override
-	public Match load(String identifier)
+	public Match loadSlot(String identifier)
 	{
 		throw new RuntimeException(new OperationNotSupportedException());
 	}
 
 	@Override
-	public boolean delete(String identifier)
+	public boolean deleteSlot(String identifier)
+	{
+		return true;
+	}
+
+	@Override
+	public boolean saveFile(String identifier, Match match)
+	{
+		return true;
+	}
+
+	@Override
+	public Match loadFile(String identifier)
+	{
+		throw new RuntimeException(new OperationNotSupportedException());
+	}
+
+	@Override
+	public boolean deleteFile(String identifier)
 	{
 		return true;
 	}

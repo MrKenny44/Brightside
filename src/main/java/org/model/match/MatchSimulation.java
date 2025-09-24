@@ -8,7 +8,7 @@ import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
-import org.saveload.SlotSave;
+import org.saveload.FileSystemPersistence;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,7 +23,7 @@ public class MatchSimulation
 
     public void createSimulation(Match match)
     {
-        SlotSave slotSave = new SlotSave();
+        FileSystemPersistence slotSave = new FileSystemPersistence();
         String matchJson = slotSave.serialize(match);
         simulation = slotSave.deserialize(JsonParser.parseString(matchJson));
     }

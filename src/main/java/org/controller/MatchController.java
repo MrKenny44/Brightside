@@ -13,7 +13,6 @@ import org.observer.ObserverSubject;
 import org.observer.UIState;
 import org.saveload.AutoSaving;
 import org.saveload.Persistence;
-import org.saveload.SlotSave;
 import org.util.Stopwatch;
 
 import javax.swing.*;
@@ -376,9 +375,14 @@ public class MatchController implements ObserverSubject
 		return match.maxProgress();
 	}
 
-	public boolean saveMatch(Persistence repo, String matchIdentification)
+	public boolean saveMatchSlot(Persistence repo, String matchIdentification)
 	{
-		return repo.save(matchIdentification, match);
+		return repo.saveSlot(matchIdentification, match);
+	}
+
+	public boolean saveMatchFile(Persistence repo, String filepath)
+	{
+		return repo.saveFile(filepath, match);
 	}
 
 	public Optional<BoardStatistics> boardStatistics()
@@ -410,5 +414,4 @@ public class MatchController implements ObserverSubject
 	{
 		return botExecutor.future();
 	}
-
 }

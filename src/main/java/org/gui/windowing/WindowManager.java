@@ -9,9 +9,9 @@ import org.gui.menu.load_slots.LoadSlotsDialog;
 import org.model.board.RockSpawner;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
-import org.saveload.FileSave;
 import org.saveload.Persistence;
-import org.saveload.SlotSave;
+import org.saveload.FileSystemPersistence;
+
 import javax.swing.*;
 import java.io.File;
 
@@ -21,7 +21,7 @@ public class WindowManager
 {
 	private MatchController controller;
 	private MainWindow mainWindow = null;
-	private final SlotSave slotSave;
+	private final Persistence slotSave = new FileSystemPersistence();
 	private static final String FILE_NAME_PREFIX = "saveSlot";
 	private static final String DATA_TYP = ".json";
 	private static final String ERROR_TITLE = "Fehler";
@@ -34,7 +34,6 @@ public class WindowManager
 
 	public WindowManager()
 	{
-		this.slotSave = new SlotSave();
 		mainWindow = new MainWindow(this);
 		mainWindow.setSize(1200,650);
 		mainWindow.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -92,7 +91,7 @@ public class WindowManager
 	public void saveGame(String slotDigit)
 	{
 		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
-		if(!saveMatch(slotSave, filename))
+		if(!saveMatchSlot(slotSave, filename))
 		{
 			JOptionPane.showMessageDialog(null,
 					"Abgeschlossene Spiele können nicht gespeichert werden.",
@@ -110,8 +109,8 @@ public class WindowManager
 
 	public void saveGameFile(String filepath)
 	{
-		FileSave fileSave = new FileSave();
-		if(!saveMatch(fileSave, filepath))
+		FileSystemPersistence repo = new FileSystemPersistence();
+		if(!saveMatchFile(repo, filepath))
 		{
 			JOptionPane.showMessageDialog(null,
 					"Abgeschlossene Spiele können nicht gespeichert werden.",
@@ -127,12 +126,13 @@ public class WindowManager
 		}
 	}
 
+
 	public void loadGame(String slotDigit)
 	{
 		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
 		try
 		{
-			this.controller = new MatchController(slotSave.load(filename), new SlotSave());
+			this.controller = new MatchController(slotSave.loadSlot(filename), slotSave);
 		}
 		catch (RuntimeException _)
 		{
@@ -147,10 +147,10 @@ public class WindowManager
 
 	public void loadGameFile(String filepath)
 	{
-		FileSave fileSave = new FileSave();
+		FileSystemPersistence repo = new FileSystemPersistence();
 		try
 		{
-			this.controller = new MatchController(fileSave.load(filepath), new SlotSave());
+			this.controller = new MatchController(repo.loadFile(filepath), repo);
 		}
 		catch (RuntimeException _)
 		{
@@ -232,13 +232,17 @@ public class WindowManager
 				.withRockSpawner(rockSpawner)
 				.withRandomizedTurnOrder(randomizedTurnOrder)
 				.build(),
-				new SlotSave()
+				slotSave
         );
 	}
 
-    private boolean saveMatch(Persistence repo, String matchIdentification)
+    private boolean saveMatchSlot(Persistence repo, String matchIdentification)
     {
-    	return controller.saveMatch(repo, matchIdentification);
+    	return controller.saveMatchSlot(repo, matchIdentification);
     }
 
+	private boolean saveMatchFile(Persistence repo, String filepath)
+	{
+		return controller.saveMatchFile(repo, filepath);
+	}
 }

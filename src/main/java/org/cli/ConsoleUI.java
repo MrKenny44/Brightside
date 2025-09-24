@@ -10,7 +10,7 @@ import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
 import org.observer.MatchObserver;
 import org.observer.UIState;
-import org.saveload.SlotSave;
+import org.saveload.FileSystemPersistence;
 
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -46,7 +46,7 @@ public class ConsoleUI implements MatchObserver
                 .withComputerPlayers(players)
                 .withRockSpawner(new MeanRockSpawner())
                 .build(),
-                new SlotSave());
+                new FileSystemPersistence());
         controller.registerObserver(this);
     }
 

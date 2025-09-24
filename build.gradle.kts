@@ -44,7 +44,7 @@ sourceSets {
 
 tasks.test {
     // TODO: Pull saving and loading out of Match, then reinstate these tests or change them accordingly.
-    exclude("**/SlotSaveTest.class")
+    exclude("**/SavingAndLoadingTest.class")
 
     useJUnitPlatform()
     finalizedBy(tasks.jacocoTestReport, tasks.checkstyleMain, tasks.checkstyleTest)

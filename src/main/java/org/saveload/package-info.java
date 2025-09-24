@@ -1,3 +1,4 @@
+// TODO: After unifying persistence classes, edit javadoc
 /**
  * <p>Dieses Package enthält Klassen, die für die Speicherverwaltung von Spielständen verwendet
  * werden.</p>

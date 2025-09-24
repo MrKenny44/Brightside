@@ -5,53 +5,19 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
-import org.controller.MatchController;
 import org.model.match.Match;
+import org.util.UnderConstruction;
 
 import java.io.*;
 
-/**
- * <p>SlotSave wird zum Speichern und Laden von Spielständen auf den gegebenen Speicherslots
- * verwendet.</p>
- *
- * <p>Diese Klasse ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>:
- * Implementierung des {@link Persistence}-Interfaces; wird als Parameter in Speicher- und
- * Lade-Methoden vom {@link MatchController} injiziert.</p>
- */
-public class SlotSave implements Persistence
+public class FileSystemPersistence implements Persistence
 {
-
 	private final Gson gson;
 
-	public SlotSave()
+	public FileSystemPersistence()
 	{
-		gson = getGson();
+		this.gson = getGson();
 	}
-
-	/**
-	 * Umwandlung von Match in Json
-	 * @param match - soll serialisiert werden
-	 * @return Json String vom Match
-	 */
-	public String serialize(Match match)
-	{
-		String json = gson.toJson(match, Match.class);
-		JsonObject jsonObject = JsonParser.parseString(json).getAsJsonObject();
-		SHA256 sha256 = new SHA256();
-		jsonObject.addProperty("hash", sha256.encodeText(json));
-		return gson.toJson(jsonObject);
-	}
-
-	/**
-	 * Umwandlung von Json zu Match
-	 * @param jsonElement Match Json
-	 * @return Match Objekt
-	 */
-	public Match deserialize(JsonElement jsonElement)
-	{
-		return gson.fromJson(jsonElement, Match.class);
-	}
-
 
 	/**
 	 * Sichert JSON-Format eines Matches in einen Speicherslot.
@@ -60,7 +26,7 @@ public class SlotSave implements Persistence
 	 * @return true, wenn Match erfolgreich gespeichert wurde.
 	 */
 	@Override
-	public boolean save(String slot, Match match)
+	public boolean saveSlot(String slot, Match match)
 	{
 		if(match.isOver())
 		{
@@ -95,7 +61,7 @@ public class SlotSave implements Persistence
 	 * @return Match, konvertiert aus JSON Format.
 	 */
 	@Override
-	public Match load(String slot)
+	public Match loadSlot(String slot)
 	{
 		Match match;
 		try
@@ -122,14 +88,13 @@ public class SlotSave implements Persistence
 		return match;
 	}
 
-
 	/**
 	 * Löscht den Inhalt eines Speicherslots.
 	 * @param identifier ausgewählter Speicherslot.
 	 * @return true, wenn Speicherinhalt erfolgreich gelöscht wurde.
 	 */
 	@Override
-	public boolean delete(String identifier)
+	public boolean deleteSlot(String identifier)
 	{
 		try
 		{
@@ -147,6 +112,85 @@ public class SlotSave implements Persistence
 		{
 			return false;
 		}
+	}
+
+	/**
+	 * Sichert JSON-Format eines Matches in eine externe Datei.
+	 * @param path Absoluter Pfad, an dem die Datei gespeichert werden soll.
+	 * @param match Match, das gesichert werden soll.
+	 * @return true, wenn das Match erfolgreich gespeichert wurde.
+	 */
+	@Override
+	public boolean saveFile(String path, Match match)
+	{
+		if(match.isOver())
+		{
+			System.err.println("Match is not running. Cant save finished match.");
+			return false;
+		}
+		if (!path.toLowerCase().endsWith(".json"))
+		{
+			path += ".json";
+		}
+
+		File file = new File(path);
+		try (FileWriter writer = new FileWriter(file))
+		{
+			writer.write(loadAutoSaveJson());
+			return true;
+		}
+		catch (IOException e)
+		{
+			throw new RuntimeException(e);
+		}
+	}
+
+	/**
+	 * Lädt Match aus einer Speicherdatei.
+	 * @param path Absoluter Pfad der Datei.
+	 * @return Match, konvertiert aus JSON-Format.
+	 */
+	@Override
+	public Match loadFile(String path)
+	{
+		Match match;
+		try
+		{
+			File file = new File(path);
+			SaveFileValidator validator = new SaveFileValidator();
+			if(!validator.validate(file))
+			{
+				throw new RuntimeException("file might be corrupted");
+			}
+
+			try (JsonReader reader = new JsonReader(new FileReader(file)))
+			{
+				JsonElement jsonElement = JsonParser.parseReader(reader);
+				match = deserialize(jsonElement);
+			}
+		}
+		catch (IOException e)
+		{
+			throw new RuntimeException(e);
+		}
+
+		return match;
+	}
+
+	@Override
+	public boolean deleteFile(String identifier)
+	{
+		throw new UnderConstruction();
+	}
+
+	/**
+	 * Umwandlung von Json zu Match
+	 * @param jsonElement Match Json
+	 * @return Match Objekt
+	 */
+	public Match deserialize(JsonElement jsonElement)
+	{
+		return gson.fromJson(jsonElement, Match.class);
 	}
 
 	String loadAutoSaveJson()
@@ -177,5 +221,20 @@ public class SlotSave implements Persistence
 			throw new RuntimeException(e);
 		}
 	}
+
+	/**
+	 * Umwandlung von Match in Json
+	 * @param match - soll serialisiert werden
+	 * @return Json String vom Match
+	 */
+	public String serialize(Match match)
+	{
+		String json = gson.toJson(match, Match.class);
+		JsonObject jsonObject = JsonParser.parseString(json).getAsJsonObject();
+		SHA256 sha256 = new SHA256();
+		jsonObject.addProperty("hash", sha256.encodeText(json));
+		return gson.toJson(jsonObject);
+	}
+
 
 }

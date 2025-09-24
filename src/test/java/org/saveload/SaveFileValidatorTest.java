@@ -32,8 +32,8 @@ class SaveFileValidatorTest
 	void tearDown()
 	{
 		this.saveFileValidator = null;
-		SlotSave slotSave = new SlotSave();
-		slotSave.delete(Persistence.SAVE_SLOT_DEV);
+		Persistence slotSave = new FileSystemPersistence();
+		slotSave.deleteSlot(Persistence.SAVE_SLOT_DEV);
 	}
 
 	@Test
@@ -97,7 +97,7 @@ class SaveFileValidatorTest
 	void loading_file_with_incomplete_data_should_return_false()
 	{
 		Match match = new Setup().build();
-		SlotSave slotSave = new SlotSave();
+		FileSystemPersistence slotSave = new FileSystemPersistence();
 		String json = slotSave.serialize(match);
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
@@ -122,7 +122,7 @@ class SaveFileValidatorTest
 	void loading_file_with_manipulated_data_should_return_false()
 	{
 		Match match = new Setup().build();
-		SlotSave slotSave = new SlotSave();
+		FileSystemPersistence slotSave = new FileSystemPersistence();
 		String json = slotSave.serialize(match);
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();

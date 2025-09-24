@@ -12,8 +12,8 @@ import org.model.moves.Move;
 import org.model.cards.*;
 import org.model.moves.MoveFactory;
 import org.saveload.AutoSaving;
-import org.saveload.SlotSave;
 import org.model.player.Player;
+import org.saveload.FileSystemPersistence;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -275,7 +275,7 @@ public class Match implements MementoOriginator
 	@Override
 	public Memento stateInMemento()
 	{
-		SlotSave slotSave = new SlotSave();
+		FileSystemPersistence slotSave = new FileSystemPersistence();
 		String matchJson = slotSave.serialize(this);
 		MatchMemento memento = new MatchMemento();
 		memento.setState(matchJson);
@@ -290,7 +290,7 @@ public class Match implements MementoOriginator
 	public void stateFromMemento(Memento memento)
 	{
 		MatchMemento matchMemento = (MatchMemento) memento;
-		SlotSave slotSave = new SlotSave();
+		FileSystemPersistence slotSave = new FileSystemPersistence();
 		Match matchState = slotSave.deserialize(JsonParser.parseString(matchMemento.getState()));
 		this.setCurrentTurn(matchState.currentTurn());
 		this.setBoard(matchState.board());
