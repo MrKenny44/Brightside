@@ -11,15 +11,16 @@ import org.model.player.strategy.MaximizeGain;
 import org.observer.MatchObserver;
 import org.observer.UIState;
 import org.saveload.AutoSave;
+import org.util.UnderConstruction;
 
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /*
-    Currently not supported:
-        Customizing new Match via CLI, Saving and loading matches, Opening manual
- */
+	Currently not supported:
+		Customizing new Match via CLI, Saving and loading matches, Opening manual
+*/
 
 public class ConsoleUI implements MatchObserver
 {
@@ -41,52 +42,12 @@ public class ConsoleUI implements MatchObserver
         ComputerPlayer player5 = new ClosedBot(new MaximizeGain());
         players.add(player5);
         controller = new MatchController(
-                new Setup()
+			new Setup()
                 .withHumanPlayers(1)
                 .withComputerPlayers(players)
                 .withRockSpawner(new MeanRockSpawner())
                 .build(),
                 new AutoSave());
-        controller.registerObserver(this);
-    }
-
-    public void run()
-    {
-        Printer.printStartScreen();
-        Printer.printMsg("'start' - Spiel starten", true);
-        Printer.printMsg("'exit' - Spiel beenden", true);
-        scanner = new Scanner(System.in);
-        while(!running)
-        {
-            if(scanner.hasNextLine())
-            {
-                String line = scanner.nextLine();
-                if(line.equalsIgnoreCase("exit"))
-                {
-                    showGameOver();
-                    return;
-                }
-                if(line.equalsIgnoreCase("start"))
-                {
-                    running = true;
-                }
-            }
-        }
-        Printer.printMsg("Spiel gestartet", true);
-        controller.startMatch();
-        while (running)
-        {
-            if (!controller.computerPlayerIsProcessing())
-            {
-                switch (uiState)
-                {
-                    case PLAYER_IS_CHOOSING_ACTION -> takeNextAction();
-                    case PLAYER_IS_CHOOSING_CARD -> takeNextCard();
-                    case PLAYER_IS_CHOOSING_TARGETS -> takeNextCoord();
-				}
-            }
-        }
-        showGameOver();
     }
 
     public static void main(String[] args)
@@ -96,13 +57,70 @@ public class ConsoleUI implements MatchObserver
         ui.run();
     }
 
+	public void run()
+	{
+		scanner = new Scanner(System.in);
+		Printer.printStartScreen();
+		Printer.printMsgBold("'start' - Spiel starten");
+		Printer.printMsgBold("'exit' - Spiel beenden");
+
+		var mainMenuCommand = takeMainMenuCommand();
+		if(mainMenuCommand.equals(MainMenuCommand.EXIT))
+		{
+			Printer.printMsgBold("Spiel beendet.");
+			return;
+		}
+
+		Printer.printMsgBold("Spiel gestartet");
+		controller.startMatch();
+
+		while(running)
+		{
+			showPossiblePlayerActions();
+			takeNextAction();
+			// The CLI is being reworked completely
+			// because the observer pattern is being removed.
+			throw new UnderConstruction();
+		}
+		showGameOver();
+	}
+
+	private MainMenuCommand takeMainMenuCommand()
+	{
+		while(true)
+		{
+			if(!scanner.hasNextLine())
+			{
+				continue;
+			}
+
+			var line = scanner.nextLine();
+
+			if(line.equalsIgnoreCase("exit"))
+			{
+				return MainMenuCommand.START;
+			}
+			else if(line.equalsIgnoreCase("start"))
+			{
+				return MainMenuCommand.EXIT;
+			}
+
+		}
+	}
+
+	private enum MainMenuCommand
+	{
+		START,
+		EXIT
+	}
+
     @Override
     public void update(UIState uiState)
     {
         setUiState(uiState);
         if(uiState != UIState.BOT_IS_COMPUTING)
         {
-            Printer.printMsg("================ UPDATING ================", true);
+            Printer.printMsgBold("================ UPDATING ================");
             if(!controller.getTranscript().isEmpty())
             {
                 Printer.printLastMove(controller.getTranscript());
@@ -113,7 +131,7 @@ public class ConsoleUI implements MatchObserver
         {
             switch (uiState)
             {
-                case PLAYER_IS_CHOOSING_ACTION -> showIdleOpportunities();
+                case PLAYER_IS_CHOOSING_ACTION -> showPossiblePlayerActions();
                 case PLAYER_IS_CHOOSING_CARD -> showPlayerHand();
                 case PLAYER_IS_CHOOSING_TARGETS -> showCoordNeeded();
 			}
@@ -125,7 +143,7 @@ public class ConsoleUI implements MatchObserver
                 case BOT_IS_COMPUTING ->
                     Printer.printMsg("standby: bot S"
                         + controller.currentPlayer().getPlayerID()
-                        + " calculates best decisions", false);
+                        + " calculates best decisions");
                 case BOT_IS_DELAYING_MOVE -> delayProcess();
 			}
         }
@@ -156,7 +174,7 @@ public class ConsoleUI implements MatchObserver
             {
                 setUiState(UIState.PLAYER_IS_CHOOSING_ACTION);
                 showBoard();
-                showIdleOpportunities();
+                showPossiblePlayerActions();
             }
             else
             {
@@ -190,27 +208,27 @@ public class ConsoleUI implements MatchObserver
                     case "4":
                         Printer.printAsWarning("Das Spiel wird nicht gespeichert!\n"
                             + "Sind Sie sicher, dass Sie das Spiel beenden wollen?");
-                        Printer.printMsg("'ja' - beenden", true);
-                        Printer.printMsg("'nein' - zurück", true);
+                        Printer.printMsgBold("'ja' - beenden");
+                        Printer.printMsgBold("'nein' - zurück");
                         if(terminationConfirmed())
                         {
                             running = false;
                         }
                         else
                         {
-                            showIdleOpportunities();
+                            showPossiblePlayerActions();
                         }
                         break;
                     default:
                         Printer.printAsWarning("Es sind nur die Ziffern 1-4 gültig.");
-                        showIdleOpportunities();
+                        showPossiblePlayerActions();
                         break;
                 }
             }
             else
             {
                 Printer.printAsWarning("Es sind nur die Ziffern 1-4 gültig.");
-                showIdleOpportunities();
+                showPossiblePlayerActions();
             }
         }
     }
@@ -230,8 +248,8 @@ public class ConsoleUI implements MatchObserver
             }
             Printer.printAsWarning("Falsche Eingabe!\n"
                 + "Sind Sie sicher, dass Sie das Spiel beenden wollen?");
-            Printer.printMsg("'ja' - beenden", true);
-            Printer.printMsg("'nein' - zurück", true);
+            Printer.printMsgBold("'ja' - beenden");
+            Printer.printMsgBold("'nein' - zurück");
         }
         return false;
     }
@@ -249,7 +267,7 @@ public class ConsoleUI implements MatchObserver
         {
             setUiState(UIState.PLAYER_IS_CHOOSING_ACTION);
             showBoard();
-            showIdleOpportunities();
+            showPossiblePlayerActions();
             return;
         }
 
@@ -305,10 +323,10 @@ public class ConsoleUI implements MatchObserver
         Printer.printBackOption();
     }
 
-    private void showIdleOpportunities()
+    private void showPossiblePlayerActions()
     {
         Printer.printCurrentPlayer(controller.currentPlayer().getPlayerID());
-        Printer.printIdleOptions();
+        Printer.printActions();
     }
 
     private void showPlayerHand()
@@ -326,9 +344,8 @@ public class ConsoleUI implements MatchObserver
         }
         else
         {
-            Printer.printMsg("Partie wurde beendet.", true);
+            Printer.printMsgBold("Partie wurde beendet.");
         }
-
     }
 
     private boolean stringIsNumeric(String str)

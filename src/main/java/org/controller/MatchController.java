@@ -8,10 +8,6 @@ import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.*;
 import org.model.cards.*;
-import org.observer.MatchObserver;
-import org.observer.ObserverSubject;
-import org.observer.UIState;
-import org.saveload.AutoSave;
 import org.saveload.Persistence;
 import org.util.Stopwatch;
 
@@ -29,9 +25,9 @@ import java.util.concurrent.TimeUnit;
  * MatchController wodurch sie bei Änderungen des internen Zustands benachrichtigt und automatisch
  * aktualisiert werden.</p>
  */
-public class MatchController implements ObserverSubject
+public class MatchController
 {
-	private Match match;
+	private final Match match;
 	private final Executor botExecutor = new Executor();
 	private boolean isPaused = false;
 	private final Caretaker matchCaretaker;
@@ -45,41 +41,18 @@ public class MatchController implements ObserverSubject
 
 	private volatile boolean computerPlayerProcessing = false;
 
-	List<MatchObserver> observers = new ArrayList<>();
-
 	public MatchController(Match match, Persistence autoSave)
 	{
 		this.match = match;
 		this.matchCaretaker = new Caretaker(match);
 		this.autoSave = autoSave;
-		autoSave.save(match);
+		this.autoSave.save(match);
 	}
 
 	public MatchController(Match match, Persistence autosave, int botSchedulingDelayMS)
 	{
 		this(match, autosave);
 		this.botSchedulingDelayMS = botSchedulingDelayMS;
-	}
-
-	@Override
-	public void registerObserver(MatchObserver observer)
-	{
-		observers.add(observer);
-	}
-
-	@Override
-	public void removeObserver(MatchObserver observer)
-	{
-		observers.remove(observer);
-	}
-
-	@Override
-	public void notifyObservers(UIState uiState)
-	{
-		for (MatchObserver observer : observers)
-		{
-			observer.update(uiState);
-		}
 	}
 
 	public void startMatch()
@@ -98,15 +71,10 @@ public class MatchController implements ObserverSubject
 		{
 			if (currentPlayerIsComputer())
 			{
-				notifyObservers(UIState.BOT_IS_COMPUTING);
 				computerPlayerProcessing = true;
 				SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
 									botSchedulingDelayMS,
 									TimeUnit.MILLISECONDS));
-			}
-			else
-			{
-				notifyObservers(UIState.PLAYER_IS_CHOOSING_ACTION);
 			}
 		}
 	}
@@ -130,8 +98,6 @@ public class MatchController implements ObserverSubject
 		resetOngoingMove();
 		stopHoveringCard();
 
-		notifyObservers(UIState.PLAYER_IS_CHOOSING_ACTION);
-
 		if(match.currentPlayerHasWon())
 		{
 			endTurn();
@@ -151,11 +117,6 @@ public class MatchController implements ObserverSubject
 		{
 			executeMove();
 		}
-		else
-		{
-			//TODO: should only notify if human player and if card is playable at all
-			notifyObservers(UIState.PLAYER_IS_CHOOSING_TARGETS);
-		}
 	}
 
 	public void chooseTargetAndExecuteMoveIfReady(Coordinate target)
@@ -165,10 +126,6 @@ public class MatchController implements ObserverSubject
 		if (ongoingMove.isNowComplete())
 		{
 			executeMove();
-		}
-		else
-		{
-			notifyObservers(UIState.PLAYER_IS_CHOOSING_TARGETS);
 		}
 	}
 
@@ -207,19 +164,16 @@ public class MatchController implements ObserverSubject
 		match.endTurn();
 		if(!isMatchOver())
 		{
-			new AutoSave().save(match);
+			autoSave.save(match);
 		}
 
 		resetOngoingMove();
 		stopHoveringCard();
-		if(isMatchOver())
-		{
-			notifyObservers(UIState.MATCH_IS_OVER);
-		}
-		else
+		if(!isMatchOver())
 		{
 			matchCaretaker.saveState(match);
 		}
+
 		checkAndHandleNextPlayer();
 	}
 
@@ -234,7 +188,6 @@ public class MatchController implements ObserverSubject
 			if(!match.currentPlayerHasWon() && equivalentCard.isPresent())
 			{
 				match.currentPlayerPlayCard(equivalentCard.get(), move.targets());
-				notifyObservers(UIState.BOT_IS_DELAYING_MOVE);
 			}
 		}
 		endTurn();
@@ -259,7 +212,6 @@ public class MatchController implements ObserverSubject
 	{
 		matchCaretaker.restoreState(match);
 		resetOngoingMove();
-		notifyObservers(UIState.PLAYER_IS_CHOOSING_ACTION);
 	}
 
 	public Map<Coordinate, Entity> board()

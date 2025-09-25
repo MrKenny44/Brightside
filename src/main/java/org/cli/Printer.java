@@ -79,25 +79,22 @@ public class Printer
 		PRINT_STREAM.println(textBf(RED_COLOR + msg));
     }
 
-    static void printMsg(String msg, boolean bold)
-    {
-        if (bold)
-        {
-			PRINT_STREAM.println(textBf(msg));
-        }
-        else
-        {
-			PRINT_STREAM.println(msg);
-        }
+	static void printMsg(String msg)
+	{
+		PRINT_STREAM.println(msg);
+	}
 
-    }
+	static void printMsgBold(String msg)
+	{
+		PRINT_STREAM.println(textBf(msg));
+	}
 
     static void printCurrentPlayer(int playerID)
     {
 		PRINT_STREAM.println(playerAsString(playerID));
     }
 
-    static void printIdleOptions()
+    static void printActions()
     {
 		PRINT_STREAM.println(PLAY_CARD);
 		PRINT_STREAM.println(END_TURN);
@@ -122,7 +119,7 @@ public class Printer
 
     static void printPlayerHand(List<Card> hand)
     {
-        printMsg("Karte per Ziffer auswählen!", true);
+        printMsgBold("Karte per Ziffer auswählen!");
         PRINT_STREAM.println(currentHandAsString(hand));
     }
 
