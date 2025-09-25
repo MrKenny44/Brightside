@@ -3,7 +3,6 @@ package org.saveload;
 import org.controller.MatchController;
 import org.model.match.Match;
 
-// TODO: After unifying persistence classes, edit javadoc
 /**
  * <p>Dieses Interface wird zur Implementierung von persistenten Speicherungstechniken für die
  * {@link Match} Speicherung verwendet.</p>
