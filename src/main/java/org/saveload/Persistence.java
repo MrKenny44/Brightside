@@ -1,5 +1,6 @@
 package org.saveload;
 
+import org.controller.MatchController;
 import org.model.match.Match;
 
 // TODO: After unifying persistence classes, edit javadoc
@@ -13,17 +14,17 @@ import org.model.match.Match;
  * eigentliche Implementierung dieser Funktionen gekoppelt und kann durch beliebige Konfigurationen
  * umgesetzt werden.</p>
  *
- * <p>Zur Veranschaulichung sind hier zwei konkrete Klassen implementiert: <br>
- * {@link SlotSave} - Speichern und Laden aus voreingestellten Speicherslots <br>
- * {@link FileSave} - Speichern und Laden aus einer externen Datei</p>
+ * <p>Zur Veranschaulichung sind hier diese Klassen implementiert: <br>
+ * {@link SaveSlot} - Speichern und Laden aus voreingestellten Speicherslots <br>
+ * {@link CustomSaveFile} - Speichern und Laden aus einer benutzerdefinierten Datei <br>
+ * {@link DeveloperSave} - Speichern und Laden für Testzwecke <br>
+ * {@link DummyPersistence} - Ein Fake, der Speichern und Laden nur vortäuscht. Geeignet für Tests,
+ * (insbesondere an {@link MatchController}), die nichts mit Speichern und Laden zu tun haben und
+ * davon unabhängig bleiben sollen. Auch das ist ein sehr häufiger Einsatzbereich für Dependency
+ * Injection</p>
  */
 public interface Persistence
 {
-	/**
-	 * Dateikennung der json Datei der automatischen Speicherung.
-	 */
-	String SAVE_SLOT_AUTO = "autosave.json";
-
 	boolean save(Match match);
 
 	Match load();

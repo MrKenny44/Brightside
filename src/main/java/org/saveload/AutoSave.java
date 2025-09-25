@@ -10,6 +10,10 @@ import java.io.*;
 
 public class AutoSave implements Persistence
 {
+	/**
+	 * Dateikennung der json Datei der automatischen Speicherung.
+	 */
+	public static final String SAVE_SLOT_AUTO = "autosave.json";
 	private DeSerializer deSerializer = new DeSerializer();
 
 	@Override
@@ -25,7 +29,7 @@ public class AutoSave implements Persistence
 				throw new FileNotFoundException(
 					"Could not create folder: " + SaveSlot.SAVE_FOLDER);
 			}
-			File file = new File(SaveSlot.SAVE_FOLDER, Persistence.SAVE_SLOT_AUTO);
+			File file = new File(SaveSlot.SAVE_FOLDER, SAVE_SLOT_AUTO);
 			try (FileWriter writer = new FileWriter(file))
 			{
 				writer.write(matchJson);
@@ -48,7 +52,7 @@ public class AutoSave implements Persistence
 	{
 		try
 		{
-			File autoSave = new File(SaveSlot.SAVE_FOLDER, Persistence.SAVE_SLOT_AUTO);
+			File autoSave = new File(SaveSlot.SAVE_FOLDER, SAVE_SLOT_AUTO);
 			if(!autoSave.exists())
 			{
 				throw new FileNotFoundException("Auto save file not found.");

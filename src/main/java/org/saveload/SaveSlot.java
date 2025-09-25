@@ -1,9 +1,7 @@
 package org.saveload;
 
-import org.de_serialization.DeSerializer;
 import org.model.match.Match;
 
-import java.io.*;
 import java.util.Optional;
 
 public class SaveSlot implements Persistence
@@ -22,13 +20,6 @@ public class SaveSlot implements Persistence
 		this.slotNumber = slotNumber;
 		var fileName = "%s/saveSlot%s.json".formatted(SAVE_FOLDER, slotNumber);
 		saveFile = new CustomSaveFile(fileName);
-	}
-
-	@Deprecated
-	public SaveSlot(String slot)
-	{
-		saveFile = new CustomSaveFile(slot);
-		slotNumber = 0;
 	}
 
 	public static Optional<SaveSlot> withNumber(int slotNumber)
