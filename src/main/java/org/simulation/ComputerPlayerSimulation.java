@@ -95,7 +95,7 @@ public class ComputerPlayerSimulation
 
     private void waitForGameOver(MatchController controller)
     {
-        while (!controller.isGameOver())
+        while (!controller.isMatchOver())
         {
             Thread.onSpinWait();
         }

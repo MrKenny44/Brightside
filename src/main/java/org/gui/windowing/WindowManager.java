@@ -86,25 +86,6 @@ public class WindowManager
 		mainWindow.setupSettings();
 	}
 
-	public void saveGameFile(String filepath)
-	{
-		var saveFile = new CustomSaveFile(filepath);
-		if(!controller.saveMatch(saveFile))
-		{
-			JOptionPane.showMessageDialog(null,
-					"Abgeschlossene Spiele können nicht gespeichert werden.",
-				ERROR_TITLE,
-					JOptionPane.ERROR_MESSAGE);
-		}
-		else
-		{
-			JOptionPane.showMessageDialog(null,
-					"Speichern erfolgreich!",
-				ERROR_TITLE,
-					JOptionPane.INFORMATION_MESSAGE);
-		}
-	}
-
 	public void loadMatch(Persistence savestate)
 	{
 		try

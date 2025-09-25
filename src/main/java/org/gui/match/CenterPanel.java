@@ -41,7 +41,7 @@ public class CenterPanel extends JPanel implements Update
 	@Override
 	public void updateBoard()
 	{
-		if(matchController.isGameOver())
+		if(matchController.isMatchOver())
 		{
 			removeAll();
 			children.clear();

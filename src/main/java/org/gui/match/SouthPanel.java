@@ -146,7 +146,7 @@ public class SouthPanel extends JPanel implements Update
 	@Override
 	public void updateSouthPanel()
 	{
-		if(matchController.isGameOver())
+		if(matchController.isMatchOver())
 		{
 			removeAll();
 		}

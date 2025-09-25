@@ -130,7 +130,7 @@ public class ConsoleUI implements MatchObserver
 			}
         }
 
-        if(controller.isGameOver())
+        if(controller.isMatchOver())
         {
             running = false;
         }
@@ -320,7 +320,7 @@ public class ConsoleUI implements MatchObserver
 
     private void showGameOver()
     {
-        if(controller.isGameOver())
+        if(controller.isMatchOver())
         {
             Printer.printEndScreen(controller.winners(), controller.currentPlayer().getPlayerID());
         }

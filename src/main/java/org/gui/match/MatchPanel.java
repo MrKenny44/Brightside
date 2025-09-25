@@ -57,7 +57,7 @@ public class MatchPanel extends JPanel implements Update
 	@Override
 	public void updateAll()
 	{
-		if(controller.isGameOver())
+		if(controller.isMatchOver())
 		{
 			remove(scoreboard);
 			children.remove(scoreboard);

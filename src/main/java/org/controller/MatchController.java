@@ -11,9 +11,8 @@ import org.model.cards.*;
 import org.observer.MatchObserver;
 import org.observer.ObserverSubject;
 import org.observer.UIState;
-import org.saveload.CustomSaveFile;
+import org.saveload.AutoSave;
 import org.saveload.Persistence;
-import org.saveload.SaveSlot;
 import org.util.Stopwatch;
 
 import javax.swing.*;
@@ -54,7 +53,6 @@ public class MatchController implements ObserverSubject
 		this.matchCaretaker = new Caretaker(match);
 		this.autoSave = autoSave;
 		autoSave.save(match);
-		//autoSave.save(Persistence.SAVE_SLOT_AUTO, match);
 	}
 
 	public MatchController(Match match, Persistence autosave, int botSchedulingDelayMS)
@@ -92,7 +90,7 @@ public class MatchController implements ObserverSubject
 	private void checkAndHandleNextPlayer()
 	{
 		computerPlayerProcessing = false;
-		if(isPaused ||  isGameOver())
+		if(isPaused ||  isMatchOver())
 		{
 			botExecutor.shutdown();
 		}
@@ -205,10 +203,16 @@ public class MatchController implements ObserverSubject
 		{
 			return;
 		}
+
 		match.endTurn();
+		if(!isMatchOver())
+		{
+			new AutoSave().save(match);
+		}
+
 		resetOngoingMove();
 		stopHoveringCard();
-		if(isGameOver())
+		if(isMatchOver())
 		{
 			notifyObservers(UIState.MATCH_IS_OVER);
 		}
@@ -311,7 +315,7 @@ public class MatchController implements ObserverSubject
 		return ongoingMove.chosenCard();
 	}
 
-	public boolean isGameOver()
+	public boolean isMatchOver()
 	{
 		return match.isOver();
 	}

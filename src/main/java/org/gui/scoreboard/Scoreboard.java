@@ -71,7 +71,7 @@ public class Scoreboard extends JPanel implements Update
 			rank ++;
 		}
 		// add last place to scoreboard
-		if(controller.isGameOver())
+		if(controller.isMatchOver())
 		{
 			int index
 					= controller.findPlayerIndex(controller.allActivePlayerIDs().getFirst());

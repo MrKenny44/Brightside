@@ -59,7 +59,7 @@ public class NavigationPanel extends JPanel implements Update
 		reverse.setIcon(gallery.getIcon(0));
 		reverse.addActionListener(_ ->
 		{
-			if(buttonIsClickable && !matchController.isGameOver())
+			if(buttonIsClickable && !matchController.isMatchOver())
 			{
 				reverse.setBackground(new Color(86, 215, 97));
 				matchController.resetTurn();
@@ -111,7 +111,7 @@ public class NavigationPanel extends JPanel implements Update
 		endTurn.setIcon(gallery.getIcon(3));
 		endTurn.addActionListener(_ ->
 		{
-			if (buttonIsClickable && !matchController.isGameOver())
+			if (buttonIsClickable && !matchController.isMatchOver())
 			{
 				endTurn.setBackground(new Color(86, 215, 97));
 				matchController.endTurn();
@@ -174,7 +174,7 @@ public class NavigationPanel extends JPanel implements Update
 	@Override
 	public void updateNavigationPanel()
 	{
-		if(matchController.isGameOver())
+		if(matchController.isMatchOver())
 		{
 			showTranscriptButton();
 		}

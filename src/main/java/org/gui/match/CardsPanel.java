@@ -140,7 +140,7 @@ public class CardsPanel extends JPanel implements Update
 		var playerName = matchController.currentPlayer().name();
 		final String msg;
 
-		if(matchController.isGameOver())
+		if(matchController.isMatchOver())
 		{
 			msg = "Spiel beendet.";
 		}

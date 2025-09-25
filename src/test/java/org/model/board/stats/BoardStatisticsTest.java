@@ -952,7 +952,7 @@ public class BoardStatisticsTest
         	= new MatchController(szenario.getSimulation(), new DummyPersistence(), 0);
         int playerID = szenario.getCurrentPlayer();
         controller.startMatch();
-        while (!controller.isGameOver())
+        while (!controller.isMatchOver())
         {
             // WAIT FOR PROCESSING
             Thread.onSpinWait();
