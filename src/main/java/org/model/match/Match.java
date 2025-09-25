@@ -12,8 +12,9 @@ import org.model.entities.Ship;
 import org.model.moves.Move;
 import org.model.cards.*;
 import org.model.moves.MoveFactory;
-import org.saveload.AutoSaving;
+import org.saveload.AutoSave;
 import org.model.player.Player;
+import org.saveload.Persistence;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -106,7 +107,7 @@ public class Match implements MementoOriginator
 
 			if(!isOver())
 			{
-                AutoSaving.autoSave(this);
+                new AutoSave().save(this);
 			}
 		}
 	}

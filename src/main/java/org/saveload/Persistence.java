@@ -1,18 +1,6 @@
 package org.saveload;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-
-import org.de_serialization.PolymorphicDeSerializer;
-import org.model.board.Board;
 import org.model.match.Match;
-import org.model.board.RockSpawner;
-import org.model.cards.Card;
-import org.model.entities.Entity;
-import org.model.player.Player;
-import org.model.player.state.BotState;
-import org.model.player.state_decision.StateDecider;
-import org.model.player.strategy.BotStrategy;
 
 // TODO: After unifying persistence classes, edit javadoc
 /**
@@ -31,54 +19,16 @@ import org.model.player.strategy.BotStrategy;
  */
 public interface Persistence
 {
-
 	/**
 	 * Dateikennung der json Datei der automatischen Speicherung.
 	 */
 	String SAVE_SLOT_AUTO = "autosave.json";
 
-	/**
-	 * Dateikennung für json Datei der Speicherung für Entwicklungszwecke.
-	 */
-	String SAVE_SLOT_DEV = "saveSlotDev.json";
+	boolean save(Match match);
 
-	/**
-	 * Ort, an denen sich die mit den Save-Slots verbundenen Speicherdateien befinden.
-	 */
-	String SAVE_FOLDER = "src/savefiles";
+	Match load();
 
-	boolean saveSlot(SaveSlot slot, Match match);
+	boolean delete();
 
-	boolean saveSlot(String identifier, Match match);
-
-	Match loadSlot(String identifier);
-
-	boolean deleteSlot(String identifier);
-
-	/**
-	 * @return GSON-Objekt für das Handling von JSON-Speicherdateien
-	 */
-	default Gson getGson()
-	{
-		return new GsonBuilder()
-				.enableComplexMapKeySerialization()
-				.setPrettyPrinting()
-				.registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
-				.registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
-				.registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
-				.registerTypeAdapter(Board.class,
-						new PolymorphicDeSerializer<Board>())
-				.registerTypeAdapter(Player.class, new PolymorphicDeSerializer<Player>())
-				.registerTypeAdapter(BotStrategy.class, new PolymorphicDeSerializer<BotStrategy>())
-				.registerTypeAdapter(BotState.class, new PolymorphicDeSerializer<BotState>())
-				.registerTypeAdapter(StateDecider.class,
-						new PolymorphicDeSerializer<StateDecider>())
-				.create();
-	}
-
-	boolean saveFile(String identifier, Match match);
-
-	Match loadFile(String identifier);
-
-	boolean deleteFile(String identifier);
+	boolean exists();
 }

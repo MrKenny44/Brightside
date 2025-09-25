@@ -9,19 +9,18 @@ import org.gui.menu.load_slots.LoadSlotsDialog;
 import org.model.board.RockSpawner;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
-import org.saveload.Persistence;
-import org.saveload.FileSystemPersistence;
+import org.saveload.AutoSave;
+import org.saveload.CustomSaveFile;
+import org.saveload.SaveSlot;
 
 import javax.swing.*;
 import java.io.File;
-
 import java.util.List;
 
 public class WindowManager
 {
 	private MatchController controller;
 	private MainWindow mainWindow = null;
-	private final Persistence persistence = new FileSystemPersistence();
 	private static final String FILE_NAME_PREFIX = "saveSlot";
 	private static final String DATA_TYP = ".json";
 	private static final String ERROR_TITLE = "Fehler";
@@ -30,7 +29,6 @@ public class WindowManager
 	JDialog loadSlotsDialog;
 	JDialog manualDialog;
 	JDialog settings;
-
 
 	public WindowManager()
 	{
@@ -55,7 +53,7 @@ public class WindowManager
 	{
 		if (saveSlotsDialog == null)
 		{
-			saveSlotsDialog = new SaveSlotsDialog(this);
+			saveSlotsDialog = new SaveSlotsDialog(controller, this);
 			saveSlotsDialog.setVisible(true);
 		}
 	}
@@ -88,29 +86,10 @@ public class WindowManager
 		mainWindow.setupSettings();
 	}
 
-	public void saveGame(String slotDigit)
-	{
-		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
-		if(!saveMatchSlot(persistence, filename))
-		{
-			JOptionPane.showMessageDialog(null,
-					"Abgeschlossene Spiele können nicht gespeichert werden.",
-				ERROR_TITLE,
-					JOptionPane.ERROR_MESSAGE);
-		}
-		else
-		{
-			JOptionPane.showMessageDialog(null,
-					"Speichern erfolgreich!",
-					"Erfolg",
-					JOptionPane.INFORMATION_MESSAGE);
-		}
-	}
-
 	public void saveGameFile(String filepath)
 	{
-		FileSystemPersistence repo = new FileSystemPersistence();
-		if(!saveMatchFile(repo, filepath))
+		var saveFile = new CustomSaveFile(filepath);
+		if(!controller.saveMatch(saveFile))
 		{
 			JOptionPane.showMessageDialog(null,
 					"Abgeschlossene Spiele können nicht gespeichert werden.",
@@ -126,13 +105,12 @@ public class WindowManager
 		}
 	}
 
-
-	public void loadGame(String slotDigit)
+	public void loadGameSlot(String slotDigit)
 	{
-		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
+		var slot = new SaveSlot(FILE_NAME_PREFIX + slotDigit + DATA_TYP);
 		try
 		{
-			this.controller = new MatchController(persistence.loadSlot(filename), persistence);
+			this.controller = new MatchController(slot.load(), new AutoSave());
 		}
 		catch (RuntimeException _)
 		{
@@ -147,10 +125,10 @@ public class WindowManager
 
 	public void loadGameFile(String filepath)
 	{
-		FileSystemPersistence repo = new FileSystemPersistence();
+		var saveFile = new CustomSaveFile(filepath);
 		try
 		{
-			this.controller = new MatchController(repo.loadFile(filepath), repo);
+			this.controller = new MatchController(saveFile.load(), new AutoSave());
 		}
 		catch (RuntimeException _)
 		{
@@ -163,7 +141,7 @@ public class WindowManager
 	public boolean deleteGameFile(String slotDigit)
 	{
 		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
-		File file = new File(Persistence.SAVE_FOLDER + "/" + filename);
+		File file = new File(SaveSlot.SAVE_FOLDER + "/" + filename);
 		return file.delete();
 	}
 
@@ -225,24 +203,14 @@ public class WindowManager
 	{
 
 		this.controller = new MatchController(
-                new Setup()
-                .withBoard(maxLane, maxProgress)
-				.withHumanPlayers(playerAmount)
-				.withComputerPlayers(computerPlayerList)
-				.withRockSpawner(rockSpawner)
-				.withRandomizedTurnOrder(randomizedTurnOrder)
-				.build(),
-			persistence
+			new Setup()
+			.withBoard(maxLane, maxProgress)
+			.withHumanPlayers(playerAmount)
+			.withComputerPlayers(computerPlayerList)
+			.withRockSpawner(rockSpawner)
+			.withRandomizedTurnOrder(randomizedTurnOrder)
+			.build(),
+			new AutoSave()
         );
-	}
-
-    private boolean saveMatchSlot(Persistence repo, String matchIdentification)
-    {
-    	return controller.saveMatchSlot(repo, matchIdentification);
-    }
-
-	private boolean saveMatchFile(Persistence repo, String filepath)
-	{
-		return controller.saveMatchFile(repo, filepath);
 	}
 }

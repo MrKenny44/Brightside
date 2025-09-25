@@ -1,8 +1,8 @@
 package org.gui.match.save_slots;
 
+import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.windowing.WindowManager;
-import org.saveload.Persistence;
 import org.saveload.SaveSlot;
 
 import javax.swing.*;
@@ -10,15 +10,16 @@ import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
-import java.io.File;
 
 public class SaveSlotsDialog extends JDialog
 {
 	private final WindowManager windowManager;
+	private final MatchController matchController;
 	private final JFileChooser fileChooser;
 
-	public SaveSlotsDialog(WindowManager windowManager)
+	public SaveSlotsDialog(MatchController matchController, WindowManager windowManager)
 	{
+		this.matchController = matchController;
 		this.windowManager = windowManager;
 		this.setAlwaysOnTop(true);
 
@@ -62,13 +63,13 @@ public class SaveSlotsDialog extends JDialog
 			JButton slotButton = new JButton("Slot " + slotNum);
 
 			slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-			slotButton.addActionListener(e -> saveSlot(validSlot));
+			slotButton.addActionListener(e -> saveAndClose(validSlot));
 			slotPanel.add(slotButton);
-			if (doesFileExist(""+slotNum))
+			if(validSlot.exists())
 			{
 				slotButton.setText(slotButton.getText() + " (Überschreiben?)");
 				JButton deleteButton = new JButton("Delete");
-				deleteButton.addActionListener(e -> delete(validSlot));
+				deleteButton.addActionListener(e -> deleteAndClose(validSlot));
 				slotPanel.add(deleteButton);
 			}
 			else
@@ -91,22 +92,15 @@ public class SaveSlotsDialog extends JDialog
 		return slotsPanel;
 	}
 
-	private void saveSlot(SaveSlot slot)
+	private void saveAndClose(SaveSlot slot)
 	{
-		windowManager.saveGame(Integer.toString(slot.slotNumber()));
+		matchController.saveMatch(slot);
 		windowManager.closeSaveSlotsDialog();
 	}
 
-	private boolean doesFileExist(String slotDigit)
+	private void deleteAndClose(SaveSlot slot)
 	{
-		String filename = "saveSlot" + slotDigit + ".json";
-		File file = new File(Persistence.SAVE_FOLDER + "/" + filename);
-		return file.exists();
-	}
-
-	private void delete(SaveSlot slot)
-	{
-		windowManager.deleteGameFile(Integer.toString(slot.slotNumber()));
+		slot.delete();
 		windowManager.closeSaveSlotsDialog();
 	}
 
@@ -118,5 +112,10 @@ public class SaveSlotsDialog extends JDialog
 			windowManager.saveGameFile(fileChooser.getSelectedFile().getAbsolutePath());
 		}
 		windowManager.closeSaveSlotsDialog();
+	}
+
+	private void saveGameFile()
+	{
+
 	}
 }

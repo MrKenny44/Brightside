@@ -11,8 +11,9 @@ import org.model.cards.*;
 import org.observer.MatchObserver;
 import org.observer.ObserverSubject;
 import org.observer.UIState;
-import org.saveload.AutoSaving;
+import org.saveload.CustomSaveFile;
 import org.saveload.Persistence;
+import org.saveload.SaveSlot;
 import org.util.Stopwatch;
 
 import javax.swing.*;
@@ -52,7 +53,7 @@ public class MatchController implements ObserverSubject
 		this.match = match;
 		this.matchCaretaker = new Caretaker(match);
 		this.autoSave = autoSave;
-		AutoSaving.autoSave(match);
+		autoSave.save(match);
 		//autoSave.save(Persistence.SAVE_SLOT_AUTO, match);
 	}
 
@@ -375,16 +376,6 @@ public class MatchController implements ObserverSubject
 		return match.maxProgress();
 	}
 
-	public boolean saveMatchSlot(Persistence repo, String matchIdentification)
-	{
-		return repo.saveSlot(matchIdentification, match);
-	}
-
-	public boolean saveMatchFile(Persistence repo, String filepath)
-	{
-		return repo.saveFile(filepath, match);
-	}
-
 	public Optional<BoardStatistics> boardStatistics()
 	{
 		return match.boardStatistics();
@@ -413,5 +404,10 @@ public class MatchController implements ObserverSubject
 	ScheduledFuture<?> botScheduledFuture()
 	{
 		return botExecutor.future();
+	}
+
+	public boolean saveMatch(Persistence saveState)
+	{
+		return saveState.save(match);
 	}
 }

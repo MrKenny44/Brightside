@@ -16,10 +16,10 @@ import java.io.IOException;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.fail;
 
 class SaveFileValidatorTest
 {
-
 	SaveFileValidator saveFileValidator;
 	File file;
 
@@ -34,8 +34,8 @@ class SaveFileValidatorTest
 	void tearDown()
 	{
 		this.saveFileValidator = null;
-		Persistence persistence = new FileSystemPersistence();
-		persistence.deleteSlot(Persistence.SAVE_SLOT_DEV);
+		Persistence devSave = new DeveloperSave();
+		devSave.delete();
 	}
 
 	@Test
@@ -62,7 +62,7 @@ class SaveFileValidatorTest
 		}
 		catch (IOException e)
 		{
-			throw new RuntimeException(e);
+			fail();
 		}
 	}
 
@@ -76,7 +76,7 @@ class SaveFileValidatorTest
 		}
 		catch (IOException e)
 		{
-			throw new RuntimeException(e);
+			fail();
 		}
 	}
 
@@ -91,7 +91,7 @@ class SaveFileValidatorTest
 		}
 		catch (IOException e)
 		{
-			throw new RuntimeException(e);
+			fail();
 		}
 	}
 
@@ -116,7 +116,7 @@ class SaveFileValidatorTest
 		}
 		catch (IOException e)
 		{
-			throw new RuntimeException(e);
+			fail();
 		}
 	}
 
@@ -141,7 +141,7 @@ class SaveFileValidatorTest
 		}
 		catch (IOException e)
 		{
-			throw new RuntimeException(e);
+			fail();
 		}
 	}
 

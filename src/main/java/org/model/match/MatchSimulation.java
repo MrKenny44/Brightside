@@ -9,7 +9,6 @@ import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
-import org.saveload.FileSystemPersistence;
 
 import java.util.ArrayList;
 import java.util.HashMap;
