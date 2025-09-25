@@ -14,7 +14,6 @@ import org.model.cards.*;
 import org.model.moves.MoveFactory;
 import org.saveload.AutoSaving;
 import org.model.player.Player;
-import org.saveload.FileSystemPersistence;
 
 import java.util.ArrayList;
 import java.util.List;

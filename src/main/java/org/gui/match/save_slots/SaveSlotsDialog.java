@@ -3,6 +3,7 @@ package org.gui.match.save_slots;
 import org.gui.assets.Gallery;
 import org.gui.windowing.WindowManager;
 import org.saveload.Persistence;
+import org.saveload.SaveSlot;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,7 +22,7 @@ public class SaveSlotsDialog extends JDialog
 		this.windowManager = windowManager;
 		this.setAlwaysOnTop(true);
 
-		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		addWindowListener(new WindowAdapter()
 		{
 			@Override
@@ -36,29 +37,31 @@ public class SaveSlotsDialog extends JDialog
 		BufferedImage image = Gallery.loadPicture("/icons/Safe.png");
 		this.setIconImage(image);
 		this.setTitle("Speicherstände");
-		this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.setSize(300, 400);
 		JPanel slotsPanel = new JPanel();
 		slotsPanel.setLayout(new BoxLayout(slotsPanel, BoxLayout.Y_AXIS));
 
-		int numOfSlots = 5;
+		var slotNum = 1;
+		var slot = SaveSlot.withNumber(slotNum);
 
-		for (int i = 0; i < numOfSlots; i++)
+		while(slot.isPresent())
 		{
-			int slotNum = (i+1);
+			var validSlot = slot.get();
+
 			JPanel slotPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
 			slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Top margin
 
 			JButton slotButton = new JButton("Slot " + slotNum);
 
 			slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-			slotButton.addActionListener(e -> saveSlot(e.getSource()));
+			slotButton.addActionListener(e -> saveSlot(validSlot));
 			slotPanel.add(slotButton);
 			if (doesFileExist(""+slotNum))
 			{
 				slotButton.setText(slotButton.getText() + " (Überschreiben?)");
 				JButton deleteButton = new JButton("Delete");
-				deleteButton.addActionListener(e -> deleteFile(e.getSource()));
+				deleteButton.addActionListener(e -> delete(validSlot));
 				slotPanel.add(deleteButton);
 			}
 			else
@@ -67,27 +70,23 @@ public class SaveSlotsDialog extends JDialog
 			}
 			slotsPanel.add(slotPanel);
 			slotsPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Margin between slots
+
+			slotNum++;
+			slot = SaveSlot.withNumber(slotNum);
 		}
 
 		JButton fileChooserButton = new JButton("Speicherstand erstellen");
 		fileChooserButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-		fileChooserButton.addActionListener(e -> fileChooserFunction(e.getSource()));
+		fileChooserButton.addActionListener(e -> chooseFileFromExplorer());
 
 		slotsPanel.add(fileChooserButton);
-		this.add(slotsPanel); this.setVisible(true); // in einer Zeile wegen CheckStyle - fix asap
+		this.add(slotsPanel);
+		this.setVisible(true);
 	}
 
-	public void saveSlot(Object buttonObj)
+	private void saveSlot(SaveSlot slot)
 	{
-		if (buttonObj == null)
-		{
-			return;
-		}
-
-		JButton button = (JButton) buttonObj;
-
-		String digit = determineSaveSlotDigit(button);
-		windowManager.saveGame(digit);
+		windowManager.saveGame(Integer.toString(slot.slotNumber()));
 		windowManager.closeSaveSlotsDialog();
 	}
 
@@ -98,38 +97,16 @@ public class SaveSlotsDialog extends JDialog
 		return file.exists();
 	}
 
-	private  void deleteFile(Object buttonObj)
+	private void delete(SaveSlot slot)
 	{
-		if (buttonObj == null)
-		{
-			return;
-		}
-
-		JButton button = (JButton) buttonObj;
-		Container panel = button.getParent();
-
-		if (panel instanceof JPanel)
-		{
-			JButton saveButton = (JButton) panel.getComponent(0);
-			String digit = determineSaveSlotDigit(saveButton);
-			if(!windowManager.deleteGameFile(digit))
-			{
-				System.err.println("File konnte nicht gelöscht werden");
-			}
-		}
-
+		windowManager.deleteGameFile(Integer.toString(slot.slotNumber()));
 		windowManager.closeSaveSlotsDialog();
 	}
 
-	private String determineSaveSlotDigit(JButton button)
+	private void chooseFileFromExplorer()
 	{
-		return ("" + button.getText().charAt(5));
-	}
-
-	private void fileChooserFunction(Object ignoredSrc)
-	{
-		int returnVal = fileChooser.showSaveDialog(null);
-		if(returnVal == JFileChooser.APPROVE_OPTION)
+		var userAction = fileChooser.showSaveDialog(null);
+		if(userAction == JFileChooser.APPROVE_OPTION)
 		{
 			windowManager.saveGameFile(fileChooser.getSelectedFile().getAbsolutePath());
 		}

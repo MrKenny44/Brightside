@@ -1,6 +1,5 @@
 package org.saveload;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
@@ -14,6 +13,12 @@ import java.io.*;
 public class FileSystemPersistence implements Persistence
 {
 	private final DeSerializer deSerializer = new DeSerializer();
+
+	@Override
+	public boolean saveSlot(SaveSlot slot, Match match)
+	{
+		throw new UnderConstruction();
+	}
 
 	/**
 	 * Sichert JSON-Format eines Matches in einen Speicherslot.

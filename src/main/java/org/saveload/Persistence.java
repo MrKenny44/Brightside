@@ -47,6 +47,8 @@ public interface Persistence
 	 */
 	String SAVE_FOLDER = "src/savefiles";
 
+	boolean saveSlot(SaveSlot slot, Match match);
+
 	boolean saveSlot(String identifier, Match match);
 
 	Match loadSlot(String identifier);
