@@ -95,3 +95,13 @@ tasks.register<JavaExec>("simulate") {
 
     standardInput = System.`in`
 }
+
+tasks.register<JavaExec>("runcli") {
+    description = "Starts a bare-bones CLI game with you vs. 3 bots."
+    group = "application"
+
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("org.cli.ConsoleUI")
+
+    standardInput = System.`in`
+}
