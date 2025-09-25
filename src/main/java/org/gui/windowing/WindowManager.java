@@ -11,10 +11,10 @@ import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
 import org.saveload.AutoSave;
 import org.saveload.CustomSaveFile;
+import org.saveload.Persistence;
 import org.saveload.SaveSlot;
 
 import javax.swing.*;
-import java.io.File;
 import java.util.List;
 
 public class WindowManager
@@ -105,12 +105,11 @@ public class WindowManager
 		}
 	}
 
-	public void loadGameSlot(String slotDigit)
+	public void loadMatch(Persistence savestate)
 	{
-		var slot = new SaveSlot(FILE_NAME_PREFIX + slotDigit + DATA_TYP);
 		try
 		{
-			this.controller = new MatchController(slot.load(), new AutoSave());
+			this.controller = new MatchController(savestate.load(), new AutoSave());
 		}
 		catch (RuntimeException _)
 		{
@@ -121,28 +120,6 @@ public class WindowManager
 			return;
 		}
 		createGame();
-	}
-
-	public void loadGameFile(String filepath)
-	{
-		var saveFile = new CustomSaveFile(filepath);
-		try
-		{
-			this.controller = new MatchController(saveFile.load(), new AutoSave());
-		}
-		catch (RuntimeException _)
-		{
-			JOptionPane.showMessageDialog(null, "Speicherstand ist beschädigt.");
-			return;
-		}
-		createGame();
-	}
-
-	public boolean deleteGameFile(String slotDigit)
-	{
-		String filename = FILE_NAME_PREFIX + slotDigit + DATA_TYP;
-		File file = new File(SaveSlot.SAVE_FOLDER + "/" + filename);
-		return file.delete();
 	}
 
 	public void gameSettings(

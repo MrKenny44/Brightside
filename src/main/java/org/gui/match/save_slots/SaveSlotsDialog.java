@@ -3,6 +3,7 @@ package org.gui.match.save_slots;
 import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.windowing.WindowManager;
+import org.saveload.CustomSaveFile;
 import org.saveload.SaveSlot;
 
 import javax.swing.*;
@@ -109,13 +110,9 @@ public class SaveSlotsDialog extends JDialog
 		var userAction = fileChooser.showSaveDialog(null);
 		if(userAction == JFileChooser.APPROVE_OPTION)
 		{
-			windowManager.saveGameFile(fileChooser.getSelectedFile().getAbsolutePath());
+			var saveFile = new CustomSaveFile(fileChooser.getSelectedFile());
+			matchController.saveMatch(saveFile);
 		}
 		windowManager.closeSaveSlotsDialog();
-	}
-
-	private void saveGameFile()
-	{
-
 	}
 }

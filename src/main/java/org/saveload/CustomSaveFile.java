@@ -15,6 +15,11 @@ public class CustomSaveFile implements Persistence
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final AutoSave autoSave = new AutoSave();
 
+	public CustomSaveFile(File saveFile)
+	{
+		this.saveFile = saveFile;
+	}
+
 	public CustomSaveFile(String fullPath)
 	{
 		fullPath = fullPath.toLowerCase().endsWith(".json")

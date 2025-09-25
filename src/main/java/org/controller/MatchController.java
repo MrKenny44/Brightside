@@ -32,7 +32,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class MatchController implements ObserverSubject
 {
-	private final Match match;
+	private Match match;
 	private final Executor botExecutor = new Executor();
 	private boolean isPaused = false;
 	private final Caretaker matchCaretaker;
