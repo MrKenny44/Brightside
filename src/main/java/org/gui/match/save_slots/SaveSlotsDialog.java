@@ -39,6 +39,13 @@ public class SaveSlotsDialog extends JDialog
 		this.setTitle("Speicherstände");
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.setSize(300, 400);
+
+		this.add(makeSlotsPanel());
+		this.setVisible(true);
+	}
+
+	private JPanel makeSlotsPanel()
+	{
 		JPanel slotsPanel = new JPanel();
 		slotsPanel.setLayout(new BoxLayout(slotsPanel, BoxLayout.Y_AXIS));
 
@@ -80,8 +87,8 @@ public class SaveSlotsDialog extends JDialog
 		fileChooserButton.addActionListener(e -> chooseFileFromExplorer());
 
 		slotsPanel.add(fileChooserButton);
-		this.add(slotsPanel);
-		this.setVisible(true);
+
+		return slotsPanel;
 	}
 
 	private void saveSlot(SaveSlot slot)

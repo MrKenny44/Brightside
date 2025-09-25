@@ -1,5 +1,11 @@
 package org.saveload;
 
+import org.model.match.Match;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Optional;
 
 public class SaveSlot
