@@ -1,10 +1,7 @@
 package org.cli;
 
 import java.io.PrintStream;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
-import java.util.Scanner;
+import java.util.*;
 
 public class Menu
 {
@@ -29,12 +26,8 @@ public class Menu
 
 		while(selectedOption.isEmpty())
 		{
-			while(!scanner.hasNextLine())
-			{
-				Thread.onSpinWait();
-			}
+			var input = awaitInput();
 
-			var input = scanner.nextLine();
 			selectedOption
 				= options.stream()
 					.filter(option -> option.name().equalsIgnoreCase(input))
@@ -42,6 +35,39 @@ public class Menu
 		}
 
 		selectedOption.get().run();
+	}
+
+	public void askNumberedActions(String prompt, List<Option> options)
+	{
+		askNamedActions(prompt, nameByNumbers(options));
+	}
+
+	public void askNumberedActions(String prompt, Option... options)
+	{
+		askNumberedActions(prompt, Arrays.asList(options));
+	}
+
+	private List<NamedOption> nameByNumbers(List<Option> options)
+	{
+		ArrayList<NamedOption> namedOptions = new ArrayList<>(options.size());
+		for(int i=0; i<options.size(); i++)
+		{
+			var option = options.get(i);
+			namedOptions.add(
+				new NamedOption(Integer.toString(i + 1), option.description(), option.action()));
+		}
+
+		return namedOptions;
+	}
+
+	private String awaitInput()
+	{
+		while(!scanner.hasNextLine())
+		{
+			Thread.onSpinWait();
+		}
+
+		return scanner.nextLine();
 	}
 
 	public void askNamedActions(String prompt, NamedOption... options)
@@ -55,6 +81,14 @@ public class Menu
 	}
 
 	public record NamedOption(String name, String description, Runnable action)
+	{
+		void run()
+		{
+			action.run();
+		}
+	}
+
+	public record Option(String description, Runnable action)
 	{
 		void run()
 		{

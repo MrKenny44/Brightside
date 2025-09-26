@@ -148,7 +148,7 @@ public class Printer
             + latestTranscriptInput(transcript));
     }
 
-    private static String playerAsString(int playerID)
+    static String playerAsString(int playerID)
     {
         return "Spieler S"
             + playerID

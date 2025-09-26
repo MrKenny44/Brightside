@@ -13,6 +13,7 @@ import org.observer.UIState;
 import org.saveload.AutoSave;
 import org.util.UnderConstruction;
 import org.cli.Menu.NamedOption;
+import org.cli.Menu.Option;
 
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -58,10 +59,10 @@ public class ConsoleUI implements MatchObserver
     {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         ConsoleUI ui = new ConsoleUI();
-        ui.run();
+        ui.enterMainMenu();
     }
 
-	public void run()
+	public void enterMainMenu()
 	{
 		Printer.printStartScreen();
 		menu.askNamedActions("",
@@ -80,15 +81,26 @@ public class ConsoleUI implements MatchObserver
 		Printer.printMsgBold("Spiel gestartet");
 		controller.startMatch();
 
-		while(running)
-		{
-			showPossiblePlayerActions();
-			takeNextAction();
-			// The CLI is being reworked completely
-			// because the observer pattern is being removed.
-			throw new UnderConstruction();
-		}
-		showGameOver();
+		menu.askNumberedActions(
+			currentPlayerDescription(),
+			new Option("Karte spielen", ()->{}),
+			new Option("Zug beenden", ()->{}),
+			new Option("Zug zurücksetzen", ()->{}),
+			new Option("Spiel beenden", this::endGame)
+		);
+
+		// takeNextAction();
+		// The CLI is being reworked completely
+		// because the observer pattern is being removed.
+		throw new UnderConstruction();
+
+		// showGameOver();
+	}
+
+	private String currentPlayerDescription()
+	{
+		int playerID = controller.currentPlayer().getPlayerID();
+		return "Spieler S%s".formatted(playerID);
 	}
 
     @Override
