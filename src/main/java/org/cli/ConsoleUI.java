@@ -12,6 +12,7 @@ import org.observer.MatchObserver;
 import org.observer.UIState;
 import org.saveload.AutoSave;
 import org.util.UnderConstruction;
+import org.cli.Menu.NamedOption;
 
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -25,15 +26,18 @@ import java.util.*;
 public class ConsoleUI implements MatchObserver
 {
 
-    MatchController controller;
-    Scanner scanner;
+    private final MatchController controller;
+	private final Menu menu;
 
-    boolean running;
-    UIState uiState;
+	@Deprecated
+	private final Scanner scanner = new Scanner(System.in);
 
-    public ConsoleUI()
+    private boolean running;
+
+	public ConsoleUI()
     {
-        scanner = new Scanner(System.in);
+        this.menu = new Menu(System.out, new Scanner(System.in));
+
         List<ComputerPlayer> players = new ArrayList<>();
         ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
         players.add(player3);
@@ -59,18 +63,20 @@ public class ConsoleUI implements MatchObserver
 
 	public void run()
 	{
-		scanner = new Scanner(System.in);
 		Printer.printStartScreen();
-		Printer.printMsgBold("'start' - Spiel starten");
-		Printer.printMsgBold("'exit' - Spiel beenden");
+		menu.askNamedActions("",
+			new NamedOption("start", "Spiel starten", this::enterGameLoop),
+			new NamedOption("exit", "Spiel beenden", this::endGame)
+		);
+	}
 
-		var mainMenuCommand = takeMainMenuCommand();
-		if(mainMenuCommand.equals(MainMenuCommand.EXIT))
-		{
-			Printer.printMsgBold("Spiel beendet.");
-			return;
-		}
+	private void endGame()
+	{
+		Printer.printMsgBold("Spiel beendet");
+	}
 
+	private void enterGameLoop()
+	{
 		Printer.printMsgBold("Spiel gestartet");
 		controller.startMatch();
 
@@ -83,35 +89,6 @@ public class ConsoleUI implements MatchObserver
 			throw new UnderConstruction();
 		}
 		showGameOver();
-	}
-
-	private MainMenuCommand takeMainMenuCommand()
-	{
-		while(true)
-		{
-			if(!scanner.hasNextLine())
-			{
-				continue;
-			}
-
-			var line = scanner.nextLine();
-
-			if(line.equalsIgnoreCase("exit"))
-			{
-				return MainMenuCommand.START;
-			}
-			else if(line.equalsIgnoreCase("start"))
-			{
-				return MainMenuCommand.EXIT;
-			}
-
-		}
-	}
-
-	private enum MainMenuCommand
-	{
-		START,
-		EXIT
 	}
 
     @Override
@@ -363,8 +340,7 @@ public class ConsoleUI implements MatchObserver
 
     private void setUiState(UIState uiState)
     {
-        this.uiState = uiState;
-    }
+	}
 
     private boolean cardIsInBound(int card)
     {
