@@ -1,5 +1,7 @@
 package org.cli;
 
+import org.util.UnderConstruction;
+
 import java.io.PrintStream;
 import java.util.*;
 
@@ -39,7 +41,7 @@ public class Menu
 
 	public void askNumberedActions(String prompt, List<Option> options)
 	{
-		askNamedActions(prompt, nameByNumbers(options));
+		askNamedActions(prompt, giveOptionsNumericNames(options));
 	}
 
 	public void askNumberedActions(String prompt, Option... options)
@@ -47,7 +49,23 @@ public class Menu
 		askNumberedActions(prompt, Arrays.asList(options));
 	}
 
-	private List<NamedOption> nameByNumbers(List<Option> options)
+	public <T> T askNumberedObjects(
+		String prompt,
+		List<T> objects,
+		Formatter<T> descriptionGenerator)
+	{
+		println(prompt);
+
+		for(int i=0; i<objects.size(); i++)
+		{
+			println("%s - %s".formatted(i + 1, descriptionGenerator.format(objects.get(i))));
+		}
+
+		var inputNumber = awaitNumberInput(1, objects.size() + 1);
+		return objects.get(inputNumber - 1);
+	}
+
+	private List<NamedOption> giveOptionsNumericNames(List<Option> options)
 	{
 		ArrayList<NamedOption> namedOptions = new ArrayList<>(options.size());
 		for(int i=0; i<options.size(); i++)
@@ -68,6 +86,30 @@ public class Menu
 		}
 
 		return scanner.nextLine();
+	}
+
+	private int awaitNumberInput(int min, int max)
+	{
+		Optional<Integer> givenNumber = Optional.empty();
+
+		while(givenNumber.isEmpty() || givenNumber.get() > max || givenNumber.get() < min)
+		{
+			givenNumber = tryParse(awaitInput());
+		}
+
+		return givenNumber.get();
+	}
+
+	private Optional<Integer> tryParse(String string)
+	{
+		try
+		{
+			return Optional.of(Integer.parseInt(string));
+		}
+		catch(NumberFormatException _)
+		{
+			return Optional.empty();
+		}
 	}
 
 	public void askNamedActions(String prompt, NamedOption... options)
@@ -94,5 +136,15 @@ public class Menu
 		{
 			action.run();
 		}
+	}
+
+	private record ObjectOption<T>(String name, T object)
+	{
+	}
+
+	@FunctionalInterface
+	public interface Formatter<T>
+	{
+		String format(T thing);
 	}
 }

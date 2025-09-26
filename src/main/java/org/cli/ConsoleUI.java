@@ -3,15 +3,8 @@ package org.cli;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
 import org.model.board.MeanRockSpawner;
-import org.model.cards.Card;
 import org.model.match.Setup;
-import org.model.player.ClosedBot;
-import org.model.player.ComputerPlayer;
-import org.model.player.strategy.MaximizeGain;
-import org.observer.MatchObserver;
-import org.observer.UIState;
 import org.saveload.AutoSave;
-import org.util.UnderConstruction;
 import org.cli.Menu.NamedOption;
 import org.cli.Menu.Option;
 
@@ -24,32 +17,32 @@ import java.util.*;
 		Customizing new Match via CLI, Saving and loading matches, Opening manual
 */
 
-public class ConsoleUI implements MatchObserver
+public class ConsoleUI
 {
 
     private final MatchController controller;
 	private final Menu menu;
-
-	@Deprecated
-	private final Scanner scanner = new Scanner(System.in);
-
-    private boolean running;
+    private boolean running = true;
 
 	public ConsoleUI()
     {
         this.menu = new Menu(System.out, new Scanner(System.in));
 
-        List<ComputerPlayer> players = new ArrayList<>();
+		/*
+		Bots don't work yet in CLI.
+
+		List<ComputerPlayer> players = new ArrayList<>();
         ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
         players.add(player3);
         ComputerPlayer player4 = new ClosedBot(new MaximizeGain());
         players.add(player4);
         ComputerPlayer player5 = new ClosedBot(new MaximizeGain());
         players.add(player5);
+        */
         controller = new MatchController(
 			new Setup()
-                .withHumanPlayers(1)
-                .withComputerPlayers(players)
+                .withHumanPlayers(4)
+                //.withComputerPlayers(players)
                 .withRockSpawner(new MeanRockSpawner())
                 .build(),
                 new AutoSave());
@@ -74,6 +67,7 @@ public class ConsoleUI implements MatchObserver
 	private void endGame()
 	{
 		Printer.printMsgBold("Spiel beendet");
+		System.exit(0);
 	}
 
 	private void enterGameLoop()
@@ -81,20 +75,49 @@ public class ConsoleUI implements MatchObserver
 		Printer.printMsgBold("Spiel gestartet");
 		controller.startMatch();
 
-		menu.askNumberedActions(
-			currentPlayerDescription(),
-			new Option("Karte spielen", ()->{}),
-			new Option("Zug beenden", ()->{}),
-			new Option("Zug zurücksetzen", ()->{}),
-			new Option("Spiel beenden", this::endGame)
-		);
+		while(running)
+		{
+			showBoard();
 
-		// takeNextAction();
+			menu.askNumberedActions(
+				currentPlayerDescription(),
+				new Option("Karte spielen", this::letPlayerChooseCard),
+				new Option("Zug beenden", controller::endTurn),
+				new Option("Zug zurücksetzen", controller::resetTurn),
+				new Option("Spiel beenden", () -> running = false )
+			);
+		}
+
+		endGame();
+
 		// The CLI is being reworked completely
 		// because the observer pattern is being removed.
-		throw new UnderConstruction();
+	}
 
-		// showGameOver();
+	private void letPlayerChooseCard()
+	{
+		var selectedCard = menu.askNumberedObjects(
+			"Wähle eine Karte.",
+			controller.currentHand(),
+			card -> card.getClass().getSimpleName());
+
+		controller.chooseCardAndExecuteIfReady(selectedCard);
+
+		letPlayerChooseTarget();
+	}
+
+	private void letPlayerChooseTarget()
+	{
+		while(controller.stillRequiredTargets() > 0)
+		{
+			var selectedTarget = menu.askNumberedObjects(
+				"Wähle ein Ziel:",
+				controller.possibleTargets().orElseThrow(),
+				Coordinate::transcribe
+			);
+
+			controller.chooseTargetAndExecuteMoveIfReady(selectedTarget);
+		}
 	}
 
 	private String currentPlayerDescription()
@@ -102,194 +125,6 @@ public class ConsoleUI implements MatchObserver
 		int playerID = controller.currentPlayer().getPlayerID();
 		return "Spieler S%s".formatted(playerID);
 	}
-
-    @Override
-    public void update(UIState uiState)
-    {
-        setUiState(uiState);
-        if(uiState != UIState.BOT_IS_COMPUTING)
-        {
-            Printer.printMsgBold("================ UPDATING ================");
-            if(!controller.getTranscript().isEmpty())
-            {
-                Printer.printLastMove(controller.getTranscript());
-            }
-            showBoard();
-        }
-        if(controller.currentPlayerIsHuman())
-        {
-            switch (uiState)
-            {
-                case PLAYER_IS_CHOOSING_ACTION -> showPossiblePlayerActions();
-                case PLAYER_IS_CHOOSING_CARD -> showPlayerHand();
-                case PLAYER_IS_CHOOSING_TARGETS -> showCoordNeeded();
-			}
-        }
-        else
-        {
-            switch (uiState)
-            {
-                case BOT_IS_COMPUTING ->
-                    Printer.printMsg("standby: bot S"
-                        + controller.currentPlayer().getPlayerID()
-                        + " calculates best decisions");
-                case BOT_IS_DELAYING_MOVE -> delayProcess();
-			}
-        }
-
-        if(controller.isMatchOver())
-        {
-            running = false;
-        }
-    }
-
-    private void takeNextCoord()
-    {
-        if(scanner.hasNext())
-        {
-            String coord = scanner.next();
-            Set<String> possiblesAnnotations
-                = getCoordinatesAsTranscriptAnnotation(
-                	controller.possibleTargets()
-						.orElse(List.of()));
-            if(possiblesAnnotations.contains(coord))
-            {
-                int lane = (char) (coord.charAt(0) - 65 + 1);
-                int progress = Integer.parseInt(coord.substring(1));
-                Coordinate c = new Coordinate(lane, progress);
-                controller.chooseTargetAndExecuteMoveIfReady(c);
-            }
-            else if(coord.equals("back"))
-            {
-                setUiState(UIState.PLAYER_IS_CHOOSING_ACTION);
-                showBoard();
-                showPossiblePlayerActions();
-            }
-            else
-            {
-                Printer.printAsWarning("Eingabe ungültig");
-                showBoard();
-                showCoordNeeded();
-            }
-        }
-    }
-
-    private void takeNextAction()
-    {
-        if(controller.currentPlayerIsHuman())
-        {
-            String action = scanner.next();
-            if(stringIsNumeric(action))
-            {
-                switch (action)
-                {
-                    case "1":
-                        setUiState(UIState.PLAYER_IS_CHOOSING_CARD);
-                        showBoard();
-                        showPlayerHand();
-                        break;
-                    case "2":
-                        controller.endTurn();
-                        break;
-                    case "3":
-                        controller.resetTurn();
-                        break;
-                    case "4":
-                        Printer.printAsWarning("Das Spiel wird nicht gespeichert!\n"
-                            + "Sind Sie sicher, dass Sie das Spiel beenden wollen?");
-                        Printer.printMsgBold("'ja' - beenden");
-                        Printer.printMsgBold("'nein' - zurück");
-                        if(terminationConfirmed())
-                        {
-                            running = false;
-                        }
-                        else
-                        {
-                            showPossiblePlayerActions();
-                        }
-                        break;
-                    default:
-                        Printer.printAsWarning("Es sind nur die Ziffern 1-4 gültig.");
-                        showPossiblePlayerActions();
-                        break;
-                }
-            }
-            else
-            {
-                Printer.printAsWarning("Es sind nur die Ziffern 1-4 gültig.");
-                showPossiblePlayerActions();
-            }
-        }
-    }
-
-    private boolean terminationConfirmed()
-    {
-        while(scanner.hasNext())
-        {
-            String action = scanner.next();
-            if(action.equals("ja"))
-            {
-                return true;
-            }
-            else if (action.equals("nein"))
-            {
-                return false;
-            }
-            Printer.printAsWarning("Falsche Eingabe!\n"
-                + "Sind Sie sicher, dass Sie das Spiel beenden wollen?");
-            Printer.printMsgBold("'ja' - beenden");
-            Printer.printMsgBold("'nein' - zurück");
-        }
-        return false;
-    }
-
-    private void takeNextCard()
-    {
-        if(!scanner.hasNext())
-        {
-            return;
-        }
-
-        String card = scanner.next();
-
-        if(card.equals("back"))
-        {
-            setUiState(UIState.PLAYER_IS_CHOOSING_ACTION);
-            showBoard();
-            showPossiblePlayerActions();
-            return;
-        }
-
-        if(!stringIsNumeric(card))
-        {
-            return;
-        }
-
-        int index = Integer.parseInt(card) - 1;
-
-        if(!cardIsInBound(index))
-        {
-            Printer.printAsWarning("Falsche Eingabe: " + card);
-            showBoard();
-            showPlayerHand();
-            return;
-        }
-
-        Card c = controller.currentHand().get(index);
-        controller.chooseCardAndExecuteIfReady(c);
-
-        if(playingCardIsNotPossible())
-        {
-            Printer.printAsWarning("Karte kann nicht gespielt werden.");
-            showBoard();
-            showPlayerHand();
-        }
-    }
-
-    private boolean playingCardIsNotPossible()
-    {
-        return controller.moveInProgressIsImpossible();
-    }
 
     private void showBoard()
     {
@@ -299,7 +134,6 @@ public class ConsoleUI implements MatchObserver
                 controller.maxLane(),
                 controller.maxProgress());
     }
-
 
     private void showCoordNeeded()
     {
@@ -335,28 +169,6 @@ public class ConsoleUI implements MatchObserver
         {
             Printer.printMsgBold("Partie wurde beendet.");
         }
-    }
-
-    private boolean stringIsNumeric(String str)
-    {
-        try
-        {
-            Integer.parseInt(str);
-            return true;
-        }
-        catch (NumberFormatException _)
-        {
-            return false;
-        }
-    }
-
-    private void setUiState(UIState uiState)
-    {
-	}
-
-    private boolean cardIsInBound(int card)
-    {
-        return card >= 0 && card < controller.currentHand().size();
     }
 
     private Set<String> getCoordinatesAsTranscriptAnnotation(List<Coordinate> possibles)
