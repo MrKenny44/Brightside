@@ -110,7 +110,7 @@ public class ConsoleUI
 	{
 		while(controller.stillRequiredTargets() > 0)
 		{
-			var selectedTarget = menu.askNumberedObjects(
+			var selectedTarget = menu.askNamedObjectsCompact(
 				"Wähle ein Ziel:",
 				controller.possibleTargets().orElseThrow(),
 				Coordinate::transcribe

@@ -1,7 +1,5 @@
 package org.cli;
 
-import org.util.UnderConstruction;
-
 import java.io.PrintStream;
 import java.util.*;
 
@@ -41,7 +39,15 @@ public class Menu
 
 	public void askNumberedActions(String prompt, List<Option> options)
 	{
-		askNamedActions(prompt, giveOptionsNumericNames(options));
+		println(prompt);
+		for(int i=0; i<options.size(); i++)
+		{
+			println("%s - %s".formatted(i + 1, options.get(i).description()));
+		}
+
+		var numberInput = awaitNumberInput(options.size());
+
+		options.get(numberInput - 1).run();
 	}
 
 	public void askNumberedActions(String prompt, Option... options)
@@ -61,21 +67,48 @@ public class Menu
 			println("%s - %s".formatted(i + 1, descriptionGenerator.format(objects.get(i))));
 		}
 
-		var inputNumber = awaitNumberInput(1, objects.size() + 1);
+		var inputNumber = awaitNumberInput(objects.size() + 1);
 		return objects.get(inputNumber - 1);
 	}
 
-	private List<NamedOption> giveOptionsNumericNames(List<Option> options)
+	public <T> T askNamedObjectsCompact(
+		String prompt,
+		List<T> objects,
+		Formatter<T> nameGenerator)
 	{
-		ArrayList<NamedOption> namedOptions = new ArrayList<>(options.size());
-		for(int i=0; i<options.size(); i++)
+		println(prompt);
+
+		var options = new ArrayList<NamedObjectOption<T>>(objects.size());
+
+		var compactOptionsView = new StringBuilder("[");
+		for(int i=0; i<objects.size(); i++)
 		{
-			var option = options.get(i);
-			namedOptions.add(
-				new NamedOption(Integer.toString(i + 1), option.description(), option.action()));
+			var object = objects.get(i);
+			var name = nameGenerator.format(object);
+			options.add(new NamedObjectOption<>(name, object));
+
+			compactOptionsView.append(name);
+
+			if(i != objects.size() - 1)
+			{
+				compactOptionsView.append(',');
+			}
+		}
+		compactOptionsView.append(']');
+
+		println(compactOptionsView.toString());
+
+		Optional<T> selectedObject = Optional.empty();
+		while(selectedObject.isEmpty())
+		{
+			var input = awaitInput();
+			selectedObject = options.stream()
+				.filter(option -> option.name().equals(input))
+				.findFirst()
+				.map(NamedObjectOption::object);
 		}
 
-		return namedOptions;
+		return selectedObject.get();
 	}
 
 	private String awaitInput()
@@ -88,11 +121,11 @@ public class Menu
 		return scanner.nextLine();
 	}
 
-	private int awaitNumberInput(int min, int max)
+	private int awaitNumberInput(int max)
 	{
 		Optional<Integer> givenNumber = Optional.empty();
 
-		while(givenNumber.isEmpty() || givenNumber.get() > max || givenNumber.get() < min)
+		while(givenNumber.isEmpty() || givenNumber.get() > max || givenNumber.get() < 1)
 		{
 			givenNumber = tryParse(awaitInput());
 		}
@@ -122,6 +155,10 @@ public class Menu
 		printer.println(line);
 	}
 
+	private record NamedObjectOption<T>(String name, T object)
+	{
+	}
+
 	public record NamedOption(String name, String description, Runnable action)
 	{
 		void run()
@@ -136,10 +173,6 @@ public class Menu
 		{
 			action.run();
 		}
-	}
-
-	private record ObjectOption<T>(String name, T object)
-	{
 	}
 
 	@FunctionalInterface
