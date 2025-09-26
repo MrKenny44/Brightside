@@ -14,12 +14,38 @@ public class Menu
 		this.scanner = scanner;
 	}
 
+	public record NamedOption(String name, String description, Runnable action)
+	{
+		void run()
+		{
+			action.run();
+		}
+	}
+
+	public record Option(String description, Runnable action)
+	{
+		void run()
+		{
+			action.run();
+		}
+	}
+
+	@FunctionalInterface
+	public interface Formatter<T>
+	{
+		String format(T object);
+	}
+
+	private record NamedObjectOption<T>(String name, T object)
+	{
+	}
+
 	public void askNamedActions(String prompt, List<NamedOption> options)
 	{
 		println(prompt);
 		for(var option : options)
 		{
-			println("%s - %s".formatted(option.name, option.description));
+			println(optionEntry(option.name, option.description));
 		}
 
 		Optional<NamedOption> selectedOption = Optional.empty();
@@ -37,12 +63,17 @@ public class Menu
 		selectedOption.get().run();
 	}
 
+	public void askNamedActions(String prompt, NamedOption... options)
+	{
+		askNamedActions(prompt, Arrays.asList(options));
+	}
+
 	public void askNumberedActions(String prompt, List<Option> options)
 	{
 		println(prompt);
 		for(int i=0; i<options.size(); i++)
 		{
-			println("%s - %s".formatted(i + 1, options.get(i).description()));
+			println(optionEntry(i + 1, options.get(i).description()));
 		}
 
 		var numberInput = awaitNumberInput(options.size());
@@ -64,7 +95,7 @@ public class Menu
 
 		for(int i=0; i<objects.size(); i++)
 		{
-			println("%s - %s".formatted(i + 1, descriptionGenerator.format(objects.get(i))));
+			println(optionEntry(i + 1, descriptionGenerator.format(objects.get(i))));
 		}
 
 		var inputNumber = awaitNumberInput(objects.size() + 1);
@@ -145,39 +176,13 @@ public class Menu
 		}
 	}
 
-	public void askNamedActions(String prompt, NamedOption... options)
+	private String optionEntry(Object name, Object description)
 	{
-		askNamedActions(prompt, Arrays.asList(options));
+		return "%s - %s".formatted(name, description);
 	}
 
 	private void println(String line)
 	{
 		printer.println(line);
-	}
-
-	private record NamedObjectOption<T>(String name, T object)
-	{
-	}
-
-	public record NamedOption(String name, String description, Runnable action)
-	{
-		void run()
-		{
-			action.run();
-		}
-	}
-
-	public record Option(String description, Runnable action)
-	{
-		void run()
-		{
-			action.run();
-		}
-	}
-
-	@FunctionalInterface
-	public interface Formatter<T>
-	{
-		String format(T thing);
 	}
 }
