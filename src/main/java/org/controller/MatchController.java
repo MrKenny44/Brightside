@@ -89,6 +89,17 @@ public class MatchController
 
 	public void refreshBots()
 	{
+		if(isMatchOver())
+		{
+			return;
+		}
+
+		if(isPaused)
+		{
+			timeBetweenBotMoves.restart();
+			return;
+		}
+
 		if(!currentPlayerIsComputer())
 		{
 			return;
@@ -96,6 +107,7 @@ public class MatchController
 
 		if(scheduledBotMoves.isEmpty())
 		{
+			timeBetweenBotMoves.restart();
 			endTurn();
 			return;
 		}

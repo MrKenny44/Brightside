@@ -75,24 +75,28 @@ public class MatchPanel extends JPanel implements Update
 	@Override
 	public void updateBoard()
 	{
+		controller.refreshBots();
 		Update.updateBoardPanelForAll(children);
 	}
 
 	@Override
 	public void updateNavigationPanel()
 	{
+		controller.refreshBots();
 		Update.updateNavigationPanelForAll(children);
 	}
 
 	@Override
 	public void updateSouthPanel()
 	{
+		controller.refreshBots();
 		Update.updateSouthPanelForAll(children);
 	}
 
 	@Override
 	public void updateScoreboard()
 	{
+		controller.refreshBots();
 		Update.updateScoreboardForAll(children);
 	}
 }
