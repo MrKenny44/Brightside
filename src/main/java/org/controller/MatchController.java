@@ -12,12 +12,9 @@ import org.saveload.Persistence;
 import org.time.Alarm;
 import org.time.Stopwatch;
 
-import javax.swing.*;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.*;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
 
 // TODO: Remove Observer Pattern from javadoc, mention Dependency Injection (Persistence) instead.
 /**
@@ -45,12 +42,8 @@ public class MatchController
 
 	// Scheduling of bots
 	private final Alarm timeBetweenBotMoves;
-	@Deprecated
-	private int botSchedulingDelayMS = 1000;
-	@Deprecated
-	private final Executor botExecutor = new Executor();
-	@Deprecated
-	private volatile boolean computerPlayerProcessing = false;
+	private List<IncompleteMove> scheduledBotMoves = new ArrayList<>();
+	private static final int DEFAULT_TIME_BETWEEN_BOT_MOVES_MS = 1_000;
 
 	public MatchController(Match match, Persistence autoSave)
 	{
@@ -63,13 +56,11 @@ public class MatchController
 		this.timeBetweenBotMoves
 			= new Alarm(
 				Clock.systemUTC(),
-				Duration.ofMillis(botSchedulingDelayMS));
+				Duration.ofMillis(DEFAULT_TIME_BETWEEN_BOT_MOVES_MS));
 	}
 
 	public MatchController(Match match, Persistence autosave, int botSchedulingDelayMS)
 	{
-		this.botSchedulingDelayMS = botSchedulingDelayMS;
-
 		this.match = match;
 
 		this.matchCaretaker = new Caretaker(match);
@@ -84,22 +75,41 @@ public class MatchController
 
 	public void startMatch()
 	{
-		checkAndHandleNextPlayer();
+		scheduleComputerPlayer();
 	}
 
-	private void checkAndHandleNextPlayer()
+	private void scheduleComputerPlayer()
 	{
-		computerPlayerProcessing = false;
-		if(isPaused || isMatchOver())
+		if(currentPlayerIsComputer())
 		{
-			botExecutor.shutdown();
+			scheduledBotMoves = selectComputerMoves();
+			timeBetweenBotMoves.restart();
 		}
-		else if(currentPlayerIsComputer())
+	}
+
+	public void refreshBots()
+	{
+		if(!currentPlayerIsComputer())
 		{
-			computerPlayerProcessing = true;
-			SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
-								botSchedulingDelayMS,
-								TimeUnit.MILLISECONDS));
+			return;
+		}
+
+		if(scheduledBotMoves.isEmpty())
+		{
+			endTurn();
+			return;
+		}
+
+		if(timeBetweenBotMoves.isOver())
+		{
+			var nextBotMove = scheduledBotMoves.removeFirst();
+			var chosenCard = currentPlayer().loadout().findEquivalentCard(
+				nextBotMove.chosenCard().orElseThrow()).orElseThrow();
+			var chosenTargets = nextBotMove.targets();
+
+			match.currentPlayerPlayCard(chosenCard, chosenTargets);
+
+			timeBetweenBotMoves.restart();
 		}
 	}
 
@@ -198,23 +208,7 @@ public class MatchController
 			matchCaretaker.saveState(match);
 		}
 
-		checkAndHandleNextPlayer();
-	}
-
-
-	private void handleComputerPlayer()
-	{
-		List<IncompleteMove> selectedComputerMoves = selectComputerMoves();
-		for (IncompleteMove move : selectedComputerMoves)
-		{
-			Optional<Card> equivalentCard = currentPlayer().loadout()
-				.findEquivalentCard(move.chosenCard().orElseThrow());
-			if(!match.currentPlayerHasWon() && equivalentCard.isPresent())
-			{
-				match.currentPlayerPlayCard(equivalentCard.get(), move.targets());
-			}
-		}
-		endTurn();
+		scheduleComputerPlayer();
 	}
 
 	private List<IncompleteMove> selectComputerMoves()
@@ -331,11 +325,6 @@ public class MatchController
 		return match.activePlayerByID(id);
 	}
 
-	public boolean computerPlayerIsProcessing()
-	{
-		return computerPlayerProcessing;
-	}
-
 	public void pauseMatch()
 	{
 		isPaused = true;
@@ -379,11 +368,6 @@ public class MatchController
 	public int totalPlayerCount()
 	{
 		return match.players().size();
-	}
-
-	ScheduledFuture<?> botScheduledFuture()
-	{
-		return botExecutor.future();
 	}
 
 	public boolean saveMatch(Persistence saveState)

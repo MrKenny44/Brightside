@@ -34,7 +34,8 @@ class MatchControllerTest
 	{
 		matchController = new MatchController(
                 new Setup().withRockSpawner(new InactiveRockSpawner()).build(),
-                new DummyPersistence()
+                new DummyPersistence(),
+                0
         );
 	}
 
@@ -165,20 +166,17 @@ class MatchControllerTest
 					.withComputerPlayers(players)
 					.withStartingPlayer(cpu)
 					.build(),
-				new DummyPersistence()
+				new DummyPersistence(),
+				0
         );
-		int currentPlayer = matchController.currentTurn();
+		int playerBefore = matchController.currentTurn();
 		matchController.startMatch();
-		while(matchController.botScheduledFuture() == null)
+		while(matchController.currentPlayerIsComputer())
 		{
-			Thread.onSpinWait();
+			matchController.refreshBots();
 		}
-		while(!matchController.botScheduledFuture().isDone())
-		{
-			Thread.onSpinWait();
-		}
-		int currentPlayer2 = matchController.currentTurn();
-		assertNotEquals(currentPlayer, currentPlayer2);
+		int playerAfter = matchController.currentTurn();
+		assertNotEquals(playerBefore, playerAfter);
 	}
 
 	@Test
@@ -196,7 +194,7 @@ class MatchControllerTest
 		var board = new GameBoard(5, 10, new InactiveRockSpawner())
 			.placeEntity(shipPosition, new Ship(0));
 		var match = new Match(startingLoadout, players, board, player);
-		var controller = new MatchController(match, new DummyPersistence());
+		var controller = new MatchController(match, new DummyPersistence(), 0);
 
 		controller.chooseCardAndExecuteIfReady(steerCard);
 
@@ -219,7 +217,7 @@ class MatchControllerTest
 			.placeEntity(shipPosition, new Ship(0))
 			.placeEntity(shipPosition.plus(Direction.FORWARD), new Mine(0));
 		var match = new Match(startingLoadout, players, board, player);
-		var controller = new MatchController(match, new DummyPersistence());
+		var controller = new MatchController(match, new DummyPersistence(), 0);
 
 		controller.hoverCard(steerCard);
 		assertEquals(steerTargetPositions, controller.hoveredPossibleTargets().orElseThrow());

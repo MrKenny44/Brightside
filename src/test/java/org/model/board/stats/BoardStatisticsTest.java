@@ -582,13 +582,17 @@ public class BoardStatisticsTest
             .withComputerPlayers(List.of(inactive))
             .withStartingPlayer(inactive)
             .build();
-        MatchController controller = new MatchController(match, new DummyPersistence());
+        MatchController controller = new MatchController(match, new DummyPersistence(), 0);
         controller.startMatch();
-        while(controller.computerPlayerIsProcessing())
+        while(controller.currentPlayerIsComputer())
         {
-            Thread.onSpinWait();
+            controller.refreshBots();
         }
-        assertEquals(1, controller.boardStatistics().get().playerStats().get(inactive.getPlayerID())
+        assertEquals(
+        	1,
+        	controller.boardStatistics().orElseThrow()
+        	.playerStats()
+        	.get(inactive.getPlayerID())
             .inactiveTurns());
     }
 
@@ -929,13 +933,15 @@ public class BoardStatisticsTest
         szenario = new SimulationSzenario(1, 1, new ForwardOne(), new ForwardTwo())
                 .build();
         MatchController controller
-        	= new MatchController(szenario.getSimulation(), new DummyPersistence());
+        	= new MatchController(
+        		szenario.getSimulation(),
+        		new DummyPersistence(),
+        		0);
         int playerID = szenario.getCurrentPlayer();
         controller.startMatch();
-        while (controller.computerPlayerIsProcessing())
+        while(controller.currentPlayerIsComputer())
         {
-            // WAIT FOR PROCESSING
-            Thread.onSpinWait();
+            controller.refreshBots();
         }
         assertEquals(1, playerStats(playerID).processingTimes.size());
     }
@@ -954,8 +960,7 @@ public class BoardStatisticsTest
         controller.startMatch();
         while (!controller.isMatchOver())
         {
-            // WAIT FOR PROCESSING
-            Thread.onSpinWait();
+            controller.refreshBots();
         }
         assertEquals(playerStats(playerID).turnsPlayed, playerStats(playerID).processingTimes.size());
     }
