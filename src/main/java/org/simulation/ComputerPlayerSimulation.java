@@ -9,7 +9,7 @@ import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ComputerPlayer;
 import org.saveload.DummyPersistence;
-import org.util.Stopwatch;
+import org.time.Stopwatch;
 
 import java.time.Duration;
 import java.util.*;

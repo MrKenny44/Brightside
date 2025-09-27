@@ -9,9 +9,12 @@ import org.model.moves.IncompleteMove;
 import org.model.player.*;
 import org.model.cards.*;
 import org.saveload.Persistence;
-import org.util.Stopwatch;
+import org.time.Alarm;
+import org.time.Stopwatch;
 
 import javax.swing.*;
+import java.time.Clock;
+import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -28,32 +31,55 @@ import java.util.concurrent.TimeUnit;
  */
 public class MatchController
 {
+	// The actual match being played:
 	private final Match match;
-	private final Executor botExecutor = new Executor();
 	private boolean isPaused = false;
-	private final Caretaker matchCaretaker;
 
+	// Incomplete inputs from the users
 	private IncompleteMove ongoingMove = new IncompleteMove();
 	private Optional<Card> hoveredCard = Optional.empty();
 
+	// Restoring of previous states:
 	private final Persistence autoSave;
+	private final Caretaker matchCaretaker;
 
+	// Scheduling of bots
+	private final Alarm timeBetweenBotMoves;
+	@Deprecated
 	private int botSchedulingDelayMS = 1000;
-
+	@Deprecated
+	private final Executor botExecutor = new Executor();
+	@Deprecated
 	private volatile boolean computerPlayerProcessing = false;
 
 	public MatchController(Match match, Persistence autoSave)
 	{
 		this.match = match;
+
 		this.matchCaretaker = new Caretaker(match);
 		this.autoSave = autoSave;
 		this.autoSave.save(match);
+
+		this.timeBetweenBotMoves
+			= new Alarm(
+				Clock.systemUTC(),
+				Duration.ofMillis(botSchedulingDelayMS));
 	}
 
 	public MatchController(Match match, Persistence autosave, int botSchedulingDelayMS)
 	{
-		this(match, autosave);
 		this.botSchedulingDelayMS = botSchedulingDelayMS;
+
+		this.match = match;
+
+		this.matchCaretaker = new Caretaker(match);
+		this.autoSave = autosave;
+		this.autoSave.save(match);
+
+		this.timeBetweenBotMoves
+			= new Alarm(
+				Clock.systemUTC(),
+				Duration.ofMillis(botSchedulingDelayMS));
 	}
 
 	public void startMatch()
@@ -64,19 +90,16 @@ public class MatchController
 	private void checkAndHandleNextPlayer()
 	{
 		computerPlayerProcessing = false;
-		if(isPaused ||  isMatchOver())
+		if(isPaused || isMatchOver())
 		{
 			botExecutor.shutdown();
 		}
-		else
+		else if(currentPlayerIsComputer())
 		{
-			if (currentPlayerIsComputer())
-			{
-				computerPlayerProcessing = true;
-				SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
-									botSchedulingDelayMS,
-									TimeUnit.MILLISECONDS));
-			}
+			computerPlayerProcessing = true;
+			SwingUtilities.invokeLater(() -> botExecutor.schedule(this::handleComputerPlayer,
+								botSchedulingDelayMS,
+								TimeUnit.MILLISECONDS));
 		}
 	}
 
