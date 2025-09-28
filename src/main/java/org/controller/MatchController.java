@@ -106,7 +106,6 @@ public class MatchController
 		}
 		else if(scheduledBotMoves.isEmpty())
 		{
-			timeBetweenBotMoves.restart();
 			endTurn();
 		}
 		else if(timeBetweenBotMoves.isOver())
@@ -204,17 +203,15 @@ public class MatchController
 		}
 
 		match.endTurn();
+
 		if(!isMatchOver())
 		{
+			matchCaretaker.saveState(match);
 			autoSave.save(match);
 		}
 
 		resetOngoingMove();
 		stopHoveringCard();
-		if(!isMatchOver())
-		{
-			matchCaretaker.saveState(match);
-		}
 
 		scheduledBotMoves.clear();
 		scheduleComputerPlayer();
