@@ -13,7 +13,6 @@ import org.model.moves.Move;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
 
 public class MatchSimulation
 {
@@ -30,8 +29,10 @@ public class MatchSimulation
 
     public void executeMove(Card played, Move move)
     {
-        Optional<Card> actualCard = findEquivalentCard(played);
-		actualCard.ifPresent(card -> simulation.executeCheatMove(card, move));
+		if(currentPlayerIsHolding(played))
+		{
+			simulation.executeCheatMove(played, move);
+		}
     }
 
     private List<Coordinate> getPossibleTargets(Card c)
@@ -81,13 +82,11 @@ public class MatchSimulation
         return moveComps;
     }
 
-    private Optional<Card> findEquivalentCard(Card played)
+    private boolean currentPlayerIsHolding(Card played)
     {
         return simulation
-            .activePlayerByID(simulation
-            .currentTurn())
-            .loadout()
-            .findEquivalentCard(played);
+            .activePlayerByID(simulation.currentTurn())
+            .isHolding(played);
     }
 
     public int getCurrentPlayer()

@@ -71,12 +71,6 @@ public class Loadout
 		shuffleDrawPile();
 	}
 
-	public void playCard(Card card)
-	{
-		discardPile.add(card);
-		hand.remove(card);
-	}
-
 	public List<Card> getDrawPile()
 	{
 		return drawPile;
@@ -109,32 +103,31 @@ public class Loadout
 
 	public void discardFromHand(Card card)
 	{
-		hand.remove(card);
-		discardPile.add(card);
-	}
-
-	public Optional<Card> handCard(int cardInHand)
-	{
-		try
+		if(hand.remove(card) || removeEquivalentCardFromHand(card))
 		{
-			return Optional.of(hand.get(cardInHand));
-		}
-		catch(IndexOutOfBoundsException _)
-		{
-			return Optional.empty();
+			discardPile.add(card);
 		}
 	}
 
-	public Optional<Card> findEquivalentCard(Card played)
+	private boolean removeEquivalentCardFromHand(Card card)
 	{
-		for (Card c : hand())
+		var equivalentFound = sameCardOnHand(card);
+		if(equivalentFound.isPresent())
 		{
-			if (c.getClass().equals(played.getClass()))
-			{
-				return Optional.of(c);
-			}
+			hand.remove(equivalentFound.get());
+			return true;
 		}
-		return Optional.empty();
+		else
+		{
+			return false;
+		}
+	}
+
+	private Optional<Card> sameCardOnHand(Card searched)
+	{
+		return hand.stream()
+			.filter(searched::isSameCardAs)
+			.findAny();
 	}
 
 	public int handSize()
@@ -144,6 +137,6 @@ public class Loadout
 
 	public boolean isHolding(Card card)
 	{
-		return hand.contains(card);
+		return hand.contains(card) || hand.stream().anyMatch(card::isSameCardAs);
 	}
 }

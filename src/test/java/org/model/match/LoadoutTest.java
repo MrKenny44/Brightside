@@ -81,7 +81,7 @@ class LoadoutTest
 	void played_card_should_be_given_to_discard_pile()
 	{
 		Card c = loadoutInit.chooseCard(0);
-		loadoutInit.playCard(c);
+		loadoutInit.discardFromHand(c);
 		assertEquals(c, loadoutInit.getDiscardPile().getLast());
 		assertEquals(2, loadoutInit.hand().size());
 		assertEquals(1, loadoutInit.getDiscardPile().size());

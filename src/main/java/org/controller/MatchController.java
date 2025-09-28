@@ -115,11 +115,10 @@ public class MatchController
 		if(timeBetweenBotMoves.isOver())
 		{
 			var nextBotMove = scheduledBotMoves.removeFirst();
-			var chosenCard = currentPlayer().loadout().findEquivalentCard(
-				nextBotMove.chosenCard().orElseThrow()).orElseThrow();
-			var chosenTargets = nextBotMove.targets();
 
-			match.currentPlayerPlayCard(chosenCard, chosenTargets);
+			match.currentPlayerPlayCard(
+				nextBotMove.chosenCard().orElseThrow(),
+				nextBotMove.targets());
 
 			timeBetweenBotMoves.restart();
 		}

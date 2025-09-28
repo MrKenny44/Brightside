@@ -17,4 +17,9 @@ public sealed interface Card
         Steer
 {
     List<Coordinate> possibleTargets(Board board, Coordinate playerPosition, int player);
+
+    default boolean isSameCardAs(Card other)
+	{
+		return this.getClass().equals(other.getClass());
+	}
 }
