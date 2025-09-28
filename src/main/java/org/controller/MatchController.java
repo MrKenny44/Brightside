@@ -45,6 +45,7 @@ public class MatchController
 	private final Alarm timeBetweenBotMoves;
 	private List<IncompleteMove> scheduledBotMoves = new ArrayList<>();
 	private static final int DEFAULT_TIME_BETWEEN_BOT_MOVES_MS = 1_000;
+	private final BotWorker botWorker = new BotWorker();
 
 	public MatchController(Match match, Persistence autoSave)
 	{
@@ -83,37 +84,32 @@ public class MatchController
 	{
 		if(currentPlayerIsComputer())
 		{
-			scheduledBotMoves = selectComputerMoves();
+			botWorker.startSelectingMoves(match);
 			timeBetweenBotMoves.restart();
 		}
 	}
 
 	public void refreshBots()
 	{
-		if(isMatchOver())
+		if(botWorker.isDone())
+		{
+			scheduledBotMoves = new ArrayList<>(botWorker.takeResults());
+		}
+
+		if(isMatchOver() || currentPlayerIsHuman() || botWorker.isProcessing())
 		{
 			return;
 		}
-
-		if(isPaused)
+		else if(isPaused)
 		{
 			timeBetweenBotMoves.restart();
-			return;
 		}
-
-		if(!currentPlayerIsComputer())
-		{
-			return;
-		}
-
-		if(scheduledBotMoves.isEmpty())
+		else if(scheduledBotMoves.isEmpty())
 		{
 			timeBetweenBotMoves.restart();
 			endTurn();
-			return;
 		}
-
-		if(timeBetweenBotMoves.isOver())
+		else if(timeBetweenBotMoves.isOver())
 		{
 			var nextBotMove = scheduledBotMoves.removeFirst();
 
@@ -220,27 +216,9 @@ public class MatchController
 			matchCaretaker.saveState(match);
 		}
 
+		scheduledBotMoves.clear();
 		scheduleComputerPlayer();
 	}
-
-	private List<IncompleteMove> selectComputerMoves()
-	{
-		var timedSelectedMoves = time(match::selectBotMoves);
-		var selectedMoves = timedSelectedMoves.result();
-		var stats = boardStatistics();
-
-		if(stats.isPresent())
-		{
-			stats.get().collectProcessingTime(currentTurn(), timedSelectedMoves.millis());
-			if(selectedMoves.isEmpty())
-			{
-				stats.get().recordInactiveTurn(currentTurn());
-			}
-		}
-
-		return selectedMoves;
-	}
-
 
 	public void resetTurn()
 	{
