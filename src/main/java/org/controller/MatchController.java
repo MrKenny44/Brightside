@@ -15,8 +15,6 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.*;
 
-import static org.time.Stopwatch.time;
-
 // TODO: Remove Observer Pattern from javadoc, mention Dependency Injection (Persistence) instead.
 /**
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
@@ -44,7 +42,7 @@ public class MatchController
 	// Scheduling of bots
 	private final Alarm timeBetweenBotMoves;
 	private List<IncompleteMove> scheduledBotMoves = new ArrayList<>();
-	private static final int DEFAULT_TIME_BETWEEN_BOT_MOVES_MS = 1_000;
+	private static final int DEFAULT_TIME_BETWEEN_BOT_MOVES_MS = 2_000;
 	private final BotWorker botWorker = new BotWorker();
 
 	public MatchController(Match match, Persistence autoSave)
