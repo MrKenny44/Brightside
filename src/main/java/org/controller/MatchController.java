@@ -193,6 +193,11 @@ public class MatchController
 		hoveredCard = Optional.empty();
 	}
 
+	public int numberMoves()
+	{
+		return match.numberMoves();
+	}
+
 	public void endTurn()
 	{
 		if(isPaused)

@@ -39,6 +39,7 @@ public class Match implements MementoOriginator
 	private List<Card> startingLoadout;
 	private int numberTurns;
 	private int numberRounds = 1;
+	private int numberMoves = 1;
 	private final MoveFactory moveFactory = new MoveFactory();
 
 	public Match(
@@ -168,6 +169,10 @@ public class Match implements MementoOriginator
 		return board.transcribe();
 	}
 
+	public int numberMoves()
+	{
+		return numberMoves;
+	}
 
 	public int numberTurns()
 	{
@@ -293,6 +298,7 @@ public class Match implements MementoOriginator
 		{
 			board = board.makeMove(move, currentTurn);
 			currentPlayer().discardFromHand(playedCard);
+			numberMoves++;
 			boardStatistics().ifPresent(stats -> stats.incrementMovePlayed(move, currentTurn));
 
 			if(!currentPlayerHasWon())
