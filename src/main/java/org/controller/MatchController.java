@@ -10,11 +10,12 @@ import org.model.player.*;
 import org.model.cards.*;
 import org.saveload.Persistence;
 import org.time.Alarm;
-import org.time.Stopwatch;
 
 import java.time.Clock;
 import java.time.Duration;
 import java.util.*;
+
+import static org.time.Stopwatch.time;
 
 // TODO: Remove Observer Pattern from javadoc, mention Dependency Injection (Persistence) instead.
 /**
@@ -224,16 +225,21 @@ public class MatchController
 
 	private List<IncompleteMove> selectComputerMoves()
 	{
-		Stopwatch.TimedResult<List<IncompleteMove>> tr
-			= Stopwatch.time(() -> ((ComputerPlayer) currentPlayer()).getOptimalMoves(match));
-		List<IncompleteMove> selectedComputerMoves = tr.result();
-		if(selectedComputerMoves.isEmpty())
+		var timedSelectedMoves
+			= time(() -> ((ComputerPlayer) currentPlayer()).getOptimalMoves(match));
+		var selectedMoves = timedSelectedMoves.result();
+		var stats = boardStatistics();
+
+		if(stats.isPresent())
 		{
-			boardStatistics().ifPresent(stats -> stats.incrementInactiveTurns(currentTurn()));
+			stats.get().collectProcessingTime(currentTurn(), timedSelectedMoves.millis());
+			if(selectedMoves.isEmpty())
+			{
+				stats.get().recordInactiveTurn(currentTurn());
+			}
 		}
-		boardStatistics().ifPresent(stats
-			-> stats.collectProcessingTime(currentTurn(), tr.millis()));
-		return selectedComputerMoves;
+
+		return selectedMoves;
 	}
 
 
@@ -277,18 +283,6 @@ public class MatchController
 			match.board(),
 			match.currentPlayerPosition(),
 			match.currentTurn());
-	}
-
-	public boolean moveInProgressIsImpossible()
-	{
-		if(possibleTargets().isPresent())
-		{
-			return possibleTargets().get().size() < ongoingMove.totalRequiredTargets();
-		}
-		else
-		{
-			return false;
-		}
 	}
 
 	public Optional<Card> chosenCard()

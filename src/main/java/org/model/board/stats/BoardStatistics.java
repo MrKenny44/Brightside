@@ -52,7 +52,7 @@ public class BoardStatistics
         }
     }
 
-    public void incrementInactiveTurns(int playerID)
+    public void recordInactiveTurn(int playerID)
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
