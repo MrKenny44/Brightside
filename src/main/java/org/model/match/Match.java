@@ -9,9 +9,11 @@ import org.model.board.*;
 import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
+import org.model.moves.IncompleteMove;
 import org.model.moves.Move;
 import org.model.cards.*;
 import org.model.moves.MoveFactory;
+import org.model.player.ComputerPlayer;
 import org.model.player.Player;
 
 import java.util.ArrayList;
@@ -237,11 +239,6 @@ public class Match implements MementoOriginator
 		return activePlayers.size() <= 1;
 	}
 
-	public int test()
-	{
-		return 0;
-	}
-
 	public Optional<BoardStatistics> boardStatistics()
 	{
 		return board.boardStatistics();
@@ -302,6 +299,18 @@ public class Match implements MementoOriginator
 			{
 				removeWinners();
 			}
+		}
+	}
+
+	public List<IncompleteMove> selectBotMoves()
+	{
+		if(currentPlayer().isHuman())
+		{
+			return List.of();
+		}
+		else
+		{
+			return ((ComputerPlayer) currentPlayer()).getOptimalMoves(this);
 		}
 	}
 

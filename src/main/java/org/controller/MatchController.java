@@ -225,8 +225,7 @@ public class MatchController
 
 	private List<IncompleteMove> selectComputerMoves()
 	{
-		var timedSelectedMoves
-			= time(() -> ((ComputerPlayer) currentPlayer()).getOptimalMoves(match));
+		var timedSelectedMoves = time(match::selectBotMoves);
 		var selectedMoves = timedSelectedMoves.result();
 		var stats = boardStatistics();
 
