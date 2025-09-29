@@ -1,5 +1,6 @@
 package org.gui.menu;
 
+import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.gui.assets.Layout;
@@ -9,6 +10,7 @@ import org.gui.windowing.WindowManager;
 import org.model.board.*;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
+import org.saveload.AutoSave;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -487,17 +489,20 @@ public class MatchConfigPanel extends JPanel
         return title;
     }
 
-    public void startGame()
+    private void startGame()
     {
-        this.windowManager.gameSettings(
-                this.playerAmount,
-                this.lanes,
-                this.progress,
-                this.randomizedTurnOrder,
-                this.rockSpawner,
-                this.computerPlayerList);
-        this.windowManager.closeGameSettings();
-        this.windowManager.createGame();
+		this.windowManager.startNewGame(
+			new MatchController(
+				new Setup()
+					.withBoard(this.lanes, this.progress)
+					.withHumanPlayers(this.playerAmount)
+					.withComputerPlayers(this.computerPlayerList)
+					.withRockSpawner(this.rockSpawner)
+					.withRandomizedTurnOrder(this.randomizedTurnOrder)
+					.build(),
+				new AutoSave()
+			)
+		);
     }
 
 }

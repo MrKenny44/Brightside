@@ -56,9 +56,9 @@ public class SetupTest
 	}
 
 	@Test
-	void withCards_should_return_correct_card_set()
+	void withStartingCards_should_return_correct_card_set()
 	{
-		setup.withHumanPlayers(2).withCards(cards).build();
+		setup.withHumanPlayers(2).withStartingCards(cards).build();
 		assertEquals(5, setup.players.getFirst().loadout().getDiscardPile().size()
 				+ setup.players.getFirst().loadout().hand().size()
 				+ setup.players.getFirst().loadout().getDrawPile().size());
@@ -121,7 +121,7 @@ public class SetupTest
 	{
 		List<Card> cards1= List.of(new BroadsideLeft(), new Ram(), new ForwardOne(), new Maneuver(), new Hook());
 		List<Card> cards2= List.of(new Steer(), new ForwardOne());
-		Match match = setup.withCards(cards1).withCards(cards2).build();
+		Match match = setup.withStartingCards(cards1).withStartingCards(cards2).build();
 		assertEquals(cards2, match.startingLoadout());
 	}
 

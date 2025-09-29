@@ -6,14 +6,10 @@ import org.gui.match.save_slots.SaveSlotsDialog;
 import org.gui.main_window.MainWindow;
 import org.gui.menu.MenuType;
 import org.gui.menu.load_slots.LoadSlotsDialog;
-import org.model.board.RockSpawner;
-import org.model.match.Setup;
-import org.model.player.ComputerPlayer;
 import org.saveload.AutoSave;
 import org.saveload.Persistence;
 
 import javax.swing.*;
-import java.util.List;
 
 public class WindowManager
 {
@@ -31,12 +27,6 @@ public class WindowManager
 		mainWindow = new MainWindow(this);
 		mainWindow.setSize(1200,650);
 		mainWindow.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-	}
-
-	public void createGame()
-	{
-		mainWindow.setupGame(controller);
-		controller.startMatch();
 	}
 
 	public void showMenu(MenuType menu)
@@ -63,7 +53,7 @@ public class WindowManager
 		}
 	}
 
-	public void showManuel()
+	public void showManual()
 	{
 		if (manualDialog == null)
 		{
@@ -75,7 +65,6 @@ public class WindowManager
 			manualDialog.setVisible(true);
 		}
 	}
-
 
 	public void showGameSettings()
 	{
@@ -90,25 +79,21 @@ public class WindowManager
 		}
 		catch (RuntimeException _)
 		{
-			JOptionPane.showMessageDialog(null,
-					"Speicherstand ist beschädigt.",
+			JOptionPane.showMessageDialog(
+				null,
+				"Speicherstand ist beschädigt.",
 				ERROR_TITLE,
-					JOptionPane.ERROR_MESSAGE);
+				JOptionPane.ERROR_MESSAGE);
 			return;
 		}
-		createGame();
+		mainWindow.showMatchAndStart(controller);
 	}
 
-	public void gameSettings(
-			Integer playerAmount,
-			Integer maxLane,
-			Integer maxProgress,
-			boolean randomizedTurnOrder,
-			RockSpawner rockSpawner,
-			List<ComputerPlayer> computerPlayerList)
+	public void startNewGame(MatchController matchController)
 	{
-		this.createController(playerAmount, maxLane, maxProgress,
-				randomizedTurnOrder, rockSpawner, computerPlayerList);
+		this.controller = matchController;
+		this.closeGameSettings();
+		mainWindow.showMatchAndStart(controller);
 	}
 
 	public void closeSaveSlotsDialog()
@@ -147,24 +132,4 @@ public class WindowManager
 		}
 	}
 
-	private void createController(
-			Integer playerAmount,
-			Integer maxLane,
-			Integer maxProgress,
-			boolean randomizedTurnOrder,
-			RockSpawner rockSpawner,
-			List<ComputerPlayer> computerPlayerList)
-	{
-
-		this.controller = new MatchController(
-			new Setup()
-			.withBoard(maxLane, maxProgress)
-			.withHumanPlayers(playerAmount)
-			.withComputerPlayers(computerPlayerList)
-			.withRockSpawner(rockSpawner)
-			.withRandomizedTurnOrder(randomizedTurnOrder)
-			.build(),
-			new AutoSave()
-        );
-	}
 }

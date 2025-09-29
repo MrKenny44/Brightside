@@ -55,7 +55,7 @@ public class MenuPanel extends JPanel
         Layout.addEmptyCellsVertical(buttonPanel, 1);
 
         JButton manualButton = Layout.configureButton("Spielanleitung",
-            _ -> windowManager.showManuel(),
+            _ -> windowManager.showManual(),
             400,55,
             gallery.getFont(MENU_FONT));
         buttonPanel.add(manualButton);

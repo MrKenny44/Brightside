@@ -166,7 +166,7 @@ public class MoveTreeTest
         return new Setup()
                 .withBoard(5,12)
                 .withHumanPlayers(2)
-                .withCards(List.of(cards))
+                .withStartingCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build();
     }

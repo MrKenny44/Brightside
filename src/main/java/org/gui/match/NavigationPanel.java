@@ -54,7 +54,7 @@ public class NavigationPanel extends JPanel implements Update
 		save.addActionListener(_ -> windowManager.showSaveSlots());
 		JButton rules = createButton("Spielregeln");
 		rules.setIcon(gallery.getIcon(2));
-		rules.addActionListener(_ -> windowManager.showManuel());
+		rules.addActionListener(_ -> windowManager.showManual());
 		JButton reverse = createButton("Zug zurücksetzen");
 		reverse.setIcon(gallery.getIcon(0));
 		reverse.addActionListener(_ ->

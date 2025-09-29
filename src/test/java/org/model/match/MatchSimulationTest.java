@@ -112,7 +112,7 @@ class MatchSimulationTest
     {
         return new Setup()
                 .withHumanPlayers(2)
-                .withCards(List.of(cards))
+                .withStartingCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build();
     }

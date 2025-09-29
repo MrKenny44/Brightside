@@ -37,7 +37,7 @@ public class MainWindow extends JFrame
 		};
 		backgroundPanel.setOpaque(false);
 		backgroundPanel.setLayout(new BorderLayout());
-		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setExtendedState(Frame.MAXIMIZED_BOTH);
 		this.setUndecorated(true);
 		this.add(backgroundPanel);
 	}
@@ -70,11 +70,12 @@ public class MainWindow extends JFrame
 		update();
 	}
 
-	public void setupGame(MatchController controller)
+	public void showMatchAndStart(MatchController controller)
 	{
-		MatchPanel matchPanel = getMatchPanel(controller);
+		MatchPanel matchPanel = new MatchPanel(controller, windowManager);
 		this.backgroundPanel.removeAll();
 		this.backgroundPanel.add(matchPanel);
+		controller.startMatch();
 		update();
 	}
 
@@ -106,10 +107,5 @@ public class MainWindow extends JFrame
 	private JPanel setSettingsPanelToLocal()
 	{
 		return new MatchConfigPanel(windowManager);
-	}
-
-	private MatchPanel getMatchPanel(MatchController controller)
-	{
-		return new MatchPanel(controller, windowManager);
 	}
 }

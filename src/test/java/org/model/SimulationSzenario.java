@@ -118,7 +118,7 @@ public class SimulationSzenario
         return new Setup()
                 .withBoard(Setup.MINIMUM_BOARD_LANE,Setup.MINIMUM_BOARD_PROGRESS)
                 .withHumanPlayers(playerCount)
-                .withCards(List.of(cards))
+                .withStartingCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build();
     }
@@ -132,7 +132,7 @@ public class SimulationSzenario
                 .withHumanPlayers(playerCount)
                 .withComputerPlayers(computerPlayers)
                 .withStartingPlayer(computerPlayers.getFirst())
-                .withCards(List.of(cards))
+                .withStartingCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
                 .build();
     }

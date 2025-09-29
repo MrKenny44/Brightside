@@ -274,7 +274,7 @@ class MatchTest
 	{
 		var testedMatch
 			= new Setup()
-			.withCards(List.of(new ForwardOne(), new ForwardOne()))
+			.withStartingCards(List.of(new ForwardOne(), new ForwardOne()))
 			.withHumanPlayers(3)
 			.withRockSpawner(new InactiveRockSpawner())
 			.build();

@@ -42,7 +42,7 @@ public class Setup
 
 
     /**
-     * Erstellung eines Matches, nach den gewünschten Spezifikationen.
+     * Erstellt ein Match, nach den zuvor angegebenen Spezifikationen.
      *
      * @return Das fertige Match
      */
@@ -50,13 +50,15 @@ public class Setup
     {
         if(players.size() <= 1)
         {
-            int playerCount = board.maxLane(); // Illegal Argument = Default Value
+            int playerCount = board.maxLane(); // illegal argument => use default value
             withHumanPlayers(playerCount);
         }
+
         if(currentPlayer == null)
         {
             currentPlayer = players.getFirst();
         }
+
         reorderPlayers();
         for(Player p : players)
         {
@@ -85,7 +87,7 @@ public class Setup
      * @param cards Liste an Karten, die verwendet werden sollen.
      * @return Setup Build Komponente
      */
-    public Setup withCards(List<Card> cards)
+    public Setup withStartingCards(List<Card> cards)
     {
         if(cards != null && !cards.isEmpty())
         {
@@ -124,7 +126,7 @@ public class Setup
 	}
 
 	/**
-	 * Erzeugt ein Spielbrett der angegebenen Größe.
+	 * Legt die Spielfeldgröße fest.
 	 *
 	 * @param maxLane Lane Dimension
 	 * @param maxProgress Progress Dimension
