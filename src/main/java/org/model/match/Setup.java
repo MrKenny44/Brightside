@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.controller.MatchController;
 import org.model.board.*;
 import org.model.cards.*;
 import org.model.player.ComputerPlayer;
@@ -12,28 +11,27 @@ import org.model.player.HumanPlayer;
 import org.model.player.Player;
 
 /**
- * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen und es in den
- * {@link MatchController} einzubetten.</p>
+ * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen.</p>
  *
- * <p>Dafür verwendet diese Klasse das <strong>Builder-Entwurfsmuster</strong>.
- * Das ermöglicht zum einen, dass bestimmte Felder des Matches individuell gesetzt werden können
- * und andere auf ihrem Default-Wert verbleiben können. Zum Anderen wird durch das
- * Builder Pattern verhindert, dass mit dem Konstruktor des Matches, der viele Parameter enthält,
- * direkt interagiert werden muss.</p>
+ * <p>Dafür verwendet diese Klasse das <strong>Builder-Entwurfsmuster</strong>. Das ermöglicht zum
+ * einen, dass bestimmte Felder des Matches individuell gesetzt werden können und andere auf ihrem
+ * Default-Wert verbleiben können. Damit bietet das Setup eine handlichere Alternative zum
+ * Konstruktor des Matches, der viele Parameter enthält.</p>
  *
- * <p>Durch die "with"-Methoden kann der Builder verkettet aufgebaut werden und so gezielte
- * Änderungen an der Standardspezifikation eines Matches vorgenommen werden.</p>
+ * <p>Die "with"-Methoden geben das veränderte Setup ({@code this}) zurück, können also verkettet
+ * aufgerufen werden, um so gezielte Änderungen an der Standardspezifikation eines Matches
+ * vorzunehmen.</p>
  */
 public class Setup
 {
-	public static final int minimumBoardLane = 5;
-	public static final int maximumBoardLane = 10;
-	public static final int minimumBoardProgress = 12;
-	public static final int maximumBoardProgress = 25;
-	public static final int minimumPlayerAmount = 2;
+	public static final int MINIMUM_BOARD_LANE = 5;
+	public static final int MAXIMUM_BOARD_LANE = 10;
+	public static final int MINIMUM_BOARD_PROGRESS = 12;
+	public static final int MAXIMUM_BOARD_PROGRESS = 25;
+	public static final int MINIMUM_PLAYER_AMOUNT = 2;
 
-	public static final int playerIDStart = 1;
-	private int nextPlayerID = playerIDStart;
+	public static final int PLAYER_ID_START = 1;
+	private int nextPlayerID = PLAYER_ID_START;
 
 	Player currentPlayer;
 	GameBoard board = getDefaultBoard();
@@ -44,9 +42,9 @@ public class Setup
 
 
     /**
-     * Erstellung eines MatchControllers, der das neu erstellte Match enthält,
-     * finaler Aufruf der Build-Verkettung.
-     * @return MatchController, Bindeglied zwischen GUI und Match
+     * Erstellung eines Matches, nach den gewünschten Spezifikationen.
+     *
+     * @return Das fertige Match
      */
     public Match build()
     {
@@ -82,7 +80,8 @@ public class Setup
     }
 
     /**
-     * Setzen von einem Kartensatz.
+     * Legt den Kartensatz fest, mit dem alle Spieler beginnen.
+     *
      * @param cards Liste an Karten, die verwendet werden sollen.
      * @return Setup Build Komponente
      */
@@ -96,8 +95,12 @@ public class Setup
     }
 
 	/**
-	 * Setzen von dem startenden Spieler
-	 * @param player Spieler, der als Erstes am Zug ist.
+	 * Legt den Startspieler fest.
+	 *
+	 * @param player Spieler, der als Erstes am Zug ist. Der übergebene Spieler muss mit dem
+	 * gewünschten Startspieler identisch sein, ({@code ==}), nicht nur gleichwertig
+	 * ({@code .equals(...)}).
+	 *
 	 * @return Setup Build Komponente
 	 */
 	public Setup withStartingPlayer(Player player)
@@ -110,7 +113,8 @@ public class Setup
 	}
 
 	/**
-	 * Nach dem ersten Spieler ist die Reihenfolge der nächsten Spieler zufällig
+	 * Nach dem ersten Spieler ist die Reihenfolge der nächsten Spieler zufällig.
+	 *
 	 * @return Setup Build Komponente
 	 */
 	public Setup withRandomizedTurnOrder(boolean randomizedTurnOrder)
@@ -120,20 +124,21 @@ public class Setup
 	}
 
 	/**
-	 * GameBoard mit gewünschter Größe erzeugen.
+	 * Erzeugt ein Spielbrett der angegebenen Größe.
+	 *
 	 * @param maxLane Lane Dimension
 	 * @param maxProgress Progress Dimension
 	 * @return Setup Build Komponente
 	 */
 	public Setup withBoard(int maxLane, int maxProgress)
 	{
-		if(maxLane < minimumBoardLane)
+		if(maxLane < MINIMUM_BOARD_LANE)
 		{
-			maxLane = minimumBoardLane;
+			maxLane = MINIMUM_BOARD_LANE;
 		}
-		if(maxProgress < minimumBoardProgress)
+		if(maxProgress < MINIMUM_BOARD_PROGRESS)
 		{
-			maxProgress = minimumBoardProgress;
+			maxProgress = MINIMUM_BOARD_PROGRESS;
 		}
 
 		this.board = new GameBoard(maxLane, maxProgress);
@@ -147,7 +152,8 @@ public class Setup
 	}
 
 	/**
-	 * Auswahl eine Rock Spawning Strategie
+	 * Legt die zu verwendende Rock Spawning Strategie fest.
+	 *
 	 * @param rockSpawner Strategie fürs Spawnen von Rocks
 	 * @return Setup Build Komponente
 	 */
@@ -158,7 +164,8 @@ public class Setup
 	}
 
 	/**
-	 * Gewünschte Anzahl Mitspieler
+	 * Legt die Anzahl der menschlichen Spieler fest.
+	 *
 	 * @param playerCount Anzahl an mitspielenden Spieler
 	 * @return Setup Build Komponente
 	 */
@@ -174,7 +181,8 @@ public class Setup
 	}
 
 	/**
-	 * Gewünschte Spielerliste
+	 * Legt bestimmte Spieler fest, die am Spiel teilnehmen.
+	 *
 	 * @param players Liste an menschlichen Spielern
 	 * @return Setup Build Komponente
 	 */
@@ -185,7 +193,8 @@ public class Setup
 	}
 
 	/**
-	 * Hinzufügen gewünschter Computergegner
+	 * Fügt Computergegner hinzu, die am Spiel teilnehmen.
+	 *
 	 * @param computerPlayers Liste an Computergegnern
 	 * @return Setup Build Komponente
 	 */
@@ -245,7 +254,7 @@ public class Setup
 
 	private GameBoard getDefaultBoard()
 	{
-		return new GameBoard(minimumBoardLane,minimumBoardProgress);
+		return new GameBoard(MINIMUM_BOARD_LANE, MINIMUM_BOARD_PROGRESS);
 	}
 
 	private void insertComputerPlayerIDs(List<ComputerPlayer> players)

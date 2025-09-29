@@ -5,9 +5,9 @@ import java.util.Random;
 import java.util.random.RandomGenerator;
 
 /**
- * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Sie repräsentiert
- * eine konkrete Strategie, ein Feld zum Respawn eines Felsens auszuwählen. Das gewählte Feld muss
- * vor oder auf der Höhe des hintersten Spielers liegen.</p>
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Sie repräsentiert eine konkrete
+ * Strategie, ein Feld zum Respawn eines Felsens auszuwählen. Das gewählte Feld muss vor oder auf
+ * der Höhe des hintersten Spielers liegen.</p>
  */
 public class RandomRockSpawner implements RockSpawner
 {
@@ -22,12 +22,12 @@ public class RandomRockSpawner implements RockSpawner
 
 
 	/**
-	 * <p>Legt einen neuen Stein auf einem zufälligen Feld eines Spielbrettes ab.
-	 * Das gewählte Feld muss vor oder auf der Höhe des hintersten Spielers liegen.</p>
+	 * <p>Legt einen neuen Stein auf einem zufälligen Feld eines Spielbrettes ab. Das gewählte Feld
+	 * muss vor oder auf der Höhe des hintersten Spielers liegen.</p>
 	 *
 	 * <p>Diese Methode ist Teil des <strong>Strategy Patterns</strong>: Unterschiedliche Klassen
-	 * des Interfaces {@link RockSpawner} wählen die neue Position des Felsens
-	 * unterschiedlich aus.</p>
+	 * des Interfaces {@link RockSpawner} wählen die neue Position des Felsens unterschiedlich aus.
+	 * </p>
 	 *
 	 * @param board Das Spielbrett, auf dem ein Felsen abzulegen ist
 	 * @return Das veränderte Spielbrett

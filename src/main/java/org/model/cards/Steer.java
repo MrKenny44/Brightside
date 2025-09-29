@@ -10,7 +10,6 @@ import java.util.List;
 
 public non-sealed class Steer implements Card
 {
-
 	@Override
 	public List<Coordinate> possibleTargets(
 			Board board,

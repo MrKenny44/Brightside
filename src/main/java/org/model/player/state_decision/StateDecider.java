@@ -8,9 +8,7 @@ import java.util.List;
 
 public interface StateDecider
 {
-
     BotState decideOnState(Match match);
 
     List<BotState> states();
-
 }

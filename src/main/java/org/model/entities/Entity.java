@@ -2,7 +2,11 @@ package org.model.entities;
 
 import org.model.board.Collision;
 
-public interface Entity
+public sealed interface Entity
+	permits
+		Mine,
+		Rock,
+		Ship
 {
 
 	boolean isShip();

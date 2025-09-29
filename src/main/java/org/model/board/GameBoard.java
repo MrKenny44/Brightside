@@ -18,8 +18,8 @@ import java.util.*;
  * <p>Diese Klasse ist Teil des <strong>Strategy Patterns</strong>: Es gibt verschiedene
  * Möglichkeiten, zu bestimmen, wo ein Felsen respawned wird. Diese Entscheidung trifft das
  * Spielbrett nicht selbst, sondern delegiert dies an einen internen {@link RockSpawner}.
- * Wie die neue Position eines Felsens bestimmt wird,
- * hängt davon ab, welche Klasse hinter diesem Interface steht.</p>
+ * Wie die neue Position eines Felsens bestimmt wird, hängt davon ab, welche Klasse hinter diesem
+ * Interface steht.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse
  * als auch ein dekoriertes {@link TranscribingBoard} können hinter
@@ -28,7 +28,6 @@ import java.util.*;
  */
 public class GameBoard implements Board
 {
-
 	private final int maxProgress;
 	private final int maxLane;
 
@@ -128,8 +127,8 @@ public class GameBoard implements Board
 	 *
 	 * <p>Diese Methode ist Teil des <strong>Command Patterns</strong>: Der Spielzug ({@link Move})
 	 * ist hier das "Command", das die Entscheidung repräsentiert, wie genau der Zug aussehen soll,
-	 * das heißt welche weitere Methode auf dem Spielbrett aufzurufen ist
-	 * und mit welchen Parametern.</p>
+	 * das heißt welche weitere Methode auf dem Spielbrett aufzurufen ist und mit welchen
+	 * Parametern.</p>
 	 *
 	 * @param move Der durchzuführende Spielzug
 	 * @param playerID Die ID des Spielers, der den Zug macht

@@ -214,7 +214,7 @@ public class MaximizePainTest
     void ram_that_makes_an_enemy_win_is_evaluated_as_negative_win_score()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-3)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -3)
                 .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
@@ -474,7 +474,7 @@ public class MaximizePainTest
         MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne(),
                 new ForwardTwo())
                 .draw(4)
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move move = new ForwardMove(2);

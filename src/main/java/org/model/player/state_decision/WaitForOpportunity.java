@@ -18,7 +18,6 @@ public class WaitForOpportunity implements StateDecider
         this.states = states;
     }
 
-
     @Override
     public BotState decideOnState(Match match)
     {

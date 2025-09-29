@@ -2,6 +2,13 @@ package org.saveload;
 
 import org.model.match.Match;
 
+/**
+* <p>Repräsentiert einen Speicherstand, der für Entwicklungszwecke oder bei Tests der Persistenz
+* angelegt wird.</p>
+*
+* <p>Diese Klasse ist Teil des <strong>Dependency Injection</strong> Patterns. Siehe hierzu die
+* Dokumentation zu {@link Persistence} und {@link org.controller.MatchController}.</p>
+*/
 public class DeveloperSave implements Persistence
 {
 	/**

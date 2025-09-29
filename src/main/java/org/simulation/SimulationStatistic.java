@@ -51,5 +51,4 @@ public enum SimulationStatistic
 		return values;
 	}
 
-
 }

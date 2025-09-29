@@ -22,13 +22,13 @@ import java.util.Optional;
 
 /**
  * <p>Match verwaltet die {@link Player} und das {@link GameBoard}. In dem Zusammenhang ist Match
- * dafür verantwortlich, anzusagen, wann welcher Spieler dran ist und hält Schritt über
- * die Runden-/, und Zuganzahl.</p>
+ * dafür verantwortlich, anzusagen, wann welcher Spieler dran ist und hält die Anzahl gespielter
+ * Runden und Züge fest.</p>
  *
  * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist
- * somit dafür verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand
- * an diese zu übergeben sowie den Zustand aus diesen Objekten zu überschreiben.
- * Dafür implementiert Match das {@link MementoOriginator} Interface.</p>
+ * somit dafür verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand an
+ * diese zu übergeben sowie den Zustand aus diesen Objekten zu überschreiben. Dafür implementiert
+ * Match das {@link MementoOriginator} Interface.</p>
  */
 public class Match implements MementoOriginator
 {
@@ -251,6 +251,7 @@ public class Match implements MementoOriginator
 
 	/**
 	 * Erstellt ein neues Memento Objekt und speichert seinen aktuellen Match Zustand in diesem.
+	 *
 	 * @return {@link MatchMemento} Objekt.
 	 */
 	@Override

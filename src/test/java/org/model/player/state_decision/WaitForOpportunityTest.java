@@ -60,7 +60,7 @@ public class WaitForOpportunityTest
     void if_player_is_near_goal_state_is_gain_state()
     {
         Match match = new SimulationSzenario(2,new ForwardOne(),new ForwardOne())
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
                 .build()
                 .getSimulation();
         BotState state = waitForOpportunity.decideOnState(match);

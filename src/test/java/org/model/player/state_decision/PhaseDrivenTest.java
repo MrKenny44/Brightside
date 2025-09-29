@@ -43,7 +43,7 @@ public class PhaseDrivenTest
     void if_player_is_in_front_of_finish_phase_is_last_in_list()
     {
         Match match = new SimulationSzenario(2, new ForwardOne())
-            .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+            .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
             .build()
             .getSimulation();
         BotState state = phaseDrivenWith3Phases.decideOnState(match);

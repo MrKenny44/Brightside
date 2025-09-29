@@ -3,7 +3,7 @@ package org.memento;
 import org.model.match.Match;
 
 /**
- * MatchMemento speichert einen früheren Match Zustand im JSON Format.
+ * <p>MatchMemento speichert einen früheren Match Zustand im JSON Format.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Memento Komponente,
  * die vom Urheber erstellt wird und einen internen Zustand des Urhebers speichert.</p>

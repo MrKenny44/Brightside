@@ -7,9 +7,7 @@ import java.util.List;
 
 public interface ComputerPlayer extends Player
 {
-
     List<IncompleteMove> getOptimalMoves(Match match);
 
     void setID(int id);
-
 }

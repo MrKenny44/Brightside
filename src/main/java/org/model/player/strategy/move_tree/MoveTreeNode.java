@@ -80,9 +80,6 @@ public class MoveTreeNode
                 + score;
         }
 
-
     }
-
-
 
 }

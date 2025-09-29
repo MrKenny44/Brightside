@@ -36,9 +36,9 @@ public class SetupTest
 	@Test
 	void withBoard_should_return_correct_board_size()
 	{
-		setup.withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress);
-		assertEquals(Setup.minimumBoardProgress, setup.board.maxProgress());
-		assertEquals(Setup.minimumBoardLane, setup.board.maxLane());
+		setup.withBoard(Setup.MINIMUM_BOARD_LANE,Setup.MINIMUM_BOARD_PROGRESS);
+		assertEquals(Setup.MINIMUM_BOARD_PROGRESS, setup.board.maxProgress());
+		assertEquals(Setup.MINIMUM_BOARD_LANE, setup.board.maxLane());
 	}
 
 	@Test
@@ -95,7 +95,7 @@ public class SetupTest
 		int maxLane = 1;
 		int maxProgress = 20;
 		Match match = setup.withBoard(maxLane,maxProgress).build();
-		assertEquals(Setup.minimumBoardLane, match.board().maxLane());
+		assertEquals(Setup.MINIMUM_BOARD_LANE, match.board().maxLane());
 		assertEquals(maxProgress, match.board().maxProgress());
 	}
 
@@ -106,7 +106,7 @@ public class SetupTest
 		int maxProgress = 1;
 		Match match = setup.withBoard(maxLane,maxProgress).build();
 		assertEquals(maxLane, match.board().maxLane());
-		assertEquals(Setup.minimumBoardProgress, match.board().maxProgress());
+		assertEquals(Setup.MINIMUM_BOARD_PROGRESS, match.board().maxProgress());
 	}
 
 	@Test
@@ -146,10 +146,10 @@ public class SetupTest
 	void multiple_calls_of_with_board_should_set_last_call()
 	{
 		Match match = setup.withBoard(7,20)
-                .withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress)
+                .withBoard(Setup.MINIMUM_BOARD_LANE,Setup.MINIMUM_BOARD_PROGRESS)
                 .build();
-		assertEquals(Setup.minimumBoardLane, match.board().maxLane());
-		assertEquals(Setup.minimumBoardProgress, match.board().maxProgress());
+		assertEquals(Setup.MINIMUM_BOARD_LANE, match.board().maxLane());
+		assertEquals(Setup.MINIMUM_BOARD_PROGRESS, match.board().maxProgress());
 	}
 
 	@Test
@@ -173,7 +173,7 @@ public class SetupTest
 	@Test
 	void adding_too_many_players_changes_the_board_maxLane()
 	{
-		Match match = setup.withBoard(Setup.minimumBoardLane, Setup.minimumBoardProgress)
+		Match match = setup.withBoard(Setup.MINIMUM_BOARD_LANE, Setup.MINIMUM_BOARD_PROGRESS)
                 .withHumanPlayers(20)
                 .build();
 		assertEquals(match.players().size(), match.board().maxLane());

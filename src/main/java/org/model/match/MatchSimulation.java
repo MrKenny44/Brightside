@@ -16,8 +16,6 @@ import java.util.List;
 
 public class MatchSimulation
 {
-
-
     Match simulation;
 
     public void createSimulation(Match match)

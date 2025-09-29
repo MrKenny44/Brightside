@@ -243,7 +243,7 @@ public class BoardStatistics
         System.out.println("-----------------------------------------------------");
         System.out.println("=== Game Statistics ===\n");
         System.out.println("Rounds : " + roundsPlayed);
-        for (int player : playerStats.keySet())
+        for(int player : playerStats.keySet())
         {
             System.out.println("Player : " + player);
             playerStats.get(player).printGameStats();

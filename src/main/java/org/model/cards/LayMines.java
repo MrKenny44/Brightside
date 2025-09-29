@@ -10,7 +10,7 @@ import java.util.List;
 public non-sealed class LayMines  implements Card
 {
 
-    private final int minesRange = 4;
+    private static final int MINES_RANGE = 4;
 
     @Override
     public List<Coordinate> possibleTargets(Board board,
@@ -20,10 +20,10 @@ public non-sealed class LayMines  implements Card
         List<Coordinate> possibleTargets = new ArrayList<>();
         for(int i = 1; i < board.maxLane(); i++)
         {
-            Coordinate possibleOne = new Coordinate(i, playerPosition.progress() + minesRange);
+            Coordinate possibleOne = new Coordinate(i, playerPosition.progress() + MINES_RANGE);
             for(int j = i+1; j <= board.maxLane(); j++)
             {
-                Coordinate possibleTwo = new Coordinate(j, playerPosition.progress() + minesRange);
+                Coordinate possibleTwo = new Coordinate(j, playerPosition.progress() + MINES_RANGE);
                 LayMinesMove move = new LayMinesMove(new Coordinate[] {possibleOne, possibleTwo});
                 if(board.canMakeMove(move, player).isValid())
                 {

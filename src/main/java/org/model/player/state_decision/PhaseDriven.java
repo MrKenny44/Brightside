@@ -48,7 +48,4 @@ public class PhaseDriven implements StateDecider
     {
         return match.maxProgress() / stateDeciders.size();
     }
-
-
-
 }

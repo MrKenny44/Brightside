@@ -16,10 +16,10 @@ import java.util.Optional;
  * festgehalten werden.</p>
  *
  * <p>Diese Klasse ist Teil des <strong>Decorator Patterns</strong>: Sowohl diese Klasse als auch
- * ein "normales" {@link GameBoard} können hinter dem Interface {@link Board} stehen.
- * Das TranscribingBoard enthält selbst einen {@link Board} und reicht alle Aufrufe
- * nach dem Transkribieren an diesen weiter. So muss das {@link GameBoard} keine Belange des
- * Transkripts enthalten, sondern kann einfach mit dieser Klasse dekoriert werden.</p>
+ * ein "normales" {@link GameBoard} können hinter dem Interface {@link Board} stehen. Das
+ * TranscribingBoard enthält selbst einen {@link Board} und reicht alle Aufrufe nach dem
+ * Transkribieren an diesen weiter. So muss das {@link GameBoard} keine Belange des Transkripts
+ * enthalten, sondern kann einfach mit dieser Klasse dekoriert werden.</p>
  */
 public class TranscribingBoard implements Board
 {

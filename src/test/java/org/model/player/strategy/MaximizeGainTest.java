@@ -398,7 +398,7 @@ public class MaximizeGainTest
         MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new ForwardOne(),
                 new ForwardTwo())
                 .draw(4)
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move move = new ForwardMove(2);
@@ -411,12 +411,12 @@ public class MaximizeGainTest
     void move_that_is_responsible_for_enemy_win_is_evaluated_with_negative_winning_score()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne(), new Ram())
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-3)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -3)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         this.matchSimulation.getSimulation().endTurn();
 
-        Move forward = new ForwardMove(Setup.minimumBoardProgress-2);
+        Move forward = new ForwardMove(Setup.MINIMUM_BOARD_PROGRESS -2);
         this.matchSimulation.executeMove(new ForwardOne(), forward);
         this.matchSimulation.getSimulation().endTurn();
 

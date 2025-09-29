@@ -12,7 +12,6 @@ import java.util.List;
 
 public class AdaptiveBot implements ComputerPlayer
 {
-
     private int playerID;
     private Loadout loadout;
     private BotState state;
@@ -123,6 +122,4 @@ public class AdaptiveBot implements ComputerPlayer
 	{
 		return true;
 	}
-
-
 }

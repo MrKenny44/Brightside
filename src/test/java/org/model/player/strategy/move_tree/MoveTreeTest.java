@@ -151,7 +151,7 @@ public class MoveTreeTest
     void if_tree_contains_winning_move_highest_score_node_is_greater_than_winning_score()
     {
         Match match = new SimulationSzenario(2, new ForwardOne(), new Steer(), new Steer())
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
                 .build()
                 .getSimulation();
         matchSim.createSimulation(match);

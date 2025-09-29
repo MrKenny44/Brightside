@@ -109,7 +109,7 @@ public class SimulationSetup
 				.mapToObj(i -> cpuNames.get(i - 1))
 				.toList();
 		}
-		catch (Exception e)
+		catch (Exception _)
 		{
 			System.out.println("Ungültige Eingabe, nutze Default: " + defaultBots);
 			return defaultBots;

@@ -42,7 +42,6 @@ public class HeuristicEvaluation
             {
                 case Rock _ , Mine _ -> -5;
                 case Ship _ -> 5;
-                default -> 0;
             };
         }
         else
@@ -56,7 +55,6 @@ public class HeuristicEvaluation
                 {
                     case Rock _, Mine _ -> -10;
                     case Ship _ -> 2;
-                    default -> 0;
                 };
             }
         }
@@ -77,7 +75,6 @@ public class HeuristicEvaluation
                 case Rock _ -> -1;
                 case Mine _ -> -10;
                 case Ship _ -> -4;
-                default -> 0;
             };
         }
         else

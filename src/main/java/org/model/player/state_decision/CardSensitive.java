@@ -38,12 +38,6 @@ public class CardSensitive implements StateDecider
         return states.getFirst();
     }
 
-    /*
-     * F1,F2,S
-     * H, R, M, BL/R, LM
-     *
-     */
-
     private boolean minimumAmountOfInteractionsGiven(Match match)
     {
         List<Card> hand = match.activePlayerByID(match.currentTurn()).loadout().hand();

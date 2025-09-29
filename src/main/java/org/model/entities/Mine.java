@@ -4,7 +4,6 @@ import org.model.board.Collision;
 
 public record Mine(int playerID) implements Entity
 {
-
 	@Override
 	public boolean isShip()
 	{
@@ -40,11 +39,9 @@ public record Mine(int playerID) implements Entity
 	{
 		return switch(other)
 		{
-			case Mine ignore -> Collision.MINE_LANDS_ON_MINE;
-			case Rock ignore -> Collision.MINE_LANDS_ON_ROCK;
-			case Ship ignore -> Collision.MINE_LANDS_ON_SHIP;
-			default -> throw new RuntimeException(
-							"There was a type of entity collision that is unaccounted for.");
+			case Mine _ -> Collision.MINE_LANDS_ON_MINE;
+			case Rock _ -> Collision.MINE_LANDS_ON_ROCK;
+			case Ship _ -> Collision.MINE_LANDS_ON_SHIP;
 		};
 	}
 

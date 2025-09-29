@@ -10,7 +10,6 @@ import java.util.List;
 
 public class ClosedBot implements ComputerPlayer
 {
-
     private int playerID;
     private Loadout loadout;
     private final BotStrategy strategy;

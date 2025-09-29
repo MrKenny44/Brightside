@@ -44,12 +44,6 @@ public class DeSerializer
 		return gson.toJson(jsonObject);
 	}
 
-	/**
-	 * Umwandlung von Json zu Match
-	 *
-	 * @param jsonElement Match Json
-	 * @return Match Objekt
-	 */
 	public Match deserialize(JsonElement jsonElement)
 	{
 		return gson.fromJson(jsonElement, Match.class);

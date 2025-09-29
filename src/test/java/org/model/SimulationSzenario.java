@@ -116,7 +116,7 @@ public class SimulationSzenario
     private Match createMatch(int playerCount, Card... cards)
     {
         return new Setup()
-                .withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress)
+                .withBoard(Setup.MINIMUM_BOARD_LANE,Setup.MINIMUM_BOARD_PROGRESS)
                 .withHumanPlayers(playerCount)
                 .withCards(List.of(cards))
                 .withRockSpawner(new InactiveRockSpawner())
@@ -128,7 +128,7 @@ public class SimulationSzenario
                                              Card... cards)
     {
         return new Setup()
-                .withBoard(Setup.minimumBoardLane,Setup.minimumBoardProgress)
+                .withBoard(Setup.MINIMUM_BOARD_LANE,Setup.MINIMUM_BOARD_PROGRESS)
                 .withHumanPlayers(playerCount)
                 .withComputerPlayers(computerPlayers)
                 .withStartingPlayer(computerPlayers.getFirst())

@@ -11,10 +11,8 @@ import java.util.Map;
 
 public class VicinitySensitive implements StateDecider
 {
-
     private final int radius = 2;
     private final List<BotState> states;
-
 
     public VicinitySensitive(List<BotState> states)
     {
@@ -48,7 +46,6 @@ public class VicinitySensitive implements StateDecider
                     {
                         return true;
                     }
-
                 }
             }
         }

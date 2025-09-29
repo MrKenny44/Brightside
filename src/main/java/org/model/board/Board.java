@@ -15,8 +15,8 @@ import java.util.Optional;
  *
  * <p>Dieses Interface ist Teil des <strong>Decorator Patterns</strong>: Sowohl das
  * "normale" {@link GameBoard} als auch ein dekoriertes {@link TranscribingBoard} können hinter
- * diesem Interface stehen. So muss das {@link GameBoard}bkeine Belange des Transpripts enthalten,
- * sondern kann einfach mit einem {@link TranscribingBoard}bdekoriert werden.</p>
+ * diesem Interface stehen. So muss das {@link GameBoard} keine Belange des Transkripts enthalten,
+ * sondern kann einfach mit einem {@link TranscribingBoard} dekoriert werden.</p>
  */
 public interface Board
 {

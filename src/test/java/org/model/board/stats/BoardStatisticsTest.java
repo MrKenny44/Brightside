@@ -549,14 +549,14 @@ public class BoardStatisticsTest
     {
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne(), new ForwardOne())
                 .draw(2)
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-3)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -3)
                 .withRockCloseBy(0,1)
                 .build();
         int playerID = szenario.getCurrentPlayer();
         szenario.executeMove(new ForwardOne(), new ForwardMove(1));
         szenario.executeMove(new ForwardOne(), new ForwardMove(6));
         // walking to finish + 2 setback + 1 cause moved on obstacle position
-        assertEquals(Setup.minimumBoardProgress+3, playerStats(playerID).pathWalked());
+        assertEquals(Setup.MINIMUM_BOARD_PROGRESS +3, playerStats(playerID).pathWalked());
     }
 
     /// TURNS PLAYED
@@ -808,7 +808,7 @@ public class BoardStatisticsTest
     void finishing_sets_players_place()
     {
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
                 .build();
         int playerID = szenario.getCurrentPlayer();
         szenario.executeMove(new ForwardOne(), new ForwardMove(1));
@@ -819,7 +819,7 @@ public class BoardStatisticsTest
     void place_of_player_that_does_not_reach_finish_line_is_last()
     {
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer(Setup.minimumBoardProgress-2)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
                 .build();
         szenario.executeMove(new ForwardOne(), new ForwardMove(1));
         assertEquals(2, playerStats(szenario.getCurrentPlayer()).place());
@@ -833,7 +833,7 @@ public class BoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne())
             .build();
         int playerID = szenario.getCurrentPlayer();
-        szenario.executeMove(new ForwardOne(), new ForwardMove(Setup.minimumBoardProgress));
+        szenario.executeMove(new ForwardOne(), new ForwardMove(Setup.MINIMUM_BOARD_PROGRESS));
         assertEquals(playerStats(playerID).turnsPlayed(),
             playerStats(playerID).placesAtEndOfTurn().size());
         assertEquals(playerStats(playerID).turnsPlayed(),

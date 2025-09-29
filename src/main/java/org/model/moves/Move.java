@@ -17,12 +17,11 @@ public sealed interface Move
         ManeuverMove,
         RamMove,
         SteerMove,
-	CheatSkipToFinishLine
+		CheatSkipToFinishLine
 {
-
     /**
-     * Ruft eine passende Routine auf dem {@link GameBoard} auf, die den übergebenen Command
-     * (Spielzug) bedient.
+     * Veranlasst auf einem {@link GameBoard} den in dieser Klasse definierten Spielzug, wenn dieser
+     * regelkonform ist.
      *
      * @param board Brett, auf dem der Spielzug stattfindet.
      * @param playerID ID des Spielers, der den Spielzug ausführt.
@@ -33,5 +32,4 @@ public sealed interface Move
     String transcribe();
 
 	MoveResult canPlayOn(GameBoard board, int playerID);
-
 }

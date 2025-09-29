@@ -22,15 +22,15 @@ import static org.gui.assets.Layout.*;
 
 public class MatchConfigPanel extends JPanel
 {
-    private static final int MAX_LANE_SIZE = Setup.maximumBoardLane;
-    private static final int MAX_PROGRESS_SIZE = Setup.maximumBoardProgress;
+    private static final int MAX_LANE_SIZE = Setup.MAXIMUM_BOARD_LANE;
+    private static final int MAX_PROGRESS_SIZE = Setup.MAXIMUM_BOARD_PROGRESS;
     private final transient  HashMap<String, RockSpawner> rockSpawnerPossibilities;
     private transient List<BotConfigElement> botConfigurations;
     private List<JComboBox<String>> selectedCPUValues = new ArrayList<>();
 
-    private int lanes = Setup.minimumBoardLane;
-    private int progress = Setup.minimumBoardProgress;
-    private int playerAmount = Setup.minimumPlayerAmount;
+    private int lanes = Setup.MINIMUM_BOARD_LANE;
+    private int progress = Setup.MINIMUM_BOARD_PROGRESS;
+    private int playerAmount = Setup.MINIMUM_PLAYER_AMOUNT;
     private final List<ComputerPlayer> computerPlayerList = new ArrayList<>();
     private transient RockSpawner rockSpawner = new BalancedRockSpawner();
     private boolean randomizedTurnOrder = false;
@@ -171,7 +171,7 @@ public class MatchConfigPanel extends JPanel
                 _ ->
                 {
                     setupCPUPlayers();
-                    if (playerAmount + computerPlayerList.size() < Setup.minimumPlayerAmount)
+                    if (playerAmount + computerPlayerList.size() < Setup.MINIMUM_PLAYER_AMOUNT)
                     {
                         computerPlayerList.clear();
                         JOptionPane.showMessageDialog(
@@ -197,8 +197,8 @@ public class MatchConfigPanel extends JPanel
 
     JPanel configureLaneSettings()
     {
-        JSpinner laneSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardLane,
-                Setup.minimumBoardLane, MAX_LANE_SIZE, 1));
+        JSpinner laneSpinner = new JSpinner(new SpinnerNumberModel(Setup.MINIMUM_BOARD_LANE,
+                Setup.MINIMUM_BOARD_LANE, MAX_LANE_SIZE, 1));
         laneSpinner.setBackground(Color.WHITE);
         laneSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
         {
@@ -211,8 +211,8 @@ public class MatchConfigPanel extends JPanel
 
     JPanel configureProgressSettings()
     {
-        JSpinner progressSpinner = new JSpinner(new SpinnerNumberModel(Setup.minimumBoardProgress,
-                Setup.minimumBoardProgress, MAX_PROGRESS_SIZE, 1));
+        JSpinner progressSpinner = new JSpinner(new SpinnerNumberModel(Setup.MINIMUM_BOARD_PROGRESS,
+                Setup.MINIMUM_BOARD_PROGRESS, MAX_PROGRESS_SIZE, 1));
         progressSpinner.addChangeListener(
                 _ -> progress = (int) progressSpinner.getValue());
         progressSpinner.setBorder(new LineBorder(Gallery.SIGNATURE_BLUE, 3));
@@ -241,7 +241,7 @@ public class MatchConfigPanel extends JPanel
 
     JPanel configureHumanPlayersSettings()
     {
-        createPlayersSpinner(Setup.minimumPlayerAmount);
+        createPlayersSpinner(Setup.MINIMUM_PLAYER_AMOUNT);
         return spinnerPanel(createJLabelText("Anzahl Mitspieler"), playersSpinner);
     }
 

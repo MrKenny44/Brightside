@@ -12,16 +12,14 @@ import java.util.*;
 import java.util.List;
 
 /**
- * Diese Klasse verwaltet die Sprites und Fonts für die grafische Oberfläche.
+ * <p>Diese Klasse verwaltet die Sprites und Fonts für die grafische Oberfläche.</p>
  *
- * <p>Diese Klasse implementiert das <strong>Singleton Entwurfsmuster</strong>:
+ * <p>Diese Klasse implementiert das <strong>Singleton Entwurfsmuster</strong>:</p>
  *
- * <p>Beim Programmstart wird eine Instanz dieser Klasse erstellt.
- * Anschließend referenziert jeder Aufruf nur noch
- * diese Instanz. Dadurch wird sichergestellt,
- * dass alle Assets nur einmal in den Speicher geladen werden.
+ * <p>Beim Programmstart wird eine Instanz dieser Klasse erstellt. Anschließend referenziert jeder
+ * Aufruf nur noch diese Instanz. Dadurch wird sichergestellt, dass alle Assets nur einmal in den
+ * Speicher geladen werden.</p>
  */
-
 public class Gallery
 {
 	private static final Gallery instance = new Gallery();

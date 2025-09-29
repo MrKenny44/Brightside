@@ -4,8 +4,7 @@ import org.controller.MatchController;
 import org.model.match.Match;
 
 /**
- * <p>Dieses Interface wird zur Implementierung von persistenten Speicherungstechniken für die
- * {@link Match} Speicherung verwendet.</p>
+ * <p>Repräsentiert einen in persistenter Form vorliegenden Speicherstand.</p>
  *
  * <p>Dieses Interface ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>:
  * Methodenaufrufe des Clients zum Laden und Speichern geschehen durch Injektion eines beliebigen

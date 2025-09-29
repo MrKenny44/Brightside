@@ -20,10 +20,12 @@ import java.util.*;
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
  * Informationen an die grafische Oberfläche.</p>
  *
- * <p>Die Klasse ist Teil des <strong>Observer Patterns</strong>. Als {@link ObserverSubject}
- * verwaltet diese Klasse die {@link MatchObserver}. Dahingehend registrieren sich Observer bei dem
- * MatchController wodurch sie bei Änderungen des internen Zustands benachrichtigt und automatisch
- * aktualisiert werden.</p>
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection</strong> patterns. Statt dass von der
+ * Methode {@link #saveMatch(Persistence)} ein {@link Match} zurückgegeben und dann von einem
+ * {@link Persistence}-Objekt gespeichert wird, wird die {@link Persistence} als Parameter
+ * übergeben. Auch das Objekt, durch das das automatische Speichern zu Spielzugbeginn
+ * umgesetzt wird, wird im Konstruktor festgelegt, nicht vorgeschrieben. So können insbesondere auch
+ * für Tests alternative Implementierungen eingesetzt werden.</p>
  */
 public class MatchController
 {
@@ -45,6 +47,12 @@ public class MatchController
 	private static final int DEFAULT_TIME_BETWEEN_BOT_MOVES_MS = 2_000;
 	private final BotWorker botWorker = new BotWorker();
 
+	/**
+	* <p>Dieser Konstruktor ist Teil des <strong>Dependency Injection</strong> patterns. das Objekt,
+	* durch das das automatische Speichern zu Spielzugbeginn umgesetzt wird, wird als Parameter
+	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
+	* Implementierungen eingesetzt werden.</p>
+	*/
 	public MatchController(Match match, Persistence autoSave)
 	{
 		this.match = match;
@@ -59,6 +67,12 @@ public class MatchController
 				Duration.ofMillis(DEFAULT_TIME_BETWEEN_BOT_MOVES_MS));
 	}
 
+	/**
+	* <p>Dieser Konstruktor ist Teil des <strong>Dependency Injection</strong> patterns. das Objekt,
+	* durch das das automatische Speichern zu Spielzugbeginn umgesetzt wird, wird als Parameter
+	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
+	* Implementierungen eingesetzt werden.</p>
+	*/
 	public MatchController(Match match, Persistence autosave, int botSchedulingDelayMS)
 	{
 		this.match = match;
@@ -352,6 +366,11 @@ public class MatchController
 		return match.players().size();
 	}
 
+	/**
+	* <p>Diese Methode ist Teil des <strong>Dependency Injection</strong> patterns. Statt dass hier
+	* ein {@link Match} zurückgegeben und dann von einem {@link Persistence}-Objekt gespeichert
+	* wird, wird die {@link Persistence} als Parameter übergeben.
+	*/
 	public boolean saveMatch(Persistence saveState)
 	{
 		return saveState.save(match);

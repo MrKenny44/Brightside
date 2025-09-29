@@ -43,8 +43,6 @@ public record Ship(int playerID) implements Entity
 			case Mine _ -> Collision.SHIP_LANDS_ON_MINE;
 			case Rock _ -> Collision.SHIP_LANDS_ON_ROCK;
 			case Ship _ -> Collision.SHIP_LANDS_ON_SHIP;
-			default -> throw new IllegalStateException(
-					"There was a type of entity collision that is unaccounted for.");
 		};
 	}
 

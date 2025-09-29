@@ -10,9 +10,7 @@ import org.model.board.RockSpawner;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
 import org.saveload.AutoSave;
-import org.saveload.CustomSaveFile;
 import org.saveload.Persistence;
-import org.saveload.SaveSlot;
 
 import javax.swing.*;
 import java.util.List;
@@ -21,8 +19,6 @@ public class WindowManager
 {
 	private MatchController controller;
 	private MainWindow mainWindow = null;
-	private static final String FILE_NAME_PREFIX = "saveSlot";
-	private static final String DATA_TYP = ".json";
 	private static final String ERROR_TITLE = "Fehler";
 
 	JDialog saveSlotsDialog;

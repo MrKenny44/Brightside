@@ -17,9 +17,9 @@ import org.model.cards.*;
  */
 public class MoveFactory
 {
-
 	/**
-	 * Produziert die Spielzüge.
+	 * Produziert aus Karten und Zielfeldern Züge.
+
 	 * @param card Ausgespielte Karte.
 	 * @param targets Felder, auf die mit den Moves Aktionen ausgeführt werden sollen.
 	 * @return Zu einer Karte zugehöriger Spielzug.

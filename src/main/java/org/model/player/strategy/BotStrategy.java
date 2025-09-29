@@ -9,7 +9,6 @@ import java.util.List;
 
 public interface BotStrategy
 {
-
     List<IncompleteMove> findOptimalMoveSequence(Match match);
 
     int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current);
@@ -19,5 +18,4 @@ public interface BotStrategy
     {
         return List.of();
     }
-
 }

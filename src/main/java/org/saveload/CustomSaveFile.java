@@ -9,6 +9,12 @@ import org.model.match.Match;
 
 import java.io.*;
 
+/**
+* <p>Repräsentiert ein in einer beliebigen Datei abgelegten Speicherstand.</p>
+*
+* <p>Diese Klasse ist Teil des <strong>Dependency Injection</strong> Patterns. Siehe hierzu die
+* Dokumentation zu {@link Persistence} und {@link org.controller.MatchController}.</p>
+*/
 public class CustomSaveFile implements Persistence
 {
 	private final File saveFile;
