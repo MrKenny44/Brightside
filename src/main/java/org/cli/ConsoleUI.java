@@ -31,10 +31,6 @@ public class ConsoleUI
     {
         this.menu = new Menu(System.out, new Scanner(System.in));
 
-		/*
-		Bots don't work yet in CLI.
-		*/
-
 		List<ComputerPlayer> players = new ArrayList<>();
         ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
         players.add(player3);
@@ -95,9 +91,6 @@ public class ConsoleUI
 		}
 
 		endGame();
-
-		// The CLI is being reworked completely
-		// because the observer pattern is being removed.
 	}
 
 	private void showBotActions()
@@ -105,18 +98,24 @@ public class ConsoleUI
 		while(controller.currentPlayerIsComputer())
 		{
 			Printer.printMsg("%s denkt nach...".formatted(currentPlayerDescription()));
-			var previousTurnNumber = controller.numberMoves();
 
-			while(controller.currentPlayerIsComputer()
-				&& controller.numberMoves() == previousTurnNumber)
-			{
-				controller.refreshBots();
-			}
+			awaitBotMove();
 
 			showBoard();
 			var transcriptLines = controller.getTranscript().split("\n");
 			var lastMoveDescription = transcriptLines[transcriptLines.length - 1];
 			Printer.printMsg(lastMoveDescription);
+		}
+	}
+
+	private void awaitBotMove()
+	{
+		var previousTurnNumber = controller.numberMoves();
+
+		while(controller.currentPlayerIsComputer()
+			&& controller.numberMoves() == previousTurnNumber)
+		{
+			controller.refreshBots();
 		}
 	}
 
