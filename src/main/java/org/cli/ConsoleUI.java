@@ -155,7 +155,7 @@ public class ConsoleUI
 			var selectedTarget = menu.askNamedObjectsCompact(
 				"Wähle ein Ziel:",
 				DEFAULT_BACK_OPTION,
-				new HashSet<>(controller.possibleTargets().orElseThrow()).stream().toList(),
+				controller.possibleTargets().get().stream().distinct().toList(),
 				Coordinate::transcribe
 			);
 
