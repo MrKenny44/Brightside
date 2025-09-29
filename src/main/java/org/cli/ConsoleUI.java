@@ -45,8 +45,7 @@ public class ConsoleUI
                 .withComputerPlayers(players)
                 .withRockSpawner(new MeanRockSpawner())
                 .build(),
-                new AutoSave(),
-                0);
+                new AutoSave());
 
         this.formatter = new BrightsideFormatter(controller);
 		this.printer = new PrintStream(System.out, true, StandardCharsets.UTF_8);
@@ -130,22 +129,22 @@ public class ConsoleUI
 	private void letPlayerChooseCard()
 	{
 		var selectedCard = menu.askNumberedObjects(
-			"Wähle eine Karte.",
+			"Wähle eine Karte:",
 			controller.currentHand(),
 			card -> card.getClass().getSimpleName());
 
 		controller.chooseCardAndExecuteIfReady(selectedCard);
 
-		letPlayerChooseTarget();
+		letPlayerChooseTargets();
 	}
 
-	private void letPlayerChooseTarget()
+	private void letPlayerChooseTargets()
 	{
 		while(controller.stillRequiredTargets() > 0)
 		{
 			var selectedTarget = menu.askNamedObjectsCompact(
 				"Wähle ein Ziel:",
-				controller.possibleTargets().orElseThrow(),
+				new HashSet<>(controller.possibleTargets().orElseThrow()).stream().toList(),
 				Coordinate::transcribe
 			);
 
