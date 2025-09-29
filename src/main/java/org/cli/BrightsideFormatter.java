@@ -1,22 +1,24 @@
 package org.cli;
 
+import org.controller.MatchController;
 import org.model.board.Coordinate;
-import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
 
-import java.io.PrintStream;
 import java.util.*;
 
-public class Printer
+public class BrightsideFormatter
 {
+	private final MatchController matchController;
 
-	private Printer()
-	{}
+	public BrightsideFormatter(MatchController matchController)
+	{
+		this.matchController = matchController;
+	}
 
-    static final String SHIP_ASCII
+    private static final String SHIP_ASCII
         =
             """
                                             |
@@ -40,7 +42,7 @@ public class Printer
                              `'._______________________.'
                     """;
 
-    static final String BRIGHTSIDE_ASCII
+    private static final String BRIGHTSIDE_ASCII
         =
             """
                     ______      _       _     _       _     _     \s
@@ -53,130 +55,55 @@ public class Printer
                                   |___/                           \s""";
 
 
-    static final String BOLD = "\033[0;1m";
-    static final String RESET = "\033[0m";
+    private static final String BOLD = "\033[0;1m";
+    private static final String RED_COLOR = "\u001B[31m";
+    private static final String RESET = "\033[0m";
 
-    static final String RED_COLOR = "\u001B[31m";
+    private static final String LEFT_SPACING = "\t  ";
+    private static final String LEFT_SPACING_DELIMITER = "\t |";
 
-    static final String PLAY_CARD = "1 - Karte spielen";
-    static final String END_TURN = "2 - Zug beenden";
-    static final String RESET_TURN = "3 - Zug zurücksetzen";
-    static final String END_GAME = "4 - Spiel beenden";
-    static final String BACK = "'back' - zurück";
-    static final String END = "SPIEL VORBEI";
-
-    static final String LEFT_SPACING = "\t  ";
-    static final String LEFT_SPACING_DELIMITER = "\t |";
-	static final PrintStream PRINT_STREAM = System.out;
-
-	static String textBf(String msg)
+	public String boldface(String msg)
     {
         return BOLD + msg + RESET;
     }
 
-    static void printAsWarning(String msg)
-    {
-		PRINT_STREAM.println(textBf(RED_COLOR + msg));
-    }
-
-	static void printMsg(String msg)
+    public String red(String msg)
 	{
-		PRINT_STREAM.println(msg);
+		return RED_COLOR + msg + RESET;
 	}
 
-	static void printMsgBold(String msg)
+	public String startScreen()
 	{
-		PRINT_STREAM.println(textBf(msg));
+		return "%s%n%s".formatted(SHIP_ASCII, BRIGHTSIDE_ASCII);
 	}
 
-    static void printCurrentPlayer(int playerID)
-    {
-		PRINT_STREAM.println(playerAsString(playerID));
-    }
+	public String describeCurrentPlayer()
+	{
+		var currentPlayer = matchController.currentPlayer();
+		return currentPlayer.isHuman()
+			? "Spieler S%s".formatted(currentPlayer.getPlayerID())
+			: "Computer S%s".formatted(currentPlayer.getPlayerID());
+	}
 
-    static void printActions()
-    {
-		PRINT_STREAM.println(PLAY_CARD);
-		PRINT_STREAM.println(END_TURN);
-		PRINT_STREAM.println(RESET_TURN);
-		PRINT_STREAM.println(END_GAME);
-    }
+	public String describeCurrentPlayerThinking()
+	{
+		return "%s denkt nach...".formatted(describeCurrentPlayer());
+	}
 
-    static void printBackOption()
-    {
-		PRINT_STREAM.println(BACK);
-    }
-
-    static void printPossibleTargets(int amount, Set<String> possibles)
-    {
-		PRINT_STREAM.println("Es werden noch " + amount + " Koordinate(n) benötigt");
-        PRINT_STREAM.println("Gib " + textBf("eine")
-            + " Koordinate nach dem folgendem Schema ein: G7 ");
-        PRINT_STREAM.println("Folgende Koordinaten können für "
-			+ "die gewählte Karte ausgewählt werden:");
-        PRINT_STREAM.println(possibles);
-    }
-
-    static void printPlayerHand(List<Card> hand)
-    {
-        printMsgBold("Karte per Ziffer auswählen!");
-        PRINT_STREAM.println(currentHandAsString(hand));
-    }
-
-    static void printStartScreen()
-    {
-        PRINT_STREAM.println(SHIP_ASCII);
-        PRINT_STREAM.println(BRIGHTSIDE_ASCII);
-    }
-
-    static void printEndScreen(List<Integer> winners, int lastPlaceID)
-    {
-        PRINT_STREAM.println(textBf(END));
-        PRINT_STREAM.println(winnersAsString(winners, lastPlaceID));
-    }
-
-    static void printBoard(List<Integer> activePlayers
-        , Map<Coordinate, Entity> boardLayout
-        , int maxLane, int maxProgress)
-    {
-        PRINT_STREAM.println(boardAsString(activePlayers, boardLayout, maxLane, maxProgress));
-    }
-
-    static void printLastMove(String transcript)
-    {
-        PRINT_STREAM.println(textBf("Zuletzt gespielter Spielzug: ")
-            + latestTranscriptInput(transcript));
-    }
-
-    static String playerAsString(int playerID)
+	private String playerAsString(int playerID)
     {
         return "Spieler S"
             + playerID
             + "\n";
     }
 
-
-
-    private static String currentHandAsString(List<Card> hand)
+    public String describeWinners()
     {
-        StringBuilder sb = new StringBuilder();
-        sb.append(Printer.textBf("Handkarten:\n"));
-        for(int i = 0; i < hand.size(); i++)
-        {
-            Card c = hand.get(i);
-            sb.append(c.getClass().getSimpleName())
-                .append(" ")
-                .append("[").append(i+1).append("]")
-                .append("\n");
-        }
-        return sb.toString();
-    }
-
-    private static String winnersAsString(List<Integer> winners, int lastPlaceID)
-    {
+    	var winnerIDs = matchController.winners();
+        var lastPlaceID = matchController.allActivePlayerIDs().get(0);
         StringBuilder sb = new StringBuilder();
         int place = 1;
-        for(int id : winners)
+        for(int id : winnerIDs)
         {
             sb.append("Platz ").append(place++).append(": ").append(playerAsString(id));
         }
@@ -184,11 +111,12 @@ public class Printer
         return sb.toString();
     }
 
-    private static String boardAsString(List<Integer> activePlayers
-        , Map<Coordinate, Entity> boardLayout
-        , int maxLane, int maxProgress)
+    public String describeBoard()
     {
-        int spacing = calculateBoardSpacing(activePlayers);
+        int spacing = calculateBoardSpacing(matchController.allActivePlayerIDs());
+        var boardLayout = matchController.board();
+        var maxLane = matchController.maxLane();
+        var maxProgress = matchController.maxProgress();
         String whiteSpace = " ".repeat(spacing);
         StringBuilder board = new StringBuilder();
         // ABC...
@@ -208,7 +136,7 @@ public class Printer
                 if(boardLayout.containsKey(c))
                 {
                     Entity e = boardLayout.get(c);
-                    board.append(entityAsString(e, spacing, whiteSpace));
+                    board.append(describeEntity(e, spacing, whiteSpace));
                 }
                 else
                 {
@@ -220,7 +148,13 @@ public class Printer
         return board.toString();
     }
 
-    private static String entityAsString(Entity e, int spacing, String whiteSpace)
+	public String describeLastMove()
+	{
+		String[] eachLine = matchController.getTranscript().split("\n");
+		return eachLine[eachLine.length - 1];
+	}
+
+    private String describeEntity(Entity e, int spacing, String whiteSpace)
     {
         return switch (e)
         {
@@ -235,7 +169,7 @@ public class Printer
         };
     }
 
-    private static int calculateBoardSpacing(List<Integer> activePlayers)
+    private int calculateBoardSpacing(List<Integer> activePlayers)
     {
         int max = activePlayers.stream()
         	.max(Comparator.comparingInt(a -> a))
@@ -248,7 +182,7 @@ public class Printer
         return maxLength / 2;
     }
 
-    private static String horizontalAnnotation(int cols, int spacing)
+    private String horizontalAnnotation(int cols, int spacing)
     {
         StringBuilder sb = new StringBuilder();
         for (char i = 0; i < cols; i++)
@@ -260,7 +194,7 @@ public class Printer
         return sb.toString();
     }
 
-    private static String formatIDWithSpacing(int id, int spacing)
+    private String formatIDWithSpacing(int id, int spacing)
     {
         StringBuilder sb = new StringBuilder();
         int maxSpaceNeeded = spacing * 2 + 1 ;
@@ -278,11 +212,5 @@ public class Printer
                 .append(" ".repeat(spaceNeeded/2 + 1));
         }
         return sb.toString();
-    }
-
-    private static String latestTranscriptInput(String transcript)
-    {
-        String[] eachLine = transcript.split("\n");
-        return eachLine[eachLine.length - 1];
     }
 }

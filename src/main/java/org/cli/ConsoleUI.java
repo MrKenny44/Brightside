@@ -24,14 +24,14 @@ public class ConsoleUI
 {
 
     private final MatchController controller;
-	private final Menu menu;
+	private final Menu menu = new Menu(System.out, new Scanner(System.in));
     private boolean running = true;
+    private final BrightsideFormatter formatter;
+    private final PrintStream printer;
 
 	public ConsoleUI()
     {
-        this.menu = new Menu(System.out, new Scanner(System.in));
-
-		List<ComputerPlayer> players = new ArrayList<>();
+    	List<ComputerPlayer> players = new ArrayList<>();
         ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
         players.add(player3);
         ComputerPlayer player4 = new ClosedBot(new MaximizeGain());
@@ -39,25 +39,28 @@ public class ConsoleUI
         ComputerPlayer player5 = new ClosedBot(new MaximizeGain());
         players.add(player5);
 
-        controller = new MatchController(
+    	controller = new MatchController(
 			new Setup()
                 .withHumanPlayers(1)
                 .withComputerPlayers(players)
                 .withRockSpawner(new MeanRockSpawner())
                 .build(),
-                new AutoSave());
+                new AutoSave(),
+                0);
+
+        this.formatter = new BrightsideFormatter(controller);
+		this.printer = new PrintStream(System.out, true, StandardCharsets.UTF_8);
     }
 
     public static void main(String[] args)
     {
-        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         ConsoleUI ui = new ConsoleUI();
         ui.enterMainMenu();
     }
 
 	public void enterMainMenu()
 	{
-		Printer.printStartScreen();
+		printer.println(formatter.startScreen());
 		menu.askNamedActions("",
 			new NamedOption("start", "Spiel starten", this::enterGameLoop),
 			new NamedOption("exit", "Spiel beenden", this::endGame)
@@ -66,29 +69,36 @@ public class ConsoleUI
 
 	private void endGame()
 	{
-		Printer.printMsgBold("Spiel beendet");
+		printer.println(formatter.boldface("Spiel beendet"));
 		System.exit(0);
 	}
 
 	private void enterGameLoop()
 	{
-		Printer.printMsgBold("Spiel gestartet");
+		printer.println(formatter.boldface("Spiel gestartet"));
 		controller.startMatch();
 
 		while(running)
 		{
 			showBotActions();
 
-			showBoard();
+			printer.println(formatter.describeBoard());
+
+			if(controller.isMatchOver())
+			{
+				break;
+			}
 
 			menu.askNumberedActions(
-				currentPlayerDescription(),
+				formatter.describeCurrentPlayer(),
 				new Option("Karte spielen", this::letPlayerChooseCard),
 				new Option("Zug beenden", controller::endTurn),
 				new Option("Zug zurücksetzen", controller::resetTurn),
 				new Option("Spiel beenden", () -> running = false )
 			);
 		}
+
+		printer.println(formatter.describeWinners());
 
 		endGame();
 	}
@@ -97,14 +107,12 @@ public class ConsoleUI
 	{
 		while(controller.currentPlayerIsComputer())
 		{
-			Printer.printMsg("%s denkt nach...".formatted(currentPlayerDescription()));
+			printer.println(formatter.describeCurrentPlayerThinking());
 
 			awaitBotMove();
 
-			showBoard();
-			var transcriptLines = controller.getTranscript().split("\n");
-			var lastMoveDescription = transcriptLines[transcriptLines.length - 1];
-			Printer.printMsg(lastMoveDescription);
+			printer.println(formatter.describeBoard());
+			printer.println(formatter.describeLastMove());
 		}
 	}
 
@@ -144,21 +152,4 @@ public class ConsoleUI
 			controller.chooseTargetAndExecuteMoveIfReady(selectedTarget);
 		}
 	}
-
-	private String currentPlayerDescription()
-	{
-		var currentPlayer = controller.currentPlayer();
-		return currentPlayer.isHuman()
-			? "Spieler S%s".formatted(currentPlayer.getPlayerID())
-			: "Computer S%s".formatted(currentPlayer.getPlayerID());
-	}
-
-    private void showBoard()
-    {
-        Printer.printBoard(
-                controller.allActivePlayerIDs(),
-                controller.board(),
-                controller.maxLane(),
-                controller.maxProgress());
-    }
 }
