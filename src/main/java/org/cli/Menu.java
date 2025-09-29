@@ -30,6 +30,10 @@ public class Menu
 		}
 	}
 
+	public record NoneOption(String name, String description)
+	{
+	}
+
 	@FunctionalInterface
 	public interface Formatter<T>
 	{
@@ -86,8 +90,9 @@ public class Menu
 		askNumberedActions(prompt, Arrays.asList(options));
 	}
 
-	public <T> T askNumberedObjects(
+	public <T> Optional<T> askNumberedObjects(
 		String prompt,
+		NoneOption noneOption,
 		List<T> objects,
 		Formatter<T> descriptionGenerator)
 	{
@@ -97,13 +102,16 @@ public class Menu
 		{
 			println(optionEntry(i + 1, descriptionGenerator.format(objects.get(i))));
 		}
+		println(optionEntry(noneOption.name(), noneOption.description()));
 
-		var inputNumber = awaitNumberInput(objects.size() + 1);
-		return objects.get(inputNumber - 1);
+		var inputNumber = awaitNumberInputOrNone(objects.size() + 1, noneOption.name());
+
+		return inputNumber.map(input -> objects.get(input - 1));
 	}
 
-	public <T> T askNamedObjectsCompact(
+	public <T> Optional<T> askNamedObjectsCompact(
 		String prompt,
+		NoneOption noneOption,
 		List<T> objects,
 		Formatter<T> nameGenerator)
 	{
@@ -128,18 +136,26 @@ public class Menu
 		compactOptionsView.append(']');
 
 		println(compactOptionsView.toString());
+		println(optionEntry(noneOption.name(), noneOption.description()));
 
 		Optional<T> selectedObject = Optional.empty();
 		while(selectedObject.isEmpty())
 		{
 			var input = awaitInput();
-			selectedObject = options.stream()
-				.filter(option -> option.name().equals(input))
-				.findFirst()
-				.map(NamedObjectOption::object);
+			if(input.equalsIgnoreCase(noneOption.name()))
+			{
+				return Optional.empty();
+			}
+			else
+			{
+				selectedObject = options.stream()
+					.filter(option -> option.name().equals(input))
+					.findFirst()
+					.map(NamedObjectOption::object);
+			}
 		}
 
-		return selectedObject.get();
+		return selectedObject;
 	}
 
 	private String awaitInput()
@@ -150,6 +166,26 @@ public class Menu
 		}
 
 		return scanner.nextLine();
+	}
+
+	private Optional<Integer> awaitNumberInputOrNone(int max, String noneName)
+	{
+		Optional<Integer> givenNumber = Optional.empty();
+
+		while(givenNumber.isEmpty() || givenNumber.get() > max || givenNumber.get() < 1)
+		{
+			var input = awaitInput();
+			if(input.equalsIgnoreCase(noneName))
+			{
+				return Optional.empty();
+			}
+			else
+			{
+				givenNumber = tryParse(input);
+			}
+		}
+
+		return givenNumber;
 	}
 
 	private int awaitNumberInput(int max)

@@ -1,5 +1,6 @@
 package org.cli;
 
+import org.cli.Menu.NoneOption;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
 import org.model.board.MeanRockSpawner;
@@ -22,12 +23,13 @@ import java.util.*;
 
 public class ConsoleUI
 {
-
     private final MatchController controller;
 	private final Menu menu = new Menu(System.out, new Scanner(System.in));
     private boolean running = true;
     private final BrightsideFormatter formatter;
     private final PrintStream printer;
+
+    private static final NoneOption DEFAULT_BACK_OPTION = new NoneOption("z", "zurück");
 
 	public ConsoleUI()
     {
@@ -130,12 +132,20 @@ public class ConsoleUI
 	{
 		var selectedCard = menu.askNumberedObjects(
 			"Wähle eine Karte:",
+			DEFAULT_BACK_OPTION,
 			controller.currentHand(),
 			card -> card.getClass().getSimpleName());
 
-		controller.chooseCardAndExecuteIfReady(selectedCard);
+		if(selectedCard.isPresent())
+		{
+			controller.chooseCardAndExecuteIfReady(selectedCard.get());
+			letPlayerChooseTargets();
+		}
+		else
+		{
+			controller.resetOngoingMove();
+		}
 
-		letPlayerChooseTargets();
 	}
 
 	private void letPlayerChooseTargets()
@@ -144,11 +154,20 @@ public class ConsoleUI
 		{
 			var selectedTarget = menu.askNamedObjectsCompact(
 				"Wähle ein Ziel:",
+				DEFAULT_BACK_OPTION,
 				new HashSet<>(controller.possibleTargets().orElseThrow()).stream().toList(),
 				Coordinate::transcribe
 			);
 
-			controller.chooseTargetAndExecuteMoveIfReady(selectedTarget);
+			if(selectedTarget.isPresent())
+			{
+				controller.chooseTargetAndExecuteMoveIfReady(selectedTarget.get());
+			}
+			else
+			{
+				controller.resetOngoingMove();
+				return;
+			}
 		}
 	}
 }
