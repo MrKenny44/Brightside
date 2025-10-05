@@ -8,6 +8,9 @@ import org.model.entities.Rock;
 import org.model.entities.Ship;
 import org.model.match.MatchSimulation;
 
+/**
+ * Helper Klasse für Strategietypen auf Basis von heuristischen Analysen.
+ */
 public class HeuristicEvaluation
 {
 
