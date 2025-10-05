@@ -37,7 +37,7 @@ class MatchSimulationTest
     {
         Match match = createMatch(new ForwardOne(), new Steer(), new ForwardTwo());
         matchSimulation.createSimulation(match);
-        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertEquals(4, moves.size());
     }
 
@@ -46,7 +46,7 @@ class MatchSimulationTest
     {
         Match match = createMatch(new Ram(), new Maneuver(), new BroadsideLeft());
         matchSimulation.createSimulation(match);
-        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertEquals(3, moves.size());
     }
 
@@ -58,7 +58,7 @@ class MatchSimulationTest
         match.endTurn();
 
         matchSimulation.createSimulation(match);
-        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertEquals(2, moves.size());
     }
 
@@ -67,7 +67,7 @@ class MatchSimulationTest
     {
         Match match = createMatch(new LayMines());
         matchSimulation.createSimulation(match);
-        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertEquals(10, moves.size());
     }
 
@@ -76,7 +76,7 @@ class MatchSimulationTest
     {
         Match match = createMatch(new Hook(), new Hook());
         matchSimulation.createSimulation(match);
-        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertTrue(moves.isEmpty());
     }
 

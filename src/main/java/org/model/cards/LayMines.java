@@ -4,8 +4,9 @@ import org.model.board.Coordinate;
 import org.model.board.Board;
 import org.model.moves.LayMinesMove;
 
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public non-sealed class LayMines  implements Card
 {
@@ -17,7 +18,8 @@ public non-sealed class LayMines  implements Card
 											Coordinate playerPosition,
 											int player)
     {
-        List<Coordinate> possibleTargets = new ArrayList<>();
+        //List<Coordinate> possibleTargets = new ArrayList<>();
+		Set<Coordinate> possibleTargets = new HashSet<>();
         for(int i = 1; i < board.maxLane(); i++)
         {
             Coordinate possibleOne = new Coordinate(i, playerPosition.progress() + MINES_RANGE);
@@ -32,6 +34,6 @@ public non-sealed class LayMines  implements Card
                 }
             }
         }
-        return possibleTargets;
+        return possibleTargets.stream().toList();
     }
 }

@@ -275,7 +275,7 @@ public class MaximizePainTest
                 .withShipCloseBy(0,4)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
         assertEquals(6, removes.size());
     }
@@ -288,7 +288,7 @@ public class MaximizePainTest
                 .withShipCloseBy(1,4)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
         moves.removeAll(removes);
         assertEquals(9, removes.size());
@@ -300,7 +300,7 @@ public class MaximizePainTest
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        List<IncompleteMove> moves = matchSimulation.createMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
         assertEquals(10, removes.size());
     }

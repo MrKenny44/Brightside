@@ -2,6 +2,7 @@ package org.model.match;
 
 import com.google.gson.JsonParser;
 import org.de_serialization.DeSerializer;
+import org.model.moves.BotMoveFactory;
 import org.model.moves.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.board.Board;
@@ -46,7 +47,7 @@ public class MatchSimulation
     }
 
 
-    public List<IncompleteMove> createMoveComponentsList()
+    public List<IncompleteMove> createBotMoveComponentsList()
     {
         List<IncompleteMove> moveComps = new ArrayList<>();
         List<Card> playerHand = simulation.activePlayerByID(simulation.currentTurn()).hand();
@@ -54,28 +55,11 @@ public class MatchSimulation
         {
             return moveComps;
         }
+		BotMoveFactory botMoveFactory = new BotMoveFactory();
         for (Card c : playerHand)
         {
-            IncompleteMove move = new IncompleteMove();
-            move.chooseCard(c);
-            int possibleTargets = getPossibleTargets(c).size();
-            for (int i = 0; i < possibleTargets; i++)
-            {
-                if(move.stillRequiredTargets() > 0)
-                {
-                    move.setOrUnsetTarget(getPossibleTargets(c).get(i));
-                }
-
-                if(move.isNowComplete())
-                {
-                    moveComps.add(move);
-                    if(i < possibleTargets - 1)
-                    {
-                        move = new IncompleteMove();
-                        move.chooseCard(c);
-                    }
-                }
-            }
+			List<IncompleteMove> cardMoveComps = botMoveFactory.produce(c, getPossibleTargets(c));
+			moveComps.addAll(cardMoveComps);
         }
         return moveComps;
     }

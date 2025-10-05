@@ -79,7 +79,7 @@ public class MoveTree
                 return;
             }
 
-            List<IncompleteMove> moveComponents = matchSimulation.createMoveComponentsList();
+            List<IncompleteMove> moveComponents = matchSimulation.createBotMoveComponentsList();
             if(moveComponents.isEmpty())
             {
                 return;
