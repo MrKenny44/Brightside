@@ -15,6 +15,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * <p>Diese Klasse dient der Erstellung von Simulationen auf Basis eines existierenden
+ * Match-Zustandes. Daher wird sie vor allem in Zusammenhang mit der Erstellung und Bewertung von
+ * simulierten Computergegner-Zügen bzw. in der Erstellung von speziellem Test-Szenarien verwendet.
+ * </p>
+ */
 public class MatchSimulation
 {
     Match simulation;
@@ -47,6 +53,10 @@ public class MatchSimulation
     }
 
 
+	/**
+	 * @return Liste aller möglichen Züge, die ein Spieler in seiner Spielfeld-Position ausspielen
+	 * kann.
+	 */
     public List<IncompleteMove> createBotMoveComponentsList()
     {
         List<IncompleteMove> moveComps = new ArrayList<>();

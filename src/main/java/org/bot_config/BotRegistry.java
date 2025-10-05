@@ -2,7 +2,8 @@ package org.bot_config;
 
 import org.model.player.state.*;
 import org.model.player.state_decision.*;
-import org.model.player.strategy.*;
+import org.model.player.strategy.MaximizeGain;
+import org.model.player.strategy.MaximizePain;
 import org.model.player.strategy.BotStrategy;
 
 import java.util.List;
@@ -10,6 +11,13 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+/**<p>Diese Klasse dient der Registrierung von allen auswählbaren {@link BotStrategy}),
+ * {@link StateDecider}) und {@link BotState} der Computergegner. Das ermöglicht eine Zuordnung der
+ * Bot-Beschreibungen aus der botConfig.json zu den tatsächlichen Implementierungen.</p>
+ *
+ * <p>Sämtliche neue Implementierungen müssen in dieser Registry hinzugefügt werden.</p>
+ *
+ */
 public class BotRegistry
 {
 

@@ -12,6 +12,11 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Der MoveTree enthält einen optimierten Baum, der alle (sinnvollen) Zugkombinationen durchläuft
+ * und diese anhand einer angegebenen Strategie evaluiert. Anschließend kann der Strang bis zum
+ * bestbewerteten Zug verwendet werden, um einen (für die Strategie) optimalen Spielzug auszuführen.
+ */
 public class MoveTree
 {
 
@@ -48,7 +53,7 @@ public class MoveTree
         moveFactory = new MoveFactory();
     }
 
-    public void startTimer(int delay)
+	void startTimer(int delay)
     {
         timeout = false;
         timerScheduler = Executors.newSingleThreadScheduledExecutor();
@@ -65,7 +70,7 @@ public class MoveTree
     }
 
 
-    public void buildTree(MoveTreeNode node, MatchSimulation matchSimulation)
+	void buildTree(MoveTreeNode node, MatchSimulation matchSimulation)
     {
         if(!timeout)
         {
@@ -131,7 +136,7 @@ public class MoveTree
         return parents;
     }
 
-    public int getTreeHeight(MoveTreeNode node)
+	int getTreeHeight(MoveTreeNode node)
     {
         int height = -1;
         if(node == null)
@@ -147,6 +152,11 @@ public class MoveTree
     }
 
 
+	/**
+	 * Durchsucht den MoveTree nach dem {@link MoveTreeNode} mit dem höchsten Score, um die beste
+	 * Folge an Zügen zu ermitteln.
+	 * @return Liste an Zugkomponenten zur Durchführung der "besten" Züge.
+	 */
     public List<IncompleteMove> findSmartestMoves()
     {
         shutDownTimeoutIfActive();
@@ -181,7 +191,7 @@ public class MoveTree
         }
     }
 
-    public int maxNumberOfSequentialMoves()
+    int maxNumberOfSequentialMoves()
     {
         return maxNumberOfSequentialMoves;
     }

@@ -5,6 +5,7 @@
  * <strong>Command Design Pattern</strong> relevant.
  *
  * <p>Weiterhin von besonderer Bedeutung in Bezug auf Design Patterns:
- * {@link org.model.moves.MoveFactory} (Factory Design Pattern).</p>
+ * {@link org.model.moves.MoveFactory} (Factory Design Pattern),
+ * {@link org.model.moves.BotMoveFactory} (Factory Design Pattern).</p>
  */
 package org.model.moves;

@@ -11,7 +11,7 @@ import org.model.cards.*;
  * <p>Dazu verwendet die Klasse das <strong>Factory Entwurfsmuster</strong>. Dabei wird eine Karte
  * an die Factory übergeben, wodurch die Factory einen konkreten Move produziert.</p>
  *
- * <p>In dieser Variante werden Felder, die vom Spieler als Bewegungs-/, oder Angriffsziel
+ * <p>In dieser Variante werden Felder, die vom Spieler als Bewegung-/, oder Angriffsziel
  * ausgewählt wurden an den passenden Move übergeben oder eine Richtung mitgegeben, die
  * von der Spielfigur angesteuert werden soll.</p>
  */

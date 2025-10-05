@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Diese Klasse repräsentiert einen Knoten im {@link MoveTree}.
+ */
 public class MoveTreeNode
 {
 
@@ -15,53 +18,53 @@ public class MoveTreeNode
     private IncompleteMove move;
     private int score;
 
-    public MoveTreeNode(MoveTreeNode parent)
+	MoveTreeNode(MoveTreeNode parent)
     {
         this.parent = parent;
         this.children = new ArrayList<>();
     }
 
-    public void addChild(MoveTreeNode child)
+	void addChild(MoveTreeNode child)
     {
         children.add(child);
     }
 
-    public List<MoveTreeNode> children()
+	List<MoveTreeNode> children()
     {
         return children;
     }
 
-    public boolean hasChildren()
+	boolean hasChildren()
     {
         return  !children.isEmpty();
     }
 
-    public IncompleteMove move()
+	IncompleteMove move()
     {
         return move;
     }
 
-    public void setMove(IncompleteMove move)
+	void setMove(IncompleteMove move)
     {
         this.move = move;
     }
 
-    public MoveTreeNode parent()
+	MoveTreeNode parent()
     {
         return parent;
     }
 
-    public boolean hasParent()
+	boolean hasParent()
     {
         return parent != null;
     }
 
-    public void setScore(int score)
+	void setScore(int score)
     {
         this.score = score;
     }
 
-    public int score()
+	int score()
     {
         return score;
     }

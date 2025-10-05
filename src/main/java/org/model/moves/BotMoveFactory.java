@@ -6,9 +6,26 @@ import org.model.cards.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <p>BotMoveFactory erstellt auf Grundlage von Handkarten, alle möglichen Spielzüge, die
+ * auf Grundlage der verfügbaren Zielkoordinaten aus spielbar sind (in Form von
+ * {@link IncompleteMove}).</p>
+ *
+ * <p>Dazu verwendet die Klasse das <strong>Factory Entwurfsmuster</strong>. Dabei wird eine Karte
+ * an die Factory übergeben, wodurch die Factory alle möglichen Spielzüge produziert.</p>
+ *
+ */
 public class BotMoveFactory
 {
+	/**
+	 * Produziert aus Karten und zugehörigen möglichen Zielfeldern alle denkbaren Züge.
 
+	 * @param card Handkarte.
+	 * @param possibleTargets Liste aus allen Feldern,
+	 *                        auf die mit den Moves Aktionen ausgeführt werden können.
+	 * @return Liste von Spielzugkomponenten, mit denen alle Spielzüge der zugehörigen Karte
+	 * ausgespielt werden können.
+	 */
 	public List<IncompleteMove> produce(Card card, List<Coordinate> possibleTargets)
 	{
 		if (card == null)
