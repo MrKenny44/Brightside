@@ -1,8 +1,8 @@
 package org.model.player.state;
 
 import org.model.player.strategy.BotStrategy;
-import org.model.player.strategy.MaximizeGain;
 import org.model.player.strategy.Waiting;
+
 /**
  * <p>Diese Klasse ist Teil des <strong>State Patterns</strong>: Enthält die Strategie
  * {@link Waiting}</p>.
