@@ -18,6 +18,20 @@ import java.util.*;
 
 import static org.model.player.strategy.HeuristicEvaluation.*;
 
+/**
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
+ * Diese Strategie definiert das spielerische Verhalten eines Computergegners. Dahingehend
+ * durchlaufen mögliche Spielzüge einen Evaluierungsprozess, nachdem die Eignung des Spielzugs
+ * innerhalb dieser Verhaltensstrategie bewertet wird.</p>
+ *
+ * <p>Diese Variante zielt darauf ab, Entscheidungen zu treffen, um möglichst hohen Schaden bei
+ * anderen Spielern anzurichten und diese größtmöglich zu behindern. Bewegungskarten werden
+ * in erster Linie dazu eingesetzt die Distanz zu dem Spieler zu minimieren, der aktuell den größten
+ * Fortschritt erzielt hat. Diese Strategie versucht also eine Reihe an Zügen mit möglichst
+ * hohem Schadenspotenzial auszuspielen. Dabei spielt die eigene Gewinnabsicht nur eine
+ * sehr untergeordnete Rolle und es kann häufig dazu kommen, dass diese Strategie bei Verfolgung
+ * dieses Ziels den eigenen Fortschritt behindert.</p>
+ */
 public class MaximizePain implements BotStrategy
 {
 

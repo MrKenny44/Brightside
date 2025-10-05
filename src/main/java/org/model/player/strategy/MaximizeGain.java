@@ -15,6 +15,19 @@ import java.util.List;
 
 import static org.model.player.strategy.HeuristicEvaluation.*;
 
+/**
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
+ * Diese Strategie definiert das spielerische Verhalten eines Computergegners. Dahingehend
+ * durchlaufen mögliche Spielzüge einen Evaluierungsprozess, nachdem die Eignung des Spielzugs
+ * innerhalb dieser Verhaltensstrategie bewertet wird.</p>
+ *
+ * <p>Diese Variante zielt darauf ab, Entscheidungen zu treffen, die dem Spieler möglichst großen
+ * Spielfeld-Fortschritt ermöglichen. Die Interaktion mit anderen Spielern soll dabei minimal
+ * gehalten werden, interaktive Karten sollen, wenn möglich, nur zur eigenen
+ * Fortschrittsverbesserung eingesetzt werden. Außerdem sollen Karten die eigene Endposition auf
+ * dem Spielfeld nach einem Zug berücksichtigen, sodass risikoreiche Postionen vermieden werden.
+ * </p>
+ */
 public class MaximizeGain implements BotStrategy
 {
 
@@ -175,7 +188,7 @@ public class MaximizeGain implements BotStrategy
         return currentPosition.progress() - previousPosition.progress();
     }
 
-    public int evaluateEndPosition(MatchSimulation previous, MatchSimulation current)
+    private int evaluateEndPosition(MatchSimulation previous, MatchSimulation current)
     {
         Coordinate positionBefore = previous.getCurrentPlayerPosition();
         Coordinate positionAfter = current.getCurrentPlayerPosition();

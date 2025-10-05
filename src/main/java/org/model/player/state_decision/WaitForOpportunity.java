@@ -8,6 +8,17 @@ import org.model.player.state.WaitingState;
 
 import java.util.List;
 
+/**
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
+ * Diese Strategie dient der Entscheidung darüber, welcher {@link BotState} ein
+ * {@link org.model.player.AdaptiveBot} als nächstes annehmen soll.
+ * Diese Variante betrachtet die Anzahl der Handkarten des aktuellen Spielers. Sollte eine
+ * Mindestanzahl an Karten erreicht worden sein, so wird der {@link GainState} ausgewählt. Ist das
+ * nicht der Fall, so wird ein Wartezustand ({@link WaitingState}) zurückgegeben. Eine Ausnahme
+ * bildet die Sonderregelung, dass im letzten Drittel des Spielfeldes keine kartenbasierte
+ * Entscheidung getroffen wird. In diesem Fall wird standardmäßig ({@link GainState}) ausgewählt.
+ * </p>
+ */
 public class WaitForOpportunity implements StateDecider
 {
 

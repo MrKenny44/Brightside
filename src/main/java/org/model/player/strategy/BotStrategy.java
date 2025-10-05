@@ -35,7 +35,7 @@ public interface BotStrategy
     int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current);
 
 	/**
-	 * Herausfiltern von bestimmten Umsetzungen des {@link org.model.moves.LayMinesMove}, wenn es
+	 * Herausfiltern von bestimmten {@link org.model.moves.LayMinesMove}, wenn es
 	 * vorher bereits klar ist, dass diese Züge der Strategie nicht dienen.
 	 * Findet vor allem Anwendung in Strategien, welche
 	 * {@link org.model.player.strategy.move_tree.MoveTree} als Grundlage verwenden, da die Anzahl

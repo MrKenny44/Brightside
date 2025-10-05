@@ -11,6 +11,14 @@ import org.model.player.state.BotState;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
+ * Diese Strategie dient der Entscheidung darüber, welcher {@link BotState} ein
+ * {@link org.model.player.AdaptiveBot} als Nächstes annehmen soll.
+ * Diese Strategie entscheidet zwischen zwei Zuständen. Sollte eine Mindestanzahl von
+ * "Interaktionskarten" im aktuellen Zug aus-spielbar sein, wird Zustand 2 ausgewählt.
+ * Ansonsten wird der erste Zustand aus der states Liste als default ausgewählt.</p>
+ */
 public class CardSensitive implements StateDecider
 {
     private final List<BotState> states;

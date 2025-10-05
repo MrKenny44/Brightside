@@ -5,6 +5,15 @@ import org.model.player.state.BotState;
 
 import java.util.List;
 
+/**
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
+ * Diese Strategie dient der Entscheidung darüber, welcher {@link BotState} ein
+ * {@link org.model.player.AdaptiveBot} als nächstes annehmen soll.
+ * Diese Variante verbindet die Logik des {@link VicinitySensitive} mit der des
+ * {@link CardSensitive}. Kommen beide dieser StateDecider zu einem übereinstimmenden Ergebnis, so
+ * wird dieser Zustand ausgewählt. Bei Unterschieden wird standardmäßig der letzte Zustand der
+ * Liste ausgewählt.</p>
+ */
 public class VicinityAndCardSensitive implements StateDecider
 {
     private final int radius = 2;

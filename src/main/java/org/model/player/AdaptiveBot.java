@@ -10,6 +10,12 @@ import org.model.player.state_decision.StateDecider;
 
 import java.util.List;
 
+/**
+ * <p>Bei dieser Klasse handelt es sich um eine Variante eines {@link ComputerPlayer}.
+ * Diese Spieler Klasse verwendet das {@link StateDecider} Interface, um ein Verhalten zu
+ * realisieren, welches sich im Verlauf des Spiels ändert und somit adaptiv an bestimmte
+ * Situationen auf dem Spielfeld anpassen kann.</p>
+ */
 public class AdaptiveBot implements ComputerPlayer
 {
     private int playerID;

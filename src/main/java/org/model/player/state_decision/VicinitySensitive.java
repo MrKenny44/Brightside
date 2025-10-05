@@ -9,6 +9,14 @@ import org.model.player.state.BotState;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
+ * Diese Strategie dient der Entscheidung darüber, welcher {@link BotState} ein
+ * {@link org.model.player.AdaptiveBot} als nächstes annehmen soll.
+ * Diese Strategie entscheidet zwischen zwei Zuständen. Sollte sich ein gegnerisches Schiff
+ * innerhalb des angegebenen Radius befinden, so wird Zustand 2 ausgewählt.
+ * Ansonsten wird der erste Zustand aus der states Liste als default ausgewählt.</p>
+ */
 public class VicinitySensitive implements StateDecider
 {
     private final int radius = 2;

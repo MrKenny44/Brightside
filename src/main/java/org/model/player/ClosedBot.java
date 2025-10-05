@@ -8,6 +8,11 @@ import org.model.player.strategy.BotStrategy;
 
 import java.util.List;
 
+/**
+ * <p>Bei dieser Klasse handelt es sich um eine Variante eines {@link ComputerPlayer}.
+ * Diese Spieler Klasse verwendet das {@link BotStrategy} Interface, um eine geschlossene
+ * Verhaltensstrategie anzuwenden, die der Computergegner das ganze Spiel über nicht ändert.
+ */
 public class ClosedBot implements ComputerPlayer
 {
     private int playerID;
