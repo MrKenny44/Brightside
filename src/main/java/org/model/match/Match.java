@@ -194,44 +194,9 @@ public class Match implements MementoOriginator
 		return activePlayers;
 	}
 
-	public void setCurrentTurn(int currentTurn)
-	{
-		this.currentTurn = currentTurn;
-	}
-
-	public void setBoard(Board board)
-	{
-		this.board = board;
-	}
-
-	public void setPlayers(List<Player> players)
-	{
-		this.players = players;
-	}
-
-	public void setActivePlayers(List<Integer> activePlayers)
-	{
-		this.activePlayers = activePlayers;
-	}
-
 	public List<Card> startingLoadout()
 	{
 		return startingLoadout;
-	}
-
-	public void setStartingLoadout(List<Card> startingLoadout)
-	{
-		this.startingLoadout = startingLoadout;
-	}
-
-	public void setNumberTurns(int numberTurns)
-	{
-		this.numberTurns = numberTurns;
-	}
-
-	public void setNumberRounds(int numberRounds)
-	{
-		this.numberRounds = numberRounds;
 	}
 
 	private boolean roundFinished()
@@ -284,6 +249,41 @@ public class Match implements MementoOriginator
 		this.setNumberTurns(matchState.numberTurns());
 		this.setNumberRounds(matchState.numberRounds());
 		this.board.setBoardStatistics(matchState.boardStatistics().orElse(null));
+	}
+
+	private void setCurrentTurn(int currentTurn)
+	{
+		this.currentTurn = currentTurn;
+	}
+
+	private void setBoard(Board board)
+	{
+		this.board = board;
+	}
+
+	private void setPlayers(List<Player> players)
+	{
+		this.players = players;
+	}
+
+	private void setActivePlayers(List<Integer> activePlayers)
+	{
+		this.activePlayers = activePlayers;
+	}
+
+	private void setStartingLoadout(List<Card> startingLoadout)
+	{
+		this.startingLoadout = startingLoadout;
+	}
+
+	private void setNumberTurns(int numberTurns)
+	{
+		this.numberTurns = numberTurns;
+	}
+
+	private void setNumberRounds(int numberRounds)
+	{
+		this.numberRounds = numberRounds;
 	}
 
 	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
