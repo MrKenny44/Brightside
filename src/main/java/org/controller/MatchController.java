@@ -375,4 +375,14 @@ public class MatchController
 	{
 		return saveState.save(match);
 	}
+
+	public int numberTurns()
+	{
+		return match.numberTurns();
+	}
+
+	public int numberRounds()
+	{
+		return match.numberRounds();
+	}
 }

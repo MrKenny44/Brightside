@@ -42,17 +42,13 @@ sourceSets {
     }
 }
 
+// Test report under "/build/reports/tests/test/index.html"
 tasks.test {
-    // TODO: Pull saving and loading out of Match, then reinstate these tests or change them accordingly.
-    exclude("**/SavingAndLoadingTest.class")
-
     useJUnitPlatform()
     finalizedBy(tasks.jacocoTestReport, tasks.checkstyleMain, tasks.checkstyleTest)
 }
 
-// Der Bericht wird immer nach dem Testlauf generiert.
-// Zu finden unter "/build/reports/tests/test/index.html",
-// Coverage unter "/build/reports/jacoco/test/html/index.html"
+// Coverage report under "/build/reports/jacoco/test/html/index.html"
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
     reports {

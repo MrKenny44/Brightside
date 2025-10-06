@@ -1,11 +1,10 @@
 package org.saveload;
 
+import org.controller.MatchController;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
-import org.model.match.Match;
-import org.model.player.Player;
 import org.model.match.Setup;
 
 import java.util.HashMap;
@@ -15,23 +14,28 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SavingAndLoadingTest
 {
-	Persistence devSave;
-	Match matchBeforeLoad;
-	Match matchAfterLoad;
+	private final Persistence devSave = new DeveloperSave();
+	private final Persistence autoSave = new AutoSave();
+	private MatchController matchBeforeLoad;
+	private MatchController matchAfterLoad;
 
 	@BeforeEach
 	void setUp()
 	{
-		matchBeforeLoad = new Setup().build();
-		devSave = new DeveloperSave();
-		devSave.save(matchBeforeLoad);
-		matchAfterLoad = devSave.load();
+		// Currently, all real Persistence classes just copy over the autosave when saving.
+		// But the autosave is filled by the MatchController, not the Match itself.
+		// That's why we (currently) test with a full MatchController,
+		// Rather than just a Match.
+		matchBeforeLoad = new MatchController(new Setup().build(), autoSave, 0);
+		matchBeforeLoad.saveMatch(devSave);
+		matchAfterLoad = new MatchController(devSave.load(), autoSave, 0);
 	}
 
 	@AfterEach
 	void tearDown()
 	{
 		devSave.delete();
+		autoSave.delete();
 		matchBeforeLoad = null;
 		matchAfterLoad = null;
 	}
@@ -39,20 +43,14 @@ class SavingAndLoadingTest
 	@Test
 	void current_player_should_stay_the_same_after_saving_and_loading()
 	{
-		assertEquals(matchBeforeLoad.currentTurn(), matchAfterLoad.currentTurn());
+		assertEquals(matchBeforeLoad.currentPlayer().getPlayerID(), matchAfterLoad.currentPlayer().getPlayerID());
 	}
 
 	@Test
 	void player_list_should_stay_the_same_after_saving_and_loading()
 	{
-		List<Integer> playerIDsBefore = matchBeforeLoad.players()
-				.stream()
-				.map(Player::getPlayerID)
-				.toList();
-		List<Integer> playerIDsAfter = matchAfterLoad.players()
-				.stream()
-				.map(Player::getPlayerID)
-				.toList();
+		List<Integer> playerIDsBefore = matchBeforeLoad.allActivePlayerIDs();
+		List<Integer> playerIDsAfter = matchAfterLoad.allActivePlayerIDs();
 		assertEquals(playerIDsBefore, playerIDsAfter);
 	}
 
@@ -72,15 +70,15 @@ class SavingAndLoadingTest
 	void board_entities_should_stay_the_same_after_saving_and_loading()
 	{
 		HashMap<Coordinate, String> entitiesBefore = new HashMap<>();
-		for (Coordinate c : matchBeforeLoad.board().boardLayout().keySet())
+		for (Coordinate c : matchBeforeLoad.board().keySet())
 		{
-			entitiesBefore.put(c, matchBeforeLoad.board().boardLayout().get(c).getClass().getSimpleName());
+			entitiesBefore.put(c, matchBeforeLoad.board().get(c).getClass().getSimpleName());
 		}
 		HashMap<Coordinate, String> entitiesAfter = new HashMap<>();
 
-		for (Coordinate c : matchAfterLoad.board().boardLayout().keySet())
+		for (Coordinate c : matchAfterLoad.board().keySet())
 		{
-			entitiesAfter.put(c, matchAfterLoad.board().boardLayout().get(c).getClass().getSimpleName());
+			entitiesAfter.put(c, matchAfterLoad.board().get(c).getClass().getSimpleName());
 		}
 
 		assertEquals(entitiesBefore, entitiesAfter);
@@ -89,34 +87,34 @@ class SavingAndLoadingTest
 	@Test
 	void board_maxLanes_and_maxProgress_should_stay_the_same_after_saving_and_loading()
 	{
-		assertEquals(matchBeforeLoad.board().maxLane(), matchAfterLoad.board().maxLane());
-		assertEquals(matchBeforeLoad.board().maxProgress(), matchAfterLoad.board().maxProgress());
+		assertEquals(matchBeforeLoad.maxLane(), matchAfterLoad.maxLane());
+		assertEquals(matchBeforeLoad.maxProgress(), matchAfterLoad.maxProgress());
 	}
 
 	@Test
 	void current_player_loadout_should_stay_the_same_after_saving_and_loading()
 	{
-		List<String> handBefore = matchBeforeLoad.activePlayerByID(matchBeforeLoad.currentTurn()).loadout().hand()
+		List<String> handBefore = matchBeforeLoad.currentHand()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> drawPileBefore = matchBeforeLoad.activePlayerByID(matchBeforeLoad.currentTurn()).loadout().getDrawPile()
+		List<String> drawPileBefore = matchBeforeLoad.currentPlayer().loadout().getDrawPile()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> discardPileBefore = matchBeforeLoad.activePlayerByID(matchBeforeLoad.currentTurn()).loadout().getDiscardPile()
+		List<String> discardPileBefore = matchBeforeLoad.currentPlayer().loadout().getDiscardPile()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> handAfter = matchBeforeLoad.activePlayerByID(matchBeforeLoad.currentTurn()).loadout().hand()
+		List<String> handAfter = matchBeforeLoad.currentPlayer().loadout().hand()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> drawPileAfter = matchBeforeLoad.activePlayerByID(matchBeforeLoad.currentTurn()).loadout().getDrawPile()
+		List<String> drawPileAfter = matchBeforeLoad.currentPlayer().loadout().getDrawPile()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
-		List<String> discardPileAfter  = matchBeforeLoad.activePlayerByID(matchBeforeLoad.currentTurn()).loadout().getDiscardPile()
+		List<String> discardPileAfter  = matchBeforeLoad.currentPlayer().loadout().getDiscardPile()
 				.stream()
 				.map(card -> card.getClass().getSimpleName())
 				.toList();
@@ -128,7 +126,7 @@ class SavingAndLoadingTest
 	@Test
 	void saving_a_file_and_deleting_it_afterwards_should_return_true_in_both_scenarios()
 	{
-		assertTrue(devSave.save(matchBeforeLoad));
+		assertTrue(matchBeforeLoad.saveMatch(devSave));
 		assertTrue(devSave.delete());
 	}
 
@@ -136,9 +134,9 @@ class SavingAndLoadingTest
 	@Test
 	void saving_a_file_then_deleting_it_and_then_saving_it_again_should_work()
 	{
-		devSave.save(matchBeforeLoad);
+		matchBeforeLoad.saveMatch(devSave);
 		devSave.delete();
-		assertTrue(devSave.save(matchBeforeLoad));
+		assertTrue(matchBeforeLoad.saveMatch(devSave));
 	}
 
 	@Test
