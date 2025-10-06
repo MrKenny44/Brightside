@@ -9,9 +9,13 @@ import org.model.player.strategy.BotStrategy;
 import java.util.List;
 
 /**
- * <p>Bei dieser Klasse handelt es sich um eine Variante eines {@link ComputerPlayer}.
- * Diese Spieler Klasse verwendet das {@link BotStrategy} Interface, um eine geschlossene
- * Verhaltensstrategie anzuwenden, die der Computergegner das ganze Spiel über nicht ändert.
+ * <p>Bei dieser Klasse handelt es sich um eine Variante eines {@link ComputerPlayer}. Der
+ * {@code ClosedBot} wendet über eine gesamte Partie hinweg durchgehend dieselbe Verhaltensstrategie
+ * an.</p>
+ *
+ * <p>Diese Spieler Klasse verwendet das <strong>Strategy Entwurfsmuster</strong>: Die
+ * {@link BotStrategy} im Feld {@link #strategy} repräsentiert die Spielweise dieses Gegners, und
+ * Aufrufe an {@link #getOptimalMoves(Match)} werden dorthin weitergeleitet.</p>
  */
 public class ClosedBot implements ComputerPlayer
 {
@@ -113,10 +117,5 @@ public class ClosedBot implements ComputerPlayer
     public void setID(int id)
     {
         this.playerID = id;
-    }
-
-    public BotStrategy strategy()
-    {
-        return strategy;
     }
 }

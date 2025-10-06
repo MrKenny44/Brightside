@@ -6,8 +6,11 @@ import org.model.match.Match;
 import java.util.List;
 
 /**
- * Ein ComputerPlayer definiert die Schnittstelle eines {@link Player},
- * bei dem Züge automatisch ausgewählt und ohne Nutzerinteraktion ausgespielt werden.
+ * <p>Ein ComputerPlayer definiert die Schnittstelle eines {@link Player},
+ * bei dem Züge automatisch ausgewählt und ohne Nutzerinteraktion ausgespielt werden.</p
+ *
+ * <p>Klassen dieses Interfaces verwenden für ihre das <strong>Strategy Entwurfsmuster</strong>.
+ * Siehe hierzu {@link ClosedBot} und {@link AdaptiveBot}.</p>
  */
 public interface ComputerPlayer extends Player
 {

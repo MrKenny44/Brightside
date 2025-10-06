@@ -11,10 +11,17 @@ import org.model.player.state_decision.StateDecider;
 import java.util.List;
 
 /**
- * <p>Bei dieser Klasse handelt es sich um eine Variante eines {@link ComputerPlayer}.
+ * <p>Bei dieser Klasse handelt es sich um eine Variante eines {@link ComputerPlayer}, die über
+ * eine Partie hinweg verschiedene Zustände annimmt, also zum Beispiel manchmal aggressiv spielt,
+ * dann wieder defensiv.</p>
+ *
  * Diese Spieler Klasse verwendet das {@link StateDecider} Interface, um ein Verhalten zu
  * realisieren, welches sich im Verlauf des Spiels ändert und somit adaptiv an bestimmte
  * Situationen auf dem Spielfeld anpassen kann.</p>
+ *
+ * <p>Diese Spieler Klasse verwendet das <strong>Strategy Entwurfsmuster</strong>: Der
+ * {@link StateDecider} im Feld {@link #stateDeciderStrategy} repräsentiert das Muster, nach dem
+ * sich die Spielweise dieses Gegners ändern soll.</p>
  */
 public class AdaptiveBot implements ComputerPlayer
 {
@@ -42,25 +49,10 @@ public class AdaptiveBot implements ComputerPlayer
         this.state = stateDeciderStrategy.decideOnState(match);
     }
 
-	public StateDecider stateDecider()
-	{
-		return stateDeciderStrategy;
-	}
-
-	public List<BotState> states()
-	{
-		return stateDecider().states();
-	}
-
     @Override
     public void setID(int id)
     {
         this.playerID = id;
-    }
-
-    public BotState state()
-    {
-        return state;
     }
 
     @Override
