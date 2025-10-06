@@ -147,12 +147,6 @@ public class Setup
 		return this;
 	}
 
-	Setup withBoard(GameBoard board)
-	{
-		this.board = board;
-		return this;
-	}
-
 	/**
 	 * Legt die zu verwendende Rock Spawning Strategie fest.
 	 *
