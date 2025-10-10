@@ -219,7 +219,6 @@ public class Match implements MementoOriginator
 	 *
 	 * @return {@link MatchMemento} Objekt.
 	 */
-	@Override
 	public Memento stateInMemento()
 	{
 		var deSerializer = new DeSerializer();
@@ -234,7 +233,6 @@ public class Match implements MementoOriginator
 	 *
 	 * @param memento Früherer Match Zustand.
 	 */
-	@Override
 	public void stateFromMemento(Memento memento)
 	{
 		MatchMemento matchMemento = (MatchMemento) memento;

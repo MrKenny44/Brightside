@@ -1,0 +1,156 @@
+package org.online;
+
+import org.model.board.Board;
+import org.model.board.Coordinate;
+import org.model.board.stats.BoardStatistics;
+import org.model.cards.Card;
+import org.model.entities.Entity;
+import org.model.entities.Ship;
+import org.model.match.Match;
+import org.model.moves.IncompleteMove;
+import org.model.player.Player;
+
+import java.util.List;
+import java.util.Optional;
+
+public class LocalMatch implements MatchProxy
+{
+	private Match match;
+
+	public LocalMatch(Match match)
+	{
+		this.match = match;
+	}
+
+	@Override
+	public void endTurn()
+	{
+		match.endTurn();
+	}
+
+	@Override
+	public Player activePlayerByID(int id)
+	{
+		return match.activePlayerByID(id);
+	}
+
+	@Override
+	public Coordinate currentPlayerPosition()
+	{
+		return match.currentPlayerPosition();
+	}
+
+	@Override
+	public int currentTurn()
+	{
+		return match.currentTurn();
+	}
+
+	@Override
+	public Board board()
+	{
+		return match.board();
+	}
+
+	@Override
+	public String transcribe()
+	{
+		return match.transcribe();
+	}
+
+	@Override
+	public int numberMoves()
+	{
+		return match.numberMoves();
+	}
+
+	@Override
+	public int numberTurns()
+	{
+		return match.numberTurns();
+	}
+
+	@Override
+	public int numberRounds()
+	{
+		return match.numberRounds();
+	}
+
+	@Override
+	public List<Player> players()
+	{
+		return match.players();
+	}
+
+	@Override
+	public List<Integer> activePlayers()
+	{
+		return match.activePlayers();
+	}
+
+	@Override
+	public List<Card> startingLoadout()
+	{
+		return match.startingLoadout();
+	}
+
+	@Override
+	public boolean isOver()
+	{
+		return match.isOver();
+	}
+
+	@Override
+	public Optional<BoardStatistics> boardStatistics()
+	{
+		return match.boardStatistics();
+	}
+
+	@Override
+	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
+	{
+		match.currentPlayerPlayCard(playedCard, targets);
+	}
+
+	@Override
+	public List<IncompleteMove> selectBotMoves()
+	{
+		return match.selectBotMoves();
+	}
+
+	@Override
+	public Optional<Ship> shipAtCoordinate(Coordinate coordinate)
+	{
+		return match.shipAtCoordinate(coordinate);
+	}
+
+	@Override
+	public int currentPlayerHandSize()
+	{
+		return match.currentPlayerHandSize();
+	}
+
+	@Override
+	public int maxLane()
+	{
+		return match.maxLane();
+	}
+
+	@Override
+	public int maxProgress()
+	{
+		return match.maxProgress();
+	}
+
+	@Override
+	public void placeEntity(Coordinate position, Entity entity)
+	{
+		match.placeEntity(position,entity);
+	}
+
+	@Override
+	public boolean currentPlayerHasWon()
+	{
+		return match.currentPlayerHasWon();
+	}
+}
