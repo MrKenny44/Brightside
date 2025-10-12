@@ -7,6 +7,7 @@ import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
 import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.OngoingBoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.IncompleteMove;
@@ -58,8 +59,6 @@ public class Match implements MementoOriginator
 
 		this.board = new TranscribingBoard(board);
 
-		BoardStatistics boardStatistics = new BoardStatistics(players);
-		this.board.setBoardStatistics(boardStatistics);
 
 		this.currentTurn = startingPlayer.getPlayerID();
 		numberTurns = activePlayers.indexOf(currentTurn);

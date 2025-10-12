@@ -3,6 +3,7 @@ package org.simulation;
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
 import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.OngoingBoardStatistics;
 import org.model.board.stats.PlayerStatistics;
 import org.model.match.Match;
 import org.model.match.Setup;
