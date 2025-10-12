@@ -37,8 +37,8 @@ public class ComputerPlayerSimulation
         List<ComputerPlayer> cpuPlayers = decoder.selectedCPUPlayers;
 
         ComputerPlayerSimulation
-			keyFigureSystem = new ComputerPlayerSimulation(iterations, cpuPlayers);
-        keyFigureSystem.runSimulations();
+			computerPlayerSimulation = new ComputerPlayerSimulation(iterations, cpuPlayers);
+        computerPlayerSimulation.runSimulations();
     }
 
     private void runSimulations()
@@ -67,7 +67,7 @@ public class ComputerPlayerSimulation
         }
 
         csv.closeWriter();
-        System.out.println(" KeyFigureSystem > Finished " + iterations + " iterations");
+        System.out.println(" ComputerPlayerSimulation > Finished " + iterations + " iterations");
         System.out.println("-------------------------------------------------");
 
         System.exit(0);
@@ -104,7 +104,7 @@ public class ComputerPlayerSimulation
     private void createCSVFile()
     {
         System.out.println("\n-------------------------------------------------");
-        System.out.println(" KeyFigureSystem");
+        System.out.println(" ComputerPlayerSimulation");
         System.out.println("-------------------------------------------------");
         System.out.println(" > Creating CSV file");
         String[] keys = SimulationStatistic.stringValues();
@@ -188,7 +188,7 @@ public class ComputerPlayerSimulation
     private void logHeader(int currentIteration)
     {
         System.out.println("\n-------------------------------------------------");
-        System.out.println(" KeyFigureSystem");
+        System.out.println(" ComputerPlayerSimulation");
         System.out.println("-------------------------------------------------");
         System.out.printf(" > Playing Game:              %d / %d%n", currentIteration, iterations);
     }
