@@ -13,45 +13,44 @@ public interface BoardStatistics
 	void incrementMovePlayed(Move move, int playerID);
 
 
-	public void incrementTurnsPlayed(int playerID);
+	void incrementTurnsPlayed(int playerID);
 
 
-	public void recordInactiveTurn(int playerID);
+	void recordInactiveTurn(int playerID);
 
 
-	public void incrementHitsOnShips(int playerID);
+	void incrementHitsOnShips(int playerID);
 
 
-	public void incrementShipCollisions(int playerID);
+	void incrementShipCollisions(int playerID);
 
 
-	public void incrementPathMoved(int playerID, Coordinate origin, Coordinate destination);
+	void incrementPathMoved(int playerID, Coordinate origin, Coordinate destination);
 
 
-	public void incrementMineStats(int targetID, int placerID);
+	void incrementMineStats(int targetID, int placerID);
 
 
-	public void incrementClearMines(int playerID, boolean isMine);
+	void incrementClearMines(int playerID, boolean isMine);
 
 
-	public void incrementMineCollisions(int playerID);
-
-
-
-	public void incrementRockCollisions(int playerID);
+	void incrementMineCollisions(int playerID);
 
 
 
-	public void setPlace(int playerID);
+	void incrementRockCollisions(int playerID);
 
 
-	public void setRoundsPlayed(int roundsPlayed);
+	void setPlace(int playerID);
 
 
-	public void collectProcessingTime(int playerID, long time);
+	void setRoundsPlayed(int roundsPlayed);
 
 
-	public void collectPlaceAtEndOfTurn(int playerID, Board board);
+	void collectProcessingTime(int playerID, long time);
+
+
+	void collectPlaceAtEndOfTurn(int playerID, Board board);
 
 
 	default int findCurrentPlaceOfPlayer(int playerID, Board board, int winnersCount,
