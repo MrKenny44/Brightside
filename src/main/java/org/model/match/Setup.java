@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.List;
 
 import org.model.board.*;
+import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.OngoingBoardStatistics;
 import org.model.cards.*;
 import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
@@ -39,6 +41,7 @@ public class Setup
 	List<Card> startingLoadout = getDefaultDeck();
 	RockSpawner rockSpawner = new RandomRockSpawner();
 	boolean shuffledTurnOrder = false;
+	BoardStatistics boardStatistics = new OngoingBoardStatistics();
 
 
     /**
@@ -69,8 +72,11 @@ public class Setup
             withBoard(players.size(), board.maxProgress());
         }
 
+		this.boardStatistics.setPlayers(players);
+
         int[] ids = getPlayerIds();
         board = new GameBoard(board.maxLane(), board.maxProgress(), rockSpawner);
+		board.setBoardStatistics(boardStatistics);
         board = board.prepared(ids);
         // randomize ship order if activated
         if(shuffledTurnOrder)
@@ -198,6 +204,12 @@ public class Setup
 	{
 		insertComputerPlayerIDs(computerPlayers);
 		players.addAll(computerPlayers);
+		return this;
+	}
+
+	public Setup withBoardStatistics(BoardStatistics boardStatistics)
+	{
+		this.boardStatistics = boardStatistics;
 		return this;
 	}
 

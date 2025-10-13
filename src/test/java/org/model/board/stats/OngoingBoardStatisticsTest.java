@@ -20,7 +20,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class BoardStatisticsTest
+public class OngoingBoardStatisticsTest
 {
 
     /**
@@ -1003,7 +1003,7 @@ public class BoardStatisticsTest
         return szenario
                 .getSimulation()
                 .boardStatistics().orElseThrow()
-                .playerStats
+                .playerStats()
                 .get(szenario.getCurrentPlayer())
                 .movesPlayed()
                 .get(simpleName);
@@ -1014,7 +1014,7 @@ public class BoardStatisticsTest
         return szenario
                 .getSimulation()
                 .boardStatistics().orElseThrow()
-                .playerStats
+                .playerStats()
                 .get(id);
     }
 

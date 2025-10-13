@@ -3,6 +3,7 @@ package org.de_serialization;
 import com.google.gson.*;
 import org.model.board.Board;
 import org.model.board.RockSpawner;
+import org.model.board.stats.BoardStatistics;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.match.Match;
@@ -27,6 +28,8 @@ public class DeSerializer
 				.registerTypeAdapter(BotState.class, new PolymorphicDeSerializer<BotState>())
 				.registerTypeAdapter(StateDecider.class,
 						new PolymorphicDeSerializer<StateDecider>())
+				.registerTypeAdapter(BoardStatistics.class,
+					new PolymorphicDeSerializer<BoardStatistics>())
 				.create();
 
 	/**
