@@ -15,7 +15,6 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.*;
 
-// TODO: Remove Observer Pattern from javadoc, mention Dependency Injection (Persistence) instead.
 /**
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
  * Informationen an die grafische Oberfläche.</p>
