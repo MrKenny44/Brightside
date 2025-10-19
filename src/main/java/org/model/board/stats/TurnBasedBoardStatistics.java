@@ -22,7 +22,7 @@ public class TurnBasedBoardStatistics implements BoardStatistics
 	@Override
 	public void incrementMovePlayed(Move move, int playerID)
 	{
-		
+
 	}
 
 	@Override
@@ -129,5 +129,10 @@ public class TurnBasedBoardStatistics implements BoardStatistics
 			stats.place = players.size();
 		}
 
+	}
+
+	private boolean playerStatsIsSet()
+	{
+		return playerStats != null && !playerStats.isEmpty();
 	}
 }

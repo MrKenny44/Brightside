@@ -1,10 +1,20 @@
 package org.model.board.stats;
 
+import org.model.board.Coordinate;
+
 import java.util.*;
 
 public class PlayerStatistics
 {
     Map<String, Integer> movesPlayed; /// Im Prinzip, wie viele Karten wurden ausgespielt.
+    List<Integer> expectedNumberOfMoves; /// Erwartete Anzahl an Spielzügen pro Zug
+    List<Map<String, Integer>> moveSequences; /// Reihenfolge der Spielzüge pro Zug
+    List<Integer> handSizes; /// Anzahlen der Karten auf der Hand des Spielers
+
+    List<Coordinate> positions; /// Position nach jeder Karte
+    Coordinate expectedPositionAfterTurn; /// Erwartete Endposition nach einem Spielzug
+
+    List<Integer> riskLevels; /// Risiko des Spielzugs anhand der Endposition
 
     int forwardMovements = 0;   /// Wie viele Felder ist der Spieler nach vorne gekommen.
                                 /// Per: Forward, Steer, Hook, Ram, Maneuver
@@ -18,6 +28,7 @@ public class PlayerStatistics
     int pathWalked = 0;         /// Summe von Bewegungen in jeglicher Richtung
     int turnsPlayed = 0;        /// abgeschlossene Spielzüge bis Spielgewinn
     int inactiveTurns = 0;      /// Spielzüge, in denen kein Move erfolgte
+    int leadingTurns = 0;       /// Spielzüge, in denen der Spieler führt
 
     /*
         Beachte: Es werden keine Aussagen über die Auswirkungen der korrespondierenden Züge gemacht.
@@ -42,8 +53,16 @@ public class PlayerStatistics
     List<Integer> placesAtEndOfTurnInActives;   /// gesammelte Platzierungen des Spielers am
                                                 /// Ende des Zuges relativ zu allen aktiven Spielern
 
+    List<Integer> scores;  /// Evaluierter Score von Computerzügen
 
     List<Long> processingTimes; /// Wenn Bot, Dauer der Berechnung von Moves
+
+
+    /* per evaluatePosition
+    1: wenig risiko
+    2: mittleres Risiko
+    3: hohes Risiko
+     */
 
     public PlayerStatistics()
     {
@@ -51,6 +70,12 @@ public class PlayerStatistics
         processingTimes = new ArrayList<>();
         placesAtEndOfTurn = new ArrayList<>();
         placesAtEndOfTurnInActives = new ArrayList<>();
+        moveSequences = new ArrayList<>();
+        positions = new ArrayList<>();
+        riskLevels = new ArrayList<>();
+        expectedNumberOfMoves = new ArrayList<>();
+        handSizes = new ArrayList<>();
+        scores = new ArrayList<>();
     }
 
     public void printGameStats()
