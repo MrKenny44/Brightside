@@ -591,8 +591,7 @@ public class OngoingBoardStatisticsTest
         assertEquals(
         	1,
         	controller.boardStatistics().orElseThrow()
-        	.playerStats()
-        	.get(inactive.getPlayerID())
+        	.playerStats(inactive.getPlayerID())
             .inactiveTurns());
     }
 
@@ -1003,8 +1002,7 @@ public class OngoingBoardStatisticsTest
         return szenario
                 .getSimulation()
                 .boardStatistics().orElseThrow()
-                .playerStats()
-                .get(szenario.getCurrentPlayer())
+                .playerStats(szenario.getCurrentPlayer())
                 .movesPlayed()
                 .get(simpleName);
     }
@@ -1014,8 +1012,7 @@ public class OngoingBoardStatisticsTest
         return szenario
                 .getSimulation()
                 .boardStatistics().orElseThrow()
-                .playerStats()
-                .get(id);
+                .playerStats(id);
     }
 
     private LayMinesMove createLayMinesMove()

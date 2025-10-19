@@ -207,9 +207,9 @@ public class OngoingBoardStatistics implements BoardStatistics
     }
 
     @Override
-    public Map<Integer, PlayerStatistics> playerStats()
+    public PlayerStatistics playerStats(int id)
     {
-        return playerStats;
+        return playerStats.get(id);
     }
 
     @Override
@@ -219,7 +219,7 @@ public class OngoingBoardStatistics implements BoardStatistics
     }
 
     @Override
-    public void setPlayers(List<Player> players)
+    public void initializeWithPlayers(List<Player> players)
     {
         this.players = players;
         playerStats = new HashMap<>();

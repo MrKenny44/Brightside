@@ -9,6 +9,7 @@ import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ComputerPlayer;
+import org.model.player.Player;
 import org.saveload.DummyPersistence;
 import org.time.Stopwatch;
 
@@ -121,12 +122,12 @@ public class ComputerPlayerSimulation
         String[][] values = new String[numberPlayers][numberKeys];
 
         int currStatisticIndex = 0;
-        for(int id : statistics.playerStats().keySet())
+        for(Player player : statistics.players())
         {
-            PlayerStatistics holder = statistics.playerStats().get(id);
+            PlayerStatistics holder = statistics.playerStats(player.getPlayerID());
             String[] playerKeyFigures = new String[numberKeys];
 
-            String playerName = statistics.findPlayerName(id);
+            String playerName = statistics.findPlayerName(player.getPlayerID());
             playerKeyFigures[NAME.ordinal()] = playerName;
             playerKeyFigures[ITERATION.ordinal()] = currentIteration + "";
             playerKeyFigures[PLACE.ordinal()] = holder.place() + "";

@@ -72,7 +72,7 @@ public class Setup
             withBoard(players.size(), board.maxProgress());
         }
 
-		this.boardStatistics.setPlayers(players);
+		this.boardStatistics.initializeWithPlayers(players);
 
         int[] ids = getPlayerIds();
         board = new GameBoard(board.maxLane(), board.maxProgress(), rockSpawner);

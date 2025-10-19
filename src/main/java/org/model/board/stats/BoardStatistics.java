@@ -63,7 +63,7 @@ public interface BoardStatistics
 		}
 		catch(Exception e)
 		{
-			return inActives ? 1 : playerStats().get(playerID).place;
+			return inActives ? 1 : playerStats(playerID).place;
 		}
 		return 1 + winnersCount + (int) board.boardLayout().keySet()
 			.stream()
@@ -72,11 +72,11 @@ public interface BoardStatistics
 			.count();
 	}
 
-	Map<Integer, PlayerStatistics> playerStats();
+	PlayerStatistics playerStats(int id);
 
 	List<Player> players();
 
-	void setPlayers(List<Player> players);
+	void initializeWithPlayers(List<Player> players);
 
 	default String findPlayerName(int playerID)
 	{

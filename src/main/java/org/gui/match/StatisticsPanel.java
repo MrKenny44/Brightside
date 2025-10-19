@@ -3,7 +3,9 @@ package org.gui.match;
 import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
+import org.model.board.stats.BoardStatistics;
 import org.model.board.stats.PlayerStatistics;
+import org.model.player.Player;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -101,25 +103,27 @@ public class StatisticsPanel extends JPanel
 		if(controller.boardStatistics().isPresent())
 		{
 			int i = 0;
-			Map<Integer, PlayerStatistics> playerStats
-				= controller.boardStatistics().get().playerStats();
-			for(int id : playerStats.keySet())
+
+			BoardStatistics boardStatistics = controller.boardStatistics().get();
+			for(Player player : boardStatistics.players())
 			{
+				int id = player.getPlayerID();
+				PlayerStatistics playerStats = boardStatistics.playerStats(id);
 				Object[] stat = new Object[numberOfCols];
-				stat[PLACE.ordinal()] = playerStats.get(id).place();
-				stat[NAME.ordinal()] = controller.boardStatistics().get().findPlayerName(id)
+				stat[PLACE.ordinal()] = playerStats.place();
+				stat[NAME.ordinal()] = boardStatistics.findPlayerName(id)
 					+ " (ID " + id + ")";
-				stat[TURNS.ordinal()] = playerStats.get(id).turnsPlayed();
-				stat[TARGET.ordinal()] = playerStats.get(id).targetedByShips()
-					+ playerStats.get(id).mineCollisions();
-				stat[HITS.ordinal()] = playerStats.get(id).hitsOnShips()
-					+ playerStats.get(id).damageMines();
-				stat[ROCKS.ordinal()] = playerStats.get(id).destroyedRocks();
-				stat[MINES.ordinal()] = playerStats.get(id).destroyedMines();
-				stat[CARDS.ordinal()] = playerStats.get(id).cardsPlayed();
-				stat[COLLISIONS.ordinal()] = playerStats.get(id).rockCollisions()
-					+ playerStats.get(id).mineCollisions();
-				stat[PATH_WALKED.ordinal()] = playerStats.get(id).pathWalked();
+				stat[TURNS.ordinal()] = playerStats.turnsPlayed();
+				stat[TARGET.ordinal()] = playerStats.targetedByShips()
+					+ playerStats.mineCollisions();
+				stat[HITS.ordinal()] = playerStats.hitsOnShips()
+					+ playerStats.damageMines();
+				stat[ROCKS.ordinal()] = playerStats.destroyedRocks();
+				stat[MINES.ordinal()] = playerStats.destroyedMines();
+				stat[CARDS.ordinal()] = playerStats.cardsPlayed();
+				stat[COLLISIONS.ordinal()] = playerStats.rockCollisions()
+					+ playerStats.mineCollisions();
+				stat[PATH_WALKED.ordinal()] = playerStats.pathWalked();
 				stats[i] = stat;
 				i++;
 			}
