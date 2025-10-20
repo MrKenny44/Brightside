@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.match.Setup;
+import org.online.LocalMatch;
 
 import java.util.HashMap;
 import java.util.List;
@@ -28,7 +29,7 @@ class SavingAndLoadingTest
 		// Rather than just a Match.
 		matchBeforeLoad = new MatchController(new Setup().build(), autoSave, 0);
 		matchBeforeLoad.saveMatch(devSave);
-		matchAfterLoad = new MatchController(devSave.load(), autoSave, 0);
+		matchAfterLoad = new MatchController(new LocalMatch(devSave.load()), autoSave, 0);
 	}
 
 	@AfterEach

@@ -14,6 +14,8 @@ import org.model.match.MatchSimulation;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.Waiting;
+import org.online.LocalMatch;
+import org.online.MatchProxy;
 import org.saveload.DummyPersistence;
 
 import java.util.List;
@@ -577,12 +579,12 @@ public class OngoingBoardStatisticsTest
     void if_player_does_not_play_a_move_in_turn_inactiveTurns_is_incremented()
     {
         ComputerPlayer inactive = new ClosedBot(new Waiting());
-        Match match = new Setup()
+        MatchProxy matchProxy = new Setup()
             .withHumanPlayers(1)
             .withComputerPlayers(List.of(inactive))
             .withStartingPlayer(inactive)
             .build();
-        MatchController controller = new MatchController(match, new DummyPersistence(), 0);
+        MatchController controller = new MatchController(matchProxy, new DummyPersistence(), 0);
         controller.startMatch();
         while(controller.currentPlayerIsComputer())
         {
@@ -933,7 +935,9 @@ public class OngoingBoardStatisticsTest
                 .build();
         MatchController controller
         	= new MatchController(
-        		szenario.getSimulation(),
+                new LocalMatch(
+                    szenario.getSimulation()
+                ),
         		new DummyPersistence(),
         		0);
         int playerID = szenario.getCurrentPlayer();
@@ -954,7 +958,11 @@ public class OngoingBoardStatisticsTest
             .draw(4)
             .build();
         MatchController controller
-        	= new MatchController(szenario.getSimulation(), new DummyPersistence(), 0);
+        	= new MatchController(
+                new LocalMatch(
+                    szenario.getSimulation()
+                )
+            , new DummyPersistence(), 0);
         int playerID = szenario.getCurrentPlayer();
         controller.startMatch();
         while (!controller.isMatchOver())

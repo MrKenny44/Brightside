@@ -29,6 +29,12 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
+	public Match match()
+	{
+		return match;
+	}
+
+	@Override
 	public Player activePlayerByID(int id)
 	{
 		return match.activePlayerByID(id);

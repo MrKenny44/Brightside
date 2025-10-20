@@ -6,6 +6,7 @@ import org.model.board.stats.BoardStatistics;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
+import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
 
@@ -15,6 +16,8 @@ import java.util.Optional;
 public interface MatchProxy
 {
 	void endTurn();
+
+	Match match();
 
 	Player activePlayerByID(int id);
 

@@ -7,6 +7,7 @@ import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.player.Player;
 import org.model.moves.ForwardMove;
+import org.online.MatchProxy;
 
 import java.util.List;
 
@@ -26,17 +27,17 @@ class MatchSimulationTest
     @Test
     void if_match_is_simulated_simulation_is_not_a_reference_of_match()
     {
-        Match match = createMatch();
-        matchSimulation.createSimulation(match);
+        MatchProxy matchProxy = createMatch();
+        matchSimulation.createSimulation(matchProxy.match());
         Match simulation = matchSimulation.getSimulation();
-        assertNotEquals(match, simulation);
+        assertNotEquals(matchProxy.match(), simulation);
     }
 
     @Test
     void when_calculating_all_possible_moves_having_fwd1_fwd2_steer_createMoveList_returns_four_moves()
     {
-        Match match = createMatch(new ForwardOne(), new Steer(), new ForwardTwo());
-        matchSimulation.createSimulation(match);
+        MatchProxy matchProxy = createMatch(new ForwardOne(), new Steer(), new ForwardTwo());
+        matchSimulation.createSimulation(matchProxy.match());
         List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertEquals(4, moves.size());
     }
@@ -44,8 +45,8 @@ class MatchSimulationTest
     @Test
     void when_calculating_all_possible_moves_having_ram_maneuver_broadsideLeft_createMoveList_returns_three_moves()
     {
-        Match match = createMatch(new Ram(), new Maneuver(), new BroadsideLeft());
-        matchSimulation.createSimulation(match);
+        MatchProxy matchProxy = createMatch(new Ram(), new Maneuver(), new BroadsideLeft());
+        matchSimulation.createSimulation(matchProxy.match());
         List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertEquals(3, moves.size());
     }
@@ -53,11 +54,11 @@ class MatchSimulationTest
     @Test
     void when_calculating_all_possible_moves_having_boardSideRight_and_valid_hook_createMoveList_returns_two_moves()
     {
-        Match match = createMatch(new BroadsideRight(), new Hook());
-        match.executeCheatMove(new ForwardTwo(), new ForwardMove(2));
-        match.endTurn();
+        MatchProxy matchProxy = createMatch(new BroadsideRight(), new Hook());
+        matchProxy.match().executeCheatMove(new ForwardTwo(), new ForwardMove(2));
+        matchProxy.endTurn();
 
-        matchSimulation.createSimulation(match);
+        matchSimulation.createSimulation(matchProxy.match());
         List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertEquals(2, moves.size());
     }
@@ -65,8 +66,8 @@ class MatchSimulationTest
     @Test
     void when_calculating_all_possible_moves_having_lay_mines_createMoveList_returns_all_possible_moves()
     {
-        Match match = createMatch(new LayMines());
-        matchSimulation.createSimulation(match);
+        MatchProxy matchProxy = createMatch(new LayMines());
+        matchSimulation.createSimulation(matchProxy.match());
         List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertEquals(10, moves.size());
     }
@@ -74,8 +75,8 @@ class MatchSimulationTest
     @Test
     void if_no_move_is_possible_createMoveList_returns_empty_list()
     {
-        Match match = createMatch(new Hook(), new Hook());
-        matchSimulation.createSimulation(match);
+        MatchProxy matchProxy = createMatch(new Hook(), new Hook());
+        matchSimulation.createSimulation(matchProxy.match());
         List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
         assertTrue(moves.isEmpty());
     }
@@ -83,8 +84,8 @@ class MatchSimulationTest
     @Test
     void when_playing_a_card_matchSimulation_finds_equivalent_and_removes_card_from_player_hand()
     {
-        Match match = createMatch(new ForwardOne());
-        matchSimulation.createSimulation(match);
+        MatchProxy matchProxy = createMatch(new ForwardOne());
+        matchSimulation.createSimulation(matchProxy.match());
         ForwardMove forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
 
@@ -97,8 +98,8 @@ class MatchSimulationTest
     @Test
     void if_played_card_is_not_in_hand_of_player_matchSimulation_does_not_execute_move_and_no_card_is_removed()
     {
-        Match match = createMatch(new ForwardOne());
-        matchSimulation.createSimulation(match);
+        MatchProxy matchProxy = createMatch(new ForwardOne());
+        matchSimulation.createSimulation(matchProxy.match());
         ForwardMove forwardMove = new ForwardMove(2);
         matchSimulation.executeMove(new ForwardTwo(), forwardMove);
 
@@ -108,7 +109,7 @@ class MatchSimulationTest
         assertFalse(hand.isEmpty());
     }
 
-    private Match createMatch(Card... cards)
+    private MatchProxy createMatch(Card... cards)
     {
         return new Setup()
                 .withHumanPlayers(2)

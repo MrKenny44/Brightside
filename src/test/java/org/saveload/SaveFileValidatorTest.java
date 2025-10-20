@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import org.model.match.Match;
 import org.model.match.Setup;
+import org.online.MatchProxy;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -98,9 +99,9 @@ class SaveFileValidatorTest
 	@Test
 	void loading_file_with_incomplete_data_should_return_false()
 	{
-		Match match = new Setup().build();
+		MatchProxy matchProxy = new Setup().build();
 		var deSerializer = new DeSerializer();
-		String json = deSerializer.serialize(match);
+		String json = deSerializer.serialize(matchProxy.match());
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
 		Set<String> keys = jsonObj.keySet();
@@ -123,9 +124,9 @@ class SaveFileValidatorTest
 	@Test
 	void loading_file_with_manipulated_data_should_return_false()
 	{
-		Match match = new Setup().build();
+		MatchProxy matchProxy = new Setup().build();
 		var deSerializer = new DeSerializer();
-		String json = deSerializer.serialize(match);
+		String json = deSerializer.serialize(matchProxy.match());
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
 		Set<String> keys = jsonObj.keySet();

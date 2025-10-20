@@ -10,6 +10,7 @@ import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ComputerPlayer;
 import org.model.player.Player;
+import org.online.MatchProxy;
 import org.saveload.DummyPersistence;
 import org.time.Stopwatch;
 
@@ -179,12 +180,12 @@ public class ComputerPlayerSimulation
 
     private MatchController setupMatchAndController()
     {
-        Match match = new Setup()
+        MatchProxy matchProxy = new Setup()
             .withComputerPlayers(selectedComputerPlayers)
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();
-        return new MatchController(match, new DummyPersistence(), 0);
+        return new MatchController(matchProxy, new DummyPersistence(), 0);
     }
 
     private void logHeader(int currentIteration)

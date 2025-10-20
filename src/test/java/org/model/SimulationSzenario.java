@@ -14,6 +14,7 @@ import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.match.MatchSimulation;
 import org.model.player.strategy.MaximizeGain;
+import org.online.MatchProxy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +28,7 @@ public class SimulationSzenario
     public SimulationSzenario(int playerCount, Card... startingLoadout)
     {
         matchSimulation = new MatchSimulation();
-        matchSimulation.createSimulation(createMatch(playerCount, startingLoadout));
+        matchSimulation.createSimulation(createMatch(playerCount, startingLoadout).match());
     }
 
     public SimulationSzenario(int playerCount,
@@ -36,7 +37,7 @@ public class SimulationSzenario
     {
         matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(createMatchWithStartingCPU(playerCount,
-                createCPUPlayers(cpuPlayersCount), startingLoadout));
+                createCPUPlayers(cpuPlayersCount), startingLoadout).match());
     }
 
     private List<ComputerPlayer> createCPUPlayers(int amount)
@@ -113,7 +114,7 @@ public class SimulationSzenario
     }
 
 
-    private Match createMatch(int playerCount, Card... cards)
+    private MatchProxy createMatch(int playerCount, Card... cards)
     {
         return new Setup()
                 .withBoard(Setup.MINIMUM_BOARD_LANE,Setup.MINIMUM_BOARD_PROGRESS)
@@ -123,7 +124,7 @@ public class SimulationSzenario
                 .build();
     }
 
-    private Match createMatchWithStartingCPU(int playerCount,
+    private MatchProxy createMatchWithStartingCPU(int playerCount,
                                              List<ComputerPlayer> computerPlayers,
                                              Card... cards)
     {

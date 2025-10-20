@@ -8,6 +8,7 @@ import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.*;
 import org.model.cards.*;
+import org.online.MatchProxy;
 import org.saveload.Persistence;
 import org.time.Alarm;
 
@@ -29,7 +30,7 @@ import java.util.*;
 public class MatchController
 {
 	// The actual match being played:
-	private final Match match;
+	private final MatchProxy matchProxy;
 	private boolean isPaused = false;
 
 	// Incomplete inputs from the users
@@ -52,13 +53,13 @@ public class MatchController
 	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
 	* Implementierungen eingesetzt werden.</p>
 	*/
-	public MatchController(Match match, Persistence autoSave)
+	public MatchController(MatchProxy matchProxy, Persistence autoSave)
 	{
-		this.match = match;
+		this.matchProxy = matchProxy;
 
-		this.matchCaretaker = new Caretaker(match);
+		this.matchCaretaker = new Caretaker(this.matchProxy.match());
 		this.autoSave = autoSave;
-		this.autoSave.save(match);
+		this.autoSave.save(this.matchProxy.match());
 
 		this.timeBetweenBotMoves
 			= new Alarm(
@@ -72,13 +73,13 @@ public class MatchController
 	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
 	* Implementierungen eingesetzt werden.</p>
 	*/
-	public MatchController(Match match, Persistence autosave, int botSchedulingDelayMS)
+	public MatchController(MatchProxy matchProxy, Persistence autosave, int botSchedulingDelayMS)
 	{
-		this.match = match;
+		this.matchProxy = matchProxy;
 
-		this.matchCaretaker = new Caretaker(match);
+		this.matchCaretaker = new Caretaker(matchProxy.match());
 		this.autoSave = autosave;
-		this.autoSave.save(match);
+		this.autoSave.save(matchProxy.match());
 
 		this.timeBetweenBotMoves
 			= new Alarm(
@@ -95,7 +96,7 @@ public class MatchController
 	{
 		if(currentPlayerIsComputer())
 		{
-			botWorker.startSelectingMoves(match);
+			botWorker.startSelectingMoves(matchProxy);
 			timeBetweenBotMoves.restart();
 		}
 	}
@@ -123,7 +124,7 @@ public class MatchController
 		{
 			var nextBotMove = scheduledBotMoves.removeFirst();
 
-			match.currentPlayerPlayCard(
+			matchProxy.currentPlayerPlayCard(
 				nextBotMove.chosenCard().orElseThrow(),
 				nextBotMove.targets());
 
@@ -146,11 +147,11 @@ public class MatchController
 		}
 
 		Coordinate[] targetsOfMove = ongoingMove.targets();
-		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
+		matchProxy.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
 		resetOngoingMove();
 		stopHoveringCard();
 
-		if(match.currentPlayerHasWon())
+		if(matchProxy.currentPlayerHasWon())
 		{
 			endTurn();
 		}
@@ -208,7 +209,7 @@ public class MatchController
 
 	public int numberMoves()
 	{
-		return match.numberMoves();
+		return matchProxy.numberMoves();
 	}
 
 	public void endTurn()
@@ -218,12 +219,12 @@ public class MatchController
 			return;
 		}
 
-		match.endTurn();
+		matchProxy.endTurn();
 
 		if(!isMatchOver())
 		{
-			matchCaretaker.saveState(match);
-			autoSave.save(match);
+			matchCaretaker.saveState(matchProxy.match());
+			autoSave.save(matchProxy.match());
 		}
 
 		resetOngoingMove();
@@ -235,18 +236,18 @@ public class MatchController
 
 	public void resetTurn()
 	{
-		matchCaretaker.restoreState(match);
+		matchCaretaker.restoreState(matchProxy.match());
 		resetOngoingMove();
 	}
 
 	public Map<Coordinate, Entity> board()
 	{
-		return match.board().boardLayout();
+		return matchProxy.board().boardLayout();
 	}
 
 	public Player currentPlayer()
 	{
-		return match.activePlayerByID(match.currentTurn());
+		return matchProxy.activePlayerByID(matchProxy.currentTurn());
 	}
 
 	public List<Card> currentHand()
@@ -270,9 +271,9 @@ public class MatchController
 	private List<Coordinate> possibleTargetsForCard(Card card)
 	{
 		return card.possibleTargets(
-			match.board(),
-			match.currentPlayerPosition(),
-			match.currentTurn());
+			matchProxy.board(),
+			matchProxy.currentPlayerPosition(),
+			matchProxy.currentTurn());
 	}
 
 	public Optional<Card> chosenCard()
@@ -282,17 +283,17 @@ public class MatchController
 
 	public boolean isMatchOver()
 	{
-		return match.isOver();
+		return matchProxy.isOver();
 	}
 
 	public List<Integer> winners()
 	{
-		return match.board().winners();
+		return matchProxy.board().winners();
 	}
 
 	public String getTranscript()
 	{
-		return match.transcribe();
+		return matchProxy.transcribe();
 	}
 
 	public boolean currentPlayerIsHuman()
@@ -307,17 +308,17 @@ public class MatchController
 
 	public int findPlayerIndex(int id)
 	{
-		return match.players().indexOf(match.activePlayerByID(id));
+		return matchProxy.players().indexOf(matchProxy.activePlayerByID(id));
 	}
 
 	public int findPlayerIndex(Player player)
 	{
-		return match.players().indexOf(player);
+		return matchProxy.players().indexOf(player);
 	}
 
 	public Player activePlayerByID(int id)
 	{
-		return match.activePlayerByID(id);
+		return matchProxy.activePlayerByID(id);
 	}
 
 	public void pauseMatch()
@@ -327,42 +328,42 @@ public class MatchController
 
 	public List<Integer> allActivePlayerIDs()
 	{
-		return match.activePlayers();
+		return matchProxy.activePlayers();
 	}
 
 	public int maxLane()
 	{
-		return match.maxLane();
+		return matchProxy.maxLane();
 	}
 
 	public int maxProgress()
 	{
-		return match.maxProgress();
+		return matchProxy.maxProgress();
 	}
 
 	public Optional<BoardStatistics> boardStatistics()
 	{
-		return match.boardStatistics();
+		return matchProxy.boardStatistics();
 	}
 
 	public Coordinate currentPlayerPosition()
 	{
-		return match.currentPlayerPosition();
+		return matchProxy.currentPlayerPosition();
 	}
 
 	void placeEntity(Coordinate position, Entity entity)
 	{
-		match.placeEntity(position, entity);
+		matchProxy.placeEntity(position, entity);
 	}
 
 	int currentTurn()
 	{
-		return match.currentTurn();
+		return matchProxy.currentTurn();
 	}
 
 	public int totalPlayerCount()
 	{
-		return match.players().size();
+		return matchProxy.players().size();
 	}
 
 	/**
@@ -372,16 +373,16 @@ public class MatchController
 	*/
 	public boolean saveMatch(Persistence saveState)
 	{
-		return saveState.save(match);
+		return saveState.save(matchProxy.match());
 	}
 
 	public int numberTurns()
 	{
-		return match.numberTurns();
+		return matchProxy.numberTurns();
 	}
 
 	public int numberRounds()
 	{
-		return match.numberRounds();
+		return matchProxy.numberRounds();
 	}
 }
