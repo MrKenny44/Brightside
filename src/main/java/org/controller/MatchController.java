@@ -1,10 +1,8 @@
 package org.controller;
 
 import org.memento.Caretaker;
-import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.OngoingBoardStatistics;
 import org.model.entities.Entity;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;

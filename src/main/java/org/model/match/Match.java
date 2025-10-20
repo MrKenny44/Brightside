@@ -7,7 +7,6 @@ import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.OngoingBoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.IncompleteMove;
