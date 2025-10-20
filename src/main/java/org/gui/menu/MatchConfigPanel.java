@@ -8,7 +8,6 @@ import org.bot_config.BotConfigElement;
 import org.bot_config.BotConfigLoader;
 import org.gui.windowing.WindowManager;
 import org.model.board.*;
-import org.model.board.stats.OngoingBoardStatistics;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
 import org.saveload.AutoSave;
