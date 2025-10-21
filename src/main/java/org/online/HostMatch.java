@@ -1,5 +1,6 @@
 package org.online;
 
+import org.de_serialization.DeSerializer;
 import org.memento.Caretaker;
 import org.model.board.Board;
 import org.model.board.Coordinate;
@@ -11,6 +12,7 @@ import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
 import org.online.rawnetwork.Connection;
+import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 
 import java.util.List;
@@ -18,13 +20,14 @@ import java.util.Optional;
 
 public class HostMatch implements MatchProxy
 {
-	private LocalMatch localMatch;
+	private Match match;
 	private Connection connection;
 
 	public HostMatch(Match match, Connection connection)
 	{
-		this.localMatch = new LocalMatch(match);
+		this.match = match;
 		this.connection = connection;
+		sendMatchInformation();
 	}
 
 	@Override
@@ -72,7 +75,7 @@ public class HostMatch implements MatchProxy
 	@Override
 	public Board board()
 	{
-		return null;
+		return match.board();
 	}
 
 	@Override
@@ -102,13 +105,13 @@ public class HostMatch implements MatchProxy
 	@Override
 	public List<Player> players()
 	{
-		return List.of();
+		return match.players();
 	}
 
 	@Override
 	public List<Integer> activePlayers()
 	{
-		return List.of();
+		return match.activePlayers();
 	}
 
 	@Override
@@ -156,13 +159,13 @@ public class HostMatch implements MatchProxy
 	@Override
 	public int maxLane()
 	{
-		return 0;
+		return match.maxLane();
 	}
 
 	@Override
 	public int maxProgress()
 	{
-		return 0;
+		return match.maxProgress();
 	}
 
 	@Override
@@ -175,5 +178,18 @@ public class HostMatch implements MatchProxy
 	public boolean currentPlayerHasWon()
 	{
 		return false;
+	}
+
+	private void sendMatchInformation()
+	{
+		DeSerializer deSerializer = new DeSerializer();
+		try
+		{
+			connection.sendLine(deSerializer.serialize(match));
+		}
+		catch(FaultyConnection _)
+		{
+			throw new RuntimeException();
+		}
 	}
 }

@@ -17,7 +17,7 @@ import java.util.Optional;
 
 public class LocalMatch implements MatchProxy
 {
-	private Match match;
+	private final Match match;
 
 	public LocalMatch(Match match)
 	{

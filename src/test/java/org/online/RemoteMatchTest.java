@@ -7,6 +7,8 @@ import org.model.match.Match;
 import org.model.match.Setup;
 import org.online.rawnetwork.InMemoryConnection;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 class RemoteMatchTest
 {
 	Match match;
@@ -27,11 +29,16 @@ class RemoteMatchTest
 		var connections = InMemoryConnection.createPair();
 		HostMatch host = new HostMatch(match, connections.e1());
 		ClientMatch client = new ClientMatch(connections.e2());
+		assertEquals(host.activePlayers(), client.activePlayers());
+		assertEquals(host.maxLane(), client.maxLane());
 	}
 
 	@BeforeEach
 	void setUp()
 	{
-		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
+		match = new Setup().withRockSpawner(new InactiveRockSpawner())
+			.withBoard(5,5)
+			.withHumanPlayers(3)
+			.build();
 	}
 }
