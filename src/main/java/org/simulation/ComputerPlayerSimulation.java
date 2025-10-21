@@ -3,14 +3,13 @@ package org.simulation;
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.OngoingBoardStatistics;
 import org.model.board.stats.PlayerStatistics;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ComputerPlayer;
 import org.model.player.Player;
-import org.online.MatchProxy;
+import org.online.LocalMatch;
 import org.saveload.DummyPersistence;
 import org.time.Stopwatch;
 
@@ -180,12 +179,12 @@ public class ComputerPlayerSimulation
 
     private MatchController setupMatchAndController()
     {
-        MatchProxy matchProxy = new Setup()
+        Match match = new Setup()
             .withComputerPlayers(selectedComputerPlayers)
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();
-        return new MatchController(matchProxy, new DummyPersistence(), 0);
+        return new MatchController(new LocalMatch(match), new DummyPersistence(), 0);
     }
 
     private void logHeader(int currentIteration)

@@ -10,7 +10,6 @@ import org.model.match.MatchSimulation;
 import org.model.match.Setup;
 import org.model.SimulationSzenario;
 import org.model.player.strategy.*;
-import org.online.MatchProxy;
 
 import java.util.List;
 
@@ -35,8 +34,8 @@ public class MoveTreeTest
     @Test
     void when_constructing_tree_tree_height_is_maximum_of_moves_played_consecutively()
     {
-        MatchProxy matchProxy = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
-        matchSim.createSimulation(matchProxy.match());
+        Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(3, moveTree.getTreeHeight(moveTree.getRoot()));
@@ -45,8 +44,8 @@ public class MoveTreeTest
     @Test
     void when_constructing_tree_number_of_root_children_is_equal_to_possible_moves_regarding_players_hand()
     {
-        MatchProxy matchProxy = createMatch(new ForwardOne(), new ForwardTwo(), new Steer());
-        matchSim.createSimulation(matchProxy.match());
+        Match match = createMatch(new ForwardOne(), new ForwardTwo(), new Steer());
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(4, moveTree.getRoot().children().size());
@@ -55,8 +54,8 @@ public class MoveTreeTest
     @Test
     void when_constructing_tree_number_of_child_node_children_is_equal_to_possible_moves_in_that_state()
     {
-        MatchProxy matchProxy = createMatch(new ForwardOne(), new ForwardTwo());
-        matchSim.createSimulation(matchProxy.match());
+        Match match = createMatch(new ForwardOne(), new ForwardTwo());
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
         MoveTreeNode child = moveTree.getRoot().children().getFirst();
@@ -66,8 +65,8 @@ public class MoveTreeTest
     @Test
     void when_no_moves_are_available_tree_height_is_zero()
     {
-        MatchProxy matchProxy = createMatch(new Hook(), new Hook(), new Hook());
-        matchSim.createSimulation(matchProxy.match());
+        Match match = createMatch(new Hook(), new Hook(), new Hook());
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(0, moveTree.getTreeHeight(moveTree.getRoot()));
@@ -76,8 +75,8 @@ public class MoveTreeTest
     @Test
     void if_root_is_null_tree_height_is_negative_one()
     {
-        MatchProxy matchProxy = createMatch();
-        matchSim.createSimulation(matchProxy.match());
+        Match match = createMatch();
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(-1, moveTree.getTreeHeight(null));
@@ -100,9 +99,9 @@ public class MoveTreeTest
     @Test
     void if_node_depth_reaches_highest_possible_sequential_moves_node_does_not_create_child_nodes()
     {
-        MatchProxy matchProxy = createMatch(new ForwardOne(), new ForwardOne(),
+        Match match = createMatch(new ForwardOne(), new ForwardOne(),
                 new ForwardOne(), new ForwardOne());
-        matchSim.createSimulation(matchProxy.match());
+        matchSim.createSimulation(match);
         matchSim.getSimulation()
                 .activePlayerByID(matchSim.getSimulation().currentTurn())
                 .loadout()
@@ -119,8 +118,8 @@ public class MoveTreeTest
     @Test
     void if_best_move_is_below_decision_threshold_no_moves_are_selected()
     {
-        MatchProxy matchProxy = createMatch(new ForwardOne());
-        matchSim.createSimulation(matchProxy.match());
+        Match match = createMatch(new ForwardOne());
+        matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder()
             .withDecisionThreshold(10)
             .build(matchSim, botStrategy);
@@ -162,7 +161,7 @@ public class MoveTreeTest
         assertTrue(score >= HeuristicEvaluation.winningScore);
     }
 
-    private MatchProxy createMatch(Card... cards)
+    private Match createMatch(Card... cards)
     {
         return new Setup()
                 .withBoard(5,12)

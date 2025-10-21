@@ -1,14 +1,15 @@
 package org.online;
 
+import org.memento.Caretaker;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.stats.BoardStatistics;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
-import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
+import org.saveload.Persistence;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +18,12 @@ public interface MatchProxy
 {
 	void endTurn();
 
-	Match match();
+	boolean saveState(Caretaker matchCaretaker);
+
+	boolean restoreState(Caretaker matchCaretaker);
+
+	boolean save(Persistence save);
+
 
 	Player activePlayerByID(int id);
 

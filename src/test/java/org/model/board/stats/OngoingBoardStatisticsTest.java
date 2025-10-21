@@ -15,7 +15,6 @@ import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.Waiting;
 import org.online.LocalMatch;
-import org.online.MatchProxy;
 import org.saveload.DummyPersistence;
 
 import java.util.List;
@@ -579,12 +578,12 @@ public class OngoingBoardStatisticsTest
     void if_player_does_not_play_a_move_in_turn_inactiveTurns_is_incremented()
     {
         ComputerPlayer inactive = new ClosedBot(new Waiting());
-        MatchProxy matchProxy = new Setup()
+        Match match = new Setup()
             .withHumanPlayers(1)
             .withComputerPlayers(List.of(inactive))
             .withStartingPlayer(inactive)
             .build();
-        MatchController controller = new MatchController(matchProxy, new DummyPersistence(), 0);
+        MatchController controller = new MatchController(new LocalMatch(match), new DummyPersistence(), 0);
         controller.startMatch();
         while(controller.currentPlayerIsComputer())
         {

@@ -56,10 +56,10 @@ public class MatchController
 	public MatchController(MatchProxy matchProxy, Persistence autoSave)
 	{
 		this.matchProxy = matchProxy;
-
-		this.matchCaretaker = new Caretaker(this.matchProxy.match());
+		this.matchCaretaker = new Caretaker();
+		matchProxy.saveState(matchCaretaker);
 		this.autoSave = autoSave;
-		this.autoSave.save(this.matchProxy.match());
+		matchProxy.save(autoSave);
 
 		this.timeBetweenBotMoves
 			= new Alarm(
@@ -73,13 +73,14 @@ public class MatchController
 	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
 	* Implementierungen eingesetzt werden.</p>
 	*/
-	public MatchController(MatchProxy matchProxy, Persistence autosave, int botSchedulingDelayMS)
+	public MatchController(MatchProxy matchProxy, Persistence autoSave, int botSchedulingDelayMS)
 	{
 		this.matchProxy = matchProxy;
 
-		this.matchCaretaker = new Caretaker(matchProxy.match());
-		this.autoSave = autosave;
-		this.autoSave.save(matchProxy.match());
+		this.matchCaretaker = new Caretaker();
+		matchProxy.saveState(matchCaretaker);
+		this.autoSave = autoSave;
+		matchProxy.save(autoSave);
 
 		this.timeBetweenBotMoves
 			= new Alarm(
@@ -223,8 +224,8 @@ public class MatchController
 
 		if(!isMatchOver())
 		{
-			matchCaretaker.saveState(matchProxy.match());
-			autoSave.save(matchProxy.match());
+			matchProxy.saveState(matchCaretaker);
+			matchProxy.save(autoSave);
 		}
 
 		resetOngoingMove();
@@ -236,7 +237,7 @@ public class MatchController
 
 	public void resetTurn()
 	{
-		matchCaretaker.restoreState(matchProxy.match());
+		matchProxy.restoreState(matchCaretaker);
 		resetOngoingMove();
 	}
 
@@ -373,7 +374,7 @@ public class MatchController
 	*/
 	public boolean saveMatch(Persistence saveState)
 	{
-		return saveState.save(matchProxy.match());
+		return matchProxy.save(saveState);
 	}
 
 	public int numberTurns()

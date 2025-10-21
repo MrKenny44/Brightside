@@ -99,9 +99,9 @@ class SaveFileValidatorTest
 	@Test
 	void loading_file_with_incomplete_data_should_return_false()
 	{
-		MatchProxy matchProxy = new Setup().build();
+		Match match = new Setup().build();
 		var deSerializer = new DeSerializer();
-		String json = deSerializer.serialize(matchProxy.match());
+		String json = deSerializer.serialize(match);
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
 		Set<String> keys = jsonObj.keySet();
@@ -124,9 +124,9 @@ class SaveFileValidatorTest
 	@Test
 	void loading_file_with_manipulated_data_should_return_false()
 	{
-		MatchProxy matchProxy = new Setup().build();
+		Match match = new Setup().build();
 		var deSerializer = new DeSerializer();
-		String json = deSerializer.serialize(matchProxy.match());
+		String json = deSerializer.serialize(match);
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
 		Set<String> keys = jsonObj.keySet();

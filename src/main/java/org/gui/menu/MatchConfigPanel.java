@@ -10,6 +10,7 @@ import org.gui.windowing.WindowManager;
 import org.model.board.*;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
+import org.online.LocalMatch;
 import org.saveload.AutoSave;
 
 import javax.swing.*;
@@ -493,13 +494,15 @@ public class MatchConfigPanel extends JPanel
     {
 		this.windowManager.startNewGame(
 			new MatchController(
-				new Setup()
-					.withBoard(this.lanes, this.progress)
-					.withHumanPlayers(this.playerAmount)
-					.withComputerPlayers(this.computerPlayerList)
-					.withRockSpawner(this.rockSpawner)
-					.withRandomizedTurnOrder(this.randomizedTurnOrder)
-					.build(),
+                new LocalMatch(
+                    new Setup()
+                        .withBoard(this.lanes, this.progress)
+                        .withHumanPlayers(this.playerAmount)
+                        .withComputerPlayers(this.computerPlayerList)
+                        .withRockSpawner(this.rockSpawner)
+                        .withRandomizedTurnOrder(this.randomizedTurnOrder)
+                        .build()
+                ),
 				new AutoSave()
 			)
 		);

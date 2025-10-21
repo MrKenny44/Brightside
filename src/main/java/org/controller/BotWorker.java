@@ -1,6 +1,5 @@
 package org.controller;
 
-import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.online.MatchProxy;
 

@@ -14,6 +14,8 @@ public class Caretaker
 {
 	private Memento memento;
 
+	public Caretaker(){}
+
 	public Caretaker(MementoOriginator originator)
 	{
 		saveState(originator);

@@ -28,7 +28,7 @@ public class SimulationSzenario
     public SimulationSzenario(int playerCount, Card... startingLoadout)
     {
         matchSimulation = new MatchSimulation();
-        matchSimulation.createSimulation(createMatch(playerCount, startingLoadout).match());
+        matchSimulation.createSimulation(createMatch(playerCount, startingLoadout));
     }
 
     public SimulationSzenario(int playerCount,
@@ -37,7 +37,7 @@ public class SimulationSzenario
     {
         matchSimulation = new MatchSimulation();
         matchSimulation.createSimulation(createMatchWithStartingCPU(playerCount,
-                createCPUPlayers(cpuPlayersCount), startingLoadout).match());
+                createCPUPlayers(cpuPlayersCount), startingLoadout));
     }
 
     private List<ComputerPlayer> createCPUPlayers(int amount)
@@ -114,7 +114,7 @@ public class SimulationSzenario
     }
 
 
-    private MatchProxy createMatch(int playerCount, Card... cards)
+    private Match createMatch(int playerCount, Card... cards)
     {
         return new Setup()
                 .withBoard(Setup.MINIMUM_BOARD_LANE,Setup.MINIMUM_BOARD_PROGRESS)
@@ -124,7 +124,7 @@ public class SimulationSzenario
                 .build();
     }
 
-    private MatchProxy createMatchWithStartingCPU(int playerCount,
+    private Match createMatchWithStartingCPU(int playerCount,
                                              List<ComputerPlayer> computerPlayers,
                                              Card... cards)
     {

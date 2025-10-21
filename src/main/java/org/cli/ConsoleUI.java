@@ -8,6 +8,7 @@ import org.model.match.Setup;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
+import org.online.LocalMatch;
 import org.saveload.AutoSave;
 import org.cli.Menu.NamedOption;
 import org.cli.Menu.Option;
@@ -42,12 +43,14 @@ public class ConsoleUI
         players.add(player5);
 
     	controller = new MatchController(
-			new Setup()
-                .withHumanPlayers(1)
-                .withComputerPlayers(players)
-                .withRockSpawner(new MeanRockSpawner())
-                .build(),
-                new AutoSave());
+			new LocalMatch(
+				new Setup()
+					.withHumanPlayers(1)
+					.withComputerPlayers(players)
+					.withRockSpawner(new MeanRockSpawner())
+					.build()
+			),
+			new AutoSave());
 
         this.formatter = new BrightsideFormatter(controller);
 		this.printer = new PrintStream(System.out, true, StandardCharsets.UTF_8);

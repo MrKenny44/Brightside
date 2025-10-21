@@ -11,8 +11,6 @@ import org.model.cards.*;
 import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
-import org.online.LocalMatch;
-import org.online.MatchProxy;
 
 /**
  * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen.</p>
@@ -51,7 +49,7 @@ public class Setup
      *
      * @return Das fertige Match
      */
-    public MatchProxy build()
+    public Match build()
     {
         if(players.size() <= 1)
         {
@@ -86,7 +84,7 @@ public class Setup
             reorderPlayers();
         }
 
-        return new LocalMatch( new Match(startingLoadout, players, board, currentPlayer));
+        return new Match(startingLoadout, players, board, currentPlayer);
     }
 
     /**

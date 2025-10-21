@@ -1,5 +1,6 @@
 package org.online;
 
+import org.memento.Caretaker;
 import org.model.board.Board;
 import org.model.board.Coordinate;
 import org.model.board.stats.BoardStatistics;
@@ -9,6 +10,7 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
+import org.saveload.Persistence;
 
 import java.util.List;
 import java.util.Optional;
@@ -29,9 +31,24 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public Match match()
+	public boolean saveState(Caretaker matchCaretaker)
 	{
-		return match;
+		matchCaretaker.saveState(match);
+		return true;
+	}
+
+	@Override
+	public boolean restoreState(Caretaker matchCaretaker)
+	{
+		matchCaretaker.restoreState(match);
+		return true;
+	}
+
+	@Override
+	public boolean save(Persistence save)
+	{
+		save.save(match);
+		return true;
 	}
 
 	@Override

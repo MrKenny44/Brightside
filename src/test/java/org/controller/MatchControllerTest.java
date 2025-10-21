@@ -34,7 +34,7 @@ class MatchControllerTest
 	void setUp()
 	{
 		matchController = new MatchController(
-                new Setup().withRockSpawner(new InactiveRockSpawner()).build(),
+				new LocalMatch(new Setup().withRockSpawner(new InactiveRockSpawner()).build()),
                 new DummyPersistence(),
                 0
         );
@@ -162,11 +162,13 @@ class MatchControllerTest
 		List<ComputerPlayer> players = new ArrayList<>();
 		players.add(cpu);
 		matchController = new MatchController(
+			new LocalMatch(
                 new Setup()
 					.withHumanPlayers(1)
 					.withComputerPlayers(players)
 					.withStartingPlayer(cpu)
-					.build(),
+					.build()
+			),
 				new DummyPersistence(),
 				0
         );

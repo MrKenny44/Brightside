@@ -8,7 +8,6 @@ import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
 import org.model.player.strategy.MaximizeGain;
-import org.online.MatchProxy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -86,8 +85,8 @@ public class SetupTest
 	@Test
 	void building_with_transcription_should_initialize_transcription()
 	{
-		MatchProxy matchProxy = setup.build();
-		assertNotNull(matchProxy.transcribe());
+		Match match = setup.build();
+		assertNotNull(match.transcribe());
 	}
 
 	@Test
@@ -95,7 +94,7 @@ public class SetupTest
 	{
 		int maxLane = 1;
 		int maxProgress = 20;
-		MatchProxy match = setup.withBoard(maxLane,maxProgress).build();
+		Match match = setup.withBoard(maxLane,maxProgress).build();
 		assertEquals(Setup.MINIMUM_BOARD_LANE, match.board().maxLane());
 		assertEquals(maxProgress, match.board().maxProgress());
 	}
@@ -105,7 +104,7 @@ public class SetupTest
 	{
 		int maxLane = 10;
 		int maxProgress = 1;
-		MatchProxy match = setup.withBoard(maxLane,maxProgress).build();
+		Match match = setup.withBoard(maxLane,maxProgress).build();
 		assertEquals(maxLane, match.board().maxLane());
 		assertEquals(Setup.MINIMUM_BOARD_PROGRESS, match.board().maxProgress());
 	}
@@ -113,7 +112,7 @@ public class SetupTest
 	@Test
 	void multiple_calls_of_with_players_should_increase_players_list()
 	{
-		MatchProxy match = setup.withHumanPlayers(3).withHumanPlayers(4).build();
+		Match match = setup.withHumanPlayers(3).withHumanPlayers(4).build();
 		assertEquals(7, match.players().size());
 	}
 
@@ -122,7 +121,7 @@ public class SetupTest
 	{
 		List<Card> cards1= List.of(new BroadsideLeft(), new Ram(), new ForwardOne(), new Maneuver(), new Hook());
 		List<Card> cards2= List.of(new Steer(), new ForwardOne());
-		MatchProxy match = setup.withStartingCards(cards1).withStartingCards(cards2).build();
+		Match match = setup.withStartingCards(cards1).withStartingCards(cards2).build();
 		assertEquals(cards2, match.startingLoadout());
 	}
 
@@ -135,7 +134,7 @@ public class SetupTest
 		players.add(new HumanPlayer(43, new Loadout(List.of())));
 		players.add(new HumanPlayer(44, new Loadout(List.of())));
 
-		MatchProxy match = setup
+		Match match = setup
 				.withHumanPlayers(players)
 				.withStartingPlayer(setup.players.get(1))
 				.withStartingPlayer(p).build();
@@ -146,7 +145,7 @@ public class SetupTest
 	@Test
 	void multiple_calls_of_with_board_should_set_last_call()
 	{
-		MatchProxy match = setup.withBoard(7,20)
+		Match match = setup.withBoard(7,20)
                 .withBoard(Setup.MINIMUM_BOARD_LANE,Setup.MINIMUM_BOARD_PROGRESS)
                 .build();
 		assertEquals(Setup.MINIMUM_BOARD_LANE, match.board().maxLane());
@@ -160,21 +159,21 @@ public class SetupTest
 		computerPlayers.add(new ClosedBot(1000, new MaximizeGain()));
 		computerPlayers.add(new ClosedBot(1001, new MaximizeGain()));
 
-		MatchProxy match = setup.withHumanPlayers(2).withComputerPlayers(computerPlayers).build();
+		Match match = setup.withHumanPlayers(2).withComputerPlayers(computerPlayers).build();
 		assertEquals(4, match.players().size());
 	}
 
 	@Test
 	void after_shuffling_of_players_list_starting_player_is_first_in_list()
 	{
-		MatchProxy match = setup.withHumanPlayers(5).build();
+		Match match = setup.withHumanPlayers(5).build();
 		assertEquals(match.currentTurn(), match.players().getFirst().getPlayerID());
 	}
 
 	@Test
 	void adding_too_many_players_changes_the_board_maxLane()
 	{
-		MatchProxy match = setup.withBoard(Setup.MINIMUM_BOARD_LANE, Setup.MINIMUM_BOARD_PROGRESS)
+		Match match = setup.withBoard(Setup.MINIMUM_BOARD_LANE, Setup.MINIMUM_BOARD_PROGRESS)
                 .withHumanPlayers(20)
                 .build();
 		assertEquals(match.players().size(), match.board().maxLane());

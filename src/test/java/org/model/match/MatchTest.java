@@ -14,7 +14,6 @@ import org.model.moves.RamMove;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
 import org.model.cards.ForwardTwo;
-import org.online.MatchProxy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,13 +22,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MatchTest
 {
-	MatchProxy matchProxy;
+	Match match;
 
 
 	@BeforeEach
 	void setUp()
 	{
-		matchProxy = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
+		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
 	}
 
 	@Test
@@ -197,18 +196,18 @@ class MatchTest
 	@Test
 	void ending_a_turn_counts_toward_the_number_of_recorded_turns()
 	{
-		int correct = (matchProxy.numberTurns() + 1) % matchProxy.activePlayers().size();
-		matchProxy.endTurn();
-		int numberAfter = matchProxy.numberTurns();
+		int correct = (match.numberTurns() + 1) % match.activePlayers().size();
+		match.endTurn();
+		int numberAfter = match.numberTurns();
 		assertEquals(correct, numberAfter);
 	}
 
 	@Test
 	void ending_a_turn_results_in_the_next_player_having_the_turn()
 	{
-		int player1 = matchProxy.currentTurn();
-		matchProxy.endTurn();
-		int player2 = matchProxy.currentTurn();
+		int player1 = match.currentTurn();
+		match.endTurn();
+		int player2 = match.currentTurn();
 		assertNotEquals(player1, player2);
 	}
 
@@ -238,7 +237,7 @@ class MatchTest
 
 		int currentPlayerBefore = testedMatch.currentTurn();
 		var move = new CheatSkipToFinishLine();
-		testedMatch.match().executeCheatMove(new ForwardOne(), move);
+		testedMatch.executeCheatMove(new ForwardOne(), move);
 		int currentPlayerAfter = testedMatch.currentTurn();
 		assertNotEquals(currentPlayerBefore, currentPlayerAfter);
 	}
@@ -246,18 +245,18 @@ class MatchTest
 	@Test
 	void transcription_when_enabled_is_available_after_move()
 	{
-		matchProxy = new Setup().build();
-		matchProxy.match().executeCheatMove(new ForwardTwo(), new ForwardMove(2));
-		assertNotEquals("", matchProxy.transcribe());
+		match = new Setup().build();
+		match.executeCheatMove(new ForwardTwo(), new ForwardMove(2));
+		assertNotEquals("", match.transcribe());
 	}
 
 	@Test
 	void loading_memento_should_return_correct_state()
 	{
-		MatchMemento matchMemento = (MatchMemento) matchProxy.match().stateInMemento();
+		MatchMemento matchMemento = (MatchMemento) match.stateInMemento();
 		String json = matchMemento.getState();
-		matchProxy.match().stateFromMemento(matchMemento);
-		MatchMemento matchMemento2 = (MatchMemento) matchProxy.match().stateInMemento();
+		match.stateFromMemento(matchMemento);
+		MatchMemento matchMemento2 = (MatchMemento) match.stateInMemento();
 		String json2 = matchMemento2.getState();
 		assertEquals(json, json2);
 	}
@@ -265,9 +264,9 @@ class MatchTest
 	@Test
 	void a_winning_player_is_no_longer_an_active_player()
 	{
-		int activePLayer = matchProxy.currentTurn();
-		matchProxy.match().executeCheatMove(new ForwardOne(), new ForwardMove(matchProxy.board().maxProgress()));
-		assertFalse(matchProxy.activePlayers().contains(activePLayer));
+		int activePLayer = match.currentTurn();
+		match.executeCheatMove(new ForwardOne(), new ForwardMove(match.board().maxProgress()));
+		assertFalse(match.activePlayers().contains(activePLayer));
 	}
 
 	@Test
@@ -280,8 +279,8 @@ class MatchTest
 			.withRockSpawner(new InactiveRockSpawner())
 			.build();
 
-		testedMatch.match().executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
-		testedMatch.match().executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
+		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
+		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
 		assertTrue(testedMatch.isOver());
 	}
 
@@ -289,37 +288,37 @@ class MatchTest
 	@Test
 	void ramming_another_player_into_goal_should_let_them_win()
 	{
-		int player = matchProxy.currentTurn();
-		matchProxy.match().executeCheatMove(new ForwardOne(), new ForwardMove(
-			matchProxy.board().maxProgress()-1));
-		Coordinate player1 = matchProxy.currentPlayerPosition();
-		matchProxy.endTurn();
-		matchProxy.match().executeCheatMove(new ForwardOne(), new ForwardMove(
-			matchProxy.board().maxProgress()-2));
-		matchProxy.match().executeCheatMove(new Ram(), new RamMove(player1));
-		assertFalse(matchProxy.activePlayers().contains(player));
+		int player = match.currentTurn();
+		match.executeCheatMove(new ForwardOne(), new ForwardMove(
+			match.board().maxProgress()-1));
+		Coordinate player1 = match.currentPlayerPosition();
+		match.endTurn();
+		match.executeCheatMove(new ForwardOne(), new ForwardMove(
+			match.board().maxProgress()-2));
+		match.executeCheatMove(new Ram(), new RamMove(player1));
+		assertFalse(match.activePlayers().contains(player));
 	}
 
 	@Test
 	void an_active_player_can_be_found_by_their_id()
 	{
-		Player actualPlayer = matchProxy.activePlayerByID(matchProxy.currentTurn());
-		assertEquals(matchProxy.currentTurn(), actualPlayer.getPlayerID());
+		Player actualPlayer = match.activePlayerByID(match.currentTurn());
+		assertEquals(match.currentTurn(), actualPlayer.getPlayerID());
 	}
 
 	@Test
 	void if_player_id_is_not_present_find_player_in_actives_returns_null()
 	{
 		int notAPlayer = 452342342;
-		Player actualPlayer = matchProxy.activePlayerByID(notAPlayer);
+		Player actualPlayer = match.activePlayerByID(notAPlayer);
 		assertNull(actualPlayer);
 	}
 
 	@Test
 	void if_player_id_is_present_find_player_by_id_finds_player()
 	{
-		Player actualPlayer = matchProxy.activePlayerByID(matchProxy.currentTurn());
-		Player player = matchProxy.activePlayerByID(actualPlayer.getPlayerID());
+		Player actualPlayer = match.activePlayerByID(match.currentTurn());
+		Player player = match.activePlayerByID(actualPlayer.getPlayerID());
 		assertEquals(actualPlayer, player);
 	}
 
@@ -327,7 +326,7 @@ class MatchTest
 	void if_player_id_is_not_present_find_player_by_id_returns_null()
 	{
 		int notAPlayer = 452342342;
-		Player player = matchProxy.activePlayerByID(notAPlayer);
+		Player player = match.activePlayerByID(notAPlayer);
 		assertNull(player);
 	}
 }
