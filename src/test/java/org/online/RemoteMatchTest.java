@@ -5,9 +5,11 @@ import org.junit.jupiter.api.Test;
 import org.model.board.InactiveRockSpawner;
 import org.model.match.Match;
 import org.model.match.Setup;
+import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.InMemoryConnection;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 class RemoteMatchTest
 {
@@ -27,8 +29,17 @@ class RemoteMatchTest
 	void when_the_host_starts_a_match_the_connected_client_has_the_same_state()
 	{
 		var connections = InMemoryConnection.createPair();
-		HostMatch host = new HostMatch(match, connections.e1());
-		ClientMatch client = new ClientMatch(connections.e2());
+		MatchProxy host = new HostMatch(match, connections.e1());
+		MatchProxy client = new ClientMatch(connections.e2());
+		try(host; client)
+		{
+			client.refreshRemote();
+		}
+		catch(FaultyConnection _)
+		{
+			fail();
+		}
+
 		assertEquals(host.activePlayers(), client.activePlayers());
 		assertEquals(host.maxLane(), client.maxLane());
 	}

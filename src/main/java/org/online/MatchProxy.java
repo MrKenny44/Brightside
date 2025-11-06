@@ -9,12 +9,13 @@ import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
+import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface MatchProxy
+public interface MatchProxy extends AutoCloseable
 {
 	void endTurn();
 
@@ -66,4 +67,9 @@ public interface MatchProxy
 	void placeEntity(Coordinate position, Entity entity);
 
 	boolean currentPlayerHasWon();
+
+	void refreshRemote() throws FaultyConnection;
+
+	@Override
+	void close() throws FaultyConnection;
 }

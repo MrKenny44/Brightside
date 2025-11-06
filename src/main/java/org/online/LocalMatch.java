@@ -10,6 +10,7 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
+import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 
 import java.util.List;
@@ -175,5 +176,17 @@ public class LocalMatch implements MatchProxy
 	public boolean currentPlayerHasWon()
 	{
 		return match.currentPlayerHasWon();
+	}
+
+	@Override
+	public void refreshRemote() throws FaultyConnection
+	{
+
+	}
+
+	@Override
+	public void close() throws FaultyConnection
+	{
+
 	}
 }

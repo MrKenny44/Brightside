@@ -12,21 +12,21 @@ import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
 import org.online.rawnetwork.Connection;
+import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public class ClientMatch implements MatchProxy
 {
 	private Match match;
-	private Connection connection;
+	private final ConnectionListener connection;
+	private final DeSerializer deSerializer = new DeSerializer();
 
 	public ClientMatch(Connection connection)
 	{
-		this.connection = connection;
-		reciveMatchInformations();
+		this.connection = new ConnectionListener(connection);
 	}
 
 	@Override
@@ -179,16 +179,21 @@ public class ClientMatch implements MatchProxy
 		return false;
 	}
 
-	private void reciveMatchInformations()
+	@Override
+	public void refreshRemote() throws FaultyConnection
 	{
-		DeSerializer deSerializer = new DeSerializer();
-		try
+		while(match == null)
 		{
-			match = deSerializer.deserialize(connection.readLine());
+			for(var message : connection.receivedMessages())
+			{
+				match = deSerializer.deserialize(message);
+			}
 		}
-		catch(FaultyConnection _)
-		{
+	}
 
-		}
+	@Override
+	public void close() throws FaultyConnection
+	{
+		connection.close();
 	}
 }
