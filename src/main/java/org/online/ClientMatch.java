@@ -32,43 +32,43 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public void endTurn()
 	{
-
+		match.endTurn();
 	}
 
 	@Override
-	public boolean saveState(Caretaker matchCaretaker)
+	public void saveState(Caretaker matchCaretaker)
 	{
-		return false;
+		matchCaretaker.saveState(match);
 	}
 
 	@Override
-	public boolean restoreState(Caretaker matchCaretaker)
+	public void restoreState(Caretaker matchCaretaker)
 	{
-		return false;
+		matchCaretaker.restoreState(match);
 	}
 
 	@Override
 	public boolean save(Persistence save)
 	{
-		return false;
+		return save.save(match);
 	}
 
 	@Override
 	public Player activePlayerByID(int id)
 	{
-		return null;
+		return match.activePlayerByID(id);
 	}
 
 	@Override
 	public Coordinate currentPlayerPosition()
 	{
-		return null;
+		return match.currentPlayerPosition();
 	}
 
 	@Override
 	public int currentTurn()
 	{
-		return 0;
+		return match.currentTurn();
 	}
 
 	@Override
@@ -80,25 +80,25 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public String transcribe()
 	{
-		return "";
+		return match.transcribe();
 	}
 
 	@Override
 	public int numberMoves()
 	{
-		return 0;
+		return match.numberMoves();
 	}
 
 	@Override
 	public int numberTurns()
 	{
-		return 0;
+		return match.numberTurns();
 	}
 
 	@Override
 	public int numberRounds()
 	{
-		return 0;
+		return match.numberRounds();
 	}
 
 	@Override
@@ -116,43 +116,43 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public List<Card> startingLoadout()
 	{
-		return List.of();
+		return match.startingLoadout();
 	}
 
 	@Override
 	public boolean isOver()
 	{
-		return false;
+		return match.isOver();
 	}
 
 	@Override
 	public Optional<BoardStatistics> boardStatistics()
 	{
-		return Optional.empty();
+		return match.boardStatistics();
 	}
 
 	@Override
 	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
 	{
-
+		match.currentPlayerPlayCard(playedCard, targets);
 	}
 
 	@Override
 	public List<IncompleteMove> selectBotMoves()
 	{
-		return List.of();
+		return match.selectBotMoves();
 	}
 
 	@Override
 	public Optional<Ship> shipAtCoordinate(Coordinate coordinate)
 	{
-		return Optional.empty();
+		return match.shipAtCoordinate(coordinate);
 	}
 
 	@Override
 	public int currentPlayerHandSize()
 	{
-		return 0;
+		return match.currentPlayerHandSize();
 	}
 
 	@Override
@@ -170,30 +170,32 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public void placeEntity(Coordinate position, Entity entity)
 	{
-
+		match.placeEntity(position, entity);
 	}
 
 	@Override
 	public boolean currentPlayerHasWon()
 	{
-		return false;
+		return match.currentPlayerHasWon();
 	}
 
 	@Override
 	public void refreshRemote() throws FaultyConnection
 	{
-		while(match == null)
+		do
 		{
 			for(var message : connection.receivedMessages())
 			{
 				match = deSerializer.deserialize(message);
 			}
 		}
+		while(match == null);
 	}
 
 	@Override
 	public void close() throws FaultyConnection
 	{
 		connection.close();
+		refreshRemote();
 	}
 }

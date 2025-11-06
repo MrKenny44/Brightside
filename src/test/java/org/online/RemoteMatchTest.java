@@ -2,21 +2,23 @@ package org.online;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.model.board.Coordinate;
+import org.model.board.Direction;
 import org.model.board.InactiveRockSpawner;
+import org.model.cards.ForwardOne;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.InMemoryConnection;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class RemoteMatchTest
 {
-	Match match;
+	private Match match;
 
-	// Host gibt Start vor, übernimmt Client?
-	// Host macht Zug, übernimmt Client?
 	// Client macht gültigen Zug, übernimmt Host?
 	// Client macht einen ungültigen Zug, blockiert Host?
 	// Client macht gültigen Zug, ändert sich Zustand von Client durch Host?
@@ -28,20 +30,32 @@ class RemoteMatchTest
 	@Test
 	void when_the_host_starts_a_match_the_connected_client_has_the_same_state()
 	{
-		var connections = InMemoryConnection.createPair();
-		MatchProxy host = new HostMatch(match, connections.e1());
-		MatchProxy client = new ClientMatch(connections.e2());
-		try(host; client)
-		{
-			client.refreshRemote();
-		}
-		catch(FaultyConnection _)
-		{
-			fail();
-		}
+		testHostAndClient(
+			(_, _) -> {},
+			(host, client) ->
+			{
+				assertEquals(host.activePlayers(), client.activePlayers());
+				assertEquals(host.maxLane(), client.maxLane());
+			}
+		);
+	}
 
-		assertEquals(host.activePlayers(), client.activePlayers());
-		assertEquals(host.maxLane(), client.maxLane());
+	@Test
+	void when_the_host_makes_a_move_the_connected_client_updates_their_state()
+	{
+		var previousPosition = match.currentPlayerPosition();
+		var targetPosition = previousPosition.plus(Direction.FORWARD);
+		var targets = new Coordinate[]{targetPosition};
+
+		testHostAndClient(
+			(host, _) ->
+				host.currentPlayerPlayCard(new ForwardOne(), targets),
+			(_, client) ->
+			{
+				assertTrue(client.shipAtCoordinate(previousPosition).isEmpty());
+				assertTrue(client.shipAtCoordinate(targetPosition).isPresent());
+			}
+		);
 	}
 
 	@BeforeEach
@@ -49,7 +63,33 @@ class RemoteMatchTest
 	{
 		match = new Setup().withRockSpawner(new InactiveRockSpawner())
 			.withBoard(5,5)
-			.withHumanPlayers(3)
+			.withStartingCards(List.of(new ForwardOne()))
+			.withHumanPlayers(2)
 			.build();
+	}
+
+	private void testHostAndClient(RemoteGameSequence sequence, RemoteGameSequence afterClosing)
+	{
+		var connections = InMemoryConnection.createPair();
+		MatchProxy host = new HostMatch(match, connections.e1());
+		MatchProxy client = new ClientMatch(connections.e2());
+
+		try(client; host)
+		{
+			sequence.walkThrough(host, client);
+		}
+		catch(FaultyConnection _)
+		{
+			fail();
+		}
+
+		try
+		{
+			afterClosing.walkThrough(host, client);
+		}
+		catch(FaultyConnection _)
+		{
+			fail();
+		}
 	}
 }

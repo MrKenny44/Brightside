@@ -32,24 +32,21 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public boolean saveState(Caretaker matchCaretaker)
+	public void saveState(Caretaker matchCaretaker)
 	{
 		matchCaretaker.saveState(match);
-		return true;
 	}
 
 	@Override
-	public boolean restoreState(Caretaker matchCaretaker)
+	public void restoreState(Caretaker matchCaretaker)
 	{
 		matchCaretaker.restoreState(match);
-		return true;
 	}
 
 	@Override
 	public boolean save(Persistence save)
 	{
-		save.save(match);
-		return true;
+		return save.save(match);
 	}
 
 	@Override

@@ -19,9 +19,9 @@ public interface MatchProxy extends AutoCloseable
 {
 	void endTurn();
 
-	boolean saveState(Caretaker matchCaretaker);
+	void saveState(Caretaker matchCaretaker);
 
-	boolean restoreState(Caretaker matchCaretaker);
+	void restoreState(Caretaker matchCaretaker);
 
 	boolean save(Persistence save);
 

@@ -1,7 +1,6 @@
 package org.model.board;
 
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.OngoingBoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
