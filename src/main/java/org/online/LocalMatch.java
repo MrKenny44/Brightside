@@ -182,6 +182,12 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
+	public boolean hasTurn()
+	{
+		return true;
+	}
+
+	@Override
 	public void close() throws FaultyConnection
 	{
 

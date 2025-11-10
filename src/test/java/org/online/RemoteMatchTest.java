@@ -27,6 +27,17 @@ class RemoteMatchTest
 	// Wiederherstellen funktioniert nicht bei einem nicht lokalen Spiel!!!!!!!!!!
 
 	// Host gibt Start vor, übernimmt Client?
+
+	@BeforeEach
+	void setUp()
+	{
+		match = new Setup().withRockSpawner(new InactiveRockSpawner())
+			.withBoard(5,5)
+			.withStartingCards(List.of(new ForwardOne()))
+			.withHumanPlayers(2)
+			.build();
+	}
+
 	@Test
 	void when_the_host_starts_a_match_the_connected_client_has_the_same_state()
 	{
@@ -58,15 +69,58 @@ class RemoteMatchTest
 		);
 	}
 
-	@BeforeEach
-	void setUp()
+	/*
+	@Test
+	void when_the_client_makes_a_move_while_its_their_turn_it_succeeds()
 	{
-		match = new Setup().withRockSpawner(new InactiveRockSpawner())
-			.withBoard(5,5)
-			.withStartingCards(List.of(new ForwardOne()))
-			.withHumanPlayers(2)
-			.build();
+		var previousPosition = match.coordinateOfPlayer(1);
+		var targetPosition = previousPosition.plus(Direction.FORWARD);
+		var targets = new Coordinate[]{targetPosition};
+
+		testHostAndClient(
+			(host, client) ->
+			{
+				client.refreshRemote();
+				host.endTurn();
+				while(!client.hasTurn())
+				{
+					client.refreshRemote();
+				}
+				client.currentPlayerPlayCard(new ForwardOne(), targets);
+			},
+			(host, _) ->
+			{
+
+				assertTrue(host.shipAtCoordinate(previousPosition).isEmpty());
+				assertTrue(host.shipAtCoordinate(targetPosition).isPresent());
+			}
+		);
 	}
+
+	*/
+
+	@Test
+	void when_the_client_makes_a_move_outside_of_its_turn_it_fails()
+	{
+		var previousPosition = match.coordinateOfPlayer(1);
+		var targetPosition = previousPosition.plus(Direction.FORWARD);
+		var targets = new Coordinate[]{targetPosition};
+
+		testHostAndClient(
+			(_, client) ->
+			{
+				client.refreshRemote();
+				client.currentPlayerPlayCard(new ForwardOne(), targets);
+			},
+			(host, _) ->
+			{
+
+				assertTrue(host.shipAtCoordinate(previousPosition).isPresent());
+				assertTrue(host.shipAtCoordinate(targetPosition).isEmpty());
+			}
+		);
+	}
+
 
 	private void testHostAndClient(RemoteGameSequence sequence, RemoteGameSequence afterClosing)
 	{
@@ -93,3 +147,5 @@ class RemoteMatchTest
 		}
 	}
 }
+
+

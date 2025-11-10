@@ -15,13 +15,14 @@ import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
+import org.util.UnderConstruction;
 
 import java.util.List;
 import java.util.Optional;
 
 public class HostMatch implements MatchProxy
 {
-	private final DeSerializer deSerializer = new DeSerializer();
+	private final DeSerializer deSerializer;
 	private final Match match;
 	private final ConnectionListener connection;
 
@@ -29,7 +30,8 @@ public class HostMatch implements MatchProxy
 	{
 		this.match = match;
 		this.connection = new ConnectionListener(connection);
-		DeSerializer deSerializer = new DeSerializer();
+		deSerializer = new DeSerializer();
+
 		try
 		{
 			this.connection.sendLine(deSerializer.serialize(this.match));
@@ -203,6 +205,12 @@ public class HostMatch implements MatchProxy
 	public void refreshRemote() throws FaultyConnection
 	{
 		connection.sendLine(deSerializer.serialize(match));
+	}
+
+	@Override
+	public boolean hasTurn()
+	{
+		throw new UnderConstruction("wow");
 	}
 
 	@Override

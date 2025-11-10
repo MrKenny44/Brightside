@@ -64,7 +64,7 @@ public class Match implements MementoOriginator
 	}
 
 
-	void executeCheatMove(Card card, Move move)
+	public void executeCheatMove(Card card, Move move)
 	{
 		if(!isOver())
 		{
@@ -350,5 +350,10 @@ public class Match implements MementoOriginator
 	public boolean currentPlayerHasWon()
 	{
 		return board.winners().contains(currentPlayer().getPlayerID());
+	}
+
+	public Coordinate coordinateOfPlayer(int playerId)
+	{
+		return board.findShip(playerId).e1();
 	}
 }

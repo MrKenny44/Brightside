@@ -124,7 +124,7 @@ public class MatchSimulation
 
     public Coordinate findShip(int playerID)
     {
-        return getBoard().findShip(playerID).e1();
+        return simulation.coordinateOfPlayer(playerID);
     }
 
 }

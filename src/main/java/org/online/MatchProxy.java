@@ -70,6 +70,8 @@ public interface MatchProxy extends AutoCloseable
 
 	void refreshRemote() throws FaultyConnection;
 
+	boolean hasTurn();
+
 	@Override
 	void close() throws FaultyConnection;
 }
