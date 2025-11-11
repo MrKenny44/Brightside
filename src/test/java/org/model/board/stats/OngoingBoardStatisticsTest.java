@@ -583,7 +583,7 @@ public class OngoingBoardStatisticsTest
             .withComputerPlayers(List.of(inactive))
             .withStartingPlayer(inactive)
             .build();
-        MatchController controller = new MatchController(new LocalMatch(match), new DummyPersistence(), 0);
+        MatchController controller = new MatchController(match, new DummyPersistence(), 0);
         controller.startMatch();
         while(controller.currentPlayerIsComputer())
         {
@@ -934,9 +934,7 @@ public class OngoingBoardStatisticsTest
                 .build();
         MatchController controller
         	= new MatchController(
-                new LocalMatch(
-                    szenario.getSimulation()
-                ),
+                szenario.getSimulation(),
         		new DummyPersistence(),
         		0);
         int playerID = szenario.getCurrentPlayer();
@@ -958,10 +956,9 @@ public class OngoingBoardStatisticsTest
             .build();
         MatchController controller
         	= new MatchController(
-                new LocalMatch(
-                    szenario.getSimulation()
-                )
-            , new DummyPersistence(), 0);
+        		szenario.getSimulation(),
+        		new DummyPersistence(),
+        		0);
         int playerID = szenario.getCurrentPlayer();
         controller.startMatch();
         while (!controller.isMatchOver())

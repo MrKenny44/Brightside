@@ -81,7 +81,7 @@ public class CustomSaveFile implements Persistence
 			try (JsonReader reader = new JsonReader(new FileReader(saveFile)))
 			{
 				JsonElement jsonElement = JsonParser.parseReader(reader);
-				match = deSerializer.deserialize(jsonElement);
+				match = deSerializer.deserialize(jsonElement, Match.class);
 			}
 		}
 		catch (IOException e)

@@ -494,15 +494,13 @@ public class MatchConfigPanel extends JPanel
     {
 		this.windowManager.startNewGame(
 			new MatchController(
-                new LocalMatch(
-                    new Setup()
-                        .withBoard(this.lanes, this.progress)
-                        .withHumanPlayers(this.playerAmount)
-                        .withComputerPlayers(this.computerPlayerList)
-                        .withRockSpawner(this.rockSpawner)
-                        .withRandomizedTurnOrder(this.randomizedTurnOrder)
-                        .build()
-                ),
+				new Setup()
+					.withBoard(this.lanes, this.progress)
+					.withHumanPlayers(this.playerAmount)
+					.withComputerPlayers(this.computerPlayerList)
+					.withRockSpawner(this.rockSpawner)
+					.withRandomizedTurnOrder(this.randomizedTurnOrder)
+					.build(),
 				new AutoSave()
 			)
 		);

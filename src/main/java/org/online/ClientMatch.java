@@ -24,9 +24,11 @@ public class ClientMatch implements MatchProxy
 	private Match match;
 	private final ConnectionListener connection;
 	private final DeSerializer deSerializer = new DeSerializer();
+	private final int ownId;
 
-	public ClientMatch(Connection connection)
+	public ClientMatch(int playerId, Connection connection)
 	{
+		this.ownId = playerId;
 		this.connection = new ConnectionListener(connection);
 	}
 
@@ -133,9 +135,10 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
+	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets) throws FaultyConnection
 	{
-		match.currentPlayerPlayCard(playedCard, targets);
+		var serializedCommand = deSerializer.serialize(new CommandToMakeMove(playedCard, targets));
+		connection.sendLine(serializedCommand);
 	}
 
 	@Override
@@ -187,7 +190,7 @@ public class ClientMatch implements MatchProxy
 		{
 			for(var message : connection.receivedMessages())
 			{
-				match = deSerializer.deserialize(message);
+				match = deSerializer.deserialize(message, Match.class);
 			}
 		}
 		while(match == null);
@@ -196,8 +199,7 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public boolean hasTurn()
 	{
-
-		throw new UnderConstruction("wow");
+		return match.currentTurn() == ownId;
 	}
 
 	@Override

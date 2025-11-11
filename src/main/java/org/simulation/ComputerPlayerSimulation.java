@@ -184,7 +184,7 @@ public class ComputerPlayerSimulation
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();
-        return new MatchController(new LocalMatch(match), new DummyPersistence(), 0);
+        return new MatchController(match, new DummyPersistence(), 0);
     }
 
     private void logHeader(int currentIteration)

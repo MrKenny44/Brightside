@@ -1,7 +1,7 @@
 package org.controller;
 
+import org.model.match.Match;
 import org.model.moves.IncompleteMove;
-import org.online.MatchProxy;
 
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -15,9 +15,9 @@ public class BotWorker
 	private final ExecutorService executor = Executors.newSingleThreadExecutor();
 	private Optional<Future<List<IncompleteMove>>> selectedMoves = Optional.empty();
 
-	public void startSelectingMoves(MatchProxy matchProxy)
+	public void startSelectingMoves(Match match)
 	{
-		Callable<List<IncompleteMove>> taskToSelectMoves = () -> selectComputerMoves(matchProxy);
+		Callable<List<IncompleteMove>> taskToSelectMoves = () -> selectComputerMoves(match);
 		selectedMoves = Optional.of(executor.submit(taskToSelectMoves));
 	}
 
@@ -45,19 +45,19 @@ public class BotWorker
 		}
 	}
 
-	private List<IncompleteMove> selectComputerMoves(MatchProxy matchProxy)
+	private List<IncompleteMove> selectComputerMoves(Match match)
 	{
-		var timedSelectedMoves = time(matchProxy::selectBotMoves);
+		var timedSelectedMoves = time(match::selectBotMoves);
 		var selectedMoves = timedSelectedMoves.result();
-		var stats = matchProxy.boardStatistics();
+		var stats = match.boardStatistics();
 
 		if(stats.isPresent())
 		{
-			stats.get().collectProcessingTime(matchProxy.currentTurn(),
+			stats.get().collectProcessingTime(match.currentTurn(),
 				timedSelectedMoves.millis());
 			if(selectedMoves.isEmpty())
 			{
-				stats.get().recordInactiveTurn(matchProxy.currentTurn());
+				stats.get().recordInactiveTurn(match.currentTurn());
 			}
 		}
 

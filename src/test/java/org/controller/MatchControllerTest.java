@@ -34,7 +34,7 @@ class MatchControllerTest
 	void setUp()
 	{
 		matchController = new MatchController(
-				new LocalMatch(new Setup().withRockSpawner(new InactiveRockSpawner()).build()),
+				new Setup().withRockSpawner(new InactiveRockSpawner()).build(),
                 new DummyPersistence(),
                 0
         );
@@ -162,15 +162,13 @@ class MatchControllerTest
 		List<ComputerPlayer> players = new ArrayList<>();
 		players.add(cpu);
 		matchController = new MatchController(
-			new LocalMatch(
-                new Setup()
-					.withHumanPlayers(1)
-					.withComputerPlayers(players)
-					.withStartingPlayer(cpu)
-					.build()
-			),
-				new DummyPersistence(),
-				0
+			new Setup()
+				.withHumanPlayers(1)
+				.withComputerPlayers(players)
+				.withStartingPlayer(cpu)
+				.build(),
+			new DummyPersistence(),
+			0
         );
 		int playerBefore = matchController.currentTurn();
 		matchController.startMatch();
@@ -196,8 +194,8 @@ class MatchControllerTest
 		var players = new ArrayList<>(List.of((Player)player));
 		var board = new GameBoard(5, 10, new InactiveRockSpawner())
 			.placeEntity(shipPosition, new Ship(0));
-		var matchProxy = new LocalMatch(new Match(startingLoadout, players, board, player));
-		var controller = new MatchController(matchProxy, new DummyPersistence(), 0);
+		var match = new Match(startingLoadout, players, board, player);
+		var controller = new MatchController(match, new DummyPersistence(), 0);
 
 		controller.chooseCardAndExecuteIfReady(steerCard);
 
@@ -219,8 +217,8 @@ class MatchControllerTest
 		var board = new GameBoard(5, 10, new InactiveRockSpawner())
 			.placeEntity(shipPosition, new Ship(0))
 			.placeEntity(shipPosition.plus(Direction.FORWARD), new Mine(0));
-		var matchProxy = new LocalMatch(new Match(startingLoadout, players, board, player));
-		var controller = new MatchController(matchProxy, new DummyPersistence(), 0);
+		var match = new Match(startingLoadout, players, board, player);
+		var controller = new MatchController(match, new DummyPersistence(), 0);
 
 		controller.hoverCard(steerCard);
 		assertEquals(steerTargetPositions, controller.hoveredPossibleTargets().orElseThrow());

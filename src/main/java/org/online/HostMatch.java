@@ -25,10 +25,12 @@ public class HostMatch implements MatchProxy
 	private final DeSerializer deSerializer;
 	private final Match match;
 	private final ConnectionListener connection;
+	private final int ownId;
 
-	public HostMatch(Match match, Connection connection)
+	public HostMatch(Match match, int playerId, Connection connection)
 	{
 		this.match = match;
+		this.ownId = playerId;
 		this.connection = new ConnectionListener(connection);
 		deSerializer = new DeSerializer();
 
@@ -204,6 +206,15 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void refreshRemote() throws FaultyConnection
 	{
+		if(match.currentTurn() != ownId)
+		{
+			var receivedMessages = connection.receivedMessages();
+			for(var msg : receivedMessages)
+			{
+				var command = deSerializer.deserialize(msg, CommandToMakeMove.class);
+				match.currentPlayerPlayCard(command.playedCard(), command.targets());
+			}
+		}
 		connection.sendLine(deSerializer.serialize(match));
 	}
 
@@ -217,5 +228,6 @@ public class HostMatch implements MatchProxy
 	public void close() throws FaultyConnection
 	{
 		connection.close();
+		refreshRemote();
 	}
 }

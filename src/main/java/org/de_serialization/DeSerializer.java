@@ -11,6 +11,7 @@ import org.model.player.Player;
 import org.model.player.state.BotState;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotStrategy;
+import org.online.CommandToMakeMove;
 
 public class DeSerializer
 {
@@ -47,7 +48,22 @@ public class DeSerializer
 		return gson.toJson(jsonObject);
 	}
 
-	public Match deserialize(JsonElement jsonElement)
+	public String serialize(CommandToMakeMove command)
+	{
+		return gson.toJson(command, CommandToMakeMove.class);
+	}
+
+	public <T> T deserialize(JsonElement jsonElement, Class<T> clazz)
+	{
+		return gson.fromJson(jsonElement, clazz);
+	}
+
+	public <T> T deserialize(String json, Class<T> clazz)
+	{
+		return gson.fromJson(json, clazz);
+	}
+
+	/*public Match deserialize(JsonElement jsonElement)
 	{
 		return gson.fromJson(jsonElement, Match.class);
 	}
@@ -55,5 +71,5 @@ public class DeSerializer
 	public Match deserialize(String json)
 	{
 		return gson.fromJson(json, Match.class);
-	}
+	}*/
 }

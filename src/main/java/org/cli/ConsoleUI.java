@@ -43,13 +43,11 @@ public class ConsoleUI
         players.add(player5);
 
     	controller = new MatchController(
-			new LocalMatch(
-				new Setup()
-					.withHumanPlayers(1)
-					.withComputerPlayers(players)
-					.withRockSpawner(new MeanRockSpawner())
-					.build()
-			),
+			new Setup()
+				.withHumanPlayers(1)
+				.withComputerPlayers(players)
+				.withRockSpawner(new MeanRockSpawner())
+				.build(),
 			new AutoSave());
 
         this.formatter = new BrightsideFormatter(controller);

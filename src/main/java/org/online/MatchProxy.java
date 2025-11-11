@@ -52,7 +52,7 @@ public interface MatchProxy extends AutoCloseable
 
 	Optional<BoardStatistics> boardStatistics();
 
-	void currentPlayerPlayCard(Card playedCard, Coordinate[] targets);
+	void currentPlayerPlayCard(Card playedCard, Coordinate[] targets) throws FaultyConnection;
 
 	List<IncompleteMove> selectBotMoves();
 

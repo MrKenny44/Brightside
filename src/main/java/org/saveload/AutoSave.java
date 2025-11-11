@@ -51,7 +51,7 @@ public class AutoSave implements Persistence
 	@Override
 	public Match load()
 	{
-		return deSerializer.deserialize(loadAutoSaveJson(deSerializer));
+		return deSerializer.deserialize(loadAutoSaveJson(deSerializer), Match.class);
 	}
 
 	private String loadAutoSaveJson(DeSerializer deSerializer)
@@ -73,7 +73,7 @@ public class AutoSave implements Persistence
 			try (JsonReader reader = new JsonReader(new FileReader(autoSave)))
 			{
 				JsonElement jsonElement = JsonParser.parseReader(reader);
-				Match matchAuto = deSerializer.deserialize(jsonElement);
+				Match matchAuto = deSerializer.deserialize(jsonElement, Match.class);
 				return deSerializer.serialize(matchAuto);
 			}
 		}

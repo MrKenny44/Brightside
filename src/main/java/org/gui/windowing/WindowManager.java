@@ -76,7 +76,7 @@ public class WindowManager
 	{
 		try
 		{
-			this.controller = new MatchController(new LocalMatch(savestate.load()), new AutoSave());
+			this.controller = new MatchController(savestate.load(), new AutoSave());
 		}
 		catch (RuntimeException _)
 		{

@@ -27,9 +27,9 @@ class SavingAndLoadingTest
 		// But the autosave is filled by the MatchController, not the Match itself.
 		// That's why we (currently) test with a full MatchController,
 		// Rather than just a Match.
-		matchBeforeLoad = new MatchController(new LocalMatch(new Setup().build()), autoSave, 0);
+		matchBeforeLoad = new MatchController(new Setup().build(), autoSave, 0);
 		matchBeforeLoad.saveMatch(devSave);
-		matchAfterLoad = new MatchController(new LocalMatch(devSave.load()), autoSave, 0);
+		matchAfterLoad = new MatchController(devSave.load(), autoSave, 0);
 	}
 
 	@AfterEach

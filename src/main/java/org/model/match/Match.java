@@ -236,7 +236,8 @@ public class Match implements MementoOriginator
 		MatchMemento matchMemento = (MatchMemento) memento;
 		var deSerializer = new DeSerializer();
 		Match matchState
-			= deSerializer.deserialize(JsonParser.parseString(matchMemento.getState()));
+			= deSerializer
+				.deserialize(JsonParser.parseString(matchMemento.getState()), Match.class);
 		this.setCurrentTurn(matchState.currentTurn());
 		this.setBoard(matchState.board());
 		this.setPlayers(new ArrayList<>(matchState.players()));
