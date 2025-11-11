@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
-class InMemoryConnectionTest
+class ConnectionTest
 {
 	@Test
 	void messages_can_be_sent_from_one_end_of_an_in_memory_connection_to_the_other()
@@ -21,6 +21,25 @@ class InMemoryConnectionTest
 			assertTrue(bob.readLine().filter(msg -> msg.equals("hi there")).isPresent());
 			assertTrue(alice.readLine().filter(msg -> msg.equals(":)")).isPresent());
 
+		}
+		catch(FaultyConnection _)
+		{
+			fail();
+		}
+	}
+
+	@Test
+	void when_there_are_no_unread_messages_reading_will_yield_an_empty_result()
+	{
+		var connections = InMemoryConnection.createPair();
+		var alice = connections.e1();
+		var bob = connections.e2();
+
+		try(alice; bob)
+		{
+			alice.sendLine("hi there");
+			assertTrue(bob.readLine().filter(msg -> msg.equals("hi there")).isPresent());
+			assertTrue(bob.readLine().isEmpty());
 		}
 		catch(FaultyConnection _)
 		{
