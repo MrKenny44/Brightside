@@ -8,6 +8,7 @@ import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.IncompleteMove;
+import org.model.moves.Move;
 import org.model.player.Player;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
@@ -53,6 +54,8 @@ public interface MatchProxy extends AutoCloseable
 	Optional<BoardStatistics> boardStatistics();
 
 	void currentPlayerPlayCard(Card playedCard, Coordinate[] targets) throws FaultyConnection;
+
+	void executeCheatMove(Card card, Move move);
 
 	List<IncompleteMove> selectBotMoves();
 

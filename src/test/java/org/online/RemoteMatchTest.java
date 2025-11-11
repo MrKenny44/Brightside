@@ -8,6 +8,7 @@ import org.model.board.InactiveRockSpawner;
 import org.model.cards.ForwardOne;
 import org.model.match.Match;
 import org.model.match.Setup;
+import org.model.moves.CheatSkipToFinishLine;
 import org.model.player.HumanPlayer;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.InMemoryConnection;
@@ -154,6 +155,19 @@ class RemoteMatchTest
 
 				assertTrue(client.shipAtCoordinate(previousPosition).isEmpty());
 				assertTrue(client.shipAtCoordinate(targetPosition).isPresent());
+			}
+		);
+	}
+
+	@Test
+	void the_client_knows_when_the_match_ends()
+	{
+		testHostAndClient(
+			(host, client) ->
+			{
+				host.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
+				refreshAll(host, client);
+				assertTrue(client.isOver());
 			}
 		);
 	}

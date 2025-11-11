@@ -10,10 +10,12 @@ import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
+import org.model.moves.Move;
 import org.model.player.Player;
 import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
+import org.util.UnderConstruction;
 
 import java.util.*;
 
@@ -141,6 +143,12 @@ public class ClientMatch implements MatchProxy
 
 		var serializedCommand = deSerializer.serialize(new CommandToMakeMove(playedCard, targets));
 		connection.sendLine(serializedCommand);
+	}
+
+	@Override
+	public void executeCheatMove(Card card, Move move)
+	{
+		throw new UnderConstruction();
 	}
 
 	@Override

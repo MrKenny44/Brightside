@@ -9,6 +9,7 @@ import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
+import org.model.moves.Move;
 import org.model.player.Player;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
@@ -131,6 +132,12 @@ public class LocalMatch implements MatchProxy
 	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
 	{
 		match.currentPlayerPlayCard(playedCard, targets);
+	}
+
+	@Override
+	public void executeCheatMove(Card card, Move move)
+	{
+		match.executeCheatMove(card, move);
 	}
 
 	@Override
