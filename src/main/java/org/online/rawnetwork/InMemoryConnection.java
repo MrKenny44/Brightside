@@ -2,10 +2,11 @@ package org.online.rawnetwork;
 
 import org.util.T2;
 
+import java.util.Optional;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
-public class InMemoryConnection implements Connection
+public class InMemoryConnection implements NonBlockingConnection
 {
 	private final BlockingQueue<Message> outbound;
 	private final BlockingQueue<Message> inbound;
@@ -27,11 +28,18 @@ public class InMemoryConnection implements Connection
 	}
 
 	@Override
-	public String readLine() throws FaultyConnection
+	public Optional<String> readLine() throws FaultyConnection
 	{
 		try
 		{
-			return inbound.take().orElseNull();
+			if(!inbound.isEmpty())
+			{
+				return Optional.ofNullable(inbound.take().orElseNull());
+			}
+			else
+			{
+				return Optional.empty();
+			}
 		}
 		catch (InterruptedException e)
 		{

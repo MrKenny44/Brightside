@@ -7,17 +7,17 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public class ConnectionListener implements AutoCloseable
+public class SocketListener implements NonBlockingConnection
 {
 	private final BlockingQueue<String> receivedMessages = new LinkedBlockingQueue<>();
 
-	private final Connection connection;
+	private final SocketConnection connection;
 	private final Thread thread;
 	private final AtomicBoolean connectionIsClosed = new AtomicBoolean(false);
 	private Optional<FaultyConnection> encounteredException = Optional.empty();
 	private final Object exceptionLock = new Object();
 
-	public ConnectionListener(Connection connection)
+	public SocketListener(SocketConnection connection)
 	{
 		this.connection = connection;
 		this.thread = Thread.startVirtualThread
@@ -53,6 +53,20 @@ public class ConnectionListener implements AutoCloseable
 		);
 	}
 
+	@Override
+	public Optional<String> readLine() throws FaultyConnection
+	{
+		throwAnyEncounteredException();
+		if(!receivedMessages.isEmpty())
+		{
+			return Optional.of(receivedMessages.poll());
+		}
+		else
+		{
+			return Optional.empty();
+		}
+	}
+
 	public void sendLine(String line) throws FaultyConnection
 	{
 		throwAnyEncounteredException();
@@ -65,12 +79,6 @@ public class ConnectionListener implements AutoCloseable
 		var result = new ArrayDeque<String>();
 		receivedMessages.drainTo(result);
 		return result;
-	}
-
-	public boolean connectionIsClosed() throws FaultyConnection
-	{
-		throwAnyEncounteredException();
-		return connectionIsClosed.get();
 	}
 
 	@Override

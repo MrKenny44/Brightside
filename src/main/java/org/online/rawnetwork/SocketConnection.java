@@ -6,7 +6,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 
-public class SocketConnection implements Connection
+public class SocketConnection implements AutoCloseable
 {
 	private final Socket socket;
 	private final BufferedReader reader;

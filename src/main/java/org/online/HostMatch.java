@@ -11,8 +11,7 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
-import org.online.rawnetwork.Connection;
-import org.online.rawnetwork.ConnectionListener;
+import org.online.rawnetwork.NonBlockingConnection;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 import org.util.UnderConstruction;
@@ -24,14 +23,14 @@ public class HostMatch implements MatchProxy
 {
 	private final DeSerializer deSerializer;
 	private final Match match;
-	private final ConnectionListener connection;
+	private final NonBlockingConnection connection;
 	private final int ownId;
 
-	public HostMatch(Match match, int playerId, Connection connection)
+	public HostMatch(Match match, int playerId, NonBlockingConnection connection)
 	{
 		this.match = match;
 		this.ownId = playerId;
-		this.connection = new ConnectionListener(connection);
+		this.connection = connection;
 		deSerializer = new DeSerializer();
 
 		try
@@ -208,10 +207,11 @@ public class HostMatch implements MatchProxy
 	{
 		if(match.currentTurn() != ownId)
 		{
-			var receivedMessages = connection.receivedMessages();
-			for(var msg : receivedMessages)
+			Optional<String> receivedMessage;
+			while((receivedMessage = connection.readLine()).isPresent())
 			{
-				var command = deSerializer.deserialize(msg, CommandToMakeMove.class);
+				var command
+					= deSerializer.deserialize(receivedMessage.get(), CommandToMakeMove.class);
 				match.currentPlayerPlayCard(command.playedCard(), command.targets());
 			}
 		}

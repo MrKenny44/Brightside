@@ -11,25 +11,23 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
-import org.online.rawnetwork.Connection;
-import org.online.rawnetwork.ConnectionListener;
+import org.online.rawnetwork.NonBlockingConnection;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
-import org.util.UnderConstruction;
 
 import java.util.*;
 
 public class ClientMatch implements MatchProxy
 {
 	private Match match;
-	private final ConnectionListener connection;
+	private final NonBlockingConnection connection;
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final int ownId;
 
-	public ClientMatch(int playerId, Connection connection)
+	public ClientMatch(int playerId, NonBlockingConnection connection)
 	{
 		this.ownId = playerId;
-		this.connection = new ConnectionListener(connection);
+		this.connection = connection;
 	}
 
 	@Override
@@ -188,9 +186,10 @@ public class ClientMatch implements MatchProxy
 	{
 		do
 		{
-			for(var message : connection.receivedMessages())
+			Optional<String> receivedMessage;
+			while((receivedMessage = connection.readLine()).isPresent())
 			{
-				match = deSerializer.deserialize(message, Match.class);
+				match = deSerializer.deserialize(receivedMessage.get(), Match.class);
 			}
 		}
 		while(match == null);
