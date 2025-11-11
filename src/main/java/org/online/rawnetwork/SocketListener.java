@@ -73,14 +73,6 @@ public class SocketListener implements NonBlockingConnection
 		connection.sendLine(line);
 	}
 
-	public Queue<String> receivedMessages() throws FaultyConnection
-	{
-		throwAnyEncounteredException();
-		var result = new ArrayDeque<String>();
-		receivedMessages.drainTo(result);
-		return result;
-	}
-
 	@Override
 	public void close() throws FaultyConnection
 	{

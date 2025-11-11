@@ -24,10 +24,12 @@ public class ClientMatch implements MatchProxy
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final int ownId;
 
-	public ClientMatch(int playerId, NonBlockingConnection connection)
+	public ClientMatch(int playerId, NonBlockingConnection connection) throws FaultyConnection
 	{
 		this.ownId = playerId;
 		this.connection = connection;
+
+		refreshRemote();
 	}
 
 	@Override
@@ -135,6 +137,8 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets) throws FaultyConnection
 	{
+		refreshRemote();
+
 		var serializedCommand = deSerializer.serialize(new CommandToMakeMove(playedCard, targets));
 		connection.sendLine(serializedCommand);
 	}

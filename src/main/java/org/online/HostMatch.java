@@ -27,26 +27,21 @@ public class HostMatch implements MatchProxy
 	private final int ownId;
 
 	public HostMatch(Match match, int playerId, NonBlockingConnection connection)
+		throws FaultyConnection
 	{
 		this.match = match;
 		this.ownId = playerId;
 		this.connection = connection;
 		deSerializer = new DeSerializer();
 
-		try
-		{
-			this.connection.sendLine(deSerializer.serialize(this.match));
-		}
-		catch(FaultyConnection _)
-		{
-			throw new RuntimeException();
-		}
+		refreshRemote();
 	}
 
 	@Override
-	public void endTurn()
+	public void endTurn() throws FaultyConnection
 	{
 		match.endTurn();
+		refreshRemote();
 	}
 
 	@Override
@@ -205,7 +200,7 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void refreshRemote() throws FaultyConnection
 	{
-		if(match.currentTurn() != ownId)
+		if(!hasTurn())
 		{
 			Optional<String> receivedMessage;
 			while((receivedMessage = connection.readLine()).isPresent())
@@ -221,7 +216,7 @@ public class HostMatch implements MatchProxy
 	@Override
 	public boolean hasTurn()
 	{
-		throw new UnderConstruction("wow");
+		return match.currentTurn() == ownId;
 	}
 
 	@Override

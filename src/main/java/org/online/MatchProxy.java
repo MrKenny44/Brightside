@@ -17,7 +17,7 @@ import java.util.Optional;
 
 public interface MatchProxy extends AutoCloseable
 {
-	void endTurn();
+	void endTurn() throws FaultyConnection;
 
 	void saveState(Caretaker matchCaretaker);
 

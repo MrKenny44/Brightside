@@ -47,7 +47,6 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				client.refreshRemote();
 				assertEquals(host.activePlayers(), client.activePlayers());
 				assertEquals(host.maxLane(), client.maxLane());
 			}
@@ -65,7 +64,7 @@ class RemoteMatchTest
 			(host, client) ->
 			{
 				host.currentPlayerPlayCard(new ForwardOne(), targets);
-				client.refreshRemote();
+				refreshAll(host, client);
 				assertTrue(client.shipAtCoordinate(previousPosition).isEmpty());
 				assertTrue(client.shipAtCoordinate(targetPosition).isPresent());
 			}
@@ -82,9 +81,8 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				client.refreshRemote();
 				client.currentPlayerPlayCard(new ForwardOne(), targets);
-				host.refreshRemote();
+				refreshAll(host, client);
 				assertTrue(host.shipAtCoordinate(previousPosition).isPresent());
 				assertTrue(host.shipAtCoordinate(targetPosition).isEmpty());
 			}
@@ -101,9 +99,8 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				client.refreshRemote();
 				client.currentPlayerPlayCard(new ForwardOne(), targets);
-				host.refreshRemote();
+				refreshAll(host, client);
 				assertTrue(host.shipAtCoordinate(previousPosition).isPresent());
 				assertTrue(host.shipAtCoordinate(targetPosition).isEmpty());
 			}
@@ -116,11 +113,9 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				client.refreshRemote();
 				assertFalse(client.hasTurn());
 				host.endTurn();
-				host.refreshRemote();
-				client.refreshRemote();
+				refreshAll(host, client);
 				assertTrue(client.hasTurn());
 			}
 		);
@@ -136,12 +131,10 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				client.refreshRemote();
 				host.endTurn();
-				host.refreshRemote();
-				client.refreshRemote();
+				refreshAll(host, client);
 				client.currentPlayerPlayCard(new ForwardOne(), targets);
-				host.refreshRemote();
+				refreshAll(host, client);
 
 				assertTrue(host.shipAtCoordinate(previousPosition).isEmpty());
 				assertTrue(host.shipAtCoordinate(targetPosition).isPresent());
@@ -149,13 +142,22 @@ class RemoteMatchTest
 		);
 	}
 
+	private void refreshAll(MatchProxy... matchProxies) throws FaultyConnection
+	{
+		for(var proxy : matchProxies)
+		{
+			proxy.refreshRemote();
+		}
+	}
+
 	private void testHostAndClient(RemoteGameSequence sequence)
 	{
 		var connections = InMemoryConnection.createPair();
-		MatchProxy host = new HostMatch(match, 1, connections.e1());
-		MatchProxy client = new ClientMatch(2, connections.e2());
 
-		try(client; host)
+		try(
+			MatchProxy host = new HostMatch(match, 1, connections.e1());
+			MatchProxy client = new ClientMatch(2, connections.e2())
+		)
 		{
 			sequence.walkThrough(host, client);
 		}
