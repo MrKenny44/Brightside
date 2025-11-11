@@ -9,13 +9,13 @@ public class ConnectionListener implements Connection
 {
 	private final BlockingQueue<String> receivedMessages = new LinkedBlockingQueue<>();
 
-	private final SocketConnection connection;
+	private final Connection connection;
 	private final Thread thread;
 	private final AtomicBoolean connectionIsClosed = new AtomicBoolean(false);
 	private Optional<FaultyConnection> encounteredException = Optional.empty();
 	private final Object exceptionLock = new Object();
 
-	public ConnectionListener(SocketConnection connection)
+	public ConnectionListener(Connection connection)
 	{
 		this.connection = connection;
 		this.thread = Thread.startVirtualThread
