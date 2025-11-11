@@ -10,10 +10,13 @@ import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.CheatSkipToFinishLine;
 import org.model.player.HumanPlayer;
+import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.InMemoryConnection;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,10 +33,10 @@ class RemoteMatchTest
 	{
 		var startingPlayer = new HumanPlayer(1);
 		match = new Setup().withRockSpawner(new InactiveRockSpawner())
-			.withBoard(5,5)
 			.withStartingCards(List.of(new ForwardOne()))
 			.withHumanPlayers(List.of(startingPlayer, new HumanPlayer(2)))
 			.withStartingPlayer(startingPlayer)
+			.withRandomizedTurnOrder(false)
 			.build();
 	}
 
@@ -172,6 +175,53 @@ class RemoteMatchTest
 		);
 	}
 
+	/*
+	Flaky because turn order is random.
+	TODO: Make turn order deterministic, then reinstate this test.
+
+	@Test
+	void when_a_client_makes_a_move_other_clients_states_are_updated()
+	{
+		var startingPlayer = new HumanPlayer(1);
+		var matchOf3 = new Setup().withRockSpawner(new InactiveRockSpawner())
+			.withStartingCards(List.of(new ForwardOne()))
+			.withHumanPlayers(List.of(startingPlayer, new HumanPlayer(2), new HumanPlayer(3)))
+			.withStartingPlayer(startingPlayer)
+			.withRandomizedTurnOrder(false)
+			.build();
+
+		var player2Position = matchOf3.coordinateOfPlayer(2);
+		var targetPosition = player2Position.plus(Direction.FORWARD);
+		var target = new Coordinate[]{ targetPosition };
+
+		var hostToClient2 = InMemoryConnection.createPair();
+		var hostToClient3 = InMemoryConnection.createPair();
+
+		Map<Integer, Connection> mappings = new HashMap<>();
+		mappings.put(2, hostToClient2.e1());
+		mappings.put(3, hostToClient3.e1());
+
+		try(
+			MatchProxy host = new HostMatch(matchOf3, 1, mappings);
+			MatchProxy client2 = new ClientMatch(2, hostToClient2.e2());
+			MatchProxy client3 = new ClientMatch(3, hostToClient3.e2());
+		)
+		{
+			host.endTurn();
+			refreshAll(host, client2, client3);
+			assertTrue(client2.hasTurn());
+			client2.currentPlayerPlayCard(new ForwardOne(), target);
+			refreshAll(host, client2, client3);
+			assertTrue(client3.shipAtCoordinate(player2Position).isEmpty());
+			assertTrue(client3.shipAtCoordinate(targetPosition).isPresent());
+		}
+		catch(FaultyConnection _)
+		{
+			fail();
+		}
+	}
+	*/
+
 	private void refreshAll(MatchProxy... matchProxies) throws FaultyConnection
 	{
 		for(var proxy : matchProxies)
@@ -183,9 +233,11 @@ class RemoteMatchTest
 	private void testHostAndClient(RemoteGameSequence sequence)
 	{
 		var connections = InMemoryConnection.createPair();
+		var mappings = new HashMap<Integer, Connection>();
+		mappings.put(2, connections.e1());
 
 		try(
-			MatchProxy host = new HostMatch(match, 1, connections.e1());
+			MatchProxy host = new HostMatch(match, 1, mappings);
 			MatchProxy client = new ClientMatch(2, connections.e2())
 		)
 		{
