@@ -5,8 +5,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.util.Optional;
 
-public class SocketConnection implements AutoCloseable
+public class SocketConnection implements Connection
 {
 	private final Socket socket;
 	private final BufferedReader reader;
@@ -20,7 +21,14 @@ public class SocketConnection implements AutoCloseable
 		this.writer = new PrintWriter(socket.getOutputStream(), true);
 	}
 
-	public String readLine() throws FaultyConnection
+	@Override
+	public Optional<String> readLine() throws FaultyConnection
+	{
+		return Optional.of(awaitLineOrClosingNull());
+	}
+
+	@Override
+	public String awaitLineOrClosingNull() throws FaultyConnection
 	{
 		try
 		{

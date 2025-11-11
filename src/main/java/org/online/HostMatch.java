@@ -11,10 +11,9 @@ import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.Player;
-import org.online.rawnetwork.NonBlockingConnection;
+import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
-import org.util.UnderConstruction;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,10 +22,10 @@ public class HostMatch implements MatchProxy
 {
 	private final DeSerializer deSerializer;
 	private final Match match;
-	private final NonBlockingConnection connection;
+	private final Connection connection;
 	private final int ownId;
 
-	public HostMatch(Match match, int playerId, NonBlockingConnection connection)
+	public HostMatch(Match match, int playerId, Connection connection)
 		throws FaultyConnection
 	{
 		this.match = match;

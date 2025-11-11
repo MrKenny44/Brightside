@@ -1,13 +1,11 @@
 package org.online.rawnetwork;
 
-import java.util.ArrayDeque;
 import java.util.Optional;
-import java.util.Queue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public class SocketListener implements NonBlockingConnection
+public class ConnectionListener implements Connection
 {
 	private final BlockingQueue<String> receivedMessages = new LinkedBlockingQueue<>();
 
@@ -17,7 +15,7 @@ public class SocketListener implements NonBlockingConnection
 	private Optional<FaultyConnection> encounteredException = Optional.empty();
 	private final Object exceptionLock = new Object();
 
-	public SocketListener(SocketConnection connection)
+	public ConnectionListener(SocketConnection connection)
 	{
 		this.connection = connection;
 		this.thread = Thread.startVirtualThread
@@ -27,7 +25,7 @@ public class SocketListener implements NonBlockingConnection
 				try(connection)
 				{
 					String line;
-					while((line = connection.readLine()) != null)
+					while((line = connection.awaitLineOrClosingNull()) != null)
 					{
 						receivedMessages.put(line);
 					}
@@ -65,6 +63,12 @@ public class SocketListener implements NonBlockingConnection
 		{
 			return Optional.empty();
 		}
+	}
+
+	@Override
+	public String awaitLineOrClosingNull() throws FaultyConnection
+	{
+		return connection.awaitLineOrClosingNull();
 	}
 
 	public void sendLine(String line) throws FaultyConnection

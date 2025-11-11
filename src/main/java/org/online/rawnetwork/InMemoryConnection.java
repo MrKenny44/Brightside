@@ -6,7 +6,7 @@ import java.util.Optional;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
-public class InMemoryConnection implements NonBlockingConnection
+public class InMemoryConnection implements Connection
 {
 	private final BlockingQueue<Message> outbound;
 	private final BlockingQueue<Message> inbound;
@@ -30,21 +30,27 @@ public class InMemoryConnection implements NonBlockingConnection
 	@Override
 	public Optional<String> readLine() throws FaultyConnection
 	{
+		if(!inbound.isEmpty())
+		{
+			return Optional.ofNullable(awaitLineOrClosingNull());
+		}
+		else
+		{
+			return Optional.empty();
+		}
+	}
+
+	@Override
+	public String awaitLineOrClosingNull() throws FaultyConnection
+	{
 		try
 		{
-			if(!inbound.isEmpty())
-			{
-				return Optional.ofNullable(inbound.take().orElseNull());
-			}
-			else
-			{
-				return Optional.empty();
-			}
+			return inbound.take().orElseNull();
 		}
-		catch (InterruptedException e)
+		catch(InterruptedException _)
 		{
 			Thread.currentThread().interrupt();
-			throw new FaultyConnection(e);
+			throw new FaultyConnection();
 		}
 	}
 
