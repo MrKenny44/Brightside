@@ -20,14 +20,9 @@ class RemoteMatchTest
 {
 	private Match match;
 
-	// Client macht gültigen Zug, übernimmt Host?
-	// Client macht einen ungültigen Zug, blockiert Host?
-	// Client macht gültigen Zug, ändert sich Zustand von Client durch Host?
 	// Spiel beendet, bekommen alle Teilnehmer es mit?
-	// Zug beendet, wechsel zum nächsten Spieler?
 	// Wiederherstellen funktioniert nicht bei einem nicht lokalen Spiel!!!!!!!!!!
-
-	// Host gibt Start vor, übernimmt Client?
+	// Forfeitures
 
 	@BeforeEach
 	void setUp()
@@ -138,6 +133,27 @@ class RemoteMatchTest
 
 				assertTrue(host.shipAtCoordinate(previousPosition).isEmpty());
 				assertTrue(host.shipAtCoordinate(targetPosition).isPresent());
+			}
+		);
+	}
+
+	@Test
+	void when_the_client_makes_a_move_while_its_their_turn_the_client_themselves_is_updated_by_the_host()
+	{
+		var previousPosition = match.coordinateOfPlayer(2);
+		var targetPosition = previousPosition.plus(Direction.FORWARD);
+		var targets = new Coordinate[]{targetPosition};
+
+		testHostAndClient(
+			(host, client) ->
+			{
+				host.endTurn();
+				refreshAll(host, client);
+				client.currentPlayerPlayCard(new ForwardOne(), targets);
+				refreshAll(host, client);
+
+				assertTrue(client.shipAtCoordinate(previousPosition).isEmpty());
+				assertTrue(client.shipAtCoordinate(targetPosition).isPresent());
 			}
 		);
 	}
