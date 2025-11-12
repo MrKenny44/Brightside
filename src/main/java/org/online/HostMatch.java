@@ -28,12 +28,10 @@ public class HostMatch implements MatchProxy
 	private final Map<Integer, Connection> clients = new HashMap<>();
 	private final int ownId;
 
-	public HostMatch(Match match, int playerId) throws FaultyConnection
+	public HostMatch(Match match, int playerId)
 	{
 		this.match = match;
 		this.ownId = playerId;
-
-		refreshRemote();
 	}
 
 	HostMatch connectToClient(int clientPlayerId, Connection connection) throws FaultyConnection
@@ -208,23 +206,33 @@ public class HostMatch implements MatchProxy
 			var clientPlayerId = mapping.getKey();
 			var clientConnection = mapping.getValue();
 
-			if(match.currentTurn() == clientPlayerId)
-			{
-				Optional<String> receivedMessage;
-				while((receivedMessage = clientConnection.readLine()).isPresent())
-				{
-					var command
-						= deSerializer.deserialize(receivedMessage.get(), CommandToMakeMove.class);
-					match.currentPlayerPlayCard(command.playedCard(), command.targets());
-				}
-			}
+			processClientCommands(clientPlayerId, clientConnection);
 		}
 
-		for(var mapping : clients.entrySet())
+		for(var clientConnection : clients.values())
 		{
-			var clientConnection = mapping.getValue();
-			clientConnection.sendLine(deSerializer.serialize(match));
+			updateClient(clientConnection);
 		}
+	}
+
+	private void processClientCommands(int clientPlayerId, Connection connection)
+		throws FaultyConnection
+	{
+		if(match.currentTurn() == clientPlayerId)
+		{
+			Optional<String> receivedMessage;
+			while((receivedMessage = connection.readLine()).isPresent())
+			{
+				var command
+					= deSerializer.deserialize(receivedMessage.get(), CommandToMakeMove.class);
+				match.currentPlayerPlayCard(command.playedCard(), command.targets());
+			}
+		}
+	}
+
+	private void updateClient(Connection connection) throws FaultyConnection
+	{
+		connection.sendLine(deSerializer.serialize(match));
 	}
 
 	@Override
