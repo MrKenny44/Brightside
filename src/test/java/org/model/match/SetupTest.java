@@ -178,5 +178,4 @@ public class SetupTest
                 .build();
 		assertEquals(match.players().size(), match.board().maxLane());
 	}
-
 }

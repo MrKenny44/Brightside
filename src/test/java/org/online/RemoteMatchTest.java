@@ -36,7 +36,8 @@ class RemoteMatchTest
 			.withStartingCards(List.of(new ForwardOne()))
 			.withHumanPlayers(List.of(startingPlayer, new HumanPlayer(2)))
 			.withStartingPlayer(startingPlayer)
-			.withRandomizedTurnOrder(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.withTurnOrderMixed(false)
 			.build();
 	}
 
@@ -175,10 +176,6 @@ class RemoteMatchTest
 		);
 	}
 
-	/*
-	Flaky because turn order is random.
-	TODO: Make turn order deterministic, then reinstate this test.
-
 	@Test
 	void when_a_client_makes_a_move_other_clients_states_are_updated()
 	{
@@ -187,7 +184,8 @@ class RemoteMatchTest
 			.withStartingCards(List.of(new ForwardOne()))
 			.withHumanPlayers(List.of(startingPlayer, new HumanPlayer(2), new HumanPlayer(3)))
 			.withStartingPlayer(startingPlayer)
-			.withRandomizedTurnOrder(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.withTurnOrderMixed(false)
 			.build();
 
 		var player2Position = matchOf3.coordinateOfPlayer(2);
@@ -220,7 +218,6 @@ class RemoteMatchTest
 			fail();
 		}
 	}
-	*/
 
 	private void refreshAll(MatchProxy... matchProxies) throws FaultyConnection
 	{

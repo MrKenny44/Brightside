@@ -40,7 +40,8 @@ public class Setup
 	List<Player> players = new ArrayList<>();
 	List<Card> startingLoadout = getDefaultDeck();
 	RockSpawner rockSpawner = new RandomRockSpawner();
-	boolean shuffledTurnOrder = false;
+	boolean mixTurnOrder = true;
+	boolean keepTurnOrderTopToBottom = true;
 	BoardStatistics boardStatistics = new OngoingBoardStatistics();
 
 
@@ -62,7 +63,11 @@ public class Setup
             currentPlayer = players.getFirst();
         }
 
-        reorderPlayers();
+		if(mixTurnOrder)
+		{
+	        reorderPlayers();
+		}
+
         for(Player p : players)
         {
             p.setLoadout(new Loadout(startingLoadout));
@@ -79,7 +84,7 @@ public class Setup
 		board.setBoardStatistics(boardStatistics);
         board = board.prepared(ids);
         // randomize ship order if activated
-        if(shuffledTurnOrder)
+        if(!keepTurnOrderTopToBottom)
         {
             reorderPlayers();
         }
@@ -120,14 +125,20 @@ public class Setup
 		return this;
 	}
 
+	public Setup withTurnOrderMixed(boolean mixTurnOrder)
+	{
+		this.mixTurnOrder = mixTurnOrder;
+		return this;
+	}
+
 	/**
 	 * Nach dem ersten Spieler ist die Reihenfolge der nächsten Spieler zufällig.
 	 *
 	 * @return Setup Build Komponente
 	 */
-	public Setup withRandomizedTurnOrder(boolean randomizedTurnOrder)
+	public Setup withTurnOrderKeptTopToBottom(boolean keepTurnOrderTopToBottom)
 	{
-		this.shuffledTurnOrder = randomizedTurnOrder;
+		this.keepTurnOrderTopToBottom = keepTurnOrderTopToBottom;
 		return this;
 	}
 
@@ -248,7 +259,7 @@ public class Setup
 
 	private void reorderPlayers()
 	{
-		if(shuffledTurnOrder)
+		if(!keepTurnOrderTopToBottom)
 		{
 			Collections.shuffle(players);
 		}
