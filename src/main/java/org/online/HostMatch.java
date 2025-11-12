@@ -16,7 +16,7 @@ import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 
-import javax.swing.*;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -25,17 +25,22 @@ public class HostMatch implements MatchProxy
 {
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final Match match;
-	private final Map<Integer, Connection> mappings;
+	private final Map<Integer, Connection> clients = new HashMap<>();
 	private final int ownId;
 
-	public HostMatch(Match match, int playerId, Map<Integer, Connection> mappings)
-		throws FaultyConnection
+	public HostMatch(Match match, int playerId) throws FaultyConnection
 	{
 		this.match = match;
 		this.ownId = playerId;
-		this.mappings = mappings;
 
 		refreshRemote();
+	}
+
+	HostMatch connectToClient(int clientPlayerId, Connection connection) throws FaultyConnection
+	{
+		clients.put(clientPlayerId, connection);
+		refreshRemote();
+		return this;
 	}
 
 	@Override
@@ -198,7 +203,7 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void refreshRemote() throws FaultyConnection
 	{
-		for(var mapping : mappings.entrySet())
+		for(var mapping : clients.entrySet())
 		{
 			var clientPlayerId = mapping.getKey();
 			var clientConnection = mapping.getValue();
@@ -215,7 +220,7 @@ public class HostMatch implements MatchProxy
 			}
 		}
 
-		for(var mapping : mappings.entrySet())
+		for(var mapping : clients.entrySet())
 		{
 			var clientConnection = mapping.getValue();
 			clientConnection.sendLine(deSerializer.serialize(match));
@@ -231,7 +236,7 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void close() throws FaultyConnection
 	{
-		for(var mapping : mappings.entrySet())
+		for(var mapping : clients.entrySet())
 		{
 			var clientConnection = mapping.getValue();
 			clientConnection.close();

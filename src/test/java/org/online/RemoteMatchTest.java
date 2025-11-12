@@ -10,13 +10,10 @@ import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.CheatSkipToFinishLine;
 import org.model.player.HumanPlayer;
-import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.InMemoryConnection;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -195,12 +192,10 @@ class RemoteMatchTest
 		var hostToClient2 = InMemoryConnection.createPair();
 		var hostToClient3 = InMemoryConnection.createPair();
 
-		Map<Integer, Connection> mappings = new HashMap<>();
-		mappings.put(2, hostToClient2.e1());
-		mappings.put(3, hostToClient3.e1());
-
 		try(
-			MatchProxy host = new HostMatch(matchOf3, 1, mappings);
+			MatchProxy host = new HostMatch(matchOf3, 1)
+				.connectToClient(2, hostToClient2.e1())
+				.connectToClient(3, hostToClient3.e1());
 			MatchProxy client2 = new ClientMatch(2, hostToClient2.e2());
 			MatchProxy client3 = new ClientMatch(3, hostToClient3.e2());
 		)
@@ -230,11 +225,9 @@ class RemoteMatchTest
 	private void testHostAndClient(RemoteGameSequence sequence)
 	{
 		var connections = InMemoryConnection.createPair();
-		var mappings = new HashMap<Integer, Connection>();
-		mappings.put(2, connections.e1());
 
 		try(
-			MatchProxy host = new HostMatch(match, 1, mappings);
+			MatchProxy host = new HostMatch(match, 1).connectToClient(2, connections.e1());
 			MatchProxy client = new ClientMatch(2, connections.e2())
 		)
 		{
