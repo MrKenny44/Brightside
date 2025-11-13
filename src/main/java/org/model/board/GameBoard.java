@@ -135,6 +135,7 @@ public class GameBoard implements Board
 	 * @param playerID Die ID des Spielers, der den Zug macht
 	 * @return Das ggf. veränderte Spielbrett
 	 */
+	@Override
 	public GameBoard makeMove(Move move, int playerID)
 	{
 		return move.playOn(this, playerID);
