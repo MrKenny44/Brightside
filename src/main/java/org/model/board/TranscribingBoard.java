@@ -55,6 +55,13 @@ public class TranscribingBoard implements Board
 	}
 
 	@Override
+	public T2<Board, Optional<Integer>> makeMoveWithWinners(Move move, int playerID)
+	{
+		//TODO: transcribe.
+		return new T2<>(this, delegate.makeMoveWithWinners(move, playerID).e2());
+	}
+
+	@Override
 	public MoveResult canMakeMove(Move move, int playerID)
 	{
 		return delegate.canMakeMove(move, playerID);

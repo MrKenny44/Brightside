@@ -141,6 +141,24 @@ public class GameBoard implements Board
 	}
 
 	@Override
+	public T2<Board, Optional<Integer>> makeMoveWithWinners(Move move, int playerID)
+	{
+		var previousNumberOfWinners = winners.size();
+
+		makeMove(move, playerID);
+
+		var newNumberOfWinners = winners.size();
+		if(newNumberOfWinners > previousNumberOfWinners)
+		{
+			return new T2<>(this, Optional.of(winners.getLast()));
+		}
+		else
+		{
+			return new T2<>(this, Optional.empty());
+		}
+	}
+
+	@Override
 	public MoveResult canMakeMove(Move move, int playerID)
 	{
 		return move.canPlayOn(this, playerID);

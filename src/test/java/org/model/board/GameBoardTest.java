@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Assertions;
 import org.model.entities.*;
 import org.junit.jupiter.api.Test;
 import org.model.moves.CheatSkipToFinishLine;
+import org.model.moves.ForwardMove;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -433,6 +434,21 @@ class GameBoardTest
 		assertTrue(boardAfterHook.at(victimPosition).isEmpty());
 		assertTrue(boardAfterHook.at(attackerGoesTo).get().isShip(0));
 		assertTrue(boardAfterHook.at(victimGoesTo).get().isShip(1));
+	}
+
+	@Test void
+	making_any_move_yields_the_player_id_of_any_player_who_reached_the_finish_line_in_the_course_of_that_move()
+	{
+		var board = new GameBoard(5,10)
+			.placeEntity(new Coordinate(2,8), new Ship(0));
+
+		var noWinnerYet = board.makeMoveWithWinners(new ForwardMove(1), 0);
+		assertTrue(noWinnerYet.e2().isEmpty());
+
+		var nowWeReachTheFinishLine = board.makeMoveWithWinners(new ForwardMove(1), 0);
+		assertTrue(nowWeReachTheFinishLine.e2()
+			.filter(winnerID -> winnerID == 0)
+			.isPresent());
 	}
 
 	@Test void

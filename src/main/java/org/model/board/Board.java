@@ -3,6 +3,7 @@ package org.model.board;
 import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
+import org.model.moves.ForwardMove;
 import org.model.moves.Move;
 import org.util.T2;
 
@@ -30,6 +31,8 @@ public interface Board
 
     Board makeMove(Move move, int playerID);
 
+	T2<Board, Optional<Integer>> makeMoveWithWinners(Move move, int playerID);
+
     MoveResult canMakeMove(Move move, int playerID);
 
     Board placeEntity(Coordinate position, Entity placedEntity);
@@ -47,4 +50,5 @@ public interface Board
 	String transcribe();
 
 	Board removeShip(int playerID);
+
 }
