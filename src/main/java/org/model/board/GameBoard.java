@@ -1,7 +1,6 @@
 package org.model.board;
 
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.OngoingBoardStatistics;
 import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
@@ -133,20 +132,15 @@ public class GameBoard implements Board
 	 *
 	 * @param move Der durchzuführende Spielzug
 	 * @param playerID Die ID des Spielers, der den Zug macht
-	 * @return Das ggf. veränderte Spielbrett
+	 * @return Das ggf. veränderte Spielbrett und die ID des Spielers, der in diesem Zug das Ziel
+	 * erreicht hat, falls vorhanden.
 	 */
 	@Override
-	public GameBoard makeMove(Move move, int playerID)
-	{
-		return move.playOn(this, playerID);
-	}
-
-	@Override
-	public T2<Board, Optional<Integer>> makeMoveWithWinners(Move move, int playerID)
+	public T2<Board, Optional<Integer>> makeMove(Move move, int playerID)
 	{
 		var previousNumberOfWinners = winners.size();
 
-		makeMove(move, playerID);
+		move.playOn(this, playerID);
 
 		var newNumberOfWinners = winners.size();
 		if(newNumberOfWinners > previousNumberOfWinners)

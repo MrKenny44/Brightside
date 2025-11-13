@@ -442,10 +442,10 @@ class GameBoardTest
 		var board = new GameBoard(5,10)
 			.placeEntity(new Coordinate(2,8), new Ship(0));
 
-		var noWinnerYet = board.makeMoveWithWinners(new ForwardMove(1), 0);
+		var noWinnerYet = board.makeMove(new ForwardMove(1), 0);
 		assertTrue(noWinnerYet.e2().isEmpty());
 
-		var nowWeReachTheFinishLine = board.makeMoveWithWinners(new ForwardMove(1), 0);
+		var nowWeReachTheFinishLine = board.makeMove(new ForwardMove(1), 0);
 		assertTrue(nowWeReachTheFinishLine.e2()
 			.filter(winnerID -> winnerID == 0)
 			.isPresent());
@@ -535,7 +535,7 @@ class GameBoardTest
 	{
 		var board = new GameBoard(5, 5, new InactiveRockSpawner())
 			.placeEntity(new Coordinate(2,1), new Ship(0))
-			.makeMove(new CheatSkipToFinishLine(), 0);
+			.makeMove(new CheatSkipToFinishLine(), 0).e1();
 
 		assertTrue(board.winners().contains(0));
 	}

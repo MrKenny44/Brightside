@@ -3,7 +3,6 @@ package org.model.board;
 import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
-import org.model.moves.ForwardMove;
 import org.model.moves.Move;
 import org.util.T2;
 
@@ -29,9 +28,7 @@ public interface Board
 
     T2<Coordinate, Ship> findShip(int playerID);
 
-    Board makeMove(Move move, int playerID);
-
-	T2<Board, Optional<Integer>> makeMoveWithWinners(Move move, int playerID);
+	T2<Board, Optional<Integer>> makeMove(Move move, int playerID);
 
     MoveResult canMakeMove(Move move, int playerID);
 

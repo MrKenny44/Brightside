@@ -115,8 +115,8 @@ class TranscriptionTest
 		var board = new TranscribingBoard(new GameBoard(5,10));
 
 		board.placeEntity(new Coordinate(3,3), new Ship(0))
-				.makeMove(new SteerMove(new Coordinate(4,4)), 0)
-				.makeMove(new ForwardMove(1), 0)
+				.makeMove(new SteerMove(new Coordinate(4,4)), 0).e1()
+				.makeMove(new ForwardMove(1), 0).e1()
 				.makeMove(new BroadsideMove(Direction.LEFT), 0);
 
 		var transcript = board.transcribe();

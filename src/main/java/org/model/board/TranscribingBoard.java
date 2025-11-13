@@ -1,12 +1,10 @@
 package org.model.board;
 
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.OngoingBoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
 import org.util.T2;
-import org.util.UnderConstruction;
 
 import java.util.HashMap;
 import java.util.List;
@@ -35,11 +33,13 @@ public class TranscribingBoard implements Board
 	}
 
 	@Override
-	public Board makeMove(Move move, int playerID)
+	public T2<Board, Optional<Integer>> makeMove(Move move, int playerID)
 	{
+		Optional<Integer> winner = Optional.empty();
+
 		if(delegate.canMakeMove(move, playerID).isValid())
 		{
-			delegate.makeMove(move, playerID);
+			winner = delegate.makeMove(move, playerID).e2();
 			var addendum = delegate.winners().contains(playerID)
 				? "Erreicht das Ziel."
 				: "Landet auf: %s".formatted(delegate.findShip(playerID).e1().transcribe());
@@ -51,14 +51,7 @@ public class TranscribingBoard implements Board
 							addendum));
 		}
 
-		return this;
-	}
-
-	@Override
-	public T2<Board, Optional<Integer>> makeMoveWithWinners(Move move, int playerID)
-	{
-		//TODO: transcribe.
-		return new T2<>(this, delegate.makeMoveWithWinners(move, playerID).e2());
+		return new T2<>(this, winner);
 	}
 
 	@Override

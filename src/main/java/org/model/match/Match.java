@@ -68,7 +68,7 @@ public class Match implements MementoOriginator
 	{
 		if(!isOver())
 		{
-			board = board.makeMove(move, currentTurn);
+			board = board.makeMove(move, currentTurn).e1();
 			currentPlayer().discardFromHand(card);
 			boardStatistics().ifPresent(stats
 				-> stats.incrementMovePlayed(move, currentTurn));
@@ -299,7 +299,7 @@ public class Match implements MementoOriginator
 
 		if(board.canMakeMove(move, currentTurn).isValid())
 		{
-			board = board.makeMove(move, currentTurn);
+			board = board.makeMove(move, currentTurn).e1();
 			currentPlayer().discardFromHand(playedCard);
 			numberMoves++;
 			boardStatistics().ifPresent(stats -> stats.incrementMovePlayed(move, currentTurn));
