@@ -6,6 +6,7 @@ import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
 import org.util.T2;
+import org.util.UnderConstruction;
 
 import java.util.HashMap;
 import java.util.List;
@@ -94,6 +95,14 @@ public class TranscribingBoard implements Board
 	public String transcribe()
 	{
 		return transcript.toString();
+	}
+
+	@Override
+	public Board removeShip(int playerID)
+	{
+		//TODO transribieren
+		delegate.removeShip(playerID);
+		return this;
 	}
 
 	@Override

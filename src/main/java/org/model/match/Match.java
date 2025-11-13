@@ -106,6 +106,11 @@ public class Match implements MementoOriginator
 		}
 	}
 
+	public void forfeit(int playerID)
+	{
+		board.removeShip(playerID);
+	}
+
 	public Player activePlayerByID(int id)
 	{
 		for(Player player : players)

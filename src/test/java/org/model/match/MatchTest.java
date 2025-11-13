@@ -329,4 +329,35 @@ class MatchTest
 		Player player = match.activePlayerByID(notAPlayer);
 		assertNull(player);
 	}
+
+	@Test
+	void if_a_player_forfeits_they_are_removed_from_board()
+	{
+		Match testMatch = new Setup().withRockSpawner(new InactiveRockSpawner())
+				.withTurnOrderMixed(false)
+				.withTurnOrderKeptTopToBottom(true)
+				.withHumanPlayers(3)
+				.build();
+
+		testMatch.forfeit(2);
+		assertThrows(RuntimeException.class, () ->
+		{
+			testMatch.coordinateOfPlayer(2);
+		});
+	}
+
+
+	/*
+	@Test
+	void if_a_player_forfeits_they_its_never_their_turn_again()
+	{
+		fail();
+	}
+
+	@Test
+	void if_a_player_forfeits_they_are_behind_the_last_player_who_finished()
+	{
+		fail();
+	}
+	 */
 }

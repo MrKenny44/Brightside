@@ -737,6 +737,13 @@ public class GameBoard implements Board
 		return "";
 	}
 
+	@Override
+	public Board removeShip(int playerID)
+	{
+		boardLayout.remove(findShip(playerID).e1());
+		return this;
+	}
+
 	private Optional<Entity> obstacleAt(Coordinate coordinate)
 	{
 		return this

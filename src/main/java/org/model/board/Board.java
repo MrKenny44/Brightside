@@ -45,4 +45,6 @@ public interface Board
 	Optional<Ship> shipAt(Coordinate coordinate);
 
 	String transcribe();
+
+	Board removeShip(int playerID);
 }
