@@ -16,7 +16,7 @@ import java.util.List;
  */
 public class VicinityAndCardSensitive implements StateDecider
 {
-    private final int radius = 2;
+    private static final int RADIUS = 2;
     private final List<BotState> states;
 
     public VicinityAndCardSensitive(List<BotState> states)
@@ -40,7 +40,7 @@ public class VicinityAndCardSensitive implements StateDecider
 
     public int radius()
     {
-        return radius;
+        return RADIUS;
     }
 
     public List<BotState> states()

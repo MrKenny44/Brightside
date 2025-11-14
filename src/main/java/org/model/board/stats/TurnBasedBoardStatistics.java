@@ -130,9 +130,4 @@ public class TurnBasedBoardStatistics implements BoardStatistics
 		}
 
 	}
-
-	private boolean playerStatsIsSet()
-	{
-		return playerStats != null && !playerStats.isEmpty();
-	}
 }

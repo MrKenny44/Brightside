@@ -14,13 +14,12 @@ import javax.swing.table.JTableHeader;
 import java.awt.*;
 import java.util.Arrays;
 import java.util.Comparator;
-import java.util.Map;
 
 import static org.gui.match.StatisticColumn.*;
 
 public class StatisticsPanel extends JPanel
 {
-	private final MatchController controller;
+	private final transient MatchController controller;
 
 	private final String[] columnNames = StatisticColumn.allTitles();
 

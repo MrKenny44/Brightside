@@ -9,9 +9,8 @@ import org.model.moves.Move;
 import org.model.SimulationSzenario;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class WaitingTest
+class WaitingTest
 {
     Waiting waiting;
     MatchSimulation matchSimulation;

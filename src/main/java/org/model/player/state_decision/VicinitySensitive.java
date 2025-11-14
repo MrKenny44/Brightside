@@ -48,12 +48,11 @@ public class VicinitySensitive implements StateDecider
             {
                 int laneDelta = Math.abs(currentPlayer.lane() - entry.getKey().lane());
                 int progressDelta = Math.abs(currentPlayer.progress() - entry.getKey().progress());
-                if (laneDelta <= radius && progressDelta <= radius)
+                if (laneDelta <= radius
+                	&& progressDelta <= radius
+                	&& ++actualAmount >= minimumAmount)
                 {
-                    if(++actualAmount >= minimumAmount)
-                    {
-                        return true;
-                    }
+					return true;
                 }
             }
         }
