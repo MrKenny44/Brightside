@@ -35,6 +35,7 @@ public class Match implements MementoOriginator
 	private int currentTurn;
 	private Board board;
 	private List<Integer> activePlayers;
+	private List<Integer> winners;
 	private List<Player> players;
 	private List<Card> startingLoadout;
 	private int numberTurns;
@@ -51,6 +52,7 @@ public class Match implements MementoOriginator
 		this.startingLoadout = startingLoadout;
 		this.players = players;
 		this.activePlayers = new ArrayList<>();
+		this.winners = new ArrayList<>();
 		for(Player p : players)
 		{
 			activePlayers.add(p.getPlayerID());
@@ -68,7 +70,9 @@ public class Match implements MementoOriginator
 	{
 		if(!isOver())
 		{
-			board = board.makeMove(move, currentTurn).e1();
+			var boardAndWinners = board.makeMove(move, currentTurn);
+			board = boardAndWinners.e1();
+			winners.addAll(boardAndWinners.e2());
 			currentPlayer().discardFromHand(card);
 			boardStatistics().ifPresent(stats
 				-> stats.incrementMovePlayed(move, currentTurn));
@@ -197,6 +201,11 @@ public class Match implements MementoOriginator
 		return activePlayers;
 	}
 
+	public List<Integer> winners()
+	{
+		return this.winners;
+	}
+
 	public List<Card> startingLoadout()
 	{
 		return startingLoadout;
@@ -299,7 +308,9 @@ public class Match implements MementoOriginator
 
 		if(board.canMakeMove(move, currentTurn).isValid())
 		{
-			board = board.makeMove(move, currentTurn).e1();
+			var boardAndWinners = board.makeMove(move, currentTurn);
+			board = boardAndWinners.e1();
+			winners.addAll(boardAndWinners.e2());
 			currentPlayer().discardFromHand(playedCard);
 			numberMoves++;
 			boardStatistics().ifPresent(stats -> stats.incrementMovePlayed(move, currentTurn));

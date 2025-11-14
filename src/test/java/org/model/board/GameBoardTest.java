@@ -464,24 +464,6 @@ class GameBoardTest
 	}
 
 	@Test void
-	winning_players_are_ranked_by_the_order_in_which_they_reach_the_highest_possible_progress()
-	{
-		var board = new GameBoard(5,10)
-				.placeEntity(new Coordinate(2,9), new Ship(0))
-				.placeEntity(new Coordinate(3,9), new Ship(1))
-				.placeEntity(new Coordinate(4,9), new Ship(2))
-				.moveShip(1, Direction.FORWARD)
-				.moveShip(0, Direction.FORWARD);
-
-		var expectedWinners = Arrays.asList(1,0);
-		assertEquals(expectedWinners, board.winners());
-
-		var boardWithExtraWinner = board.moveShip(2, Direction.FORWARD);
-		var newExpectedWinners = Arrays.asList(1,0,2);
-		assertEquals(newExpectedWinners, boardWithExtraWinner.winners());
-	}
-
-	@Test void
 	winning_ships_are_removed_from_the_board()
 	{
 		var board = new GameBoard(5,10)

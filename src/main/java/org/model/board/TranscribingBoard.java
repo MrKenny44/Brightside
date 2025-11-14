@@ -67,6 +67,7 @@ public class TranscribingBoard implements Board
 		return this;
 	}
 
+	@Deprecated
 	@Override
 	public List<Integer> winners()
 	{

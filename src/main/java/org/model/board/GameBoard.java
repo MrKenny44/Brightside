@@ -116,6 +116,7 @@ public class GameBoard implements Board
 		return Optional.ofNullable(boardStatistics);
 	}
 
+	@Deprecated
 	@Override
 	public List<Integer> winners()
 	{

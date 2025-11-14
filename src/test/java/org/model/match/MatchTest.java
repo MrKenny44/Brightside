@@ -2,6 +2,7 @@ package org.model.match;
 
 import org.junit.jupiter.api.*;
 import org.memento.MatchMemento;
+import org.model.board.Direction;
 import org.model.board.GameBoard;
 import org.model.board.Coordinate;
 import org.model.board.InactiveRockSpawner;
@@ -16,6 +17,7 @@ import org.model.player.Player;
 import org.model.cards.ForwardTwo;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -267,6 +269,26 @@ class MatchTest
 		int activePLayer = match.currentTurn();
 		match.executeCheatMove(new ForwardOne(), new ForwardMove(match.board().maxProgress()));
 		assertFalse(match.activePlayers().contains(activePLayer));
+	}
+
+	@Test void
+	winning_players_are_ranked_by_the_order_in_which_they_reach_the_highest_possible_progress()
+	{
+		var testedMatch
+			= new Setup()
+			.withStartingCards(List.of(new ForwardOne(), new ForwardOne()))
+			.withHumanPlayers(3)
+			.withTurnOrderMixed(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.withRockSpawner(new InactiveRockSpawner())
+			.build();
+
+		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
+		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
+		assertTrue(testedMatch.isOver());
+
+		var expectedWinners = Arrays.asList(1,2,3);
+		assertEquals(expectedWinners, testedMatch.winners());
 	}
 
 	@Test
