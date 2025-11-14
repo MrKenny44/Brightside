@@ -10,7 +10,7 @@ import java.util.List;
 public class CenterPanel extends JPanel implements Update
 {
 	private final List<Update> children = new ArrayList<>();
-	private final MatchController matchController;
+	private final transient MatchController matchController;
 
 	CenterPanel(MatchController matchController, BoardPanel boardPanel)
 	{

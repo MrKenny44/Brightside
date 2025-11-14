@@ -39,7 +39,12 @@ public class BotWorker
 			selectedMoves = Optional.empty();
 			return result;
 		}
-		catch(NoSuchElementException | InterruptedException | ExecutionException _)
+		catch(InterruptedException _)
+		{
+			Thread.currentThread().interrupt();
+			return List.of();
+		}
+		catch(NoSuchElementException | ExecutionException _)
 		{
 			return List.of();
 		}
@@ -48,19 +53,19 @@ public class BotWorker
 	private List<IncompleteMove> selectComputerMoves(Match match)
 	{
 		var timedSelectedMoves = time(match::selectBotMoves);
-		var selectedMoves = timedSelectedMoves.result();
+		var calculatedMoves = timedSelectedMoves.result();
 		var stats = match.boardStatistics();
 
 		if(stats.isPresent())
 		{
 			stats.get().collectProcessingTime(match.currentTurn(),
 				timedSelectedMoves.millis());
-			if(selectedMoves.isEmpty())
+			if(calculatedMoves.isEmpty())
 			{
 				stats.get().recordInactiveTurn(match.currentTurn());
 			}
 		}
 
-		return selectedMoves;
+		return calculatedMoves;
 	}
 }

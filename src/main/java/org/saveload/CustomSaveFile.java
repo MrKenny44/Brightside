@@ -104,7 +104,7 @@ public class CustomSaveFile implements Persistence
 
 			return saveFile.delete();
 		}
-		catch (IOException e)
+		catch (IOException _)
 		{
 			return false;
 		}

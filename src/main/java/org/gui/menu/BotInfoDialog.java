@@ -12,7 +12,7 @@ import java.util.List;
 public class BotInfoDialog extends JDialog
 {
 
-    private final Gallery gallery = Gallery.galleryInstance();
+    private final transient Gallery gallery = Gallery.galleryInstance();
 
     public BotInfoDialog(List<BotConfigElement> botConfigElements)
     {

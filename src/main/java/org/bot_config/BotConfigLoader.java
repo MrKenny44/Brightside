@@ -60,24 +60,24 @@ public class BotConfigLoader
     private List<BotConfigElement> readClosedBots(JsonArray closedBots)
     {
         Class<? extends ComputerPlayer> botType = ClosedBot.class;
-        List<BotConfigElement> elements = new ArrayList<>();
+        List<BotConfigElement> configElements = new ArrayList<>();
         for (JsonElement element : closedBots)
         {
             JsonObject obj = element.getAsJsonObject();
             String name = obj.get("displayName").getAsString();
             String description = obj.get("strategyDescription").getAsString();
             String strategy = obj.get("strategy").getAsString();
-            elements.add(new BotConfigElement(botType,
+            configElements.add(new BotConfigElement(botType,
                     name, description, strategy,
                     null, null));
         }
-        return elements;
+        return configElements;
     }
 
     private List<BotConfigElement> readAdaptiveBots(JsonArray adaptiveBots)
     {
         Class<? extends ComputerPlayer> botType = AdaptiveBot.class;
-        List<BotConfigElement> elements = new ArrayList<>();
+        List<BotConfigElement> configElements = new ArrayList<>();
         for (JsonElement element : adaptiveBots)
         {
             JsonObject obj = element.getAsJsonObject();
@@ -96,17 +96,17 @@ public class BotConfigLoader
                 {
                     states[i] = statesArray.get(i).getAsString();
                 }
-                elements.add(new BotConfigElement(botType,
+                configElements.add(new BotConfigElement(botType,
                     name, description, strategy, states, stateDeciders));
             }
             else
             {
-                elements.add(new BotConfigElement(botType,
+                configElements.add(new BotConfigElement(botType,
                     name, description, strategy, null, stateDeciders));
             }
 
         }
-        return elements;
+        return configElements;
     }
 
     public List<BotConfigElement> elements()

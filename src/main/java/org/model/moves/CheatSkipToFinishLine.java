@@ -3,7 +3,7 @@ package org.model.moves;
 import org.model.board.GameBoard;
 import org.model.board.MoveResult;
 
-non-sealed public class CheatSkipToFinishLine implements Move
+public non-sealed class CheatSkipToFinishLine implements Move
 {
 	@Override
 	public GameBoard playOn(GameBoard board, int playerID)

@@ -7,7 +7,7 @@ import java.util.Date;
 
 public class CSVWriter
 {
-	private final String CSV_FOLDER = "src/csv";
+	private static final String CSV_FOLDER = "src/csv";
 	private String fileName;
 	private com.opencsv.CSVWriter writer;
 

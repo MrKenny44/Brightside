@@ -9,7 +9,6 @@ import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ComputerPlayer;
 import org.model.player.Player;
-import org.online.LocalMatch;
 import org.saveload.DummyPersistence;
 import org.time.Stopwatch;
 
@@ -20,7 +19,8 @@ import static org.simulation.SimulationStatistic.*;
 
 public class ComputerPlayerSimulation
 {
-    private final int iterations;
+	public static final String LONG_LINE = "-------------------------------------------------";
+	private final int iterations;
     private final List<ComputerPlayer> selectedComputerPlayers;
     private final CSVWriter csv;
 
@@ -70,7 +70,7 @@ public class ComputerPlayerSimulation
 
         csv.closeWriter();
         System.out.println(" ComputerPlayerSimulation > Finished " + iterations + " iterations");
-        System.out.println("-------------------------------------------------");
+        System.out.println(LONG_LINE);
 
         System.exit(0);
     }
@@ -107,7 +107,7 @@ public class ComputerPlayerSimulation
     {
         System.out.println("\n-------------------------------------------------");
         System.out.println(" ComputerPlayerSimulation");
-        System.out.println("-------------------------------------------------");
+        System.out.println(LONG_LINE);
         System.out.println(" > Creating CSV file");
         String[] keys = SimulationStatistic.stringValues();
         csv.createCSVFile(keys);
@@ -191,7 +191,7 @@ public class ComputerPlayerSimulation
     {
         System.out.println("\n-------------------------------------------------");
         System.out.println(" ComputerPlayerSimulation");
-        System.out.println("-------------------------------------------------");
+        System.out.println(LONG_LINE);
         System.out.printf(" > Playing Game:              %d / %d%n", currentIteration, iterations);
     }
 
@@ -205,7 +205,7 @@ public class ComputerPlayerSimulation
     private void logCSV(int currentIteration)
     {
         System.out.printf(" > Writing CSV records for:   Iteration %d%n", currentIteration);
-        System.out.println("-------------------------------------------------");
+        System.out.println(LONG_LINE);
     }
 
 }

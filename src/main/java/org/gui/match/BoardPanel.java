@@ -4,7 +4,6 @@ import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,7 +17,7 @@ public class BoardPanel extends JPanel implements Update
 	private int currentLoop = 0;
 	private final int boardWidth;
 	private final int boardHeight;
-	private final Update updateMediator;
+	private final transient Update updateMediator;
 	private final transient MatchController matchController;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	final int tileSize = gallery.scaleWidth(64);

@@ -62,14 +62,4 @@ public class DeSerializer
 	{
 		return gson.fromJson(json, clazz);
 	}
-
-	/*public Match deserialize(JsonElement jsonElement)
-	{
-		return gson.fromJson(jsonElement, Match.class);
-	}
-
-	public Match deserialize(String json)
-	{
-		return gson.fromJson(json, Match.class);
-	}*/
 }

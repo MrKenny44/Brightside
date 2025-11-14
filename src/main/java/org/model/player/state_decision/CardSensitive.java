@@ -22,7 +22,7 @@ import java.util.List;
 public class CardSensitive implements StateDecider
 {
     private final List<BotState> states;
-    private final int minimumAmount = 3;
+    private static final int MINIMUM_AMOUNT = 3;
     private final List<String> interactionCards ;
 
     public CardSensitive(List<BotState> states)
@@ -59,7 +59,7 @@ public class CardSensitive implements StateDecider
                 actualAmount += c.possibleTargets(match.board(), playerPosition, player).size();
             }
         }
-        return actualAmount >= minimumAmount;
+        return actualAmount >= MINIMUM_AMOUNT;
     }
 
     public List<BotState> states()

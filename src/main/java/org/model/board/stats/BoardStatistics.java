@@ -6,7 +6,6 @@ import org.model.moves.Move;
 import org.model.player.Player;
 
 import java.util.List;
-import java.util.Map;
 
 public interface BoardStatistics
 {
@@ -61,7 +60,7 @@ public interface BoardStatistics
 		{
 			playerProgress = board.findShip(playerID).e1().progress();
 		}
-		catch(Exception e)
+		catch(Exception _)
 		{
 			return inActives ? 1 : playerStats(playerID).place;
 		}

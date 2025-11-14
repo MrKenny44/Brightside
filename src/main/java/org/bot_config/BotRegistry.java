@@ -20,6 +20,8 @@ import java.util.function.Supplier;
  */
 public class BotRegistry
 {
+	private BotRegistry()
+	{}
 
 	public static final Map<String, Supplier<BotStrategy>> STRATEGY_FACTORIES = Map.of(
 		"MaximizeGain", MaximizeGain::new,

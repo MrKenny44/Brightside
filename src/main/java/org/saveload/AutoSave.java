@@ -20,12 +20,11 @@ public class AutoSave implements Persistence
 	 * Dateikennung der json Datei der automatischen Speicherung.
 	 */
 	public static final String SAVE_SLOT_AUTO = "autosave.json";
-	private DeSerializer deSerializer = new DeSerializer();
+	private final DeSerializer deSerializer = new DeSerializer();
 
 	@Override
 	public boolean save(Match match)
 	{
-		var deSerializer = new DeSerializer();
 		String matchJson = deSerializer.serialize(match);
 		try
 		{
