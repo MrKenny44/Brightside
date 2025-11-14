@@ -26,8 +26,7 @@ public class SouthPanel extends JPanel implements Update
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	private final transient BufferedImage cardBack = Gallery.loadPicture("/cards/CardBack.png");
 	private final transient MatchController matchController;
-
-	//private final CardsPanel cardsPanel;
+	
 	private final JLabel drawPileNumber = new JLabel();
 	private final JLabel discardPileNumber = new JLabel();
 

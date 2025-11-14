@@ -14,7 +14,6 @@ import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.match.MatchSimulation;
 import org.model.player.strategy.MaximizeGain;
-import org.online.MatchProxy;
 
 import java.util.ArrayList;
 import java.util.List;

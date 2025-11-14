@@ -11,9 +11,9 @@ import static org.gui.assets.GameFonts.MENU_FONT;
 public class MenuPanel extends JPanel
 {
 
-    WindowManager windowManager;
+    transient WindowManager windowManager;
 
-    Gallery gallery;
+    transient Gallery gallery;
 
     public MenuPanel(WindowManager windowManager)
     {

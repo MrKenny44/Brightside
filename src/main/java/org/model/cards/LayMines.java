@@ -18,7 +18,6 @@ public non-sealed class LayMines  implements Card
 											Coordinate playerPosition,
 											int player)
     {
-        //List<Coordinate> possibleTargets = new ArrayList<>();
 		Set<Coordinate> possibleTargets = new HashSet<>();
         for(int i = 1; i < board.maxLane(); i++)
         {

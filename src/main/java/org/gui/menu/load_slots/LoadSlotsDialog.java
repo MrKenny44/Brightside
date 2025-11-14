@@ -23,9 +23,9 @@ public class LoadSlotsDialog extends JDialog
 	private static final int BOX_WIDTH = 0;
 	private static final int BOX_HEIGHT = 10;
 
-	Gallery gallery = Gallery.galleryInstance();
+	transient Gallery gallery = Gallery.galleryInstance();
 
-	WindowManager windowManager;
+	transient WindowManager windowManager;
 	JFileChooser fileChooser;
 
 	public LoadSlotsDialog(WindowManager windowManager)

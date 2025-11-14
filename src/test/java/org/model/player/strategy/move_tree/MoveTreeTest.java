@@ -16,7 +16,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class MoveTreeTest
+class MoveTreeTest
 {
 
     MatchSimulation matchSim;
@@ -90,7 +90,7 @@ public class MoveTreeTest
                 .withMineCloseBy(0,2)
                 .build();
         matchSim.createSimulation(match.getSimulation());
-        //matchSim.createMoveMap();
+
         MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(1, moveTree.getTreeHeight(moveTree.getRoot()));

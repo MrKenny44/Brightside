@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 
 import org.model.match.Match;
 import org.model.match.Setup;
-import org.online.MatchProxy;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -48,8 +47,8 @@ class SaveFileValidatorTest
 	@Test
 	void loading_file_with_TXT_format_should_return_false()
 	{
-		File file = new File("./test.txt");
-		assertFalse(saveFileValidator.validate(file));
+		File fileWithWrongExtension = new File("./test.txt");
+		assertFalse(saveFileValidator.validate(fileWithWrongExtension));
 	}
 
 	@Test
@@ -61,7 +60,7 @@ class SaveFileValidatorTest
 			writer.flush();
 			assertFalse(saveFileValidator.validate(file));
 		}
-		catch (IOException e)
+		catch (IOException _)
 		{
 			fail();
 		}
@@ -75,7 +74,7 @@ class SaveFileValidatorTest
 			File txt = File.createTempFile("test", "txt");
 			assertFalse(saveFileValidator.validate(txt));
 		}
-		catch (IOException e)
+		catch (IOException _)
 		{
 			fail();
 		}
@@ -90,7 +89,7 @@ class SaveFileValidatorTest
 			writer.flush();
 			assertFalse(saveFileValidator.validate(file));
 		}
-		catch (IOException e)
+		catch (IOException _)
 		{
 			fail();
 		}
@@ -115,7 +114,7 @@ class SaveFileValidatorTest
 			writer.flush();
 			assertFalse(saveFileValidator.validate(file));
 		}
-		catch (IOException e)
+		catch (IOException _)
 		{
 			fail();
 		}
@@ -140,7 +139,7 @@ class SaveFileValidatorTest
 			writer.flush();
 			assertFalse(saveFileValidator.validate(file));
 		}
-		catch (IOException e)
+		catch (IOException _)
 		{
 			fail();
 		}

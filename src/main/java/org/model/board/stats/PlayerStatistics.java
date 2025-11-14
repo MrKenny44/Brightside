@@ -90,26 +90,26 @@ public class PlayerStatistics
             sb.append(String.format("  %-15s : %d\n", entry.getKey(), entry.getValue()));
         }
         sb.append("\n");
-        sb.append(String.format("Progress Walked      : %d\n", progressWalked()));
-        sb.append(String.format("Forward Movements    : %d\n", forwardMovements));
-        sb.append(String.format("Backwards Movements  : %d\n", backwardsMovements));
-        sb.append(String.format("Sideways Movements   : %d\n", sidewaysMovements));
-        sb.append(String.format("Path Walked          : %d\n", pathWalked));
-        sb.append(String.format("Turns Played         : %d\n", turnsPlayed));
+        sb.append(String.format("Progress Walked      : %d%n", progressWalked()));
+        sb.append(String.format("Forward Movements    : %d%n", forwardMovements));
+        sb.append(String.format("Backwards Movements  : %d%n", backwardsMovements));
+        sb.append(String.format("Sideways Movements   : %d%n", sidewaysMovements));
+        sb.append(String.format("Path Walked          : %d%n", pathWalked));
+        sb.append(String.format("Turns Played         : %d%n", turnsPlayed));
 
         sb.append("\n-- Hits --\n");
-        sb.append(String.format("Hits on Ships        : %d\n", hitsOnShips));
-        sb.append(String.format("shipCollisions       : %d\n", targetedByShips));
-        sb.append(String.format("clearMines           : %d\n", clearMines));
-        sb.append(String.format("damageMines          : %d\n", damageMines));
-        sb.append(String.format("mineCollisions       : %d\n", mineCollisions));
-        sb.append(String.format("rockCollisions       : %d\n", rockCollisions));
+        sb.append(String.format("Hits on Ships        : %d%n", hitsOnShips));
+        sb.append(String.format("shipCollisions       : %d%n", targetedByShips));
+        sb.append(String.format("clearMines           : %d%n", clearMines));
+        sb.append(String.format("damageMines          : %d%n", damageMines));
+        sb.append(String.format("mineCollisions       : %d%n", mineCollisions));
+        sb.append(String.format("rockCollisions       : %d%n", rockCollisions));
 
-        sb.append(String.format("\nFinal Place          : %d\n", place));
+        sb.append(String.format("%nFinal Place          : %d%n", place));
         sb.append("\nProcessing Times (ms):\n");
         for (int i = 0; i < processingTimes.size(); i++)
         {
-            sb.append(String.format("  Turn %2d: %d ms\n", i + 1, processingTimes.get(i)));
+            sb.append(String.format("  Turn %2d: %d ms%n", i + 1, processingTimes.get(i)));
         }
         System.out.println(sb);
     }
@@ -217,9 +217,9 @@ public class PlayerStatistics
     public int cardsPlayed()
     {
         int amount = 0;
-        for(String move : movesPlayed.keySet())
+        for(var each : movesPlayed.values())
         {
-            amount += movesPlayed.get(move);
+            amount += each;
         }
         return amount;
     }
@@ -250,7 +250,7 @@ public class PlayerStatistics
     {
         List<Long> sortedTimes = processingTimes;
         Collections.sort(sortedTimes);
-        return sortedTimes.get((int) ((sortedTimes.size() * 0.75)));
+        return sortedTimes.get((int) (sortedTimes.size() * 0.75));
     }
 
     public int averagePlaceDuringMatch()
@@ -273,7 +273,7 @@ public class PlayerStatistics
     {
         return (int) placesAtEndOfTurnInActives
             .stream()
-            .filter((value) -> value == 1)
+            .filter(value -> value == 1)
             .count();
     }
 

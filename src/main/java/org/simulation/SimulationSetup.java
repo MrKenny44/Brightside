@@ -13,19 +13,19 @@ public class SimulationSetup
 {
 	static List<String> cpuNames = readCPUNames();
 
-	private static final int defaultIterations = 5;
+	private static final int DEFAULT_ITERATIONS = 5;
 	private static final List<String> defaultBots = selectAllClosedBots()
 		.stream()
 		.map((Player::name))
 		.toList();
 
-	int iterations = defaultIterations;
+	int iterations = DEFAULT_ITERATIONS;
 	List<ComputerPlayer> selectedCPUPlayers = new ArrayList<>();
 
 	void start()
 	{
 		Scanner sc = new Scanner(System.in);
-		iterations = readInt(sc, "Anzahl der Iterationen eingeben:", defaultIterations);
+		iterations = readInt(sc, "Anzahl der Iterationen eingeben:", DEFAULT_ITERATIONS);
 
 		System.out.println("Simulierte Computergegner auswählen:");
 		System.out.println("[1]\t alle");
@@ -82,7 +82,7 @@ public class SimulationSetup
 			}
 			return value;
 		}
-		catch (InputMismatchException e)
+		catch (InputMismatchException _)
 		{
 			System.out.println("Ungültige Eingabe, nutze Default Konfiguration: " + fallback);
 			sc.nextLine();

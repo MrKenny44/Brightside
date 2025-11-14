@@ -185,7 +185,10 @@ public class LocalMatch implements MatchProxy
 	@Override
 	public void refreshRemote() throws FaultyConnection
 	{
-
+		/*
+			Needed for the interface, but since there is no remote interaction in a local match,
+			there is nothing to do here.
+		*/
 	}
 
 	@Override
@@ -197,6 +200,9 @@ public class LocalMatch implements MatchProxy
 	@Override
 	public void close() throws FaultyConnection
 	{
-
+		/*
+			Needed for the interface, but since there is no remote interaction in a local match,
+			there is nothing to do here.
+		*/
 	}
 }

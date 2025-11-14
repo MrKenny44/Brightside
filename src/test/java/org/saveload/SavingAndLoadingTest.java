@@ -6,7 +6,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.match.Setup;
-import org.online.LocalMatch;
 
 import java.util.HashMap;
 import java.util.List;

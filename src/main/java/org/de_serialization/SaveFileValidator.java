@@ -63,7 +63,7 @@ public class SaveFileValidator
 					? element.getAsJsonObject()
 					: null;
 		}
-		catch (IOException | JsonSyntaxException e)
+		catch (IOException | JsonSyntaxException _)
 		{
 			return null;
 		}

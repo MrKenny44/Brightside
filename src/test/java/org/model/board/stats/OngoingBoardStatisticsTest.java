@@ -14,14 +14,13 @@ import org.model.match.MatchSimulation;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.Waiting;
-import org.online.LocalMatch;
 import org.saveload.DummyPersistence;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class OngoingBoardStatisticsTest
+class OngoingBoardStatisticsTest
 {
 
     /**

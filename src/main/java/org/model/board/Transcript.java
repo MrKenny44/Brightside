@@ -3,28 +3,28 @@ package org.model.board;
 public class Transcript
 {
 
-	StringBuilder transcript;
+	StringBuilder transcriptText;
 
 	Transcript()
 	{
-		this.transcript = new StringBuilder();
+		this.transcriptText = new StringBuilder();
 	}
 
 	public Transcript appendLine(String line)
 	{
-		transcript.append(line).append("\n");
+		transcriptText.append(line).append("\n");
 		return this;
 	}
 
 	boolean isEmpty()
 	{
-		return transcript.isEmpty();
+		return transcriptText.isEmpty();
 	}
 
 	@Override
 	public String toString()
 	{
-		return transcript.toString();
+		return transcriptText.toString();
 	}
 
 }

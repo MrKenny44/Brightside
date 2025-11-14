@@ -14,6 +14,7 @@ import org.model.moves.Move;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>Diese Klasse dient der Erstellung von Simulationen auf Basis eines existierenden
@@ -96,7 +97,7 @@ public class MatchSimulation
         return simulation.board();
     }
 
-    public HashMap<Coordinate, Entity> getBoardLayout()
+    public Map<Coordinate, Entity> getBoardLayout()
     {
         return getBoard().boardLayout();
     }

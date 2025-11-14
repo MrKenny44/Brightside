@@ -15,7 +15,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class PhaseDrivenTest
+class PhaseDrivenTest
 {
     PhaseDriven phaseDrivenWith3Phases;
     PhaseDriven phaseDrivenWith5Phases;

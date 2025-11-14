@@ -8,7 +8,6 @@ import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.*;
 import org.model.cards.*;
-import org.online.MatchProxy;
 import org.saveload.Persistence;
 import org.time.Alarm;
 

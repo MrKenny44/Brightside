@@ -17,7 +17,6 @@ import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
 import org.model.player.strategy.MaximizeGain;
-import org.online.LocalMatch;
 import org.saveload.DummyPersistence;
 
 import java.util.ArrayList;

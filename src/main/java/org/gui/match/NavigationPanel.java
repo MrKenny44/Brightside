@@ -22,8 +22,8 @@ public class NavigationPanel extends JPanel implements Update
 	private static final int BUTTON_WIDTH = 200;
 	private static final int BUTTON_HEIGHT = 40;
 	private static final Gallery gallery = Gallery.galleryInstance();
-	private final MatchController matchController;
-	private final Update updateMediator;
+	private final transient MatchController matchController;
+	private final transient Update updateMediator;
 
 	private final JButton transcriptToClipboard;
 
@@ -147,6 +147,7 @@ public class NavigationPanel extends JPanel implements Update
 		button.setFocusPainted(false);
 		button.addMouseListener(new MouseAdapter()
 		{
+			@Override
 			public void mouseEntered(MouseEvent e)
 			{
 				button.setBorder(new LineBorder(BOARDER_BUTTON_COLOR));
@@ -155,6 +156,7 @@ public class NavigationPanel extends JPanel implements Update
 				button.setForeground(Color.WHITE);
 			}
 
+			@Override
 			public void mouseExited(MouseEvent e)
 			{
 				button.setBorder(new LineBorder(NavigationPanel.BOARDER_BUTTON_COLOR));

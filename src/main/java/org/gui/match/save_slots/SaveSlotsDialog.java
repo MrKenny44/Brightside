@@ -14,8 +14,8 @@ import java.awt.image.BufferedImage;
 
 public class SaveSlotsDialog extends JDialog
 {
-	private final WindowManager windowManager;
-	private final MatchController matchController;
+	private final transient WindowManager windowManager;
+	private final transient MatchController matchController;
 	private final JFileChooser fileChooser;
 
 	public SaveSlotsDialog(MatchController matchController, WindowManager windowManager)

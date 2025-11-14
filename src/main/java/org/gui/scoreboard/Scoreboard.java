@@ -20,7 +20,7 @@ public class Scoreboard extends JPanel implements Update
 
 	private JTable scoreboardTable;
 	private final transient MatchController controller;
-	private final Gallery gallery;
+	private final transient Gallery gallery;
 
 	public Scoreboard(MatchController controller)
 	{

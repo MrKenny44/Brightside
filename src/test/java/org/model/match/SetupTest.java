@@ -14,7 +14,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SetupTest
+class SetupTest
 {
 
 	Setup setup;

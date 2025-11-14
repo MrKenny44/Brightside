@@ -10,7 +10,7 @@ import static org.gui.assets.GameFonts.MENU_FONT;
 
 public class LocalPanel extends JPanel
 {
-	private final WindowManager windowManager;
+	private final transient WindowManager windowManager;
 	private final JPanel buttonPanel = new JPanel();
 
 	public LocalPanel(WindowManager windowManager)
