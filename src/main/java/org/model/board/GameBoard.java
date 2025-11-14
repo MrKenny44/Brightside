@@ -138,19 +138,25 @@ public class GameBoard implements Board
 	@Override
 	public T2<Board, List<Integer>> makeMove(Move move, int playerID)
 	{
-		var previousNumberOfWinners = winners.size();
-
+		List<Integer> previousWinners = new ArrayList<>(winners);
 		move.playOn(this, playerID);
 
-		var newNumberOfWinners = winners.size();
-		if(newNumberOfWinners > previousNumberOfWinners)
+		var winnersOfThisMove = new ArrayList<>(winners
+			.stream()
+			.filter(winner -> !previousWinners.contains(winner))
+			.toList());
+
+		var remainingShips = boardLayout.values().stream()
+			.filter(Entity::isShip)
+			.map(ship -> ((Ship)ship).playerID())
+			.toList();
+
+		if(remainingShips.size() == 1)
 		{
-			return new T2<>(this, List.of(winners.getLast()));
+			winnersOfThisMove.add(remainingShips.getFirst());
 		}
-		else
-		{
-			return new T2<>(this, List.of());
-		}
+
+		return new T2<>(this, winnersOfThisMove);
 	}
 
 	@Override

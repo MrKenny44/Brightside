@@ -440,7 +440,9 @@ class GameBoardTest
 	making_any_move_yields_the_player_id_of_any_player_who_reached_the_finish_line_in_the_course_of_that_move()
 	{
 		var board = new GameBoard(5,10)
-			.placeEntity(new Coordinate(2,8), new Ship(0));
+			.placeEntity(new Coordinate(2,8), new Ship(0))
+			.placeEntity(new Coordinate(3,8), new Ship(1))
+			.placeEntity(new Coordinate(4,8), new Ship(2));
 
 		var noWinnerYet = board.makeMove(new ForwardMove(1), 0);
 		assertTrue(noWinnerYet.e2().isEmpty());
@@ -448,6 +450,17 @@ class GameBoardTest
 		var nowWeReachTheFinishLine = board.makeMove(new ForwardMove(1), 0);
 		assertTrue(nowWeReachTheFinishLine.e2()
 			.contains(0));
+	}
+
+	@Test void
+	when_the_second_to_last_ship_finishes_they_and_the_remaining_ship_are_both_returned_as_winners()
+	{
+		var boardAndWinners = new GameBoard(5,10)
+			.placeEntity(new Coordinate(2,9), new Ship(1))
+			.placeEntity(new Coordinate(3,9), new Ship(2))
+			.makeMove(new ForwardMove(1), 1);
+
+		assertEquals(2,boardAndWinners.e2().size());
 	}
 
 	@Test void
