@@ -36,11 +36,11 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
                         + this.displayName());
             }
 
-            if (botType.getSimpleName().equals(ClosedBot.class.getSimpleName()))
+            if (botType.isAssignableFrom(ClosedBot.class))
             {
                 botInstance = createClosedInstance();
             }
-            else if (botType.getSimpleName().equals(AdaptiveBot.class.getSimpleName()))
+            else if (botType.isAssignableFrom(AdaptiveBot.class))
             {
                 botInstance = createAdaptiveInstance();
             }
