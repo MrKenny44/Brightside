@@ -33,9 +33,9 @@ public class TranscribingBoard implements Board
 	}
 
 	@Override
-	public T2<Board, Optional<Integer>> makeMove(Move move, int playerID)
+	public T2<Board, List<Integer>> makeMove(Move move, int playerID)
 	{
-		Optional<Integer> winner = Optional.empty();
+		List<Integer> winner = List.of();
 
 		if(delegate.canMakeMove(move, playerID).isValid())
 		{

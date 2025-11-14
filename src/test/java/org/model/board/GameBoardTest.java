@@ -447,8 +447,7 @@ class GameBoardTest
 
 		var nowWeReachTheFinishLine = board.makeMove(new ForwardMove(1), 0);
 		assertTrue(nowWeReachTheFinishLine.e2()
-			.filter(winnerID -> winnerID == 0)
-			.isPresent());
+			.contains(0));
 	}
 
 	@Test void

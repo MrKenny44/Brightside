@@ -136,7 +136,7 @@ public class GameBoard implements Board
 	 * erreicht hat, falls vorhanden.
 	 */
 	@Override
-	public T2<Board, Optional<Integer>> makeMove(Move move, int playerID)
+	public T2<Board, List<Integer>> makeMove(Move move, int playerID)
 	{
 		var previousNumberOfWinners = winners.size();
 
@@ -145,11 +145,11 @@ public class GameBoard implements Board
 		var newNumberOfWinners = winners.size();
 		if(newNumberOfWinners > previousNumberOfWinners)
 		{
-			return new T2<>(this, Optional.of(winners.getLast()));
+			return new T2<>(this, List.of(winners.getLast()));
 		}
 		else
 		{
-			return new T2<>(this, Optional.empty());
+			return new T2<>(this, List.of());
 		}
 	}
 

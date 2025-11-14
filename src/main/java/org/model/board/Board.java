@@ -28,7 +28,7 @@ public interface Board
 
     T2<Coordinate, Ship> findShip(int playerID);
 
-	T2<Board, Optional<Integer>> makeMove(Move move, int playerID);
+	T2<Board, List<Integer>> makeMove(Move move, int playerID);
 
     MoveResult canMakeMove(Move move, int playerID);
 
