@@ -14,6 +14,9 @@ import org.model.match.MatchSimulation;
 public class HeuristicEvaluation
 {
 
+	private HeuristicEvaluation()
+	{}
+
     public static final int winningScore = 1000;
     public static final int cardPlayedFactor = 1;
 
@@ -105,7 +108,7 @@ public class HeuristicEvaluation
     static boolean moveIsResponsibleForEnemyWin(MatchSimulation previous, MatchSimulation current)
     {
         return previous.getCurrentPlayer() == current.getCurrentPlayer()
-                && previous.getBoard().winners().size() < current.getBoard().winners().size();
+                && previous.getWinners().size() < current.getWinners().size();
     }
 
 }

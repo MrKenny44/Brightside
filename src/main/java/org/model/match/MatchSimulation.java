@@ -96,6 +96,11 @@ public class MatchSimulation
         return simulation.board();
     }
 
+    public List<Integer> getWinners()
+	{
+		return simulation.winners();
+	}
+
     public Map<Coordinate, Entity> getBoardLayout()
     {
         return getBoard().boardLayout();

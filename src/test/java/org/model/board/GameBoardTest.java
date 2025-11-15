@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.model.moves.CheatSkipToFinishLine;
 import org.model.moves.ForwardMove;
 
+import java.nio.file.attribute.FileOwnerAttributeView;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.stream.Collectors;
@@ -465,12 +466,12 @@ class GameBoardTest
 	@Test void
 	momentarily_reaching_the_last_progress_but_being_set_back_does_not_count_as_winning()
 	{
-		var board = new GameBoard(5,10)
+		var boardAndWinners = new GameBoard(5,10)
 				.placeEntity(new Coordinate(3,9), new Ship(0))
 				.placeEntity(new Coordinate(3,10), new Mine(-1))
-				.moveShip(0, Direction.FORWARD);
+				.makeMove(new ForwardMove(1), 0);
 
-		assertTrue(board.winners().isEmpty());
+		assertTrue(boardAndWinners.e2().isEmpty());
 	}
 
 	@Test void
@@ -516,11 +517,11 @@ class GameBoardTest
 	@Test void
 	skipping_a_ship_onto_a_free_space_on_the_finish_line_removes_it_from_the_board()
 	{
-		var board = new GameBoard(5, 5, new InactiveRockSpawner())
+		var boardAndWinners = new GameBoard(5, 5, new InactiveRockSpawner())
 			.placeEntity(new Coordinate(2,1), new Ship(0))
-			.makeMove(new CheatSkipToFinishLine(), 0).e1();
+			.makeMove(new CheatSkipToFinishLine(), 0);
 
-		assertTrue(board.winners().contains(0));
+		assertTrue(boardAndWinners.e2().contains(0));
 	}
 
 }

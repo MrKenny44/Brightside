@@ -67,13 +67,6 @@ public class TranscribingBoard implements Board
 		return this;
 	}
 
-	@Deprecated
-	@Override
-	public List<Integer> winners()
-	{
-		return delegate.winners();
-	}
-
 	@Override
 	public void setBoardStatistics(BoardStatistics boardStatistics)
 	{

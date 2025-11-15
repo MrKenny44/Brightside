@@ -36,9 +36,6 @@ public interface Board
 
     Board driftMines();
 
-	@Deprecated
-    List<Integer> winners();
-
     void setBoardStatistics(BoardStatistics boardStatistics);
 
     Optional<BoardStatistics> boardStatistics();
