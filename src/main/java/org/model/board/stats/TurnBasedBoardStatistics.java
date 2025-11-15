@@ -98,7 +98,7 @@ public class TurnBasedBoardStatistics implements BoardStatistics
 	}
 
 	@Override
-	public void collectPlaceAtEndOfTurn(int playerID, Board board)
+	public void collectPlaceAtEndOfTurn(int playerID, Board board, int numberOfWinners)
 	{
 
 	}

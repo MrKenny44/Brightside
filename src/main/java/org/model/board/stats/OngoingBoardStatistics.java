@@ -193,18 +193,42 @@ public class OngoingBoardStatistics implements BoardStatistics
     }
 
     @Override
-    public void collectPlaceAtEndOfTurn(int playerID, Board board)
+    public void collectPlaceAtEndOfTurn(int playerID, Board board, int numberOfWinners)
     {
         if(playerStatsIsSet() && playerStats.get(playerID) != null)
         {
             int placeOfAll = findCurrentPlaceOfPlayer(playerID, board,
-                board.winners().size(), false);
+                numberOfWinners, false);
             int placeOfActives = findCurrentPlaceOfPlayer(playerID, board,
                 0, true);
             playerStats.get(playerID).placesAtEndOfTurn.add(placeOfAll);
             playerStats.get(playerID).placesAtEndOfTurnInActives.add(placeOfActives);
         }
     }
+
+    private int findCurrentPlaceOfPlayer(
+		int playerID,
+		Board board,
+		int winnersCount,
+		boolean inActives)
+	{
+		int playerProgress;
+		try
+		{
+			playerProgress = board.findShip(playerID).e1().progress();
+		}
+		catch(Exception _)
+		{
+			return inActives
+				? 1
+				: playerStats(playerID).place;
+		}
+		return 1 + winnersCount + (int) board.boardLayout().keySet()
+			.stream()
+			.filter(coordinate -> board.boardLayout().get(coordinate).isShip())
+			.filter(coordinate -> coordinate.progress() > playerProgress)
+			.count();
+	}
 
     @Override
     public PlayerStatistics playerStats(int id)
