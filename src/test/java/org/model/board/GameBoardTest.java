@@ -453,17 +453,6 @@ class GameBoardTest
 	}
 
 	@Test void
-	when_the_second_to_last_ship_finishes_they_and_the_remaining_ship_are_both_returned_as_winners()
-	{
-		var boardAndWinners = new GameBoard(5,10)
-			.placeEntity(new Coordinate(2,9), new Ship(1))
-			.placeEntity(new Coordinate(3,9), new Ship(2))
-			.makeMove(new ForwardMove(1), 1);
-
-		assertEquals(2,boardAndWinners.e2().size());
-	}
-
-	@Test void
 	winning_ships_are_removed_from_the_board()
 	{
 		var board = new GameBoard(5,10)

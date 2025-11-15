@@ -35,12 +35,12 @@ public class TranscribingBoard implements Board
 	@Override
 	public T2<Board, List<Integer>> makeMove(Move move, int playerID)
 	{
-		List<Integer> winner = List.of();
+		List<Integer> winners = List.of();
 
 		if(delegate.canMakeMove(move, playerID).isValid())
 		{
-			winner = delegate.makeMove(move, playerID).e2();
-			var addendum = delegate.winners().contains(playerID)
+			winners = delegate.makeMove(move, playerID).e2();
+			var addendum = winners.contains(playerID)
 				? "Erreicht das Ziel."
 				: "Landet auf: %s".formatted(delegate.findShip(playerID).e1().transcribe());
 
@@ -51,7 +51,7 @@ public class TranscribingBoard implements Board
 							addendum));
 		}
 
-		return new T2<>(this, winner);
+		return new T2<>(this, winners);
 	}
 
 	@Override

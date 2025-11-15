@@ -137,7 +137,7 @@ public class Match implements MementoOriginator
 
 	private void removeWinners()
 	{
-		for(int player : board.winners())
+		for(int player : winners)
 		{
 			if(activePlayers.contains(player))
 			{
@@ -148,7 +148,7 @@ public class Match implements MementoOriginator
 
 	private boolean removeWinnerCurrentPlayer()
 	{
-		if (board.winners().contains(currentTurn))
+		if (winners.contains(currentTurn))
 		{
 			activePlayers.remove(numberTurns);
 			return true;
@@ -366,7 +366,7 @@ public class Match implements MementoOriginator
 
 	public boolean currentPlayerHasWon()
 	{
-		return board.winners().contains(currentPlayer().getPlayerID());
+		return winners.contains(currentPlayer().getPlayerID());
 	}
 
 	public Coordinate coordinateOfPlayer(int playerId)

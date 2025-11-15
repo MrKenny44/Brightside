@@ -52,8 +52,11 @@ public interface BoardStatistics
 	void collectPlaceAtEndOfTurn(int playerID, Board board);
 
 
-	default int findCurrentPlaceOfPlayer(int playerID, Board board, int winnersCount,
-										 boolean inActives)
+	default int findCurrentPlaceOfPlayer(
+		int playerID,
+		Board board,
+		int winnersCount,
+		boolean inActives)
 	{
 		int playerProgress;
 		try
@@ -62,7 +65,9 @@ public interface BoardStatistics
 		}
 		catch(Exception _)
 		{
-			return inActives ? 1 : playerStats(playerID).place;
+			return inActives
+				? 1
+				: playerStats(playerID).place;
 		}
 		return 1 + winnersCount + (int) board.boardLayout().keySet()
 			.stream()

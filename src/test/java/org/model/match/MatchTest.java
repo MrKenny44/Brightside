@@ -287,7 +287,7 @@ class MatchTest
 		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
 		assertTrue(testedMatch.isOver());
 
-		var expectedWinners = Arrays.asList(1,2,3);
+		var expectedWinners = Arrays.asList(1,2);
 		assertEquals(expectedWinners, testedMatch.winners());
 	}
 

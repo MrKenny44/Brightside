@@ -288,7 +288,7 @@ public class MatchController
 
 	public List<Integer> winners()
 	{
-		return match.board().winners();
+		return match.winners();
 	}
 
 	public String getTranscript()

@@ -147,16 +147,6 @@ public class GameBoard implements Board
 			.filter(winner -> !previousWinners.contains(winner))
 			.toList());
 
-		var remainingShips = boardLayout.values().stream()
-			.filter(Entity::isShip)
-			.map(ship -> ((Ship)ship).playerID())
-			.toList();
-
-		if(remainingShips.size() == 1)
-		{
-			winnersOfThisMove.add(remainingShips.getFirst());
-		}
-
 		return new T2<>(this, winnersOfThisMove);
 	}
 
