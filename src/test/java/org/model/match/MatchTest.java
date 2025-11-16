@@ -169,7 +169,7 @@ class MatchTest
 
 		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
 
-		assertTrue(testedMatch.winners().contains(1));
+		assertTrue(testedMatch.winners().stream().anyMatch(p -> p.getPlayerID() == 1));
 	}
 
 	@Test
@@ -256,7 +256,7 @@ class MatchTest
 		assertTrue(testedMatch.isOver());
 
 		var expectedWinners = Arrays.asList(1,2);
-		assertEquals(expectedWinners, testedMatch.winners());
+		assertEquals(expectedWinners, testedMatch.winners().stream().map(Player::getPlayerID).toList());
 	}
 
 	@Test

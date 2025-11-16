@@ -10,6 +10,7 @@ import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
+import org.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,7 +97,7 @@ public class MatchSimulation
         return simulation.board();
     }
 
-    public List<Integer> getWinners()
+    public List<Player> getWinners()
 	{
 		return simulation.winners();
 	}

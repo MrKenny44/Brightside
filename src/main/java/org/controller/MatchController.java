@@ -128,8 +128,6 @@ public class MatchController
 				nextBotMove.chosenCard().orElseThrow(),
 				nextBotMove.targets());
 
-			match.endTurnIfAlreadyWon();
-
 			timeBetweenBotMoves.restart();
 		}
 	}
@@ -150,7 +148,6 @@ public class MatchController
 
 		Coordinate[] targetsOfMove = ongoingMove.targets();
 		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
-		match.endTurnIfAlreadyWon();
 
 		resetOngoingMove();
 		stopHoveringCard();
@@ -285,7 +282,7 @@ public class MatchController
 		return match.isOver();
 	}
 
-	public List<Integer> winners()
+	public List<Player> winners()
 	{
 		return match.winners();
 	}

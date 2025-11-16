@@ -85,7 +85,7 @@ public class Match implements MementoOriginator
 
 			boardStatistics().incrementMovePlayed(move, currentTurnID());
 
-			// endTurnIfAlreadyWon();
+			endTurnIfAlreadyWon();
 		}
 	}
 
@@ -202,9 +202,9 @@ public class Match implements MementoOriginator
 		return activePlayers.stream().map(Player::getPlayerID).toList();
 	}
 
-	public List<Integer> winners()
+	public List<Player> winners()
 	{
-		return this.winners.stream().map(Player::getPlayerID).toList();
+		return this.winners;
 	}
 
 	public List<Card> startingLoadout()
@@ -310,7 +310,7 @@ public class Match implements MementoOriginator
 			numberMoves++;
 			boardStatistics().incrementMovePlayed(move, currentTurnID());
 
-			// endTurnIfAlreadyWon();
+			endTurnIfAlreadyWon();
 		}
 	}
 
