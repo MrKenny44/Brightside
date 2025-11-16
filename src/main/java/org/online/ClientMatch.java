@@ -95,27 +95,21 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public int numberTurns()
-	{
-		return match.numberTurns();
-	}
-
-	@Override
 	public int numberRounds()
 	{
 		return match.numberRounds();
 	}
 
 	@Override
-	public List<Player> players()
+	public List<Player> startingPlayerOrder()
 	{
-		return match.players();
+		return match.startingPlayerOrder();
 	}
 
 	@Override
 	public List<Integer> activePlayers()
 	{
-		return match.activePlayers();
+		return match.activePlayerIDs();
 	}
 
 	@Override
@@ -131,7 +125,7 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public Optional<BoardStatistics> boardStatistics()
+	public BoardStatistics boardStatistics()
 	{
 		return match.boardStatistics();
 	}

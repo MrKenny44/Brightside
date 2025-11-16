@@ -128,6 +128,8 @@ public class MatchController
 				nextBotMove.chosenCard().orElseThrow(),
 				nextBotMove.targets());
 
+			match.endTurnIfAlreadyWon();
+
 			timeBetweenBotMoves.restart();
 		}
 	}
@@ -148,13 +150,10 @@ public class MatchController
 
 		Coordinate[] targetsOfMove = ongoingMove.targets();
 		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
+		match.endTurnIfAlreadyWon();
+
 		resetOngoingMove();
 		stopHoveringCard();
-
-		if(match.currentPlayerHasWon())
-		{
-			endTurn();
-		}
 	}
 
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
@@ -306,14 +305,14 @@ public class MatchController
 		return currentPlayer().isComputer();
 	}
 
-	public int findPlayerIndex(int id)
+	public int positionInStartingOrder(int id)
 	{
-		return match.players().indexOf(match.activePlayerByID(id));
+		return match.positionInStartingOrder(id);
 	}
 
-	public int findPlayerIndex(Player player)
+	public int positionInStartingOrder(Player player)
 	{
-		return match.players().indexOf(player);
+		return match.positionInStartingOrder(player);
 	}
 
 	public Player activePlayerByID(int id)
@@ -328,7 +327,7 @@ public class MatchController
 
 	public List<Integer> allActivePlayerIDs()
 	{
-		return match.activePlayers();
+		return match.activePlayerIDs();
 	}
 
 	public int maxLane()
@@ -341,7 +340,7 @@ public class MatchController
 		return match.maxProgress();
 	}
 
-	public Optional<BoardStatistics> boardStatistics()
+	public BoardStatistics boardStatistics()
 	{
 		return match.boardStatistics();
 	}
@@ -363,7 +362,7 @@ public class MatchController
 
 	public int totalPlayerCount()
 	{
-		return match.players().size();
+		return match.totalPlayerCount();
 	}
 
 	/**
@@ -374,11 +373,6 @@ public class MatchController
 	public boolean saveMatch(Persistence saveState)
 	{
 		return saveState.save(match);
-	}
-
-	public int numberTurns()
-	{
-		return match.numberTurns();
 	}
 
 	public int numberRounds()

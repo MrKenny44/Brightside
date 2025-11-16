@@ -36,9 +36,9 @@ public interface Board
 
     Board driftMines();
 
-    void setBoardStatistics(BoardStatistics boardStatistics);
+    BoardStatistics boardStatistics();
 
-    Optional<BoardStatistics> boardStatistics();
+    void setBoardStatistics(BoardStatistics boardStatistics);
 
 	Optional<Ship> shipAt(Coordinate coordinate);
 

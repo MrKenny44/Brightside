@@ -99,35 +99,34 @@ public class StatisticsPanel extends JPanel
 		int playerCount = controller.totalPlayerCount();
 		int numberOfCols = columnNames.length;
 		Object[][] stats = new Object[playerCount][numberOfCols];
-		if(controller.boardStatistics().isPresent())
-		{
-			int i = 0;
 
-			BoardStatistics boardStatistics = controller.boardStatistics().get();
-			for(Player player : boardStatistics.players())
-			{
-				int id = player.getPlayerID();
-				PlayerStatistics playerStats = boardStatistics.playerStats(id);
-				Object[] stat = new Object[numberOfCols];
-				stat[PLACE.ordinal()] = playerStats.place();
-				stat[NAME.ordinal()] = boardStatistics.findPlayerName(id)
-					+ " (ID " + id + ")";
-				stat[TURNS.ordinal()] = playerStats.turnsPlayed();
-				stat[TARGET.ordinal()] = playerStats.targetedByShips()
-					+ playerStats.mineCollisions();
-				stat[HITS.ordinal()] = playerStats.hitsOnShips()
-					+ playerStats.damageMines();
-				stat[ROCKS.ordinal()] = playerStats.destroyedRocks();
-				stat[MINES.ordinal()] = playerStats.destroyedMines();
-				stat[CARDS.ordinal()] = playerStats.cardsPlayed();
-				stat[COLLISIONS.ordinal()] = playerStats.rockCollisions()
-					+ playerStats.mineCollisions();
-				stat[PATH_WALKED.ordinal()] = playerStats.pathWalked();
-				stats[i] = stat;
-				i++;
-			}
-			Arrays.sort(stats, Comparator.comparingInt(o -> (Integer) o[PLACE.ordinal()]));
+		int i = 0;
+
+		BoardStatistics boardStatistics = controller.boardStatistics();
+		for(Player player : boardStatistics.players())
+		{
+			int id = player.getPlayerID();
+			PlayerStatistics playerStats = boardStatistics.playerStats(id);
+			Object[] stat = new Object[numberOfCols];
+			stat[PLACE.ordinal()] = playerStats.place();
+			stat[NAME.ordinal()] = boardStatistics.findPlayerName(id)
+				+ " (ID " + id + ")";
+			stat[TURNS.ordinal()] = playerStats.turnsPlayed();
+			stat[TARGET.ordinal()] = playerStats.targetedByShips()
+				+ playerStats.mineCollisions();
+			stat[HITS.ordinal()] = playerStats.hitsOnShips()
+				+ playerStats.damageMines();
+			stat[ROCKS.ordinal()] = playerStats.destroyedRocks();
+			stat[MINES.ordinal()] = playerStats.destroyedMines();
+			stat[CARDS.ordinal()] = playerStats.cardsPlayed();
+			stat[COLLISIONS.ordinal()] = playerStats.rockCollisions()
+				+ playerStats.mineCollisions();
+			stat[PATH_WALKED.ordinal()] = playerStats.pathWalked();
+			stats[i] = stat;
+			i++;
 		}
+		Arrays.sort(stats, Comparator.comparingInt(o -> (Integer) o[PLACE.ordinal()]));
+
 		return stats;
 	}
 

@@ -36,20 +36,15 @@ class MatchTest
 	@Test
 	void when_a_player_successfully_plays_a_card_they_no_longer_have_it_in_their_hand()
 	{
-		var idOfPlayer = 0;
-		var board = new GameBoard(5, 5)
-			.placeEntity(new Coordinate(2,2), new Ship(idOfPlayer));
+		var testedMatch = new Setup()
+			.withHumanPlayers(3)
+			.withStartingCards(List.of(new ForwardOne()))
+			.withRockSpawner(new InactiveRockSpawner())
+			.withTurnOrderMixed(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.build();
 
-		var fwdInHand = new ForwardOne();
-		var testLoadout = Loadout.withTestHand(fwdInHand);
-
-		var player = new HumanPlayer(idOfPlayer, testLoadout);
-		var players = new ArrayList<Player>(List.of(player));
-
-		var testedMatch = new Match(new ArrayList<>(), players, board, player);
-		var noTargetsNeeded = new Coordinate[]{};
-
-		testedMatch.currentPlayerPlayCard(fwdInHand, noTargetsNeeded);
+		testedMatch.currentPlayerPlayCard(new ForwardOne(), null);
 
 		assertEquals(0, testedMatch.currentPlayerHandSize());
 	}
@@ -107,32 +102,20 @@ class MatchTest
 	@Test
 	void when_a_player_plays_a_card_they_hold_in_a_valid_move_then_that_move_is_made()
 	{
-		var idOfPlayer = 0;
-		var originalShipPosition = new Coordinate(2,2);
-		var targetShipPosition = new Coordinate(2,3);
-		var board = new GameBoard(5, 5)
-			.placeEntity(originalShipPosition, new Ship(idOfPlayer));
+		var testedMatch = new Setup()
+			.withHumanPlayers(3)
+			.withStartingCards(List.of(new ForwardOne()))
+			.withRockSpawner(new InactiveRockSpawner())
+			.withTurnOrderMixed(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.build();
 
-		var fwdInHand = new ForwardOne();
-		var testLoadout = Loadout.withTestHand(fwdInHand);
+		var previousPosition = testedMatch.currentPlayerPosition();
+		var targetPosition = previousPosition.plus(Direction.FORWARD);
 
-		var player = new HumanPlayer(idOfPlayer, testLoadout);
-		var players = new ArrayList<Player>(List.of(player));
+		testedMatch.currentPlayerPlayCard(new ForwardOne(), null);
 
-		var testedMatch = new Match(new ArrayList<>(), players, board, player);
-		var noTargetsNeeded = new Coordinate[]{};
-
-		testedMatch.currentPlayerPlayCard(fwdInHand, noTargetsNeeded);
-
-		assertTrue(
-			testedMatch
-				.shipAtCoordinate(originalShipPosition)
-				.isEmpty());
-		assertTrue(
-			testedMatch
-				.shipAtCoordinate(targetShipPosition)
-				.filter(ship -> ship.isShip(idOfPlayer))
-				.isPresent());
+		assertEquals(targetPosition, testedMatch.currentPlayerPosition());
 	}
 
 	@Test
@@ -176,32 +159,17 @@ class MatchTest
 	@Test
 	void the_current_player_has_won_if_they_reached_the_finish_line()
 	{
-		var idOfPlayer = 0;
-		var originalShipPosition = new Coordinate(2, 4);
-		var board = new GameBoard(5, 5)
-			.placeEntity(originalShipPosition, new Ship(idOfPlayer));
+		var testedMatch = new Setup()
+			.withHumanPlayers(3)
+			.withStartingCards(List.of(new ForwardOne()))
+			.withRockSpawner(new InactiveRockSpawner())
+			.withTurnOrderKeptTopToBottom(true)
+			.withTurnOrderMixed(false)
+			.build();
 
-		var fwdInHand = new ForwardOne();
-		var testLoadout = Loadout.withTestHand(fwdInHand);
+		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
 
-		var player = new HumanPlayer(idOfPlayer, testLoadout);
-		var players = new ArrayList<Player>(List.of(player));
-
-		var testedMatch = new Match(new ArrayList<>(), players, board, player);
-		var noTargetsNeeded = new Coordinate[]{};
-
-		testedMatch.currentPlayerPlayCard(fwdInHand, noTargetsNeeded);
-
-		assertTrue(testedMatch.currentPlayerHasWon());
-	}
-
-	@Test
-	void ending_a_turn_counts_toward_the_number_of_recorded_turns()
-	{
-		int correct = (match.numberTurns() + 1) % match.activePlayers().size();
-		match.endTurn();
-		int numberAfter = match.numberTurns();
-		assertEquals(correct, numberAfter);
+		assertTrue(testedMatch.winners().contains(1));
 	}
 
 	@Test
@@ -268,7 +236,7 @@ class MatchTest
 	{
 		int activePLayer = match.currentTurn();
 		match.executeCheatMove(new ForwardOne(), new ForwardMove(match.board().maxProgress()));
-		assertFalse(match.activePlayers().contains(activePLayer));
+		assertFalse(match.activePlayerIDs().contains(activePLayer));
 	}
 
 	@Test void
@@ -318,7 +286,7 @@ class MatchTest
 		match.executeCheatMove(new ForwardOne(), new ForwardMove(
 			match.board().maxProgress()-2));
 		match.executeCheatMove(new Ram(), new RamMove(player1));
-		assertFalse(match.activePlayers().contains(player));
+		assertFalse(match.activePlayerIDs().contains(player));
 	}
 
 	@Test

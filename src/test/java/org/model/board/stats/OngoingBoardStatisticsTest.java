@@ -590,7 +590,7 @@ class OngoingBoardStatisticsTest
         }
         assertEquals(
         	1,
-        	controller.boardStatistics().orElseThrow()
+        	controller.boardStatistics()
         	.playerStats(inactive.getPlayerID())
             .inactiveTurns());
     }
@@ -973,7 +973,7 @@ class OngoingBoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .build();
         int playerID = szenario.getCurrentPlayer();
-        BoardStatistics statistics = szenario.getSimulation().boardStatistics().orElseThrow();
+        BoardStatistics statistics = szenario.getSimulation().boardStatistics();
         statistics.collectProcessingTime(playerID, 10);
         statistics.collectProcessingTime(playerID, 10);
         statistics.collectProcessingTime(playerID, 10);
@@ -988,7 +988,7 @@ class OngoingBoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .build();
         int playerID = szenario.getCurrentPlayer();
-        BoardStatistics statistics = szenario.getSimulation().boardStatistics().orElseThrow();
+        BoardStatistics statistics = szenario.getSimulation().boardStatistics();
         statistics.collectProcessingTime(playerID, 10); // index 3 von 6!
         statistics.collectProcessingTime(playerID, 11);
         statistics.collectProcessingTime(playerID, 8);
@@ -1004,7 +1004,7 @@ class OngoingBoardStatisticsTest
     {
         return szenario
                 .getSimulation()
-                .boardStatistics().orElseThrow()
+                .boardStatistics()
                 .playerStats(szenario.getCurrentPlayer())
                 .movesPlayed()
                 .get(simpleName);
@@ -1014,7 +1014,7 @@ class OngoingBoardStatisticsTest
     {
         return szenario
                 .getSimulation()
-                .boardStatistics().orElseThrow()
+                .boardStatistics()
                 .playerStats(id);
     }
 

@@ -44,7 +44,7 @@ class TurnBasedSwitchingTest
             {
                 counter++;
             }
-            for (int i = 0 ; i < match.activePlayers().size() ; i++)
+            for (int i = 0; i < match.activePlayerIDs().size() ; i++)
             {
                 match.endTurn();
             }

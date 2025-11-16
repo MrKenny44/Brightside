@@ -108,7 +108,7 @@ public class MatchSimulation
 
     public int getActivePlayerAmount()
     {
-        return simulation.activePlayers().size();
+        return simulation.activePlayerIDs().size();
     }
 
     public int getShipID(Coordinate coordinate)

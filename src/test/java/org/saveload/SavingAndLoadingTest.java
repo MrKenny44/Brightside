@@ -55,12 +55,6 @@ class SavingAndLoadingTest
 	}
 
 	@Test
-	void numberTurns_should_stay_the_same_after_saving_and_loading()
-	{
-		assertEquals(matchBeforeLoad.numberTurns(), matchAfterLoad.numberTurns());
-	}
-
-	@Test
 	void numberRounds_should_stay_the_same_after_saving_and_loading()
 	{
 		assertEquals(matchBeforeLoad.numberRounds(), matchAfterLoad.numberRounds());
