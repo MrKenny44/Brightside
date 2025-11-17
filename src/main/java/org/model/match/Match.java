@@ -38,6 +38,9 @@ public class Match implements MementoOriginator
 	private List<Player> activePlayers;
 	private List<Player> winners;
 
+	// There is currently no guarantee that the player in the starting order
+	// and the corresponding player in activePlayers or winners are == .
+	// De-/Serialization currently breaks that link.
 	private List<Player> startingPlayerOrder;
 	private List<Card> startingLoadout;
 
@@ -184,7 +187,13 @@ public class Match implements MementoOriginator
 
 	public int positionInStartingOrder(Player player)
 	{
-		return startingPlayerOrder.indexOf(player);
+		// .indexOf() won't work here, the player we're looking for might not be ==
+		// They might just have the same ID.
+		return startingPlayerOrder.stream()
+			.map(Player::getPlayerID)
+			.filter(idInStartingOrder -> idInStartingOrder == player.getPlayerID())
+			.findFirst()
+			.orElse(0);
 	}
 
 	public List<Player> startingPlayerOrder()
@@ -241,6 +250,7 @@ public class Match implements MementoOriginator
 	 *
 	 * @param memento Früherer Match Zustand.
 	 */
+	@Override
 	public void stateFromMemento(Memento memento)
 	{
 		MatchMemento matchMemento = (MatchMemento) memento;
@@ -255,6 +265,12 @@ public class Match implements MementoOriginator
 		this.setWinners(new ArrayList<>(matchState.winners));
 		this.setStartingLoadout(new ArrayList<>(matchState.startingLoadout));
 		this.setNumberRounds(matchState.numberRounds());
+		this.setNumberMoves(matchState.numberMoves());
+	}
+
+	private void setNumberMoves(int numberMoves)
+	{
+		this.numberMoves = numberMoves;
 	}
 
 	private void setCurrentPlayerIndex(int currentPlayerIndex)
