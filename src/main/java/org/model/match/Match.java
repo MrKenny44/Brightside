@@ -117,7 +117,7 @@ public class Match implements MementoOriginator
 
 			currentPlayerIndex++;
 
-			if(currentPlayerIndex == activePlayers.size())
+			if(currentPlayerIndex >= activePlayers.size())
 			{
 				currentPlayerIndex = 0;
 				board = board.driftMines();
