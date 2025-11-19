@@ -100,7 +100,7 @@ public class SimulationSzenario
     {
         matchSimulation
                 .getSimulation()
-                .activePlayerByID(matchSimulation.getSimulation().currentTurn())
+                .currentPlayer()
                 .loadout()
                 .drawCards(howMany);
         return this;

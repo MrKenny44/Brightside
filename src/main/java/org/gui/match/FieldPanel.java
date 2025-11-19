@@ -115,7 +115,7 @@ public class FieldPanel extends JPanel implements Update
 			case Ship(int playerID) ->
 			{
 				int playerIndex = matchController
-					.positionInStartingOrder((matchController.activePlayerByID(playerID)));
+					.positionInStartingOrder(playerID);
 				showsShipOfCurrentPlayer = ( playerIndex == matchController
 					.positionInStartingOrder(matchController.currentPlayer()));
 

@@ -103,7 +103,7 @@ class MoveTreeTest
                 new ForwardOne(), new ForwardOne());
         matchSim.createSimulation(match);
         matchSim.getSimulation()
-                .activePlayerByID(matchSim.getSimulation().currentTurn())
+                .currentPlayer()
                 .loadout()
                 .drawCards(10);
         MoveTree moveTree = new MoveTreeBuilder()

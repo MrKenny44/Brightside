@@ -28,7 +28,7 @@ public class BotWorker
 
 	public boolean isProcessing()
 	{
-		return selectedMoves.isPresent();
+		return selectedMoves.isPresent() && !selectedMoves.get().isDone();
 	}
 
 	public List<IncompleteMove> takeResults()

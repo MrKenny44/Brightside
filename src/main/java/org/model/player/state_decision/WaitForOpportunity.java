@@ -33,7 +33,7 @@ public class WaitForOpportunity implements StateDecider
     public BotState decideOnState(Match match)
     {
         int minimumAmountOfCards = Math.min(7, match.startingLoadout().size() * 3/5);
-        Player currentPlayer = match.activePlayerByID(match.currentTurn());
+        Player currentPlayer = match.currentPlayer();
         int playerProgress = match.currentPlayerPosition().progress();
         int maxProgress = match.board().maxProgress();
 

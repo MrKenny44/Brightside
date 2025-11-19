@@ -59,12 +59,6 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public Player activePlayerByID(int id)
-	{
-		return match.activePlayerByID(id);
-	}
-
-	@Override
 	public Coordinate currentPlayerPosition()
 	{
 		return match.currentPlayerPosition();

@@ -243,7 +243,7 @@ public class MatchController
 
 	public Player currentPlayer()
 	{
-		return match.activePlayerByID(match.currentTurn());
+		return match.currentPlayer();
 	}
 
 	public List<Card> currentHand()
@@ -310,11 +310,6 @@ public class MatchController
 	public int positionInStartingOrder(Player player)
 	{
 		return match.positionInStartingOrder(player);
-	}
-
-	public Player activePlayerByID(int id)
-	{
-		return match.activePlayerByID(id);
 	}
 
 	public void pauseMatch()

@@ -61,7 +61,7 @@ public class MatchSimulation
     public List<IncompleteMove> createBotMoveComponentsList()
     {
         List<IncompleteMove> moveComps = new ArrayList<>();
-        List<Card> playerHand = simulation.activePlayerByID(simulation.currentTurn()).hand();
+        List<Card> playerHand = simulation.currentPlayer().hand();
         if(simulation.currentPlayerHandSize() == 0)
         {
             return moveComps;
@@ -78,7 +78,7 @@ public class MatchSimulation
     private boolean currentPlayerIsHolding(Card played)
     {
         return simulation
-            .activePlayerByID(simulation.currentTurn())
+            .currentPlayer()
             .isHolding(played);
     }
 

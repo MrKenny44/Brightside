@@ -26,9 +26,6 @@ public interface MatchProxy extends AutoCloseable
 
 	boolean save(Persistence save);
 
-
-	Player activePlayerByID(int id);
-
 	Coordinate currentPlayerPosition();
 
 	int currentTurn();

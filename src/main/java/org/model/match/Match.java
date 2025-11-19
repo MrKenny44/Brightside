@@ -34,14 +34,14 @@ public class Match implements MementoOriginator
 {
 	private Board board;
 
+	// In starting order
+	private List<Player> allPlayers;
+	// Index in allPlayers, not activePlayers. Allow MatchController to end the turn itself.
 	private int currentPlayerIndex;
-	private List<Player> activePlayers;
-	private List<Player> winners;
+	// Indexes, not IDs.
+	private List<Integer> activePlayers;
+	private List<Integer> winners;
 
-	// There is currently no guarantee that the player in the starting order
-	// and the corresponding player in activePlayers or winners are == .
-	// De-/Serialization currently breaks that link.
-	private List<Player> startingPlayerOrder;
 	private List<Card> startingLoadout;
 
 	private int numberRounds = 1;
@@ -56,24 +56,26 @@ public class Match implements MementoOriginator
 		Player startingPlayer)
 	{
 		this.startingLoadout = startingLoadout;
-		this.activePlayers = new ArrayList<>(players);
+		allPlayers = new ArrayList<>(players);
+		activePlayers = new ArrayList<>(players.size());
+		for(int i=0; i<allPlayers.size(); i++)
+		{
+			activePlayers.add(i);
+		}
 		this.winners = new ArrayList<>(players.size());
-
-		startingPlayerOrder = new ArrayList<>(players);
 
 		this.board = new TranscribingBoard(board);
 
 		currentPlayerIndex = 0;
 
-		for(int i=0; i<activePlayers.size(); i++)
+		for(int i=0; i<allPlayers.size(); i++)
 		{
-			if(activePlayers.get(i) == startingPlayer)
+			if(allPlayers.get(i) == startingPlayer)
 			{
 				currentPlayerIndex = i;
 			}
 		}
 	}
-
 
 	public void executeCheatMove(Card card, Move move)
 	{
@@ -81,11 +83,11 @@ public class Match implements MementoOriginator
 		{
 			var boardAndWinners = board.makeMove(move, currentTurnID());
 			board = boardAndWinners.e1();
-			var winnersOfThisTurn = boardAndWinners.e2();
-			moveFromActiveToWinners(winnersOfThisTurn);
-
 			currentPlayer().discardFromHand(card);
 
+			moveFromActiveToWinners(boardAndWinners.e2());
+
+			numberMoves++;
 			boardStatistics().incrementMovePlayed(move, currentTurnID());
 
 			endTurnIfAlreadyWon();
@@ -94,17 +96,19 @@ public class Match implements MementoOriginator
 
 	private int currentTurnID()
 	{
-		return activePlayers.get(currentPlayerIndex).getPlayerID();
+		return allPlayers.get(currentPlayerIndex).getPlayerID();
 	}
 
 	private void moveFromActiveToWinners(List<Integer> playerIDs)
 	{
-		var playersToRemove = activePlayers.stream()
-			.filter(player -> playerIDs.contains(player.getPlayerID()))
-			.toList();
-
-		activePlayers.removeAll(playersToRemove);
-		winners.addAll(playersToRemove);
+		for(int i=0; i<allPlayers.size(); i++)
+		{
+			if(playerIDs.contains(allPlayers.get(i).getPlayerID()))
+			{
+				activePlayers.remove(i);
+				winners.add(i);
+			}
+		}
 	}
 
 	public void endTurn()
@@ -115,16 +119,21 @@ public class Match implements MementoOriginator
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
 			boardStatistics().incrementTurnsPlayed(currentTurnID());
 
-			currentPlayerIndex++;
-
-			if(currentPlayerIndex >= activePlayers.size())
+			do
 			{
-				currentPlayerIndex = 0;
-				board = board.driftMines();
+				currentPlayerIndex++;
 
-				numberRounds++;
-				boardStatistics().setRoundsPlayed(numberRounds);
+				if(currentPlayerIndex >= allPlayers.size())
+				{
+					currentPlayerIndex = 0;
+					board = board.driftMines();
+
+					numberRounds++;
+					boardStatistics().setRoundsPlayed(numberRounds);
+				}
 			}
+			while(!activePlayers.contains(currentPlayerIndex));
+
 		}
 	}
 
@@ -132,14 +141,6 @@ public class Match implements MementoOriginator
 	{
 		moveFromActiveToWinners(List.of(playerID));
 		board.removeShip(playerID);
-	}
-
-	public Player activePlayerByID(int id)
-	{
-		return activePlayers.stream()
-			.filter(player -> player.getPlayerID() == id)
-			.findFirst()
-			.orElse(null);
 	}
 
 	public Coordinate currentPlayerPosition()
@@ -174,9 +175,9 @@ public class Match implements MementoOriginator
 
 	public int positionInStartingOrder(int playerID)
 	{
-		for(int i = 0; i< startingPlayerOrder.size(); i++)
+		for(int i = 0; i < allPlayers.size(); i++)
 		{
-			if(startingPlayerOrder.get(i).getPlayerID() == playerID)
+			if(allPlayers.get(i).getPlayerID() == playerID)
 			{
 				return i;
 			}
@@ -187,33 +188,27 @@ public class Match implements MementoOriginator
 
 	public int positionInStartingOrder(Player player)
 	{
-		// .indexOf() won't work here, the player we're looking for might not be ==
-		// They might just have the same ID.
-		return startingPlayerOrder.stream()
-			.map(Player::getPlayerID)
-			.filter(idInStartingOrder -> idInStartingOrder == player.getPlayerID())
-			.findFirst()
-			.orElse(0);
+		return allPlayers.indexOf(player);
 	}
 
 	public List<Player> startingPlayerOrder()
 	{
-		return startingPlayerOrder;
+		return allPlayers;
 	}
 
 	public int totalPlayerCount()
 	{
-		return activePlayers.size() + winners.size();
+		return allPlayers.size();
 	}
 
 	public List<Integer> activePlayerIDs()
 	{
-		return activePlayers.stream().map(Player::getPlayerID).toList();
+		return activePlayers.stream().map(index -> allPlayers.get(index).getPlayerID()).toList();
 	}
 
 	public List<Player> winners()
 	{
-		return this.winners;
+		return winners.stream().map(index -> allPlayers.get(index)).toList();
 	}
 
 	public List<Card> startingLoadout()
@@ -260,7 +255,7 @@ public class Match implements MementoOriginator
 				.deserialize(JsonParser.parseString(matchMemento.getState()), Match.class);
 		this.setCurrentPlayerIndex(matchState.currentPlayerIndex);
 		this.setBoard(matchState.board);
-		this.setStartingPlayerOrder(new ArrayList<>(matchState.startingPlayerOrder));
+		this.setAllPlayers(new ArrayList<>(matchState.allPlayers));
 		this.setActivePlayers(new ArrayList<>(matchState.activePlayers));
 		this.setWinners(new ArrayList<>(matchState.winners));
 		this.setStartingLoadout(new ArrayList<>(matchState.startingLoadout));
@@ -283,17 +278,17 @@ public class Match implements MementoOriginator
 		this.board = board;
 	}
 
-	private void setStartingPlayerOrder(List<Player> startingPlayerOrder)
+	private void setAllPlayers(List<Player> allPlayers)
 	{
-		this.startingPlayerOrder = startingPlayerOrder;
+		this.allPlayers = allPlayers;
 	}
 
-	private void setActivePlayers(List<Player> activePlayers)
+	private void setActivePlayers(List<Integer> activePlayers)
 	{
 		this.activePlayers = activePlayers;
 	}
 
-	private void setWinners(List<Player> winners)
+	private void setWinners(List<Integer> winners)
 	{
 		this.winners = winners;
 	}
@@ -321,8 +316,10 @@ public class Match implements MementoOriginator
 		{
 			var boardAndWinners = board.makeMove(move, currentTurnID());
 			board = boardAndWinners.e1();
-			moveFromActiveToWinners(boardAndWinners.e2());
 			currentPlayer().discardFromHand(playedCard);
+
+			moveFromActiveToWinners(boardAndWinners.e2());
+
 			numberMoves++;
 			boardStatistics().incrementMovePlayed(move, currentTurnID());
 
@@ -352,9 +349,9 @@ public class Match implements MementoOriginator
 		return currentPlayer().handSize();
 	}
 
-	private Player currentPlayer()
+	public Player currentPlayer()
 	{
-		return activePlayers.get(currentPlayerIndex);
+		return allPlayers.get(currentPlayerIndex);
 	}
 
 	public int maxLane()
@@ -382,7 +379,7 @@ public class Match implements MementoOriginator
 
 	public boolean currentPlayerHasWon()
 	{
-		return winners.contains(currentPlayer());
+		return winners.contains(currentPlayerIndex);
 	}
 
 	public Coordinate coordinateOfPlayer(int playerId)
