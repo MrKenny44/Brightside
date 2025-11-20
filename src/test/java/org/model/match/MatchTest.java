@@ -30,7 +30,11 @@ class MatchTest
 	@BeforeEach
 	void setUp()
 	{
-		match = new Setup().withRockSpawner(new InactiveRockSpawner()).build();
+		match = new Setup()
+			.withRockSpawner(new InactiveRockSpawner())
+			.withTurnOrderKeptTopToBottom(true)
+			.withTurnOrderMixed(false)
+			.build();
 	}
 
 	@Test
@@ -197,7 +201,7 @@ class MatchTest
 	}
 
 	@Test
-	void when_a_player_wins_then_the_next_player_has_the_turn()
+	void when_a_player_wins_then_the_turn_does_not_automatically_switch_over_to_the_next_player()
 	{
 
 		var testedMatch = new Setup()
@@ -209,7 +213,7 @@ class MatchTest
 		var move = new CheatSkipToFinishLine();
 		testedMatch.executeCheatMove(new ForwardOne(), move);
 		int currentPlayerAfter = testedMatch.currentTurn();
-		assertNotEquals(currentPlayerBefore, currentPlayerAfter);
+		assertEquals(currentPlayerBefore, currentPlayerAfter);
 	}
 
 	@Test
@@ -252,6 +256,7 @@ class MatchTest
 			.build();
 
 		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
+		testedMatch.endTurn();
 		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
 		assertTrue(testedMatch.isOver());
 
@@ -270,6 +275,7 @@ class MatchTest
 			.build();
 
 		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
+		testedMatch.endTurn();
 		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
 		assertTrue(testedMatch.isOver());
 	}
@@ -278,15 +284,15 @@ class MatchTest
 	@Test
 	void ramming_another_player_into_goal_should_let_them_win()
 	{
-		int player = match.currentTurn();
+		var player = match.currentPlayer();
 		match.executeCheatMove(new ForwardOne(), new ForwardMove(
-			match.board().maxProgress()-1));
-		Coordinate player1 = match.currentPlayerPosition();
+			match.maxProgress()-2)); // One before finish line
+		Coordinate player1position = match.currentPlayerPosition();
 		match.endTurn();
 		match.executeCheatMove(new ForwardOne(), new ForwardMove(
-			match.board().maxProgress()-2));
-		match.executeCheatMove(new Ram(), new RamMove(player1));
-		assertFalse(match.activePlayerIDs().contains(player));
+			match.maxProgress()-3)); // Two before finish line
+		match.executeCheatMove(new Ram(), new RamMove(player1position));
+		assertFalse(match.winners().contains(player));
 	}
 
 	@Test

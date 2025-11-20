@@ -103,11 +103,6 @@ public class MatchController
 
 	public void refreshBots()
 	{
-		if(botWorker.isDone())
-		{
-			scheduledBotMoves = new ArrayList<>(botWorker.takeResults());
-		}
-
 		if(isMatchOver() || currentPlayerIsHuman() || botWorker.isProcessing())
 		{
 			return;
@@ -116,11 +111,16 @@ public class MatchController
 		{
 			timeBetweenBotMoves.restart();
 		}
-		else if(scheduledBotMoves.isEmpty())
+		else if(!timeBetweenBotMoves.isOver())
 		{
-			endTurn();
+			return;
 		}
-		else if(timeBetweenBotMoves.isOver())
+		else if(botWorker.isDone())
+		{
+			scheduledBotMoves = new ArrayList<>(botWorker.takeResults());
+			refreshBots();
+		}
+		else if(!scheduledBotMoves.isEmpty())
 		{
 			var nextBotMove = scheduledBotMoves.removeFirst();
 
@@ -128,7 +128,16 @@ public class MatchController
 				nextBotMove.chosenCard().orElseThrow(),
 				nextBotMove.targets());
 
+			if(match.currentPlayerHasWon())
+			{
+				endTurn();
+			}
+
 			timeBetweenBotMoves.restart();
+		}
+		else
+		{
+			endTurn();
 		}
 	}
 
@@ -148,6 +157,11 @@ public class MatchController
 
 		Coordinate[] targetsOfMove = ongoingMove.targets();
 		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
+
+		if(match.currentPlayerHasWon())
+		{
+			endTurn();
+		}
 
 		resetOngoingMove();
 		stopHoveringCard();
@@ -172,7 +186,7 @@ public class MatchController
 	{
 		ongoingMove.setOrUnsetTarget(target);
 
-		if (ongoingMove.isNowComplete())
+		if(ongoingMove.isNowComplete())
 		{
 			executeMove();
 		}

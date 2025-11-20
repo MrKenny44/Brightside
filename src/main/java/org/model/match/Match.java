@@ -89,8 +89,6 @@ public class Match implements MementoOriginator
 
 			numberMoves++;
 			boardStatistics().incrementMovePlayed(move, currentTurnID());
-
-			endTurnIfAlreadyWon();
 		}
 	}
 
@@ -105,7 +103,7 @@ public class Match implements MementoOriginator
 		{
 			if(playerIDs.contains(allPlayers.get(i).getPlayerID()))
 			{
-				activePlayers.remove(i);
+				activePlayers.remove((Integer) i);
 				winners.add(i);
 			}
 		}
@@ -322,8 +320,6 @@ public class Match implements MementoOriginator
 
 			numberMoves++;
 			boardStatistics().incrementMovePlayed(move, currentTurnID());
-
-			endTurnIfAlreadyWon();
 		}
 	}
 
@@ -369,17 +365,17 @@ public class Match implements MementoOriginator
 		board.placeEntity(position, entity);
 	}
 
+	public boolean currentPlayerHasWon()
+	{
+		return winners.contains(currentPlayerIndex);
+	}
+
 	public void endTurnIfAlreadyWon()
 	{
 		if(currentPlayerHasWon())
 		{
 			endTurn();
 		}
-	}
-
-	public boolean currentPlayerHasWon()
-	{
-		return winners.contains(currentPlayerIndex);
 	}
 
 	public Coordinate coordinateOfPlayer(int playerId)

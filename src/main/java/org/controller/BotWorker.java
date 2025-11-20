@@ -44,8 +44,9 @@ public class BotWorker
 			Thread.currentThread().interrupt();
 			return List.of();
 		}
-		catch(NoSuchElementException | ExecutionException _)
+		catch(NoSuchElementException | ExecutionException e)
 		{
+			e.printStackTrace();
 			return List.of();
 		}
 	}

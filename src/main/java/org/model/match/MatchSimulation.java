@@ -60,6 +60,11 @@ public class MatchSimulation
 	 */
     public List<IncompleteMove> createBotMoveComponentsList()
     {
+    	if(simulation.currentPlayerHasWon())
+		{
+			return List.of();
+		}
+
         List<IncompleteMove> moveComps = new ArrayList<>();
         List<Card> playerHand = simulation.currentPlayer().hand();
         if(simulation.currentPlayerHandSize() == 0)
