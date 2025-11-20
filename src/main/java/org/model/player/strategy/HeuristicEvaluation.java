@@ -110,9 +110,7 @@ public class HeuristicEvaluation
     static boolean moveIsResponsibleForEnemyWin(MatchSimulation previous, MatchSimulation current)
     {
     	return !isWinningMove(previous, current)
-    	&& current.getWinners().size() > previous.getWinners().size();
-        /*return previous.getCurrentPlayer() == current.getCurrentPlayer()
-                && previous.getWinners().size() < current.getWinners().size();*/
+    		&& current.getWinners().size() > previous.getWinners().size();
     }
 
 }

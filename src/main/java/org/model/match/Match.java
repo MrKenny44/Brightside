@@ -89,6 +89,17 @@ public class Match implements MementoOriginator
 
 			numberMoves++;
 			boardStatistics().incrementMovePlayed(move, currentTurnID());
+
+			recordLastTurnStatsIfMatchOver();
+		}
+	}
+
+	private void recordLastTurnStatsIfMatchOver()
+	{
+		if(isOver())
+		{
+			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
+			boardStatistics().incrementTurnsPlayed(currentTurnID());
 		}
 	}
 
@@ -320,6 +331,8 @@ public class Match implements MementoOriginator
 
 			numberMoves++;
 			boardStatistics().incrementMovePlayed(move, currentTurnID());
+
+			recordLastTurnStatsIfMatchOver();
 		}
 	}
 

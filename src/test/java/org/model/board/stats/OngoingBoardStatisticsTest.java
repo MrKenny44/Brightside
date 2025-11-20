@@ -818,10 +818,10 @@ class OngoingBoardStatisticsTest
     void place_of_player_that_does_not_reach_finish_line_is_last()
     {
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2) // One before finish line
                 .build();
-        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
-        assertEquals(2, playerStats(szenario.getCurrentPlayer()).place());
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1)); // Reach finish line
+        assertEquals(2, playerStats(2).place());
     }
 
     /// placesAtEndOfTurn und placesAtEndOfTurnInActives

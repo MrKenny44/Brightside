@@ -229,19 +229,19 @@ public class MatchController
 			return;
 		}
 
+		resetOngoingMove();
+		stopHoveringCard();
+
 		match.endTurn();
+		scheduledBotMoves.clear();
 
 		if(!isMatchOver())
 		{
 			matchCaretaker.saveState(match);
 			autoSave.save(match);
+
+			scheduleComputerPlayer();
 		}
-
-		resetOngoingMove();
-		stopHoveringCard();
-
-		scheduledBotMoves.clear();
-		scheduleComputerPlayer();
 	}
 
 	public void resetTurn()
