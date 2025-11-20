@@ -868,6 +868,7 @@ class OngoingBoardStatisticsTest
 
 		// round 2
 		szenario.executeMove(new ForwardOne(), new ForwardMove(20));
+		szenario.getSimulation().endTurnIfAlreadyWon();
 		int playerID = szenario.getCurrentPlayer();
 		szenario.getSimulation().endTurn();
 		szenario.getSimulation().endTurn();
