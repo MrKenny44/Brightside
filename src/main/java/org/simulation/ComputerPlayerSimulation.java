@@ -60,7 +60,7 @@ public class ComputerPlayerSimulation
             int remainingIterations = iterations - currentIteration;
             logRuntime(tr.millis(), remainingIterations);
 
-            BoardStatistics statistics = controller.boardStatistics().orElseThrow();
+            BoardStatistics statistics = controller.boardStatistics();
             extractStatisticsAndWriteCSV(statistics, currentIteration);
 
             logCSV(currentIteration);

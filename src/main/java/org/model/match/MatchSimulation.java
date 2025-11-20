@@ -10,6 +10,7 @@ import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
+import org.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,8 +60,13 @@ public class MatchSimulation
 	 */
     public List<IncompleteMove> createBotMoveComponentsList()
     {
+    	if(simulation.currentPlayerHasWon())
+		{
+			return List.of();
+		}
+
         List<IncompleteMove> moveComps = new ArrayList<>();
-        List<Card> playerHand = simulation.activePlayerByID(simulation.currentTurn()).hand();
+        List<Card> playerHand = simulation.currentPlayer().hand();
         if(simulation.currentPlayerHandSize() == 0)
         {
             return moveComps;
@@ -77,7 +83,7 @@ public class MatchSimulation
     private boolean currentPlayerIsHolding(Card played)
     {
         return simulation
-            .activePlayerByID(simulation.currentTurn())
+            .currentPlayer()
             .isHolding(played);
     }
 
@@ -96,7 +102,7 @@ public class MatchSimulation
         return simulation.board();
     }
 
-    public List<Integer> getWinners()
+    public List<Player> getWinners()
 	{
 		return simulation.winners();
 	}
@@ -108,7 +114,7 @@ public class MatchSimulation
 
     public int getActivePlayerAmount()
     {
-        return simulation.activePlayers().size();
+        return simulation.activePlayerIDs().size();
     }
 
     public int getShipID(Coordinate coordinate)

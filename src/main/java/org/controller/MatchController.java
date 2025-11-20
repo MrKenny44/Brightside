@@ -103,11 +103,6 @@ public class MatchController
 
 	public void refreshBots()
 	{
-		if(botWorker.isDone())
-		{
-			scheduledBotMoves = new ArrayList<>(botWorker.takeResults());
-		}
-
 		if(isMatchOver() || currentPlayerIsHuman() || botWorker.isProcessing())
 		{
 			return;
@@ -116,11 +111,16 @@ public class MatchController
 		{
 			timeBetweenBotMoves.restart();
 		}
-		else if(scheduledBotMoves.isEmpty())
+		else if(!timeBetweenBotMoves.isOver())
 		{
-			endTurn();
+			return;
 		}
-		else if(timeBetweenBotMoves.isOver())
+		else if(botWorker.isDone())
+		{
+			scheduledBotMoves = new ArrayList<>(botWorker.takeResults());
+			refreshBots();
+		}
+		else if(!scheduledBotMoves.isEmpty())
 		{
 			var nextBotMove = scheduledBotMoves.removeFirst();
 
@@ -128,7 +128,16 @@ public class MatchController
 				nextBotMove.chosenCard().orElseThrow(),
 				nextBotMove.targets());
 
+			if(match.currentPlayerHasWon())
+			{
+				endTurn();
+			}
+
 			timeBetweenBotMoves.restart();
+		}
+		else
+		{
+			endTurn();
 		}
 	}
 
@@ -148,13 +157,14 @@ public class MatchController
 
 		Coordinate[] targetsOfMove = ongoingMove.targets();
 		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
-		resetOngoingMove();
-		stopHoveringCard();
 
 		if(match.currentPlayerHasWon())
 		{
 			endTurn();
 		}
+
+		resetOngoingMove();
+		stopHoveringCard();
 	}
 
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
@@ -176,7 +186,7 @@ public class MatchController
 	{
 		ongoingMove.setOrUnsetTarget(target);
 
-		if (ongoingMove.isNowComplete())
+		if(ongoingMove.isNowComplete())
 		{
 			executeMove();
 		}
@@ -219,19 +229,19 @@ public class MatchController
 			return;
 		}
 
+		resetOngoingMove();
+		stopHoveringCard();
+
 		match.endTurn();
+		scheduledBotMoves.clear();
 
 		if(!isMatchOver())
 		{
 			matchCaretaker.saveState(match);
 			autoSave.save(match);
+
+			scheduleComputerPlayer();
 		}
-
-		resetOngoingMove();
-		stopHoveringCard();
-
-		scheduledBotMoves.clear();
-		scheduleComputerPlayer();
 	}
 
 	public void resetTurn()
@@ -247,7 +257,7 @@ public class MatchController
 
 	public Player currentPlayer()
 	{
-		return match.activePlayerByID(match.currentTurn());
+		return match.currentPlayer();
 	}
 
 	public List<Card> currentHand()
@@ -286,7 +296,7 @@ public class MatchController
 		return match.isOver();
 	}
 
-	public List<Integer> winners()
+	public List<Player> winners()
 	{
 		return match.winners();
 	}
@@ -306,19 +316,14 @@ public class MatchController
 		return currentPlayer().isComputer();
 	}
 
-	public int findPlayerIndex(int id)
+	public int positionInStartingOrder(int id)
 	{
-		return match.players().indexOf(match.activePlayerByID(id));
+		return match.positionInStartingOrder(id);
 	}
 
-	public int findPlayerIndex(Player player)
+	public int positionInStartingOrder(Player player)
 	{
-		return match.players().indexOf(player);
-	}
-
-	public Player activePlayerByID(int id)
-	{
-		return match.activePlayerByID(id);
+		return match.positionInStartingOrder(player);
 	}
 
 	public void pauseMatch()
@@ -328,7 +333,7 @@ public class MatchController
 
 	public List<Integer> allActivePlayerIDs()
 	{
-		return match.activePlayers();
+		return match.activePlayerIDs();
 	}
 
 	public int maxLane()
@@ -341,7 +346,7 @@ public class MatchController
 		return match.maxProgress();
 	}
 
-	public Optional<BoardStatistics> boardStatistics()
+	public BoardStatistics boardStatistics()
 	{
 		return match.boardStatistics();
 	}
@@ -363,7 +368,7 @@ public class MatchController
 
 	public int totalPlayerCount()
 	{
-		return match.players().size();
+		return match.totalPlayerCount();
 	}
 
 	/**
@@ -374,11 +379,6 @@ public class MatchController
 	public boolean saveMatch(Persistence saveState)
 	{
 		return saveState.save(match);
-	}
-
-	public int numberTurns()
-	{
-		return match.numberTurns();
 	}
 
 	public int numberRounds()

@@ -26,9 +26,6 @@ public interface MatchProxy extends AutoCloseable
 
 	boolean save(Persistence save);
 
-
-	Player activePlayerByID(int id);
-
 	Coordinate currentPlayerPosition();
 
 	int currentTurn();
@@ -39,11 +36,9 @@ public interface MatchProxy extends AutoCloseable
 
 	int numberMoves();
 
-	int numberTurns();
-
 	int numberRounds();
 
-	List<Player> players();
+	List<Player> startingPlayerOrder();
 
 	List<Integer> activePlayers();
 
@@ -51,7 +46,7 @@ public interface MatchProxy extends AutoCloseable
 
 	boolean isOver();
 
-	Optional<BoardStatistics> boardStatistics();
+	BoardStatistics boardStatistics();
 
 	void currentPlayerPlayCard(Card playedCard, Coordinate[] targets) throws FaultyConnection;
 

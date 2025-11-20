@@ -590,7 +590,7 @@ class OngoingBoardStatisticsTest
         }
         assertEquals(
         	1,
-        	controller.boardStatistics().orElseThrow()
+        	controller.boardStatistics()
         	.playerStats(inactive.getPlayerID())
             .inactiveTurns());
     }
@@ -818,10 +818,10 @@ class OngoingBoardStatisticsTest
     void place_of_player_that_does_not_reach_finish_line_is_last()
     {
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
-                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
+                .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2) // One before finish line
                 .build();
-        szenario.executeMove(new ForwardOne(), new ForwardMove(1));
-        assertEquals(2, playerStats(szenario.getCurrentPlayer()).place());
+        szenario.executeMove(new ForwardOne(), new ForwardMove(1)); // Reach finish line
+        assertEquals(2, playerStats(2).place());
     }
 
     /// placesAtEndOfTurn und placesAtEndOfTurnInActives
@@ -868,6 +868,7 @@ class OngoingBoardStatisticsTest
 
 		// round 2
 		szenario.executeMove(new ForwardOne(), new ForwardMove(20));
+		szenario.getSimulation().endTurnIfAlreadyWon();
 		int playerID = szenario.getCurrentPlayer();
 		szenario.getSimulation().endTurn();
 		szenario.getSimulation().endTurn();
@@ -973,7 +974,7 @@ class OngoingBoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .build();
         int playerID = szenario.getCurrentPlayer();
-        BoardStatistics statistics = szenario.getSimulation().boardStatistics().orElseThrow();
+        BoardStatistics statistics = szenario.getSimulation().boardStatistics();
         statistics.collectProcessingTime(playerID, 10);
         statistics.collectProcessingTime(playerID, 10);
         statistics.collectProcessingTime(playerID, 10);
@@ -988,7 +989,7 @@ class OngoingBoardStatisticsTest
         szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
                 .build();
         int playerID = szenario.getCurrentPlayer();
-        BoardStatistics statistics = szenario.getSimulation().boardStatistics().orElseThrow();
+        BoardStatistics statistics = szenario.getSimulation().boardStatistics();
         statistics.collectProcessingTime(playerID, 10); // index 3 von 6!
         statistics.collectProcessingTime(playerID, 11);
         statistics.collectProcessingTime(playerID, 8);
@@ -1004,7 +1005,7 @@ class OngoingBoardStatisticsTest
     {
         return szenario
                 .getSimulation()
-                .boardStatistics().orElseThrow()
+                .boardStatistics()
                 .playerStats(szenario.getCurrentPlayer())
                 .movesPlayed()
                 .get(simpleName);
@@ -1014,7 +1015,7 @@ class OngoingBoardStatisticsTest
     {
         return szenario
                 .getSimulation()
-                .boardStatistics().orElseThrow()
+                .boardStatistics()
                 .playerStats(id);
     }
 

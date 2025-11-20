@@ -68,15 +68,15 @@ public class TranscribingBoard implements Board
 	}
 
 	@Override
-	public void setBoardStatistics(BoardStatistics boardStatistics)
+	public BoardStatistics boardStatistics()
 	{
-		this.delegate.setBoardStatistics(boardStatistics);
+		return this.delegate.boardStatistics();
 	}
 
 	@Override
-	public Optional<BoardStatistics> boardStatistics()
+	public void setBoardStatistics(BoardStatistics boardStatistics)
 	{
-		return this.delegate.boardStatistics();
+		delegate.setBoardStatistics(boardStatistics);
 	}
 
 	@Override

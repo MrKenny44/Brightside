@@ -38,7 +38,7 @@ public class Scoreboard extends JPanel implements Update
 
 	private void fillScoreboard()
 	{
-		List<Integer> winners = controller.winners();
+		var winners = controller.winners();
 
 		int rank = 1;
 
@@ -62,10 +62,10 @@ public class Scoreboard extends JPanel implements Update
 			}
 		};
 
-		for (int i : winners)
+		for (var winner : winners)
 		{
 			int index
-					= controller.findPlayerIndex(controller.activePlayerByID(i));
+					= controller.positionInStartingOrder(winner);
 			ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(index));
 			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
 			rank ++;
@@ -74,7 +74,7 @@ public class Scoreboard extends JPanel implements Update
 		if(controller.isMatchOver())
 		{
 			int index
-					= controller.findPlayerIndex(controller.allActivePlayerIDs().getFirst());
+				= controller.positionInStartingOrder(controller.allActivePlayerIDs().getFirst());
 			ImageIcon playerIcon = new ImageIcon(gallery.shipAtlas.get(index));
 			model.addRow(new Object[]{String.valueOf(rank), playerIcon});
 		}

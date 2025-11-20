@@ -89,7 +89,7 @@ class MatchSimulationTest
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
 
         Match sim = matchSimulation.getSimulation();
-        Player currentPlayer = sim.activePlayerByID(matchSimulation.getSimulation().currentTurn());
+        Player currentPlayer = sim.currentPlayer();
         List<Card> hand = currentPlayer.loadout().hand();
         assertTrue(hand.isEmpty());
     }
@@ -103,7 +103,7 @@ class MatchSimulationTest
         matchSimulation.executeMove(new ForwardTwo(), forwardMove);
 
         Match sim = matchSimulation.getSimulation();
-        Player currentPlayer = sim.activePlayerByID(matchSimulation.getSimulation().currentTurn());
+        Player currentPlayer = sim.currentPlayer();
         List<Card> hand = currentPlayer.loadout().hand();
         assertFalse(hand.isEmpty());
     }

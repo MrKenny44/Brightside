@@ -6,6 +6,7 @@ import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
+import org.model.player.Player;
 
 import java.util.*;
 
@@ -99,7 +100,7 @@ public class BrightsideFormatter
 
     public String describeWinners()
     {
-    	var winnerIDs = matchController.winners();
+    	var winnerIDs = matchController.winners().stream().map(Player::getPlayerID).toList();
         var lastPlaceID = matchController.allActivePlayerIDs().get(0);
         StringBuilder sb = new StringBuilder();
         int place = 1;

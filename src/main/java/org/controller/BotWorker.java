@@ -28,7 +28,7 @@ public class BotWorker
 
 	public boolean isProcessing()
 	{
-		return selectedMoves.isPresent();
+		return selectedMoves.isPresent() && !selectedMoves.get().isDone();
 	}
 
 	public List<IncompleteMove> takeResults()
@@ -44,8 +44,9 @@ public class BotWorker
 			Thread.currentThread().interrupt();
 			return List.of();
 		}
-		catch(NoSuchElementException | ExecutionException _)
+		catch(NoSuchElementException | ExecutionException e)
 		{
+			e.printStackTrace();
 			return List.of();
 		}
 	}
@@ -54,16 +55,13 @@ public class BotWorker
 	{
 		var timedSelectedMoves = time(match::selectBotMoves);
 		var calculatedMoves = timedSelectedMoves.result();
-		var stats = match.boardStatistics();
 
-		if(stats.isPresent())
+		var stats = match.boardStatistics();
+		stats.collectProcessingTime(match.currentTurn(),
+			timedSelectedMoves.millis());
+		if(calculatedMoves.isEmpty())
 		{
-			stats.get().collectProcessingTime(match.currentTurn(),
-				timedSelectedMoves.millis());
-			if(calculatedMoves.isEmpty())
-			{
-				stats.get().recordInactiveTurn(match.currentTurn());
-			}
+			stats.recordInactiveTurn(match.currentTurn());
 		}
 
 		return calculatedMoves;

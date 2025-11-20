@@ -113,7 +113,7 @@ class SetupTest
 	void multiple_calls_of_with_players_should_increase_players_list()
 	{
 		Match match = setup.withHumanPlayers(3).withHumanPlayers(4).build();
-		assertEquals(7, match.players().size());
+		assertEquals(7, match.startingPlayerOrder().size());
 	}
 
 	@Test
@@ -160,14 +160,14 @@ class SetupTest
 		computerPlayers.add(new ClosedBot(1001, new MaximizeGain()));
 
 		Match match = setup.withHumanPlayers(2).withComputerPlayers(computerPlayers).build();
-		assertEquals(4, match.players().size());
+		assertEquals(4, match.startingPlayerOrder().size());
 	}
 
 	@Test
 	void after_shuffling_of_players_list_starting_player_is_first_in_list()
 	{
 		Match match = setup.withHumanPlayers(5).build();
-		assertEquals(match.currentTurn(), match.players().getFirst().getPlayerID());
+		assertEquals(match.currentTurn(), match.startingPlayerOrder().getFirst().getPlayerID());
 	}
 
 	@Test
@@ -176,6 +176,6 @@ class SetupTest
 		Match match = setup.withBoard(Setup.MINIMUM_BOARD_LANE, Setup.MINIMUM_BOARD_PROGRESS)
                 .withHumanPlayers(20)
                 .build();
-		assertEquals(match.players().size(), match.board().maxLane());
+		assertEquals(match.startingPlayerOrder().size(), match.board().maxLane());
 	}
 }
