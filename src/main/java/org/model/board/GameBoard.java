@@ -1,7 +1,7 @@
 package org.model.board;
 
-import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.OngoingBoardStatistics;
+import org.model.board.stats.BoardStatisticsOld;
+import org.model.board.stats.OngoingBoardStatisticsOld;
 import org.model.entities.*;
 import org.model.moves.Move;
 import org.util.T2;
@@ -38,7 +38,7 @@ public class GameBoard implements Board
 
 	private RockSpawner rockSpawner = new RandomRockSpawner();
 
-	private BoardStatistics boardStatistics = new OngoingBoardStatistics();
+	private BoardStatisticsOld boardStatistics = new OngoingBoardStatisticsOld();
 
 	public GameBoard(int maxLane, int maxProgress, RockSpawner rockSpawningStrategy)
 	{
@@ -106,13 +106,13 @@ public class GameBoard implements Board
 	}
 
 	@Override
-	public BoardStatistics boardStatistics()
+	public BoardStatisticsOld boardStatistics()
 	{
 		return boardStatistics;
 	}
 
 	@Override
-	public void setBoardStatistics(BoardStatistics boardStatistics)
+	public void setBoardStatistics(BoardStatisticsOld boardStatistics)
 	{
 		this.boardStatistics = boardStatistics;
 	}

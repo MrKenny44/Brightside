@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.List;
 
 import org.model.board.*;
-import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.OngoingBoardStatistics;
+import org.model.board.stats.BoardStatisticsOld;
+import org.model.board.stats.OngoingBoardStatisticsOld;
 import org.model.cards.*;
 import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
@@ -42,7 +42,7 @@ public class Setup
 	RockSpawner rockSpawner = new RandomRockSpawner();
 	boolean mixTurnOrder = true;
 	boolean keepTurnOrderTopToBottom = true;
-	BoardStatistics boardStatistics = new OngoingBoardStatistics();
+	BoardStatisticsOld boardStatistics = new OngoingBoardStatisticsOld();
 
 
     /**
@@ -218,7 +218,7 @@ public class Setup
 		return this;
 	}
 
-	public Setup withBoardStatistics(BoardStatistics boardStatistics)
+	public Setup withBoardStatistics(BoardStatisticsOld boardStatistics)
 	{
 		this.boardStatistics = boardStatistics;
 		return this;

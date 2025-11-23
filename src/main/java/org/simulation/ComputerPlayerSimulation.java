@@ -2,7 +2,7 @@ package org.simulation;
 
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
-import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.BoardStatisticsOld;
 import org.model.board.stats.PlayerStatistics;
 import org.model.match.Match;
 import org.model.match.Setup;
@@ -60,7 +60,7 @@ public class ComputerPlayerSimulation
             int remainingIterations = iterations - currentIteration;
             logRuntime(tr.millis(), remainingIterations);
 
-            BoardStatistics statistics = controller.boardStatistics();
+            BoardStatisticsOld statistics = controller.boardStatistics();
             extractStatisticsAndWriteCSV(statistics, currentIteration);
 
             logCSV(currentIteration);
@@ -115,7 +115,7 @@ public class ComputerPlayerSimulation
     }
 
 
-    private void extractStatisticsAndWriteCSV(BoardStatistics statistics, int currentIteration)
+    private void extractStatisticsAndWriteCSV(BoardStatisticsOld statistics, int currentIteration)
     {
         int numberPlayers = selectedComputerPlayers.size();
         int numberKeys = SimulationStatistic.values().length;

@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TurnBasedBoardStatistics implements BoardStatistics
+public class TurnBasedBoardStatisticsOld implements BoardStatisticsOld
 {
 
 	int roundsPlayed = 1;

@@ -6,7 +6,7 @@ import org.memento.Memento;
 import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
-import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.BoardStatisticsOld;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.IncompleteMove;
@@ -230,7 +230,7 @@ public class Match implements MementoOriginator
 		return activePlayers.size() <= 1;
 	}
 
-	public BoardStatistics boardStatistics()
+	public BoardStatisticsOld boardStatistics()
 	{
 		return board.boardStatistics();
 	}

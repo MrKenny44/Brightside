@@ -3,7 +3,7 @@ package org.online;
 import org.memento.Caretaker;
 import org.model.board.Board;
 import org.model.board.Coordinate;
-import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.BoardStatisticsOld;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
@@ -46,7 +46,7 @@ public interface MatchProxy extends AutoCloseable
 
 	boolean isOver();
 
-	BoardStatistics boardStatistics();
+	BoardStatisticsOld boardStatistics();
 
 	void currentPlayerPlayCard(Card playedCard, Coordinate[] targets) throws FaultyConnection;
 

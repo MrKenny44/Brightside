@@ -3,7 +3,7 @@ package org.gui.match;
 import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
-import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.BoardStatisticsOld;
 import org.model.board.stats.PlayerStatistics;
 import org.model.player.Player;
 
@@ -102,7 +102,7 @@ public class StatisticsPanel extends JPanel
 
 		int i = 0;
 
-		BoardStatistics boardStatistics = controller.boardStatistics();
+		BoardStatisticsOld boardStatistics = controller.boardStatistics();
 		for(Player player : boardStatistics.players())
 		{
 			int id = player.getPlayerID();

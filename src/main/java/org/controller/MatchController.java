@@ -2,7 +2,7 @@ package org.controller;
 
 import org.memento.Caretaker;
 import org.model.board.Coordinate;
-import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.BoardStatisticsOld;
 import org.model.entities.Entity;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
@@ -346,7 +346,7 @@ public class MatchController
 		return match.maxProgress();
 	}
 
-	public BoardStatistics boardStatistics()
+	public BoardStatisticsOld boardStatistics()
 	{
 		return match.boardStatistics();
 	}

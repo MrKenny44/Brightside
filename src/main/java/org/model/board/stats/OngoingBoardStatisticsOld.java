@@ -9,7 +9,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class OngoingBoardStatistics implements BoardStatistics
+/**
+ * Was ist zutun?
+ * Hashmap - playerID, List of Playerstatistics
+ * accessor methoden die automatisch auf das richtige playerstats objekt verweisen
+ * commit -> temp Playerstats wird in der Liste "gespeichert"
+ * rollback -> temp Playerstats wird gecleared
+ *
+ */
+public class OngoingBoardStatisticsOld implements BoardStatisticsOld
 {
     int roundsPlayed = 1;
 
