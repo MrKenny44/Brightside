@@ -41,7 +41,7 @@ public class Match implements MementoOriginator
 	// Indexes, not IDs.
 	private List<Integer> activePlayers;
 	private List<Integer> winners;
-
+	private List<Integer> forfeitedPlayers;
 	private List<Card> startingLoadout;
 
 	private int numberRounds = 1;
@@ -58,6 +58,8 @@ public class Match implements MementoOriginator
 		this.startingLoadout = startingLoadout;
 		allPlayers = new ArrayList<>(players);
 		activePlayers = new ArrayList<>(players.size());
+		forfeitedPlayers = new ArrayList<>();
+
 		for(int i=0; i<allPlayers.size(); i++)
 		{
 			activePlayers.add(i);
@@ -120,6 +122,18 @@ public class Match implements MementoOriginator
 		}
 	}
 
+	private void moveFromActiveToForfeit(int playerID)
+	{
+		for(int i = 0; i <allPlayers.size(); i++)
+		{
+			if(allPlayers.get(i).getPlayerID() == playerID)
+			{
+				activePlayers.remove((Integer) i);
+				forfeitedPlayers.add(i);
+			}
+		}
+	}
+
 	public void endTurn()
 	{
 		if(!isOver())
@@ -148,7 +162,8 @@ public class Match implements MementoOriginator
 
 	public void forfeit(int playerID)
 	{
-		moveFromActiveToWinners(List.of(playerID));
+		//moveFromActiveToWinners(List.of(playerID));
+		moveFromActiveToForfeit(playerID);
 		board.removeShip(playerID);
 	}
 

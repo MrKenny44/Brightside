@@ -318,6 +318,23 @@ class MatchTest
 		});
 	}
 
+	@Test
+	void if_a_player_forfeits_they_are_no_longer_active_or_winners()
+	{
+		Match testMatch = new Setup().withRockSpawner(new InactiveRockSpawner())
+			.withTurnOrderMixed(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.withHumanPlayers(3)
+			.build();
+
+		testMatch.forfeit(2);
+		assertFalse(testMatch.activePlayerIDs().contains(2));
+		assertTrue(testMatch.winners()
+			.stream()
+			.map(Player::getPlayerID)
+			.noneMatch(id -> id == 2));
+	}
+
 
 	/*
 	@Test
