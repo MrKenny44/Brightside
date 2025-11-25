@@ -160,11 +160,14 @@ public class Match implements MementoOriginator
 		}
 	}
 
-	public void forfeit(int playerID)
+	public void forfeit()
 	{
-		//moveFromActiveToWinners(List.of(playerID));
-		moveFromActiveToForfeit(playerID);
-		board.removeShip(playerID);
+		int playerID = currentTurnID();
+		if(!isOver())
+		{
+			moveFromActiveToForfeit(playerID);
+			board.removeShip(playerID);
+		}
 	}
 
 	public Coordinate currentPlayerPosition()

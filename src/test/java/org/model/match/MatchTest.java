@@ -311,10 +311,11 @@ class MatchTest
 				.withHumanPlayers(3)
 				.build();
 
-		testMatch.forfeit(2);
+		testMatch.forfeit();
+		testMatch.endTurn();
 		assertThrows(RuntimeException.class, () ->
 		{
-			testMatch.coordinateOfPlayer(2);
+			testMatch.coordinateOfPlayer(1);
 		});
 	}
 
@@ -327,21 +328,38 @@ class MatchTest
 			.withHumanPlayers(3)
 			.build();
 
-		testMatch.forfeit(2);
-		assertFalse(testMatch.activePlayerIDs().contains(2));
+		testMatch.forfeit();
+		testMatch.endTurn();
+
+		assertFalse(testMatch.activePlayerIDs().contains(1));
 		assertTrue(testMatch.winners()
 			.stream()
 			.map(Player::getPlayerID)
-			.noneMatch(id -> id == 2));
+			.noneMatch(id -> id == 1));
 	}
 
+	@Test
+	void a_player_cant_forfeit_when_the_game_is_over()
+	{
+		Match testMatch = new Setup().withRockSpawner(new InactiveRockSpawner())
+			.withTurnOrderMixed(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.withHumanPlayers(3)
+			.build();
+
+		testMatch.forfeit();
+		testMatch.endTurn();
+
+		testMatch.forfeit();
+		testMatch.endTurn();
+
+		testMatch.forfeit();
+		testMatch.endTurn();
+
+		assertTrue(testMatch.activePlayerIDs().contains(3));
+	}
 
 	/*
-	@Test
-	void if_a_player_forfeits_they_its_never_their_turn_again()
-	{
-		fail();
-	}
 
 	@Test
 	void if_a_player_forfeits_they_are_behind_the_last_player_who_finished()
