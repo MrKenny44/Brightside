@@ -1,9 +1,12 @@
 package org.model.board.stats;
 
 import org.model.board.Board;
+import org.model.board.Collision;
 import org.model.board.Coordinate;
+import org.model.entities.Entity;
+import org.model.entities.Mine;
+import org.model.entities.Ship;
 import org.model.moves.Move;
-import org.model.player.Player;
 import org.util.UnderConstruction;
 
 import java.util.ArrayList;
@@ -11,46 +14,90 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.model.board.stats.StatisticIndex.*;
+
 public class BoardStatistics
 {
 
-	Map<Integer, List<TurnStatistic>> playerStats;
+	Map<Integer, List<TurnStatistics>> playerStats = new HashMap<>();
 
-	public void initializeWithPlayers(List<Integer> players)
+	Map<Integer, PlayerStatistics> summarizedStats = new HashMap<>();
+
+	private boolean isMineDrift = false;
+
+
+	private int currentTurn;
+
+	// setup
+	public void initializeWithPlayers(int[] players, int startingPlayer)
 	{
-		playerStats = new HashMap<>();
+		//playerStats = new HashMap<>();
+		//summarizedStats = new HashMap<>();
 
 		for(int playerID : players)
 		{
 			playerStats.put(playerID, new ArrayList<>());
+			pushNew(playerID);
 
-			currentStatOf(playerID).place = players.size();
+			summarizedStats.put(playerID, new PlayerStatistics());
+
+			currentStatOf(playerID).place = players.length;
 		}
+
+		setCurrentTurn(startingPlayer);
 
 	}
 
-	public void pushNew(int playerID)
+	private void pushNew(int playerID)
 	{
-		TurnStatistic stats = new TurnStatistic();
+		TurnStatistics stats = new TurnStatistics();
 		statisticsList(playerID).add(stats);
 	}
 
+	// resetTurn
 	public void reset(int playerID)
 	{
 		statisticsList(playerID).removeLast();
 		pushNew(playerID);
 	}
 
+	// endturn
+	public void pushNewAndSummarize(int playerID)
+	{
+		addToSummarization(playerID);
+		pushNew(playerID);
+		setCurrentTurn(playerID);
+	}
+
+	private void addToSummarization(int playerID)
+	{
+		TurnStatistics currentTurnStats = currentStatOf(playerID);
+		summarizedStatOf(playerID).accumulateTurnStatistic(playerID, currentTurnStats);
+	}
+
+	public void setDriftingOperation(boolean isMineDrift)
+	{
+		this.isMineDrift = true;
+	}
+
+	public void setCurrentTurn(int playerID)
+	{
+		this.currentTurn = playerID;
+	}
+
 	/// -------------------------
 
 	public void incrementMovePlayed(int playerID, Move move)
 	{
-		int val = 1;
-		if(currentStatOf(playerID).movesPlayed.get(move.getClass().getSimpleName()) != null)
+		if(playerStats.containsKey(playerID))
 		{
-			val += currentStatOf(playerID).movesPlayed.get(move.getClass().getSimpleName());
+			int val = 1;
+			if(currentStatOf(playerID).movesPlayed.get(move.getClass().getSimpleName()) != null)
+			{
+				val += currentStatOf(playerID).movesPlayed.get(move.getClass().getSimpleName());
+			}
+			currentStatOf(playerID).movesPlayed.put(move.getClass().getSimpleName(), val);
 		}
-		currentStatOf(playerID).movesPlayed.put(move.getClass().getSimpleName(), val);
 	}
 
 	/*Bot Statistic*/
@@ -80,6 +127,11 @@ public class BoardStatistics
 		currentStatOf(playerID).expectedPositionAfterTurn = position;
 	}
 
+	public void appendToHitSequence(int playerID, int targetID)
+	{
+		currentStatOf(playerID).hitSequence.add(targetID);
+	}
+
 	public void setRiskLevelOfEndposition(int playerID, Coordinate position)
 	{
 		throw new UnderConstruction();
@@ -92,62 +144,54 @@ public class BoardStatistics
 		int laneDelta = Math.abs(destination.lane() - origin.lane());
 		int progressDifference = destination.progress() - origin.progress();
 		int progressDelta = Math.abs(progressDifference);
-		incrementSidewaysMovement(playerID, laneDelta);
+		incrementSingleIntegerStat(playerID, laneDelta, SWD_MOVEMENTS);
 		if(progressDifference > 0)
 		{
-			incrementForwardMovement(playerID, progressDelta);
+			incrementSingleIntegerStat(playerID, progressDelta, FWD_MOVEMENTS);
 		}
 		else
 		{
-			incrementBackwardsMovement(playerID, progressDelta);
+			incrementSingleIntegerStat(playerID, progressDelta, BWD_MOVEMENTS);
 		}
-		currentStatOf(playerID).pathWalked++;
+		incrementSingleIntegerStat(playerID, PATH_WALKED);
 	}
 
-	private void incrementForwardMovement(int playerID, int amount)
+	public void incrementSingleIntegerStat(int playerID, StatisticIndex index)
 	{
-		currentStatOf(playerID).forwardMovements += amount;
+		if(playerStats.containsKey(playerID))
+		{
+			currentStatOf(playerID).singleStatBuffer[index.ordinal()]++;
+		}
 	}
 
-	private void incrementSidewaysMovement(int playerID, int amount)
+	public void incrementSingleIntegerStat(int playerID, int val, StatisticIndex index)
 	{
-		currentStatOf(playerID).sidewaysMovements += amount;
+		if(playerStats.containsKey(playerID))
+		{
+			currentStatOf(playerID).singleStatBuffer[index.ordinal()] += val;
+		}
 	}
 
-	private void incrementBackwardsMovement(int playerID, int amount)
+	public void setSingleIntegerStat(int playerID, int val, StatisticIndex index)
 	{
-		currentStatOf(playerID).backwardsMovements += amount;
-	}
-
-	public void incrementHitsOnShips(int playerID)
-	{
-		currentStatOf(playerID).hitsOnShips++;
-	}
-
-	public void incrementActiveMineOnShip(int playerID)
-	{
-		currentStatOf(playerID).activeMineOnShip++;
-	}
-
-	public void incrementActiveMineOnRck(int playerID)
-	{
-		currentStatOf(playerID).activeMineOnRock++;
-	}
-
-	public void incrementActiveMineOnMine(int playerID)
-	{
-		currentStatOf(playerID).activeMineOnMine++;
+		if(playerStats.containsKey(playerID))
+		{
+			currentStatOf(playerID).singleStatBuffer[index.ordinal()] = val;
+		}
 	}
 
 	public void collectPlaceAtEndOfTurn(int playerID, Board board, int numberOfWinners)
 	{
-		int placeOfAll = findCurrentPlaceOfPlayer(playerID, board,
-			numberOfWinners, false);
-		int placeOfActives = findCurrentPlaceOfPlayer(playerID, board,
-			0, true);
+		if(playerStats.containsKey(playerID))
+		{
+			int placeOfAll = findCurrentPlaceOfPlayer(playerID, board,
+				numberOfWinners, false);
+			int placeOfActives = findCurrentPlaceOfPlayer(playerID, board,
+				0, true);
 
-		currentStatOf(playerID).placeAtEndOfTurn = placeOfAll;
-		currentStatOf(playerID).placeAtEndOfTurnInActives = placeOfActives;
+			currentStatOf(playerID).placeAtEndOfTurn = placeOfAll;
+			currentStatOf(playerID).placeAtEndOfTurnInActives = placeOfActives;
+		}
 	}
 
 
@@ -158,39 +202,15 @@ public class BoardStatistics
 	}
 
 	/* Bot Statistic */
-	public void setProcessingTime(int playerID, long processingTime)
+	public void setProcessingTime(int playerID, int processingTime)
 	{
 		currentStatOf(playerID).processingTime = processingTime;
 	}
 
-	public void incrementTargetedByShips(int playerID)
-	{
-		currentStatOf(playerID).targetedByShips++;
-	}
 
-	public void incrementDamageMines(int playerID)
+	public void setInactiveTurn(int playerID)
 	{
-		currentStatOf(playerID).damageMines++;
-	}
-
-	public void incrementMineCollisions(int playerID)
-	{
-		currentStatOf(playerID).mineCollisions++;
-	}
-
-	public void incrementRockCollisions(int playerID)
-	{
-		currentStatOf(playerID).rockCollisions++;
-	}
-
-	public void incrementTurnsPlayed(int playerID)
-	{
-		currentStatOf(playerID).turnsPlayed++;
-	}
-
-	public void incrementInactiveTurns(int playerID)
-	{
-		currentStatOf(playerID).inactiveTurns++;
+		currentStatOf(playerID).inactiveTurn = 1;
 	}
 
 	public void incrementLeadingTurns(int playerID)
@@ -198,24 +218,69 @@ public class BoardStatistics
 		currentStatOf(playerID).leadingTurns++;
 	}
 
-	public void setFinalPlace(int playerID)
+	public void setFinalPlace(int playerID, int place)
 	{
-		throw new UnderConstruction();
+		if(playerStats.containsKey(playerID))
+		{
+			currentStatOf(playerID).singleStatBuffer[PLACE.ordinal()] = place;
+		}
 	}
 
-	public void incrementClearMines(int playerID)
+	public void resolveCollisionStatistics(Collision collision,
+										   Entity placedEntity,
+										   Entity preexistingEntity)
 	{
-		currentStatOf(playerID).clearMines++;
+		switch(collision)
+		{
+			case MINE_LANDS_ON_MINE ->
+			{
+				int mineID = ((Mine) placedEntity).playerID();
+				incrementSingleIntegerStat(mineID, isMineDrift
+					? PASSIVE_MINE_ON_MINE : ACTIVE_MINES_ON_MINES);
+			}
+
+			case MINE_LANDS_ON_ROCK ->
+			{
+				int mineID = ((Mine) placedEntity).playerID();
+				incrementSingleIntegerStat(mineID, isMineDrift
+					? PASSIVE_MINE_ON_ROCK : ACTIVE_MINES_ON_ROCKS);
+			}
+
+			case MINE_LANDS_ON_SHIP ->
+			{
+				var shipID = ((Ship) preexistingEntity).playerID();
+				var mineID = ((Mine) placedEntity).playerID();
+				incrementSingleIntegerStat(mineID, isMineDrift
+					? PASSIVE_MINE_ON_SHIP : ACTIVE_MINES_ON_SHIPS);
+				incrementSingleIntegerStat(shipID, PASSIVE_MINE_COLLISIONS);
+
+			}
+
+			case SHIP_LANDS_ON_MINE ->
+			{
+				var shipID = ((Ship) placedEntity).playerID();
+				var mineID = ((Mine) preexistingEntity).playerID();
+				incrementSingleIntegerStat(shipID, currentTurnIsActivelyColliding(shipID)
+					? ACTIVE_MINE_COLLISIONS : PASSIVE_MINE_COLLISIONS);
+				incrementSingleIntegerStat(mineID, PASSIVE_MINE_ON_SHIP);
+			}
+
+			case SHIP_LANDS_ON_ROCK ->
+			{
+				var shipID = ((Ship) placedEntity).playerID();
+				incrementSingleIntegerStat(shipID, currentTurnIsActivelyColliding(shipID)
+					? ACTIVE_ROCK_COLLISIONS : PASSIVE_ROCK_COLLISIONS);
+			}
+
+			default -> throw new RuntimeException("Unknown collision type");
+		}
 	}
 
-	public void incrementDestroyedMines(int playerID)
-	{
-		currentStatOf(playerID).destroyedMines++;
-	}
 
-	public void incrementDestroyedRocks(int playerID)
+
+	private boolean currentTurnIsActivelyColliding(int playerID)
 	{
-		currentStatOf(playerID).destroyedRocks++;
+		return playerID == currentTurn;
 	}
 
 
@@ -245,12 +310,17 @@ public class BoardStatistics
 			.count();
 	}
 
-	TurnStatistic currentStatOf(int playerId)
+	TurnStatistics currentStatOf(int playerId)
 	{
 		return playerStats.get(playerId).getLast();
 	}
 
-	List<TurnStatistic> statisticsList(int playerID)
+	PlayerStatistics summarizedStatOf(int playerId)
+	{
+		return summarizedStats.get(playerId);
+	}
+
+	List<TurnStatistics> statisticsList(int playerID)
 	{
 		return playerStats.get(playerID);
 	}

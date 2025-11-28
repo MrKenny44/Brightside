@@ -1,12 +1,9 @@
 package org.model.match;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 import org.model.board.*;
-import org.model.board.stats.BoardStatisticsOld;
-import org.model.board.stats.OngoingBoardStatisticsOld;
+import org.model.board.stats.BoardStatistics;
 import org.model.cards.*;
 import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
@@ -42,7 +39,7 @@ public class Setup
 	RockSpawner rockSpawner = new RandomRockSpawner();
 	boolean mixTurnOrder = true;
 	boolean keepTurnOrderTopToBottom = true;
-	BoardStatisticsOld boardStatistics = new OngoingBoardStatisticsOld();
+	BoardStatistics boardStatistics = new BoardStatistics();
 
 
     /**
@@ -77,7 +74,7 @@ public class Setup
             withBoard(players.size(), board.maxProgress());
         }
 
-		this.boardStatistics.initializeWithPlayers(players);
+
 
         int[] ids = getPlayerIds();
         board = new GameBoard(board.maxLane(), board.maxProgress(), rockSpawner);
@@ -88,6 +85,7 @@ public class Setup
         {
             reorderPlayers();
         }
+		this.boardStatistics.initializeWithPlayers(ids, currentPlayer.getPlayerID());
 
         return new Match(startingLoadout, players, board, currentPlayer);
     }
@@ -215,12 +213,6 @@ public class Setup
 	{
 		insertComputerPlayerIDs(computerPlayers);
 		players.addAll(computerPlayers);
-		return this;
-	}
-
-	public Setup withBoardStatistics(BoardStatisticsOld boardStatistics)
-	{
-		this.boardStatistics = boardStatistics;
 		return this;
 	}
 

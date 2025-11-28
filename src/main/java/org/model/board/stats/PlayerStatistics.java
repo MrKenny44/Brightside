@@ -16,6 +16,9 @@ public class PlayerStatistics
 
     List<Integer> riskLevels; /// Risiko des Spielzugs anhand der Endposition
 
+
+
+
     int forwardMovements = 0;   /// Wie viele Felder ist der Spieler nach vorne gekommen.
                                 /// Per: Forward, Steer, Hook, Ram, Maneuver
 
@@ -76,6 +79,11 @@ public class PlayerStatistics
         expectedNumberOfMoves = new ArrayList<>();
         handSizes = new ArrayList<>();
         scores = new ArrayList<>();
+    }
+
+    public void accumulateTurnStatistic(int playerID, TurnStatistics turnStatistics)
+    {
+
     }
 
     public void printGameStats()

@@ -2,7 +2,7 @@ package org.simulation;
 
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
-import org.model.board.stats.BoardStatisticsOld;
+import org.model.board.stats.BoardStatistics;
 import org.model.board.stats.PlayerStatistics;
 import org.model.match.Match;
 import org.model.match.Setup;
@@ -60,7 +60,7 @@ public class ComputerPlayerSimulation
             int remainingIterations = iterations - currentIteration;
             logRuntime(tr.millis(), remainingIterations);
 
-            BoardStatisticsOld statistics = controller.boardStatistics();
+            BoardStatistics statistics = controller.boardStatistics();
             extractStatisticsAndWriteCSV(statistics, currentIteration);
 
             logCSV(currentIteration);
@@ -115,15 +115,16 @@ public class ComputerPlayerSimulation
     }
 
 
-    private void extractStatisticsAndWriteCSV(BoardStatisticsOld statistics, int currentIteration)
+    private void extractStatisticsAndWriteCSV(BoardStatistics statistics, int currentIteration)
     {
         int numberPlayers = selectedComputerPlayers.size();
         int numberKeys = SimulationStatistic.values().length;
         String[][] values = new String[numberPlayers][numberKeys];
 
         int currStatisticIndex = 0;
-        for(Player player : statistics.players())
+        /*for(Player player : statistics.players())
         {
+        TODO: PLEAAAAASE FIX
             PlayerStatistics holder = statistics.playerStats(player.getPlayerID());
             String[] playerKeyFigures = new String[numberKeys];
 
@@ -154,7 +155,7 @@ public class ComputerPlayerSimulation
             addMoveCounts(playerKeyFigures, holder);
             values[currStatisticIndex] = playerKeyFigures;
             currStatisticIndex++;
-        }
+        }*/
         csv.writeLineByLine(values, false, false);
     }
 

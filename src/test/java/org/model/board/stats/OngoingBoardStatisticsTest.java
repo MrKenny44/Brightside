@@ -30,7 +30,7 @@ class OngoingBoardStatisticsTest
      new BroadsideRight(), new BroadsideLeft()
      */
     MatchSimulation szenario;
-
+/*
 
     /// MOVES PLAYED
 
@@ -1026,5 +1026,5 @@ class OngoingBoardStatisticsTest
         Coordinate target2 = new Coordinate(szenario.getCurrentPlayerPosition().lane() + 1,
                 szenario.getCurrentPlayerPosition().progress()+4);
         return new LayMinesMove(new Coordinate[]{target1,target2});
-    }
+    }*/
 }

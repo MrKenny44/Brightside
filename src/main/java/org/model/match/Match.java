@@ -6,7 +6,8 @@ import org.memento.Memento;
 import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
-import org.model.board.stats.BoardStatisticsOld;
+import org.model.board.stats.BoardStatistics;
+import org.model.board.stats.StatisticIndex;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.IncompleteMove;
@@ -90,7 +91,7 @@ public class Match implements MementoOriginator
 			moveFromActiveToWinners(boardAndWinners.e2());
 
 			numberMoves++;
-			boardStatistics().incrementMovePlayed(move, currentTurnID());
+			boardStatistics().incrementMovePlayed(currentTurnID(), move);
 
 			recordLastTurnStatsIfMatchOver();
 		}
@@ -101,7 +102,16 @@ public class Match implements MementoOriginator
 		if(isOver())
 		{
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
-			boardStatistics().incrementTurnsPlayed(currentTurnID());
+			boardStatistics().incrementSingleIntegerStat(currentTurnID(),
+				StatisticIndex.TURNS_PLAYED);
+			boardStatistics().setSingleIntegerStat(currentTurnID(),
+				winners().size(),
+				StatisticIndex.PLACE);
+			boardStatistics().setSingleIntegerStat(
+				allPlayers.get(activePlayers.getFirst()).getPlayerID(),
+				winners().size() + 1,
+				StatisticIndex.PLACE);
+
 		}
 	}
 
@@ -140,7 +150,8 @@ public class Match implements MementoOriginator
 		{
 			currentPlayer().loadout().drawCards(2);
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
-			boardStatistics().incrementTurnsPlayed(currentTurnID());
+			boardStatistics().incrementSingleIntegerStat(currentTurnID(),
+				StatisticIndex.TURNS_PLAYED);
 
 			do
 			{
@@ -152,7 +163,6 @@ public class Match implements MementoOriginator
 					board = board.driftMines();
 
 					numberRounds++;
-					boardStatistics().setRoundsPlayed(numberRounds);
 				}
 			}
 			while(!activePlayers.contains(currentPlayerIndex));
@@ -248,7 +258,7 @@ public class Match implements MementoOriginator
 		return activePlayers.size() <= 1;
 	}
 
-	public BoardStatisticsOld boardStatistics()
+	public BoardStatistics boardStatistics()
 	{
 		return board.boardStatistics();
 	}
@@ -348,7 +358,7 @@ public class Match implements MementoOriginator
 			moveFromActiveToWinners(boardAndWinners.e2());
 
 			numberMoves++;
-			boardStatistics().incrementMovePlayed(move, currentTurnID());
+			boardStatistics().incrementMovePlayed(currentTurnID(), move);
 
 			recordLastTurnStatsIfMatchOver();
 		}

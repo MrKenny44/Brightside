@@ -4,7 +4,7 @@ import org.de_serialization.DeSerializer;
 import org.memento.Caretaker;
 import org.model.board.Board;
 import org.model.board.Coordinate;
-import org.model.board.stats.BoardStatisticsOld;
+import org.model.board.stats.BoardStatistics;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
@@ -119,7 +119,7 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public BoardStatisticsOld boardStatistics()
+	public BoardStatistics boardStatistics()
 	{
 		return match.boardStatistics();
 	}

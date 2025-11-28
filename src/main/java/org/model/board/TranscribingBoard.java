@@ -1,6 +1,6 @@
 package org.model.board;
 
-import org.model.board.stats.BoardStatisticsOld;
+import org.model.board.stats.BoardStatistics;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
@@ -68,13 +68,13 @@ public class TranscribingBoard implements Board
 	}
 
 	@Override
-	public BoardStatisticsOld boardStatistics()
+	public BoardStatistics boardStatistics()
 	{
 		return this.delegate.boardStatistics();
 	}
 
 	@Override
-	public void setBoardStatistics(BoardStatisticsOld boardStatistics)
+	public void setBoardStatistics(BoardStatistics boardStatistics)
 	{
 		delegate.setBoardStatistics(boardStatistics);
 	}
