@@ -3,6 +3,7 @@ package org.controller;
 import org.model.board.stats.StatisticIndex;
 import org.model.match.Match;
 import org.model.moves.IncompleteMove;
+import org.online.MatchProxy;
 
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -16,7 +17,7 @@ public class BotWorker
 	private final ExecutorService executor = Executors.newSingleThreadExecutor();
 	private Optional<Future<List<IncompleteMove>>> selectedMoves = Optional.empty();
 
-	public void startSelectingMoves(Match match)
+	public void startSelectingMoves(MatchProxy match)
 	{
 		Callable<List<IncompleteMove>> taskToSelectMoves = () -> selectComputerMoves(match);
 		selectedMoves = Optional.of(executor.submit(taskToSelectMoves));
@@ -52,7 +53,7 @@ public class BotWorker
 		}
 	}
 
-	private List<IncompleteMove> selectComputerMoves(Match match)
+	private List<IncompleteMove> selectComputerMoves(MatchProxy match)
 	{
 		var timedSelectedMoves = time(match::selectBotMoves);
 		var calculatedMoves = timedSelectedMoves.result();

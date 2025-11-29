@@ -8,6 +8,9 @@ import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.model.player.*;
 import org.model.cards.*;
+import org.online.LocalMatch;
+import org.online.MatchProxy;
+import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 import org.time.Alarm;
 
@@ -29,7 +32,7 @@ import java.util.*;
 public class MatchController
 {
 	// The actual match being played:
-	private final Match match;
+	private final MatchProxy match;
 	private boolean isPaused = false;
 
 	// Incomplete inputs from the users
@@ -52,13 +55,13 @@ public class MatchController
 	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
 	* Implementierungen eingesetzt werden.</p>
 	*/
-	public MatchController(Match match, Persistence autoSave)
+	public MatchController(MatchProxy match, Persistence autoSave)
 	{
 		this.match = match;
 		this.matchCaretaker = new Caretaker();
-		matchCaretaker.saveState(match);
+		match.saveState(matchCaretaker);
 		this.autoSave = autoSave;
-		autoSave.save(match);
+		match.save(autoSave);
 
 		this.timeBetweenBotMoves
 			= new Alarm(
@@ -72,19 +75,29 @@ public class MatchController
 	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
 	* Implementierungen eingesetzt werden.</p>
 	*/
-	public MatchController(Match match, Persistence autoSave, int botSchedulingDelayMS)
+	public MatchController(MatchProxy match, Persistence autoSave, int botSchedulingDelayMS)
 	{
 		this.match = match;
 
 		this.matchCaretaker = new Caretaker();
-		matchCaretaker.saveState(match);
+		match.saveState(matchCaretaker);
 		this.autoSave = autoSave;
-		autoSave.save(match);
+		match.save(autoSave);
 
 		this.timeBetweenBotMoves
 			= new Alarm(
 				Clock.systemUTC(),
 				Duration.ofMillis(botSchedulingDelayMS));
+	}
+
+	public MatchController(Match match, Persistence autoSave)
+	{
+		this(new LocalMatch(match), autoSave);
+	}
+
+	public MatchController(Match match, Persistence autoSave, int botSchedulingDelayMS)
+	{
+		this(new LocalMatch(match), autoSave, botSchedulingDelayMS);
 	}
 
 	public void startMatch()
@@ -124,13 +137,20 @@ public class MatchController
 		{
 			var nextBotMove = scheduledBotMoves.removeFirst();
 
-			match.currentPlayerPlayCard(
-				nextBotMove.chosenCard().orElseThrow(),
-				nextBotMove.targets());
-
-			if(match.currentPlayerHasWon())
+			try
 			{
-				endTurn();
+				match.currentPlayerPlayCard(
+					nextBotMove.chosenCard().orElseThrow(),
+					nextBotMove.targets());
+
+				if(match.currentPlayerHasWon())
+				{
+					endTurn();
+				}
+			}
+			catch(FaultyConnection e)
+			{
+				e.printStackTrace();
 			}
 
 			timeBetweenBotMoves.restart();
@@ -156,7 +176,15 @@ public class MatchController
 		}
 
 		Coordinate[] targetsOfMove = ongoingMove.targets();
-		match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
+
+		try
+		{
+			match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
+		}
+		catch(FaultyConnection e)
+		{
+			e.printStackTrace();
+		}
 
 		if(match.currentPlayerHasWon())
 		{
@@ -232,13 +260,20 @@ public class MatchController
 		resetOngoingMove();
 		stopHoveringCard();
 
-		match.endTurn();
+		try
+		{
+			match.endTurn();
+		}
+		catch(FaultyConnection e)
+		{
+			e.printStackTrace();
+		}
 		scheduledBotMoves.clear();
 
 		if(!isMatchOver())
 		{
-			matchCaretaker.saveState(match);
-			autoSave.save(match);
+			match.saveState(matchCaretaker);
+			match.save(autoSave);
 
 			scheduleComputerPlayer();
 		}
@@ -246,7 +281,7 @@ public class MatchController
 
 	public void resetTurn()
 	{
-		matchCaretaker.restoreState(match);
+		match.restoreState(matchCaretaker);
 		resetOngoingMove();
 	}
 
@@ -378,7 +413,7 @@ public class MatchController
 	*/
 	public boolean saveMatch(Persistence saveState)
 	{
-		return saveState.save(match);
+		return match.save(saveState);
 	}
 
 	public int numberRounds()

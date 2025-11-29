@@ -67,6 +67,12 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
+	public Player currentPlayer()
+	{
+		return match.currentPlayer();
+	}
+
+	@Override
 	public Coordinate currentPlayerPosition()
 	{
 		return match.currentPlayerPosition();
@@ -103,6 +109,18 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
+	public int positionInStartingOrder(int id)
+	{
+		return match.positionInStartingOrder(id);
+	}
+
+	@Override
+	public int positionInStartingOrder(Player player)
+	{
+		return match.positionInStartingOrder(player);
+	}
+
+	@Override
 	public List<Player> startingPlayerOrder()
 	{
 		return match.startingPlayerOrder();
@@ -112,6 +130,24 @@ public class HostMatch implements MatchProxy
 	public List<Integer> activePlayers()
 	{
 		return match.activePlayerIDs();
+	}
+
+	@Override
+	public List<Integer> activePlayerIDs()
+	{
+		return match.activePlayerIDs();
+	}
+
+	@Override
+	public int totalPlayerCount()
+	{
+		return match.totalPlayerCount();
+	}
+
+	@Override
+	public List<Player> winners()
+	{
+		return match.winners();
 	}
 
 	@Override

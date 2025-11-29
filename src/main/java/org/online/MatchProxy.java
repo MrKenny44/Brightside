@@ -26,6 +26,8 @@ public interface MatchProxy extends AutoCloseable
 
 	boolean save(Persistence save);
 
+	Player currentPlayer();
+
 	Coordinate currentPlayerPosition();
 
 	int currentTurn();
@@ -38,9 +40,19 @@ public interface MatchProxy extends AutoCloseable
 
 	int numberRounds();
 
+	int positionInStartingOrder(int id);
+
+	int positionInStartingOrder(Player player);
+
 	List<Player> startingPlayerOrder();
 
 	List<Integer> activePlayers();
+
+	List<Integer> activePlayerIDs();
+
+	int totalPlayerCount();
+
+	List<Player> winners();
 
 	List<Card> startingLoadout();
 
