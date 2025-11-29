@@ -8,11 +8,21 @@ import org.model.match.Setup;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
+import org.online.ClientMatch;
+import org.online.HostMatch;
+import org.online.MatchProxy;
+import org.online.rawnetwork.ConnectionListener;
+import org.online.rawnetwork.FaultyConnection;
+import org.online.rawnetwork.SocketConnection;
 import org.saveload.AutoSave;
 import org.cli.Menu.NamedOption;
 import org.cli.Menu.Option;
 
+import java.io.IOException;
 import java.io.PrintStream;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
@@ -23,33 +33,20 @@ import java.util.*;
 
 public class ConsoleUI
 {
-    private final MatchController controller;
-	private final Menu menu = new Menu(System.out, new Scanner(System.in));
-    private boolean running = true;
-    private final BrightsideFormatter formatter;
-    private final PrintStream printer;
+	private static final int PORT = 55555;
+	private static final String IP = "127.0.0.1";
 
-    private static final NoneOption DEFAULT_BACK_OPTION = new NoneOption("z", "zurück");
+	private final Menu menu = new Menu(System.out, new Scanner(System.in));
+	private boolean running = true;
+	private final PrintStream printer;
+	private MatchController controller;
+	private BrightsideFormatter formatter;
+
+    private static final NoneOption DEFAULT_BACK_OPTION = new NoneOption("z",
+		"zurück");
 
 	public ConsoleUI()
     {
-    	List<ComputerPlayer> players = new ArrayList<>();
-        ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
-        players.add(player3);
-        ComputerPlayer player4 = new ClosedBot(new MaximizeGain());
-        players.add(player4);
-        ComputerPlayer player5 = new ClosedBot(new MaximizeGain());
-        players.add(player5);
-
-    	controller = new MatchController(
-			new Setup()
-				.withHumanPlayers(1)
-				.withComputerPlayers(players)
-				.withRockSpawner(new MeanRockSpawner())
-				.build(),
-			new AutoSave());
-
-        this.formatter = new BrightsideFormatter(controller);
 		this.printer = new PrintStream(System.out, true, StandardCharsets.UTF_8);
     }
 
@@ -63,9 +60,84 @@ public class ConsoleUI
 	{
 		printer.println(formatter.startScreen());
 		menu.askNamedActions("",
-			new NamedOption("start", "Spiel starten", this::enterGameLoop),
+			new NamedOption("start", "Spiel starten", this::startLocalGame),
+			new NamedOption("host", "Host starten", this::startHostGame),
+			new NamedOption("client", "Client starten", this::startClientGame),
 			new NamedOption("exit", "Spiel beenden", this::endGame)
 		);
+	}
+
+	private void startLocalGame()
+	{
+		List<ComputerPlayer> players = new ArrayList<>();
+		ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
+		players.add(player3);
+		ComputerPlayer player4 = new ClosedBot(new MaximizeGain());
+		players.add(player4);
+		ComputerPlayer player5 = new ClosedBot(new MaximizeGain());
+		players.add(player5);
+
+		controller = new MatchController(
+			new Setup()
+				.withHumanPlayers(1)
+				.withComputerPlayers(players)
+				.withRockSpawner(new MeanRockSpawner())
+				.build(),
+			new AutoSave());
+
+		this.formatter = new BrightsideFormatter(controller);
+		enterGameLoop();
+	}
+
+	private void startHostGame()
+	{
+		var match = new Setup()
+			.withHumanPlayers(2)
+			.withRockSpawner(new MeanRockSpawner())
+			.build();
+
+		try
+		(
+			var serverSocket = new ServerSocket(PORT);
+			var connection = new ConnectionListener(
+				new SocketConnection(serverSocket.accept())
+			);
+			var hostmatch = new HostMatch(match,1)
+		)
+		{
+			controller = new MatchController(
+				hostmatch.connectToClient(2,connection),
+				new AutoSave());
+
+			this.formatter = new BrightsideFormatter(controller);
+			enterGameLoop();
+		}
+		catch( IOException | FaultyConnection e)
+		{
+			e.printStackTrace();
+		}
+	}
+
+	private void startClientGame()
+	{
+		try
+		(
+			var connectionListener = new ConnectionListener(
+				new SocketConnection(new Socket(IP, PORT)));
+			var clientMatch = new ClientMatch(2, connectionListener)
+		)
+		{
+			controller = new MatchController(
+				clientMatch,
+				new AutoSave());
+
+			this.formatter = new BrightsideFormatter(controller);
+			enterGameLoop();
+		}
+		catch(IOException | FaultyConnection e)
+		{
+			e.printStackTrace();
+		}
 	}
 
 	private void endGame()

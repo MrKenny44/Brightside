@@ -34,7 +34,8 @@ public class HostMatch implements MatchProxy
 		this.ownId = playerId;
 	}
 
-	HostMatch connectToClient(int clientPlayerId, Connection connection) throws FaultyConnection
+	public HostMatch connectToClient(int clientPlayerId, Connection connection)
+		throws FaultyConnection
 	{
 		clients.put(clientPlayerId, connection);
 		refreshRemote();
