@@ -10,7 +10,6 @@ import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
 import org.online.ClientMatch;
 import org.online.HostMatch;
-import org.online.MatchProxy;
 import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.SocketConnection;
@@ -20,7 +19,6 @@ import org.cli.Menu.Option;
 
 import java.io.IOException;
 import java.io.PrintStream;
-import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
@@ -33,9 +31,6 @@ import java.util.*;
 
 public class ConsoleUI
 {
-	private static final int PORT = 55555;
-	private static final String IP = "127.0.0.1";
-
 	private final Menu menu = new Menu(System.out, new Scanner(System.in));
 	private boolean running = true;
 	private final PrintStream printer;
@@ -58,7 +53,7 @@ public class ConsoleUI
 
 	public void enterMainMenu()
 	{
-		printer.println(formatter.startScreen());
+		printer.println(BrightsideFormatter.startScreen());
 		menu.askNamedActions("",
 			new NamedOption("start", "Spiel starten", this::startLocalGame),
 			new NamedOption("host", "Host starten", this::startHostGame),
@@ -91,6 +86,8 @@ public class ConsoleUI
 
 	private void startHostGame()
 	{
+		var port = menu.askNonNegativeNumber("Port angeben: ", 65535);
+
 		var match = new Setup()
 			.withHumanPlayers(2)
 			.withRockSpawner(new MeanRockSpawner())
@@ -98,16 +95,13 @@ public class ConsoleUI
 
 		try
 		(
-			var serverSocket = new ServerSocket(PORT);
-			var connection = new ConnectionListener(
-				new SocketConnection(serverSocket.accept())
-			);
-			var hostmatch = new HostMatch(match,1)
+			var serverSocket = new ServerSocket(port);
+			var connection
+				= new ConnectionListener(new SocketConnection(serverSocket.accept()));
+			var hostmatch = new HostMatch(match,1).connectToClient(2, connection)
 		)
 		{
-			controller = new MatchController(
-				hostmatch.connectToClient(2,connection),
-				new AutoSave());
+			controller = new MatchController(hostmatch, new AutoSave());
 
 			this.formatter = new BrightsideFormatter(controller);
 			enterGameLoop();
@@ -120,10 +114,12 @@ public class ConsoleUI
 
 	private void startClientGame()
 	{
+		var ip = menu.askLine("IP-adresse angeben: ");
+		var port = menu.askNonNegativeNumber("Port angeben: ", 65535);
 		try
 		(
 			var connectionListener = new ConnectionListener(
-				new SocketConnection(new Socket(IP, PORT)));
+				new SocketConnection(new Socket(ip, port)));
 			var clientMatch = new ClientMatch(2, connectionListener)
 		)
 		{

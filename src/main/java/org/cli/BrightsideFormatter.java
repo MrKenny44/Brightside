@@ -73,7 +73,7 @@ public class BrightsideFormatter
 		return RED_COLOR + msg + RESET;
 	}
 
-	public String startScreen()
+	public static String startScreen()
 	{
 		return "%s%n%s".formatted(SHIP_ASCII, BRIGHTSIDE_ASCII);
 	}

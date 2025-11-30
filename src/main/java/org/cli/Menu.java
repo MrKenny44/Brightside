@@ -158,6 +158,26 @@ public class Menu
 		return selectedObject;
 	}
 
+	public int askNonNegativeNumber(String prompt, int max)
+	{
+		Optional<Integer> inputNumber = Optional.empty();
+
+		while(inputNumber.isEmpty() || inputNumber.get() < 0 || inputNumber.get() > max)
+		{
+			println(prompt);
+			var inputText = awaitInput();
+			inputNumber = tryParse(inputText);
+		}
+
+		return inputNumber.get();
+	}
+
+	public String askLine(String prompt)
+	{
+		println(prompt);
+		return awaitInput();
+	}
+
 	private String awaitInput()
 	{
 		while(!scanner.hasNextLine())
@@ -165,7 +185,7 @@ public class Menu
 			Thread.onSpinWait();
 		}
 
-		return scanner.nextLine();
+		return scanner.nextLine().trim();
 	}
 
 	private Optional<Integer> awaitNumberInputOrNone(int max, String noneName)
