@@ -80,9 +80,9 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
-	public int currentTurn()
+	public int currentTurnID()
 	{
-		return match.currentTurn();
+		return match.currentTurnID();
 	}
 
 	@Override
@@ -116,24 +116,6 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
-	public int positionInStartingOrder(Player player)
-	{
-		return match.positionInStartingOrder(player);
-	}
-
-	@Override
-	public List<Player> startingPlayerOrder()
-	{
-		return match.startingPlayerOrder();
-	}
-
-	@Override
-	public List<Integer> activePlayers()
-	{
-		return match.activePlayerIDs();
-	}
-
-	@Override
 	public List<Integer> activePlayerIDs()
 	{
 		return match.activePlayerIDs();
@@ -146,9 +128,9 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
-	public List<Player> winners()
+	public List<Integer> winnerIDs()
 	{
-		return match.winners();
+		return match.winnerIDs();
 	}
 
 	@Override
@@ -191,12 +173,6 @@ public class HostMatch implements MatchProxy
 	public Optional<Ship> shipAtCoordinate(Coordinate coordinate)
 	{
 		return match.shipAtCoordinate(coordinate);
-	}
-
-	@Override
-	public int currentPlayerHandSize()
-	{
-		return match.currentPlayerHandSize();
 	}
 
 	@Override
@@ -243,21 +219,19 @@ public class HostMatch implements MatchProxy
 	private void processClientCommands(int clientPlayerId, Connection connection)
 		throws FaultyConnection
 	{
-		if(match.currentTurn() == clientPlayerId)
+		Optional<String> receivedMessage;
+		while((receivedMessage = connection.readLine()).isPresent()
+			&& match.currentTurnID() == clientPlayerId)
 		{
-			Optional<String> receivedMessage;
-			while((receivedMessage = connection.readLine()).isPresent())
+			var command
+				= deSerializer.deserialize(receivedMessage.get(), CommandForHost.class);
+
+			switch(command)
 			{
-				var command
-					= deSerializer.deserialize(receivedMessage.get(), CommandForHost.class);
+				case CommandToMakeMove(Card playedCard, Coordinate[] targets)
+					-> match.currentPlayerPlayCard(playedCard, targets);
 
-				switch(command)
-				{
-					case CommandToMakeMove(Card playedCard, Coordinate[] targets)
-						-> match.currentPlayerPlayCard(playedCard, targets);
-
-					case CommandToEndTurn _ -> match.endTurn();
-				}
+				case CommandToEndTurn _ -> match.endTurn();
 			}
 		}
 	}
@@ -270,7 +244,13 @@ public class HostMatch implements MatchProxy
 	@Override
 	public boolean hasTurn()
 	{
-		return match.currentTurn() == ownId;
+		return match.currentTurnID() == ownId;
+	}
+
+	@Override
+	public boolean hasTurn(int playerID)
+	{
+		return match.currentTurnID() == playerID;
 	}
 
 	@Override

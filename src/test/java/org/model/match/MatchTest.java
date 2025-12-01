@@ -173,15 +173,15 @@ class MatchTest
 
 		testedMatch.executeCheatMove(new ForwardOne(), new CheatSkipToFinishLine());
 
-		assertTrue(testedMatch.winners().stream().anyMatch(p -> p.getPlayerID() == 1));
+		assertTrue(testedMatch.winnerIDs().contains(1));
 	}
 
 	@Test
 	void ending_a_turn_results_in_the_next_player_having_the_turn()
 	{
-		int player1 = match.currentTurn();
+		int player1 = match.currentTurnID();
 		match.endTurn();
-		int player2 = match.currentTurn();
+		int player2 = match.currentTurnID();
 		assertNotEquals(player1, player2);
 	}
 
@@ -190,13 +190,13 @@ class MatchTest
 	{
 		var testedMatch = new Setup().withHumanPlayers(2).build();
 
-		assertEquals(1, testedMatch.currentTurn());
+		assertEquals(1, testedMatch.currentTurnID());
 		assertEquals(1, testedMatch.numberRounds());
 
 		testedMatch.endTurn();
 		testedMatch.endTurn();
 
-		assertEquals(1, testedMatch.currentTurn());
+		assertEquals(1, testedMatch.currentTurnID());
 		assertEquals(2, testedMatch.numberRounds());
 	}
 
@@ -209,10 +209,10 @@ class MatchTest
 			.withRockSpawner(new InactiveRockSpawner())
 			.build();
 
-		int currentPlayerBefore = testedMatch.currentTurn();
+		int currentPlayerBefore = testedMatch.currentTurnID();
 		var move = new CheatSkipToFinishLine();
 		testedMatch.executeCheatMove(new ForwardOne(), move);
-		int currentPlayerAfter = testedMatch.currentTurn();
+		int currentPlayerAfter = testedMatch.currentTurnID();
 		assertEquals(currentPlayerBefore, currentPlayerAfter);
 	}
 
@@ -238,7 +238,7 @@ class MatchTest
 	@Test
 	void a_winning_player_is_no_longer_an_active_player()
 	{
-		int activePLayer = match.currentTurn();
+		int activePLayer = match.currentTurnID();
 		match.executeCheatMove(new ForwardOne(), new ForwardMove(match.board().maxProgress()));
 		assertFalse(match.activePlayerIDs().contains(activePLayer));
 	}
@@ -261,7 +261,7 @@ class MatchTest
 		assertTrue(testedMatch.isOver());
 
 		var expectedWinners = Arrays.asList(1,2);
-		assertEquals(expectedWinners, testedMatch.winners().stream().map(Player::getPlayerID).toList());
+		assertEquals(expectedWinners, testedMatch.winnerIDs());
 	}
 
 	@Test
@@ -284,7 +284,7 @@ class MatchTest
 	@Test
 	void ramming_another_player_into_goal_should_let_them_win()
 	{
-		var player = match.currentPlayer();
+		var player = match.currentTurnID();
 		match.executeCheatMove(new ForwardOne(), new ForwardMove(
 			match.maxProgress()-2)); // One before finish line
 		Coordinate player1position = match.currentPlayerPosition();
@@ -292,14 +292,14 @@ class MatchTest
 		match.executeCheatMove(new ForwardOne(), new ForwardMove(
 			match.maxProgress()-3)); // Two before finish line
 		match.executeCheatMove(new Ram(), new RamMove(player1position));
-		assertFalse(match.winners().contains(player));
+		assertFalse(match.winnerIDs().contains(player));
 	}
 
 	@Test
 	void an_active_player_can_be_found_by_their_id()
 	{
 		Player actualPlayer = match.currentPlayer();
-		assertEquals(match.currentTurn(), actualPlayer.getPlayerID());
+		assertEquals(match.currentTurnID(), actualPlayer.getPlayerID());
 	}
 
 	@Test
@@ -332,10 +332,7 @@ class MatchTest
 		testMatch.endTurn();
 
 		assertFalse(testMatch.activePlayerIDs().contains(1));
-		assertTrue(testMatch.winners()
-			.stream()
-			.map(Player::getPlayerID)
-			.noneMatch(id -> id == 1));
+		assertFalse(testMatch.winnerIDs().contains(1));
 	}
 
 	@Test

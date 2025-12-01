@@ -44,7 +44,7 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				assertEquals(host.activePlayers(), client.activePlayers());
+				assertEquals(host.activePlayerIDs(), client.activePlayerIDs());
 				assertEquals(host.maxLane(), client.maxLane());
 			}
 		);

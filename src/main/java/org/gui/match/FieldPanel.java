@@ -116,8 +116,7 @@ public class FieldPanel extends JPanel implements Update
 			{
 				int playerIndex = matchController
 					.positionInStartingOrder(playerID);
-				showsShipOfCurrentPlayer = ( playerIndex == matchController
-					.positionInStartingOrder(matchController.currentPlayer()));
+				showsShipOfCurrentPlayer = matchController.hasTurn(playerID);
 
 				return gallery.shipAtlas.get(playerIndex);
 			}

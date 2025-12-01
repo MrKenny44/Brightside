@@ -30,7 +30,7 @@ public interface MatchProxy extends AutoCloseable
 
 	Coordinate currentPlayerPosition();
 
-	int currentTurn();
+	int currentTurnID();
 
 	Board board();
 
@@ -42,17 +42,11 @@ public interface MatchProxy extends AutoCloseable
 
 	int positionInStartingOrder(int id);
 
-	int positionInStartingOrder(Player player);
-
-	List<Player> startingPlayerOrder();
-
-	List<Integer> activePlayers();
-
 	List<Integer> activePlayerIDs();
 
 	int totalPlayerCount();
 
-	List<Player> winners();
+	List<Integer> winnerIDs();
 
 	List<Card> startingLoadout();
 
@@ -68,8 +62,6 @@ public interface MatchProxy extends AutoCloseable
 
 	Optional<Ship> shipAtCoordinate(Coordinate coordinate);
 
-	int currentPlayerHandSize();
-
 	int maxLane();
 
 	int maxProgress();
@@ -82,6 +74,9 @@ public interface MatchProxy extends AutoCloseable
 
 	boolean hasTurn();
 
+	boolean hasTurn(int playerID);
+
 	@Override
 	void close() throws FaultyConnection;
+
 }

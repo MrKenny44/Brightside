@@ -100,7 +100,7 @@ public class BrightsideFormatter
 
     public String describeWinners()
     {
-    	var winnerIDs = matchController.winners().stream().map(Player::getPlayerID).toList();
+    	var winnerIDs = matchController.winnerIDs();
         var lastPlaceID = matchController.allActivePlayerIDs().get(0);
         StringBuilder sb = new StringBuilder();
         int place = 1;

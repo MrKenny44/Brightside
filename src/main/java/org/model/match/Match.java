@@ -105,17 +105,17 @@ public class Match implements MementoOriginator
 			boardStatistics().incrementSingleIntegerStat(currentTurnID(),
 				StatisticIndex.TURNS_PLAYED);
 			boardStatistics().setSingleIntegerStat(currentTurnID(),
-				winners().size(),
+				winnerIDs().size(),
 				StatisticIndex.PLACE);
 			boardStatistics().setSingleIntegerStat(
 				allPlayers.get(activePlayers.getFirst()).getPlayerID(),
-				winners().size() + 1,
+				winnerIDs().size() + 1,
 				StatisticIndex.PLACE);
 
 		}
 	}
 
-	private int currentTurnID()
+	public int currentTurnID()
 	{
 		return allPlayers.get(currentPlayerIndex).getPlayerID();
 	}
@@ -172,9 +172,9 @@ public class Match implements MementoOriginator
 
 	public void forfeit()
 	{
-		int playerID = currentTurnID();
 		if(!isOver())
 		{
+			int playerID = currentTurnID();
 			moveFromActiveToForfeit(playerID);
 			board.removeShip(playerID);
 		}
@@ -183,11 +183,6 @@ public class Match implements MementoOriginator
 	public Coordinate currentPlayerPosition()
 	{
 		return board.findShip(currentTurnID()).e1();
-	}
-
-	public int currentTurn()
-	{
-		return currentTurnID();
 	}
 
 	public Board board()
@@ -223,11 +218,6 @@ public class Match implements MementoOriginator
 		return 0;
 	}
 
-	public int positionInStartingOrder(Player player)
-	{
-		return allPlayers.indexOf(player);
-	}
-
 	public List<Player> startingPlayerOrder()
 	{
 		return allPlayers;
@@ -243,9 +233,9 @@ public class Match implements MementoOriginator
 		return activePlayers.stream().map(index -> allPlayers.get(index).getPlayerID()).toList();
 	}
 
-	public List<Player> winners()
+	public List<Integer> winnerIDs()
 	{
-		return winners.stream().map(index -> allPlayers.get(index)).toList();
+		return winners.stream().map(index -> allPlayers.get(index).getPlayerID()).toList();
 	}
 
 	public List<Card> startingLoadout()

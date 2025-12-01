@@ -103,14 +103,13 @@ public class HeuristicEvaluation
     static boolean isWinningMove(MatchSimulation previous, MatchSimulation current)
     {
     	var ownID = previous.getCurrentPlayer();
-    	return previous.getWinners().stream().noneMatch(p -> p.getPlayerID() == ownID)
-    		&& current.getWinners().stream().anyMatch(p -> p.getPlayerID() == ownID);
+    	return !previous.getWinnerIDs().contains(ownID) && current.getWinnerIDs().contains(ownID);
     }
 
     static boolean moveIsResponsibleForEnemyWin(MatchSimulation previous, MatchSimulation current)
     {
     	return !isWinningMove(previous, current)
-    		&& current.getWinners().size() > previous.getWinners().size();
+    		&& current.getWinnerIDs().size() > previous.getWinnerIDs().size();
     }
 
 }

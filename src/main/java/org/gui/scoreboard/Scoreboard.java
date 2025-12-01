@@ -38,7 +38,7 @@ public class Scoreboard extends JPanel implements Update
 
 	private void fillScoreboard()
 	{
-		var winners = controller.winners();
+		var winners = controller.winnerIDs();
 
 		int rank = 1;
 
@@ -102,7 +102,7 @@ public class Scoreboard extends JPanel implements Update
 	@Override
 	public void updateScoreboard()
 	{
-		if(controller.winners().isEmpty())
+		if(controller.winnerIDs().isEmpty())
 		{
 			this.setVisible(false);
 		}

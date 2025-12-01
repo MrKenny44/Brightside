@@ -985,7 +985,6 @@ public class BoardStatisticsTest
 
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
-		System.out.println(szenario.getWinners());
 		assertEquals(1, stats.currentStatOf(playerID).place());
 	}
 

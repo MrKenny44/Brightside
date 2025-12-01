@@ -267,6 +267,11 @@ public class MatchController
 		return match.hasTurn();
 	}
 
+	public boolean hasTurn(int playerID)
+	{
+		return match.hasTurn(playerID);
+	}
+
 	public void endTurn()
 	{
 		if(isPaused)
@@ -335,7 +340,7 @@ public class MatchController
 		return card.possibleTargets(
 			match.board(),
 			match.currentPlayerPosition(),
-			match.currentTurn());
+			match.currentTurnID());
 	}
 
 	public Optional<Card> chosenCard()
@@ -348,9 +353,9 @@ public class MatchController
 		return match.isOver();
 	}
 
-	public List<Player> winners()
+	public List<Integer> winnerIDs()
 	{
-		return match.winners();
+		return match.winnerIDs();
 	}
 
 	public String getTranscript()
@@ -371,11 +376,6 @@ public class MatchController
 	public int positionInStartingOrder(int id)
 	{
 		return match.positionInStartingOrder(id);
-	}
-
-	public int positionInStartingOrder(Player player)
-	{
-		return match.positionInStartingOrder(player);
 	}
 
 	public void pauseMatch()
@@ -415,7 +415,7 @@ public class MatchController
 
 	int currentTurn()
 	{
-		return match.currentTurn();
+		return match.currentTurnID();
 	}
 
 	public int totalPlayerCount()

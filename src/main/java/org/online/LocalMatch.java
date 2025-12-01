@@ -63,9 +63,9 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public int currentTurn()
+	public int currentTurnID()
 	{
-		return match.currentTurn();
+		return match.currentTurnID();
 	}
 
 	@Override
@@ -99,24 +99,6 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public int positionInStartingOrder(Player player)
-	{
-		return match.positionInStartingOrder(player);
-	}
-
-	@Override
-	public List<Player> startingPlayerOrder()
-	{
-		return match.startingPlayerOrder();
-	}
-
-	@Override
-	public List<Integer> activePlayers()
-	{
-		return match.activePlayerIDs();
-	}
-
-	@Override
 	public List<Integer> activePlayerIDs()
 	{
 		return match.activePlayerIDs();
@@ -129,9 +111,9 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public List<Player> winners()
+	public List<Integer> winnerIDs()
 	{
-		return match.winners();
+		return match.winnerIDs();
 	}
 
 	@Override
@@ -177,12 +159,6 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public int currentPlayerHandSize()
-	{
-		return match.currentPlayerHandSize();
-	}
-
-	@Override
 	public int maxLane()
 	{
 		return match.maxLane();
@@ -219,6 +195,12 @@ public class LocalMatch implements MatchProxy
 	public boolean hasTurn()
 	{
 		return true;
+	}
+
+	@Override
+	public boolean hasTurn(int playerID)
+	{
+		return match.currentTurnID() == playerID;
 	}
 
 	@Override

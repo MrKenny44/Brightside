@@ -45,7 +45,7 @@ public class MatchSimulation
     {
         return c.possibleTargets(simulation.board(),
                 simulation.currentPlayerPosition(),
-                simulation.currentTurn());
+                simulation.currentTurnID());
     }
 
     public Match getSimulation()
@@ -89,7 +89,7 @@ public class MatchSimulation
 
     public int getCurrentPlayer()
     {
-        return simulation.currentTurn();
+        return simulation.currentTurnID();
     }
 
     public Coordinate getCurrentPlayerPosition()
@@ -102,9 +102,9 @@ public class MatchSimulation
         return simulation.board();
     }
 
-    public List<Player> getWinners()
+    public List<Integer> getWinnerIDs()
 	{
-		return simulation.winners();
+		return simulation.winnerIDs();
 	}
 
     public Map<Coordinate, Entity> getBoardLayout()

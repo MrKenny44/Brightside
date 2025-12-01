@@ -51,7 +51,7 @@ public class CardSensitive implements StateDecider
         List<Card> hand = match.currentPlayer().loadout().hand();
         int actualAmount = 0;
         Coordinate playerPosition = match.currentPlayerPosition();
-        int player = match.currentTurn();
+        int player = match.currentTurnID();
         for (Card c : hand)
         {
             if (interactionCards.contains(c.getClass().getSimpleName()))
