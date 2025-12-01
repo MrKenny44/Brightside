@@ -39,6 +39,10 @@ public class ClientMatch implements MatchProxy
 	{
 		refreshRemote();
 
+		// Although the 'official' end of the turn can only be decided by the host,
+		// we do some dead reckoning here, ending the turn on our local version of the match
+		// as well.
+		// This way, calls to methods like hasTurn() immediately indicate the change.
 		match.endTurn();
 
 		var serializedCommand
