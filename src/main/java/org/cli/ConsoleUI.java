@@ -12,10 +12,12 @@ import org.online.ClientMatch;
 import org.online.HostMatch;
 import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
+import org.online.rawnetwork.InMemoryConnection;
 import org.online.rawnetwork.SocketConnection;
 import org.saveload.AutoSave;
 import org.cli.Menu.NamedOption;
 import org.cli.Menu.Option;
+import org.saveload.DummyPersistence;
 
 import java.io.IOException;
 import java.io.PrintStream;
@@ -45,6 +47,13 @@ public class ConsoleUI
 		this.printer = new PrintStream(System.out, true, StandardCharsets.UTF_8);
     }
 
+    public ConsoleUI(MatchController matchController)
+	{
+		this();
+		this.controller = matchController;
+		this.formatter = new BrightsideFormatter(controller);
+	}
+
     public static void main(String[] args)
     {
         ConsoleUI ui = new ConsoleUI();
@@ -55,14 +64,60 @@ public class ConsoleUI
 	{
 		printer.println(BrightsideFormatter.startScreen());
 		menu.askNamedActions("",
-			new NamedOption("start", "Spiel starten", this::startLocalGame),
-			new NamedOption("host", "Host starten", this::startHostGame),
-			new NamedOption("client", "Client starten", this::startClientGame),
+			new NamedOption("start", "Lokale Partie starten", this::startLocalMatch),
+			new NamedOption("host", "Online-Partie erstellen", this::startHostMatch),
+			new NamedOption("join", "Online-Partie beitreten", this::startClientMatch),
+			new NamedOption("test", "Online-Partie lokal simulieren", this::startFakeRemoteMatch),
 			new NamedOption("exit", "Spiel beenden", this::endGame)
 		);
 	}
 
-	private void startLocalGame()
+	private void startFakeRemoteMatch()
+	{
+		var match = new Setup()
+			.withHumanPlayers(2)
+			.withRockSpawner(new MeanRockSpawner())
+			.withTurnOrderKeptTopToBottom(true)
+			.withTurnOrderMixed(false)
+			.build();
+
+		var connections = InMemoryConnection.createPair();
+
+		var hostThread = new Thread(() ->
+		{
+			try(var host = new HostMatch(match, 1).connectToClient(2, connections.e1()))
+			{
+				controller = new MatchController(host, new DummyPersistence());
+				formatter = new BrightsideFormatter(controller);
+				enterGameLoop();
+			}
+			catch(FaultyConnection e)
+			{
+				printer.println("Host failed:");
+				e.printStackTrace(printer);
+			}
+		});
+
+		var clientThread = new Thread(() ->
+		{
+			try(var client = new ClientMatch(2, connections.e2()))
+			{
+				var clientConsole
+					= new ConsoleUI(new MatchController(client, new DummyPersistence()));
+				clientConsole.enterGameLoop();
+			}
+			catch(FaultyConnection e)
+			{
+				printer.println("Client failed:");
+				e.printStackTrace(printer);
+			}
+		});
+
+		hostThread.start();
+		clientThread.start();
+	}
+
+	private void startLocalMatch()
 	{
 		List<ComputerPlayer> players = new ArrayList<>();
 		ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
@@ -84,7 +139,7 @@ public class ConsoleUI
 		enterGameLoop();
 	}
 
-	private void startHostGame()
+	private void startHostMatch()
 	{
 		var port = menu.askNonNegativeNumber("Port angeben: ", 65535);
 
@@ -112,7 +167,7 @@ public class ConsoleUI
 		}
 	}
 
-	private void startClientGame()
+	private void startClientMatch()
 	{
 		var ip = menu.askLine("IP-adresse angeben: ");
 		var port = menu.askNonNegativeNumber("Port angeben: ", 65535);
