@@ -126,6 +126,11 @@ public class MatchController
 		}
 	}
 
+	public boolean isKnownToBeStale()
+	{
+		return match.isKnownToBeStale();
+	}
+
 	public void refreshBots()
 	{
 		if(isMatchOver() || currentPlayerIsHuman() || botWorker.isProcessing())

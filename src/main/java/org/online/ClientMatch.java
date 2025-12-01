@@ -25,6 +25,7 @@ public class ClientMatch implements MatchProxy
 	private final Connection connection;
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final int ownId;
+	private boolean isKnownToBeStale;
 
 	public ClientMatch(int playerId, Connection connection) throws FaultyConnection
 	{
@@ -39,15 +40,11 @@ public class ClientMatch implements MatchProxy
 	{
 		refreshRemote();
 
-		// Although the 'official' end of the turn can only be decided by the host,
-		// we do some dead reckoning here, ending the turn on our local version of the match
-		// as well.
-		// This way, calls to methods like hasTurn() immediately indicate the change.
-		match.endTurn();
-
 		var serializedCommand
 			= deSerializer.serialize(new CommandToEndTurn(), CommandForHost.class);
 		connection.sendLine(serializedCommand);
+
+		isKnownToBeStale = true;
 	}
 
 	@Override
@@ -162,6 +159,8 @@ public class ClientMatch implements MatchProxy
 				new CommandToMakeMove(playedCard, targets),
 				CommandForHost.class);
 		connection.sendLine(serializedCommand);
+
+		isKnownToBeStale = true;
 	}
 
 	@Override
@@ -215,9 +214,16 @@ public class ClientMatch implements MatchProxy
 			while((receivedMessage = connection.readLine()).isPresent())
 			{
 				match = deSerializer.deserialize(receivedMessage.get(), Match.class);
+				isKnownToBeStale = false;
 			}
 		}
 		while(match == null);
+	}
+
+	@Override
+	public boolean isKnownToBeStale()
+	{
+		return isKnownToBeStale;
 	}
 
 	@Override

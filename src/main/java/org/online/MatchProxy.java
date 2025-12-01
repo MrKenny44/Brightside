@@ -72,6 +72,8 @@ public interface MatchProxy extends AutoCloseable
 
 	void refreshRemote() throws FaultyConnection;
 
+	boolean isKnownToBeStale();
+
 	boolean hasTurn();
 
 	boolean hasTurn(int playerID);

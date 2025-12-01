@@ -27,6 +27,7 @@ public class HostMatch implements MatchProxy
 	private final Match match;
 	private final Map<Integer, Connection> clients = new HashMap<>();
 	private final int ownId;
+	private boolean clientsAreStale = false;
 
 	public HostMatch(Match match, int playerId)
 	{
@@ -38,6 +39,7 @@ public class HostMatch implements MatchProxy
 		throws FaultyConnection
 	{
 		clients.put(clientPlayerId, connection);
+		clientsAreStale = true;
 		refreshRemote();
 		return this;
 	}
@@ -46,7 +48,7 @@ public class HostMatch implements MatchProxy
 	public void endTurn() throws FaultyConnection
 	{
 		match.endTurn();
-		refreshRemote();
+		clientsAreStale = true;
 	}
 
 	@Override
@@ -155,12 +157,14 @@ public class HostMatch implements MatchProxy
 	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
 	{
 		match.currentPlayerPlayCard(playedCard, targets);
+		clientsAreStale = true;
 	}
 
 	@Override
 	public void executeCheatMove(Card card, Move move)
 	{
 		match.executeCheatMove(card, move);
+		clientsAreStale = true;
 	}
 
 	@Override
@@ -210,18 +214,27 @@ public class HostMatch implements MatchProxy
 			processClientCommands(clientPlayerId, clientConnection);
 		}
 
-		for(var clientConnection : clients.values())
+		if(clientsAreStale)
 		{
-			updateClient(clientConnection);
+			for(var clientConnection : clients.values())
+			{
+				updateClient(clientConnection);
+			}
+			clientsAreStale = false;
 		}
+	}
+
+	@Override
+	public boolean isKnownToBeStale()
+	{
+		return false;
 	}
 
 	private void processClientCommands(int clientPlayerId, Connection connection)
 		throws FaultyConnection
 	{
 		Optional<String> receivedMessage;
-		while((receivedMessage = connection.readLine()).isPresent()
-			&& match.currentTurnID() == clientPlayerId)
+		while((receivedMessage = connection.readLine()).isPresent() && hasTurn(clientPlayerId))
 		{
 			var command
 				= deSerializer.deserialize(receivedMessage.get(), CommandForHost.class);
@@ -233,6 +246,8 @@ public class HostMatch implements MatchProxy
 
 				case CommandToEndTurn _ -> match.endTurn();
 			}
+
+			clientsAreStale = true;
 		}
 	}
 

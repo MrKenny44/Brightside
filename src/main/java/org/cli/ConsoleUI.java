@@ -229,7 +229,7 @@ public class ConsoleUI
 
 	private void showOtherPlayersActions()
 	{
-		while(!controller.hasTurn())
+		while(controller.isKnownToBeStale() || !controller.hasTurn())
 		{
 			// printer.println(formatter.describeCurrentPlayerThinking());
 

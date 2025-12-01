@@ -192,6 +192,12 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
+	public boolean isKnownToBeStale()
+	{
+		return false;
+	}
+
+	@Override
 	public boolean hasTurn()
 	{
 		return true;
