@@ -249,8 +249,15 @@ public class HostMatch implements MatchProxy
 			while((receivedMessage = connection.readLine()).isPresent())
 			{
 				var command
-					= deSerializer.deserialize(receivedMessage.get(), CommandToMakeMove.class);
-				match.currentPlayerPlayCard(command.playedCard(), command.targets());
+					= deSerializer.deserialize(receivedMessage.get(), CommandForHost.class);
+
+				switch(command)
+				{
+					case CommandToMakeMove(Card playedCard, Coordinate[] targets)
+						-> match.currentPlayerPlayCard(playedCard, targets);
+
+					case CommandToEndTurn _ -> match.endTurn();
+				}
 			}
 		}
 	}

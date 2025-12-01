@@ -3,7 +3,6 @@ package org.de_serialization;
 import com.google.gson.*;
 import org.model.board.Board;
 import org.model.board.RockSpawner;
-import org.model.board.stats.BoardStatistics;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.match.Match;
@@ -11,7 +10,7 @@ import org.model.player.Player;
 import org.model.player.state.BotState;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotStrategy;
-import org.online.CommandToMakeMove;
+import org.online.CommandForHost;
 
 public class DeSerializer
 {
@@ -29,6 +28,8 @@ public class DeSerializer
 				.registerTypeAdapter(BotState.class, new PolymorphicDeSerializer<BotState>())
 				.registerTypeAdapter(StateDecider.class,
 						new PolymorphicDeSerializer<StateDecider>())
+				.registerTypeAdapter(CommandForHost.class,
+						new PolymorphicDeSerializer<CommandForHost>())
 				.create();
 
 	/**
@@ -46,9 +47,9 @@ public class DeSerializer
 		return gson.toJson(jsonObject);
 	}
 
-	public String serialize(CommandToMakeMove command)
+	public <T> String serialize(T object, Class<T> clazz)
 	{
-		return gson.toJson(command, CommandToMakeMove.class);
+		return gson.toJson(object, clazz);
 	}
 
 	public <T> T deserialize(JsonElement jsonElement, Class<T> clazz)

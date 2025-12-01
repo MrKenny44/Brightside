@@ -35,9 +35,15 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public void endTurn()
+	public void endTurn() throws FaultyConnection
 	{
+		refreshRemote();
+
 		match.endTurn();
+
+		var serializedCommand
+			= deSerializer.serialize(new CommandToEndTurn(), CommandForHost.class);
+		connection.sendLine(serializedCommand);
 	}
 
 	@Override
@@ -165,7 +171,10 @@ public class ClientMatch implements MatchProxy
 	{
 		refreshRemote();
 
-		var serializedCommand = deSerializer.serialize(new CommandToMakeMove(playedCard, targets));
+		var serializedCommand
+			= deSerializer.serialize(
+				new CommandToMakeMove(playedCard, targets),
+				CommandForHost.class);
 		connection.sendLine(serializedCommand);
 	}
 

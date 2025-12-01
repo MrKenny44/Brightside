@@ -161,9 +161,9 @@ public class ConsoleUI
 			this.formatter = new BrightsideFormatter(controller);
 			enterGameLoop();
 		}
-		catch( IOException | FaultyConnection e)
+		catch(IOException | FaultyConnection e)
 		{
-			e.printStackTrace();
+			e.printStackTrace(printer);
 		}
 	}
 
@@ -187,7 +187,7 @@ public class ConsoleUI
 		}
 		catch(IOException | FaultyConnection e)
 		{
-			e.printStackTrace();
+			e.printStackTrace(printer);
 		}
 	}
 
@@ -204,7 +204,7 @@ public class ConsoleUI
 
 		while(running)
 		{
-			showBotActions();
+			showOtherPlayersActions();
 
 			printer.println(formatter.describeBoard());
 
@@ -227,27 +227,30 @@ public class ConsoleUI
 		endGame();
 	}
 
-	private void showBotActions()
+	private void showOtherPlayersActions()
 	{
-		while(controller.currentPlayerIsComputer())
+		while(!controller.hasTurn())
 		{
-			printer.println(formatter.describeCurrentPlayerThinking());
+			// printer.println(formatter.describeCurrentPlayerThinking());
 
-			awaitBotMove();
+			// awaitOtherPlayersMove();
 
-			printer.println(formatter.describeBoard());
-			printer.println(formatter.describeLastMove());
+			controller.refreshBots();
+			controller.refreshRemote();
+
+			// printer.println(formatter.describeBoard());
+			// printer.println(formatter.describeLastMove());
 		}
 	}
 
-	private void awaitBotMove()
+	private void awaitOtherPlayersMove()
 	{
 		var previousTurnNumber = controller.numberMoves();
 
-		while(controller.currentPlayerIsComputer()
-			&& controller.numberMoves() == previousTurnNumber)
+		while(controller.numberMoves() == previousTurnNumber)
 		{
 			controller.refreshBots();
+			controller.refreshRemote();
 		}
 	}
 

@@ -114,6 +114,18 @@ public class MatchController
 		}
 	}
 
+	public void refreshRemote()
+	{
+		try
+		{
+			match.refreshRemote();
+		}
+		catch(FaultyConnection e)
+		{
+			e.printStackTrace();
+		}
+	}
+
 	public void refreshBots()
 	{
 		if(isMatchOver() || currentPlayerIsHuman() || botWorker.isProcessing())
@@ -248,6 +260,11 @@ public class MatchController
 	public int numberMoves()
 	{
 		return match.numberMoves();
+	}
+
+	public boolean hasTurn()
+	{
+		return match.hasTurn();
 	}
 
 	public void endTurn()

@@ -161,6 +161,25 @@ class RemoteMatchTest
 	}
 
 	@Test
+	void the_host_knows_when_the_client_has_ended_their_turn()
+	{
+		testHostAndClient(
+			(host, client) ->
+			{
+				host.endTurn();
+				refreshAll(host, client);
+
+				assertTrue(client.hasTurn());
+
+				client.endTurn();
+				refreshAll(host, client);
+
+				assertTrue(host.hasTurn());
+			}
+		);
+	}
+
+	@Test
 	void the_client_knows_when_the_match_ends()
 	{
 		testHostAndClient(
