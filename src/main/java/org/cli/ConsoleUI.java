@@ -84,22 +84,7 @@ public class ConsoleUI
 
 		var connections = InMemoryConnection.createPair();
 
-		var hostThread = new Thread(() ->
-		{
-			try(var host = new HostMatch(match, 1).connectToClient(2, connections.e1()))
-			{
-				controller = new MatchController(host, new DummyPersistence());
-				formatter = new BrightsideFormatter(controller);
-				shouldShowOtherPlayersMoves = false;
-				enterGameLoop();
-			}
-			catch(FaultyConnection e)
-			{
-				printer.println("Host failed:");
-				e.printStackTrace(printer);
-			}
-		});
-
+		// Fork client.
 		var clientThread = new Thread(() ->
 		{
 			try(var client = new ClientMatch(2, connections.e2()))
@@ -116,8 +101,20 @@ public class ConsoleUI
 			}
 		});
 
-		hostThread.start();
 		clientThread.start();
+
+		try(var host = new HostMatch(match, 1).connectToClient(2, connections.e1()))
+		{
+			controller = new MatchController(host, new DummyPersistence());
+			formatter = new BrightsideFormatter(controller);
+			shouldShowOtherPlayersMoves = false;
+			enterGameLoop();
+		}
+		catch(FaultyConnection e)
+		{
+			printer.println("Host failed:");
+			e.printStackTrace(printer);
+		}
 	}
 
 	private void startLocalMatch()
