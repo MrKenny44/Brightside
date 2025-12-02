@@ -4,16 +4,14 @@ import org.cli.Menu.NoneOption;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
 import org.model.board.MeanRockSpawner;
+import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.strategy.MaximizeGain;
 import org.online.ClientMatch;
 import org.online.HostMatch;
-import org.online.rawnetwork.ConnectionListener;
-import org.online.rawnetwork.FaultyConnection;
-import org.online.rawnetwork.InMemoryConnection;
-import org.online.rawnetwork.SocketConnection;
+import org.online.rawnetwork.*;
 import org.saveload.AutoSave;
 import org.cli.Menu.NamedOption;
 import org.cli.Menu.Option;
@@ -75,12 +73,7 @@ public class ConsoleUI
 
 	private void startFakeRemoteMatch()
 	{
-		var match = new Setup()
-			.withHumanPlayers(2)
-			.withRockSpawner(new MeanRockSpawner())
-			.withTurnOrderKeptTopToBottom(true)
-			.withTurnOrderMixed(false)
-			.build();
+		var match = match2P();
 
 		var connections = InMemoryConnection.createPair();
 
@@ -119,21 +112,9 @@ public class ConsoleUI
 
 	private void startLocalMatch()
 	{
-		List<ComputerPlayer> players = new ArrayList<>();
-		ComputerPlayer player3 = new ClosedBot(new MaximizeGain());
-		players.add(player3);
-		ComputerPlayer player4 = new ClosedBot(new MaximizeGain());
-		players.add(player4);
-		ComputerPlayer player5 = new ClosedBot(new MaximizeGain());
-		players.add(player5);
+		var match = match1Pvs3CPU();
 
-		controller = new MatchController(
-			new Setup()
-				.withHumanPlayers(1)
-				.withComputerPlayers(players)
-				.withRockSpawner(new MeanRockSpawner())
-				.build(),
-			new AutoSave());
+		controller = new MatchController(match, new AutoSave());
 
 		this.formatter = new BrightsideFormatter(controller);
 		enterGameLoop();
@@ -141,19 +122,26 @@ public class ConsoleUI
 
 	private void startHostMatch()
 	{
-		var port = menu.askNonNegativeNumber("Port angeben: ", 65535);
+		var match = match2P();
 
-		var match = new Setup()
-			.withHumanPlayers(2)
-			.withRockSpawner(new MeanRockSpawner())
-			.build();
+		Connection connection;
+
+		try(var serverSocket = new ServerSocket(0))
+		{
+			printer.printf("Erwarte eingehende Verbindung auf Port %s%n",
+				serverSocket.getLocalPort());
+			connection = new ConnectionListener(new SocketConnection(serverSocket.accept()));
+		}
+		catch(IOException e)
+		{
+			e.printStackTrace(printer);
+			return;
+		}
 
 		try
 		(
-			var serverSocket = new ServerSocket(port);
-			var connection
-				= new ConnectionListener(new SocketConnection(serverSocket.accept()));
-			var hostmatch = new HostMatch(match,1).connectToClient(2, connection)
+			connection;
+			var hostmatch = new HostMatch(match, 1).connectToClient(2, connection)
 		)
 		{
 			controller = new MatchController(hostmatch, new AutoSave());
@@ -161,7 +149,7 @@ public class ConsoleUI
 			this.formatter = new BrightsideFormatter(controller);
 			enterGameLoop();
 		}
-		catch(IOException | FaultyConnection e)
+		catch(FaultyConnection e)
 		{
 			e.printStackTrace(printer);
 		}
@@ -278,7 +266,6 @@ public class ConsoleUI
 		{
 			controller.resetOngoingMove();
 		}
-
 	}
 
 	private void letPlayerChooseTargets()
@@ -302,5 +289,33 @@ public class ConsoleUI
 				return;
 			}
 		}
+	}
+
+	private Match match1Pvs3CPU()
+	{
+		List<ComputerPlayer> bots
+			= List.of
+			(
+				new ClosedBot(new MaximizeGain()),
+				new ClosedBot(new MaximizeGain()),
+				new ClosedBot(new MaximizeGain())
+			);
+
+		return new Setup()
+			.withHumanPlayers(1)
+			.withComputerPlayers(bots)
+			.withRockSpawner(new MeanRockSpawner())
+			.build();
+	}
+
+
+	private Match match2P()
+	{
+		return new Setup()
+			.withHumanPlayers(2)
+			.withRockSpawner(new MeanRockSpawner())
+			.withTurnOrderKeptTopToBottom(true)
+			.withTurnOrderMixed(false)
+			.build();
 	}
 }
