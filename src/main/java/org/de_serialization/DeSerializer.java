@@ -17,7 +17,6 @@ public class DeSerializer
 	private final Gson gson
 		= new GsonBuilder()
 				.enableComplexMapKeySerialization()
-				.setPrettyPrinting()
 				.registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
 				.registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
 				.registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())

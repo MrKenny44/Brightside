@@ -77,7 +77,7 @@ public class SaveFileValidator
 			return false;
 		}
 
-		Gson gson = new GsonBuilder().setPrettyPrinting().create();
+		Gson gson = new GsonBuilder().create();
 		String fileJson = gson.toJson(jsonObj);
 
 		SHA256 sha256 = new SHA256();
