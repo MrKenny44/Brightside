@@ -67,20 +67,46 @@ public class ConsoleUI
 			new NamedOption("host", "Online-Partie erstellen", this::startHostMatch),
 			new NamedOption("join", "Online-Partie beitreten", this::startClientMatch),
 			new NamedOption("test", "Online-Partie lokal simulieren", this::startFakeRemoteMatch),
+			new NamedOption("testnet", "Online-Partie mit echtem Socket lokal simulieren",
+				this::startFakeRemoteMatchWithRealSocket),
 			new NamedOption("exit", "Spiel beenden", this::endGame)
 		);
 	}
 
+	private void startFakeRemoteMatchWithRealSocket()
+	{
+		Connection aToB;
+		Connection bToA;
+
+		try
+		{
+			var connections = SocketConnection.createLocalPair();
+			aToB = new ConnectionListener(connections.e1());
+			bToA = new ConnectionListener(connections.e2());
+		}
+		catch(FaultyConnection e)
+		{
+			e.printStackTrace(printer);
+			return;
+		}
+
+		runHostAndClientParallel(aToB, bToA);
+	}
+
 	private void startFakeRemoteMatch()
+	{
+		var connections = InMemoryConnection.createPair();
+
+		runHostAndClientParallel(connections.e1(), connections.e2());
+	}
+
+	private void runHostAndClientParallel(Connection aToB, Connection bToA)
 	{
 		var match = match2P();
 
-		var connections = InMemoryConnection.createPair();
-
-		// Fork client.
 		var clientThread = new Thread(() ->
 		{
-			try(var client = new ClientMatch(2, connections.e2()))
+			try(var client = new ClientMatch(2, aToB))
 			{
 				var clientConsole
 					= new ConsoleUI(new MatchController(client, new DummyPersistence()));
@@ -96,7 +122,7 @@ public class ConsoleUI
 
 		clientThread.start();
 
-		try(var host = new HostMatch(match, 1).connectToClient(2, connections.e1()))
+		try(var host = new HostMatch(match, 1).connectToClient(2, bToA))
 		{
 			controller = new MatchController(host, new DummyPersistence());
 			formatter = new BrightsideFormatter(controller);

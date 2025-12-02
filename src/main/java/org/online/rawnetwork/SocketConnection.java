@@ -1,11 +1,15 @@
 package org.online.rawnetwork;
 
+import org.util.T2;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class SocketConnection implements Connection
 {
@@ -19,6 +23,50 @@ public class SocketConnection implements Connection
 		this.socket = socket;
 		this.reader = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
 		this.writer = new PrintWriter(socket.getOutputStream(), true);
+	}
+
+	public static T2<SocketConnection, SocketConnection> createLocalPair() throws FaultyConnection
+	{
+		try(var serverSocket = new ServerSocket(0))
+		{
+			var port = serverSocket.getLocalPort();
+
+			AtomicReference<SocketConnection> clientToServer = new AtomicReference<>();
+			AtomicReference<IOException> exception = new AtomicReference();
+
+			var clientConnectsToServer = new Thread(() ->
+			{
+				try
+				{
+					clientToServer.set(new SocketConnection(new Socket("127.0.0.1", port)));
+				}
+				catch(IOException e)
+				{
+					exception.set(e);
+				}
+			});
+
+			clientConnectsToServer.start();
+
+			var serverToClient = new SocketConnection(serverSocket.accept());
+
+			clientConnectsToServer.join();
+
+			var encounteredException = exception.get();
+
+			if(encounteredException != null)
+			{
+				throw encounteredException;
+			}
+			else
+			{
+				return new T2<>(serverToClient, clientToServer.get());
+			}
+		}
+		catch(IOException | InterruptedException e)
+		{
+			throw new FaultyConnection(e);
+		}
 	}
 
 	@Override
