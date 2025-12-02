@@ -6,7 +6,6 @@ import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
-import org.model.player.Player;
 
 import java.util.*;
 
@@ -63,12 +62,12 @@ public class BrightsideFormatter
     private static final String LEFT_SPACING = "\t  ";
     private static final String LEFT_SPACING_DELIMITER = "\t |";
 
-	public String boldface(String msg)
+	public static String boldface(String msg)
     {
         return BOLD + msg + RESET;
     }
 
-    public String red(String msg)
+    public static String red(String msg)
 	{
 		return RED_COLOR + msg + RESET;
 	}
