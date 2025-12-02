@@ -21,9 +21,7 @@ class RemoteMatchTest
 {
 	private Match match;
 
-	// Spiel beendet, bekommen alle Teilnehmer es mit?
-	// Wiederherstellen funktioniert nicht bei einem nicht lokalen Spiel!!!!!!!!!!
-	// Forfeitures
+	// TODO: Zurücksetzen und Speichern im Online-Spiel nicht erlauben
 
 	@BeforeEach
 	void setUp()

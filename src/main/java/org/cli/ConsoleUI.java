@@ -38,6 +38,7 @@ public class ConsoleUI
 	private final PrintStream printer;
 	private MatchController controller;
 	private BrightsideFormatter formatter;
+	private boolean shouldShowOtherPlayersMoves = true;
 
     private static final NoneOption DEFAULT_BACK_OPTION = new NoneOption("z",
 		"zurück");
@@ -89,6 +90,7 @@ public class ConsoleUI
 			{
 				controller = new MatchController(host, new DummyPersistence());
 				formatter = new BrightsideFormatter(controller);
+				shouldShowOtherPlayersMoves = false;
 				enterGameLoop();
 			}
 			catch(FaultyConnection e)
@@ -104,6 +106,7 @@ public class ConsoleUI
 			{
 				var clientConsole
 					= new ConsoleUI(new MatchController(client, new DummyPersistence()));
+				clientConsole.shouldShowOtherPlayersMoves = false;
 				clientConsole.enterGameLoop();
 			}
 			catch(FaultyConnection e)
@@ -229,25 +232,32 @@ public class ConsoleUI
 
 	private void showOtherPlayersActions()
 	{
-		while(controller.isKnownToBeStale() || !controller.hasTurn())
+		while(controller.isKnownToBeStale()
+			|| !controller.hasTurn()
+			|| controller.currentPlayerIsComputer())
 		{
-			// printer.println(formatter.describeCurrentPlayerThinking());
+			if(shouldShowOtherPlayersMoves)
+			{
+				printer.println(formatter.describeCurrentPlayerThinking());
+			}
 
-			// awaitOtherPlayersMove();
+			awaitOneActionOfAnotherPlayer();
 
-			controller.refreshBots();
-			controller.refreshRemote();
-
-			// printer.println(formatter.describeBoard());
-			// printer.println(formatter.describeLastMove());
+			if(shouldShowOtherPlayersMoves)
+			{
+				printer.println(formatter.describeBoard());
+				printer.println(formatter.describeLastMove());
+			}
 		}
 	}
 
-	private void awaitOtherPlayersMove()
+	private void awaitOneActionOfAnotherPlayer()
 	{
-		var previousTurnNumber = controller.numberMoves();
+		var previousNumberOfMoves = controller.numberMoves();
+		var previousTurnID = controller.currentTurnID();
 
-		while(controller.numberMoves() == previousTurnNumber)
+		while(controller.numberMoves() == previousNumberOfMoves
+			&& controller.currentTurnID() == previousTurnID)
 		{
 			controller.refreshBots();
 			controller.refreshRemote();

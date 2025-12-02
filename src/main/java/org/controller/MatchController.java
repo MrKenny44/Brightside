@@ -322,6 +322,11 @@ public class MatchController
 		return match.currentPlayer();
 	}
 
+	public int currentTurnID()
+	{
+		return match.currentTurnID();
+	}
+
 	public List<Card> currentHand()
 	{
 		return currentPlayer().hand();
