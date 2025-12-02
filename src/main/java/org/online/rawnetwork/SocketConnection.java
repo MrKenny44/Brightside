@@ -2,10 +2,7 @@ package org.online.rawnetwork;
 
 import org.util.T2;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
+import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Optional;
@@ -32,7 +29,7 @@ public class SocketConnection implements Connection
 			var port = serverSocket.getLocalPort();
 
 			AtomicReference<SocketConnection> clientToServer = new AtomicReference<>();
-			AtomicReference<IOException> exception = new AtomicReference();
+			AtomicReference<IOException> exception = new AtomicReference<>();
 
 			var clientConnectsToServer = new Thread(() ->
 			{
