@@ -3,7 +3,6 @@ package org.online.rawnetwork;
 import java.util.Optional;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ConnectionListener implements Connection
 {
@@ -11,7 +10,6 @@ public class ConnectionListener implements Connection
 
 	private final Connection connection;
 	private final Thread thread;
-	private final AtomicBoolean connectionIsClosed = new AtomicBoolean(false);
 	private Optional<FaultyConnection> encounteredException = Optional.empty();
 	private final Object exceptionLock = new Object();
 
@@ -45,8 +43,6 @@ public class ConnectionListener implements Connection
 						encounteredException = Optional.of(new FaultyConnection(e));
 					}
 				}
-
-				connectionIsClosed.set(true);
 			}
 		);
 	}
