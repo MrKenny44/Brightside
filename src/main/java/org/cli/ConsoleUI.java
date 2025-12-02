@@ -16,6 +16,7 @@ import org.saveload.AutoSave;
 import org.cli.Menu.NamedOption;
 import org.cli.Menu.Option;
 import org.saveload.DummyPersistence;
+import org.util.T2;
 
 import java.io.IOException;
 import java.io.PrintStream;
@@ -75,14 +76,13 @@ public class ConsoleUI
 
 	private void startFakeRemoteMatchWithRealSocket()
 	{
-		Connection aToB;
-		Connection bToA;
+		T2<ConnectionListener, ConnectionListener> connections;
 
 		try
 		{
-			var connections = SocketConnection.createLocalPair();
-			aToB = new ConnectionListener(connections.e1());
-			bToA = new ConnectionListener(connections.e2());
+			connections = SocketConnection.createLocalPair()
+				.map1(ConnectionListener::new)
+				.map2(ConnectionListener::new);
 		}
 		catch(FaultyConnection e)
 		{
@@ -90,7 +90,7 @@ public class ConsoleUI
 			return;
 		}
 
-		runHostAndClientParallel(aToB, bToA);
+		runHostAndClientParallel(connections.e1(), connections.e2());
 	}
 
 	private void startFakeRemoteMatch()
