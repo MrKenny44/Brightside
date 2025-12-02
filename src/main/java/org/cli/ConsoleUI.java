@@ -31,15 +31,15 @@ import java.util.*;
 
 public class ConsoleUI
 {
-	private final Menu menu = new Menu(System.out, new Scanner(System.in));
 	private boolean running = true;
+	private boolean shouldShowOtherPlayersMoves = true;
+
+	private final Menu menu = new Menu(System.out, new Scanner(System.in));
 	private final PrintStream printer;
 	private MatchController controller;
 	private BrightsideFormatter formatter;
-	private boolean shouldShowOtherPlayersMoves = true;
 
-    private static final NoneOption DEFAULT_BACK_OPTION = new NoneOption("z",
-		"zurück");
+    private static final NoneOption DEFAULT_BACK_OPTION = new NoneOption("z", "zurück");
 
 	public ConsoleUI()
     {
