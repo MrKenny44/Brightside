@@ -14,7 +14,6 @@ public class SocketConnection implements Connection
 	private final BufferedReader reader;
 	private final PrintWriter writer;
 
-
 	public SocketConnection(Socket socket) throws IOException
 	{
 		this.socket = socket;
@@ -85,11 +84,13 @@ public class SocketConnection implements Connection
 		}
 	}
 
+	@Override
 	public void sendLine(String line)
 	{
 		writer.println(line);
 	}
 
+	@Override
 	public void close() throws FaultyConnection
 	{
 		try

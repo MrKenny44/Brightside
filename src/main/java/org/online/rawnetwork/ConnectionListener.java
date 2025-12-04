@@ -67,6 +67,7 @@ public class ConnectionListener implements Connection
 		return connection.awaitLineOrClosingNull();
 	}
 
+	@Override
 	public void sendLine(String line) throws FaultyConnection
 	{
 		throwAnyEncounteredException();
