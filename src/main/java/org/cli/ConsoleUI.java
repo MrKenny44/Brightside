@@ -234,6 +234,8 @@ public class ConsoleUI
 				new Option("Zug zurücksetzen", controller::resetTurn),
 				new Option("Spiel beenden", () -> running = false )
 			);
+
+			controller.refreshRemote();
 		}
 
 		printer.println(formatter.describeWinners());
