@@ -59,6 +59,7 @@ public class MainWindow extends JFrame
 				);
 				 */
 			}
+			case ONLINE_HOST -> menu = getOnlineHostPanel();
 			default ->
 			{
 				return;
@@ -99,6 +100,11 @@ public class MainWindow extends JFrame
 		return new LocalPanel(windowManager);
 	}
 
+	private MatchConfigPanel getOnlineHostPanel()
+	{
+		return new MatchConfigPanel(windowManager, true);
+	}
+
 	private MenuPanel getMainMenu()
 	{
 		return new MenuPanel(windowManager);
@@ -111,6 +117,6 @@ public class MainWindow extends JFrame
 
 	private JPanel setSettingsPanelToLocal()
 	{
-		return new MatchConfigPanel(windowManager);
+		return new MatchConfigPanel(windowManager, false);
 	}
 }

@@ -8,8 +8,10 @@ import org.bot_config.BotConfigElement;
 import org.bot_config.BotConfigLoader;
 import org.gui.windowing.WindowManager;
 import org.model.board.*;
+import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
+import org.online.HostMatch;
 import org.saveload.AutoSave;
 
 import javax.swing.*;
@@ -36,6 +38,7 @@ public class MatchConfigPanel extends JPanel
     private final List<ComputerPlayer> computerPlayerList = new ArrayList<>();
     private transient RockSpawner rockSpawner = new BalancedRockSpawner();
     private boolean randomizedTurnOrder = false;
+    private final boolean isHostedOnline;
 
     private JPanel boardSettingsPanel;
     private JPanel cpuScrollerContentPanel;
@@ -54,9 +57,10 @@ public class MatchConfigPanel extends JPanel
     private final Component leftRightBorder
             = Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0));
 
-    public MatchConfigPanel(WindowManager windowManager)
+    public MatchConfigPanel(WindowManager windowManager, boolean isHostedOnline)
     {
         this.windowManager = windowManager;
+        this.isHostedOnline = isHostedOnline;
 
         rockSpawnerPossibilities = new HashMap<>();
         rockSpawnerPossibilities.put("Zufällig", new RandomRockSpawner());
@@ -491,18 +495,18 @@ public class MatchConfigPanel extends JPanel
 
     private void startGame()
     {
-		this.windowManager.startNewGame(
-			new MatchController(
-				new Setup()
-					.withBoard(this.lanes, this.progress)
-					.withHumanPlayers(this.playerAmount)
-					.withComputerPlayers(this.computerPlayerList)
-					.withRockSpawner(this.rockSpawner)
-					.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)
-					.build(),
-				new AutoSave()
-			)
-		);
-    }
+        Match match = new Setup()
+            .withBoard(this.lanes, this.progress)
+            .withHumanPlayers(this.playerAmount)
+            .withComputerPlayers(this.computerPlayerList)
+            .withRockSpawner(this.rockSpawner)
+            .withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)
+            .build();
 
+        MatchController controller = isHostedOnline
+            ? new MatchController(match, new AutoSave())
+            : new MatchController(new HostMatch(match, 1), new AutoSave());
+
+        this.windowManager.startNewGame(controller);
+    }
 }
