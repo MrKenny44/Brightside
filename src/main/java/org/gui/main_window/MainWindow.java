@@ -60,6 +60,7 @@ public class MainWindow extends JFrame
 				 */
 			}
 			case ONLINE_HOST -> menu = getOnlineHostPanel();
+			case ONLINE_CLIENT -> menu = getOnlineClientPanel();
 			default ->
 			{
 				return;
@@ -103,6 +104,11 @@ public class MainWindow extends JFrame
 	private MatchConfigPanel getOnlineHostPanel()
 	{
 		return new MatchConfigPanel(windowManager, true);
+	}
+
+	private MenuClientConfig getOnlineClientPanel()
+	{
+		return new MenuClientConfig(windowManager);
 	}
 
 	private MenuPanel getMainMenu()
