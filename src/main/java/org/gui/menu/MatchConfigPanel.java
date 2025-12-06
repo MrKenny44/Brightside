@@ -12,12 +12,17 @@ import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
 import org.online.HostMatch;
+import org.online.MatchProxy;
+import org.online.rawnetwork.ConnectionListener;
+import org.online.rawnetwork.SocketConnection;
 import org.saveload.AutoSave;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.util.*;
 import java.util.List;
 
@@ -504,9 +509,29 @@ public class MatchConfigPanel extends JPanel
             .build();
 
         MatchController controller = isHostedOnline
-            ? new MatchController(match, new AutoSave())
-            : new MatchController(new HostMatch(match, 1), new AutoSave());
+            ? new MatchController(onlineMatch(match), new AutoSave())
+            : new MatchController(match, new AutoSave());
 
         this.windowManager.startNewGame(controller);
+    }
+
+    private HostMatch onlineMatch(Match match)
+    {
+        try
+        {
+            ServerSocket serverSocket = new ServerSocket(0);
+            System.out.println(serverSocket.getLocalPort());
+            Socket socket = serverSocket.accept();
+            HostMatch host = new HostMatch(match, 1);
+            host.connectToClient(2,
+                new ConnectionListener(new SocketConnection(socket)));
+
+            return host;
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+            return null;
+        }
     }
 }
