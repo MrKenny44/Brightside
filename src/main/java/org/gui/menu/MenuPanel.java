@@ -47,7 +47,7 @@ public class MenuPanel extends JPanel
         Layout.addEmptyCellsVertical(buttonPanel, 1);
 
         JButton onlineButton = Layout.configureButton("Online spielen",
-            _ -> windowManager.showMenu(MenuType.ONLINE),
+            _ -> windowManager.showMenu(MenuType.ONLINE_SWITCH),
             400,55,
             gallery.getFont(MENU_FONT));
         buttonPanel.add(onlineButton);

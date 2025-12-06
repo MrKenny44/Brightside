@@ -2,10 +2,7 @@ package org.gui.main_window;
 
 import org.controller.MatchController;
 import org.gui.match.MatchPanel;
-import org.gui.menu.LocalPanel;
-import org.gui.menu.MatchConfigPanel;
-import org.gui.menu.MenuPanel;
-import org.gui.menu.MenuType;
+import org.gui.menu.*;
 import org.gui.assets.Gallery;
 import org.gui.windowing.WindowManager;
 import javax.swing.*;
@@ -49,8 +46,10 @@ public class MainWindow extends JFrame
 		{
 			case MAIN -> menu = getMainMenu();
 			case LOCAL -> menu = getLocalPanel();
-			case ONLINE ->
+			case ONLINE_SWITCH ->
 			{
+				menu = getMenuOnlineSwitchPanel();
+				/*
 				menu = getMainMenu();
 				JOptionPane.showMessageDialog(
 						this,
@@ -58,6 +57,7 @@ public class MainWindow extends JFrame
 						"Online Multiplayer",
 						JOptionPane.INFORMATION_MESSAGE
 				);
+				 */
 			}
 			default ->
 			{
@@ -102,6 +102,11 @@ public class MainWindow extends JFrame
 	private MenuPanel getMainMenu()
 	{
 		return new MenuPanel(windowManager);
+	}
+
+	private MenuOnlineSwitch getMenuOnlineSwitchPanel()
+	{
+		return new MenuOnlineSwitch(windowManager);
 	}
 
 	private JPanel setSettingsPanelToLocal()
