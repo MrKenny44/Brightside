@@ -156,15 +156,21 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
 	{
-		match.currentPlayerPlayCard(playedCard, targets);
-		clientsAreStale = true;
+		if(hasTurn())
+		{
+			match.currentPlayerPlayCard(playedCard, targets);
+			clientsAreStale = true;
+		}
 	}
 
 	@Override
 	public void executeCheatMove(Card card, Move move)
 	{
-		match.executeCheatMove(card, move);
-		clientsAreStale = true;
+		if(hasTurn())
+		{
+			match.executeCheatMove(card, move);
+			clientsAreStale = true;
+		}
 	}
 
 	@Override

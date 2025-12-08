@@ -9,6 +9,8 @@ import org.model.cards.ForwardOne;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.CheatSkipToFinishLine;
+import org.model.moves.ForwardMove;
+import org.model.moves.IncompleteMove;
 import org.model.player.HumanPlayer;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.InMemoryConnection;
@@ -229,6 +231,44 @@ class RemoteMatchTest
 		{
 			fail();
 		}
+	}
+
+	@Test
+	void the_host_cannot_make_a_move_on_behalf_of_the_client()
+	{
+		testHostAndClient(
+			(host, _) ->
+			{
+				host.endTurn();
+
+				var clientPosition = host.currentPlayerPosition();
+				var target = clientPosition.plus(Direction.FORWARD);
+
+				host.currentPlayerPlayCard(new ForwardOne(), new Coordinate[]{target});
+
+				assertTrue(host.shipAtCoordinate(clientPosition).isPresent());
+				assertTrue(host.shipAtCoordinate(target).isEmpty());
+			}
+		);
+	}
+
+	@Test
+	void the_host_cannot_cheat_on_behalf_of_the_client()
+	{
+		testHostAndClient(
+			(host, _) ->
+			{
+				host.endTurn();
+
+				var clientPosition = host.currentPlayerPosition();
+				var target = clientPosition.plus(Direction.FORWARD);
+
+				host.executeCheatMove(new ForwardOne(), new ForwardMove(1));
+
+				assertTrue(host.shipAtCoordinate(clientPosition).isPresent());
+				assertTrue(host.shipAtCoordinate(target).isEmpty());
+			}
+		);
 	}
 
 	private void refreshAll(MatchProxy... matchProxies) throws FaultyConnection
