@@ -1,10 +1,12 @@
 package org.saveload;
 
 import org.controller.MatchController;
+import org.de_serialization.DeSerializer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
+import org.model.match.Match;
 import org.model.match.Setup;
 
 import java.util.HashMap;

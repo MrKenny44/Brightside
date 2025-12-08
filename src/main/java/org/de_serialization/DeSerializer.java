@@ -1,16 +1,18 @@
 package org.de_serialization;
 
 import com.google.gson.*;
+import com.google.gson.stream.JsonReader;
 import org.model.board.Board;
 import org.model.board.RockSpawner;
 import org.model.cards.Card;
 import org.model.entities.Entity;
-import org.model.match.Match;
 import org.model.player.Player;
 import org.model.player.state.BotState;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotStrategy;
 import org.online.CommandForHost;
+
+import java.io.Reader;
 
 public class DeSerializer
 {
@@ -31,15 +33,9 @@ public class DeSerializer
 						new PolymorphicDeSerializer<CommandForHost>())
 				.create();
 
-	/**
-	 * Umwandlung von Match in Json
-	 *
-	 * @param match - soll serialisiert werden
-	 * @return Json String vom Match
-	 */
-	public String serialize(Match match)
+	public <T> String serializeAndIncludeHash(T object, Class<T> clazz)
 	{
-		String json = gson.toJson(match, Match.class);
+		var json = gson.toJson(object, clazz);
 		JsonObject jsonObject = JsonParser.parseString(json).getAsJsonObject();
 		SHA256 sha256 = new SHA256();
 		jsonObject.addProperty("hash", sha256.encodeText(json));
@@ -49,6 +45,11 @@ public class DeSerializer
 	public <T> String serialize(T object, Class<T> clazz)
 	{
 		return gson.toJson(object, clazz);
+	}
+
+	public <T> T deserialize(Reader reader, Class<T> clazz)
+	{
+		return gson.fromJson(JsonParser.parseReader(reader), clazz);
 	}
 
 	public <T> T deserialize(JsonElement jsonElement, Class<T> clazz)

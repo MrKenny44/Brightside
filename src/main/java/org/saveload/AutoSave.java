@@ -25,7 +25,7 @@ public class AutoSave implements Persistence
 	@Override
 	public boolean save(Match match)
 	{
-		String matchJson = deSerializer.serialize(match);
+		String matchJson = deSerializer.serializeAndIncludeHash(match, Match.class);
 		try
 		{
 			File directory = new File(SaveSlot.SAVE_FOLDER);
@@ -50,33 +50,13 @@ public class AutoSave implements Persistence
 	@Override
 	public Match load()
 	{
-		return deSerializer.deserialize(loadAutoSaveJson(deSerializer), Match.class);
-	}
+		File autoSaveFile = new File(SaveSlot.SAVE_FOLDER, SAVE_SLOT_AUTO);
 
-	private String loadAutoSaveJson(DeSerializer deSerializer)
-	{
-		try
+		try(var fileReader = new FileReader(autoSaveFile))
 		{
-			File autoSave = new File(SaveSlot.SAVE_FOLDER, SAVE_SLOT_AUTO);
-			if(!autoSave.exists())
-			{
-				throw new FileNotFoundException("Auto save file not found.");
-			}
-
-			File directory = new File(SaveSlot.SAVE_FOLDER);
-			if (!directory.exists())
-			{
-				throw new IOException("directory does not exist.");
-			}
-
-			try (JsonReader reader = new JsonReader(new FileReader(autoSave)))
-			{
-				JsonElement jsonElement = JsonParser.parseReader(reader);
-				Match matchAuto = deSerializer.deserialize(jsonElement, Match.class);
-				return deSerializer.serialize(matchAuto);
-			}
+			return deSerializer.deserialize(fileReader, Match.class);
 		}
-		catch (IOException e)
+		catch(IOException e)
 		{
 			throw new RuntimeException(e);
 		}
@@ -91,6 +71,6 @@ public class AutoSave implements Persistence
 	@Override
 	public boolean exists()
 	{
-		return true;
+		return new File(SaveSlot.SAVE_FOLDER, SAVE_SLOT_AUTO).exists();
 	}
 }

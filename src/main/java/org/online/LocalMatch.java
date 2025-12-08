@@ -135,7 +135,7 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
+	public void playCard(Card playedCard, Coordinate[] targets)
 	{
 		match.currentPlayerPlayCard(playedCard, targets);
 	}

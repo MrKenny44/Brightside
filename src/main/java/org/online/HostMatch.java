@@ -1,6 +1,7 @@
 package org.online;
 
 import org.de_serialization.DeSerializer;
+import org.de_serialization.SHA256;
 import org.memento.Caretaker;
 import org.model.board.Board;
 import org.model.board.Coordinate;
@@ -23,16 +24,19 @@ import java.util.Optional;
 
 public class HostMatch implements MatchProxy
 {
-	private final DeSerializer deSerializer = new DeSerializer();
 	private final Match match;
+	private final int ownID;
+
 	private final Map<Integer, Connection> clients = new HashMap<>();
-	private final int ownId;
 	private boolean clientsAreStale = false;
 
-	public HostMatch(Match match, int playerId)
+	private final DeSerializer deSerializer = new DeSerializer();
+	private final SHA256 sha256 = new SHA256();
+
+	public HostMatch(Match match, int playerID)
 	{
 		this.match = match;
-		this.ownId = playerId;
+		this.ownID = playerID;
 	}
 
 	public HostMatch connectToClient(int clientPlayerId, Connection connection)
@@ -154,7 +158,7 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
-	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets)
+	public void playCard(Card playedCard, Coordinate[] targets)
 	{
 		if(hasTurn())
 		{
@@ -240,32 +244,41 @@ public class HostMatch implements MatchProxy
 		throws FaultyConnection
 	{
 		Optional<String> receivedMessage;
-		while((receivedMessage = connection.readLine()).isPresent() && hasTurn(clientPlayerId))
+		while((receivedMessage = connection.readLine()).isPresent())
 		{
-			var command
-				= deSerializer.deserialize(receivedMessage.get(), CommandForHost.class);
-
-			switch(command)
+			if(hasTurn(clientPlayerId))
 			{
-				case CommandToMakeMove(Card playedCard, Coordinate[] targets)
-					-> match.currentPlayerPlayCard(playedCard, targets);
+				var command
+					= deSerializer.deserialize(receivedMessage.get(), CommandForHost.class);
 
-				case CommandToEndTurn _ -> match.endTurn();
+				var ownStateAsText = deSerializer.serialize(match, Match.class);
+				var clientsAssumptionHash = command.assumptionHash();
+
+				if(sha256.verifyHash(ownStateAsText, clientsAssumptionHash))
+				{
+					switch(command)
+					{
+						case CommandToPlayCard(Card playedCard, Coordinate[] targets, _) ->
+							match.currentPlayerPlayCard(playedCard, targets);
+
+						case CommandToEndTurn _ -> match.endTurn();
+					}
+
+					clientsAreStale = true;
+				}
 			}
-
-			clientsAreStale = true;
 		}
 	}
 
 	private void updateClient(Connection connection) throws FaultyConnection
 	{
-		connection.sendLine(deSerializer.serialize(match));
+		connection.sendLine(deSerializer.serialize(match, Match.class));
 	}
 
 	@Override
 	public boolean hasTurn()
 	{
-		return match.currentTurnID() == ownId;
+		return match.currentTurnID() == ownID;
 	}
 
 	@Override

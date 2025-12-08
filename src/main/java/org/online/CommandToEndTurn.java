@@ -1,4 +1,4 @@
 package org.online;
 
-public record CommandToEndTurn() implements CommandForHost
+public record CommandToEndTurn(String assumptionHash) implements CommandForHost
 {}

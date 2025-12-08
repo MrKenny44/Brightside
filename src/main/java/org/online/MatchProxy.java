@@ -54,7 +54,7 @@ public interface MatchProxy extends AutoCloseable
 
 	BoardStatistics boardStatistics();
 
-	void currentPlayerPlayCard(Card playedCard, Coordinate[] targets) throws FaultyConnection;
+	void playCard(Card playedCard, Coordinate[] targets) throws FaultyConnection;
 
 	void executeCheatMove(Card card, Move move);
 

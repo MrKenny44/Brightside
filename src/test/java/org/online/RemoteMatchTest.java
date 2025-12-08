@@ -10,7 +10,6 @@ import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.CheatSkipToFinishLine;
 import org.model.moves.ForwardMove;
-import org.model.moves.IncompleteMove;
 import org.model.player.HumanPlayer;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.InMemoryConnection;
@@ -60,7 +59,7 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				host.currentPlayerPlayCard(new ForwardOne(), targets);
+				host.playCard(new ForwardOne(), targets);
 				refreshAll(host, client);
 				assertTrue(client.shipAtCoordinate(previousPosition).isEmpty());
 				assertTrue(client.shipAtCoordinate(targetPosition).isPresent());
@@ -78,7 +77,7 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				client.currentPlayerPlayCard(new ForwardOne(), targets);
+				client.playCard(new ForwardOne(), targets);
 				refreshAll(host, client);
 				assertTrue(host.shipAtCoordinate(previousPosition).isPresent());
 				assertTrue(host.shipAtCoordinate(targetPosition).isEmpty());
@@ -96,7 +95,7 @@ class RemoteMatchTest
 		testHostAndClient(
 			(host, client) ->
 			{
-				client.currentPlayerPlayCard(new ForwardOne(), targets);
+				client.playCard(new ForwardOne(), targets);
 				refreshAll(host, client);
 				assertTrue(host.shipAtCoordinate(previousPosition).isPresent());
 				assertTrue(host.shipAtCoordinate(targetPosition).isEmpty());
@@ -130,7 +129,7 @@ class RemoteMatchTest
 			{
 				host.endTurn();
 				refreshAll(host, client);
-				client.currentPlayerPlayCard(new ForwardOne(), targets);
+				client.playCard(new ForwardOne(), targets);
 				refreshAll(host, client);
 
 				assertTrue(host.shipAtCoordinate(previousPosition).isEmpty());
@@ -151,7 +150,7 @@ class RemoteMatchTest
 			{
 				host.endTurn();
 				refreshAll(host, client);
-				client.currentPlayerPlayCard(new ForwardOne(), targets);
+				client.playCard(new ForwardOne(), targets);
 				refreshAll(host, client);
 
 				assertTrue(client.shipAtCoordinate(previousPosition).isEmpty());
@@ -222,7 +221,7 @@ class RemoteMatchTest
 			host.endTurn();
 			refreshAll(host, client2, client3);
 			assertTrue(client2.hasTurn());
-			client2.currentPlayerPlayCard(new ForwardOne(), target);
+			client2.playCard(new ForwardOne(), target);
 			refreshAll(host, client2, client3);
 			assertTrue(client3.shipAtCoordinate(player2Position).isEmpty());
 			assertTrue(client3.shipAtCoordinate(targetPosition).isPresent());
@@ -244,7 +243,7 @@ class RemoteMatchTest
 				var clientPosition = host.currentPlayerPosition();
 				var target = clientPosition.plus(Direction.FORWARD);
 
-				host.currentPlayerPlayCard(new ForwardOne(), new Coordinate[]{target});
+				host.playCard(new ForwardOne(), new Coordinate[]{target});
 
 				assertTrue(host.shipAtCoordinate(clientPosition).isPresent());
 				assertTrue(host.shipAtCoordinate(target).isEmpty());
@@ -267,6 +266,51 @@ class RemoteMatchTest
 
 				assertTrue(host.shipAtCoordinate(clientPosition).isPresent());
 				assertTrue(host.shipAtCoordinate(target).isEmpty());
+			}
+		);
+	}
+
+	@Test
+	void when_the_client_tries_making_a_move_while_their_assumption_about_the_match_state_is_outdated_the_move_is_discarded()
+	{
+		testHostAndClient(
+			(host, client) ->
+			{
+				// Here, the client makes their move before it is their turn,
+				// which is invalid...
+				host.playCard(new ForwardOne(), null);
+				client.playCard(new ForwardOne(), null);
+				host.endTurn();
+
+				var clientPosition = host.currentPlayerPosition();
+				var target = clientPosition.plus(Direction.FORWARD);
+
+				// But when the host processes that move, the turn has changed:
+				// The move has _become_ valid in the meantime.
+				refreshAll(host, client);
+
+				// Still, the move should not be made,
+				// since the client was operating under a false assumption.
+				assertTrue(host.shipAtCoordinate(clientPosition).isPresent());
+				assertTrue(host.shipAtCoordinate(target).isEmpty());
+			}
+		);
+	}
+
+	@Test
+	void when_the_client_tries_ending_their_turn_while_their_assumption_about_the_match_state_is_outdated_that_command_is_discarded()
+	{
+		testHostAndClient(
+			(host, client) ->
+			{
+				host.endTurn();
+				refreshAll(host, client);
+				client.playCard(new ForwardOne(), null);
+				// Without a refresh, the client can't know whether their move was actually made.
+				// So they might try to end their turn based on a false assumption.
+				client.endTurn();
+				refreshAll(host, client);
+				assertTrue(client.hasTurn());
 			}
 		);
 	}

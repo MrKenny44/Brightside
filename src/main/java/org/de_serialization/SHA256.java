@@ -7,8 +7,7 @@ import java.util.Base64;
 
 public class SHA256
 {
-
-	String encodeText(String text)
+	public String encodeText(String text)
 	{
 		try
 		{
@@ -23,7 +22,7 @@ public class SHA256
 		}
 	}
 
-	boolean verifyHash(String originalText, String originalHash)
+	public boolean verifyHash(String originalText, String originalHash)
 	{
 		if(originalHash == null || originalHash.isEmpty())
 		{

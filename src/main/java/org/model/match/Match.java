@@ -261,7 +261,7 @@ public class Match implements MementoOriginator
 	public Memento stateInMemento()
 	{
 		var deSerializer = new DeSerializer();
-		String matchJson = deSerializer.serialize(this);
+		String matchJson = deSerializer.serialize(this, Match.class);
 		MatchMemento memento = new MatchMemento();
 		memento.setState(matchJson);
 		return memento;
@@ -277,9 +277,7 @@ public class Match implements MementoOriginator
 	{
 		MatchMemento matchMemento = (MatchMemento) memento;
 		var deSerializer = new DeSerializer();
-		Match matchState
-			= deSerializer
-				.deserialize(JsonParser.parseString(matchMemento.getState()), Match.class);
+		Match matchState = deSerializer.deserialize(matchMemento.getState(), Match.class);
 		this.setCurrentPlayerIndex(matchState.currentPlayerIndex);
 		this.setBoard(matchState.board);
 		this.setAllPlayers(new ArrayList<>(matchState.allPlayers));

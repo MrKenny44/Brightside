@@ -100,7 +100,7 @@ class SaveFileValidatorTest
 	{
 		Match match = new Setup().build();
 		var deSerializer = new DeSerializer();
-		String json = deSerializer.serialize(match);
+		String json = deSerializer.serializeAndIncludeHash(match, Match.class);
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
 		Set<String> keys = jsonObj.keySet();
@@ -125,7 +125,7 @@ class SaveFileValidatorTest
 	{
 		Match match = new Setup().build();
 		var deSerializer = new DeSerializer();
-		String json = deSerializer.serialize(match);
+		String json = deSerializer.serializeAndIncludeHash(match, Match.class);
 		JsonElement element = JsonParser.parseString(json);
 		JsonObject jsonObj = element.getAsJsonObject();
 		Set<String> keys = jsonObj.keySet();

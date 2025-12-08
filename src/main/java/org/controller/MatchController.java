@@ -156,7 +156,7 @@ public class MatchController
 
 			try
 			{
-				match.currentPlayerPlayCard(
+				match.playCard(
 					nextBotMove.chosenCard().orElseThrow(),
 					nextBotMove.targets());
 
@@ -196,7 +196,7 @@ public class MatchController
 
 		try
 		{
-			match.currentPlayerPlayCard(playedCard.get(), targetsOfMove);
+			match.playCard(playedCard.get(), targetsOfMove);
 		}
 		catch(FaultyConnection e)
 		{

@@ -1,6 +1,7 @@
 package org.online;
 
 import org.de_serialization.DeSerializer;
+import org.de_serialization.SHA256;
 import org.memento.Caretaker;
 import org.model.board.Board;
 import org.model.board.Coordinate;
@@ -22,14 +23,17 @@ import java.util.*;
 public class ClientMatch implements MatchProxy
 {
 	private Match match;
+	private final int ownID;
+
 	private final Connection connection;
-	private final DeSerializer deSerializer = new DeSerializer();
-	private final int ownId;
 	private boolean isKnownToBeStale;
 
-	public ClientMatch(int playerId, Connection connection) throws FaultyConnection
+	private final DeSerializer deSerializer = new DeSerializer();
+	private final SHA256 sha256 = new SHA256();
+
+	public ClientMatch(int playerID, Connection connection) throws FaultyConnection
 	{
-		this.ownId = playerId;
+		this.ownID = playerID;
 		this.connection = connection;
 
 		refreshRemote();
@@ -39,9 +43,11 @@ public class ClientMatch implements MatchProxy
 	public void endTurn() throws FaultyConnection
 	{
 		refreshRemote();
+		var assumptionHash = sha256.encodeText(deSerializer.serialize(match, Match.class));
 
 		var serializedCommand
-			= deSerializer.serialize(new CommandToEndTurn(), CommandForHost.class);
+			= deSerializer.serialize(new CommandToEndTurn(assumptionHash), CommandForHost.class);
+
 		connection.sendLine(serializedCommand);
 
 		isKnownToBeStale = true;
@@ -150,13 +156,15 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public void currentPlayerPlayCard(Card playedCard, Coordinate[] targets) throws FaultyConnection
+	public void playCard(Card playedCard, Coordinate[] targets) throws FaultyConnection
 	{
 		refreshRemote();
 
+		var assumptionHash = sha256.encodeText(deSerializer.serialize(match, Match.class));
+
 		var serializedCommand
 			= deSerializer.serialize(
-				new CommandToMakeMove(playedCard, targets),
+				new CommandToPlayCard(playedCard, targets, assumptionHash),
 				CommandForHost.class);
 		connection.sendLine(serializedCommand);
 
@@ -229,7 +237,7 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public boolean hasTurn()
 	{
-		return match.currentTurnID() == ownId;
+		return match.currentTurnID() == ownID;
 	}
 
 	@Override

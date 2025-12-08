@@ -29,7 +29,7 @@ public class MatchSimulation
     public void createSimulation(Match match)
     {
         var deSerializer = new DeSerializer();
-        String matchJson = deSerializer.serialize(match);
+        String matchJson = deSerializer.serialize(match, Match.class);
         simulation = deSerializer.deserialize(JsonParser.parseString(matchJson), Match.class);
     }
 

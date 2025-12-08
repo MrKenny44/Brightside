@@ -52,7 +52,7 @@ public class CustomSaveFile implements Persistence
 
 		try(FileWriter writer = new FileWriter(saveFile))
 		{
-			writer.write(deSerializer.serialize(autoSave.load()));
+			writer.write(deSerializer.serializeAndIncludeHash(autoSave.load(), Match.class));
 			return true;
 		}
 		catch(IOException e)
