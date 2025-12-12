@@ -309,6 +309,7 @@ public class MatchController
 	public void resetTurn()
 	{
 		match.restoreState(matchCaretaker);
+		boardStatistics().reset(match.currentTurnID());
 		resetOngoingMove();
 	}
 

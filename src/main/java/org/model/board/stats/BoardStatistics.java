@@ -3,10 +3,13 @@ package org.model.board.stats;
 import org.model.board.Board;
 import org.model.board.Collision;
 import org.model.board.Coordinate;
+import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Ship;
+import org.model.match.Match;
 import org.model.moves.Move;
+import org.model.player.strategy.HeuristicEvaluation;
 import org.util.UnderConstruction;
 
 import java.util.ArrayList;
@@ -25,8 +28,7 @@ public class BoardStatistics
 
 	private boolean isMineDrift = false;
 
-
-	private int currentTurn;
+	private int currentTurnID;
 
 	// setup
 	public void initializeWithPlayers(int[] players, int startingPlayer)
@@ -44,7 +46,7 @@ public class BoardStatistics
 			currentStatOf(playerID).place = players.length;
 		}
 
-		setCurrentTurn(startingPlayer);
+		setCurrentTurnID(startingPlayer);
 
 	}
 
@@ -66,7 +68,7 @@ public class BoardStatistics
 	{
 		addToSummarization(playerID);
 		pushNew(playerID);
-		setCurrentTurn(playerID);
+		setCurrentTurnID(playerID);
 	}
 
 	private void addToSummarization(int playerID)
@@ -80,14 +82,14 @@ public class BoardStatistics
 		this.isMineDrift = true;
 	}
 
-	public void setCurrentTurn(int playerID)
+	public void setCurrentTurnID(int playerID)
 	{
-		this.currentTurn = playerID;
+		this.currentTurnID = playerID;
 	}
 
 	/// -------------------------
 
-	public void incrementMovePlayed(int playerID, Move move)
+	public void incrementMovePlayedAndAddSequence(int playerID, Card card, Move move)
 	{
 		if(playerStats.containsKey(playerID))
 		{
@@ -97,23 +99,25 @@ public class BoardStatistics
 				val += currentStatOf(playerID).movesPlayed.get(move.getClass().getSimpleName());
 			}
 			currentStatOf(playerID).movesPlayed.put(move.getClass().getSimpleName(), val);
+
+			addToCardSequence(playerID, card);
 		}
 	}
 
 	/*Bot Statistic*/
 	public void setExpectedNumberOfMoves(int playerID, int numMoves)
 	{
-		currentStatOf(playerID).expectedNumberOfMovesPlayed = numMoves;
+		setSingleIntegerStat(playerID, numMoves, EXPECTED_NUM_MOVES_PLAYED);
 	}
 
-	public void addToMoveSequence(int playerID, Move move)
+	public void addToCardSequence(int playerID, Card card)
 	{
-		currentStatOf(playerID).moveSequence.add(move.getClass().getSimpleName());
+		currentStatOf(playerID).cardSequence.add(card.getClass().getSimpleName());
 	}
 
 	public void setHandSize(int playerID, int handSize)
 	{
-		currentStatOf(playerID).handSize = handSize;
+		setSingleIntegerStat(playerID, handSize, HAND_SIZE);
 	}
 
 	public void addPosition(int playerID, Coordinate position)
@@ -132,9 +136,18 @@ public class BoardStatistics
 		currentStatOf(playerID).hitSequence.add(targetID);
 	}
 
-	public void setRiskLevelOfEndposition(int playerID, Coordinate position)
+	public void setRiskLevelOfEndposition(int playerID, Match match)
 	{
-		throw new UnderConstruction();
+		if(match.activePlayerIDs().contains(currentTurnID))
+		{
+			int scoreOfEndPosition =  HeuristicEvaluation.evaluateEndPosition(match);
+			int riskLevel = HeuristicEvaluation.calculateRiskLevel(scoreOfEndPosition);
+			setSingleIntegerStat(playerID, riskLevel, RISK_LEVEL);
+		}
+		else
+		{
+			setSingleIntegerStat(playerID, 0, RISK_LEVEL);
+		}
 	}
 
 	public void incrementMovement(int playerID, Coordinate origin,
@@ -204,13 +217,16 @@ public class BoardStatistics
 	/* Bot Statistic */
 	public void setProcessingTime(int playerID, int processingTime)
 	{
-		currentStatOf(playerID).processingTime = processingTime;
+		setSingleIntegerStat(playerID, processingTime, PROCESSING_TIME);
 	}
 
 
-	public void setInactiveTurn(int playerID)
+	public void setInactiveTurnIfTrue(int playerID)
 	{
-		currentStatOf(playerID).inactiveTurn = 1;
+		if(currentStatOf(playerID).movesPlayed().isEmpty())
+		{
+			setSingleIntegerStat(playerID,1, StatisticIndex.INACTIVE_TURNS);
+		}
 	}
 
 	public void incrementLeadingTurns(int playerID)
@@ -260,7 +276,7 @@ public class BoardStatistics
 			{
 				var shipID = ((Ship) placedEntity).playerID();
 				var mineID = ((Mine) preexistingEntity).playerID();
-				incrementSingleIntegerStat(shipID, currentTurnIsActivelyColliding(shipID)
+				incrementSingleIntegerStat(shipID, currentPlayerIsActivelyColliding(shipID)
 					? ACTIVE_MINE_COLLISIONS : PASSIVE_MINE_COLLISIONS);
 				incrementSingleIntegerStat(mineID, PASSIVE_MINE_ON_SHIP);
 			}
@@ -268,7 +284,7 @@ public class BoardStatistics
 			case SHIP_LANDS_ON_ROCK ->
 			{
 				var shipID = ((Ship) placedEntity).playerID();
-				incrementSingleIntegerStat(shipID, currentTurnIsActivelyColliding(shipID)
+				incrementSingleIntegerStat(shipID, currentPlayerIsActivelyColliding(shipID)
 					? ACTIVE_ROCK_COLLISIONS : PASSIVE_ROCK_COLLISIONS);
 			}
 
@@ -278,9 +294,9 @@ public class BoardStatistics
 
 
 
-	private boolean currentTurnIsActivelyColliding(int playerID)
+	private boolean currentPlayerIsActivelyColliding(int playerID)
 	{
-		return playerID == currentTurn;
+		return playerID == currentTurnID;
 	}
 
 

@@ -1,6 +1,5 @@
 package org.controller;
 
-import org.model.board.stats.StatisticIndex;
 import org.model.moves.IncompleteMove;
 import org.online.MatchProxy;
 
@@ -58,13 +57,8 @@ public class BotWorker
 		var calculatedMoves = timedSelectedMoves.result();
 
 		var stats = match.boardStatistics();
-		stats.setSingleIntegerStat(match.currentTurnID(),
-			(int) timedSelectedMoves.millis(),
-			StatisticIndex.PROCESSING_TIME);
-		if(calculatedMoves.isEmpty())
-		{
-			stats.setSingleIntegerStat(match.currentTurnID(),1, StatisticIndex.INACTIVE_TURNS);
-		}
+		stats.setProcessingTime(match.currentTurnID(), (int) timedSelectedMoves.millis());
+		stats.setExpectedNumberOfMoves(match.currentTurnID(), calculatedMoves.size());
 
 		return calculatedMoves;
 	}

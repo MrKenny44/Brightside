@@ -1,6 +1,5 @@
 package org.model.match;
 
-import com.google.gson.JsonParser;
 import org.de_serialization.DeSerializer;
 import org.memento.Memento;
 import org.memento.MatchMemento;
@@ -91,7 +90,7 @@ public class Match implements MementoOriginator
 			moveFromActiveToWinners(boardAndWinners.e2());
 
 			numberMoves++;
-			boardStatistics().incrementMovePlayed(currentTurnID(), move);
+			boardStatistics().incrementMovePlayedAndAddSequence(currentTurnID(), card, move);
 
 			recordLastTurnStatsIfMatchOver();
 		}
@@ -150,8 +149,10 @@ public class Match implements MementoOriginator
 		{
 			currentPlayer().loadout().drawCards(2);
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
-			boardStatistics().incrementSingleIntegerStat(currentTurnID(),
-				StatisticIndex.TURNS_PLAYED);
+			boardStatistics().setInactiveTurnIfTrue(currentTurnID());
+			boardStatistics().setRiskLevelOfEndposition(currentTurnID(), this);
+			boardStatistics().pushNewAndSummarize(currentTurnID());
+
 
 			do
 			{
@@ -346,7 +347,7 @@ public class Match implements MementoOriginator
 			moveFromActiveToWinners(boardAndWinners.e2());
 
 			numberMoves++;
-			boardStatistics().incrementMovePlayed(currentTurnID(), move);
+			boardStatistics().incrementMovePlayedAndAddSequence(currentTurnID(), playedCard, move);
 
 			recordLastTurnStatsIfMatchOver();
 		}

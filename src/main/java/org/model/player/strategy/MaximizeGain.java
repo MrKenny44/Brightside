@@ -79,7 +79,7 @@ public class MaximizeGain implements BotStrategy
 				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         };
 
-        score += evaluateEndPosition(previous, current);
+        score += evaluateEndPositionIfMoved(previous.getSimulation(), current.getSimulation());
         return score;
     }
 
@@ -126,7 +126,7 @@ public class MaximizeGain implements BotStrategy
         int score = (progressDelta * progressFactor) - cardPlayedFactor;
 
         // If already in front of ship -> It's unnecessary to move away
-        int positionBehindCheck = evaluatePositionBehind(previous);
+        int positionBehindCheck = evaluatePositionBehind(previous.getSimulation());
         if(positionBehindCheck > 0)
         {
             score -= positionBehindCheck;
@@ -188,19 +188,6 @@ public class MaximizeGain implements BotStrategy
         return currentPosition.progress() - previousPosition.progress();
     }
 
-    private int evaluateEndPosition(MatchSimulation previous, MatchSimulation current)
-    {
-        Coordinate positionBefore = previous.getCurrentPlayerPosition();
-        Coordinate positionAfter = current.getCurrentPlayerPosition();
-        int score = 0;
 
-        if(!positionBefore.equals(positionAfter))
-        {
-            score += evaluatePositionBehind(current);
-            score += evaluatePositionsInFront(current);
-        }
-
-        return score;
-    }
 
 }

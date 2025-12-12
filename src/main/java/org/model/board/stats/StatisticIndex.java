@@ -2,9 +2,9 @@ package org.model.board.stats;
 
 public enum StatisticIndex
 {
-	EXPECTED_NUM_MOVES_PLAYED,
+	EXPECTED_NUM_MOVES_PLAYED, /// Im Prinzip, wie viele Karten wurden ausgespielt.
 	HAND_SIZE,
-	RISK_LEVEL,
+	RISK_LEVEL, /// Risiko des Spielzugs anhand der Endposition
 	FWD_MOVEMENTS,
 	BWD_MOVEMENTS,
 	SWD_MOVEMENTS,

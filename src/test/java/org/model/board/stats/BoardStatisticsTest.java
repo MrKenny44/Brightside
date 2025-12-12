@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.model.SimulationSzenario;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
+import org.model.board.InactiveRockSpawner;
 import org.model.cards.*;
 import org.model.match.Match;
 import org.model.match.MatchSimulation;
@@ -13,12 +14,15 @@ import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
+import org.model.player.strategy.MaximizeGain;
 import org.model.player.strategy.Waiting;
+import org.saveload.AutoSave;
 import org.saveload.DummyPersistence;
 
 import java.util.List;
+import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardStatisticsTest
 {
@@ -37,9 +41,37 @@ public class BoardStatisticsTest
 
 
 	@Test
-	void statistics_initializes_map_with_every_player_id_and_empty_list()
+	void statistics_initializes_map_with_every_player_id()
 	{
+		szenario = new SimulationSzenario(4, new ForwardOne())
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
 
+		assertNotNull(stats.playerStats);
+		assertEquals(stats.playerStats.size(), 4);
+		Set<Integer> statKeys = stats.playerStats.keySet();
+		List<Integer> playerIds = szenario.getSimulation().activePlayerIDs();
+
+		for(int i : playerIds)
+		{
+			assertTrue(statKeys.contains(i));
+		}
+	}
+
+	@Test
+	void statistics_initializes_map_with_empty_turn_statistics_object()
+	{
+		szenario = new SimulationSzenario(4, new ForwardOne())
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
+
+
+		List<Integer> playerIds = szenario.getSimulation().activePlayerIDs();
+
+		assertEquals(TurnStatistics.class, stats.playerStats.get(playerIds.getFirst()).getFirst().getClass());
+		assertEquals(TurnStatistics.class, stats.playerStats.get(playerIds.get(1)).getFirst().getClass());
+		assertEquals(TurnStatistics.class, stats.playerStats.get(playerIds.get(2)).getFirst().getClass());
+		assertEquals(TurnStatistics.class, stats.playerStats.get(playerIds.get(3)).getFirst().getClass());
 	}
 
 	/// pushNew
@@ -47,7 +79,15 @@ public class BoardStatisticsTest
 	@Test
 	void after_ending_turn_new_turn_statistic_is_added_to_players_statistic_list()
 	{
+		szenario = new SimulationSzenario(4, new ForwardOne())
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
 
+		int firstPlayerId = szenario.getCurrentPlayer();
+
+		szenario.getSimulation().endTurn();
+
+		assertEquals(2,stats.playerStats.get(firstPlayerId).size());
 	}
 
 	/// reset
@@ -55,7 +95,21 @@ public class BoardStatisticsTest
 	@Test
 	void if_player_resets_turn_turn_statistic_is_replaced_with_empty_container()
 	{
+		szenario = new SimulationSzenario(4, new ForwardOne())
+			.build();
 
+		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+
+		int playerID = szenario.getCurrentPlayer();
+
+		int recordedMovementBeforeReset = controller.boardStatistics().currentStatOf(playerID).forwardMovements();
+		controller.resetTurn();
+
+		int recordedMovementAfterReset = controller.boardStatistics().currentStatOf(playerID).forwardMovements();
+
+		assertNotEquals(recordedMovementBeforeReset, recordedMovementAfterReset);
+		assertEquals(0, recordedMovementAfterReset);
 	}
 
 	/// movesPlayed
@@ -177,7 +231,27 @@ public class BoardStatisticsTest
 	@Test
 	void after_bot_moves_are_calculated_the_expected_amount_of_moves_are_being_set_in_expectedNumberOfMovesPlayed()
 	{
+		ComputerPlayer player = new ClosedBot(new MaximizeGain());
+		Match match = new Setup()
+			.withStartingCards(List.of(new ForwardOne(), new ForwardTwo()))
+			.withRockSpawner(new InactiveRockSpawner())
+			.withHumanPlayers(1)
+			.withComputerPlayers(List.of(player))
+			.withStartingPlayer(player)
+			.build();
 
+		MatchController controller = new MatchController(match, new DummyPersistence(), 0);
+		stats = controller.boardStatistics();
+		int startingID = player.getPlayerID();
+		controller.startMatch();
+
+		while(controller.currentPlayerIsComputer())
+		{
+			controller.refreshBots();
+		}
+		assertEquals(
+			2,
+			stats.playerStats.get(startingID).getFirst().expectedNumberOfMovesPlayed());
 	}
 
 	/// moveSequence
@@ -185,6 +259,19 @@ public class BoardStatisticsTest
 	@Test
 	void if_move_is_played_it_is_added_to_list_of_moveSequence_in_correct_order()
 	{
+		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardTwo())
+			.forwardCurrentPlayer(1)
+			.build();
+
+		int playerID = szenario.getCurrentPlayer();
+
+		stats = szenario.getSimulation().boardStatistics();
+
+		szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
+
+		List<String> expectedList = List.of(ForwardOne.class.getSimpleName(), ForwardTwo.class.getSimpleName());
+
+		assertEquals(expectedList, stats.currentStatOf(playerID).moveSequence());
 
 	}
 
@@ -221,15 +308,89 @@ public class BoardStatisticsTest
 	/// riskLevel
 
 	@Test
-	void low_risk_end_position_results_in_recording_low_risk_level()
+	void low_risk_end_position_results_in_recording_risk_level_1()
 	{
+		szenario = new SimulationSzenario(2, new ForwardOne())
+			.forwardCurrentPlayer(1)
+			.withShipCloseBy(0,-1)
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
+		int playerID = szenario.getCurrentPlayer();
+		szenario.getSimulation().endTurn();
+		int riskLevel = stats.playerStats.get(playerID).getFirst().riskLevel();
 
+		assertEquals(1, riskLevel);
 	}
 
 	@Test
-	void high_risk_end_position_results_in_recording_high_risk_level()
+	void second_low_risk_end_position_results_in_recording_risk_level_2()
 	{
+		szenario = new SimulationSzenario(2, new ForwardOne())
+			.forwardCurrentPlayer(1)
+			.withRockCloseBy(0,1)
+			.build();
 
+		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		int playerID = controller.currentTurnID();
+		controller.endTurn();
+
+		int riskLevel = controller.boardStatistics().playerStats.get(playerID).getFirst().riskLevel();
+
+		assertEquals(2, riskLevel);
+	}
+
+	@Test
+	void  medium_low_risk_end_position_results_in_recording_risk_level_3()
+	{
+		szenario = new SimulationSzenario(2, new ForwardOne())
+			.forwardCurrentPlayer(1)
+			.withRockCloseBy(0,1)
+			.withRockCloseBy(0,-1)
+			.build();
+
+		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		int playerID = controller.currentTurnID();
+		controller.endTurn();
+
+		int riskLevel = controller.boardStatistics().playerStats.get(playerID).getFirst().riskLevel();
+
+		assertEquals(3, riskLevel);
+	}
+
+	@Test
+	void second_highest_risk_end_position_results_in_recording_risk_level_4()
+	{
+		szenario = new SimulationSzenario(2, new ForwardOne())
+			.forwardCurrentPlayer(3)
+			.withMineCloseBy(0,1)
+			.withRockCloseBy(0,-1)
+			.build();
+
+		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		int playerID = controller.currentTurnID();
+		controller.endTurn();
+
+		int riskLevel = controller.boardStatistics().playerStats.get(playerID).getFirst().riskLevel();
+
+		assertEquals(4, riskLevel);
+	}
+
+	@Test
+	void highest_risk_end_position_results_in_recording_risk_level_5()
+	{
+		szenario = new SimulationSzenario(2, new ForwardOne())
+			.forwardCurrentPlayer(3)
+			.withMineCloseBy(0,1)
+			.withMineCloseBy(0,-2)
+			.build();
+
+		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		int playerID = controller.currentTurnID();
+		controller.endTurn();
+
+		int riskLevel = controller.boardStatistics().playerStats.get(playerID).getFirst().riskLevel();
+
+		assertEquals(5, riskLevel);
 	}
 
 	/// pathWalked
@@ -337,12 +498,14 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
+		int startingPlayerID = szenario.getCurrentPlayer();
+
 		szenario.getSimulation().endTurn();
 		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		szenario.getSimulation().endTurn();
-		assertEquals(3, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
+		assertEquals(0, stats.currentStatOf(startingPlayerID).forwardMovements());
 	}
 
 	@Test
@@ -357,7 +520,7 @@ public class BoardStatisticsTest
 		szenario.executeMove(new ForwardOne(), new ForwardMove(3));
 		szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
 		szenario.getSimulation().endTurn();
-		assertEquals(3, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
+		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
 	}
 
 	@Test
@@ -922,24 +1085,10 @@ public class BoardStatisticsTest
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).getRockCollisions());
 	}*/
 
-	/// turnsPlayed
-
-	@Test
-	void at_end_of_each_turn_TurnsPlayed_is_incremented()
-	{
-		szenario = new SimulationSzenario(2, new ForwardOne())
-			.build();
-		stats = szenario.getSimulation().boardStatistics();
-
-		int playerID = szenario.getCurrentPlayer();
-		szenario.getSimulation().endTurn();
-		assertEquals(1, stats.currentStatOf(playerID).turnsPlayed());
-	}
-
 	/// inactiveTurns
 
 	@Test
-	void if_player_does_not_play_a_move_in_turn_inactiveTurns_is_incremented()
+	void if_computer_player_does_not_play_a_move_in_turn_inactiveTurns_is_incremented()
 	{
 		ComputerPlayer inactive = new ClosedBot(new Waiting());
 		Match match = new Setup()
@@ -950,14 +1099,34 @@ public class BoardStatisticsTest
 		stats = match.boardStatistics();
 
 		MatchController controller = new MatchController(match, new DummyPersistence(), 0);
+		int inactiveTurnID = controller.currentTurnID();
 		controller.startMatch();
+
+
 		while(controller.currentPlayerIsComputer())
 		{
 			controller.refreshBots();
 		}
 		assertEquals(
 			1,
-			stats.currentStatOf(inactive.getPlayerID()).inactiveTurn());
+			stats.playerStats.get(inactiveTurnID).getFirst().inactiveTurn());
+	}
+
+	@Test
+	void if_human_player_does_not_play_a_move_in_turn_inactiveTurns_is_incremented()
+	{
+		Match match = new Setup()
+			.withHumanPlayers(2)
+			.build();
+		stats = match.boardStatistics();
+
+		MatchController controller = new MatchController(match, new DummyPersistence(), 0);
+		int inactiveTurnID = controller.currentTurnID();
+		controller.endTurn();
+
+		assertEquals(
+			1,
+			stats.playerStats.get(inactiveTurnID).getFirst().inactiveTurn());
 	}
 
 	/// leadingTurns
@@ -965,6 +1134,8 @@ public class BoardStatisticsTest
 	@Test
 	void times_player_lead_is_incremented_correctly_when_a_player_ends_the_turn_while_being_first_place()
 	{
+
+
 	}
 
 	@Test

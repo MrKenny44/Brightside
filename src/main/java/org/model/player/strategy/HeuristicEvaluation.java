@@ -6,6 +6,7 @@ import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
+import org.model.match.Match;
 import org.model.match.MatchSimulation;
 
 /**
@@ -36,14 +37,14 @@ public class HeuristicEvaluation
     }
 
     // entity -> player
-    static int evaluatePositionBehind(MatchSimulation current)
+    static int evaluatePositionBehind(Match match)
     {
-        Coordinate playerPosition = current.getCurrentPlayerPosition();
+        Coordinate playerPosition = match.currentPlayerPosition();
         Coordinate entityPosition = new Coordinate(playerPosition.lane(),
                 playerPosition.progress()-1);
-        if(current.getBoard().boardLayout().containsKey(entityPosition))
+        if(match.board().boardLayout().containsKey(entityPosition))
         {
-            Entity entity = current.getBoard().boardLayout().get(entityPosition);
+            Entity entity = match.board().boardLayout().get(entityPosition);
             return switch (entity)
             {
                 case Rock _ , Mine _ -> -5;
@@ -54,9 +55,9 @@ public class HeuristicEvaluation
         {
             entityPosition = new Coordinate(playerPosition.lane(),
                     playerPosition.progress()-2);
-            if(current.getBoard().boardLayout().containsKey(entityPosition))
+            if(match.board().boardLayout().containsKey(entityPosition))
             {
-                Entity entity = current.getBoard().boardLayout().get(entityPosition);
+                Entity entity = match.board().boardLayout().get(entityPosition);
                 return switch (entity)
                 {
                     case Rock _, Mine _ -> -10;
@@ -68,14 +69,14 @@ public class HeuristicEvaluation
     }
 
     // player -> entity
-    static int evaluatePositionsInFront(MatchSimulation current)
+    static int evaluatePositionsInFront(Match match)
     {
-        Coordinate playerPosition = current.getCurrentPlayerPosition();
+        Coordinate playerPosition = match.currentPlayerPosition();
         Coordinate entityPosition = new Coordinate(playerPosition.lane(),
                 playerPosition.progress()+1);
-        if(current.getBoard().boardLayout().containsKey(entityPosition))
+        if(match.board().boardLayout().containsKey(entityPosition))
         {
-            Entity entity = current.getBoard().boardLayout().get(entityPosition);
+            Entity entity = match.board().boardLayout().get(entityPosition);
             return switch (entity)
             {
                 case Rock _ -> -1;
@@ -87,9 +88,9 @@ public class HeuristicEvaluation
         {
             entityPosition = new Coordinate(playerPosition.lane(),
                     playerPosition.progress()+2);
-            if(current.getBoard().boardLayout().containsKey(entityPosition))
+            if(match.board().boardLayout().containsKey(entityPosition))
             {
-                Entity entity = current.getBoard().boardLayout().get(entityPosition);
+                Entity entity = match.board().boardLayout().get(entityPosition);
                 if(entity.isShip())
                 {
                     return -1;
@@ -97,6 +98,56 @@ public class HeuristicEvaluation
             }
         }
         return 0;
+    }
+
+    static int evaluateEndPositionIfMoved(Match previous, Match current)
+    {
+        Coordinate positionBefore = previous.currentPlayerPosition();
+        Coordinate positionAfter = current.currentPlayerPosition();
+        int score = 0;
+
+        if(!positionBefore.equals(positionAfter))
+        {
+            score += evaluatePositionBehind(current);
+            score += evaluatePositionsInFront(current);
+        }
+
+        return score;
+    }
+
+    public static int evaluateEndPosition(Match match)
+    {
+        int score = 0;
+        score += evaluatePositionBehind(match);
+        score += evaluatePositionsInFront(match);
+
+        return score;
+    }
+
+    public static int calculateRiskLevel(int scoreOfEndPosition)
+    {
+        // positive
+        if(scoreOfEndPosition >= 0)
+        {
+            return 1;
+        }
+        // -5 to -1
+        if(scoreOfEndPosition >= -5)
+        {
+            return 2;
+        }
+        // -10 to -6
+        if(scoreOfEndPosition >= -10)
+        {
+            return 3;
+        }
+        // -15 to -11
+        if(scoreOfEndPosition >= -15)
+        {
+            return 4;
+        }
+        // < -15
+        return 5;
     }
 
 

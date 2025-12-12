@@ -12,9 +12,8 @@ import static org.model.board.stats.StatisticIndex.*;
 public class TurnStatistics
 {
 	Map<String, Integer> movesPlayed;
-	/// Im Prinzip, wie viele Karten wurden ausgespielt.
-	int expectedNumberOfMovesPlayed;
-	List<String> moveSequence; /// Reihenfolge der Spielzüge pro Zug
+
+	List<String> cardSequence; /// Reihenfolge der Karten pro Zug
 	int handSize; /// Anzahlen der Karten auf der Hand des Spielers
 
 	List<Coordinate> positions; /// Position nach jeder Karte
@@ -23,13 +22,6 @@ public class TurnStatistics
 	int[] singleStatBuffer;
 
 	List<Integer> hitSequence; /// Reihenfolge der getroffenen Spieler
-
-		/* per evaluatePosition
-		1: wenig risiko
-		2: mittleres Risiko
-		3: hohes Risiko
-		 */
-	int riskLevel; /// Risiko des Spielzugs anhand der Endposition
 
 	int pathWalked = 0;         /// Summe von Bewegungen in jeglicher Richtung
 
@@ -85,7 +77,7 @@ public class TurnStatistics
 	{
 		singleStatBuffer = new int[StatisticIndex.values().length];
 		movesPlayed = new HashMap<>();
-		moveSequence = new ArrayList<>();
+		cardSequence = new ArrayList<>();
 		positions = new ArrayList<>();
 		hitSequence = new ArrayList<>();
 	}
@@ -98,7 +90,7 @@ public class TurnStatistics
 
 	public List<String> moveSequence()
 	{
-		return moveSequence;
+		return cardSequence;
 	}
 
 	public List<Integer> hitSequence()
