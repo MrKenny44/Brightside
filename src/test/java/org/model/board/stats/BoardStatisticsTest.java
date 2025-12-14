@@ -278,9 +278,31 @@ public class BoardStatisticsTest
 	/// handSize
 
 	@Test
+	void hand_size_is_being_set_on_default_at_start()
+	{
+		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardTwo())
+			.build();
+
+		int startingID = szenario.getCurrentPlayer();
+		stats = szenario.getSimulation().boardStatistics();
+
+		assertEquals(Setup.STARTING_HAND_SIZE, stats.currentStatOf(startingID).handSize());
+	}
+
+	@Test
 	void after_drawing_cards_handSize_is_being_set()
 	{
+		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardTwo(),
+			new ForwardOne(), new ForwardTwo(), new ForwardOne())
+			.build();
 
+		int startingID = szenario.getCurrentPlayer();
+		stats = szenario.getSimulation().boardStatistics();
+		szenario.getSimulation().endTurn();
+		szenario.getSimulation().endTurn();
+
+		assertEquals(Setup.STARTING_HAND_SIZE + Setup.DEFAULT_DRAW_AMOUNT,
+			stats.currentStatOf(startingID).handSize());
 	}
 
 	/// positions
@@ -288,12 +310,35 @@ public class BoardStatisticsTest
 	@Test
 	void after_moving_to_different_coordinate_position_is_added_to_positions_list()
 	{
+		/*
+		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
+
+		int playerID = szenario.getCurrentPlayer();
+
+		assertEquals(szenario.getCurrentPlayerPosition(), stats.currentStatOf(playerID).positions().getFirst());
+
+		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
+
+		assertEquals(szenario.getCurrentPlayerPosition(), stats.currentStatOf(playerID).positions().get(1));
+
+		 */
 
 	}
 
 	@Test
 	void playing_lay_mines_card_does_not_lead_to_position_adding_in_list()
 	{
+		/*szenario = new SimulationSzenario(2, new LayMines())
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
+
+		int playerID = szenario.getCurrentPlayer();
+		szenario.executeMove(new LayMines(), createLayMinesMove());
+
+		// only start position
+		assertEquals(1, stats.currentStatOf(playerID).positions().size());*/
 
 	}
 
@@ -893,6 +938,20 @@ public class BoardStatisticsTest
 	@Test
 	void if_lay_mine_target_is_ship_activeMineOnShip_increments()
 	{
+		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
+
+		szenario.executeMove(new ForwardOne(), new ForwardMove(4));
+		Coordinate target = szenario.getCurrentPlayerPosition();
+		szenario.getSimulation().endTurn();
+
+		int playerID = szenario.getCurrentPlayer();
+
+		Coordinate[] coords = {target, new Coordinate(target.lane()+1, target.progress())};
+		szenario.executeMove(new LayMines(), new LayMinesMove(coords));
+
+		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).activeMineOnShip());
 
 	}
 

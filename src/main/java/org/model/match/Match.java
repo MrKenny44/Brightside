@@ -147,12 +147,12 @@ public class Match implements MementoOriginator
 	{
 		if(!isOver())
 		{
-			currentPlayer().loadout().drawCards(2);
+			currentPlayer().loadout().drawCards(Setup.DEFAULT_DRAW_AMOUNT);
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
 			boardStatistics().setInactiveTurnIfTrue(currentTurnID());
 			boardStatistics().setRiskLevelOfEndposition(currentTurnID(), this);
 			boardStatistics().pushNewAndSummarize(currentTurnID());
-
+			boardStatistics().setHandSize(currentTurnID(), currentPlayerHandSize());
 
 			do
 			{

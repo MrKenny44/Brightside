@@ -96,16 +96,18 @@ public class GameBoard implements Board
 		int unusedLanesLeftSide = unusedLanes / 2;
 		int firstLaneWithShip = unusedLanesLeftSide + 1;
 
+		boardStatistics.initializeWithPlayers(players, players[0]);
+
 		for(int i=0; i<numberOfPlayers; i++)
 		{
 			int lane = firstLaneWithShip + i;
 			int idOfPlacedShip = players[i];
-			placeEntity(new Coordinate(lane, 1), new Ship(idOfPlacedShip));
+			Coordinate startingPosition = new Coordinate(lane, 1);
+			placeEntity(startingPosition, new Ship(idOfPlacedShip));
+			boardStatistics().addPosition(idOfPlacedShip, startingPosition);
 		}
 
 		rockSpawner.prepareRocks(this);
-		boardStatistics.initializeWithPlayers(players, players[0]);
-
 		return this;
 	}
 
@@ -197,6 +199,7 @@ public class GameBoard implements Board
 			else if(obstacleAt(target).isPresent())
 			{
 				boardStatistics().incrementMovement(playerID, origin, target);
+				boardStatistics().addPosition(playerID, target);
 				return result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -205,6 +208,7 @@ public class GameBoard implements Board
 			{
 				Coordinate finalOrigin = origin;
 				boardStatistics().incrementMovement(playerID, finalOrigin, target);
+				boardStatistics().addPosition(playerID, target);
 				result = result
 					.clear(origin)
 					.placeEntity(target, movedShip);

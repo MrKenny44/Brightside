@@ -8,6 +8,7 @@ import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Ship;
 import org.model.match.Match;
+import org.model.match.Setup;
 import org.model.moves.Move;
 import org.model.player.strategy.HeuristicEvaluation;
 import org.util.UnderConstruction;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import static org.model.board.stats.StatisticIndex.*;
 
@@ -33,9 +35,6 @@ public class BoardStatistics
 	// setup
 	public void initializeWithPlayers(int[] players, int startingPlayer)
 	{
-		//playerStats = new HashMap<>();
-		//summarizedStats = new HashMap<>();
-
 		for(int playerID : players)
 		{
 			playerStats.put(playerID, new ArrayList<>());
@@ -43,7 +42,7 @@ public class BoardStatistics
 
 			summarizedStats.put(playerID, new PlayerStatistics());
 
-			currentStatOf(playerID).place = players.length;
+			setDefaultsOnStart(playerID);
 		}
 
 		setCurrentTurnID(startingPlayer);
@@ -122,7 +121,10 @@ public class BoardStatistics
 
 	public void addPosition(int playerID, Coordinate position)
 	{
-		currentStatOf(playerID).positions.add(position);
+		if(playerStats.containsKey(playerID))
+		{
+			currentStatOf(playerID).positions.add(position);
+		}
 	}
 
 	/* Bot Statistic */
@@ -238,7 +240,7 @@ public class BoardStatistics
 	{
 		if(playerStats.containsKey(playerID))
 		{
-			currentStatOf(playerID).singleStatBuffer[PLACE.ordinal()] = place;
+			setSingleIntegerStat(playerID, place, PLACE);
 		}
 	}
 
@@ -347,5 +349,25 @@ public class BoardStatistics
 		//TODO: iterate over all stat objects and sum up stats
 		throw new UnderConstruction();
 	}
+
+	private void setDefaultsOnStart(int playerID)
+	{
+		setHandSize(playerID, Setup.STARTING_HAND_SIZE);
+		setFinalPlace(playerID, playerStats.size());
+	}
+
+	/*private void withPlayer(int playerID, Consumer<TurnStatistics> action)
+	{
+		if (!isValidPlayer(playerID))
+		{
+			return;
+		}
+		action.accept(currentStatOf(playerID));
+	}
+
+	private boolean isValidPlayer(int playerID)
+	{
+		return playerStats.containsKey(playerID);
+	}*/
 
 }

@@ -28,6 +28,8 @@ public class Setup
 	public static final int MINIMUM_BOARD_PROGRESS = 12;
 	public static final int MAXIMUM_BOARD_PROGRESS = 25;
 	public static final int MINIMUM_PLAYER_AMOUNT = 2;
+	public static final int STARTING_HAND_SIZE = 3;
+	public static final int DEFAULT_DRAW_AMOUNT = 2;
 
 	public static final int PLAYER_ID_START = 1;
 	private int nextPlayerID = PLAYER_ID_START;

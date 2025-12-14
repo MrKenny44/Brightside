@@ -17,7 +17,7 @@ public class Loadout
 		this.discardPile = new ArrayList<>();
 		this.drawPile = new ArrayList<>(startingLoadout);
 		this.shuffleDrawPile();
-		this.drawCards(Math.min(startingLoadout.size(), 3));
+		this.drawCards(Math.min(startingLoadout.size(), Setup.STARTING_HAND_SIZE));
 	}
 
 	static Loadout withTestHand(Card... cardsOnHand)

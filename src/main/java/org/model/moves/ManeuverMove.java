@@ -17,8 +17,6 @@ public non-sealed class ManeuverMove  implements Move
 	@Override
 	public GameBoard playOn(GameBoard board, int playerID)
 	{
-
-
 		return board.maneuverShip(playerID, target);
 	}
 
