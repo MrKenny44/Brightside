@@ -41,16 +41,6 @@ public class MaximizeGain implements BotStrategy
     final int laneBoundsLayMines = 2;
 
     @Override
-    public List<IncompleteMove> findOptimalMoveSequence(Match match)
-    {
-        MatchSimulation matchSimulation = new MatchSimulation();
-        matchSimulation.createSimulation(match);
-        MoveTree moveTree = new MoveTreeBuilder()
-            .build(matchSimulation, this);
-        return moveTree.findSmartestMoves();
-    }
-
-    @Override
     public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
 

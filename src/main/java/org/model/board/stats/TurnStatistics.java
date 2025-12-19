@@ -11,28 +11,17 @@ import static org.model.board.stats.StatisticIndex.*;
 
 public class TurnStatistics
 {
-	Map<String, Integer> movesPlayed;
-
-	List<String> cardSequence; /// Reihenfolge der Karten pro Zug
-	int handSize; /// Anzahlen der Karten auf der Hand des Spielers
-
-	List<Coordinate> positions; /// Position nach jeder Karte
-	Coordinate expectedPositionAfterTurn; /// Erwartete Endposition nach einem Spielzug
+	Map<String, Integer> movesPlayed;		/// Ausgespielte Moves
+	List<String> cardSequence; 				/// Reihenfolge der Karten pro Zug
+	List<Coordinate> positions; 			/// Position nach jeder Karte
+	Coordinate expectedPositionAfterTurn; 	/// Erwartete Endposition nach einem Spielzug
 
 	int[] singleStatBuffer;
 
 	List<Integer> hitSequence; /// Reihenfolge der getroffenen Spieler
 
-	int pathWalked = 0;         /// Summe von Bewegungen in jeglicher Richtung
 
-	int forwardMovements = 0;   /// Wie viele Felder ist der Spieler nach vorne gekommen.
-	/// Per: Forward, Steer, Hook, Ram, Maneuver
 
-	int backwardsMovements = 0; /// Wie viele Felder wurde der Spieler nach hinten geworfen.
-	/// Per: Rock, Mine, Ram, Hook, Broadside, Maneuver, LayMines
-
-	int sidewaysMovements = 0;  /// Wie viele Felder ist der Spieler zur Seite gesprungen.
-	/// Per: Ram, Maneuver, Steer, BroadSide
 
 		/*
 		Beachte: Es werden keine Aussagen über die Auswirkungen der korrespondierenden Züge gemacht.

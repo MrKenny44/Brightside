@@ -7,6 +7,8 @@ import org.model.match.Match;
 import org.model.player.state.BotState;
 import org.model.player.state.GainState;
 import org.model.player.state_decision.StateDecider;
+import org.model.player.strategy.BotEstimation;
+import org.util.T2;
 
 import java.util.List;
 
@@ -38,13 +40,14 @@ public class AdaptiveBot implements ComputerPlayer
     }
 
     @Override
-    public List<IncompleteMove> getOptimalMoves(Match match)
+    public BotEstimation getOptimalMoves(Match match)
     {
         decideState(match);
         return state.strategy().findOptimalMoveSequence(match);
     }
 
-    private void decideState(Match match)
+
+	private void decideState(Match match)
     {
         this.state = stateDeciderStrategy.decideOnState(match);
     }

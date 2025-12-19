@@ -2,6 +2,8 @@ package org.model.player;
 
 import org.model.moves.IncompleteMove;
 import org.model.match.Match;
+import org.model.player.strategy.BotEstimation;
+import org.util.T2;
 
 import java.util.List;
 
@@ -17,9 +19,10 @@ public interface ComputerPlayer extends Player
 	/**
 	 * Automatisches Auswählen von geeigneten Spielzügen
 	 * @param match Aktueller Match-Zustand.
-	 * @return Liste an Spielzügen, die in definierter Reihenfolge ausgespielt werden sollen.
+	 * @return Liste an Move-Komponenten, ermittelter Score der Sequenz, geplante Endposition
 	 */
-    List<IncompleteMove> getOptimalMoves(Match match);
+    BotEstimation getOptimalMoves(Match match);
+
 
     void setID(int id);
 }

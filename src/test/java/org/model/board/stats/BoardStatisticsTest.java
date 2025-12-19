@@ -298,8 +298,7 @@ public class BoardStatisticsTest
 
 		int startingID = szenario.getCurrentPlayer();
 		stats = szenario.getSimulation().boardStatistics();
-		szenario.getSimulation().endTurn();
-		szenario.getSimulation().endTurn();
+		szenario.skipRound(startingID);
 
 		assertEquals(Setup.STARTING_HAND_SIZE + Setup.DEFAULT_DRAW_AMOUNT,
 			stats.currentStatOf(startingID).handSize());
@@ -310,27 +309,25 @@ public class BoardStatisticsTest
 	@Test
 	void after_moving_to_different_coordinate_position_is_added_to_positions_list()
 	{
-		/*
 		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
 		int playerID = szenario.getCurrentPlayer();
 
+		stats.currentStatOf(playerID).positions().getFirst();
+
 		assertEquals(szenario.getCurrentPlayerPosition(), stats.currentStatOf(playerID).positions().getFirst());
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
 
 		assertEquals(szenario.getCurrentPlayerPosition(), stats.currentStatOf(playerID).positions().get(1));
-
-		 */
-
 	}
 
 	@Test
 	void playing_lay_mines_card_does_not_lead_to_position_adding_in_list()
 	{
-		/*szenario = new SimulationSzenario(2, new LayMines())
+		szenario = new SimulationSzenario(2, new LayMines())
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
@@ -338,7 +335,24 @@ public class BoardStatisticsTest
 		szenario.executeMove(new LayMines(), createLayMinesMove());
 
 		// only start position
-		assertEquals(1, stats.currentStatOf(playerID).positions().size());*/
+		assertEquals(1, stats.currentStatOf(playerID).positions().size());
+
+	}
+
+	@Test
+	void every_movement_is_being_added_to_positions_list()
+	{
+		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardTwo())
+			.forwardCurrentPlayer(4)
+			.withRockCloseBy(0, 2)
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
+
+		int playerID = szenario.getCurrentPlayer();
+
+		szenario.skipRound(playerID);
+		szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
+		assertEquals(4, stats.currentStatOf(playerID).positions().size());
 
 	}
 
@@ -347,7 +361,26 @@ public class BoardStatisticsTest
 	@Test
 	void estimated_bot_position_after_turn_is_being_added_right_after_calculation_of_moves()
 	{
+		ComputerPlayer player = new ClosedBot(new MaximizeGain());
+		Match match = new Setup()
+			.withStartingCards(List.of(new ForwardOne()))
+			.withRockSpawner(new InactiveRockSpawner())
+			.withHumanPlayers(1)
+			.withComputerPlayers(List.of(player))
+			.withStartingPlayer(player)
+			.build();
 
+		MatchController controller = new MatchController(match, new DummyPersistence(), 0);
+		stats = controller.boardStatistics();
+		int playerID = controller.currentTurnID();
+		controller.startMatch();
+
+		while(controller.currentPlayerIsComputer())
+		{
+			controller.refreshBots();
+		}
+
+		assertNotNull(stats.playerStats.get(playerID).getFirst().expectedPositionAfterTurn());
 	}
 
 	/// riskLevel
@@ -449,13 +482,14 @@ public class BoardStatisticsTest
 			.withRockCloseBy(0,1)
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
+		int playerID = szenario.getCurrentPlayer();
 
 		szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
 		szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
 
 		// 1 nach vorne (setup), 1 nach vorne (Forward) 2 nach hinten (Rock), 1 links, 1 rechts
-		assertEquals(6, stats.currentStatOf(szenario.getCurrentPlayer()).pathWalked());
+		assertEquals(6, stats.currentStatOf(playerID).pathWalked());
 	}
 
 	@Test
@@ -472,7 +506,7 @@ public class BoardStatisticsTest
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
 		szenario.executeMove(new ForwardOne(), new ForwardMove(6));
 		// walking to finish + 2 setback + 1 cause moved on obstacle position
-		assertEquals(Setup.MINIMUM_BOARD_PROGRESS +3, stats.currentStatOf(szenario.getCurrentPlayer()).pathWalked());
+		assertEquals(Setup.MINIMUM_BOARD_PROGRESS +3, stats.currentStatOf(playerID).pathWalked());
 	}
 
 	/// ## ForwardMovements

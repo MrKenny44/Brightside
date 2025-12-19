@@ -108,6 +108,8 @@ public class MoveTree
                 int childScore = node.score()
                     + strategy.evaluateMove(completeMove, matchSimulation, nextSimulation);
                 child.setScore(childScore);
+                child.setEndPosition(nextSimulation.getCurrentPlayerPosition());
+
                 int currHeight = getNumberOfParents(node);
                 if(childScore >= currentMinScore(currHeight)
                     && currHeight < maxNumberOfSequentialMoves)
@@ -228,6 +230,11 @@ public class MoveTree
         {
             timerScheduler.shutdown();
         }
+    }
+
+    public MoveTreeNode highestScoreNode()
+    {
+        return highestScoreNode;
     }
 
 }

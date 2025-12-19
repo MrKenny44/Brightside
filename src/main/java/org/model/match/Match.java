@@ -15,6 +15,7 @@ import org.model.cards.*;
 import org.model.moves.MoveFactory;
 import org.model.player.ComputerPlayer;
 import org.model.player.Player;
+import org.model.player.strategy.BotEstimation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -183,7 +184,15 @@ public class Match implements MementoOriginator
 
 	public Coordinate currentPlayerPosition()
 	{
-		return board.findShip(currentTurnID()).e1();
+		try
+		{
+			return board.findShip(currentTurnID()).e1();
+		}
+		catch(RuntimeException e)
+		{
+			// return invalid coordinate to avoid null
+			return new Coordinate(-1, -1);
+		}
 	}
 
 	public Board board()
@@ -361,7 +370,16 @@ public class Match implements MementoOriginator
 		}
 		else
 		{
-			return ((ComputerPlayer) currentPlayer()).getOptimalMoves(this);
+			BotEstimation botEstimation
+				= ((ComputerPlayer) currentPlayer()).getOptimalMoves(this);
+			List<IncompleteMove> botMoves = botEstimation.moveSequence();
+			botEstimation.estimatedEndPosition().ifPresent(endPos ->
+				boardStatistics().setExpectedPositionAtEndOfTurn(
+					currentTurnID(), endPos)
+			);
+			botEstimation.score().ifPresent(score ->
+				boardStatistics().setScore(currentTurnID(), score));
+			return botMoves;
 		}
 	}
 

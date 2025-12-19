@@ -87,7 +87,6 @@ public class Setup
         {
             reorderPlayers();
         }
-		this.boardStatistics.initializeWithPlayers(ids, currentPlayer.getPlayerID());
 
         return new Match(startingLoadout, players, board, currentPlayer);
     }

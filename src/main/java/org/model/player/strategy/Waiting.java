@@ -1,5 +1,6 @@
 package org.model.player.strategy;
 
+import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;
 import org.model.match.Match;
 import org.model.match.MatchSimulation;
@@ -24,9 +25,9 @@ import java.util.List;
 public class Waiting implements BotStrategy
 {
     @Override
-    public List<IncompleteMove> findOptimalMoveSequence(Match match)
+    public BotEstimation findOptimalMoveSequence(Match match)
     {
-        return List.of();
+        return new BotEstimation(List.of());
     }
 
     @Override

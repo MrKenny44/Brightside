@@ -138,4 +138,13 @@ public class MatchSimulation
         return simulation.coordinateOfPlayer(playerID);
     }
 
+    public void skipRound(int playerId)
+    {
+		do
+		{
+			simulation.endTurn();
+		}
+        while(getCurrentPlayer() != playerId);
+    }
+
 }

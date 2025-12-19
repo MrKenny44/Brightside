@@ -1,5 +1,6 @@
 package org.model.player.strategy.move_tree;
 
+import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;
 
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ public class MoveTreeNode
 
     private IncompleteMove move;
     private int score;
+    private Coordinate endPosition;
 
 	MoveTreeNode(MoveTreeNode parent)
     {
@@ -64,9 +66,19 @@ public class MoveTreeNode
         this.score = score;
     }
 
-	int score()
+	public int score()
     {
         return score;
+    }
+
+    void setEndPosition(Coordinate position)
+    {
+        this.endPosition = position;
+    }
+
+    public Coordinate endPosition()
+    {
+        return endPosition;
     }
 
     @Override

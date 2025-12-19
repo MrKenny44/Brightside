@@ -1,9 +1,12 @@
 package org.model.player.strategy;
 
+import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;
 import org.model.match.Match;
 import org.model.match.MatchSimulation;
 import org.model.moves.Move;
+import org.model.player.strategy.move_tree.MoveTree;
+import org.model.player.strategy.move_tree.MoveTreeBuilder;
 
 import java.util.List;
 
@@ -21,9 +24,19 @@ public interface BotStrategy
 	 * Ermitteln des optimalen Verhaltens für die Computergegner anhand eines aktuellen
 	 * Match-Zustandes.
 	 * @param match Aktueller Zustand des Matches.
-	 * @return Sequenz an Spielzügen, die final von dem Computergegner ausgespielt werden.
+	 * @return Planung des Verhaltens eines Bots ({@link BotEstimation})
 	 */
-    List<IncompleteMove> findOptimalMoveSequence(Match match);
+    default BotEstimation findOptimalMoveSequence(Match match)
+	{
+		MatchSimulation matchSimulation = new MatchSimulation();
+		matchSimulation.createSimulation(match);
+		MoveTree moveTree = new MoveTreeBuilder()
+			.build(matchSimulation, this);
+		List<IncompleteMove> moves = moveTree.findSmartestMoves();
+		int score = moveTree.highestScoreNode().score();
+		Coordinate endPosition = moveTree.highestScoreNode().endPosition();
+		return new BotEstimation(score, moves, endPosition);
+	}
 
 	/**
 	 * evaluiert simulierte Spielzüge anhand eines VorherNachher Vergleichs der Simulationen.
@@ -49,4 +62,5 @@ public interface BotStrategy
     {
         return List.of();
     }
+
 }
