@@ -11,10 +11,13 @@ import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.SocketConnection;
 import org.saveload.AutoSave;
+import org.util.T2;
+import org.util.TODO;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
+import java.net.Inet4Address;
 import java.net.Socket;
 
 import static org.gui.assets.GameFonts.MENU_FONT;
@@ -35,7 +38,7 @@ public class MenuClientConfig extends JPanel
 
 	private final Dimension containerDimension
 		= new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(1000));
-		private final Component leftRightBorder
+	private final Component leftRightBorder
 		= Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0));
 
 	public MenuClientConfig(WindowManager windowManager)
@@ -170,21 +173,43 @@ public class MenuClientConfig extends JPanel
 		return inputPanel;
 	}
 
+
+	@TODO(
+		description = "Der Socket kann nicht in einen Ressource-Block, da die Verbindung sonst " +
+			"beendet wird"
+	)
 	private void startClientMatch()
 	{
+		var connectionInformation = getInput();
 		try
 		{
-			String ip = ipText.getText();
-			int port = Integer.parseInt(portText.getText());
-
-			Socket socket = new Socket(ip, port);
+			Socket socket = new Socket(connectionInformation.e1(),
+				connectionInformation.e2());
 			var conn = new ConnectionListener(new SocketConnection(socket));
 			windowManager.startNewGame(new MatchController(new ClientMatch("Testboi", conn),
 				new AutoSave()));
 		}
-		catch(NumberFormatException | IOException | FaultyConnection e)
+		catch( IOException | FaultyConnection e)
 		{
 			e.printStackTrace();
 		}
 	}
+
+	private T2<Inet4Address, Integer> getInput()
+	{
+		try
+		{
+			String ip = ipText.getText().trim();
+			var i4Adresse = Inet4Address.ofLiteral(ip);
+
+			int port = Integer.parseInt(portText.getText().trim());
+			return new T2<>(i4Adresse, port);
+		}
+		catch(IllegalArgumentException  e)
+		{
+			e.printStackTrace();
+			throw new RuntimeException();
+		}
+	}
+
 }
