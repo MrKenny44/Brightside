@@ -12,7 +12,6 @@ import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.SocketConnection;
 import org.saveload.AutoSave;
 import org.util.T2;
-import org.util.TODO;
 
 import javax.swing.*;
 import java.awt.*;
@@ -174,10 +173,10 @@ public class MenuClientConfig extends JPanel
 	}
 
 
-	@TODO(
-		description = "Der Socket kann nicht in einen Ressource-Block, da die Verbindung sonst "
-			+ "beendet wird"
-	)
+	/**
+	 * TODO: Der Socket kann nicht in einen Ressource-Block, da die Verbindung sonst
+	 * 	beendet wird
+	 */
 	private void startClientMatch()
 	{
 		var connectionInformation = getInput();
