@@ -175,8 +175,8 @@ public class MenuClientConfig extends JPanel
 
 
 	@TODO(
-		description = "Der Socket kann nicht in einen Ressource-Block, da die Verbindung sonst " +
-			"beendet wird"
+		description = "Der Socket kann nicht in einen Ressource-Block, da die Verbindung sonst "
+			+ "beendet wird"
 	)
 	private void startClientMatch()
 	{
