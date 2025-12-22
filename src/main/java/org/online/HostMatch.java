@@ -272,7 +272,8 @@ public class HostMatch implements MatchProxy
 
 	private void updateClient(Connection connection) throws FaultyConnection
 	{
-		connection.sendLine(deSerializer.serialize(match, Match.class));
+		var command = new CommandToUpdateState(match);
+		connection.sendLine(deSerializer.serialize(command, CommandForClient.class));
 	}
 
 	@Override

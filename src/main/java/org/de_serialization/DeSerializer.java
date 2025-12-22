@@ -1,7 +1,6 @@
 package org.de_serialization;
 
 import com.google.gson.*;
-import com.google.gson.stream.JsonReader;
 import org.model.board.Board;
 import org.model.board.RockSpawner;
 import org.model.cards.Card;
@@ -10,6 +9,7 @@ import org.model.player.Player;
 import org.model.player.state.BotState;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotStrategy;
+import org.online.CommandForClient;
 import org.online.CommandForHost;
 
 import java.io.Reader;
@@ -31,6 +31,8 @@ public class DeSerializer
 						new PolymorphicDeSerializer<StateDecider>())
 				.registerTypeAdapter(CommandForHost.class,
 						new PolymorphicDeSerializer<CommandForHost>())
+				.registerTypeAdapter(CommandForClient.class,
+						new PolymorphicDeSerializer<CommandForClient>())
 				.create();
 
 	public <T> String serializeAndIncludeHash(T object, Class<T> clazz)

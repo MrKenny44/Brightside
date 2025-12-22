@@ -23,7 +23,7 @@ import java.util.*;
 public class ClientMatch implements MatchProxy
 {
 	private Match match;
-	private final int ownID;
+	private Integer ownID;
 
 	private final Connection connection;
 	private boolean isKnownToBeStale;
@@ -31,12 +31,26 @@ public class ClientMatch implements MatchProxy
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final SHA256 sha256 = new SHA256();
 
+	public ClientMatch(String name, Connection connection) throws FaultyConnection
+	{
+		this.connection = connection;
+		sendHello(name);
+
+		refreshRemote();
+	}
+
 	public ClientMatch(int playerID, Connection connection) throws FaultyConnection
 	{
 		this.ownID = playerID;
 		this.connection = connection;
 
 		refreshRemote();
+	}
+
+	private void sendHello(String name) throws FaultyConnection
+	{
+		var clientHello = deSerializer.serialize(new ClientHello(name), ClientHello.class);
+		connection.sendLine(clientHello);
 	}
 
 	@Override
@@ -221,11 +235,18 @@ public class ClientMatch implements MatchProxy
 			Optional<String> receivedMessage;
 			while((receivedMessage = connection.readLine()).isPresent())
 			{
-				match = deSerializer.deserialize(receivedMessage.get(), Match.class);
+				var receivedCommand
+					= deSerializer.deserialize(receivedMessage.get(), CommandForClient.class);
+
+				switch(receivedCommand)
+				{
+					case CommandToUpdateState update -> match = update.state();
+					case CommandToAssignID assignment -> ownID = assignment.id();
+				}
 				isKnownToBeStale = false;
 			}
 		}
-		while(match == null);
+		while(match == null || ownID == null);
 	}
 
 	@Override

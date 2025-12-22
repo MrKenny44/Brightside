@@ -418,14 +418,6 @@ public class Match implements MementoOriginator
 		return winners.contains(currentPlayerIndex);
 	}
 
-	public void endTurnIfAlreadyWon()
-	{
-		if(currentPlayerHasWon())
-		{
-			endTurn();
-		}
-	}
-
 	public Coordinate coordinateOfPlayer(int playerId)
 	{
 		return board.findShip(playerId).e1();
