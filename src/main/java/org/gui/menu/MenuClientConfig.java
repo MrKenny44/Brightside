@@ -2,8 +2,10 @@ package org.gui.menu;
 
 import org.controller.MatchController;
 import org.gui.assets.Gallery;
+import org.gui.assets.GameFonts;
 import org.gui.assets.Layout;
 import org.gui.windowing.WindowManager;
+import org.model.match.Setup;
 import org.online.ClientMatch;
 import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
@@ -19,29 +21,100 @@ import static org.gui.assets.GameFonts.MENU_FONT;
 
 public class MenuClientConfig extends JPanel
 {
-	transient WindowManager windowManager;
 
-	transient Gallery gallery;
 	JTextField ipText;
 	JTextField portText;
+	transient WindowManager windowManager;
+
+	private static final int MAX_LANE_SIZE = Setup.MAXIMUM_BOARD_LANE;
+
+
+	private JPanel settingsContainer;
+	private final transient Gallery gallery = Gallery.galleryInstance();
+
+
+	private final Dimension containerDimension
+		= new Dimension(gallery.scaleWidth(620), gallery.scaleHeight(1000));
+		private final Component leftRightBorder
+		= Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0));
 
 	public MenuClientConfig(WindowManager windowManager)
 	{
 		this.windowManager = windowManager;
-		gallery = Gallery.galleryInstance();
-		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 		this.setOpaque(false);
+		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-		Layout.addEmptyCellsVertical(this, 2);
-		JPanel buttonPanel = configureButtons();
-		JPanel inputPanel = configureInputPanel();
-
-		Layout.packagePanelHorizontally(this,
-			inputPanel, 1,6);
-		Layout.packagePanelHorizontally(this,
-			buttonPanel, 1,6);
 		Layout.addEmptyCellsVertical(this, 1);
+		//Menü-Panel Platzierung
+		Layout.packagePanelHorizontally(this, settingsContent(),
+			4, 1);
+		Layout.addEmptyCellsVertical(this, 1);
+	}
 
+	JPanel settingsContent()
+	{
+	  	JPanel boardSettingsPanel;
+	  	JPanel cpuScrollerContentPanel;
+		JPanel containerForAlignment = new JPanel(new FlowLayout(FlowLayout.CENTER));
+		containerForAlignment.setOpaque(false);
+
+		// Haupt Container
+		setUpSettingsContainer();
+
+		// North East South West
+		setUpNorthEastSouthWest();
+
+		// Center: Spieleinstellungen
+		boardSettingsPanel = new JPanel();
+		boardSettingsPanel.setOpaque(false);
+		boardSettingsPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+
+		// Spieler Container mit Scrollbar
+		cpuScrollerContentPanel = new JPanel();
+		cpuScrollerContentPanel.setLayout(new GridLayout(MAX_LANE_SIZE,1));
+
+		// Lane + Progress
+		JPanel laneSpinnerPanel = configureInputPanel();
+		boardSettingsPanel.add(laneSpinnerPanel);
+
+		settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
+		containerForAlignment.add(settingsContainer);
+		return containerForAlignment;
+	}
+
+	void setUpSettingsContainer()
+	{
+		settingsContainer = new JPanel();
+		settingsContainer.setLayout(new BorderLayout());
+		settingsContainer.setBackground(Gallery.TRANSPARENT_GREY);
+		settingsContainer.setPreferredSize(containerDimension);
+		settingsContainer.setMaximumSize(containerDimension);
+	}
+
+	void setUpNorthEastSouthWest()
+	{
+		// North: Titel
+		JPanel title = configureTitle();
+		settingsContainer.add(title, BorderLayout.NORTH);
+
+		// West, East: Spacing
+		settingsContainer.add(leftRightBorder, BorderLayout.EAST);
+		settingsContainer.add(leftRightBorder, BorderLayout.WEST);
+
+		// South: Zurück + Starten Button
+		JPanel buttonPanel = configureButtons();
+		settingsContainer.add(buttonPanel, BorderLayout.SOUTH);
+	}
+
+	JPanel configureTitle()
+	{
+		JPanel title = new JPanel();
+		title.setLayout(new FlowLayout(FlowLayout.CENTER));
+		title.setOpaque(false);
+		JLabel titleLabel = new JLabel("Server beitreten");
+		titleLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
+		title.add(titleLabel);
+		return title;
 	}
 
 	private JPanel configureButtons()

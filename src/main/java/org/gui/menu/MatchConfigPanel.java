@@ -81,6 +81,7 @@ public class MatchConfigPanel extends JPanel
         this.setOpaque(false);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         Layout.addEmptyCellsVertical(this, 1);
+		//Menü-Panel Platzierung
         Layout.packagePanelHorizontally(this, settingsContent(),
                 4, 1);
         Layout.addEmptyCellsVertical(this, 1);
