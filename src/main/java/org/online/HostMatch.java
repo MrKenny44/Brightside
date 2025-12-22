@@ -49,6 +49,12 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
+	public int ownID()
+	{
+		return ownID;
+	}
+
+	@Override
 	public void endTurn() throws FaultyConnection
 	{
 		match.endTurn();
