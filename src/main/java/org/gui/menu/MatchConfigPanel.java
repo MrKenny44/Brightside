@@ -180,7 +180,7 @@ public class MatchConfigPanel extends JPanel
         buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 
         JButton backButton = Layout.configureButton(
-                "Zurück", _ -> windowManager.showMenu(MenuType.LOCAL),
+                "Zurück", _ -> windowManager.showMenu(MenuType.ONLINE_SWITCH),
                 180, 55, gallery.getFont(MENU_FONT));
         JButton start = Layout.configureButton("Starten",
                 _ ->
