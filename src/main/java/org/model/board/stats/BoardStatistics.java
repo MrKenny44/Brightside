@@ -17,13 +17,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
 
 import static org.model.board.stats.StatisticIndex.*;
 
 public class BoardStatistics
 {
-
 	Map<Integer, List<TurnStatistics>> playerStats = new HashMap<>();
 
 	Map<Integer, PlayerStatistics> summarizedStats = new HashMap<>();
@@ -49,17 +47,16 @@ public class BoardStatistics
 
 	}
 
+	private void setDefaultsOnStart(int playerID)
+	{
+		setHandSize(playerID, Setup.STARTING_HAND_SIZE);
+		setFinalPlace(playerID, playerStats.size());
+	}
+
 	private void pushNew(int playerID)
 	{
 		TurnStatistics stats = new TurnStatistics();
 		statisticsList(playerID).add(stats);
-	}
-
-	// resetTurn
-	public void reset(int playerID)
-	{
-		statisticsList(playerID).removeLast();
-		pushNew(playerID);
 	}
 
 	// endturn
@@ -78,7 +75,7 @@ public class BoardStatistics
 
 	public void setDriftingOperation(boolean isMineDrift)
 	{
-		this.isMineDrift = true;
+		this.isMineDrift = isMineDrift;
 	}
 
 	public void setCurrentTurnID(int playerID)
@@ -103,12 +100,6 @@ public class BoardStatistics
 		}
 	}
 
-	/*Bot Statistic*/
-	public void setExpectedNumberOfMoves(int playerID, int numMoves)
-	{
-		setSingleIntegerStat(playerID, numMoves, EXPECTED_NUM_MOVES_PLAYED);
-	}
-
 	public void addToCardSequence(int playerID, Card card)
 	{
 		currentStatOf(playerID).cardSequence.add(card.getClass().getSimpleName());
@@ -127,15 +118,12 @@ public class BoardStatistics
 		}
 	}
 
-	/* Bot Statistic */
-	public void setExpectedPositionAtEndOfTurn(int playerID, Coordinate position)
-	{
-		currentStatOf(playerID).expectedPositionAfterTurn = position;
-	}
-
 	public void appendToHitSequence(int playerID, int targetID)
 	{
-		currentStatOf(playerID).hitSequence.add(targetID);
+		if(playerStats.containsKey(playerID))
+		{
+			currentStatOf(playerID).hitSequence.add(targetID);
+		}
 	}
 
 	public void setRiskLevelOfEndposition(int playerID, Match match)
@@ -171,6 +159,16 @@ public class BoardStatistics
 		incrementSingleIntegerStat(playerID, PATH_WALKED);
 	}
 
+	public void incrementTargetedByShips(int playerID)
+	{
+		incrementSingleIntegerStat(playerID, TARGETED_BY_SHIPS);
+	}
+
+	public void incrementHitsOnShips(int playerID)
+	{
+		incrementSingleIntegerStat(playerID, HITS_ON_SHIPS);
+	}
+
 	public void incrementSingleIntegerStat(int playerID, StatisticIndex index)
 	{
 		if(playerStats.containsKey(playerID))
@@ -203,9 +201,12 @@ public class BoardStatistics
 				numberOfWinners, false);
 			int placeOfActives = findCurrentPlaceOfPlayer(playerID, board,
 				0, true);
-
-			currentStatOf(playerID).placeAtEndOfTurn = placeOfAll;
-			currentStatOf(playerID).placeAtEndOfTurnInActives = placeOfActives;
+			if(placeOfActives == 1)
+			{
+				incrementLeadingTurns(playerID);
+			}
+			setSingleIntegerStat(playerID, placeOfAll, PLACE_AT_END_OF_TURN);
+			setSingleIntegerStat(playerID, placeOfActives, PLACE_AT_END_OF_TURN_IN_ACTIVES);
 		}
 	}
 
@@ -213,7 +214,7 @@ public class BoardStatistics
 	/* Bot Statistic */
 	public void setScore(int playerID, int score)
 	{
-		currentStatOf(playerID).score = score;
+		setSingleIntegerStat(playerID, score, SCORE);
 	}
 
 	/* Bot Statistic */
@@ -222,25 +223,39 @@ public class BoardStatistics
 		setSingleIntegerStat(playerID, processingTime, PROCESSING_TIME);
 	}
 
+	/*Bot Statistic*/
+	public void setExpectedNumberOfMoves(int playerID, int numMoves)
+	{
+		setSingleIntegerStat(playerID, numMoves, EXPECTED_NUM_MOVES_PLAYED);
+	}
+
+	/* Bot Statistic */
+	public void setExpectedPositionAtEndOfTurn(int playerID, Coordinate position)
+	{
+		if(playerStats.containsKey(playerID))
+		{
+			currentStatOf(playerID).expectedPositionAfterTurn = position;
+		}
+	}
 
 	public void setInactiveTurnIfTrue(int playerID)
 	{
 		if(currentStatOf(playerID).movesPlayed().isEmpty())
 		{
-			setSingleIntegerStat(playerID,1, StatisticIndex.INACTIVE_TURNS);
+			setSingleIntegerStat(playerID,1, INACTIVE_TURNS);
 		}
 	}
 
 	public void incrementLeadingTurns(int playerID)
 	{
-		currentStatOf(playerID).leadingTurns++;
+		incrementSingleIntegerStat(playerID, LEADING_TURNS);
 	}
 
 	public void setFinalPlace(int playerID, int place)
 	{
 		if(playerStats.containsKey(playerID))
 		{
-			setSingleIntegerStat(playerID, place, PLACE);
+			setSingleIntegerStat(playerID, place, FINAL_PLACE);
 		}
 	}
 
@@ -253,8 +268,7 @@ public class BoardStatistics
 			case MINE_LANDS_ON_MINE ->
 			{
 				int mineID = ((Mine) placedEntity).playerID();
-				incrementSingleIntegerStat(mineID, isMineDrift
-					? PASSIVE_MINE_ON_MINE : ACTIVE_MINES_ON_MINES);
+				incrementSingleIntegerStat(mineID, ACTIVE_MINES_ON_MINES);
 			}
 
 			case MINE_LANDS_ON_ROCK ->
@@ -268,10 +282,13 @@ public class BoardStatistics
 			{
 				var shipID = ((Ship) preexistingEntity).playerID();
 				var mineID = ((Mine) placedEntity).playerID();
-				incrementSingleIntegerStat(mineID, isMineDrift
-					? PASSIVE_MINE_ON_SHIP : ACTIVE_MINES_ON_SHIPS);
+				if(shipID != mineID)
+				{
+					incrementSingleIntegerStat(mineID, isMineDrift
+						? PASSIVE_MINE_ON_SHIP : ACTIVE_MINES_ON_SHIPS);
+				}
 				incrementSingleIntegerStat(shipID, PASSIVE_MINE_COLLISIONS);
-
+				appendToHitSequence(mineID, shipID);
 			}
 
 			case SHIP_LANDS_ON_MINE ->
@@ -317,9 +334,10 @@ public class BoardStatistics
 		}
 		catch(Exception _)
 		{
+			// player not on board anymore means finished already
 			return inActives
-				? 1
-				: currentStatOf(playerID).place;
+				? 1	// if we look in active players place is first
+				: currentStatOf(playerID).finalPlace(); // else use final place
 		}
 		return 1 + winnersCount + (int) board.boardLayout().keySet()
 			.stream()
@@ -350,24 +368,6 @@ public class BoardStatistics
 		throw new UnderConstruction();
 	}
 
-	private void setDefaultsOnStart(int playerID)
-	{
-		setHandSize(playerID, Setup.STARTING_HAND_SIZE);
-		setFinalPlace(playerID, playerStats.size());
-	}
 
-	/*private void withPlayer(int playerID, Consumer<TurnStatistics> action)
-	{
-		if (!isValidPlayer(playerID))
-		{
-			return;
-		}
-		action.accept(currentStatOf(playerID));
-	}
-
-	private boolean isValidPlayer(int playerID)
-	{
-		return playerStats.containsKey(playerID);
-	}*/
 
 }

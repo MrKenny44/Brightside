@@ -11,56 +11,15 @@ import static org.model.board.stats.StatisticIndex.*;
 
 public class TurnStatistics
 {
-	Map<String, Integer> movesPlayed;		/// Ausgespielte Moves
-	List<String> cardSequence; 				/// Reihenfolge der Karten pro Zug
-	List<Coordinate> positions; 			/// Position nach jeder Karte
-	Coordinate expectedPositionAfterTurn; 	/// Erwartete Endposition nach einem Spielzug
+	Map<String, Integer> movesPlayed;		// played moves in turn
+	List<String> cardSequence; 				// order of played cards
+	List<Coordinate> positions; 			// positions after each movement in order
+	List<Integer> hitSequence; 				// sequence of opponent ids in turn
 
-	int[] singleStatBuffer;
+	/* Bot Statistic */
+	Coordinate expectedPositionAfterTurn; 	// expected position of bot at end of turn
 
-	List<Integer> hitSequence; /// Reihenfolge der getroffenen Spieler
-
-
-
-
-		/*
-		Beachte: Es werden keine Aussagen über die Auswirkungen der korrespondierenden Züge gemacht.
-					 (z.B. Anzahl der Felder, die ein Schiff tatsächlich zurückgeworfen wird)
-		*/
-
-	// active interactions
-	int hitsOnShips = 0;      		/// Spieler trifft direkt Gegner per Broadside, Ram, Hook
-	int activeMineOnShip = 0; 		/// Spieler wirft Minen und trifft direkt Schiffe
-	int activeMineOnRock = 0; 		/// Spieler wirft Minen und trifft direkt Felsen
-	int activeMineOnMine = 0; 		/// Spieler wirft Minen und trifft direkt Minen
-	int activeMineCollisions = 0;	/// Spieler fährt in Mine aktiv rein
-	int activeRockCollisions = 0;	/// Spieler fährt in Felsen aktiv rein
-
-	// passive interactions -> global
-	int targetedByShips = 0;    	/// Spieler wird getroffen von Broadside, Ram, Hook
-	int passiveMineCollisions = 0;	/// Spieler wird ohne eigene Aktion von Mine getroffen
-	int passiveRockCollisions = 0;	/// Spieler wird ohne eigene Aktion von Felsen getroffen
-	int passiveMineOnShip = 0; 	 	/// Spieler trifft indirekt Gegner per Mine (drift, gegner turn)
-	int passiveMineOnRock = 0;		/// Minen Drift zerstört Felsen
-	int passiveMineOnMine = 0;		/// Minen Drift zerstört Mine
-
-	/// Platzierung des Spielers
-	int placeAtEndOfTurn;    /// gesammelte Platzierungen des Spielers am Ende des Zuges
-	int placeAtEndOfTurnInActives;   /// gesammelte Platzierungen des Spielers am
-	/// Ende des Zuges relativ zu allen aktiven Spielern
-
-	int score;  /// Evaluierter Score von Computerzügen
-	int processingTime; /// Wenn Bot, Dauer der Berechnung von Moves
-
-	int turnsPlayed = 0;        /// abgeschlossene Spielzüge bis Spielgewinn
-	int inactiveTurn = 0;      /// Spielzüge, in denen kein Move erfolgte
-	int leadingTurns = 0;       /// Spielzüge, in denen der Spieler führt
-	int place = 0;
-
-
-
-
-
+	int[] singleStatBuffer;					// collection of all StatisticIndex types
 
 	public TurnStatistics()
 	{
@@ -77,7 +36,7 @@ public class TurnStatistics
 		return movesPlayed;
 	}
 
-	public List<String> moveSequence()
+	public List<String> cardSequence()
 	{
 		return cardSequence;
 	}
@@ -147,6 +106,36 @@ public class TurnStatistics
 		return singleStatBuffer[ACTIVE_MINES_ON_MINES.ordinal()];
 	}
 
+	public int activeMineCollisions()
+	{
+		return  singleStatBuffer[ACTIVE_MINE_COLLISIONS.ordinal()];
+	}
+
+	public int activeRockCollisions()
+	{
+		return  singleStatBuffer[ACTIVE_ROCK_COLLISIONS.ordinal()];
+	}
+
+	public int passiveMineCollisions()
+	{
+		return  singleStatBuffer[PASSIVE_MINE_COLLISIONS.ordinal()];
+	}
+
+	public int passiveRockCollisions()
+	{
+		return  singleStatBuffer[PASSIVE_ROCK_COLLISIONS.ordinal()];
+	}
+
+	public int passiveMineOnShip()
+	{
+		return  singleStatBuffer[PASSIVE_MINE_ON_SHIP.ordinal()];
+	}
+
+	public int passiveMineOnRock()
+	{
+		return  singleStatBuffer[PASSIVE_MINE_ON_ROCK.ordinal()];
+	}
+
 	public int placeAtEndOfTurn()
 	{
 		return singleStatBuffer[PLACE_AT_END_OF_TURN.ordinal()];
@@ -172,11 +161,6 @@ public class TurnStatistics
 		return singleStatBuffer[TARGETED_BY_SHIPS.ordinal()];
 	}
 
-	public int turnsPlayed()
-	{
-		return singleStatBuffer[TURNS_PLAYED.ordinal()];
-	}
-
 	public int inactiveTurn()
 	{
 		return singleStatBuffer[INACTIVE_TURNS.ordinal()];
@@ -187,9 +171,9 @@ public class TurnStatistics
 		return singleStatBuffer[LEADING_TURNS.ordinal()];
 	}
 
-	public int place()
+	public int finalPlace()
 	{
-		return singleStatBuffer[PLACE.ordinal()];
+		return singleStatBuffer[FINAL_PLACE.ordinal()];
 	}
 
 	public int expectedNumberOfMovesPlayed()

@@ -305,9 +305,9 @@ public class GameBoard implements Board
 			if(hitShip.isPresent())
 			{
 				hitShipId = Optional.of(hitShip.get().playerID());
-				boardStatistics().incrementSingleIntegerStat(id, HITS_ON_SHIPS);
-				boardStatistics().incrementSingleIntegerStat(hitShip.get().playerID(),
-					TARGETED_BY_SHIPS);
+				boardStatistics().incrementHitsOnShips(id);
+				boardStatistics().incrementTargetedByShips(hitShip.get().playerID());
+				boardStatistics().appendToHitSequence(id, hitShip.get().playerID());
 				break;
 			}
 		}
@@ -467,8 +467,9 @@ public class GameBoard implements Board
 			moveShip(targetID, rammingDirection);
 			moveShip(id, rammingDirection.opposite());
 
-			boardStatistics().incrementSingleIntegerStat(id, HITS_ON_SHIPS);
-			boardStatistics().incrementSingleIntegerStat(targetID, TARGETED_BY_SHIPS);
+			boardStatistics().incrementHitsOnShips(id);
+			boardStatistics().incrementTargetedByShips(targetID);
+			boardStatistics().appendToHitSequence(id, targetID);
 		}
 
 		return this;
@@ -513,8 +514,9 @@ public class GameBoard implements Board
 			moveShip(id, ownMovement);
 			moveShip(targetID, victimMovement);
 
-			boardStatistics().incrementSingleIntegerStat(id, HITS_ON_SHIPS);
-			boardStatistics().incrementSingleIntegerStat(targetID, TARGETED_BY_SHIPS);
+			boardStatistics().incrementHitsOnShips(id);
+			boardStatistics().incrementTargetedByShips(targetID);
+			boardStatistics().appendToHitSequence(id, targetID);
 		}
 
 		return this;

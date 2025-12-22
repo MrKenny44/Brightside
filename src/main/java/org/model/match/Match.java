@@ -102,15 +102,9 @@ public class Match implements MementoOriginator
 		if(isOver())
 		{
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
-			boardStatistics().incrementSingleIntegerStat(currentTurnID(),
-				StatisticIndex.TURNS_PLAYED);
-			boardStatistics().setSingleIntegerStat(currentTurnID(),
-				winnerIDs().size(),
-				StatisticIndex.PLACE);
-			boardStatistics().setSingleIntegerStat(
-				allPlayers.get(activePlayers.getFirst()).getPlayerID(),
-				winnerIDs().size() + 1,
-				StatisticIndex.PLACE);
+			boardStatistics().setFinalPlace(currentTurnID(), winnerIDs().size());
+			boardStatistics().setFinalPlace(activePlayerIDs().getFirst(),
+				winnerIDs().size() +1 );
 
 		}
 	}
