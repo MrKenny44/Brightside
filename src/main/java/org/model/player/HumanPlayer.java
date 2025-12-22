@@ -11,11 +11,10 @@ public class HumanPlayer implements Player
     private Loadout loadout;
     private String name = "NO_NAME";
 
-	public HumanPlayer(int playerID, String name, Loadout loadout)
+	public HumanPlayer(int playerID, String name)
 	{
 		this.playerID = playerID;
 		this.name = name;
-		this.loadout = loadout;
 	}
 
     public HumanPlayer(int playerID, Loadout loadout)

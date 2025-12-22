@@ -11,9 +11,12 @@ import org.model.board.*;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
+import org.model.player.HumanPlayer;
 import org.online.HostMatch;
-import org.online.MatchProxy;
+import org.online.Lobby;
+import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.ConnectionListener;
+import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.SocketConnection;
 import org.saveload.AutoSave;
 
@@ -500,22 +503,80 @@ public class MatchConfigPanel extends JPanel
 
     private void startGame()
     {
-        Match match = new Setup()
-            .withBoard(this.lanes, this.progress)
-            .withHumanPlayers(this.playerAmount)
-            .withComputerPlayers(this.computerPlayerList)
-            .withRockSpawner(this.rockSpawner)
-            .withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)
-            .build();
 
-        MatchController controller = isHostedOnline
-            ? new MatchController(onlineMatch(match), new AutoSave())
-            : new MatchController(match, new AutoSave());
+		MatchController controller = isHostedOnline
+			? starteOnlineGame()
+			: starteOfflineGame();
+
 
         this.windowManager.startNewGame(controller);
     }
 
-    private HostMatch onlineMatch(Match match)
+	private MatchController starteOnlineGame()
+	{
+		//Alle menschlichen Spieler minus Host
+		int onlinePlayerAmount = playerAmount -1;
+		Map<HumanPlayer, Connection> playerToConnections;
+
+		try(Lobby lobby = new Lobby(onlinePlayerAmount))
+		{
+			System.out.println(lobby.port());
+			playerToConnections = lobby.awaitAllPlayers();
+		}
+		catch(FaultyConnection e)
+		{
+			e.printStackTrace();
+			throw new RuntimeException(e);
+		}
+
+		List<HumanPlayer> players = new ArrayList<>(playerToConnections.keySet());
+		HumanPlayer host = new HumanPlayer(players.size()+1);
+		players.add(host);
+
+		Match match = new Setup()
+			.withBoard(this.lanes, this.progress)
+			.withHumanPlayers(players)
+			.withComputerPlayers(this.computerPlayerList)
+			.withRockSpawner(this.rockSpawner)
+			.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)
+			.build();
+
+		HostMatch hostMatch = new HostMatch(match, host.getPlayerID());
+
+		try
+		{
+			for (var entry : playerToConnections.entrySet())
+			{
+				Connection connection = entry.getValue();
+				int playerid = entry.getKey().getPlayerID();
+				hostMatch.connectToClient(playerid, connection);
+			}
+		}
+		catch(FaultyConnection e)
+		{
+			e.printStackTrace();
+		}
+
+		return new MatchController(hostMatch, new AutoSave());
+	}
+
+	private MatchController starteOfflineGame()
+	{
+		Match match = new Setup()
+			.withBoard(this.lanes, this.progress)
+			.withHumanPlayers(this.playerAmount)
+			.withComputerPlayers(this.computerPlayerList)
+			.withRockSpawner(this.rockSpawner)
+			.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)
+			.build();
+
+
+		return new MatchController(match, new AutoSave());
+	}
+
+
+	@Deprecated
+	private HostMatch onlineMatch(Match match)
     {
         try
         {

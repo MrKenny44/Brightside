@@ -106,7 +106,7 @@ public class MenuClientConfig extends JPanel
 
 			Socket socket = new Socket(ip, port);
 			var conn = new ConnectionListener(new SocketConnection(socket));
-			windowManager.startNewGame(new MatchController(new ClientMatch(2, conn),
+			windowManager.startNewGame(new MatchController(new ClientMatch("Testboi", conn),
 				new AutoSave()));
 		}
 		catch(NumberFormatException | IOException | FaultyConnection e)

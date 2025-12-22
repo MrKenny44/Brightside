@@ -201,6 +201,7 @@ public class Setup
 	public Setup withHumanPlayers(List<HumanPlayer> players)
 	{
 		this.players.addAll(players);
+		nextPlayerID = players.size() +1;
 		return this;
 	}
 
@@ -273,7 +274,8 @@ public class Setup
 	{
 		for (ComputerPlayer p : players)
 		{
-			p.setID(nextPlayerID++);
+			p.setID(nextPlayerID);
+			nextPlayerID++;
 		}
 	}
 

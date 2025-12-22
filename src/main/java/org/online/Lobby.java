@@ -19,7 +19,7 @@ public class Lobby implements AutoCloseable
 	private final int expectedPlayerCount;
 	private final DeSerializer deSerializer = new DeSerializer();
 
-	Lobby(int expectedPlayerCount) throws FaultyConnection
+	public Lobby(int expectedPlayerCount) throws FaultyConnection
 	{
 		this.expectedPlayerCount = expectedPlayerCount;
 
@@ -33,12 +33,12 @@ public class Lobby implements AutoCloseable
 		}
 	}
 
-	int port()
+	public int port()
 	{
 		return serverSocket.getLocalPort();
 	}
 
-	Map<HumanPlayer, Connection> awaitAllPlayers() throws FaultyConnection
+	public Map<HumanPlayer, Connection> awaitAllPlayers() throws FaultyConnection
 	{
 		try
 		{
@@ -59,7 +59,7 @@ public class Lobby implements AutoCloseable
 
 				var clientName = clientHello.name();
 				var newPlayer
-					= new HumanPlayer(clientID, clientName, null);
+					= new HumanPlayer(clientID, clientName);
 
 				players.put(newPlayer, newConnection);
 
