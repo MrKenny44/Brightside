@@ -1,12 +1,10 @@
 package org.model.player;
 
-import org.model.moves.IncompleteMove;
 import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
 import org.model.player.strategy.BotEstimation;
 import org.model.player.strategy.BotStrategy;
-import org.util.T2;
 
 import java.util.List;
 

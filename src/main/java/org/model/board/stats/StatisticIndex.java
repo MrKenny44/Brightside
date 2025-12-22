@@ -2,34 +2,33 @@ package org.model.board.stats;
 
 public enum StatisticIndex
 {
-	EXPECTED_NUM_MOVES_PLAYED, 	// Erwartete Anzahl an gespielten Moves eines Bots
-	HAND_SIZE, 					// Anzahlen der Karten auf der Hand des Spielers
-	RISK_LEVEL, 				// Risiko des Spielzugs anhand der Endposition
-	FWD_MOVEMENTS,				// Wie viele Felder ist der Spieler nach vorne gekommen.
-								// Per: Forward, Steer, Hook, Ram, Maneuver
-	BWD_MOVEMENTS,				// Wie viele Felder wurde der Spieler nach hinten geworfen.
-								// Per: Rock, Mine, Ram, Hook, Broadside, Maneuver, LayMines
-	SWD_MOVEMENTS,   			// Wie viele Felder ist der Spieler zur Seite gegangen.
-								// Per: Ram, Maneuver, Steer, BroadSide
-	PATH_WALKED,				// Summe von Bewegungen in jeglicher Richtung
-	HITS_ON_SHIPS,
-	ACTIVE_MINES_ON_SHIPS,
-	ACTIVE_MINES_ON_ROCKS,
-	ACTIVE_MINES_ON_MINES,
-	ACTIVE_MINE_COLLISIONS,
-	ACTIVE_ROCK_COLLISIONS,
-	TARGETED_BY_SHIPS,
-	PASSIVE_MINE_COLLISIONS,
-	PASSIVE_ROCK_COLLISIONS,
-	PASSIVE_MINE_ON_SHIP,
-	PASSIVE_MINE_ON_ROCK,
-	PASSIVE_MINE_ON_MINE,
-	PLACE_AT_END_OF_TURN,
-	PLACE_AT_END_OF_TURN_IN_ACTIVES,
-	SCORE,
-	PROCESSING_TIME,
-	TURNS_PLAYED,
-	INACTIVE_TURNS,
-	LEADING_TURNS,
-	PLACE;
+	EXPECTED_NUM_MOVES_PLAYED, 	// expected amount of moves played by a bot
+	HAND_SIZE, 					// Card amount in players hand at begin of turn
+	RISK_LEVEL, 				// risk level of landed endposition
+	FWD_MOVEMENTS,				// amount of forward movements
+								// through: Forward, Steer, Hook, Ram, Maneuver
+	BWD_MOVEMENTS,				// amount of backwards movements
+								// through: Rock, Mine, Ram, Hook, Broadside, Maneuver, LayMines
+	SWD_MOVEMENTS,   			// amount of sideways movements
+								// through: Ram, Maneuver, Steer, BroadSide
+	PATH_WALKED,				// sum of walked fields in any direction
+	HITS_ON_SHIPS,				// direct ship hits trough:Broadside, Ram, Hook
+	ACTIVE_MINES_ON_SHIPS,		// actively placed mines on ship positions
+	ACTIVE_MINES_ON_ROCKS,		// actively placed mines on rock positions
+	ACTIVE_MINES_ON_MINES,		// actively placed mines on mine positions
+	ACTIVE_MINE_COLLISIONS,		// active player collisions with mines
+	ACTIVE_ROCK_COLLISIONS, 	// active player collisions with rocks
+	TARGETED_BY_SHIPS,  		// amount of times player is active target of Broadside, Ram, Hook
+	PASSIVE_MINE_COLLISIONS,	// amount of times player passively collides with mines
+	PASSIVE_ROCK_COLLISIONS,	// amount of times player passively collides with rocks
+	PASSIVE_MINE_ON_SHIP,		// amount of times player passively hits other ships with mines
+	PASSIVE_MINE_ON_ROCK,		// amount of times players mine drift destroys rock
+	PLACE_AT_END_OF_TURN,				// place of player at the end of the turn
+	PLACE_AT_END_OF_TURN_IN_ACTIVES, 	// place of player relative to the active players
+	SCORE,                  	// evaluated score of bot move sequence
+	PROCESSING_TIME,    		// processing time of bot move calculation
+	INACTIVE_TURNS,				// turns in which player did not act
+	LEADING_TURNS, 				// turns in which player lead at end of turn
+	FINAL_PLACE					// final place in match
+	;
 }
