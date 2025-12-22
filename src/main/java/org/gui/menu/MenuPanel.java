@@ -33,7 +33,8 @@ public class MenuPanel extends JPanel
     private JPanel configureButtons()
     {
         JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new GridLayout(12, 1));
+        //TODO: Sobald der Testbutton rausfliegt wieder auf 12, 1 ändern
+        buttonPanel.setLayout(new GridLayout(14, 1));
         buttonPanel.setOpaque(false);
 
         Layout.addEmptyCellsVertical(buttonPanel, 5);
@@ -43,6 +44,15 @@ public class MenuPanel extends JPanel
             400,55,
             gallery.getFont(MENU_FONT));
         buttonPanel.add(localButton);
+
+        //TODO: Sobald der Testbutton rausfliegt mit löschen
+        Layout.addEmptyCellsVertical(buttonPanel, 1);
+
+        JButton testButton = Layout.configureButton("Test",
+            _ -> windowManager.showMenu(MenuType.LOBBY),
+            400,55,
+            gallery.getFont(MENU_FONT));
+        buttonPanel.add(testButton);
 
         Layout.addEmptyCellsVertical(buttonPanel, 1);
 

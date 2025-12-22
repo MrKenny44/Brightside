@@ -65,6 +65,7 @@ public class MainWindow extends JFrame
 			{
 				return;
 			}
+			case LOBBY -> menu = getLobby();
 		}
 
 		this.backgroundPanel.removeAll();
@@ -104,6 +105,11 @@ public class MainWindow extends JFrame
 	private MatchConfigPanel getOnlineHostPanel()
 	{
 		return new MatchConfigPanel(windowManager, true);
+	}
+
+	private MenuLobby getLobby()
+	{
+		return new MenuLobby(windowManager);
 	}
 
 	private MenuClientConfig getOnlineClientPanel()
