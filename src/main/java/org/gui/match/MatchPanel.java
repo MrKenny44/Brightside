@@ -19,6 +19,7 @@ public class MatchPanel extends JPanel implements Update
 
 	private static final int UPDATE_FPS = 30;
 	private static final int UPDATE_INTERVAL_MS = 1_000 / UPDATE_FPS;
+	private final Timer updateTimer = new Timer(UPDATE_INTERVAL_MS, _ -> updateAll());
 
 	public MatchPanel(MatchController matchController, WindowManager windowManager)
 	{
@@ -44,7 +45,7 @@ public class MatchPanel extends JPanel implements Update
 
 		updateAll();
 
-		new Timer(UPDATE_INTERVAL_MS, _ -> updateAll()).start();
+		updateTimer.start();
 	}
 
 	@Override
@@ -59,11 +60,7 @@ public class MatchPanel extends JPanel implements Update
 	{
 		if(controller.isMatchOver())
 		{
-			remove(scoreboard);
-			children.remove(scoreboard);
-
-			revalidate();
-			repaint();
+			updateTimer.stop();
 		}
 
 		controller.refreshBots();

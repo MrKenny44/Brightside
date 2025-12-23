@@ -43,7 +43,7 @@ public class NavigationPanel extends JPanel implements Update
 		back.setIcon(gallery.getIcon(1));
 		back.addActionListener(_ ->
 		{
-			matchController.pauseMatch();
+			matchController.close();
 			windowManager.closeSaveSlotsDialog();
 			windowManager.closeManualDialog();
 			windowManager.showMenu(MenuType.MAIN);

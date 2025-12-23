@@ -189,11 +189,11 @@ class MatchControllerTest
 			= List.of(
 				shipPosition.plus(Direction.FORWARD_RIGHT),
 				shipPosition.plus(Direction.FORWARD_LEFT));
-		var player = new HumanPlayer(0);
-		var players = new ArrayList<>(List.of((Player)player));
+		var startingPlayer = new HumanPlayer(0);
+		var players = List.of((Player)startingPlayer, new HumanPlayer(1));
 		var board = new GameBoard(5, 10, new InactiveRockSpawner())
 			.placeEntity(shipPosition, new Ship(0));
-		var match = new Match(startingLoadout, players, board, player);
+		var match = new Match(startingLoadout, players, board, startingPlayer);
 		var controller = new MatchController(match, new DummyPersistence(), 0);
 
 		controller.chooseCardAndExecuteIfReady(steerCard);

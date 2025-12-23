@@ -29,11 +29,11 @@ import java.util.*;
  * umgesetzt wird, wird im Konstruktor festgelegt, nicht vorgeschrieben. So können insbesondere auch
  * für Tests alternative Implementierungen eingesetzt werden.</p>
  */
-public class MatchController
+public class MatchController implements AutoCloseable
 {
 	// The actual match being played:
 	private final MatchProxy match;
-	private boolean isPaused = false;
+	private boolean wasClosed = false;
 
 	// Incomplete inputs from the users
 	private IncompleteMove ongoingMove = new IncompleteMove();
@@ -137,10 +137,6 @@ public class MatchController
 		{
 			return;
 		}
-		else if(isPaused)
-		{
-			timeBetweenBotMoves.restart();
-		}
 		else if(!timeBetweenBotMoves.isOver())
 		{
 			return;
@@ -180,7 +176,7 @@ public class MatchController
 
 	private void executeMove()
 	{
-		if(isPaused)
+		if(isMatchOver())
 		{
 			return;
 		}
@@ -214,7 +210,7 @@ public class MatchController
 
 	public void chooseCardAndExecuteIfReady(Card chosenCard)
 	{
-		if(isPaused)
+		if(isMatchOver())
 		{
 			return;
 		}
@@ -279,7 +275,7 @@ public class MatchController
 
 	public void endTurn()
 	{
-		if(isPaused)
+		if(isMatchOver())
 		{
 			return;
 		}
@@ -360,7 +356,7 @@ public class MatchController
 
 	public boolean isMatchOver()
 	{
-		return match.isOver();
+		return wasClosed || match.isOver();
 	}
 
 	public List<Integer> winnerIDs()
@@ -386,11 +382,6 @@ public class MatchController
 	public int positionInStartingOrder(int id)
 	{
 		return match.positionInStartingOrder(id);
-	}
-
-	public void pauseMatch()
-	{
-		isPaused = true;
 	}
 
 	public List<Integer> allActivePlayerIDs()
@@ -446,5 +437,20 @@ public class MatchController
 	public int numberRounds()
 	{
 		return match.numberRounds();
+	}
+
+	@Override
+	public void close()
+	{
+		wasClosed = true;
+
+		try
+		{
+			match.close();
+		}
+		catch(FaultyConnection e)
+		{
+			e.printStackTrace();
+		}
 	}
 }
