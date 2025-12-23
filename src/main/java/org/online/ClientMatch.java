@@ -279,4 +279,10 @@ public class ClientMatch implements MatchProxy
 		connection.close();
 		refreshRemote();
 	}
+
+	@Override
+	public List<Player> allPlayers()
+	{
+		return match.allPlayers();
+	}
 }

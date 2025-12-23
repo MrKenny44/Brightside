@@ -323,4 +323,10 @@ public class HostMatch implements MatchProxy
 
 		refreshRemote();
 	}
+
+	@Override
+	public List<Player> allPlayers()
+	{
+		return allPlayers();
+	}
 }

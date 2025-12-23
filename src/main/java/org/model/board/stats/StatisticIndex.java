@@ -21,14 +21,15 @@ public enum StatisticIndex
 	TARGETED_BY_SHIPS,  		// amount of times player is active target of Broadside, Ram, Hook
 	PASSIVE_MINE_COLLISIONS,	// amount of times player passively collides with mines
 	PASSIVE_ROCK_COLLISIONS,	// amount of times player passively collides with rocks
-	PASSIVE_MINE_ON_SHIP,		// amount of times player passively hits other ships with mines
-	PASSIVE_MINE_ON_ROCK,		// amount of times players mine drift destroys rock
+	PASSIVE_MINES_ON_SHIPS,		// amount of times player passively hits other ships with mines
+	PASSIVE_MINES_ON_ROCKS,		// amount of times players mine drift destroys rock
 	PLACE_AT_END_OF_TURN,				// place of player at the end of the turn
 	PLACE_AT_END_OF_TURN_IN_ACTIVES, 	// place of player relative to the active players
 	SCORE,                  	// evaluated score of bot move sequence
 	PROCESSING_TIME,    		// processing time of bot move calculation
 	INACTIVE_TURNS,				// turns in which player did not act
 	LEADING_TURNS, 				// turns in which player lead at end of turn
-	FINAL_PLACE					// final place in match
+	LEADING_ROUNDS,				// rounds in which player lead (1st place in actives)
+	FINAL_PLACE,				// final place in match
 	;
 }

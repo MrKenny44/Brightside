@@ -11,7 +11,6 @@ import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.Move;
 import org.model.player.strategy.HeuristicEvaluation;
-import org.util.UnderConstruction;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,7 +23,7 @@ public class BoardStatistics
 {
 	Map<Integer, List<TurnStatistics>> playerStats = new HashMap<>();
 
-	Map<Integer, PlayerStatistics> summarizedStats = new HashMap<>();
+	private AccumulatedStatistics ongoingStatistics;
 
 	private boolean isMineDrift = false;
 
@@ -38,10 +37,10 @@ public class BoardStatistics
 			playerStats.put(playerID, new ArrayList<>());
 			pushNew(playerID);
 
-			summarizedStats.put(playerID, new PlayerStatistics());
-
 			setDefaultsOnStart(playerID);
 		}
+
+		ongoingStatistics = new AccumulatedStatistics(playerStats);
 
 		setCurrentTurnID(startingPlayer);
 
@@ -53,25 +52,14 @@ public class BoardStatistics
 		setFinalPlace(playerID, playerStats.size());
 	}
 
-	private void pushNew(int playerID)
+	public void pushNew(int playerID)
 	{
 		TurnStatistics stats = new TurnStatistics();
 		statisticsList(playerID).add(stats);
-	}
-
-	// endturn
-	public void pushNewAndSummarize(int playerID)
-	{
-		addToSummarization(playerID);
-		pushNew(playerID);
 		setCurrentTurnID(playerID);
 	}
 
-	private void addToSummarization(int playerID)
-	{
-		TurnStatistics currentTurnStats = currentStatOf(playerID);
-		summarizedStatOf(playerID).accumulateTurnStatistic(playerID, currentTurnStats);
-	}
+
 
 	public void setDriftingOperation(boolean isMineDrift)
 	{
@@ -210,6 +198,20 @@ public class BoardStatistics
 		}
 	}
 
+	public void setLeadingRound(Board board, int numberOfWinners)
+	{
+		for(int playerID : playerStats.keySet())
+		{
+			int placeInActives = findCurrentPlaceOfPlayer(playerID, board,
+				numberOfWinners, true);
+			if(placeInActives == 1)
+			{
+				incrementSingleIntegerStat(playerID, LEADING_ROUNDS);
+				return;
+			}
+		}
+	}
+
 
 	/* Bot Statistic */
 	public void setScore(int playerID, int score)
@@ -275,7 +277,7 @@ public class BoardStatistics
 			{
 				int mineID = ((Mine) placedEntity).playerID();
 				incrementSingleIntegerStat(mineID, isMineDrift
-					? PASSIVE_MINE_ON_ROCK : ACTIVE_MINES_ON_ROCKS);
+					? PASSIVE_MINES_ON_ROCKS : ACTIVE_MINES_ON_ROCKS);
 			}
 
 			case MINE_LANDS_ON_SHIP ->
@@ -285,7 +287,7 @@ public class BoardStatistics
 				if(shipID != mineID)
 				{
 					incrementSingleIntegerStat(mineID, isMineDrift
-						? PASSIVE_MINE_ON_SHIP : ACTIVE_MINES_ON_SHIPS);
+						? PASSIVE_MINES_ON_SHIPS : ACTIVE_MINES_ON_SHIPS);
 				}
 				incrementSingleIntegerStat(shipID, PASSIVE_MINE_COLLISIONS);
 				appendToHitSequence(mineID, shipID);
@@ -297,7 +299,7 @@ public class BoardStatistics
 				var mineID = ((Mine) preexistingEntity).playerID();
 				incrementSingleIntegerStat(shipID, currentPlayerIsActivelyColliding(shipID)
 					? ACTIVE_MINE_COLLISIONS : PASSIVE_MINE_COLLISIONS);
-				incrementSingleIntegerStat(mineID, PASSIVE_MINE_ON_SHIP);
+				incrementSingleIntegerStat(mineID, PASSIVE_MINES_ON_SHIPS);
 			}
 
 			case SHIP_LANDS_ON_ROCK ->
@@ -351,23 +353,14 @@ public class BoardStatistics
 		return playerStats.get(playerId).getLast();
 	}
 
-	PlayerStatistics summarizedStatOf(int playerId)
-	{
-		return summarizedStats.get(playerId);
-	}
-
 	List<TurnStatistics> statisticsList(int playerID)
 	{
 		return playerStats.get(playerID);
 	}
 
-	PlayerStatistics summarize(int playerID)
+	public AccumulatedStatistics ongoingStatistics()
 	{
-		PlayerStatistics stats = new PlayerStatistics();
-		//TODO: iterate over all stat objects and sum up stats
-		throw new UnderConstruction();
+		return ongoingStatistics;
 	}
-
-
 
 }

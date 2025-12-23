@@ -453,4 +453,9 @@ public class MatchController implements AutoCloseable
 			e.printStackTrace();
 		}
 	}
+
+	public List<Player> allPlayers()
+	{
+		return match.allPlayers();
+	}
 }

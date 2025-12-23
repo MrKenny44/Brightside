@@ -6,7 +6,6 @@ import org.memento.MatchMemento;
 import org.memento.MementoOriginator;
 import org.model.board.*;
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.StatisticIndex;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.IncompleteMove;
@@ -146,8 +145,9 @@ public class Match implements MementoOriginator
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
 			boardStatistics().setInactiveTurnIfTrue(currentTurnID());
 			boardStatistics().setRiskLevelOfEndposition(currentTurnID(), this);
-			boardStatistics().pushNewAndSummarize(currentTurnID());
+			boardStatistics().pushNew(currentTurnID());
 			boardStatistics().setHandSize(currentTurnID(), currentPlayerHandSize());
+
 
 			do
 			{
@@ -159,6 +159,7 @@ public class Match implements MementoOriginator
 					board = board.driftMines();
 
 					numberRounds++;
+					boardStatistics().setLeadingRound(board(), winnerIDs().size());
 				}
 			}
 			while(!activePlayers.contains(currentPlayerIndex));
@@ -419,5 +420,10 @@ public class Match implements MementoOriginator
 	public Coordinate coordinateOfPlayer(int playerId)
 	{
 		return board.findShip(playerId).e1();
+	}
+
+	public List<Player> allPlayers()
+	{
+		return allPlayers;
 	}
 }

@@ -1283,6 +1283,27 @@ public class BoardStatisticsTest
 		assertEquals(0, stats.playerStats.get(playerID).getFirst().leadingTurns());
 	}
 
+	/// LEADING ROUNDS
+
+	@Test
+	void if_player_finishes_a_round_nearest_to_finish_leading_rounds_increments()
+	{
+		szenario = new SimulationSzenario(2, new ForwardOne())
+			.build();
+		stats = szenario.getSimulation().boardStatistics();
+
+		int player1 = szenario.getCurrentPlayer();
+		szenario.executeMove(new ForwardOne(), new ForwardMove(3));
+		szenario.getSimulation().endTurn();
+
+		int player2 = szenario.getCurrentPlayer();
+		szenario.getSimulation().endTurn();
+
+		assertEquals(1, stats.currentStatOf(player1).leadingRounds());
+		assertEquals(0, stats.currentStatOf(player2).leadingRounds());
+
+	}
+
 	/// place
 
 	@Test
