@@ -40,11 +40,12 @@ public class HostMatch implements MatchProxy
 	}
 
 	public HostMatch connectToClient(int clientPlayerId, Connection connection)
-		throws FaultyConnection
 	{
 		clients.put(clientPlayerId, connection);
 		clientsAreStale = true;
+
 		refreshRemote();
+
 		return this;
 	}
 
@@ -220,21 +221,38 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
-	public void refreshRemote() throws FaultyConnection
+	public void refreshRemote()
 	{
 		for(var mapping : clients.entrySet())
 		{
-			var clientPlayerId = mapping.getKey();
+			var clientPlayerID = mapping.getKey();
 			var clientConnection = mapping.getValue();
 
-			processClientCommands(clientPlayerId, clientConnection);
+			try
+			{
+				processClientCommands(clientPlayerID, clientConnection);
+			}
+			catch(FaultyConnection _)
+			{
+				match.forfeit(clientPlayerID);
+			}
 		}
 
 		if(clientsAreStale)
 		{
-			for(var clientConnection : clients.values())
+			for(var mapping : clients.entrySet())
 			{
-				updateClient(clientConnection);
+				var clientPlayerID = mapping.getKey();
+				var clientConnection = mapping.getValue();
+
+				try
+				{
+					updateClient(clientConnection);
+				}
+				catch(FaultyConnection _)
+				{
+					match.forfeit(clientPlayerID);
+				}
 			}
 			clientsAreStale = false;
 		}

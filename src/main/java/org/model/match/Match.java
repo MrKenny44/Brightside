@@ -168,9 +168,13 @@ public class Match implements MementoOriginator
 
 	public void forfeit()
 	{
+		forfeit(currentTurnID());
+	}
+
+	public void forfeit(int playerID)
+	{
 		if(!isOver())
 		{
-			int playerID = currentTurnID();
 			moveFromActiveToForfeit(playerID);
 			board.removeShip(playerID);
 		}

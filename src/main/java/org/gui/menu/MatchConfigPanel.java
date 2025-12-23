@@ -539,19 +539,13 @@ public class MatchConfigPanel extends JPanel
 
 		HostMatch hostMatch = new HostMatch(match, host.getPlayerID());
 
-		try
-		{
-			for (var entry : playerToConnections.entrySet())
-			{
-				Connection connection = entry.getValue();
-				int playerid = entry.getKey().getPlayerID();
-				hostMatch.connectToClient(playerid, connection);
-			}
-		}
-		catch(FaultyConnection e)
-		{
-			e.printStackTrace();
-		}
+        for (var entry : playerToConnections.entrySet())
+        {
+            Connection connection = entry.getValue();
+            int playerid = entry.getKey().getPlayerID();
+
+            hostMatch.connectToClient(playerid, connection);
+        }
 
 		return new MatchController(hostMatch, new AutoSave());
 	}
