@@ -68,7 +68,7 @@ public class SocketConnection implements Connection
 	@Override
 	public Optional<String> readLine() throws FaultyConnection
 	{
-		return Optional.of(awaitLineOrClosingNull());
+		return Optional.ofNullable(awaitLineOrClosingNull());
 	}
 
 	@Override

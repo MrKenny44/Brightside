@@ -44,7 +44,9 @@ public class HostMatch implements MatchProxy
 	{
 		clients.put(clientPlayerId, connection);
 		clientsAreStale = true;
+
 		refreshRemote();
+
 		return this;
 	}
 
