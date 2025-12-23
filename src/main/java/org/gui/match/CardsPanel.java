@@ -110,19 +110,7 @@ public class CardsPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateNavigationPanel()
-	{
-		Update.updateNavigationPanelForAll(children);
-	}
-
-	@Override
-	public void updateBoard()
-	{
-		Update.updateBoardPanelForAll(children);
-	}
-
-	@Override
-	public void updateSouthPanel()
+	public void updateAll()
 	{
 		changeCardClickability(matchController.currentPlayerIsHuman());
 		updateInputPrompt();
@@ -132,7 +120,7 @@ public class CardsPanel extends JPanel implements Update
 		revalidate();
 		repaint();
 
-		Update.updateSouthPanelForAll(children);
+		Update.updateAll(children);
 	}
 
 	public void updateInputPrompt()
@@ -159,12 +147,6 @@ public class CardsPanel extends JPanel implements Update
 		}
 
 		informationMessage.setText(msg);
-	}
-
-	@Override
-	public void updateScoreboard()
-	{
-		Update.updateScoreboardForAll(children);
 	}
 
 	private void updatePreviousMoveText()

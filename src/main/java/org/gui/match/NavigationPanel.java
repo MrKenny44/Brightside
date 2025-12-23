@@ -174,7 +174,7 @@ public class NavigationPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateNavigationPanel()
+	public void updateAll()
 	{
 		if(matchController.isMatchOver())
 		{
@@ -189,23 +189,5 @@ public class NavigationPanel extends JPanel implements Update
 
 		revalidate();
 		repaint();
-	}
-
-	@Override
-	public void updateBoard()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateSouthPanel()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateScoreboard()
-	{
-		// No children to update
 	}
 }

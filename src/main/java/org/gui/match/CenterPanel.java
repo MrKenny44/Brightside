@@ -33,13 +33,7 @@ public class CenterPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateNavigationPanel()
-	{
-		Update.updateNavigationPanelForAll(children);
-	}
-
-	@Override
-	public void updateBoard()
+	public void updateAll()
 	{
 		if(matchController.isMatchOver())
 		{
@@ -53,18 +47,6 @@ public class CenterPanel extends JPanel implements Update
 		revalidate();
 		repaint();
 
-		Update.updateBoardPanelForAll(children);
-	}
-
-	@Override
-	public void updateSouthPanel()
-	{
-		Update.updateSouthPanelForAll(children);
-	}
-
-	@Override
-	public void updateScoreboard()
-	{
-		Update.updateScoreboardForAll(children);
+		Update.updateAll(children);
 	}
 }

@@ -78,26 +78,8 @@ public class BoardPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateNavigationPanel()
+	public void updateAll()
 	{
-		Update.updateNavigationPanelForAll(children);
-	}
-
-	@Override
-	public void updateBoard()
-	{
-		Update.updateBoardPanelForAll(children);
-	}
-
-	@Override
-	public void updateSouthPanel()
-	{
-		Update.updateSouthPanelForAll(children);
-	}
-
-	@Override
-	public void updateScoreboard()
-	{
-		Update.updateScoreboardForAll(children);
+		Update.updateAll(children);
 	}
 }

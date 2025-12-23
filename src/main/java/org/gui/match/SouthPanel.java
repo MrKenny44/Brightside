@@ -131,19 +131,7 @@ public class SouthPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateNavigationPanel()
-	{
-		Update.updateNavigationPanelForAll(children);
-	}
-
-	@Override
-	public void updateBoard()
-	{
-		Update.updateBoardPanelForAll(children);
-	}
-
-	@Override
-	public void updateSouthPanel()
+	public void updateAll()
 	{
 		if(matchController.isMatchOver())
 		{
@@ -157,12 +145,6 @@ public class SouthPanel extends JPanel implements Update
 		revalidate();
 		repaint();
 
-		Update.updateSouthPanelForAll(children);
-	}
-
-	@Override
-	public void updateScoreboard()
-	{
-		Update.updateScoreboardForAll(children);
+		Update.updateAll(children);
 	}
 }
