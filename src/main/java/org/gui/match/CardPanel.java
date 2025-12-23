@@ -70,17 +70,14 @@ public class CardPanel extends JPanel implements MouseListener, Update
 	public void mouseEntered(MouseEvent e)
 	{
 		matchController.hoverCard(card);
-		updateSouthPanel(); // only update self, others can stay the same.
-		updateMediator.updateBoard();
+		updateMediator.updateAll();
 	}
 
 	@Override
 	public void mouseExited(MouseEvent e)
 	{
 		matchController.stopHoveringCard();
-		updateMediator.updateBoard();
-		updateSouthPanel(); // only update self, others can stay the same.
-		updateMediator.updateBoard();
+		updateMediator.updateAll();
 	}
 
 	@Override
@@ -101,30 +98,12 @@ public class CardPanel extends JPanel implements MouseListener, Update
 	}
 
 	@Override
-	public void updateNavigationPanel()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateBoard()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateSouthPanel()
+	public void updateAll()
 	{
 		shouldNotHighlight = matchController
 			.chosenCard()
 			.filter(chosen -> chosen.equals(card))
 			.isPresent();
-	}
-
-	@Override
-	public void updateScoreboard()
-	{
-		// No children to update
 	}
 
 	public boolean isOf(Card card)

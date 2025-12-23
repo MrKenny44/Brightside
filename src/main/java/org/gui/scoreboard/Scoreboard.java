@@ -9,7 +9,6 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
 
 public class Scoreboard extends JPanel implements Update
 {
@@ -33,7 +32,7 @@ public class Scoreboard extends JPanel implements Update
 				gallery.scaleWidth(SCOREBOARD_WIDTH),
 				gallery.scaleHeight(SCOREBOARD_HEIGHT)));
 
-		updateScoreboard();
+		updateAll();
 	}
 
 	private void fillScoreboard()
@@ -82,25 +81,7 @@ public class Scoreboard extends JPanel implements Update
 	}
 
 	@Override
-	public void updateNavigationPanel()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateBoard()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateSouthPanel()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateScoreboard()
+	public void updateAll()
 	{
 		if(controller.winnerIDs().isEmpty())
 		{

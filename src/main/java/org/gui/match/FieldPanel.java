@@ -166,28 +166,10 @@ public class FieldPanel extends JPanel implements Update
 	}
 
 	@Override
-	public void updateNavigationPanel()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateBoard()
+	public void updateAll()
 	{
 		updateHover();
 		repaint();
 		revalidate();
-	}
-
-	@Override
-	public void updateSouthPanel()
-	{
-		// No children to update
-	}
-
-	@Override
-	public void updateScoreboard()
-	{
-		// No children to update
 	}
 }
