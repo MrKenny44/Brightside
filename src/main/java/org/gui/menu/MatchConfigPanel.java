@@ -15,17 +15,13 @@ import org.model.player.HumanPlayer;
 import org.online.HostMatch;
 import org.online.Lobby;
 import org.online.rawnetwork.Connection;
-import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
-import org.online.rawnetwork.SocketConnection;
 import org.saveload.AutoSave;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.net.ServerSocket;
-import java.net.Socket;
 import java.util.*;
 import java.util.List;
 
@@ -507,7 +503,7 @@ public class MatchConfigPanel extends JPanel
 
 		MatchController controller = isHostedOnline
 			? starteOnlineGame()
-			: starteOfflineGame();
+			: startOfflineGame();
 
 
         this.windowManager.startNewGame(controller);
@@ -526,7 +522,6 @@ public class MatchConfigPanel extends JPanel
 		}
 		catch(FaultyConnection e)
 		{
-			e.printStackTrace();
 			throw new RuntimeException(e);
 		}
 
@@ -561,7 +556,7 @@ public class MatchConfigPanel extends JPanel
 		return new MatchController(hostMatch, new AutoSave());
 	}
 
-	private MatchController starteOfflineGame()
+	private MatchController startOfflineGame()
 	{
 		Match match = new Setup()
 			.withBoard(this.lanes, this.progress)
@@ -575,25 +570,4 @@ public class MatchConfigPanel extends JPanel
 		return new MatchController(match, new AutoSave());
 	}
 
-
-	@Deprecated
-	private HostMatch onlineMatch(Match match)
-    {
-        try
-        {
-            ServerSocket serverSocket = new ServerSocket(0);
-            System.out.println(serverSocket.getLocalPort());
-            Socket socket = serverSocket.accept();
-            HostMatch host = new HostMatch(match, 1);
-            host.connectToClient(2,
-                new ConnectionListener(new SocketConnection(socket)));
-
-            return host;
-        }
-        catch(Exception e)
-        {
-            e.printStackTrace();
-            return null;
-        }
-    }
 }

@@ -55,7 +55,7 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
-	public void endTurn() throws FaultyConnection
+	public void endTurn()
 	{
 		match.endTurn();
 		clientsAreStale = true;
