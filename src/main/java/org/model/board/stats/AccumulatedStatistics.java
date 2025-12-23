@@ -83,7 +83,7 @@ public class AccumulatedStatistics
     public int avgPlaceDuringMatch(int playerID)
     {
         int sum = accumulateByIndex(playerID, PLACE_AT_END_OF_TURN);
-        return sum / turnsPlayed(playerID);
+        return (int) Math.ceil(((double) sum / turnsPlayed(playerID)));
     }
 
     public int cardsPlayed(int playerID)
