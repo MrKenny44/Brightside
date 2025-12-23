@@ -129,6 +129,12 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
+	public List<Player> allPlayers()
+	{
+		return match.allPlayers();
+	}
+
+	@Override
 	public boolean isOver()
 	{
 		return match.isOver();
@@ -223,4 +229,5 @@ public class LocalMatch implements MatchProxy
 			there is nothing to do here.
 		*/
 	}
+
 }

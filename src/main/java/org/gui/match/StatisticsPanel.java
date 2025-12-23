@@ -3,8 +3,8 @@ package org.gui.match;
 import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
+import org.model.board.stats.AccumulatedStatistics;
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.PlayerStatistics;
 import org.model.player.Player;
 
 import javax.swing.*;
@@ -101,33 +101,30 @@ public class StatisticsPanel extends JPanel
 		Object[][] stats = new Object[playerCount][numberOfCols];
 
 		int i = 0;
-
 		BoardStatistics boardStatistics = controller.boardStatistics();
-		/*for(Player player : boardStatistics.players())
-		TODO: FIX PLEAAASE
+		AccumulatedStatistics accumulatedStatistics = boardStatistics.ongoingStatistics();
+		for(Player player : controller.allPlayers())
 		{
-			int id = player.getPlayerID();
-			PlayerStatistics playerStats = boardStatistics.playerStats(id);
+			int playerID = player.getPlayerID();
 			Object[] stat = new Object[numberOfCols];
-			stat[PLACE.ordinal()] = playerStats.place();
-			stat[NAME.ordinal()] = boardStatistics.findPlayerName(id)
-				+ " (ID " + id + ")";
-			stat[TURNS.ordinal()] = playerStats.turnsPlayed();
-			stat[TARGET.ordinal()] = playerStats.targetedByShips()
-				+ playerStats.mineCollisions();
-			stat[HITS.ordinal()] = playerStats.hitsOnShips()
-				+ playerStats.damageMines();
-			stat[ROCKS.ordinal()] = playerStats.destroyedRocks();
-			stat[MINES.ordinal()] = playerStats.destroyedMines();
-			stat[CARDS.ordinal()] = playerStats.cardsPlayed();
-			stat[COLLISIONS.ordinal()] = playerStats.rockCollisions()
-				+ playerStats.mineCollisions();
-			stat[PATH_WALKED.ordinal()] = playerStats.pathWalked();
+			stat[PLACE.ordinal()] = accumulatedStatistics.finalPlace(playerID);
+			stat[NAME.ordinal()] = player.name();
+			stat[PATH_WALKED.ordinal()] = accumulatedStatistics.pathWalked(playerID);
+			stat[CARDS.ordinal()] = accumulatedStatistics.cardsPlayed(playerID);
+			stat[HITS_ON_SHIP.ordinal()] = accumulatedStatistics.shipHits(playerID);
+			stat[TARGETED_BY_SHIPS.ordinal()] = accumulatedStatistics.targetedByShips(playerID);
+			stat[DESTROYED_OBSTRUCTS.ordinal()]
+				= accumulatedStatistics.destroyedObstructs(playerID);
+			stat[COLLIDED_OBSTRUCTS.ordinal()] = accumulatedStatistics.collidedObstructs(playerID);
+			stat[INACTIVE_TURNS.ordinal()] = accumulatedStatistics.inactiveTurns(playerID);
+			stat[LEADING_ROUNDS.ordinal()] = accumulatedStatistics.leadingRounds(playerID);
+			stat[AVG_PLACE.ordinal()] = accumulatedStatistics.avgPlaceDuringMatch(playerID);
 			stats[i] = stat;
 			i++;
 		}
+
 		Arrays.sort(stats, Comparator.comparingInt(o -> (Integer) o[PLACE.ordinal()]));
-		*/
+
 		return stats;
 	}
 

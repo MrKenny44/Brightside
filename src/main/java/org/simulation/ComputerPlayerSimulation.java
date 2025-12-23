@@ -3,12 +3,11 @@ package org.simulation;
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.PlayerStatistics;
+import org.model.board.stats.AccumulatedStatistics;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ComputerPlayer;
-import org.model.player.Player;
 import org.saveload.DummyPersistence;
 import org.time.Stopwatch;
 
@@ -158,8 +157,8 @@ public class ComputerPlayerSimulation
         }*/
         csv.writeLineByLine(values, false, false);
     }
-
-    private void addMoveCounts(String[] playerKeyFigures, PlayerStatistics holder)
+/*
+    private void addMoveCounts(String[] playerKeyFigures, AccumulatedStatistics holder)
     {
         playerKeyFigures[LAY_MINES_MOVES.ordinal()] = holder.movesPlayed()
             .get(LayMinesMove.class.getSimpleName()) + "";
@@ -175,7 +174,7 @@ public class ComputerPlayerSimulation
             .get(SteerMove.class.getSimpleName()) + "";
         playerKeyFigures[HOOK_MOVES.ordinal()] = holder.movesPlayed()
             .get(HookMove.class.getSimpleName()) + "";
-    }
+    }*/
 
 
     private MatchController setupMatchAndController()

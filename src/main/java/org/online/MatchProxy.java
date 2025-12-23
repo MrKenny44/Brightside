@@ -83,4 +83,5 @@ public interface MatchProxy extends AutoCloseable
 	@Override
 	void close() throws FaultyConnection;
 
+	List<Player> allPlayers();
 }

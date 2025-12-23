@@ -46,11 +46,6 @@ public class TurnStatistics
 		return hitSequence;
 	}
 
-	public int handSize()
-	{
-		return singleStatBuffer[HAND_SIZE.ordinal()];
-	}
-
 	public List<Coordinate> positions()
 	{
 		return positions;
@@ -59,6 +54,11 @@ public class TurnStatistics
 	public Coordinate expectedPositionAfterTurn()
 	{
 		return expectedPositionAfterTurn;
+	}
+
+	public int handSize()
+	{
+		return singleStatBuffer[HAND_SIZE.ordinal()];
 	}
 
 	public int riskLevel()
@@ -128,12 +128,12 @@ public class TurnStatistics
 
 	public int passiveMineOnShip()
 	{
-		return  singleStatBuffer[PASSIVE_MINE_ON_SHIP.ordinal()];
+		return  singleStatBuffer[PASSIVE_MINES_ON_SHIPS.ordinal()];
 	}
 
 	public int passiveMineOnRock()
 	{
-		return  singleStatBuffer[PASSIVE_MINE_ON_ROCK.ordinal()];
+		return  singleStatBuffer[PASSIVE_MINES_ON_ROCKS.ordinal()];
 	}
 
 	public int placeAtEndOfTurn()
@@ -171,6 +171,11 @@ public class TurnStatistics
 		return singleStatBuffer[LEADING_TURNS.ordinal()];
 	}
 
+	public int leadingRounds()
+	{
+		return singleStatBuffer[LEADING_ROUNDS.ordinal()];
+	}
+
 	public int finalPlace()
 	{
 		return singleStatBuffer[FINAL_PLACE.ordinal()];
@@ -179,6 +184,11 @@ public class TurnStatistics
 	public int expectedNumberOfMovesPlayed()
 	{
 		return singleStatBuffer[EXPECTED_NUM_MOVES_PLAYED.ordinal()];
+	}
+
+	public int getSingleIntegerVal(StatisticIndex index)
+	{
+		return singleStatBuffer[index.ordinal()];
 	}
 
 
