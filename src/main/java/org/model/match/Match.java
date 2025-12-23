@@ -145,8 +145,13 @@ public class Match implements MementoOriginator
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
 			boardStatistics().setInactiveTurnIfTrue(currentTurnID());
 			boardStatistics().setRiskLevelOfEndposition(currentTurnID(), this);
-			boardStatistics().pushNew(currentTurnID());
-			boardStatistics().setHandSize(currentTurnID(), currentPlayerHandSize());
+
+			if(!currentPlayerHasWon())
+			{
+				boardStatistics().pushNew(currentTurnID());
+				boardStatistics().setHandSize(currentTurnID(), currentPlayerHandSize());
+			}
+
 
 
 			do
