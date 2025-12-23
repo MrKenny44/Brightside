@@ -135,7 +135,10 @@ public class CardsPanel extends JPanel implements Update
 		else if(matchController.currentPlayerIsComputer())
 		{
 			msg = "Computergegner %s macht seinen Zug...".formatted(playerName);
-
+		}
+		else if(!matchController.hasTurn())
+		{
+			msg = "Mitspieler %s macht seinen Zug...".formatted(playerName);
 		}
 		else if(matchController.chosenCard().isEmpty())
 		{
