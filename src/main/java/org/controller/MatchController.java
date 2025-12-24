@@ -49,6 +49,9 @@ public class MatchController implements AutoCloseable
 	private static final int DEFAULT_TIME_BETWEEN_BOT_MOVES_MS = 2_000;
 	private final BotWorker botWorker = new BotWorker();
 
+	// Remote play
+	private Optional<FaultyConnection> encounteredConnectionIssue = Optional.empty();
+
 	/**
 	* <p>Dieser Konstruktor ist Teil des <strong>Dependency Injection</strong> patterns. das Objekt,
 	* durch das das automatische Speichern zu Spielzugbeginn umgesetzt wird, wird als Parameter
@@ -116,14 +119,7 @@ public class MatchController implements AutoCloseable
 
 	public void refreshRemote()
 	{
-		try
-		{
-			match.refreshRemote();
-		}
-		catch(FaultyConnection e)
-		{
-			e.printStackTrace();
-		}
+		tryAndRecordConnectionIssues(match::refreshRemote);
 	}
 
 	public boolean isKnownToBeStale()
@@ -133,11 +129,10 @@ public class MatchController implements AutoCloseable
 
 	public void refreshBots()
 	{
-		if(isMatchOver() || currentPlayerIsHuman() || botWorker.isProcessing())
-		{
-			return;
-		}
-		else if(!timeBetweenBotMoves.isOver())
+		if(isMatchOver()
+			|| currentPlayerIsHuman()
+			|| botWorker.isProcessing()
+			|| !timeBetweenBotMoves.isOver())
 		{
 			return;
 		}
@@ -150,7 +145,7 @@ public class MatchController implements AutoCloseable
 		{
 			var nextBotMove = scheduledBotMoves.removeFirst();
 
-			try
+			tryAndRecordConnectionIssues(() ->
 			{
 				match.playCard(
 					nextBotMove.chosenCard().orElseThrow(),
@@ -160,11 +155,7 @@ public class MatchController implements AutoCloseable
 				{
 					endTurn();
 				}
-			}
-			catch(FaultyConnection e)
-			{
-				e.printStackTrace();
-			}
+			});
 
 			timeBetweenBotMoves.restart();
 		}
@@ -190,14 +181,9 @@ public class MatchController implements AutoCloseable
 
 		Coordinate[] targetsOfMove = ongoingMove.targets();
 
-		try
-		{
-			match.playCard(playedCard.get(), targetsOfMove);
-		}
-		catch(FaultyConnection e)
-		{
-			e.printStackTrace();
-		}
+		tryAndRecordConnectionIssues(() ->
+			match.playCard(playedCard.get(), targetsOfMove)
+		);
 
 		if(match.currentPlayerHasWon())
 		{
@@ -283,14 +269,8 @@ public class MatchController implements AutoCloseable
 		resetOngoingMove();
 		stopHoveringCard();
 
-		try
-		{
-			match.endTurn();
-		}
-		catch(FaultyConnection e)
-		{
-			e.printStackTrace();
-		}
+		tryAndRecordConnectionIssues(match::endTurn);
+
 		scheduledBotMoves.clear();
 
 		if(!isMatchOver())
@@ -439,23 +419,39 @@ public class MatchController implements AutoCloseable
 		return match.numberRounds();
 	}
 
+	public List<Player> allPlayers()
+	{
+		return match.allPlayers();
+	}
+
 	@Override
 	public void close()
 	{
 		wasClosed = true;
 
+		tryAndRecordConnectionIssues(match::close);
+	}
+
+	public Optional<FaultyConnection> encounteredConnectionIssue()
+	{
+		return encounteredConnectionIssue;
+	}
+
+	private void tryAndRecordConnectionIssues(ConnectionDependentAction action)
+	{
 		try
 		{
-			match.close();
+			action.run();
 		}
 		catch(FaultyConnection e)
 		{
-			e.printStackTrace();
+			encounteredConnectionIssue = Optional.of(e);
 		}
 	}
 
-	public List<Player> allPlayers()
+	@FunctionalInterface
+	private interface ConnectionDependentAction
 	{
-		return match.allPlayers();
+		void run() throws FaultyConnection;
 	}
 }
