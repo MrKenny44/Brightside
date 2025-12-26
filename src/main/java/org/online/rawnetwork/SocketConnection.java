@@ -14,11 +14,18 @@ public class SocketConnection implements Connection
 	private final BufferedReader reader;
 	private final PrintWriter writer;
 
-	public SocketConnection(Socket socket) throws IOException
+	public SocketConnection(Socket socket) throws FaultyConnection
 	{
 		this.socket = socket;
-		this.reader = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
-		this.writer = new PrintWriter(socket.getOutputStream(), true);
+		try
+		{
+			this.reader = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
+			this.writer = new PrintWriter(socket.getOutputStream(), true);
+		}
+		catch(IOException e)
+		{
+			throw new FaultyConnection(e);
+		}
 	}
 
 	public static T2<SocketConnection, SocketConnection> createLocalPair() throws FaultyConnection
@@ -28,7 +35,7 @@ public class SocketConnection implements Connection
 			var port = serverSocket.getLocalPort();
 
 			AtomicReference<SocketConnection> clientToServer = new AtomicReference<>();
-			AtomicReference<IOException> exception = new AtomicReference<>();
+			AtomicReference<FaultyConnection> exception = new AtomicReference<>();
 
 			var clientConnectsToServer = new Thread(() ->
 			{
@@ -36,9 +43,13 @@ public class SocketConnection implements Connection
 				{
 					clientToServer.set(new SocketConnection(new Socket("127.0.0.1", port)));
 				}
-				catch(IOException e)
+				catch(FaultyConnection e)
 				{
 					exception.set(e);
+				}
+				catch(IOException e)
+				{
+					exception.set(new FaultyConnection(e));
 				}
 			});
 

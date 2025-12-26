@@ -24,6 +24,7 @@ import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 import static org.gui.assets.GameFonts.MENU_FONT;
 import static org.gui.assets.Layout.*;
@@ -502,31 +503,34 @@ public class MatchConfigPanel extends JPanel
     {
 
 		MatchController controller = isHostedOnline
-			? starteOnlineGame()
-			: startOfflineGame();
+			? startOnlineMatch()
+			: startOfflineMatch();
 
 
         this.windowManager.startNewGame(controller);
     }
 
-	private MatchController starteOnlineGame()
+	private MatchController startOnlineMatch()
 	{
 		//Alle menschlichen Spieler minus Host
-		int onlinePlayerAmount = playerAmount -1;
-		Map<HumanPlayer, Connection> playerToConnections;
+		int onlinePlayerAmount = playerAmount - 1;
+		Map<HumanPlayer, Connection> playersToConnections;
 
-		try(Lobby lobby = new Lobby(onlinePlayerAmount))
+		try(var lobby = new Lobby(onlinePlayerAmount))
 		{
 			System.out.println(lobby.port());
-			playerToConnections = lobby.awaitAllPlayers();
+			while((playersToConnections = lobby.playersConnected()).size() < onlinePlayerAmount)
+            {
+                lobby.refreshRemote();
+            }
 		}
 		catch(FaultyConnection e)
 		{
 			throw new RuntimeException(e);
 		}
 
-		List<HumanPlayer> players = new ArrayList<>(playerToConnections.keySet());
-		HumanPlayer host = new HumanPlayer(players.size()+1);
+		List<HumanPlayer> players = new ArrayList<>(playersToConnections.keySet());
+		HumanPlayer host = new HumanPlayer(players.size() + 1, "Host");
 		players.add(host);
 
 		Match match = new Setup()
@@ -539,18 +543,18 @@ public class MatchConfigPanel extends JPanel
 
 		HostMatch hostMatch = new HostMatch(match, host.getPlayerID());
 
-        for (var entry : playerToConnections.entrySet())
+        for (var entry : playersToConnections.entrySet())
         {
             Connection connection = entry.getValue();
-            int playerid = entry.getKey().getPlayerID();
+            int playerID = entry.getKey().getPlayerID();
 
-            hostMatch.connectToClient(playerid, connection);
+            hostMatch.connectToClient(playerID, connection);
         }
 
 		return new MatchController(hostMatch, new AutoSave());
 	}
 
-	private MatchController startOfflineGame()
+	private MatchController startOfflineMatch()
 	{
 		Match match = new Setup()
 			.withBoard(this.lanes, this.progress)

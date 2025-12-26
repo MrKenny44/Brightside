@@ -9,27 +9,48 @@ import org.online.rawnetwork.SocketConnection;
 
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 
 public class Lobby implements AutoCloseable
 {
 	private final ServerSocket serverSocket;
-	private final Map<HumanPlayer, Connection> players = new HashMap<>();
-	private final int expectedPlayerCount;
+	private final BlockingQueue<Socket> socketsAccepted;
+	private final Thread thread;
+	private final Map<HumanPlayer, Connection> playersConnected = new HashMap<>();
 	private final DeSerializer deSerializer = new DeSerializer();
 
-	public Lobby(int expectedPlayerCount) throws FaultyConnection
+	public Lobby(int maxPlayers) throws FaultyConnection
 	{
-		this.expectedPlayerCount = expectedPlayerCount;
-
 		try
 		{
-			this.serverSocket = new ServerSocket(0);
+			serverSocket = new ServerSocket(0);
 		}
 		catch(IOException e)
 		{
 			throw new FaultyConnection(e);
+		}
+
+		socketsAccepted = new ArrayBlockingQueue<>(maxPlayers);
+		thread = Thread.startVirtualThread(() -> acceptIncomingSockets(maxPlayers));
+	}
+
+	private void acceptIncomingSockets(int max)
+	{
+		var numberOfSocketsAccepted = 0;
+
+		try(serverSocket)
+		{
+			while(numberOfSocketsAccepted < max && socketsAccepted.offer(serverSocket.accept()))
+			{
+				numberOfSocketsAccepted += 1;
+			}
+		}
+		catch(IOException _)
+		{
 		}
 	}
 
@@ -38,52 +59,69 @@ public class Lobby implements AutoCloseable
 		return serverSocket.getLocalPort();
 	}
 
-	public Map<HumanPlayer, Connection> awaitAllPlayers() throws FaultyConnection
+	public void refreshRemote() throws FaultyConnection
 	{
-		try
+		while(!socketsAccepted.isEmpty())
 		{
-
-			while(players.size() < expectedPlayerCount)
+			Socket socket;
+			Connection connection;
+			try
 			{
-				var newSocket = serverSocket.accept();
-				var newConnection = new ConnectionListener(new SocketConnection(newSocket));
-				var firstLineReceived = newConnection.awaitLineOrClosingNull();
-				if(firstLineReceived == null)
-				{
-					continue;
-				}
-
-				var clientHello
-					= deSerializer.deserialize(firstLineReceived, ClientHello.class);
-				var clientID = players.size() + 1;
-
-				var clientName = clientHello.name();
-				var newPlayer
-					= new HumanPlayer(clientID, clientName);
-
-				players.put(newPlayer, newConnection);
-
-				var commandToAssignID = new CommandToAssignID(clientID);
-				var commandAsMessage
-					= deSerializer.serialize(commandToAssignID, CommandForClient.class);
-
-				newConnection.sendLine(commandAsMessage);
+				socket = socketsAccepted.take();
+				connection = new ConnectionListener(new SocketConnection(socket));
+			}
+			catch(InterruptedException e)
+			{
+				Thread.currentThread().interrupt();
+				throw new FaultyConnection(e);
+			}
+			catch(FaultyConnection _)
+			{
+				continue;
 			}
 
-			return players;
+			var firstLineReceived = connection.awaitLineOrClosingNull();
+			if(firstLineReceived == null)
+			{
+				continue;
+			}
 
-		}
-		catch(IOException e)
-		{
-			throw new FaultyConnection(e);
+			var clientHello
+				= deSerializer.deserialize(firstLineReceived, ClientHello.class);
+			var clientID = playersConnected.size() + 1;
+
+			var clientName = clientHello.name();
+			var newPlayer
+				= new HumanPlayer(clientID, clientName);
+
+			playersConnected.put(newPlayer, connection);
+
+			var commandToAssignID = new CommandToAssignID(clientID);
+			var commandAsMessage
+				= deSerializer.serialize(commandToAssignID, CommandForClient.class);
+
+			connection.sendLine(commandAsMessage);
+
 		}
 	}
 
+	public Map<HumanPlayer, Connection> playersConnected()
+	{
+		return playersConnected;
+	}
+
+	@Override
 	public void close() throws FaultyConnection
 	{
 		try
 		{
 			serverSocket.close();
+			thread.join();
+		}
+		catch(InterruptedException e)
+		{
+			Thread.currentThread().interrupt();
+			throw new FaultyConnection(e);
 		}
 		catch(IOException e)
 		{

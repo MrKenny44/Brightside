@@ -429,6 +429,7 @@ public class MatchController implements AutoCloseable
 	{
 		wasClosed = true;
 
+		botWorker.close();
 		tryAndRecordConnectionIssues(match::close);
 	}
 

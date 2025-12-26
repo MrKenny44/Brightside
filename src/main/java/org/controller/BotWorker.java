@@ -10,7 +10,7 @@ import java.util.concurrent.*;
 
 import static org.time.Stopwatch.time;
 
-public class BotWorker
+public class BotWorker implements AutoCloseable
 {
 	private final ExecutorService executor = Executors.newSingleThreadExecutor();
 	private Optional<Future<List<IncompleteMove>>> selectedMoves = Optional.empty();
@@ -61,5 +61,11 @@ public class BotWorker
 		stats.setExpectedNumberOfMoves(match.currentTurnID(), calculatedMoves.size());
 
 		return calculatedMoves;
+	}
+
+	@Override
+	public void close()
+	{
+		executor.close();
 	}
 }

@@ -158,7 +158,7 @@ public class ConsoleUI
 				serverSocket.getLocalPort());
 			connection = new ConnectionListener(new SocketConnection(serverSocket.accept()));
 		}
-		catch(IOException e)
+		catch(FaultyConnection | IOException e)
 		{
 			e.printStackTrace(printer);
 			return;
