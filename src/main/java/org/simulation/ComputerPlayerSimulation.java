@@ -3,14 +3,17 @@ package org.simulation;
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
 import org.model.board.stats.BoardStatistics;
-import org.model.board.stats.AccumulatedStatistics;
+import org.model.board.stats.TurnStatistics;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.player.ComputerPlayer;
+import org.model.player.Player;
 import org.saveload.DummyPersistence;
 import org.time.Stopwatch;
 
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
 
@@ -32,6 +35,7 @@ public class ComputerPlayerSimulation
 
     public static void main(String[] args)
     {
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         SimulationSetup decoder = new SimulationSetup();
         decoder.start();
         int iterations = decoder.iterations;
@@ -98,6 +102,7 @@ public class ComputerPlayerSimulation
     {
         while (!controller.isMatchOver())
         {
+            controller.refreshBots();
             Thread.onSpinWait();
         }
     }
@@ -116,70 +121,104 @@ public class ComputerPlayerSimulation
 
     private void extractStatisticsAndWriteCSV(BoardStatistics statistics, int currentIteration)
     {
-        int numberPlayers = selectedComputerPlayers.size();
+        int numberRows = calculateNumberOfRows(statistics);
         int numberKeys = SimulationStatistic.values().length;
-        String[][] values = new String[numberPlayers][numberKeys];
+        String[][] values = new String[numberRows][numberKeys];
 
-        int currStatisticIndex = 0;
-        /*for(Player player : statistics.players())
+        int currRowIdx = 0;
+        for(Player player : selectedComputerPlayers)
         {
-        TODO: PLEAAAAASE FIX
-            PlayerStatistics holder = statistics.playerStats(player.getPlayerID());
-            String[] playerKeyFigures = new String[numberKeys];
-
-            String playerName = statistics.findPlayerName(player.getPlayerID());
-            playerKeyFigures[NAME.ordinal()] = playerName;
-            playerKeyFigures[ITERATION.ordinal()] = currentIteration + "";
-            playerKeyFigures[PLACE.ordinal()] = holder.place() + "";
-            playerKeyFigures[AVG_PLACE.ordinal()] = holder.averagePlaceDuringMatch() + "";
-            playerKeyFigures[AVG_PLACE_IN_ACTIVES.ordinal()] = holder.averagePlaceInActives() + "";
-            playerKeyFigures[TIMES_PLAYER_LEAD.ordinal()] = holder.amountOfLeadingPositions() + "";
-            playerKeyFigures[MEAN_PROCESSING_TIME.ordinal()] = holder.meanProcessingTime() + "";
-            playerKeyFigures[MEDIAN_PROCESSING_TIME.ordinal()] = holder.medianProcessingTime() + "";
-            playerKeyFigures[Q3_PROCESSING_TIME.ordinal()] = holder.q3ProcessingTime() + "";
-            playerKeyFigures[PATH_WALKED.ordinal()] = holder.pathWalked() + "";
-            playerKeyFigures[TURNS_PLAYED.ordinal()] = holder.turnsPlayed() + "";
-            playerKeyFigures[INACTIVE_TURNS.ordinal()] = holder.inactiveTurns() + "";
-            playerKeyFigures[FORWARD_MOVEMENTS.ordinal()] = holder.forwardMovements() + "";
-            playerKeyFigures[SIDEWAYS_MOVEMENTS.ordinal()] = holder.sidewaysMovements() + "";
-            playerKeyFigures[BACKWARDS_MOVEMENTS.ordinal()] = holder.backwardsMovements() + "";
-            playerKeyFigures[HITS_ON_SHIPS.ordinal()] = holder.hitsOnShips() + "";
-            playerKeyFigures[TARGETED_BY_SHIPS.ordinal()] = holder.targetedByShips() + "";
-            playerKeyFigures[CLEAR_MINES.ordinal()] = holder.clearMines() + "";
-            playerKeyFigures[DESTROYED_MINES.ordinal()] = holder.destroyedMines() + "";
-            playerKeyFigures[DESTROYED_ROCKS.ordinal()] = holder.destroyedRocks() + "";
-            playerKeyFigures[DAMAGE_MINES.ordinal()] = holder.damageMines() + "";
-            playerKeyFigures[MINE_COLLISIONS.ordinal()] = holder.mineCollisions() + "";
-            playerKeyFigures[ROCK_COLLISIONS.ordinal()] = holder.rockCollisions() + "";
-            addMoveCounts(playerKeyFigures, holder);
-            values[currStatisticIndex] = playerKeyFigures;
-            currStatisticIndex++;
-        }*/
+            List<TurnStatistics> statList = statistics.statisticsList(player.getPlayerID());
+            for(TurnStatistics stats : statList)
+            {
+                String[] statisticRow = new String[numberKeys];
+                statisticRow[NAME.ordinal()] = player.name();
+                statisticRow[ITERATION.ordinal()] = currentIteration + "";
+                statisticRow[TURNS_PLAYED.ordinal()] = statList.size() + "";
+                setSingleValues(statisticRow, stats);
+                setListValues(statisticRow, stats);
+                values[currRowIdx] = statisticRow;
+                currRowIdx++;
+            }
+        }
         csv.writeLineByLine(values, false, false);
     }
-/*
-    private void addMoveCounts(String[] playerKeyFigures, AccumulatedStatistics holder)
+
+    private void setSingleValues(String[] statisticRow, TurnStatistics stats)
     {
-        playerKeyFigures[LAY_MINES_MOVES.ordinal()] = holder.movesPlayed()
+        statisticRow[EXPECTED_NUM_MOVES_PLAYED.ordinal()]
+            = stats.expectedNumberOfMovesPlayed() + "";
+        statisticRow[HAND_SIZE.ordinal()] = stats.handSize() + "";
+        statisticRow[RISK_LEVEL.ordinal()] = stats.riskLevel() + "";
+        statisticRow[FWD_MOVEMENTS.ordinal()] = stats.forwardMovements() + "";
+        statisticRow[BWD_MOVEMENTS.ordinal()] = stats.backwardsMovements() + "";
+        statisticRow[SWD_MOVEMENTS.ordinal()] = stats.sidewaysMovements() + "";
+        statisticRow[PATH_WALKED.ordinal()] = stats.pathWalked() + "";
+        statisticRow[HITS_ON_SHIPS.ordinal()] = stats.hitsOnShips() + "";
+        statisticRow[ACTIVE_MINES_ON_SHIPS.ordinal()] = stats.activeMineOnShip() + "";
+        statisticRow[ACTIVE_MINES_ON_ROCKS.ordinal()] = stats.activeMineOnRock() + "";
+        statisticRow[ACTIVE_MINES_ON_MINES.ordinal()] = stats.activeMineOnMine() + "";
+        statisticRow[ACTIVE_MINE_COLLISIONS.ordinal()] = stats.activeMineCollisions() + "";
+        statisticRow[ACTIVE_ROCK_COLLISIONS.ordinal()] = stats.activeRockCollisions() + "";
+        statisticRow[TARGETED_BY_SHIPS.ordinal()] = stats.targetedByShips() + "";
+        statisticRow[PASSIVE_MINE_COLLISIONS.ordinal()] = stats.passiveMineCollisions() +"";
+        statisticRow[PASSIVE_ROCK_COLLISIONS.ordinal()] = stats.passiveRockCollisions() +"";
+        statisticRow[PASSIVE_MINES_ON_SHIPS.ordinal()] = stats.passiveMineOnShip() + "";
+        statisticRow[PASSIVE_MINES_ON_ROCKS.ordinal()] = stats.passiveMineOnRock() + "";
+        statisticRow[PLACE_AT_END_OF_TURN.ordinal()] = stats.placeAtEndOfTurn() + "";
+        statisticRow[PLACE_AT_END_OF_TURN_IN_ACTIVES.ordinal()]
+            = stats.placeAtEndOfTurnInActives() + "";
+        statisticRow[SCORE.ordinal()] = stats.score() + "";
+        statisticRow[PROCESSING_TIME.ordinal()] = stats.processingTime() + "";
+        statisticRow[INACTIVE_TURNS.ordinal()] = stats.inactiveTurn() + "";
+        statisticRow[LEADING_TURNS.ordinal()] = stats.leadingTurns() + "";
+        statisticRow[LEADING_ROUNDS.ordinal()] = stats.leadingRounds() + "";
+        statisticRow[FINAL_PLACE.ordinal()] = stats.finalPlace() + "";
+        addMoveCounts(statisticRow, stats);
+    }
+
+    private void addMoveCounts(String[] statisticRow, TurnStatistics stats)
+    {
+        statisticRow[LAY_MINES_MOVES.ordinal()] = stats.movesPlayed()
             .get(LayMinesMove.class.getSimpleName()) + "";
-        playerKeyFigures[FORWARD_MOVES.ordinal()] = holder.movesPlayed()
+        statisticRow[FORWARD_MOVES.ordinal()] = stats.movesPlayed()
             .get(ForwardMove.class.getSimpleName()) + "";
-        playerKeyFigures[BROADSIDE_MOVES.ordinal()] = holder.movesPlayed()
+        statisticRow[BROADSIDE_MOVES.ordinal()] = stats.movesPlayed()
             .get(BroadsideMove.class.getSimpleName()) + "";
-        playerKeyFigures[RAM_MOVES.ordinal()] = holder.movesPlayed()
+        statisticRow[RAM_MOVES.ordinal()] = stats.movesPlayed()
             .get(RamMove.class.getSimpleName()) + "";
-        playerKeyFigures[MANEUVER_MOVES.ordinal()] = holder.movesPlayed()
+        statisticRow[MANEUVER_MOVES.ordinal()] = stats.movesPlayed()
             .get(ManeuverMove.class.getSimpleName()) + "";
-        playerKeyFigures[STEER_MOVES.ordinal()] = holder.movesPlayed()
+        statisticRow[STEER_MOVES.ordinal()] = stats.movesPlayed()
             .get(SteerMove.class.getSimpleName()) + "";
-        playerKeyFigures[HOOK_MOVES.ordinal()] = holder.movesPlayed()
+        statisticRow[HOOK_MOVES.ordinal()] = stats.movesPlayed()
             .get(HookMove.class.getSimpleName()) + "";
-    }*/
+    }
+
+    private void setListValues(String[] statisticRow, TurnStatistics stats)
+    {
+        statisticRow[CARD_SEQUENCE.ordinal()] = stats.cardSequence().toString();
+        statisticRow[POSITIONS.ordinal()] = stats.positions().toString();
+        statisticRow[HIT_SEQUENCE.ordinal()] = stats.hitSequence().toString();
+        //statisticRow[EXPECTED_POSITION_AFTER_TURN.ordinal()]
+        //    = stats.expectedPositionAfterTurn().toString();
+    }
+
+    private int calculateNumberOfRows(BoardStatistics statistics)
+    {
+        int rows = 0;
+        for(Player player : selectedComputerPlayers)
+        {
+            rows += statistics.statisticsList(player.getPlayerID()).size();
+        }
+        return rows;
+    }
 
 
     private MatchController setupMatchAndController()
     {
         Match match = new Setup()
+            .withHumanPlayers(0)
             .withComputerPlayers(selectedComputerPlayers)
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)

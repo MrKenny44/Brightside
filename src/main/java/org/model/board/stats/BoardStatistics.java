@@ -353,7 +353,7 @@ public class BoardStatistics
 		return playerStats.get(playerId).getLast();
 	}
 
-	List<TurnStatistics> statisticsList(int playerID)
+	public List<TurnStatistics> statisticsList(int playerID)
 	{
 		return playerStats.get(playerID);
 	}
