@@ -353,6 +353,11 @@ public class BoardStatistics
 		return playerStats.get(playerId).getLast();
 	}
 
+	public int finalPlaceOf(int playerID)
+	{
+		return statisticsList(playerID).getLast().finalPlace();
+	}
+
 	public List<TurnStatistics> statisticsList(int playerID)
 	{
 		return playerStats.get(playerID);

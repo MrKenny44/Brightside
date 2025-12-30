@@ -1,9 +1,12 @@
 package org.simulation;
 
-public enum SimulationStatistic
+public enum StatisticColumn
 {
 	NAME,
+	ID,
 	ITERATION,
+	FINAL_PLACE,
+	TURN,
 	EXPECTED_NUM_MOVES_PLAYED, 	// expected amount of moves played by a bot
 	HAND_SIZE, 					// Card amount in players hand at begin of turn
 	RISK_LEVEL, 				// risk level of landed endposition
@@ -30,10 +33,8 @@ public enum SimulationStatistic
 	SCORE,                  	// evaluated score of bot move sequence
 	PROCESSING_TIME,    		// processing time of bot move calculation
 	INACTIVE_TURNS,				// turns in which player did not act
-	TURNS_PLAYED,				// amount of turns played in match
 	LEADING_TURNS, 				// turns in which player lead at end of turn
 	LEADING_ROUNDS,				// rounds in which player lead (1st place in actives)
-	FINAL_PLACE,				// final place in match
 	LAY_MINES_MOVES,
 	FORWARD_MOVES,
 	BROADSIDE_MOVES,
@@ -54,9 +55,9 @@ public enum SimulationStatistic
 
 	public static String[] stringValues()
 	{
-		SimulationStatistic[] keyFigures = SimulationStatistic.values();
+		StatisticColumn[] keyFigures = StatisticColumn.values();
 		String[] values = new String[keyFigures.length];
-		for(SimulationStatistic keyFigure : keyFigures)
+		for(StatisticColumn keyFigure : keyFigures)
 		{
 			values[keyFigure.ordinal()] = keyFigure.toString();
 		}

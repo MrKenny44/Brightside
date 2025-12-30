@@ -126,27 +126,27 @@ public class HeuristicEvaluation
 
     public static int calculateRiskLevel(int scoreOfEndPosition)
     {
-        // positive
+        // positive NO RISK
         if(scoreOfEndPosition >= 0)
         {
             return 1;
         }
-        // -5 to -1
+        // -5 to -1 LOW RISK
         if(scoreOfEndPosition >= -5)
         {
             return 2;
         }
-        // -10 to -6
+        // -10 to -6 MEDIUM RISK
         if(scoreOfEndPosition >= -10)
         {
             return 3;
         }
-        // -15 to -11
+        // -15 to -11 HIGH RISK
         if(scoreOfEndPosition >= -15)
         {
             return 4;
         }
-        // < -15
+        // < -15 VERY HIGH RISK
         return 5;
     }
 

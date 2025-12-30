@@ -30,7 +30,6 @@ public class TurnStatistics
 		hitSequence = new ArrayList<>();
 	}
 
-
 	public Map<String, Integer> movesPlayed()
 	{
 		return movesPlayed;

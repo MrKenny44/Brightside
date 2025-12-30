@@ -2,6 +2,7 @@ package org.simulation;
 
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
+import org.model.board.Coordinate;
 import org.model.board.stats.BoardStatistics;
 import org.model.board.stats.TurnStatistics;
 import org.model.match.Match;
@@ -17,7 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
 
-import static org.simulation.SimulationStatistic.*;
+import static org.simulation.StatisticColumn.*;
 
 public class ComputerPlayerSimulation
 {
@@ -78,26 +79,6 @@ public class ComputerPlayerSimulation
         System.exit(0);
     }
 
-    private String formattedRemainingTime(long  iterationRuntimeMs, int remainingIterations)
-    {
-        Duration duration = Duration.ofMillis(iterationRuntimeMs * remainingIterations);
-        long hh = duration.toHours();
-        long mm = duration.toMinutesPart();
-        long ss = duration.toSecondsPart();
-        long ms = duration.toMillisPart();
-        return String.format("%02dH:%02dM:%02dS:%02dMS", hh, mm, ss, ms);
-    }
-
-    private String formattedRuntime(long  iterationRuntimeMs)
-    {
-        Duration duration = Duration.ofMillis(iterationRuntimeMs);
-        long hh = duration.toHours();
-        long mm = duration.toMinutesPart();
-        long ss = duration.toSecondsPart();
-        long ms = duration.toMillisPart();
-        return String.format("%02dH:%02dM:%02dS:%02dMS", hh, mm, ss, ms);
-    }
-
     private void waitForGameOver(MatchController controller)
     {
         while (!controller.isMatchOver())
@@ -113,8 +94,8 @@ public class ComputerPlayerSimulation
         System.out.println(" ComputerPlayerSimulation");
         System.out.println(LONG_LINE);
         System.out.println(" > Creating CSV file");
-        String[] keys = SimulationStatistic.stringValues();
-        csv.createCSVFile(keys);
+        String[] cols = StatisticColumn.stringValues();
+        csv.createCSVFile(cols);
         System.out.println(" > CSV file has been created!");
     }
 
@@ -122,86 +103,134 @@ public class ComputerPlayerSimulation
     private void extractStatisticsAndWriteCSV(BoardStatistics statistics, int currentIteration)
     {
         int numberRows = calculateNumberOfRows(statistics);
-        int numberKeys = SimulationStatistic.values().length;
-        String[][] values = new String[numberRows][numberKeys];
+        int numberColumns = StatisticColumn.values().length;
+        String[][] values = new String[numberRows][numberColumns];
 
-        int currRowIdx = 0;
-        for(Player player : selectedComputerPlayers)
+        int rowIndex = 0;
+
+        for (Player player : selectedComputerPlayers)
         {
-            List<TurnStatistics> statList = statistics.statisticsList(player.getPlayerID());
-            for(TurnStatistics stats : statList)
+
+            int playerId = player.getPlayerID();
+            int turn = 1;
+
+            for (TurnStatistics stats : statistics.statisticsList(playerId))
             {
-                String[] statisticRow = new String[numberKeys];
-                statisticRow[NAME.ordinal()] = player.name();
-                statisticRow[ITERATION.ordinal()] = currentIteration + "";
-                statisticRow[TURNS_PLAYED.ordinal()] = statList.size() + "";
-                setSingleValues(statisticRow, stats);
-                setListValues(statisticRow, stats);
-                values[currRowIdx] = statisticRow;
-                currRowIdx++;
+                String[] row = new String[numberColumns];
+
+                set(row, NAME, player.name());
+                set(row, ID, playerId);
+                set(row, ITERATION, currentIteration);
+                set(row, FINAL_PLACE, statistics.finalPlaceOf(playerId));
+                set(row, TURN, turn++);
+
+                setSingleValues(row, stats);
+                setListValues(row, stats);
+                setMoveCounts(row, stats);
+
+                values[rowIndex++] = row;
             }
         }
+
         csv.writeLineByLine(values, false, false);
     }
 
-    private void setSingleValues(String[] statisticRow, TurnStatistics stats)
+    private void setSingleValues(String[] row, TurnStatistics stats)
     {
-        statisticRow[EXPECTED_NUM_MOVES_PLAYED.ordinal()]
-            = stats.expectedNumberOfMovesPlayed() + "";
-        statisticRow[HAND_SIZE.ordinal()] = stats.handSize() + "";
-        statisticRow[RISK_LEVEL.ordinal()] = stats.riskLevel() + "";
-        statisticRow[FWD_MOVEMENTS.ordinal()] = stats.forwardMovements() + "";
-        statisticRow[BWD_MOVEMENTS.ordinal()] = stats.backwardsMovements() + "";
-        statisticRow[SWD_MOVEMENTS.ordinal()] = stats.sidewaysMovements() + "";
-        statisticRow[PATH_WALKED.ordinal()] = stats.pathWalked() + "";
-        statisticRow[HITS_ON_SHIPS.ordinal()] = stats.hitsOnShips() + "";
-        statisticRow[ACTIVE_MINES_ON_SHIPS.ordinal()] = stats.activeMineOnShip() + "";
-        statisticRow[ACTIVE_MINES_ON_ROCKS.ordinal()] = stats.activeMineOnRock() + "";
-        statisticRow[ACTIVE_MINES_ON_MINES.ordinal()] = stats.activeMineOnMine() + "";
-        statisticRow[ACTIVE_MINE_COLLISIONS.ordinal()] = stats.activeMineCollisions() + "";
-        statisticRow[ACTIVE_ROCK_COLLISIONS.ordinal()] = stats.activeRockCollisions() + "";
-        statisticRow[TARGETED_BY_SHIPS.ordinal()] = stats.targetedByShips() + "";
-        statisticRow[PASSIVE_MINE_COLLISIONS.ordinal()] = stats.passiveMineCollisions() +"";
-        statisticRow[PASSIVE_ROCK_COLLISIONS.ordinal()] = stats.passiveRockCollisions() +"";
-        statisticRow[PASSIVE_MINES_ON_SHIPS.ordinal()] = stats.passiveMineOnShip() + "";
-        statisticRow[PASSIVE_MINES_ON_ROCKS.ordinal()] = stats.passiveMineOnRock() + "";
-        statisticRow[PLACE_AT_END_OF_TURN.ordinal()] = stats.placeAtEndOfTurn() + "";
-        statisticRow[PLACE_AT_END_OF_TURN_IN_ACTIVES.ordinal()]
-            = stats.placeAtEndOfTurnInActives() + "";
-        statisticRow[SCORE.ordinal()] = stats.score() + "";
-        statisticRow[PROCESSING_TIME.ordinal()] = stats.processingTime() + "";
-        statisticRow[INACTIVE_TURNS.ordinal()] = stats.inactiveTurn() + "";
-        statisticRow[LEADING_TURNS.ordinal()] = stats.leadingTurns() + "";
-        statisticRow[LEADING_ROUNDS.ordinal()] = stats.leadingRounds() + "";
-        statisticRow[FINAL_PLACE.ordinal()] = stats.finalPlace() + "";
-        addMoveCounts(statisticRow, stats);
+
+        set(row, EXPECTED_NUM_MOVES_PLAYED, stats.expectedNumberOfMovesPlayed());
+        set(row, HAND_SIZE, stats.handSize());
+        set(row, RISK_LEVEL, stats.riskLevel());
+        set(row, FWD_MOVEMENTS, stats.forwardMovements());
+        set(row, BWD_MOVEMENTS, stats.backwardsMovements());
+        set(row, SWD_MOVEMENTS, stats.sidewaysMovements());
+        set(row, PATH_WALKED, stats.pathWalked());
+
+        set(row, ACTIVE_MINES_ON_SHIPS, stats.activeMineOnShip());
+        set(row, ACTIVE_MINES_ON_ROCKS, stats.activeMineOnRock());
+        set(row, ACTIVE_MINES_ON_MINES, stats.activeMineOnMine());
+        set(row, ACTIVE_MINE_COLLISIONS, stats.activeMineCollisions());
+        set(row, ACTIVE_ROCK_COLLISIONS, stats.activeRockCollisions());
+
+        set(row, HITS_ON_SHIPS, stats.hitsOnShips());
+        set(row, TARGETED_BY_SHIPS, stats.targetedByShips());
+
+        set(row, PASSIVE_MINE_COLLISIONS, stats.passiveMineCollisions());
+        set(row, PASSIVE_ROCK_COLLISIONS, stats.passiveRockCollisions());
+        set(row, PASSIVE_MINES_ON_SHIPS, stats.passiveMineOnShip());
+        set(row, PASSIVE_MINES_ON_ROCKS, stats.passiveMineOnRock());
+
+        set(row, PLACE_AT_END_OF_TURN, stats.placeAtEndOfTurn());
+        set(row, PLACE_AT_END_OF_TURN_IN_ACTIVES, stats.placeAtEndOfTurnInActives());
+
+        set(row, SCORE, stats.score());
+        set(row, PROCESSING_TIME, stats.processingTime());
+        set(row, INACTIVE_TURNS, stats.inactiveTurn());
+        set(row, LEADING_TURNS, stats.leadingTurns());
+        set(row, LEADING_ROUNDS, stats.leadingRounds());
+
     }
 
-    private void addMoveCounts(String[] statisticRow, TurnStatistics stats)
+    private void setMoveCounts(String[] row, TurnStatistics stats)
     {
-        statisticRow[LAY_MINES_MOVES.ordinal()] = stats.movesPlayed()
-            .get(LayMinesMove.class.getSimpleName()) + "";
-        statisticRow[FORWARD_MOVES.ordinal()] = stats.movesPlayed()
-            .get(ForwardMove.class.getSimpleName()) + "";
-        statisticRow[BROADSIDE_MOVES.ordinal()] = stats.movesPlayed()
-            .get(BroadsideMove.class.getSimpleName()) + "";
-        statisticRow[RAM_MOVES.ordinal()] = stats.movesPlayed()
-            .get(RamMove.class.getSimpleName()) + "";
-        statisticRow[MANEUVER_MOVES.ordinal()] = stats.movesPlayed()
-            .get(ManeuverMove.class.getSimpleName()) + "";
-        statisticRow[STEER_MOVES.ordinal()] = stats.movesPlayed()
-            .get(SteerMove.class.getSimpleName()) + "";
-        statisticRow[HOOK_MOVES.ordinal()] = stats.movesPlayed()
-            .get(HookMove.class.getSimpleName()) + "";
+
+        Map<String, Integer> moves = stats.movesPlayed();
+
+        set(row, LAY_MINES_MOVES,
+            moves.getOrDefault(LayMinesMove.class.getSimpleName(), 0));
+
+        set(row, FORWARD_MOVES,
+            moves.getOrDefault(ForwardMove.class.getSimpleName(), 0));
+
+        set(row, BROADSIDE_MOVES,
+            moves.getOrDefault(BroadsideMove.class.getSimpleName(), 0));
+
+        set(row, RAM_MOVES,
+            moves.getOrDefault(RamMove.class.getSimpleName(), 0));
+
+        set(row, MANEUVER_MOVES,
+            moves.getOrDefault(ManeuverMove.class.getSimpleName(), 0));
+
+        set(row, STEER_MOVES,
+            moves.getOrDefault(SteerMove.class.getSimpleName(), 0));
+
+        set(row, HOOK_MOVES,
+            moves.getOrDefault(HookMove.class.getSimpleName(), 0));
     }
 
-    private void setListValues(String[] statisticRow, TurnStatistics stats)
+
+    private void setListValues(String[] row, TurnStatistics stats)
     {
-        statisticRow[CARD_SEQUENCE.ordinal()] = stats.cardSequence().toString();
-        statisticRow[POSITIONS.ordinal()] = stats.positions().toString();
-        statisticRow[HIT_SEQUENCE.ordinal()] = stats.hitSequence().toString();
-        //statisticRow[EXPECTED_POSITION_AFTER_TURN.ordinal()]
-        //    = stats.expectedPositionAfterTurn().toString();
+
+        set(row, CARD_SEQUENCE, stats.cardSequence(), "[]");
+        set(row, POSITIONS, coordinateStrList(stats.positions()), "[]");
+        set(row, HIT_SEQUENCE, stats.hitSequence(), "[]");
+        // set(row, EXPECTED_POSITION_AFTER_TURN, coordinateFormatter(stats.expectedPositionAfterTurn()), "[]");
+    }
+
+    private void set(String[] row, StatisticColumn column, Object value)
+    {
+        row[column.ordinal()] = String.valueOf(value);
+    }
+
+    private void set(String[] row, StatisticColumn column, Object value, String defaultValue)
+    {
+        row[column.ordinal()] = value == null ? defaultValue : value.toString();
+    }
+
+    private String coordinateFormatter(Coordinate coordinate)
+    {
+        return "[" + coordinate.lane() + "," + coordinate.progress() + "]";
+    }
+
+    private List<String> coordinateStrList(List<Coordinate> coordinates)
+    {
+        List<String> coords = new ArrayList<>(coordinates.size());
+        for(Coordinate coord : coordinates)
+        {
+            coords.add(coordinateFormatter(coord));
+        }
+        return coords;
     }
 
     private int calculateNumberOfRows(BoardStatistics statistics)
@@ -245,6 +274,26 @@ public class ComputerPlayerSimulation
     {
         System.out.printf(" > Writing CSV records for:   Iteration %d%n", currentIteration);
         System.out.println(LONG_LINE);
+    }
+
+    private String formattedRemainingTime(long  iterationRuntimeMs, int remainingIterations)
+    {
+        Duration duration = Duration.ofMillis(iterationRuntimeMs * remainingIterations);
+        long hh = duration.toHours();
+        long mm = duration.toMinutesPart();
+        long ss = duration.toSecondsPart();
+        long ms = duration.toMillisPart();
+        return String.format("%02dH:%02dM:%02dS:%02dMS", hh, mm, ss, ms);
+    }
+
+    private String formattedRuntime(long  iterationRuntimeMs)
+    {
+        Duration duration = Duration.ofMillis(iterationRuntimeMs);
+        long hh = duration.toHours();
+        long mm = duration.toMinutesPart();
+        long ss = duration.toSecondsPart();
+        long ms = duration.toMillisPart();
+        return String.format("%02dH:%02dM:%02dS:%02dMS", hh, mm, ss, ms);
     }
 
 }
