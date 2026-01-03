@@ -205,7 +205,8 @@ public class ComputerPlayerSimulation
         set(row, CARD_SEQUENCE, stats.cardSequence(), "[]");
         set(row, POSITIONS, coordinateStrList(stats.positions()), "[]");
         set(row, HIT_SEQUENCE, stats.hitSequence(), "[]");
-        // set(row, EXPECTED_POSITION_AFTER_TURN, coordinateFormatter(stats.expectedPositionAfterTurn()), "[]");
+        // set(row, EXPECTED_POSITION_AFTER_TURN,
+        // coordinateFormatter(stats.expectedPositionAfterTurn()), "[]");
     }
 
     private void set(String[] row, StatisticColumn column, Object value)
