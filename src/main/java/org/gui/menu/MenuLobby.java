@@ -14,16 +14,19 @@ import org.online.rawnetwork.FaultyConnection;
 import org.saveload.AutoSave;
 
 import javax.swing.*;
-import java.awt.*;
+import java.awt.Dimension;
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.BorderLayout;
+import java.awt.Color;
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.gui.assets.GameFonts.MENU_FONT;
 
 public class MenuLobby extends JPanel
 {
-
-	JTextField ipText;
-	JTextField portText;
 	transient WindowManager windowManager;
 
 	private static final int MAX_LANE_SIZE = Setup.MAXIMUM_BOARD_LANE;
@@ -33,14 +36,14 @@ public class MenuLobby extends JPanel
 	private static final int UPDATE_FPS = 30;
 	private static final int UPDATE_INTERVAL_MS = 1_000 / UPDATE_FPS;
 
-	private java.util.List<JPanel> activePlayerPanels = new ArrayList<>();
+	private final List<JPanel> activePlayerPanels = new ArrayList<>();
 	private final Dimension containerDimension
 		= new Dimension(gallery.scaleWidth(1200), gallery.scaleHeight(1000));
 	private final Component leftRightBorder
 		= Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0));
-	private Lobby lobby;
+	private transient Lobby lobby;
 	private int currentlyActivePlayers = 0;
-	private Setup unfinishedSetup;
+	private final transient Setup unfinishedSetup;
 	private final Timer updateTimer = new Timer(UPDATE_INTERVAL_MS,
 		_ -> updateActivePlayerPanels());
 	private JPanel inputPanel;
@@ -236,7 +239,7 @@ public class MenuLobby extends JPanel
 	private void startMatch()
 	{
 		updateTimer.stop();
-		java.util.List<HumanPlayer> players = new ArrayList<>(lobby.playersConnected().keySet());
+		List<HumanPlayer> players = new ArrayList<>(lobby.playersConnected().keySet());
 		HumanPlayer host = new HumanPlayer(players.size() + 1, "Host");
 		players.add(host);
 
