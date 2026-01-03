@@ -6,6 +6,7 @@ import org.gui.match.save_slots.SaveSlotsDialog;
 import org.gui.main_window.MainWindow;
 import org.gui.menu.MenuType;
 import org.gui.menu.load_slots.LoadSlotsDialog;
+import org.model.match.Setup;
 import org.saveload.AutoSave;
 import org.saveload.Persistence;
 
@@ -64,6 +65,11 @@ public class WindowManager
 		{
 			manualDialog.setVisible(true);
 		}
+	}
+
+	public void showLobby(Setup unfinishedSetup, int playerCount)
+	{
+		mainWindow.showLobby(unfinishedSetup, playerCount);
 	}
 
 	public void showGameSettings()
@@ -131,5 +137,4 @@ public class WindowManager
 			settings = null;
 		}
 	}
-
 }

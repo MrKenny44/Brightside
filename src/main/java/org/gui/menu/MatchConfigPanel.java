@@ -24,7 +24,6 @@ import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
-import java.util.concurrent.ExecutionException;
 
 import static org.gui.assets.GameFonts.MENU_FONT;
 import static org.gui.assets.Layout.*;
@@ -502,59 +501,28 @@ public class MatchConfigPanel extends JPanel
     private void startGame()
     {
 
-		MatchController controller = isHostedOnline
-			? startOnlineMatch()
-			: startOfflineMatch();
-
-
-        this.windowManager.startNewGame(controller);
+		if (isHostedOnline)
+        {
+            startOnlineMatch();
+        }
+        else
+        {
+            startOfflineMatch();
+        }
     }
 
-	private MatchController startOnlineMatch()
+	private void startOnlineMatch()
 	{
-		//Alle menschlichen Spieler minus Host
-		int onlinePlayerAmount = playerAmount - 1;
-		Map<HumanPlayer, Connection> playersToConnections;
-
-		try(var lobby = new Lobby(onlinePlayerAmount))
-		{
-			System.out.println(lobby.port());
-			while((playersToConnections = lobby.playersConnected()).size() < onlinePlayerAmount)
-            {
-                lobby.refreshRemote();
-            }
-		}
-		catch(FaultyConnection e)
-		{
-			throw new RuntimeException(e);
-		}
-
-		List<HumanPlayer> players = new ArrayList<>(playersToConnections.keySet());
-		HumanPlayer host = new HumanPlayer(players.size() + 1, "Host");
-		players.add(host);
-
-		Match match = new Setup()
+		var unfinishedSetup  = new Setup()
 			.withBoard(this.lanes, this.progress)
-			.withHumanPlayers(players)
 			.withComputerPlayers(this.computerPlayerList)
 			.withRockSpawner(this.rockSpawner)
-			.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)
-			.build();
+			.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder);
 
-		HostMatch hostMatch = new HostMatch(match, host.getPlayerID());
-
-        for (var entry : playersToConnections.entrySet())
-        {
-            Connection connection = entry.getValue();
-            int playerID = entry.getKey().getPlayerID();
-
-            hostMatch.connectToClient(playerID, connection);
-        }
-
-		return new MatchController(hostMatch, new AutoSave());
+        windowManager.showLobby(unfinishedSetup, this.playerAmount);
 	}
 
-	private MatchController startOfflineMatch()
+	private void startOfflineMatch()
 	{
 		Match match = new Setup()
 			.withBoard(this.lanes, this.progress)
@@ -564,8 +532,7 @@ public class MatchConfigPanel extends JPanel
 			.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)
 			.build();
 
-
-		return new MatchController(match, new AutoSave());
+        this.windowManager.startNewGame(new MatchController(match , new AutoSave()));
 	}
 
 }

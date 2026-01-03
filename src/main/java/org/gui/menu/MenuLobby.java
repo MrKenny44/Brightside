@@ -1,13 +1,21 @@
 package org.gui.menu;
 
+import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.gui.assets.Layout;
 import org.gui.windowing.WindowManager;
+import org.model.match.Match;
 import org.model.match.Setup;
+import org.model.player.HumanPlayer;
+import org.online.HostMatch;
+import org.online.Lobby;
+import org.online.rawnetwork.FaultyConnection;
+import org.saveload.AutoSave;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 import static org.gui.assets.GameFonts.MENU_FONT;
 
@@ -20,20 +28,42 @@ public class MenuLobby extends JPanel
 
 	private static final int MAX_LANE_SIZE = Setup.MAXIMUM_BOARD_LANE;
 
-
 	private JPanel settingsContainer;
 	private final transient Gallery gallery = Gallery.galleryInstance();
+	private static final int UPDATE_FPS = 30;
+	private static final int UPDATE_INTERVAL_MS = 1_000 / UPDATE_FPS;
 
-
+	private java.util.List<JPanel> activePlayerPanels = new ArrayList<>();
 	private final Dimension containerDimension
 		= new Dimension(gallery.scaleWidth(1200), gallery.scaleHeight(1000));
 	private final Component leftRightBorder
 		= Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0));
+	private Lobby lobby;
+	private int currentlyActivePlayers = 0;
+	private Setup unfinishedSetup;
+	private final Timer updateTimer = new Timer(UPDATE_INTERVAL_MS,
+		_ -> updateActivePlayerPanels());
+	private JPanel inputPanel;
 
-	public MenuLobby(WindowManager windowManager)
+	public MenuLobby(WindowManager windowManager, Setup unfinishedSetup, int playerCount)
 	{
 		this.windowManager = windowManager;
 		this.setOpaque(false);
+		this.unfinishedSetup = unfinishedSetup;
+
+		try
+		{
+			//Alle menschlichen Spieler minus Host
+			lobby = new Lobby(playerCount - 1);
+			System.out.println(lobby.port());
+			updateTimer.start();
+		}
+		catch(FaultyConnection e)
+		{
+			e.printStackTrace();
+		}
+
+
 		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
 		Layout.addEmptyCellsVertical(this, 1);
@@ -41,6 +71,7 @@ public class MenuLobby extends JPanel
 		Layout.packagePanelHorizontally(this, settingsContent(),
 			2, 2);
 		Layout.addEmptyCellsVertical(this, 1);
+
 	}
 
 	JPanel settingsContent()
@@ -102,7 +133,7 @@ public class MenuLobby extends JPanel
 	{
 		JPanel title = new JPanel();
 		title.setLayout(new FlowLayout(FlowLayout.CENTER));
-		title.setOpaque(false);
+		title.setOpaque(true);
 		JLabel titleLabel = new JLabel("Server Lobby");
 		titleLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
 		title.add(titleLabel);
@@ -116,7 +147,7 @@ public class MenuLobby extends JPanel
 		buttonPanel.setOpaque(false);
 
 		JButton localButton = Layout.configureButton("Spiel starten",
-			_ -> windowManager.showMenu(MenuType.MAIN),
+			_ -> startMatch(),
 			gallery.scaleWidth(400), gallery.scaleHeight(55),
 			gallery.getFont(MENU_FONT));
 		buttonPanel.add(localButton);
@@ -124,7 +155,7 @@ public class MenuLobby extends JPanel
 		Layout.addEmptyCellsVertical(buttonPanel, 1);
 
 		JButton backButton = Layout.configureButton("Abbrechen",
-			_ -> windowManager.showMenu(MenuType.MAIN),
+			_ -> cancelLobby(),
 			gallery.scaleWidth(400), gallery.scaleHeight(55),
 			gallery.getFont(MENU_FONT));
 		buttonPanel.add(backButton);
@@ -134,31 +165,53 @@ public class MenuLobby extends JPanel
 
 	private JPanel configureConnectedPlayersPanel()
 	{
-		JPanel inputPanel = new JPanel();
+		inputPanel = new JPanel();
 		inputPanel.setPreferredSize(containerDimension);
 		inputPanel.setLayout(new FlowLayout(FlowLayout.CENTER,10,10));
 		inputPanel.setOpaque(false);
 
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-		inputPanel.add(readyPlayerPanel("123", "test"));
-
-		inputPanel.revalidate();
-		inputPanel.repaint();
-
 		return inputPanel;
 	}
 
-	private JPanel readyPlayerPanel(String playerID, String playerName)
+	private void updateActivePlayerPanels()
+	{
+		try
+		{
+			lobby.refreshRemote();
+		}
+		catch(FaultyConnection e)
+		{
+			throw new RuntimeException(e);
+		}
+
+		var players = lobby.playersConnected().keySet();
+		if(currentlyActivePlayers >= players.size())
+		{
+			return;
+		}
+
+		currentlyActivePlayers = players.size();
+		activePlayerPanels.clear();
+		for (var player : players)
+		{
+			String id = Integer.toString(player.getPlayerID());
+			String name = player.name();
+
+			playerPanel(id, name);
+			activePlayerPanels.add(playerPanel(id, name));
+		}
+
+		inputPanel.removeAll();
+		for(var playerPanel : activePlayerPanels)
+		{
+			inputPanel.add(playerPanel);
+		}
+
+		inputPanel.revalidate();
+		inputPanel.repaint();
+	}
+
+	private JPanel playerPanel(String playerID, String playerName)
 	{
 		JPanel readyPlayerPanel = new JPanel();
 		readyPlayerPanel.setPreferredSize(new Dimension(gallery.scaleWidth(350),
@@ -177,7 +230,51 @@ public class MenuLobby extends JPanel
 		readyPlayerPanel.add(playerIdLabel);
 		readyPlayerPanel.add(playerNameLabel);
 		readyPlayerPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+		return readyPlayerPanel;
+	}
 
-		return  readyPlayerPanel;
+	private void startMatch()
+	{
+		updateTimer.stop();
+		java.util.List<HumanPlayer> players = new ArrayList<>(lobby.playersConnected().keySet());
+		HumanPlayer host = new HumanPlayer(players.size() + 1, "Host");
+		players.add(host);
+
+		Match match = unfinishedSetup.withHumanPlayers(players).build();
+		HostMatch hostMatch = new HostMatch(match,players.size());
+
+		for(var connectedPlayer : lobby.playersConnected().entrySet())
+		{
+			var playerID = connectedPlayer.getKey().getPlayerID();
+			var connection = connectedPlayer.getValue();
+			hostMatch.connectToClient(playerID, connection);
+		}
+
+		updateTimer.stop();
+		try
+		{
+			lobby.close();
+		}
+		catch(FaultyConnection _)
+		{
+
+		}
+
+		windowManager.startNewGame(new MatchController(hostMatch, new AutoSave()));
+	}
+
+	private void cancelLobby()
+	{
+		updateTimer.stop();
+		try
+		{
+			lobby.close();
+		}
+		catch(FaultyConnection _)
+		{
+
+		}
+
+		windowManager.showMenu(MenuType.MAIN);
 	}
 }

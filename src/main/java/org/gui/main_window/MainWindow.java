@@ -5,6 +5,8 @@ import org.gui.match.MatchPanel;
 import org.gui.menu.*;
 import org.gui.assets.Gallery;
 import org.gui.windowing.WindowManager;
+import org.model.match.Setup;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -65,11 +67,18 @@ public class MainWindow extends JFrame
 			{
 				return;
 			}
-			case LOBBY -> menu = getLobby();
 		}
 
 		this.backgroundPanel.removeAll();
 		this.backgroundPanel.add(menu, BorderLayout.CENTER);
+		update();
+	}
+
+	public void showLobby(Setup unfinishedSetup, int playerCount)
+	{
+		var menuLobby = new MenuLobby(windowManager, unfinishedSetup, playerCount);
+		this.backgroundPanel.removeAll();
+		this.backgroundPanel.add(menuLobby);
 		update();
 	}
 
@@ -105,11 +114,6 @@ public class MainWindow extends JFrame
 	private MatchConfigPanel getOnlineHostPanel()
 	{
 		return new MatchConfigPanel(windowManager, true);
-	}
-
-	private MenuLobby getLobby()
-	{
-		return new MenuLobby(windowManager);
 	}
 
 	private MenuClientConfig getOnlineClientPanel()
