@@ -6,7 +6,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 public class ConnectionListener implements Connection
 {
-	private final BlockingQueue<String> receivedMessages = new LinkedBlockingQueue<>();
+	private final BlockingQueue<Transmission> receivedMessages = new LinkedBlockingQueue<>();
 
 	private final Connection connection;
 	private final Thread thread;
@@ -22,10 +22,10 @@ public class ConnectionListener implements Connection
 			{
 				try(connection)
 				{
-					String line;
-					while((line = connection.awaitLineOrClosingNull()) != null)
+					Optional<Transmission> line;
+					while((line = connection.read()).isPresent())
 					{
-						receivedMessages.put(line);
+						receivedMessages.put(line.get());
 					}
 				}
 				catch(InterruptedException e)
@@ -48,7 +48,7 @@ public class ConnectionListener implements Connection
 	}
 
 	@Override
-	public Optional<String> readLine() throws FaultyConnection
+	public Optional<Transmission> read() throws FaultyConnection
 	{
 		throwAnyEncounteredException();
 		if(!receivedMessages.isEmpty())
@@ -62,16 +62,10 @@ public class ConnectionListener implements Connection
 	}
 
 	@Override
-	public String awaitLineOrClosingNull() throws FaultyConnection
-	{
-		return connection.awaitLineOrClosingNull();
-	}
-
-	@Override
-	public void sendLine(String line) throws FaultyConnection
+	public void write(String line) throws FaultyConnection
 	{
 		throwAnyEncounteredException();
-		connection.sendLine(line);
+		connection.write(line);
 	}
 
 	@Override

@@ -15,11 +15,10 @@ class ConnectionTest
 
 		try(alice; bob)
 		{
-			alice.sendLine("hi there");
-			bob.sendLine(":)");
-			assertTrue(bob.readLine().filter(msg -> msg.equals("hi there")).isPresent());
-			assertTrue(alice.readLine().filter(msg -> msg.equals(":)")).isPresent());
-
+			alice.write("hi there");
+			bob.write(":)");
+			assertEquals("hi there", bob.read().orElseThrow().unwrapLine());
+			assertEquals(":)", alice.read().orElseThrow().unwrapLine());
 		}
 		catch(FaultyConnection _)
 		{
@@ -36,9 +35,9 @@ class ConnectionTest
 
 		try(alice; bob)
 		{
-			alice.sendLine("hi there");
-			assertTrue(bob.readLine().filter(msg -> msg.equals("hi there")).isPresent());
-			assertTrue(bob.readLine().isEmpty());
+			alice.write("hi there");
+			assertEquals("hi there", bob.read().orElseThrow().unwrapLine());
+			assertTrue(bob.read().isEmpty());
 		}
 		catch(FaultyConnection _)
 		{
@@ -55,14 +54,14 @@ class ConnectionTest
 
 		try
 		{
-			alice.sendLine("1");
-			alice.sendLine("2");
-			alice.sendLine("3");
+			alice.write("1");
+			alice.write("2");
+			alice.write("3");
 			bob.close();
-			assertTrue(bob.readLine().filter(msg -> msg.equals("1")).isPresent());
-			assertTrue(bob.readLine().filter(msg -> msg.equals("2")).isPresent());
-			assertTrue(bob.readLine().filter(msg -> msg.equals("3")).isPresent());
-			assertTrue(bob.readLine().isEmpty());
+			assertEquals("1", bob.read().orElseThrow().unwrapLine());
+			assertEquals("2", bob.read().orElseThrow().unwrapLine());
+			assertEquals("3", bob.read().orElseThrow().unwrapLine());
+			assertTrue(bob.read().isEmpty());
 			alice.close();
 		}
 		catch(FaultyConnection _)
@@ -80,14 +79,14 @@ class ConnectionTest
 
 		try
 		{
-			alice.sendLine("1");
-			alice.sendLine("2");
-			alice.sendLine("3");
+			alice.write("1");
+			alice.write("2");
+			alice.write("3");
 			bob.close();
-			assertTrue(bob.readLine().filter(msg -> msg.equals("1")).isPresent());
-			assertTrue(bob.readLine().filter(msg -> msg.equals("2")).isPresent());
-			assertTrue(bob.readLine().filter(msg -> msg.equals("3")).isPresent());
-			assertTrue(bob.readLine().isEmpty());
+			assertEquals("1", bob.read().orElseThrow().unwrapLine());
+			assertEquals("2", bob.read().orElseThrow().unwrapLine());
+			assertEquals("3", bob.read().orElseThrow().unwrapLine());
+			assertInstanceOf(Connection.Fin.class, bob.read().orElseThrow());
 			alice.close();
 		}
 		catch(FaultyConnection _)

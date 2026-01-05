@@ -66,29 +66,35 @@ public class Lobby implements AutoCloseable
 			try
 			{
 				var socket = socketsAccepted.take();
-				var connection = new ConnectionListener(new SocketConnection(socket));
+				var blockingConnection = new SocketConnection(socket);
 
-				var firstLineReceived = connection.awaitLineOrClosingNull();
-				if(firstLineReceived == null)
+				var firstLineReceived
+					= blockingConnection.read().orElseThrow(FaultyConnection::new);
+
+				switch(firstLineReceived)
 				{
-					throw new FaultyConnection();
+					case Connection.Fin _ -> throw new FaultyConnection();
+					case Connection.Message(var line) ->
+					{
+						var connection = new ConnectionListener(blockingConnection);
+
+						var clientHello
+							= deSerializer.deserialize(line, ClientHello.class);
+						var clientID = playersConnected.size() + 1;
+
+						var clientName = clientHello.name();
+						var newPlayer
+							= new HumanPlayer(clientID, clientName);
+
+						var commandToAssignID = new CommandToAssignID(clientID);
+						var commandAsMessage
+							= deSerializer.serialize(commandToAssignID, CommandForClient.class);
+
+						connection.write(commandAsMessage);
+
+						playersConnected.put(newPlayer, connection);
+					}
 				}
-
-				var clientHello
-					= deSerializer.deserialize(firstLineReceived, ClientHello.class);
-				var clientID = playersConnected.size() + 1;
-
-				var clientName = clientHello.name();
-				var newPlayer
-					= new HumanPlayer(clientID, clientName);
-
-				var commandToAssignID = new CommandToAssignID(clientID);
-				var commandAsMessage
-					= deSerializer.serialize(commandToAssignID, CommandForClient.class);
-
-				connection.sendLine(commandAsMessage);
-
-				playersConnected.put(newPlayer, connection);
 			}
 			catch(FaultyConnection _)
 			{

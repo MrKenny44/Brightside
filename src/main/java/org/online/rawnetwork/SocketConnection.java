@@ -77,26 +77,30 @@ public class SocketConnection implements Connection
 	}
 
 	@Override
-	public Optional<String> readLine() throws FaultyConnection
+	public Optional<Transmission> read() throws FaultyConnection
 	{
-		return Optional.ofNullable(awaitLineOrClosingNull());
-	}
-
-	@Override
-	public String awaitLineOrClosingNull() throws FaultyConnection
-	{
+		String received;
 		try
 		{
-			return reader.readLine();
+			received = reader.readLine();
 		}
 		catch(IOException e)
 		{
 			throw new FaultyConnection(e);
 		}
+
+		if(received == null)
+		{
+			return Optional.of(new Fin());
+		}
+		else
+		{
+			return Optional.of(new Message(received));
+		}
 	}
 
 	@Override
-	public void sendLine(String line)
+	public void write(String line)
 	{
 		writer.println(line);
 	}
