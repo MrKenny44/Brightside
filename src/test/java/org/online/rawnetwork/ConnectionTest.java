@@ -83,10 +83,10 @@ class ConnectionTest
 			alice.write("2");
 			alice.write("3");
 			bob.close();
-			assertEquals("1", bob.read().orElseThrow().unwrapLine());
-			assertEquals("2", bob.read().orElseThrow().unwrapLine());
-			assertEquals("3", bob.read().orElseThrow().unwrapLine());
-			assertInstanceOf(Connection.Fin.class, bob.read().orElseThrow());
+			assertEquals("1", bob.readAwait().unwrapLine());
+			assertEquals("2", bob.readAwait().unwrapLine());
+			assertEquals("3", bob.readAwait().unwrapLine());
+			assertTrue(bob.read().isEmpty());
 			alice.close();
 		}
 		catch(FaultyConnection _)
