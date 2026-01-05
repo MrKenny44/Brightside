@@ -8,10 +8,12 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 public class InMemoryConnection implements Connection
 {
-	private final BlockingQueue<Message> outbound;
-	private final BlockingQueue<Message> inbound;
+	private final BlockingQueue<Transmission> outbound;
+	private final BlockingQueue<Transmission> inbound;
 
-	private InMemoryConnection(BlockingQueue<Message> inbound, BlockingQueue<Message> outbound)
+	private InMemoryConnection(
+		BlockingQueue<Transmission> inbound,
+		BlockingQueue<Transmission> outbound)
 	{
 		this.outbound = outbound;
 		this.inbound = inbound;
@@ -19,8 +21,8 @@ public class InMemoryConnection implements Connection
 
 	public static T2<InMemoryConnection, InMemoryConnection> createPair()
 	{
-		var aToB = new LinkedBlockingQueue<Message>();
-		var bToA = new LinkedBlockingQueue<Message>();
+		var aToB = new LinkedBlockingQueue<Transmission>();
+		var bToA = new LinkedBlockingQueue<Transmission>();
 		var connectionA = new InMemoryConnection(bToA, aToB);
 		var connectionB = new InMemoryConnection(aToB, bToA);
 
@@ -28,11 +30,21 @@ public class InMemoryConnection implements Connection
 	}
 
 	@Override
-	public Optional<String> readLine() throws FaultyConnection
+	public Optional<Transmission> read() throws FaultyConnection
 	{
 		if(!inbound.isEmpty())
 		{
-			return Optional.ofNullable(awaitLineOrClosingNull());
+			Transmission result;
+			try
+			{
+				result = inbound.take();
+			}
+			catch(InterruptedException e)
+			{
+				Thread.currentThread().interrupt();
+				throw new FaultyConnection(e);
+			}
+			return Optional.of(result);
 		}
 		else
 		{
@@ -41,25 +53,11 @@ public class InMemoryConnection implements Connection
 	}
 
 	@Override
-	public String awaitLineOrClosingNull() throws FaultyConnection
+	public void write(String line) throws FaultyConnection
 	{
 		try
 		{
-			return inbound.take().orElseNull();
-		}
-		catch(InterruptedException _)
-		{
-			Thread.currentThread().interrupt();
-			throw new FaultyConnection();
-		}
-	}
-
-	@Override
-	public void sendLine(String line) throws FaultyConnection
-	{
-		try
-		{
-			outbound.put(new ActualMessage(line));
+			outbound.put(new Message(line));
 		}
 		catch(InterruptedException e)
 		{
@@ -73,40 +71,12 @@ public class InMemoryConnection implements Connection
 	{
 		try
 		{
-			// This is counterintuitive, but very important.
-			// To close the connection, you don't send FIN to the other end.
-			// You send it to yourself!
-			// This way, the FIN is guaranteed to be the last message received here,
-			// so that joining a thread listening on this connection
-			// necessarily flushes it completely.
-			inbound.put(new Fin());
+			outbound.put(new Fin());
 		}
 		catch(InterruptedException e)
 		{
 			Thread.currentThread().interrupt();
 			throw new FaultyConnection(e);
-		}
-	}
-
-	private sealed interface Message
-		permits ActualMessage, Fin
-	{
-		String orElseNull();
-	}
-
-	private record ActualMessage(String content) implements Message
-	{
-		public String orElseNull()
-		{
-			return content;
-		}
-	}
-
-	private record Fin() implements Message
-	{
-		public String orElseNull()
-		{
-			return null;
 		}
 	}
 }

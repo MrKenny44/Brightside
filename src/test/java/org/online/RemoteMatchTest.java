@@ -12,6 +12,7 @@ import org.model.match.Setup;
 import org.model.moves.CheatSkipToFinishLine;
 import org.model.moves.ForwardMove;
 import org.model.player.HumanPlayer;
+import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.InMemoryConnection;
 
@@ -54,8 +55,8 @@ class RemoteMatchTest
 			var stateUpdate
 				= deSerializer.serialize(new CommandToUpdateState(match), CommandForClient.class);
 
-			bToA.sendLine(idAssignment);
-			bToA.sendLine(stateUpdate);
+			bToA.write(idAssignment);
+			bToA.write(stateUpdate);
 
 			// Have to send the messages before client's instantiation for this example.
 			// Since it immediately starts waiting.
@@ -87,15 +88,15 @@ class RemoteMatchTest
 			var stateUpdate
 				= deSerializer.serialize(new CommandToUpdateState(match), CommandForClient.class);
 
-			bToA.sendLine(idAssignment);
-			bToA.sendLine(stateUpdate);
+			bToA.write(idAssignment);
+			bToA.write(stateUpdate);
 
 			// Have to send the messages before client's instantiation for this example.
 			// Since it immediately starts waiting.
 			var client = new ClientMatch("alice", aToB);
 
 			var receivedCommand
-				= deSerializer.deserialize(bToA.readLine().orElseThrow(), ClientHello.class);
+				= deSerializer.deserialize(bToA.read().orElseThrow().unwrapLine(), ClientHello.class);
 
 			assertEquals("alice", receivedCommand.name());
 

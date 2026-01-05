@@ -1,17 +1,18 @@
 package org.online.rawnetwork;
 
 import java.util.Optional;
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
 public class ConnectionListener implements Connection
 {
-	private final BlockingQueue<String> receivedMessages = new LinkedBlockingQueue<>();
+	private final BlockingQueue<Transmission> receivedMessages = new LinkedBlockingQueue<>();
 
 	private final Connection connection;
 	private final Thread thread;
-	private Optional<FaultyConnection> encounteredException = Optional.empty();
-	private final Object exceptionLock = new Object();
+	private final BlockingQueue<FaultyConnection> encounteredException
+		= new ArrayBlockingQueue<>(1);
 
 	public ConnectionListener(Connection connection)
 	{
@@ -22,33 +23,27 @@ public class ConnectionListener implements Connection
 			{
 				try(connection)
 				{
-					String line;
-					while((line = connection.awaitLineOrClosingNull()) != null)
+					Optional<Transmission> line;
+					while((line = connection.read()).isPresent())
 					{
-						receivedMessages.put(line);
+						receivedMessages.put(line.get());
 					}
 				}
 				catch(InterruptedException e)
 				{
 					Thread.currentThread().interrupt();
-					synchronized(exceptionLock)
-					{
-						encounteredException = Optional.of(new FaultyConnection(e));
-					}
+					encounteredException.offer(new FaultyConnection(e));
 				}
 				catch(FaultyConnection e)
 				{
-					synchronized(exceptionLock)
-					{
-						encounteredException = Optional.of(new FaultyConnection(e));
-					}
+					encounteredException.offer(new FaultyConnection(e));
 				}
 			}
 		);
 	}
 
 	@Override
-	public Optional<String> readLine() throws FaultyConnection
+	public Optional<Transmission> read() throws FaultyConnection
 	{
 		throwAnyEncounteredException();
 		if(!receivedMessages.isEmpty())
@@ -62,23 +57,25 @@ public class ConnectionListener implements Connection
 	}
 
 	@Override
-	public String awaitLineOrClosingNull() throws FaultyConnection
-	{
-		return connection.awaitLineOrClosingNull();
-	}
-
-	@Override
-	public void sendLine(String line) throws FaultyConnection
+	public void write(String line) throws FaultyConnection
 	{
 		throwAnyEncounteredException();
-		connection.sendLine(line);
+		connection.write(line);
 	}
 
 	@Override
 	public void close() throws FaultyConnection
 	{
+		// A detail to keep in mind here:
+		// closing the internal connection causes the thread above, blocking while reading it,
+		// to throw a FaultyConnection.
+		// So here, at first we...
 		throwAnyEncounteredException();
+		// And only then, we...
 		connection.close();
+		// That's because we only care about _preexisting_ exceptions,
+		// not the one we caused by closing.
+
 		try
 		{
 			thread.join();
@@ -92,12 +89,10 @@ public class ConnectionListener implements Connection
 
 	private void throwAnyEncounteredException() throws FaultyConnection
 	{
-		synchronized(exceptionLock)
+		var exception = encounteredException.poll();
+		if(exception != null)
 		{
-			if(encounteredException.isPresent())
-			{
-				throw encounteredException.get();
-			}
+			throw exception;
 		}
 	}
 }

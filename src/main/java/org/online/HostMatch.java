@@ -14,6 +14,7 @@ import org.model.moves.IncompleteMove;
 import org.model.moves.Move;
 import org.model.player.Player;
 import org.online.rawnetwork.Connection;
+import org.online.rawnetwork.Connection.*;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 
@@ -264,32 +265,41 @@ public class HostMatch implements MatchProxy
 		return false;
 	}
 
-	private void processClientCommands(int clientPlayerId, Connection connection)
+	private void processClientCommands(int clientID, Connection connection)
 		throws FaultyConnection
 	{
-		Optional<String> receivedMessage;
-		while((receivedMessage = connection.readLine()).isPresent())
+		Optional<Transmission> receivedMessage;
+		while((receivedMessage = connection.read()).isPresent())
 		{
-			if(hasTurn(clientPlayerId))
+			switch(receivedMessage.get())
 			{
-				var command
-					= deSerializer.deserialize(receivedMessage.get(), CommandForHost.class);
+				case Fin _ -> match.forfeit(clientID);
+				case Message(var line) -> processIncomingMessage(clientID, line);
+			}
+		}
+	}
 
-				var ownStateAsText = deSerializer.serialize(match, Match.class);
-				var clientsAssumptionHash = command.assumptionHash();
+	private void processIncomingMessage(int clientID, String line)
+	{
+		if(hasTurn(clientID))
+		{
+			var command
+				= deSerializer.deserialize(line, CommandForHost.class);
 
-				if(sha256.verifyHash(ownStateAsText, clientsAssumptionHash))
+			var ownStateAsText = deSerializer.serialize(match, Match.class);
+			var clientsAssumptionHash = command.assumptionHash();
+
+			if(sha256.verifyHash(ownStateAsText, clientsAssumptionHash))
+			{
+				switch(command)
 				{
-					switch(command)
-					{
-						case CommandToPlayCard(Card playedCard, Coordinate[] targets, _) ->
-							match.currentPlayerPlayCard(playedCard, targets);
+					case CommandToPlayCard(Card playedCard, Coordinate[] targets, _) ->
+						match.currentPlayerPlayCard(playedCard, targets);
 
-						case CommandToEndTurn _ -> match.endTurn();
-					}
-
-					clientsAreStale = true;
+					case CommandToEndTurn _ -> match.endTurn();
 				}
+
+				clientsAreStale = true;
 			}
 		}
 	}
@@ -297,7 +307,7 @@ public class HostMatch implements MatchProxy
 	private void updateClient(Connection connection) throws FaultyConnection
 	{
 		var command = new CommandToUpdateState(match);
-		connection.sendLine(deSerializer.serialize(command, CommandForClient.class));
+		connection.write(deSerializer.serialize(command, CommandForClient.class));
 	}
 
 	@Override
@@ -315,9 +325,8 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void close() throws FaultyConnection
 	{
-		for(var mapping : clients.entrySet())
+		for(var clientConnection : clients.values())
 		{
-			var clientConnection = mapping.getValue();
 			clientConnection.close();
 		}
 

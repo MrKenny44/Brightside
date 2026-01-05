@@ -14,6 +14,7 @@ import org.model.moves.IncompleteMove;
 import org.model.moves.Move;
 import org.model.player.Player;
 import org.online.rawnetwork.Connection;
+import org.online.rawnetwork.Connection.*;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 import org.util.UnderConstruction;
@@ -50,7 +51,7 @@ public class ClientMatch implements MatchProxy
 	private void sendHello(String name) throws FaultyConnection
 	{
 		var clientHello = deSerializer.serialize(new ClientHello(name), ClientHello.class);
-		connection.sendLine(clientHello);
+		connection.write(clientHello);
 	}
 
 	@Override
@@ -68,7 +69,7 @@ public class ClientMatch implements MatchProxy
 		var serializedCommand
 			= deSerializer.serialize(new CommandToEndTurn(assumptionHash), CommandForHost.class);
 
-		connection.sendLine(serializedCommand);
+		connection.write(serializedCommand);
 
 		isKnownToBeStale = true;
 	}
@@ -186,7 +187,7 @@ public class ClientMatch implements MatchProxy
 			= deSerializer.serialize(
 				new CommandToPlayCard(playedCard, targets, assumptionHash),
 				CommandForHost.class);
-		connection.sendLine(serializedCommand);
+		connection.write(serializedCommand);
 
 		isKnownToBeStale = true;
 	}
@@ -238,21 +239,39 @@ public class ClientMatch implements MatchProxy
 	{
 		do
 		{
-			Optional<String> receivedMessage;
-			while((receivedMessage = connection.readLine()).isPresent())
+			Optional<Transmission> receivedMessage;
+			while((receivedMessage = connection.read()).isPresent())
 			{
-				var receivedCommand
-					= deSerializer.deserialize(receivedMessage.get(), CommandForClient.class);
-
-				switch(receivedCommand)
+				switch(receivedMessage.get())
 				{
-					case CommandToUpdateState update -> match = update.state();
-					case CommandToAssignID assignment -> ownID = assignment.id();
+					case Fin _ -> handleConnectionClosedByHost();
+					case Message(var line) -> processIncomingMessage(line);
 				}
-				isKnownToBeStale = false;
+
 			}
 		}
 		while(match == null || ownID == null);
+	}
+
+	private void processIncomingMessage(String line)
+	{
+		var receivedCommand
+			= deSerializer.deserialize(line, CommandForClient.class);
+
+		switch(receivedCommand)
+		{
+			case CommandToUpdateState(var state) -> match = state;
+			case CommandToAssignID(var id) -> ownID = id;
+		}
+		isKnownToBeStale = false;
+	}
+
+	private void handleConnectionClosedByHost() throws FaultyConnection
+	{
+		if(!match.isOver())
+		{
+			throw new FaultyConnection();
+		}
 	}
 
 	@Override
