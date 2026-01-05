@@ -236,21 +236,4 @@ public class MenuClientConfig extends JPanel
 		}
 	}
 
-	private T2<Inet4Address, Integer> getInput()
-	{
-		try
-		{
-			String ip = ipText.getText().trim();
-			var i4Adresse = Inet4Address.ofLiteral(ip);
-
-			int port = Integer.parseInt(portText.getText().trim());
-			return new T2<>(i4Adresse, port);
-		}
-		catch(IllegalArgumentException  e)
-		{
-			e.printStackTrace();
-			throw new RuntimeException();
-		}
-	}
-
 }
