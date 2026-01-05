@@ -18,6 +18,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.net.Inet4Address;
 import java.net.Socket;
+import java.util.Optional;
 
 import static org.gui.assets.GameFonts.MENU_FONT;
 
@@ -172,25 +173,66 @@ public class MenuClientConfig extends JPanel
 		return inputPanel;
 	}
 
-
-	/**
-	 * TODO: Der Socket kann nicht in einen Ressource-Block, da die Verbindung sonst
-	 * 	beendet wird
-	 */
 	private void startClientMatch()
 	{
-		var connectionInformation = getInput();
+		var ip = ipFromInputField();
+		var port = portFromInputField();
+
+		if(ip.isEmpty() || port.isEmpty())
+		{
+			JOptionPane.showMessageDialog(
+				this,
+				"Ungültige Eingabe.\n"
+				+ "Gib eine IPv4-Adresse und einen Port ein.",
+				"Fehler",
+				JOptionPane.WARNING_MESSAGE
+			);
+			return;
+		}
+
 		try
 		{
-			Socket socket = new Socket(connectionInformation.e1(),
-				connectionInformation.e2());
-			var conn = new ConnectionListener(new SocketConnection(socket));
-			windowManager.startNewGame(new MatchController(new ClientMatch("Testboi", conn),
-				new AutoSave()));
+			var socket = new Socket(ip.get(), port.get());
+			var connection = new ConnectionListener(new SocketConnection(socket));
+			windowManager.startNewMatch(
+				new MatchController(
+					new ClientMatch("Testboi", connection),
+					new AutoSave()));
 		}
-		catch( IOException | FaultyConnection e)
+		catch(IOException | FaultyConnection _)
 		{
-			e.printStackTrace();
+			JOptionPane.showMessageDialog(
+				this,
+				"Verbindung fehlgeschlagen.",
+				"Fehler",
+				JOptionPane.WARNING_MESSAGE
+			);
+		}
+	}
+
+	private Optional<Inet4Address> ipFromInputField()
+	{
+		try
+		{
+			var ipAsText = ipText.getText().trim();
+			var ipAddress = Inet4Address.ofLiteral(ipAsText);
+			return Optional.of(ipAddress);
+		}
+		catch(IllegalArgumentException _)
+		{
+			return Optional.empty();
+		}
+	}
+
+	private Optional<Integer> portFromInputField()
+	{
+		try
+		{
+			return Optional.of(Integer.parseInt(portText.getText().trim()));
+		}
+		catch(NumberFormatException _)
+		{
+			return Optional.empty();
 		}
 	}
 

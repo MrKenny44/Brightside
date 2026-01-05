@@ -263,7 +263,7 @@ public class MenuLobby extends JPanel
 
 		}
 
-		windowManager.startNewGame(new MatchController(hostMatch, new AutoSave()));
+		windowManager.startNewMatch(new MatchController(hostMatch, new AutoSave()));
 	}
 
 	private void cancelLobby()

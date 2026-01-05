@@ -12,7 +12,7 @@ import org.online.LocalMatch;
 import org.online.MatchProxy;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
-import org.time.Alarm;
+import org.time.Timer;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -44,7 +44,7 @@ public class MatchController implements AutoCloseable
 	private final Caretaker matchCaretaker;
 
 	// Scheduling of bots
-	private final Alarm timeBetweenBotMoves;
+	private final Timer timeBetweenBotMoves;
 	private List<IncompleteMove> scheduledBotMoves = new ArrayList<>();
 	private static final int DEFAULT_TIME_BETWEEN_BOT_MOVES_MS = 2_000;
 	private final BotWorker botWorker = new BotWorker();
@@ -67,7 +67,7 @@ public class MatchController implements AutoCloseable
 		match.save(autoSave);
 
 		this.timeBetweenBotMoves
-			= new Alarm(
+			= new Timer(
 				Clock.systemUTC(),
 				Duration.ofMillis(DEFAULT_TIME_BETWEEN_BOT_MOVES_MS));
 	}
@@ -88,7 +88,7 @@ public class MatchController implements AutoCloseable
 		match.save(autoSave);
 
 		this.timeBetweenBotMoves
-			= new Alarm(
+			= new Timer(
 				Clock.systemUTC(),
 				Duration.ofMillis(botSchedulingDelayMS));
 	}

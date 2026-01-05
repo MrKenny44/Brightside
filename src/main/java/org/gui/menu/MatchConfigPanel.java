@@ -11,11 +11,6 @@ import org.model.board.*;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
-import org.model.player.HumanPlayer;
-import org.online.HostMatch;
-import org.online.Lobby;
-import org.online.rawnetwork.Connection;
-import org.online.rawnetwork.FaultyConnection;
 import org.saveload.AutoSave;
 
 import javax.swing.*;
@@ -532,7 +527,7 @@ public class MatchConfigPanel extends JPanel
 			.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)
 			.build();
 
-        this.windowManager.startNewGame(new MatchController(match , new AutoSave()));
+        this.windowManager.startNewMatch(new MatchController(match , new AutoSave()));
 	}
 
 }

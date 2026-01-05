@@ -95,7 +95,7 @@ public class WindowManager
 		mainWindow.showMatchAndStart(controller);
 	}
 
-	public void startNewGame(MatchController matchController)
+	public void startNewMatch(MatchController matchController)
 	{
 		this.controller = matchController;
 		this.closeGameSettings();

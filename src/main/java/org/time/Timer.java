@@ -4,13 +4,13 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 
-public class Alarm
+public class Timer
 {
 	private final Clock clock;
 	private final Duration duration;
 	private Instant startingTime;
 
-	public Alarm(Clock clock, Duration duration)
+	public Timer(Clock clock, Duration duration)
 	{
 		this.clock = clock;
 		this.duration = duration;
