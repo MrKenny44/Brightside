@@ -79,6 +79,12 @@ public class SocketConnection implements Connection
 	@Override
 	public Optional<Transmission> read() throws FaultyConnection
 	{
+		return Optional.of(readAwait());
+	}
+
+	@Override
+	public Transmission readAwait() throws FaultyConnection
+	{
 		String received;
 		try
 		{
@@ -91,11 +97,11 @@ public class SocketConnection implements Connection
 
 		if(received == null)
 		{
-			return Optional.of(new Fin());
+			return new Fin();
 		}
 		else
 		{
-			return Optional.of(new Message(received));
+			return new Message(received);
 		}
 	}
 
@@ -118,5 +124,11 @@ public class SocketConnection implements Connection
 		{
 			throw new FaultyConnection(e);
 		}
+	}
+
+	@Override
+	public boolean isClosed()
+	{
+		return socket.isClosed();
 	}
 }

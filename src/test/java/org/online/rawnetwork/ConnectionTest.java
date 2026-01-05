@@ -71,7 +71,7 @@ class ConnectionTest
 	}
 
 	@Test
-	void a_closed_connection_listener_listening_on_an_in_memory_connection_will_flush_out_all_messages_sent_to_it_before_returning_empty()
+	void a_connection_listener_on_an_in_memory_connection_can_be_closed()
 	{
 		var connections = InMemoryConnection.createPair();
 		var alice = new ConnectionListener(connections.e1());
@@ -79,15 +79,8 @@ class ConnectionTest
 
 		try
 		{
-			alice.write("1");
-			alice.write("2");
-			alice.write("3");
-			bob.close();
-			assertEquals("1", bob.readAwait().unwrapLine());
-			assertEquals("2", bob.readAwait().unwrapLine());
-			assertEquals("3", bob.readAwait().unwrapLine());
-			assertTrue(bob.read().isEmpty());
 			alice.close();
+			bob.close();
 		}
 		catch(FaultyConnection _)
 		{

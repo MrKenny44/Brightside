@@ -61,11 +61,11 @@ public class Lobby implements AutoCloseable
 
 	public void refreshRemote()
 	{
-		while(!socketsAccepted.isEmpty())
+		Socket socket;
+		while((socket = socketsAccepted.poll()) != null)
 		{
 			try
 			{
-				var socket = socketsAccepted.take();
 				var connection = new ConnectionListener(new SocketConnection(socket));
 
 				var firstLineReceived = connection.readAwait();
@@ -95,11 +95,6 @@ public class Lobby implements AutoCloseable
 			}
 			catch(FaultyConnection _)
 			{
-			}
-			catch(InterruptedException _)
-			{
-				Thread.currentThread().interrupt();
-				break;
 			}
 		}
 	}

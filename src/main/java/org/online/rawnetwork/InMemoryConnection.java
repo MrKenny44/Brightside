@@ -8,6 +8,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 public class InMemoryConnection implements Connection
 {
+	private boolean isClosed = false;
 	private final BlockingQueue<Transmission> outbound;
 	private final BlockingQueue<Transmission> inbound;
 
@@ -32,23 +33,20 @@ public class InMemoryConnection implements Connection
 	@Override
 	public Optional<Transmission> read() throws FaultyConnection
 	{
-		if(!inbound.isEmpty())
+		return Optional.ofNullable(inbound.poll());
+	}
+
+	@Override
+	public Transmission readAwait() throws FaultyConnection
+	{
+		try
 		{
-			Transmission result;
-			try
-			{
-				result = inbound.take();
-			}
-			catch(InterruptedException e)
-			{
-				Thread.currentThread().interrupt();
-				throw new FaultyConnection(e);
-			}
-			return Optional.of(result);
+			return inbound.take();
 		}
-		else
+		catch(InterruptedException e)
 		{
-			return Optional.empty();
+			Thread.currentThread().interrupt();
+			throw new FaultyConnection(e);
 		}
 	}
 
@@ -71,6 +69,7 @@ public class InMemoryConnection implements Connection
 	{
 		try
 		{
+			isClosed = true;
 			outbound.put(new Fin());
 		}
 		catch(InterruptedException e)
@@ -78,5 +77,11 @@ public class InMemoryConnection implements Connection
 			Thread.currentThread().interrupt();
 			throw new FaultyConnection(e);
 		}
+	}
+
+	@Override
+	public boolean isClosed()
+	{
+		return isClosed;
 	}
 }

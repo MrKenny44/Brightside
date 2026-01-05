@@ -21,6 +21,8 @@ public interface Connection extends AutoCloseable
 	@Override
 	void close() throws FaultyConnection;
 
+	boolean isClosed();
+
 	sealed interface Transmission
 		permits Message, Fin
 	{

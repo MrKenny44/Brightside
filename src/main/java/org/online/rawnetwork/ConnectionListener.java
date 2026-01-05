@@ -9,6 +9,7 @@ public class ConnectionListener implements Connection
 {
 	private final BlockingQueue<Transmission> receivedMessages = new LinkedBlockingQueue<>();
 
+	private boolean isClosed = false;
 	private final Connection connection;
 	private final Thread thread;
 	private final BlockingQueue<FaultyConnection> encounteredException
@@ -21,10 +22,10 @@ public class ConnectionListener implements Connection
 		(
 			() ->
 			{
-				try(connection)
+				try
 				{
 					Optional<Transmission> line;
-					while((line = connection.read()).isPresent())
+					while(!connection.isClosed() && (line = connection.read()).isPresent())
 					{
 						receivedMessages.put(line.get());
 					}
@@ -46,14 +47,13 @@ public class ConnectionListener implements Connection
 	public Optional<Transmission> read() throws FaultyConnection
 	{
 		throwAnyEncounteredException();
-		if(!receivedMessages.isEmpty())
-		{
-			return Optional.of(receivedMessages.poll());
-		}
-		else
-		{
-			return Optional.empty();
-		}
+		return Optional.ofNullable(receivedMessages.poll());
+	}
+
+	@Override
+	public Transmission readAwait() throws FaultyConnection
+	{
+		return connection.readAwait();
 	}
 
 	@Override
@@ -85,6 +85,14 @@ public class ConnectionListener implements Connection
 			Thread.currentThread().interrupt();
 			throw new FaultyConnection(e);
 		}
+
+		isClosed = true;
+	}
+
+	@Override
+	public boolean isClosed()
+	{
+		return isClosed;
 	}
 
 	private void throwAnyEncounteredException() throws FaultyConnection
