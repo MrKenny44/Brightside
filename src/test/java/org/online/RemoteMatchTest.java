@@ -304,6 +304,19 @@ class RemoteMatchTest
 	}
 
 	@Test
+	void the_host_cannot_end_a_turn_on_behalf_of_the_client()
+	{
+		testHostAndClient(
+			(host, _) ->
+			{
+				host.endTurn();
+				host.endTurn();
+				assertEquals(2, host.currentTurnID());
+			}
+		);
+	}
+
+	@Test
 	void the_host_cannot_make_a_move_on_behalf_of_the_client()
 	{
 		testHostAndClient(

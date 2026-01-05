@@ -59,8 +59,11 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void endTurn()
 	{
-		match.endTurn();
-		clientsAreStale = true;
+		if(hasTurn())
+		{
+			match.endTurn();
+			clientsAreStale = true;
+		}
 	}
 
 	@Override
