@@ -61,9 +61,13 @@ public class MenuLobby extends JPanel
 			System.out.println(lobby.port());
 			updateTimer.start();
 		}
-		catch(FaultyConnection e)
+		catch(FaultyConnection _)
 		{
-			e.printStackTrace();
+			JOptionPane.showMessageDialog(
+				this,
+				"Es können keine Verbindungen aufgebaut werden.",
+				"fehler",
+				JOptionPane.WARNING_MESSAGE);
 		}
 
 
