@@ -178,14 +178,8 @@ public class MenuLobby extends JPanel
 
 	private void updateActivePlayerPanels()
 	{
-		try
-		{
-			lobby.refreshRemote();
-		}
-		catch(FaultyConnection e)
-		{
-			throw new RuntimeException(e);
-		}
+
+		lobby.refreshRemote();
 
 		var players = lobby.playersConnected().keySet();
 		if(currentlyActivePlayers >= players.size())
@@ -195,12 +189,11 @@ public class MenuLobby extends JPanel
 
 		currentlyActivePlayers = players.size();
 		activePlayerPanels.clear();
-		for (var player : players)
+		for(var player : players)
 		{
 			String id = Integer.toString(player.getPlayerID());
 			String name = player.name();
 
-			playerPanel(id, name);
 			activePlayerPanels.add(playerPanel(id, name));
 		}
 

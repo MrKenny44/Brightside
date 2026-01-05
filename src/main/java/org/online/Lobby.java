@@ -59,49 +59,45 @@ public class Lobby implements AutoCloseable
 		return serverSocket.getLocalPort();
 	}
 
-	public void refreshRemote() throws FaultyConnection
+	public void refreshRemote()
 	{
 		while(!socketsAccepted.isEmpty())
 		{
-			Socket socket;
-			Connection connection;
 			try
 			{
-				socket = socketsAccepted.take();
-				connection = new ConnectionListener(new SocketConnection(socket));
-			}
-			catch(InterruptedException e)
-			{
-				Thread.currentThread().interrupt();
-				throw new FaultyConnection(e);
+				var socket = socketsAccepted.take();
+				var connection = new ConnectionListener(new SocketConnection(socket));
+
+				var firstLineReceived = connection.awaitLineOrClosingNull();
+				if(firstLineReceived == null)
+				{
+					throw new FaultyConnection();
+				}
+
+				var clientHello
+					= deSerializer.deserialize(firstLineReceived, ClientHello.class);
+				var clientID = playersConnected.size() + 1;
+
+				var clientName = clientHello.name();
+				var newPlayer
+					= new HumanPlayer(clientID, clientName);
+
+				var commandToAssignID = new CommandToAssignID(clientID);
+				var commandAsMessage
+					= deSerializer.serialize(commandToAssignID, CommandForClient.class);
+
+				connection.sendLine(commandAsMessage);
+
+				playersConnected.put(newPlayer, connection);
 			}
 			catch(FaultyConnection _)
 			{
-				continue;
 			}
-
-			var firstLineReceived = connection.awaitLineOrClosingNull();
-			if(firstLineReceived == null)
+			catch(InterruptedException _)
 			{
-				continue;
+				Thread.currentThread().interrupt();
+				break;
 			}
-
-			var clientHello
-				= deSerializer.deserialize(firstLineReceived, ClientHello.class);
-			var clientID = playersConnected.size() + 1;
-
-			var clientName = clientHello.name();
-			var newPlayer
-				= new HumanPlayer(clientID, clientName);
-
-			playersConnected.put(newPlayer, connection);
-
-			var commandToAssignID = new CommandToAssignID(clientID);
-			var commandAsMessage
-				= deSerializer.serialize(commandToAssignID, CommandForClient.class);
-
-			connection.sendLine(commandAsMessage);
-
 		}
 	}
 
