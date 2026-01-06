@@ -49,15 +49,25 @@ public class ConnectionListener implements Connection
 	@Override
 	public Optional<Transmission> read() throws FaultyConnection
 	{
-		throwAnyEncounteredException();
-		return Optional.ofNullable(receivedMessages.poll());
+		if(isClosed())
+		{
+			return Optional.empty();
+		}
+		else
+		{
+			throwAnyEncounteredException();
+			return Optional.ofNullable(receivedMessages.poll());
+		}
 	}
 
 	@Override
 	public void write(String line) throws FaultyConnection
 	{
-		throwAnyEncounteredException();
-		connection.write(line);
+		if(!isClosed())
+		{
+			throwAnyEncounteredException();
+			connection.write(line);
+		}
 	}
 
 	@Override

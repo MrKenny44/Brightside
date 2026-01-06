@@ -46,7 +46,7 @@ class ConnectionTest
 	}
 
 	@Test
-	void a_closed_end_of_an_in_memory_connection_will_flush_out_all_messages_sent_to_it_before_returning_empty()
+	void once_closed_a_connection_returns_empty_on_every_read()
 	{
 		var connections = InMemoryConnection.createPair();
 		var alice = connections.e1();
@@ -58,9 +58,8 @@ class ConnectionTest
 			alice.write("2");
 			alice.write("3");
 			bob.close();
-			assertEquals("1", bob.read().orElseThrow().unwrapLine());
-			assertEquals("2", bob.read().orElseThrow().unwrapLine());
-			assertEquals("3", bob.read().orElseThrow().unwrapLine());
+			assertTrue(bob.read().isEmpty());
+			assertTrue(bob.read().isEmpty());
 			assertTrue(bob.read().isEmpty());
 			alice.close();
 		}

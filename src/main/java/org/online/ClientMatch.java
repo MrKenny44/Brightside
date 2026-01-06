@@ -68,7 +68,6 @@ public class ClientMatch implements MatchProxy
 
 		var serializedCommand
 			= deSerializer.serialize(new CommandToEndTurn(assumptionHash), CommandForHost.class);
-
 		connection.write(serializedCommand);
 
 		isKnownToBeStale = true;
@@ -230,9 +229,9 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public boolean currentPlayerHasWon()
+	public boolean currentPlayerIsInactive()
 	{
-		return match.currentPlayerHasWon();
+		return match.currentPlayerIsInactive();
 	}
 
 	@Override
@@ -248,7 +247,6 @@ public class ClientMatch implements MatchProxy
 					case Fin _ -> handleConnectionClosedByHost();
 					case Message(var line) -> processIncomingMessage(line);
 				}
-
 			}
 		}
 		while(match == null || ownID == null);
@@ -269,7 +267,7 @@ public class ClientMatch implements MatchProxy
 
 	private void handleConnectionClosedByHost() throws FaultyConnection
 	{
-		if(!match.isOver())
+		if(!match.isOver() && !connection.isClosed())
 		{
 			throw new FaultyConnection();
 		}

@@ -6,16 +6,6 @@ public interface Connection extends AutoCloseable
 {
 	Optional<Transmission> read() throws FaultyConnection;
 
-	default Transmission readAwait() throws FaultyConnection
-	{
-		Optional<Transmission> received;
-		while((received = read()).isEmpty())
-		{
-			Thread.onSpinWait();
-		}
-		return received.get();
-	}
-
 	void write(String line) throws FaultyConnection;
 
 	@Override

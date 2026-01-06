@@ -70,7 +70,7 @@ public interface MatchProxy extends AutoCloseable
 
 	void placeEntity(Coordinate position, Entity entity);
 
-	boolean currentPlayerHasWon();
+	boolean currentPlayerIsInactive();
 
 	void refreshRemote() throws FaultyConnection;
 

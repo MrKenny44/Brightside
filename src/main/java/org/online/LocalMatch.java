@@ -189,9 +189,9 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public boolean currentPlayerHasWon()
+	public boolean currentPlayerIsInactive()
 	{
-		return match.currentPlayerHasWon();
+		return match.currentPlayerIsInactive();
 	}
 
 	@Override

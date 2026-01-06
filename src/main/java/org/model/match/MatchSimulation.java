@@ -10,7 +10,6 @@ import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.moves.Move;
-import org.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,7 +59,7 @@ public class MatchSimulation
 	 */
     public List<IncompleteMove> createBotMoveComponentsList()
     {
-    	if(simulation.currentPlayerHasWon())
+    	if(simulation.currentPlayerIsInactive())
 		{
 			return List.of();
 		}

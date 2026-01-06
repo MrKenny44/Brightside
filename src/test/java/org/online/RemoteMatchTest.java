@@ -397,6 +397,19 @@ class RemoteMatchTest
 		);
 	}
 
+	@Test
+	void when_the_client_closes_their_game_the_host_kicks_them_out()
+	{
+		testHostAndClient(
+			(host, client) ->
+			{
+				client.close();
+				refreshAll(host, client);
+				assertFalse(host.activePlayerIDs().contains(2));
+			}
+		);
+	}
+
 	private void refreshAll(MatchProxy... matchProxies) throws FaultyConnection
 	{
 		for(var proxy : matchProxies)

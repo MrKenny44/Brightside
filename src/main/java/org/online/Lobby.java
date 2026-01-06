@@ -12,6 +12,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 
@@ -68,9 +69,13 @@ public class Lobby implements AutoCloseable
 			{
 				var connection = new ConnectionListener(new SocketConnection(socket));
 
-				var firstLineReceived = connection.readAwait();
+				Optional<Connection.Transmission> firstLineReceived = Optional.empty();
+				while(firstLineReceived.isEmpty())
+				{
+					firstLineReceived = connection.read();
+				}
 
-				switch(firstLineReceived)
+				switch(firstLineReceived.get())
 				{
 					case Connection.Fin _ -> throw new FaultyConnection();
 					case Connection.Message(var line) ->

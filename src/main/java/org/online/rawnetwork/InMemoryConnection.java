@@ -33,20 +33,30 @@ public class InMemoryConnection implements Connection
 	@Override
 	public Optional<Transmission> read() throws FaultyConnection
 	{
-		return Optional.ofNullable(inbound.poll());
+		if(isClosed())
+		{
+			return Optional.empty();
+		}
+		else
+		{
+			return Optional.ofNullable(inbound.poll());
+		}
 	}
 
 	@Override
 	public void write(String line) throws FaultyConnection
 	{
-		try
+		if(!isClosed())
 		{
-			outbound.put(new Message(line));
-		}
-		catch(InterruptedException e)
-		{
-			Thread.currentThread().interrupt();
-			throw new FaultyConnection(e);
+			try
+			{
+				outbound.put(new Message(line));
+			}
+			catch(InterruptedException e)
+			{
+				Thread.currentThread().interrupt();
+				throw new FaultyConnection(e);
+			}
 		}
 	}
 

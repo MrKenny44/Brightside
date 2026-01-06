@@ -59,7 +59,7 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void endTurn()
 	{
-		if(hasTurn())
+		if(hasTurn() || match.currentPlayerIsInactive())
 		{
 			match.endTurn();
 			clientsAreStale = true;
@@ -219,9 +219,9 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
-	public boolean currentPlayerHasWon()
+	public boolean currentPlayerIsInactive()
 	{
-		return match.currentPlayerHasWon();
+		return match.currentPlayerIsInactive();
 	}
 
 	@Override
@@ -238,7 +238,7 @@ public class HostMatch implements MatchProxy
 			}
 			catch(FaultyConnection _)
 			{
-				match.forfeit(clientPlayerID);
+				kick(clientPlayerID);
 			}
 		}
 
@@ -255,7 +255,7 @@ public class HostMatch implements MatchProxy
 				}
 				catch(FaultyConnection _)
 				{
-					match.forfeit(clientPlayerID);
+					kick(clientPlayerID);
 				}
 			}
 			clientsAreStale = false;
@@ -276,9 +276,22 @@ public class HostMatch implements MatchProxy
 		{
 			switch(receivedMessage.get())
 			{
-				case Fin _ -> match.forfeit(clientID);
+				case Fin _ -> kick(clientID);
 				case Message(var line) -> processIncomingMessage(clientID, line);
 			}
+		}
+	}
+
+	private void kick(int clientID)
+	{
+		match.kick(clientID);
+
+		try
+		{
+			clients.get(clientID).close();
+		}
+		catch(FaultyConnection _)
+		{
 		}
 	}
 
@@ -339,6 +352,6 @@ public class HostMatch implements MatchProxy
 	@Override
 	public List<Player> allPlayers()
 	{
-		return allPlayers();
+		return match.allPlayers();
 	}
 }

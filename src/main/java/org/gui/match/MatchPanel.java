@@ -20,6 +20,8 @@ public class MatchPanel extends JPanel implements Update
 	private static final int UPDATE_INTERVAL_MS = 1_000 / UPDATE_FPS;
 	private final Timer updateTimer = new Timer(UPDATE_INTERVAL_MS, _ -> updateAll());
 
+	private boolean showedConnectionWarning = false;
+
 	public MatchPanel(MatchController matchController, WindowManager windowManager)
 	{
 		this.controller = matchController;
@@ -57,24 +59,21 @@ public class MatchPanel extends JPanel implements Update
 	@Override
 	public void updateAll()
 	{
-		if(!controller.isMatchOver())
+		controller.refreshBots();
+		controller.refreshRemote();
+
+		if(controller.encounteredConnectionIssue() && !showedConnectionWarning)
 		{
-			controller.refreshBots();
-			controller.refreshRemote();
-
-			if(controller.encounteredConnectionIssue())
-			{
-				updateTimer.stop();
-				JOptionPane.showMessageDialog(
-					this,
-					"Die Verbindung wurde unterbrochen.\n"
-					+ "Du kannst den letzten Stand sehen, aber nicht mehr weiterspielen.",
-					"Fehler",
-					JOptionPane.WARNING_MESSAGE
-				);
-			}
-
-			Update.updateAll(children);
+			JOptionPane.showMessageDialog(
+				this,
+				"Die Verbindung wurde unterbrochen.\n"
+				+ "Du kannst den letzten Stand sehen, aber nicht mehr weiterspielen.",
+				"Fehler",
+				JOptionPane.WARNING_MESSAGE
+			);
+			showedConnectionWarning = true;
 		}
+
+		Update.updateAll(children);
 	}
 }

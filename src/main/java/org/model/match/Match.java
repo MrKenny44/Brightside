@@ -146,7 +146,7 @@ public class Match implements MementoOriginator
 			boardStatistics().setInactiveTurnIfTrue(currentTurnID());
 			boardStatistics().setRiskLevelOfEndposition(currentTurnID(), this);
 
-			if(!currentPlayerHasWon())
+			if(!currentPlayerIsInactive())
 			{
 				boardStatistics().pushNew(currentTurnID());
 				boardStatistics().setHandSize(currentTurnID(), currentPlayerHandSize());
@@ -174,12 +174,12 @@ public class Match implements MementoOriginator
 
 	public void forfeit()
 	{
-		forfeit(currentTurnID());
+		kick(currentTurnID());
 	}
 
-	public void forfeit(int playerID)
+	public void kick(int playerID)
 	{
-		if(!isOver())
+		if(!isOver() && activePlayerIDs().contains(playerID))
 		{
 			moveFromActiveToForfeit(playerID);
 			board.removeShip(playerID);
@@ -297,6 +297,7 @@ public class Match implements MementoOriginator
 		this.setAllPlayers(new ArrayList<>(matchState.allPlayers));
 		this.setActivePlayers(new ArrayList<>(matchState.activePlayers));
 		this.setWinners(new ArrayList<>(matchState.winners));
+		this.setForfeitedPlayers(new ArrayList<>(matchState.forfeitedPlayers));
 		this.setStartingLoadout(new ArrayList<>(matchState.startingLoadout));
 		this.setNumberRounds(matchState.numberRounds());
 		this.setNumberMoves(matchState.numberMoves());
@@ -325,6 +326,11 @@ public class Match implements MementoOriginator
 	private void setActivePlayers(List<Integer> activePlayers)
 	{
 		this.activePlayers = activePlayers;
+	}
+
+	private void setForfeitedPlayers(List<Integer> forfeitedPlayers)
+	{
+		this.forfeitedPlayers = forfeitedPlayers;
 	}
 
 	private void setWinners(List<Integer> winners)
@@ -417,9 +423,10 @@ public class Match implements MementoOriginator
 		board.placeEntity(position, entity);
 	}
 
-	public boolean currentPlayerHasWon()
+	public boolean currentPlayerIsInactive()
 	{
-		return winners.contains(currentPlayerIndex);
+		return winners.contains(currentPlayerIndex)
+			|| forfeitedPlayers.contains(currentPlayerIndex);
 	}
 
 	public Coordinate coordinateOfPlayer(int playerId)

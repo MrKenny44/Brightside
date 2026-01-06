@@ -119,7 +119,14 @@ public class MatchController implements AutoCloseable
 
 	public void refreshRemote()
 	{
-		tryAndRecordConnectionIssues(match::refreshRemote);
+		tryAndRecordConnectionIssues(() ->
+		{
+			match.refreshRemote();
+			if(match.currentPlayerIsInactive())
+			{
+				endTurn();
+			}
+		});
 	}
 
 	public boolean isKnownToBeStale()
@@ -151,7 +158,7 @@ public class MatchController implements AutoCloseable
 					nextBotMove.chosenCard().orElseThrow(),
 					nextBotMove.targets());
 
-				if(match.currentPlayerHasWon())
+				if(match.currentPlayerIsInactive())
 				{
 					endTurn();
 				}
@@ -185,7 +192,7 @@ public class MatchController implements AutoCloseable
 			match.playCard(playedCard.get(), targetsOfMove)
 		);
 
-		if(match.currentPlayerHasWon())
+		if(match.currentPlayerIsInactive())
 		{
 			endTurn();
 		}
@@ -434,7 +441,7 @@ public class MatchController implements AutoCloseable
 		{
 			match.close();
 		}
-		catch(FaultyConnection e)
+		catch(FaultyConnection _)
 		{
 			encounteredConnectionIssue = true;
 		}

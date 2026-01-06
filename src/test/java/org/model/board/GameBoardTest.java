@@ -524,4 +524,15 @@ class GameBoardTest
 		assertTrue(boardAndWinners.e2().contains(0));
 	}
 
+	@Test void
+	removing_a_ship_leaves_the_space_it_occupied_empty()
+	{
+		var position = new Coordinate(3, 2);
+		var board = new GameBoard(5, 5, new InactiveRockSpawner())
+			.placeEntity(position, new Ship(0))
+			.removeShip(0);
+
+		assertFalse(board.boardLayout().containsKey(position));
+	}
+
 }
