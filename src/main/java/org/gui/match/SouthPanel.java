@@ -133,7 +133,7 @@ public class SouthPanel extends JPanel implements Update
 	@Override
 	public void updateAll()
 	{
-		if(matchController.isMatchOver())
+		if(matchController.isMatchOver() && !matchController.encounteredConnectionIssue())
 		{
 			removeAll();
 		}

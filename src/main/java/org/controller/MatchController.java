@@ -50,7 +50,7 @@ public class MatchController implements AutoCloseable
 	private final BotWorker botWorker = new BotWorker();
 
 	// Remote play
-	private Optional<FaultyConnection> encounteredConnectionIssue = Optional.empty();
+	private boolean encounteredConnectionIssue = false;
 
 	/**
 	* <p>Dieser Konstruktor ist Teil des <strong>Dependency Injection</strong> patterns. das Objekt,
@@ -428,12 +428,19 @@ public class MatchController implements AutoCloseable
 	public void close()
 	{
 		wasClosed = true;
-
 		botWorker.close();
-		tryAndRecordConnectionIssues(match::close);
+
+		try
+		{
+			match.close();
+		}
+		catch(FaultyConnection e)
+		{
+			encounteredConnectionIssue = true;
+		}
 	}
 
-	public Optional<FaultyConnection> encounteredConnectionIssue()
+	public boolean encounteredConnectionIssue()
 	{
 		return encounteredConnectionIssue;
 	}
@@ -446,7 +453,8 @@ public class MatchController implements AutoCloseable
 		}
 		catch(FaultyConnection e)
 		{
-			encounteredConnectionIssue = Optional.of(e);
+			encounteredConnectionIssue = true;
+			close();
 		}
 	}
 

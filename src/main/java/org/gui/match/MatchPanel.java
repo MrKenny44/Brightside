@@ -57,25 +57,24 @@ public class MatchPanel extends JPanel implements Update
 	@Override
 	public void updateAll()
 	{
-		controller.refreshBots();
-		controller.refreshRemote();
-
-		if(controller.isMatchOver())
+		if(!controller.isMatchOver())
 		{
-			updateTimer.stop();
+			controller.refreshBots();
+			controller.refreshRemote();
+
+			if(controller.encounteredConnectionIssue())
+			{
+				updateTimer.stop();
+				JOptionPane.showMessageDialog(
+					this,
+					"Die Verbindung wurde unterbrochen.\n"
+					+ "Du kannst den letzten Stand sehen, aber nicht mehr weiterspielen.",
+					"Fehler",
+					JOptionPane.WARNING_MESSAGE
+				);
+			}
+
+			Update.updateAll(children);
 		}
-
-		controller.encounteredConnectionIssue().ifPresent(_ ->
-			JOptionPane.showMessageDialog(
-				this,
-				"Die Verbindung wurde unterbrochen.\n"
-				+ "Du kannst den letzten Stand sehen, aber nicht mehr weiterspielen.",
-				"Fehler",
-				JOptionPane.WARNING_MESSAGE
-			)
-		);
-
-
-		Update.updateAll(children);
 	}
 }
