@@ -12,9 +12,7 @@ import org.model.match.Setup;
 import org.model.moves.CheatSkipToFinishLine;
 import org.model.moves.ForwardMove;
 import org.model.player.HumanPlayer;
-import org.online.rawnetwork.Connection;
-import org.online.rawnetwork.FaultyConnection;
-import org.online.rawnetwork.InMemoryConnection;
+import org.online.rawnetwork.*;
 
 import java.util.List;
 
@@ -66,9 +64,9 @@ class RemoteMatchTest
 
 			client.close();
 		}
-		catch(FaultyConnection _)
+		catch(FaultyConnection e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -102,9 +100,9 @@ class RemoteMatchTest
 
 			client.close();
 		}
-		catch(FaultyConnection _)
+		catch(FaultyConnection e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -297,9 +295,9 @@ class RemoteMatchTest
 			assertTrue(client3.shipAtCoordinate(player2Position).isEmpty());
 			assertTrue(client3.shipAtCoordinate(targetPosition).isPresent());
 		}
-		catch(FaultyConnection _)
+		catch(FaultyConnection e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -418,9 +416,9 @@ class RemoteMatchTest
 		{
 			sequence.walkThrough(host, client);
 		}
-		catch(FaultyConnection _)
+		catch(FaultyConnection e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 }

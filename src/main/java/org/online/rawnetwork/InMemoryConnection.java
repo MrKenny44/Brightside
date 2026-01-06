@@ -37,20 +37,6 @@ public class InMemoryConnection implements Connection
 	}
 
 	@Override
-	public Transmission readAwait() throws FaultyConnection
-	{
-		try
-		{
-			return inbound.take();
-		}
-		catch(InterruptedException e)
-		{
-			Thread.currentThread().interrupt();
-			throw new FaultyConnection(e);
-		}
-	}
-
-	@Override
 	public void write(String line) throws FaultyConnection
 	{
 		try

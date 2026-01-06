@@ -116,8 +116,13 @@ public class SocketConnection implements Connection
 	{
 		try
 		{
-			reader.close();
-			writer.close();
+			// Do NOT try to close the reader or writer here.
+			// For one, they are closed automatically when the socket is closed.
+			// But also, when you close the reader before the socket,
+			// any thread blocking on a read operation
+			// will continue to block.
+			// BUT it will no longer throw when the socket is then closed.
+			// So it can NEVER get out of that read.
 			socket.close();
 		}
 		catch(IOException e)

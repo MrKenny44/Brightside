@@ -14,7 +14,6 @@ public class MatchPanel extends JPanel implements Update
 {
 	private static final Gallery gallery = Gallery.galleryInstance();
 	private final transient MatchController controller;
-	private final Scoreboard scoreboard;
 	private final List<Update> children = new ArrayList<>();
 
 	private static final int UPDATE_FPS = 30;
@@ -29,7 +28,7 @@ public class MatchPanel extends JPanel implements Update
 		var southPanel = new SouthPanel(this, matchController);
 		var boardPanel = new BoardPanel(this, matchController);
 		var centerPanel = new CenterPanel(matchController, boardPanel);
-		scoreboard = new Scoreboard(matchController);
+		var scoreboard = new Scoreboard(matchController);
 
 		setLayout(new BorderLayout());
 

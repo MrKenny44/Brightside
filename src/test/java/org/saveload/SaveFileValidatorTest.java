@@ -60,9 +60,9 @@ class SaveFileValidatorTest
 			writer.flush();
 			assertFalse(saveFileValidator.validate(file));
 		}
-		catch (IOException _)
+		catch (IOException e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -74,9 +74,9 @@ class SaveFileValidatorTest
 			File txt = File.createTempFile("test", "txt");
 			assertFalse(saveFileValidator.validate(txt));
 		}
-		catch (IOException _)
+		catch (IOException e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -89,9 +89,9 @@ class SaveFileValidatorTest
 			writer.flush();
 			assertFalse(saveFileValidator.validate(file));
 		}
-		catch (IOException _)
+		catch (IOException e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -114,9 +114,9 @@ class SaveFileValidatorTest
 			writer.flush();
 			assertFalse(saveFileValidator.validate(file));
 		}
-		catch (IOException _)
+		catch (IOException e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -139,9 +139,9 @@ class SaveFileValidatorTest
 			writer.flush();
 			assertFalse(saveFileValidator.validate(file));
 		}
-		catch (IOException _)
+		catch (IOException e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 

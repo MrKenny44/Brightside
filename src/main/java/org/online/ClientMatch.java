@@ -187,6 +187,7 @@ public class ClientMatch implements MatchProxy
 			= deSerializer.serialize(
 				new CommandToPlayCard(playedCard, targets, assumptionHash),
 				CommandForHost.class);
+
 		connection.write(serializedCommand);
 
 		isKnownToBeStale = true;
@@ -296,7 +297,6 @@ public class ClientMatch implements MatchProxy
 	public void close() throws FaultyConnection
 	{
 		connection.close();
-		refreshRemote();
 	}
 
 	@Override

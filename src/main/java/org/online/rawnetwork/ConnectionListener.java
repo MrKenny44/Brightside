@@ -24,10 +24,13 @@ public class ConnectionListener implements Connection
 			{
 				try
 				{
-					Optional<Transmission> line;
-					while(!connection.isClosed() && (line = connection.read()).isPresent())
+					while(!connection.isClosed())
 					{
-						receivedMessages.put(line.get());
+						var received = connection.read();
+						if(received.isPresent())
+						{
+							receivedMessages.put(received.get());
+						}
 					}
 				}
 				catch(InterruptedException e)
@@ -51,12 +54,6 @@ public class ConnectionListener implements Connection
 	}
 
 	@Override
-	public Transmission readAwait() throws FaultyConnection
-	{
-		return connection.readAwait();
-	}
-
-	@Override
 	public void write(String line) throws FaultyConnection
 	{
 		throwAnyEncounteredException();
@@ -67,7 +64,7 @@ public class ConnectionListener implements Connection
 	public void close() throws FaultyConnection
 	{
 		// A detail to keep in mind here:
-		// closing the internal connection causes the thread above, blocking while reading it,
+		// closing the internal connection can cause the thread above, if blocking while reading it,
 		// to throw a FaultyConnection.
 		// So here, at first we...
 		throwAnyEncounteredException();

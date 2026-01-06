@@ -356,12 +356,4 @@ class MatchTest
 		assertTrue(testMatch.activePlayerIDs().contains(3));
 	}
 
-	/*
-
-	@Test
-	void if_a_player_forfeits_they_are_behind_the_last_player_who_finished()
-	{
-		fail();
-	}
-	 */
 }

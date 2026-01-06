@@ -20,9 +20,9 @@ class ConnectionTest
 			assertEquals("hi there", bob.read().orElseThrow().unwrapLine());
 			assertEquals(":)", alice.read().orElseThrow().unwrapLine());
 		}
-		catch(FaultyConnection _)
+		catch(FaultyConnection e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -39,9 +39,9 @@ class ConnectionTest
 			assertEquals("hi there", bob.read().orElseThrow().unwrapLine());
 			assertTrue(bob.read().isEmpty());
 		}
-		catch(FaultyConnection _)
+		catch(FaultyConnection e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -64,9 +64,9 @@ class ConnectionTest
 			assertTrue(bob.read().isEmpty());
 			alice.close();
 		}
-		catch(FaultyConnection _)
+		catch(FaultyConnection e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 
@@ -82,9 +82,9 @@ class ConnectionTest
 			alice.close();
 			bob.close();
 		}
-		catch(FaultyConnection _)
+		catch(FaultyConnection e)
 		{
-			fail();
+			fail(e);
 		}
 	}
 }
