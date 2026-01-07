@@ -56,7 +56,6 @@ public class MenuLobby extends JPanel
 
 		try
 		{
-			//Alle menschlichen Spieler minus Host
 			lobby = new Lobby(playerCount, "Host");
 			System.out.println(lobby.port());
 			updateTimer.start();
@@ -141,7 +140,7 @@ public class MenuLobby extends JPanel
 		JPanel title = new JPanel();
 		title.setLayout(new FlowLayout(FlowLayout.CENTER));
 		title.setOpaque(true);
-		JLabel titleLabel = new JLabel("Server Lobby");
+		JLabel titleLabel = new JLabel("Server-Lobby (Port: %s)".formatted(lobby.port()));
 		titleLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
 		title.add(titleLabel);
 		return title;

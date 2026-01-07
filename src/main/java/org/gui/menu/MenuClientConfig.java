@@ -215,8 +215,15 @@ public class MenuClientConfig extends JPanel
 		try
 		{
 			var ipAsText = ipText.getText().trim();
-			var ipAddress = Inet4Address.ofLiteral(ipAsText);
-			return Optional.of(ipAddress);
+			if(ipAsText.isEmpty())
+			{
+				return Optional.of(Inet4Address.ofLiteral("127.0.0.1"));
+			}
+			else
+			{
+				var ipAddress = Inet4Address.ofLiteral(ipAsText);
+				return Optional.of(ipAddress);
+			}
 		}
 		catch(IllegalArgumentException _)
 		{
