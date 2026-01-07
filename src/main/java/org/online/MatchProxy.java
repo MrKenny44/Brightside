@@ -18,6 +18,8 @@ import java.util.Optional;
 
 public interface MatchProxy extends AutoCloseable
 {
+	boolean isLocal();
+
 	int ownID();
 
 	void endTurn() throws FaultyConnection;

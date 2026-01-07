@@ -129,6 +129,11 @@ public class MatchController implements AutoCloseable
 		});
 	}
 
+	public boolean isLocal()
+	{
+		return match.isLocal();
+	}
+
 	public boolean isKnownToBeStale()
 	{
 		return match.isKnownToBeStale();

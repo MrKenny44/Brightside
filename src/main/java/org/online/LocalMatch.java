@@ -27,6 +27,12 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
+	public boolean isLocal()
+	{
+		return true;
+	}
+
+	@Override
 	public int ownID()
 	{
 		return currentTurnID();

@@ -78,12 +78,22 @@ public class NavigationPanel extends JPanel implements Update
 		transcriptToClipboard.addActionListener(_ -> transcriptToClipboard());
 		transcriptToClipboard.setVisible(false);
 
-		this.add(back);
-		this.add(save);
-		this.add(rules);
-		this.add(reverse);
-		this.add(endTurn);
-		this.add(transcriptToClipboard);
+		if(matchController.isLocal())
+		{
+			addAll(back, save, rules, reverse, endTurn, transcriptToClipboard);
+		}
+		else
+		{
+			addAll(back, rules, endTurn, transcriptToClipboard);
+		}
+	}
+
+	private void addAll(Component... components)
+	{
+		for(var component : components)
+		{
+			this.add(component);
+		}
 	}
 
 	private void transcriptToClipboard()

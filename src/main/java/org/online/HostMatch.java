@@ -53,6 +53,12 @@ public class HostMatch implements MatchProxy
 	}
 
 	@Override
+	public boolean isLocal()
+	{
+		return false;
+	}
+
+	@Override
 	public int ownID()
 	{
 		return ownID;
