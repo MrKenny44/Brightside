@@ -11,7 +11,6 @@ import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
 import org.online.rawnetwork.SocketConnection;
 import org.saveload.AutoSave;
-import org.util.T2;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,7 +23,7 @@ import static org.gui.assets.GameFonts.MENU_FONT;
 
 public class MenuClientConfig extends JPanel
 {
-
+	JTextField nameText;
 	JTextField ipText;
 	JTextField portText;
 	transient WindowManager windowManager;
@@ -146,11 +145,19 @@ public class MenuClientConfig extends JPanel
 	private JPanel configureInputPanel()
 	{
 		JPanel inputPanel = new JPanel();
-		inputPanel.setLayout(new GridLayout(5, 2));
+		inputPanel.setLayout(new GridLayout(6, 2));
 		inputPanel.setOpaque(false);
 
 
 		Layout.addEmptyCellsHorizontal(inputPanel,2);
+
+		JLabel nameLabel = new JLabel("Dein Name:");
+		nameLabel.setFont(gallery.getFont(MENU_FONT));
+		nameLabel.setForeground(Color.BLACK);
+		nameText = new JTextField();
+		nameText.setFont(gallery.getFont(MENU_FONT));
+		inputPanel.add(nameLabel);
+		inputPanel.add(nameText);
 
 		JLabel ipLabel = new JLabel("IP-Adresse:");
 		ipLabel.setFont(gallery.getFont(MENU_FONT));
@@ -177,6 +184,7 @@ public class MenuClientConfig extends JPanel
 	{
 		var ip = ipFromInputField();
 		var port = portFromInputField();
+		var name = nameText.getText();
 
 		if(ip.isEmpty() || port.isEmpty())
 		{
@@ -189,6 +197,17 @@ public class MenuClientConfig extends JPanel
 			);
 			return;
 		}
+		else if(name.isBlank())
+		{
+			JOptionPane.showMessageDialog(
+				this,
+				"Ungültige Eingabe.\n"
+				+ "Gib einen Namen ein, damit deine Mitspieler dich erkennen.",
+				"Fehler",
+				JOptionPane.WARNING_MESSAGE
+			);
+			return;
+		}
 
 		try
 		{
@@ -196,7 +215,7 @@ public class MenuClientConfig extends JPanel
 			var connection = new ConnectionListener(new SocketConnection(socket));
 			windowManager.startNewMatch(
 				new MatchController(
-					new ClientMatch("Testboi", connection),
+					new ClientMatch(name, connection),
 					new AutoSave()));
 		}
 		catch(IOException | FaultyConnection _)
