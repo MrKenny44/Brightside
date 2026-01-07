@@ -29,6 +29,7 @@ public class MenuLobby extends JPanel
 {
 	transient WindowManager windowManager;
 
+	private final int hostPlayerID;
 	private static final int MAX_LANE_SIZE = Setup.MAXIMUM_BOARD_LANE;
 
 	private JPanel settingsContainer;
@@ -48,15 +49,19 @@ public class MenuLobby extends JPanel
 		_ -> updateActivePlayerPanels());
 	private JPanel inputPanel;
 
-	public MenuLobby(WindowManager windowManager, Setup unfinishedSetup, int playerCount)
+	public MenuLobby(WindowManager windowManager, Setup unfinishedSetup, int totalPlayerCount)
 	{
 		this.windowManager = windowManager;
 		this.setOpaque(false);
 		this.unfinishedSetup = unfinishedSetup;
 
+		hostPlayerID = unfinishedSetup.nextPlayerID();
+		var host = new HumanPlayer(hostPlayerID, "Host");
+
 		try
 		{
-			lobby = new Lobby(playerCount, "Host");
+			lobby = new Lobby(totalPlayerCount - 1, hostPlayerID + 1)
+				.putHostWithoutConnection(host);
 			System.out.println(lobby.port());
 			updateTimer.start();
 		}
@@ -194,7 +199,7 @@ public class MenuLobby extends JPanel
 		activePlayerPanels.clear();
 		for(var player : players)
 		{
-			String id = Integer.toString(player.getPlayerID());
+			String id = Integer.toString(player.playerID());
 			String name = player.name();
 
 			activePlayerPanels.add(playerPanel(id, name));
@@ -238,11 +243,11 @@ public class MenuLobby extends JPanel
 		List<HumanPlayer> players = new ArrayList<>(lobby.playersConnected().keySet());
 
 		Match match = unfinishedSetup.withHumanPlayers(players).build();
-		HostMatch hostMatch = new HostMatch(match, 1);
+		HostMatch hostMatch = new HostMatch(match, hostPlayerID);
 
 		for(var connectedPlayer : lobby.playersConnected().entrySet())
 		{
-			var playerID = connectedPlayer.getKey().getPlayerID();
+			var playerID = connectedPlayer.getKey().playerID();
 			var connection = connectedPlayer.getValue();
 			hostMatch.connectToClient(playerID, connection);
 		}
@@ -254,7 +259,6 @@ public class MenuLobby extends JPanel
 		}
 		catch(FaultyConnection _)
 		{
-
 		}
 
 		windowManager.startNewMatch(new MatchController(hostMatch, new AutoSave()));
@@ -269,7 +273,6 @@ public class MenuLobby extends JPanel
 		}
 		catch(FaultyConnection _)
 		{
-
 		}
 
 		windowManager.showMenu(MenuType.MAIN);

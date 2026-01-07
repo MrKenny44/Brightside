@@ -110,14 +110,14 @@ public class Match implements MementoOriginator
 
 	public int currentTurnID()
 	{
-		return allPlayers.get(currentPlayerIndex).getPlayerID();
+		return allPlayers.get(currentPlayerIndex).playerID();
 	}
 
 	private void moveFromActiveToWinners(List<Integer> playerIDs)
 	{
 		for(int i=0; i<allPlayers.size(); i++)
 		{
-			if(playerIDs.contains(allPlayers.get(i).getPlayerID()))
+			if(playerIDs.contains(allPlayers.get(i).playerID()))
 			{
 				activePlayers.remove((Integer) i);
 				winners.add(i);
@@ -129,7 +129,7 @@ public class Match implements MementoOriginator
 	{
 		for(int i = 0; i <allPlayers.size(); i++)
 		{
-			if(allPlayers.get(i).getPlayerID() == playerID)
+			if(allPlayers.get(i).playerID() == playerID)
 			{
 				activePlayers.remove((Integer) i);
 				forfeitedPlayers.add(i);
@@ -223,7 +223,7 @@ public class Match implements MementoOriginator
 	{
 		for(int i = 0; i < allPlayers.size(); i++)
 		{
-			if(allPlayers.get(i).getPlayerID() == playerID)
+			if(allPlayers.get(i).playerID() == playerID)
 			{
 				return i;
 			}
@@ -244,12 +244,12 @@ public class Match implements MementoOriginator
 
 	public List<Integer> activePlayerIDs()
 	{
-		return activePlayers.stream().map(index -> allPlayers.get(index).getPlayerID()).toList();
+		return activePlayers.stream().map(index -> allPlayers.get(index).playerID()).toList();
 	}
 
 	public List<Integer> winnerIDs()
 	{
-		return winners.stream().map(index -> allPlayers.get(index).getPlayerID()).toList();
+		return winners.stream().map(index -> allPlayers.get(index).playerID()).toList();
 	}
 
 	public List<Card> startingLoadout()

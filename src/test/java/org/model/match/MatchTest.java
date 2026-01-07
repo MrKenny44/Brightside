@@ -299,7 +299,7 @@ class MatchTest
 	void an_active_player_can_be_found_by_their_id()
 	{
 		Player actualPlayer = match.currentPlayer();
-		assertEquals(match.currentTurnID(), actualPlayer.getPlayerID());
+		assertEquals(match.currentTurnID(), actualPlayer.playerID());
 	}
 
 	@Test

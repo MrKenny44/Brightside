@@ -1,11 +1,7 @@
 package org.model.player;
 
-import org.model.moves.IncompleteMove;
 import org.model.match.Match;
 import org.model.player.strategy.BotEstimation;
-import org.util.T2;
-
-import java.util.List;
 
 /**
  * <p>Ein ComputerPlayer definiert die Schnittstelle eines {@link Player},
@@ -23,6 +19,4 @@ public interface ComputerPlayer extends Player
 	 */
     BotEstimation getOptimalMoves(Match match);
 
-
-    void setID(int id);
 }

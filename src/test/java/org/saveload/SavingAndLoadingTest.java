@@ -1,12 +1,10 @@
 package org.saveload;
 
 import org.controller.MatchController;
-import org.de_serialization.DeSerializer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
-import org.model.match.Match;
 import org.model.match.Setup;
 
 import java.util.HashMap;
@@ -45,7 +43,7 @@ class SavingAndLoadingTest
 	@Test
 	void current_player_should_stay_the_same_after_saving_and_loading()
 	{
-		assertEquals(matchBeforeLoad.currentPlayer().getPlayerID(), matchAfterLoad.currentPlayer().getPlayerID());
+		assertEquals(matchBeforeLoad.currentPlayer().playerID(), matchAfterLoad.currentPlayer().playerID());
 	}
 
 	@Test

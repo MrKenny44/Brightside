@@ -81,8 +81,8 @@ public class BrightsideFormatter
 	{
 		var currentPlayer = matchController.currentPlayer();
 		return currentPlayer.isHuman()
-			? "Spieler S%s".formatted(currentPlayer.getPlayerID())
-			: "Computer S%s".formatted(currentPlayer.getPlayerID());
+			? "Spieler S%s".formatted(currentPlayer.playerID())
+			: "Computer S%s".formatted(currentPlayer.playerID());
 	}
 
 	public String describeCurrentPlayerThinking()

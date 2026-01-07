@@ -111,7 +111,7 @@ public class ComputerPlayerSimulation
         for (Player player : selectedComputerPlayers)
         {
 
-            int playerId = player.getPlayerID();
+            int playerId = player.playerID();
             int turn = 1;
 
             for (TurnStatistics stats : statistics.statisticsList(playerId))
@@ -239,7 +239,7 @@ public class ComputerPlayerSimulation
         int rows = 0;
         for(Player player : selectedComputerPlayers)
         {
-            rows += statistics.statisticsList(player.getPlayerID()).size();
+            rows += statistics.statisticsList(player.playerID()).size();
         }
         return rows;
     }

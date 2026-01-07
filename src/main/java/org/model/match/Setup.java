@@ -91,6 +91,11 @@ public class Setup
         return new Match(startingLoadout, players, board, currentPlayer);
     }
 
+    public int nextPlayerID()
+	{
+		return nextPlayerID;
+	}
+
     /**
      * Legt den Kartensatz fest, mit dem alle Spieler beginnen.
      *
@@ -192,22 +197,27 @@ public class Setup
 		return this;
 	}
 
+	public Setup withHumanPlayers(HumanPlayer... playersToAdd)
+	{
+		return this.withHumanPlayers(Arrays.asList(playersToAdd));
+	}
+
 	/**
 	 * Legt bestimmte Spieler fest, die am Spiel teilnehmen.
 	 *
-	 * @param players Liste an menschlichen Spielern
+	 * @param playersToAdd Liste an menschlichen Spielern
 	 * @return Setup Build Komponente
 	 */
-	public Setup withHumanPlayers(List<HumanPlayer> players)
+	public Setup withHumanPlayers(List<HumanPlayer> playersToAdd)
 	{
-		this.players.addAll(players);
+		players.addAll(playersToAdd);
 		advanceToNextUnusedID();
 		return this;
 	}
 
 	public Setup withComputerPlayers(ComputerPlayer... bots)
 	{
-		return withComputerPlayers(Arrays.asList(bots));
+		return this.withComputerPlayers(Arrays.asList(bots));
 	}
 
 	/**
@@ -220,7 +230,7 @@ public class Setup
 	{
 		for(var bot : computerPlayers)
 		{
-			bot.setID(nextPlayerID);
+			bot.setPlayerID(nextPlayerID);
 			players.add(bot);
 			advanceToNextUnusedID();
 		}
@@ -232,7 +242,7 @@ public class Setup
 		int[] ids = new int[players.size()];
 		for (int i = 0; i < players.size(); i++)
 		{
-			ids[i] = players.get(i).getPlayerID();
+			ids[i] = players.get(i).playerID();
 		}
 		return ids;
 	}
@@ -277,7 +287,7 @@ public class Setup
 	private void advanceToNextUnusedID()
 	{
 		nextPlayerID = players.stream()
-			.map(Player::getPlayerID)
+			.map(Player::playerID)
 			.max(Comparator.comparingInt(a -> a))
 			.map((highestUsed -> highestUsed + 1))
 			.orElse(PLAYER_ID_START);

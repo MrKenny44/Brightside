@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 
 import org.model.cards.*;
 import org.model.player.ClosedBot;
-import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
 import org.model.player.strategy.MaximizeGain;
@@ -140,7 +139,7 @@ class SetupTest
 				.withStartingPlayer(setup.players.get(1))
 				.withStartingPlayer(p).build();
 
-		assertEquals(p.getPlayerID(), match.currentTurnID());
+		assertEquals(p.playerID(), match.currentTurnID());
 	}
 
 	@Test
@@ -169,7 +168,7 @@ class SetupTest
 	void after_shuffling_of_players_list_starting_player_is_first_in_list()
 	{
 		Match match = setup.withHumanPlayers(5).build();
-		assertEquals(match.currentTurnID(), match.startingPlayerOrder().getFirst().getPlayerID());
+		assertEquals(match.currentTurnID(), match.startingPlayerOrder().getFirst().playerID());
 	}
 
 	@Test
@@ -190,7 +189,7 @@ class SetupTest
 			.withTurnOrderMixed(false)
 			.withTurnOrderKeptTopToBottom(true)
 			.build();
-		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::getPlayerID).toList());
+		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::playerID).toList());
 	}
 
 	@Test
@@ -205,7 +204,7 @@ class SetupTest
 				new ClosedBot(0, new MaximizeGain()),
 				new ClosedBot(0, new MaximizeGain()))
 			.build();
-		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::getPlayerID).toList());
+		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::playerID).toList());
 	}
 
 	@Test
@@ -224,6 +223,6 @@ class SetupTest
 				new ClosedBot(0, new MaximizeGain()), // 7
 				new ClosedBot(0, new MaximizeGain())) // 8
 			.build();
-		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::getPlayerID).toList());
+		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::playerID).toList());
 	}
 }

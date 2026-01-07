@@ -298,7 +298,7 @@ public class BoardStatisticsTest
 
 		MatchController controller = new MatchController(match, new DummyPersistence(), 0);
 		stats = controller.boardStatistics();
-		int startingID = player.getPlayerID();
+		int startingID = player.playerID();
 		controller.startMatch();
 
 		while(controller.currentPlayerIsComputer())

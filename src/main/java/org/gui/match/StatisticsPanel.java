@@ -105,7 +105,7 @@ public class StatisticsPanel extends JPanel
 		AccumulatedStatistics accumulatedStatistics = boardStatistics.ongoingStatistics();
 		for(Player player : controller.allPlayers())
 		{
-			int playerID = player.getPlayerID();
+			int playerID = player.playerID();
 			Object[] stat = new Object[numberOfCols];
 			stat[PLACE.ordinal()] = accumulatedStatistics.finalPlace(playerID);
 			stat[NAME.ordinal()] = player.name();

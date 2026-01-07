@@ -42,12 +42,18 @@ public class ClosedBot implements ComputerPlayer
     }
 
     @Override
-    public int getPlayerID()
+    public int playerID()
     {
         return playerID;
     }
 
-    @Override
+	@Override
+	public void setPlayerID(int playerID)
+	{
+		this.playerID = playerID;
+	}
+
+	@Override
     public Loadout loadout()
     {
         return loadout;
@@ -112,10 +118,4 @@ public class ClosedBot implements ComputerPlayer
 	{
 		return true;
 	}
-
-	@Override
-    public void setID(int id)
-    {
-        this.playerID = id;
-    }
 }

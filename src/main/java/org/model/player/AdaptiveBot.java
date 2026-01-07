@@ -53,18 +53,18 @@ public class AdaptiveBot implements ComputerPlayer
     }
 
     @Override
-    public void setID(int id)
-    {
-        this.playerID = id;
-    }
-
-    @Override
-    public int getPlayerID()
+    public int playerID()
     {
         return playerID;
     }
 
-    @Override
+	@Override
+	public void setPlayerID(int playerID)
+	{
+		this.playerID = playerID;
+	}
+
+	@Override
     public Loadout loadout()
     {
         return loadout;

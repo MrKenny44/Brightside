@@ -7,7 +7,7 @@ import java.util.List;
 
 public class HumanPlayer implements Player
 {
-    private final int playerID;
+    private int playerID;
     private Loadout loadout;
     private String name;
 
@@ -28,12 +28,18 @@ public class HumanPlayer implements Player
     	this(playerID, "Spieler " + playerID);
     }
 
-    public int getPlayerID()
+    public int playerID()
     {
         return playerID;
     }
 
-    public Loadout loadout()
+	@Override
+	public void setPlayerID(int playerID)
+	{
+		this.playerID = playerID;
+	}
+
+	public Loadout loadout()
     {
         return loadout;
     }

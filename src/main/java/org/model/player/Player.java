@@ -7,7 +7,9 @@ import java.util.List;
 
 public interface Player
 {
-    int getPlayerID();
+    int playerID();
+
+    void setPlayerID(int playerID);
 
     Loadout loadout();
 
