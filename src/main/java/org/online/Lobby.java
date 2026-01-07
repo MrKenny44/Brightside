@@ -24,6 +24,12 @@ public class Lobby implements AutoCloseable
 	private final Map<HumanPlayer, Connection> playersConnected = new HashMap<>();
 	private final DeSerializer deSerializer = new DeSerializer();
 
+	public Lobby(int maxPlayersTotal, String nameForID1) throws FaultyConnection
+	{
+		this(maxPlayersTotal);
+		playersConnected.put(new HumanPlayer(1, nameForID1), null);
+	}
+
 	public Lobby(int maxPlayers) throws FaultyConnection
 	{
 		try

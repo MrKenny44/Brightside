@@ -42,11 +42,13 @@ public class HostMatch implements MatchProxy
 
 	public HostMatch connectToClient(int clientPlayerId, Connection connection)
 	{
-		clients.put(clientPlayerId, connection);
-		clientsAreStale = true;
+		if(clientPlayerId != ownID)
+		{
+			clients.put(clientPlayerId, connection);
+			clientsAreStale = true;
 
-		refreshRemote();
-
+			refreshRemote();
+		}
 		return this;
 	}
 

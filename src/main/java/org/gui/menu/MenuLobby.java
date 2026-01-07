@@ -57,7 +57,7 @@ public class MenuLobby extends JPanel
 		try
 		{
 			//Alle menschlichen Spieler minus Host
-			lobby = new Lobby(playerCount - 1);
+			lobby = new Lobby(playerCount, "Host");
 			System.out.println(lobby.port());
 			updateTimer.start();
 		}
@@ -237,11 +237,9 @@ public class MenuLobby extends JPanel
 	{
 		updateTimer.stop();
 		List<HumanPlayer> players = new ArrayList<>(lobby.playersConnected().keySet());
-		HumanPlayer host = new HumanPlayer(players.size() + 1, "Host");
-		players.add(host);
 
 		Match match = unfinishedSetup.withHumanPlayers(players).build();
-		HostMatch hostMatch = new HostMatch(match,players.size());
+		HostMatch hostMatch = new HostMatch(match, 1);
 
 		for(var connectedPlayer : lobby.playersConnected().entrySet())
 		{
