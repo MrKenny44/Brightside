@@ -7,6 +7,7 @@ import org.model.cards.*;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
+import org.model.player.Player;
 import org.model.player.strategy.MaximizeGain;
 
 import java.util.ArrayList;
@@ -155,11 +156,12 @@ class SetupTest
 	@Test
 	void adding_computer_players_adds_them_to_players_list()
 	{
-		List<ComputerPlayer> computerPlayers = new ArrayList<>();
-		computerPlayers.add(new ClosedBot(1000, new MaximizeGain()));
-		computerPlayers.add(new ClosedBot(1001, new MaximizeGain()));
-
-		Match match = setup.withHumanPlayers(2).withComputerPlayers(computerPlayers).build();
+		Match match = setup
+			.withHumanPlayers(2)
+			.withComputerPlayers(
+				new ClosedBot(1000, new MaximizeGain()),
+				new ClosedBot(1001, new MaximizeGain()))
+			.build();
 		assertEquals(4, match.startingPlayerOrder().size());
 	}
 
@@ -177,5 +179,51 @@ class SetupTest
                 .withHumanPlayers(20)
                 .build();
 		assertEquals(match.startingPlayerOrder().size(), match.board().maxLane());
+	}
+
+	@Test
+	void when_adding_human_players_by_amount_they_will_have_ascending_IDs_starting_at_1()
+	{
+		var expectedIDs = List.of(1, 2, 3);
+		Match match = new Setup()
+			.withHumanPlayers(3)
+			.withTurnOrderMixed(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.build();
+		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::getPlayerID).toList());
+	}
+
+	@Test
+	void when_adding_computer_players_they_will_have_ascending_IDs_starting_at_1()
+	{
+		var expectedIDs = List.of(1, 2, 3);
+		Match match = new Setup()
+			.withTurnOrderMixed(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.withComputerPlayers(
+				new ClosedBot(0, new MaximizeGain()),
+				new ClosedBot(0, new MaximizeGain()),
+				new ClosedBot(0, new MaximizeGain()))
+			.build();
+		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::getPlayerID).toList());
+	}
+
+	@Test
+	void when_adding_human_players_by_amount_and_also_adding_computer_players_in_any_order_they_will_have_ascending_IDs_starting_at_1()
+	{
+		var expectedIDs = List.of(1, 2, 3, 4, 5, 6, 7, 8);
+		Match match = new Setup()
+			.withTurnOrderMixed(false)
+			.withTurnOrderKeptTopToBottom(true)
+			.withHumanPlayers(2) // 1, 2
+			.withComputerPlayers(
+				new ClosedBot(0, new MaximizeGain()), // 3
+				new ClosedBot(0, new MaximizeGain())) // 4
+			.withHumanPlayers(2) // 5, 6
+			.withComputerPlayers(
+				new ClosedBot(0, new MaximizeGain()), // 7
+				new ClosedBot(0, new MaximizeGain())) // 8
+			.build();
+		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::getPlayerID).toList());
 	}
 }

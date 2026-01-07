@@ -321,17 +321,12 @@ public class ConsoleUI
 
 	private Match match1Pvs3CPU()
 	{
-		List<ComputerPlayer> bots
-			= List.of
-			(
-				new ClosedBot(new MaximizeGain()),
-				new ClosedBot(new MaximizeGain()),
-				new ClosedBot(new MaximizeGain())
-			);
-
 		return new Setup()
 			.withHumanPlayers(1)
-			.withComputerPlayers(bots)
+			.withComputerPlayers(
+				new ClosedBot(new MaximizeGain()),
+				new ClosedBot(new MaximizeGain()),
+				new ClosedBot(new MaximizeGain()))
 			.withRockSpawner(new MeanRockSpawner())
 			.build();
 	}

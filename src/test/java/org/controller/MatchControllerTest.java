@@ -158,12 +158,10 @@ class MatchControllerTest
 	void if_computer_player_is_starting_player_controller_automatically_handles_its_moves_and_ends_turn_afterwards()
 	{
 		ComputerPlayer cpu = new ClosedBot(42, new MaximizeGain());
-		List<ComputerPlayer> players = new ArrayList<>();
-		players.add(cpu);
 		matchController = new MatchController(
 			new Setup()
 				.withHumanPlayers(1)
-				.withComputerPlayers(players)
+				.withComputerPlayers(cpu)
 				.withStartingPlayer(cpu)
 				.build(),
 			new DummyPersistence(),

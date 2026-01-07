@@ -9,7 +9,7 @@ public class HumanPlayer implements Player
 {
     private final int playerID;
     private Loadout loadout;
-    private String name = "NO_NAME";
+    private String name;
 
 	public HumanPlayer(int playerID, String name)
 	{
@@ -19,13 +19,13 @@ public class HumanPlayer implements Player
 
     public HumanPlayer(int playerID, Loadout loadout)
     {
+    	this(playerID);
         this.loadout = loadout;
-        this.playerID = playerID;
     }
 
     public HumanPlayer(int playerID)
     {
-        this.playerID = playerID;
+    	this(playerID, "Spieler " + playerID);
     }
 
     public int getPlayerID()

@@ -183,11 +183,11 @@ public class Setup
 	 */
 	public Setup withHumanPlayers(int playerCount)
 	{
-		for (int i = 1; i <= playerCount; i++)
+		for(int i = 1; i <= playerCount; i++)
 		{
 			Player p = new HumanPlayer(nextPlayerID);
-			p.setName(getDefaultPlayerName(nextPlayerID++));
 			players.add(p);
+			advanceToNextUnusedID();
 		}
 		return this;
 	}
@@ -201,8 +201,13 @@ public class Setup
 	public Setup withHumanPlayers(List<HumanPlayer> players)
 	{
 		this.players.addAll(players);
-		nextPlayerID = players.size() +1;
+		advanceToNextUnusedID();
 		return this;
+	}
+
+	public Setup withComputerPlayers(ComputerPlayer... bots)
+	{
+		return withComputerPlayers(Arrays.asList(bots));
 	}
 
 	/**
@@ -213,8 +218,12 @@ public class Setup
 	 */
 	public Setup withComputerPlayers(List<ComputerPlayer> computerPlayers)
 	{
-		insertComputerPlayerIDs(computerPlayers);
-		players.addAll(computerPlayers);
+		for(var bot : computerPlayers)
+		{
+			bot.setID(nextPlayerID);
+			players.add(bot);
+			advanceToNextUnusedID();
+		}
 		return this;
 	}
 
@@ -226,11 +235,6 @@ public class Setup
 			ids[i] = players.get(i).getPlayerID();
 		}
 		return ids;
-	}
-
-	private String getDefaultPlayerName(int id)
-	{
-		return "Spieler " + id;
 	}
 
 	private List<Card> getDefaultDeck()
@@ -270,13 +274,13 @@ public class Setup
 		return new GameBoard(MINIMUM_BOARD_LANE, MINIMUM_BOARD_PROGRESS);
 	}
 
-	private void insertComputerPlayerIDs(List<ComputerPlayer> players)
+	private void advanceToNextUnusedID()
 	{
-		for (ComputerPlayer p : players)
-		{
-			p.setID(nextPlayerID);
-			nextPlayerID++;
-		}
+		nextPlayerID = players.stream()
+			.map(Player::getPlayerID)
+			.max(Comparator.comparingInt(a -> a))
+			.map((highestUsed -> highestUsed + 1))
+			.orElse(PLAYER_ID_START);
 	}
 
 }

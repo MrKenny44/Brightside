@@ -1,5 +1,6 @@
 package org.controller;
 
+import org.de_serialization.DeSerializer;
 import org.memento.Caretaker;
 import org.model.board.Coordinate;
 import org.model.board.stats.BoardStatistics;
@@ -105,6 +106,7 @@ public class MatchController implements AutoCloseable
 
 	public void startMatch()
 	{
+		System.out.println(new DeSerializer().serialize(match.allPlayers(), List.class));
 		scheduleComputerPlayer();
 	}
 

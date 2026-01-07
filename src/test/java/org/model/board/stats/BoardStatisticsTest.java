@@ -292,7 +292,7 @@ public class BoardStatisticsTest
 			.withStartingCards(List.of(new ForwardOne(), new ForwardTwo()))
 			.withRockSpawner(new InactiveRockSpawner())
 			.withHumanPlayers(1)
-			.withComputerPlayers(List.of(player))
+			.withComputerPlayers(player)
 			.withStartingPlayer(player)
 			.build();
 
@@ -508,7 +508,7 @@ public class BoardStatisticsTest
 			.withStartingCards(List.of(new ForwardOne()))
 			.withRockSpawner(new InactiveRockSpawner())
 			.withHumanPlayers(1)
-			.withComputerPlayers(List.of(player))
+			.withComputerPlayers(player)
 			.withStartingPlayer(player)
 			.build();
 
@@ -1534,7 +1534,7 @@ public class BoardStatisticsTest
 		if(withStartingBot)
 		{
 			ComputerPlayer player = new ClosedBot(strategy);
-			setup.withComputerPlayers(List.of(player))
+			setup.withComputerPlayers(player)
 				.withHumanPlayers(1)
 				.withStartingPlayer(player);
 		}
