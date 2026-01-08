@@ -197,8 +197,8 @@ public class GameBoard implements Board
 			}
 			else if(obstacleAt(target).isPresent())
 			{
-				boardStatistics().incrementMovement(playerID, origin, target);
-				boardStatistics().addPosition(playerID, target);
+				boardStatistics.incrementMovement(playerID, origin, target);
+				boardStatistics.addPosition(playerID, target);
 				return result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -206,8 +206,8 @@ public class GameBoard implements Board
 			else
 			{
 				Coordinate finalOrigin = origin;
-				boardStatistics().incrementMovement(playerID, finalOrigin, target);
-				boardStatistics().addPosition(playerID, target);
+				boardStatistics.incrementMovement(playerID, finalOrigin, target);
+				boardStatistics.addPosition(playerID, target);
 				result = result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -236,7 +236,7 @@ public class GameBoard implements Board
 		}
 		else
 		{
-			boardStatistics().incrementMovement(playerID, origin, target);
+			boardStatistics.incrementMovement(playerID, origin, target);
 			return this
 				.clear(origin)
 				.placeEntity(target, movedShip);
@@ -275,7 +275,7 @@ public class GameBoard implements Board
 			var origin = originAndShip.e1();
 			var movedShip = originAndShip.e2();
 
-			boardStatistics().incrementMovement(id, origin, target);
+			boardStatistics.incrementMovement(id, origin, target);
 			clear(origin);
 			placeEntity(target, movedShip);
 		}
@@ -304,9 +304,9 @@ public class GameBoard implements Board
 			if(hitShip.isPresent())
 			{
 				hitShipId = Optional.of(hitShip.get().playerID());
-				boardStatistics().incrementHitsOnShips(id);
-				boardStatistics().incrementTargetedByShips(hitShip.get().playerID());
-				boardStatistics().appendToHitSequence(id, hitShip.get().playerID());
+				boardStatistics.incrementHitsOnShips(id);
+				boardStatistics.incrementTargetedByShips(hitShip.get().playerID());
+				boardStatistics.appendToHitSequence(id, hitShip.get().playerID());
 				break;
 			}
 		}
@@ -422,7 +422,7 @@ public class GameBoard implements Board
 		{
 			clear(origin);
 			placeEntity(target, movingShip);
-			boardStatistics().incrementMovement(id, origin, target);
+			boardStatistics.incrementMovement(id, origin, target);
 		}
 
 		return this;
@@ -466,9 +466,9 @@ public class GameBoard implements Board
 			moveShip(targetID, rammingDirection);
 			moveShip(id, rammingDirection.opposite());
 
-			boardStatistics().incrementHitsOnShips(id);
-			boardStatistics().incrementTargetedByShips(targetID);
-			boardStatistics().appendToHitSequence(id, targetID);
+			boardStatistics.incrementHitsOnShips(id);
+			boardStatistics.incrementTargetedByShips(targetID);
+			boardStatistics.appendToHitSequence(id, targetID);
 		}
 
 		return this;
@@ -513,9 +513,9 @@ public class GameBoard implements Board
 			moveShip(id, ownMovement);
 			moveShip(targetID, victimMovement);
 
-			boardStatistics().incrementHitsOnShips(id);
-			boardStatistics().incrementTargetedByShips(targetID);
-			boardStatistics().appendToHitSequence(id, targetID);
+			boardStatistics.incrementHitsOnShips(id);
+			boardStatistics.incrementTargetedByShips(targetID);
+			boardStatistics.appendToHitSequence(id, targetID);
 		}
 
 		return this;
@@ -574,7 +574,7 @@ public class GameBoard implements Board
 			if(isOnFinishLine(placedShipID) && !winners.contains(placedShipID))
 			{
 				winners.add(placedShipID);
-				boardStatistics().setFinalPlace(placedShipID, winners.size());
+				boardStatistics.setFinalPlace(placedShipID, winners.size());
 				var shipPosition = findShip(placedShipID).e1();
 				this.clear(shipPosition);
 			}
@@ -632,7 +632,7 @@ public class GameBoard implements Board
 			}
 		}
 
-		boardStatistics().resolveCollisionStatistics(collision, placedEntity, preexistingEntity);
+		boardStatistics.resolveCollisionStatistics(collision, placedEntity, preexistingEntity);
 		return this;
 	}
 
@@ -679,10 +679,10 @@ public class GameBoard implements Board
 
 		minesWithPositions.forEach(entry ->
 		{
-			boardStatistics().setDriftingOperation(true);
+			boardStatistics.setDriftingOperation(true);
 			Coordinate newCoord = Direction.BACKWARD.appliedTo(entry.getKey());
 			placeEntity(newCoord, entry.getValue());
-			boardStatistics().setDriftingOperation(false);
+			boardStatistics.setDriftingOperation(false);
 		});
 
 		return this;
