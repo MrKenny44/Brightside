@@ -207,7 +207,8 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public List<IncompleteMove> selectBotMoves()
 	{
-		return match.selectBotMoves();
+		// The client is not responsible for calculating bot moves.
+		return List.of();
 	}
 
 	@Override

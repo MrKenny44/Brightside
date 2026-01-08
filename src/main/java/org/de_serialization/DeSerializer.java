@@ -13,12 +13,14 @@ import org.online.CommandForClient;
 import org.online.CommandForHost;
 
 import java.io.Reader;
+import java.util.Optional;
 
 public class DeSerializer
 {
 	private final Gson gson
 		= new GsonBuilder()
 				.enableComplexMapKeySerialization()
+				.registerTypeAdapter(Optional.class, new OptionalDeSerializer<>())
 				.registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
 				.registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
 				.registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())

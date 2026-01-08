@@ -106,7 +106,6 @@ public class MatchController implements AutoCloseable
 
 	public void startMatch()
 	{
-		System.out.println(new DeSerializer().serialize(match.allPlayers(), List.class));
 		scheduleComputerPlayer();
 	}
 
