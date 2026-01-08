@@ -1,5 +1,6 @@
 package org.model.player.strategy.move_tree;
 
+import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;
 import org.model.match.MatchSimulation;
 import org.model.moves.Move;
@@ -45,6 +46,7 @@ public class MoveTree
     {
         this.root = new MoveTreeNode(null);
         this.root.setScore(0);
+        this.root.setEndPosition(new Coordinate(-1,-1));
         this.highestScoreNode = root;
         this.strategy = botStrategy;
         this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;

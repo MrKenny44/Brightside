@@ -90,11 +90,9 @@ public class MoveTreeNode
         }
         else
         {
-            return move.chosenCard().get().getClass().getSimpleName() + "\n"
-                + Arrays.toString(move.targets()) + "\n"
-                + score;
+            return move.chosenCard().get().getClass().getSimpleName() + " "
+                + Arrays.toString(move.targets()) + " " + score;
         }
-
     }
 
 }

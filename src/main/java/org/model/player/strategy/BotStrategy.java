@@ -35,6 +35,10 @@ public interface BotStrategy
 		List<IncompleteMove> moves = moveTree.findSmartestMoves();
 		int score = moveTree.highestScoreNode().score();
 		Coordinate endPosition = moveTree.highestScoreNode().endPosition();
+		if(endPosition == null)
+		{
+			endPosition = match.currentPlayerPosition();
+		}
 		return new BotEstimation(score, moves, endPosition);
 	}
 

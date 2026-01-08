@@ -163,4 +163,6 @@ public class HeuristicEvaluation
     		&& current.getWinnerIDs().size() > previous.getWinnerIDs().size();
     }
 
+
+
 }
