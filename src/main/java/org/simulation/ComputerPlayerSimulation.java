@@ -145,7 +145,7 @@ public class ComputerPlayerSimulation
         set(row, BWD_MOVEMENTS, stats.backwardsMovements());
         set(row, SWD_MOVEMENTS, stats.sidewaysMovements());
         set(row, PATH_WALKED, stats.pathWalked());
-        set(row, EXPECTED_POSITION_AFTER_TURN,
+        set(row, EXPECTED_END_POSITION,
             coordinateFormatter(stats.expectedEndPosition()), "[]");
         set(row, ACTUAL_END_POSITION,
             coordinateFormatter(stats.endPosition()), "[]");
