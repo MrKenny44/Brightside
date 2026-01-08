@@ -551,6 +551,10 @@ public class GameBoard implements Board
 		else if(at(position).isEmpty())
 		{
 			boardLayout.put(position, placedEntity);
+			if(placedEntity.isShip()) {
+				var shipID = ((Ship) placedEntity).playerID();
+				boardStatistics.addPosition(shipID, position);
+			}
 			return tryMoveToWinnerList(placedEntity);
 		}
 		else

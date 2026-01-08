@@ -522,7 +522,7 @@ public class BoardStatisticsTest
 			controller.refreshBots();
 		}
 
-		assertNotNull(stats.playerStats.get(playerID).getFirst().expectedPositionAfterTurn());
+		assertNotNull(stats.playerStats.get(playerID).getFirst().expectedEndPosition());
 	}
 
 	/// riskLevel

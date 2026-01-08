@@ -145,8 +145,11 @@ public class ComputerPlayerSimulation
         set(row, BWD_MOVEMENTS, stats.backwardsMovements());
         set(row, SWD_MOVEMENTS, stats.sidewaysMovements());
         set(row, PATH_WALKED, stats.pathWalked());
-        /*set(row, EXPECTED_POSITION_AFTER_TURN,
-            coordinateFormatter(stats.expectedPositionAfterTurn()), "[]");*/
+        set(row, EXPECTED_POSITION_AFTER_TURN,
+            coordinateFormatter(stats.expectedEndPosition()), "[]");
+        set(row, ACTUAL_END_POSITION,
+            coordinateFormatter(stats.endPosition()), "[]");
+
 
         set(row, ACTIVE_MINES_ON_SHIPS, stats.activeMineOnShip());
         set(row, ACTIVE_MINES_ON_ROCKS, stats.activeMineOnRock());

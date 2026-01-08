@@ -46,6 +46,7 @@ public enum StatisticColumn
 	POSITIONS,
 	HIT_SEQUENCE,
 	EXPECTED_POSITION_AFTER_TURN,
+	ACTUAL_END_POSITION
 	;
 
 	/* average ranking during match

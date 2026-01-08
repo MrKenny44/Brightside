@@ -16,8 +16,11 @@ public class TurnStatistics
 	List<Coordinate> positions; 			// positions after each movement in order
 	List<Integer> hitSequence; 				// sequence of opponent ids in turn
 
-	/* Bot Statistic */
-	Coordinate expectedPositionAfterTurn; 	// expected position of bot at end of turn
+	/* Bot Statistic */						// expected position of bot at end of turn
+	Coordinate expectedPositionAfterTurn = new Coordinate(-1,-1);
+
+	// actual endposition at end of turn
+	Coordinate endPosition = new Coordinate(-1,-1);
 
 	int[] singleStatBuffer;					// collection of all StatisticIndex types
 
@@ -50,9 +53,14 @@ public class TurnStatistics
 		return positions;
 	}
 
-	public Coordinate expectedPositionAfterTurn()
+	public Coordinate expectedEndPosition()
 	{
 		return expectedPositionAfterTurn;
+	}
+
+	public Coordinate endPosition()
+	{
+		return endPosition;
 	}
 
 	public int handSize()
