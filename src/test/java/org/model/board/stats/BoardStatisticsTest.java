@@ -494,7 +494,8 @@ public class BoardStatisticsTest
 
 		szenario.skipRound(playerID);
 		szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
-		assertEquals(4, stats.currentStatOf(playerID).positions().size());
+		// start pos + 4 fwd + 2 fwd
+		assertEquals(7, stats.currentStatOf(playerID).positions().size());
 
 	}
 

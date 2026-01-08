@@ -104,7 +104,6 @@ public class GameBoard implements Board
 			int idOfPlacedShip = players[i];
 			Coordinate startingPosition = new Coordinate(lane, 1);
 			placeEntity(startingPosition, new Ship(idOfPlacedShip));
-			boardStatistics.addPosition(idOfPlacedShip, startingPosition);
 		}
 
 		rockSpawner.prepareRocks(this);
@@ -551,7 +550,8 @@ public class GameBoard implements Board
 		else if(at(position).isEmpty())
 		{
 			boardLayout.put(position, placedEntity);
-			if(placedEntity.isShip()) {
+			if(placedEntity.isShip())
+			{
 				var shipID = ((Ship) placedEntity).playerID();
 				boardStatistics.addPosition(shipID, position);
 			}

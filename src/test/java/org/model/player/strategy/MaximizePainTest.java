@@ -1,10 +1,5 @@
 package org.model.player.strategy;
 
-import org.model.board.GameBoard;
-import org.model.board.InactiveRockSpawner;
-import org.model.entities.Ship;
-import org.model.match.Loadout;
-import org.model.match.Match;
 import org.model.moves.IncompleteMove;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,9 +10,7 @@ import org.model.match.MatchSimulation;
 import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.SimulationSzenario;
-import org.model.player.ClosedBot;
-import org.model.player.HumanPlayer;
-import org.model.player.Player;
+
 
 import java.util.List;
 
@@ -221,30 +214,20 @@ public class MaximizePainTest
     @Test
     void ram_that_makes_an_enemy_win_is_evaluated_as_negative_win_score()
     {
-    	List<Card> loadout = List.of(new Ram());
-    	var startingPlayer = new HumanPlayer(1, new Loadout(loadout));
-    	List<Player> players = List.of(startingPlayer, new HumanPlayer(2));
-    	var board = new GameBoard(5, 5, new InactiveRockSpawner())
-			.placeEntity(new Coordinate(2, 3), new Ship(1))
-			.placeEntity(new Coordinate(2, 4), new Ship(2));
+    	MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
+            .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
+            .build();
+        Coordinate enemyPos = previousSim.getCurrentPlayerPosition();
 
-		Match linedUpForRammingEnemy = new Match(
-			loadout,
-			players,
-			board,
-			startingPlayer
-		);
+        previousSim.getSimulation().endTurn();
+        previousSim.executeMove(new ForwardOne(), new ForwardMove(Setup.MINIMUM_BOARD_PROGRESS -3));
+        this.matchSimulation.createSimulation(previousSim.getSimulation());
 
-		var beforeRam = new MatchSimulation();
-		beforeRam.createSimulation(linedUpForRammingEnemy);
+        Move ram = new RamMove(enemyPos);
+        matchSimulation.executeMove(new Ram(), new RamMove(enemyPos));
 
-		var afterRam = new MatchSimulation();
-		afterRam.createSimulation(linedUpForRammingEnemy);
-		var ramEnemyToFinishLine = new RamMove(new Coordinate(2, 4));
-		afterRam.executeMove(new Ram(), ramEnemyToFinishLine);
-
-		int ramScore = maximizePain.evaluateMove(ramEnemyToFinishLine, beforeRam, afterRam);
-		assertEquals(- HeuristicEvaluation.winningScore, ramScore);
+		int ramScore = maximizePain.evaluateMove(ram, previousSim, matchSimulation);
+		assertEquals(-HeuristicEvaluation.winningScore, ramScore);
     }
 
     @Test
