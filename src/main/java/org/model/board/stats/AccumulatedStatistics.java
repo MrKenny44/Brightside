@@ -36,7 +36,11 @@ public class AccumulatedStatistics
 
     public int targetedByShips(int playerID)
     {
-        return accumulateByIndex(playerID, TARGETED_BY_SHIPS);
+        List<StatisticIndex> involved = List.of(
+            TARGETED_BY_SHIPS,
+            PASSIVE_MINE_COLLISIONS
+        );
+        return accumulateByMultipleIndices(playerID, involved);
     }
 
     public int inactiveTurns(int playerID)
