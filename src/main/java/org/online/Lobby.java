@@ -23,10 +23,12 @@ public class Lobby implements AutoCloseable
 	private final Thread thread;
 	private final Map<HumanPlayer, Connection> playersConnected = new HashMap<>();
 	private final DeSerializer deSerializer = new DeSerializer();
+	private final int maxPlayersToAccept;
 	private int nextID;
 
-	public Lobby(int maxPlayersToAccept, int startingID) throws FaultyConnection
+	public Lobby(int maxPlayersToAccept, HumanPlayer host, int startingID) throws FaultyConnection
 	{
+		this.maxPlayersToAccept = maxPlayersToAccept;
 		try
 		{
 			serverSocket = new ServerSocket(0);
@@ -39,12 +41,7 @@ public class Lobby implements AutoCloseable
 		this.nextID = startingID;
 		socketsAccepted = new ArrayBlockingQueue<>(Math.max(1, maxPlayersToAccept));
 		thread = Thread.startVirtualThread(() -> acceptIncomingSockets(maxPlayersToAccept));
-	}
-
-	public Lobby putHostWithoutConnection(HumanPlayer host)
-	{
 		playersConnected.put(host, null);
-		return this;
 	}
 
 	private void acceptIncomingSockets(int max)
@@ -135,5 +132,16 @@ public class Lobby implements AutoCloseable
 		{
 			throw new FaultyConnection(e);
 		}
+	}
+
+	public boolean allPlayersConnected()
+	{
+		int withoutHost = 1;
+		return this.maxPlayersToAccept == playersConnected.size() - withoutHost;
+	}
+
+	public int lobbySize()
+	{
+		return this.maxPlayersToAccept + 1;
 	}
 }

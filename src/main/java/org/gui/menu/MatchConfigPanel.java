@@ -131,7 +131,7 @@ public class MatchConfigPanel extends JPanel
         playerAmountPanel = configureHumanPlayersSettings();
         boardSettingsPanel.add(playerAmountPanel);
         boardSettingsPanel.add(infoPanel(
-                createJLabelText("Bestimme die Anzahl der menschlichen Mitspieler:innen.")));
+                createJLabelText("Bestimme die Anzahl der menschlichen Spieler:innen.")));
 
         // Bot Players
         setUpBotSegment();
@@ -258,7 +258,7 @@ public class MatchConfigPanel extends JPanel
     JPanel configureHumanPlayersSettings()
     {
         createPlayersSpinner(Setup.MINIMUM_PLAYER_AMOUNT);
-        return spinnerPanel(createJLabelText("Anzahl Mitspieler"), playersSpinner);
+        return spinnerPanel(createJLabelText("Anzahl Spieler"), playersSpinner);
     }
 
     void createPlayersSpinner(int val)

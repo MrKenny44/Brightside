@@ -58,8 +58,7 @@ public class MenuLobby extends JPanel
 
 		try
 		{
-			lobby = new Lobby(totalPlayerCount - 1, hostPlayerID + 1)
-				.putHostWithoutConnection(host);
+			lobby = new Lobby(totalPlayerCount - 1, host, hostPlayerID + 1);
 			System.out.println(lobby.port());
 			updateTimer.start();
 		}
@@ -147,7 +146,8 @@ public class MenuLobby extends JPanel
 		JPanel title = new JPanel();
 		title.setLayout(new FlowLayout(FlowLayout.CENTER));
 		title.setOpaque(true);
-		JLabel titleLabel = new JLabel("Server-Lobby (Port: %s)".formatted(lobby.port()));
+		JLabel titleLabel = new JLabel("Server-Lobby für %s Spieler (Port: %s)"
+			.formatted(lobby.lobbySize(), lobby.port()));
 		titleLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
 		title.add(titleLabel);
 		return title;
@@ -233,6 +233,30 @@ public class MenuLobby extends JPanel
 
 	private void startMatch()
 	{
+		if(lobby.playersConnected().size() < 2)
+		{
+			JOptionPane.showMessageDialog(
+				this,
+				"Es sind noch keine anderen Spieler verbunden.",
+				"Fehler",
+				JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+		else if(!lobby.allPlayersConnected())
+		{
+			int choice = JOptionPane.showConfirmDialog(
+				this,
+				"Es sind noch nicht alle Spieler verbunden. "
+					+ "\nMöchtest du trotzdem fortfahren?",
+				"Spieler fehlen", // Titel des Fensters
+				JOptionPane.YES_NO_OPTION, // Optionstyp (Ja/Nein)
+				JOptionPane.QUESTION_MESSAGE // Nachrichtentyp (Frage-Icon)
+			);
+			if(choice != JOptionPane.OK_OPTION)
+			{
+				return;
+			}
+		}
 		updateTimer.stop();
 		List<HumanPlayer> players = new ArrayList<>(lobby.playersConnected().keySet());
 
