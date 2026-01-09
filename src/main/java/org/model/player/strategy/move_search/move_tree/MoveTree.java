@@ -136,7 +136,7 @@ public class MoveTree implements MoveSearch
                 if(childScore >= currentMinScore(currHeight)
                     && currHeight < maxNumberOfSequentialMoves)
                 {
-                    buildTree(child, baseStrategy, nextSimulation.createBotMoveComponentsList(),
+                    buildTree(child, baseStrategy, nextSimulation.createCurrentlyExecutableMoves(),
                         nextSimulation);
                 }
             }

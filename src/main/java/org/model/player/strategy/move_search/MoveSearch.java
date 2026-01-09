@@ -25,7 +25,7 @@ public interface MoveSearch
 
 	default List<IncompleteMove> allPossiblesAt(MatchSimulation state)
 	{
-		return state.createBotMoveComponentsList();
+		return state.createCurrentlyExecutableMoves();
 	}
 
 

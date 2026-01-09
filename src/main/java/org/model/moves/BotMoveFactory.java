@@ -27,7 +27,7 @@ public class BotMoveFactory
 	 * @return Liste von Spielzugkomponenten, mit denen alle Spielzüge der zugehörigen Karte
 	 * ausgespielt werden können.
 	 */
-	public List<IncompleteMove> produce(Card card, List<Coordinate> possibleTargets)
+	public static List<IncompleteMove> produce(Card card, List<Coordinate> possibleTargets)
 	{
 		if (card == null)
 		{
@@ -49,7 +49,8 @@ public class BotMoveFactory
 		};
 	}
 
-	private List<IncompleteMove> produceSingleTargetMoves(Card c, List<Coordinate> possibleTargets)
+	private static List<IncompleteMove> produceSingleTargetMoves(Card c,
+																 List<Coordinate> possibleTargets)
 	{
 		List<IncompleteMove> moveComps = new ArrayList<>();
 		for(Coordinate possibleTarget : possibleTargets)
@@ -62,7 +63,8 @@ public class BotMoveFactory
 		return moveComps;
 	}
 
-	private List<IncompleteMove> produceLayMinesMoves(Card c, List<Coordinate> possibleTargets)
+	private static List<IncompleteMove> produceLayMinesMoves(Card c,
+															 List<Coordinate> possibleTargets)
 	{
 		List<IncompleteMove> moveComps = new ArrayList<>();
 		for(int i = 0; i < possibleTargets.size()-1; i++)

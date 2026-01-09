@@ -434,7 +434,7 @@ class MaximizeGainTest
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
             .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        List<IncompleteMove> moves = matchSimulation.createBotMoveComponentsList();
+        List<IncompleteMove> moves = matchSimulation.createCurrentlyExecutableMoves();
         List<IncompleteMove> filtered = maximizeGain.layMinesFilter(moves, matchSimulation);
         assertEquals(4, filtered.size()); // Player Lane = 2 also (3+2+1+0)
     }

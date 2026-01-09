@@ -57,7 +57,7 @@ public class MatchSimulation
 	 * @return Liste aller möglichen Züge, die ein Spieler in seiner Spielfeld-Position ausspielen
 	 * kann.
 	 */
-    public List<IncompleteMove> createBotMoveComponentsList()
+    public List<IncompleteMove> createCurrentlyExecutableMoves()
     {
     	if(simulation.currentPlayerIsInactive())
 		{
@@ -70,10 +70,9 @@ public class MatchSimulation
         {
             return moveComps;
         }
-		BotMoveFactory botMoveFactory = new BotMoveFactory();
         for (Card c : playerHand)
         {
-			List<IncompleteMove> cardMoveComps = botMoveFactory.produce(c, getPossibleTargets(c));
+			List<IncompleteMove> cardMoveComps = BotMoveFactory.produce(c, getPossibleTargets(c));
 			moveComps.addAll(cardMoveComps);
         }
         return moveComps;
