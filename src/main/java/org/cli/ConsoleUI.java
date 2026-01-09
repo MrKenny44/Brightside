@@ -1,5 +1,6 @@
 package org.cli;
 
+import org.bot_config.BotRegistry;
 import org.cli.Menu.NoneOption;
 import org.controller.MatchController;
 import org.model.board.Coordinate;
@@ -8,7 +9,10 @@ import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
+import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.MaximizeGain;
+import org.model.player.strategy.move_search.MoveSearch;
+import org.model.player.strategy.move_search.move_tree.MoveTreeBuilder;
 import org.online.ClientMatch;
 import org.online.HostMatch;
 import org.online.rawnetwork.*;
@@ -24,6 +28,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.function.Supplier;
 
 /*
 	Currently not supported:
@@ -321,12 +326,17 @@ public class ConsoleUI
 
 	private Match match1Pvs3CPU()
 	{
+		Supplier<BotStrategy> strategySupplier
+			= BotRegistry.STRATEGY_FACTORIES.get("MaximizeGain");
+		Supplier<MoveSearch> moveSearchSupplier
+			= BotRegistry.MOVE_SEARCH_FACTORIES.get("DefaultMoveTree");
+
 		return new Setup()
 			.withHumanPlayers(1)
 			.withComputerPlayers(
-				new ClosedBot(new MaximizeGain()),
-				new ClosedBot(new MaximizeGain()),
-				new ClosedBot(new MaximizeGain()))
+				new ClosedBot(strategySupplier.get(), moveSearchSupplier.get()),
+				new ClosedBot(strategySupplier.get(), moveSearchSupplier.get()),
+				new ClosedBot(strategySupplier.get(), moveSearchSupplier.get()))
 			.withRockSpawner(new MeanRockSpawner())
 			.build();
 	}

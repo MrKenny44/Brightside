@@ -16,6 +16,7 @@ import org.model.player.ComputerPlayer;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.MaximizeGain;
 import org.model.player.strategy.Waiting;
+import org.model.player.strategy.move_search.move_tree.MoveTreeBuilder;
 import org.saveload.DummyPersistence;
 
 import java.util.List;
@@ -287,7 +288,7 @@ public class BoardStatisticsTest
 	@Test
 	void after_bot_moves_are_calculated_the_expected_amount_of_moves_are_being_set_in_expectedNumberOfMovesPlayed()
 	{
-		ComputerPlayer player = new ClosedBot(new MaximizeGain());
+		ComputerPlayer player = new ClosedBot(new MaximizeGain(), new MoveTreeBuilder().build());
 		Match match = new Setup()
 			.withStartingCards(List.of(new ForwardOne(), new ForwardTwo()))
 			.withRockSpawner(new InactiveRockSpawner())
@@ -504,7 +505,7 @@ public class BoardStatisticsTest
 	@Test
 	void estimated_bot_position_after_turn_is_being_added_right_after_calculation_of_moves()
 	{
-		ComputerPlayer player = new ClosedBot(new MaximizeGain());
+		ComputerPlayer player = new ClosedBot(new MaximizeGain(), new MoveTreeBuilder().build());
 		Match match = new Setup()
 			.withStartingCards(List.of(new ForwardOne()))
 			.withRockSpawner(new InactiveRockSpawner())
@@ -1534,7 +1535,7 @@ public class BoardStatisticsTest
 			.withRockSpawner(new InactiveRockSpawner());
 		if(withStartingBot)
 		{
-			ComputerPlayer player = new ClosedBot(strategy);
+			ComputerPlayer player = new ClosedBot(strategy, new MoveTreeBuilder().build());
 			setup.withComputerPlayers(player)
 				.withHumanPlayers(1)
 				.withStartingPlayer(player);

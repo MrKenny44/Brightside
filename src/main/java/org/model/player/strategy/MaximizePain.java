@@ -7,11 +7,8 @@ import org.model.board.Board;
 import org.model.cards.LayMines;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
-import org.model.match.Match;
 import org.model.match.MatchSimulation;
 import org.model.moves.*;
-import org.model.player.strategy.move_tree.MoveTree;
-import org.model.player.strategy.move_tree.MoveTreeBuilder;
 import org.util.UnderConstruction;
 
 import java.util.*;
@@ -50,13 +47,13 @@ public class MaximizePain implements BotStrategy
 
 
     @Override
-    public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
+    public int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
-        if(isWinningMove(previous, current))
+        if(isWinningMove(preMove, postMove))
         {
             return winningScore;
         }
-        if(moveIsResponsibleForEnemyWin(previous, current))
+        if(moveIsResponsibleForEnemyWin(preMove, postMove))
         {
             return -winningScore;
         }
@@ -68,22 +65,22 @@ public class MaximizePain implements BotStrategy
             {
                 int possibleProgressGain = ((ForwardMove) move).getDirections().length;
                 int costOfCard = possibleProgressGain * distanceFactor;
-                score = evaluateMovement(previous, current, costOfCard);
+                score = evaluateMovement(preMove, postMove, costOfCard);
             }
             case ManeuverMove _ ->
             {
                 int costOfCard = 2 * distanceFactor;
-                score = evaluateMovement(previous, current, costOfCard);
+                score = evaluateMovement(preMove, postMove, costOfCard);
             }
-            case SteerMove _ ->   score = evaluateMovement(previous, current, distanceFactor);
-            case BroadsideMove _ -> score = evaluateBroadsideMove(move, previous, current);
-            case HookMove _ -> score = evaluateHookMove(move, previous, current);
-            case LayMinesMove _ -> score = evaluateLayMinesMove(move, previous, current);
-            case RamMove _ -> score = evaluateRamMove(move, previous, current);
+            case SteerMove _ ->   score = evaluateMovement(preMove, postMove, distanceFactor);
+            case BroadsideMove _ -> score = evaluateBroadsideMove(move, preMove, postMove);
+            case HookMove _ -> score = evaluateHookMove(move, preMove, postMove);
+            case LayMinesMove _ -> score = evaluateLayMinesMove(move, preMove, postMove);
+            case RamMove _ -> score = evaluateRamMove(move, preMove, postMove);
 			case CheatSkipToFinishLine _ ->
 				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         }
-        score += progressChangeOfCurrentlyWinningPlayer(previous, current);
+        score += progressChangeOfCurrentlyWinningPlayer(preMove, postMove);
         return score;
     }
 

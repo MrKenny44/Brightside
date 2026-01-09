@@ -47,8 +47,6 @@ public class Match implements MementoOriginator
 	private int numberRounds = 1;
 	private int numberMoves = 1;
 
-	private final MoveFactory moveFactory = new MoveFactory();
-
 	public Match(
 		List<Card> startingLoadout,
 		List<Player> players,
@@ -351,7 +349,7 @@ public class Match implements MementoOriginator
 			return;
 		}
 
-		var move = moveFactory.produceMove(playedCard, targets);
+		var move = MoveFactory.produceMove(playedCard, targets);
 
 		if(board.canMakeMove(move, currentTurnID()).isValid())
 		{

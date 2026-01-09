@@ -1,4 +1,4 @@
-package org.model.player.strategy.move_tree;
+package org.model.player.strategy.move_search.move_tree;
 
 import org.model.moves.IncompleteMove;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,7 +36,9 @@ class MoveTreeTest
     {
         Match match = createMatch(new ForwardOne(), new ForwardTwo(), new LayMines());
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder().build();
+
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(3, moveTree.getTreeHeight(moveTree.getRoot()));
     }
@@ -46,7 +48,8 @@ class MoveTreeTest
     {
         Match match = createMatch(new ForwardOne(), new ForwardTwo(), new Steer());
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder().build();
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(4, moveTree.getRoot().children().size());
     }
@@ -56,7 +59,8 @@ class MoveTreeTest
     {
         Match match = createMatch(new ForwardOne(), new ForwardTwo());
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder().build();
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
         MoveTreeNode child = moveTree.getRoot().children().getFirst();
         assertEquals(1, child.children().size());
@@ -67,7 +71,7 @@ class MoveTreeTest
     {
         Match match = createMatch(new Hook(), new Hook(), new Hook());
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder().build();
         moveTree.shutDownTimeoutIfActive();
         assertEquals(0, moveTree.getTreeHeight(moveTree.getRoot()));
     }
@@ -77,7 +81,7 @@ class MoveTreeTest
     {
         Match match = createMatch();
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder().build();
         moveTree.shutDownTimeoutIfActive();
         assertEquals(-1, moveTree.getTreeHeight(null));
     }
@@ -91,7 +95,8 @@ class MoveTreeTest
                 .build();
         matchSim.createSimulation(match.getSimulation());
 
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder().build();
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(1, moveTree.getTreeHeight(moveTree.getRoot()));
     }
@@ -109,7 +114,8 @@ class MoveTreeTest
         MoveTree moveTree = new MoveTreeBuilder()
             .withMinimumScore(4)
             .withMaxSequentialMoves(3)
-            .build(matchSim, botStrategy);
+            .build();
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
 
         assertEquals(moveTree.maxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot())-1);
@@ -122,7 +128,8 @@ class MoveTreeTest
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder()
             .withDecisionThreshold(10)
-            .build(matchSim, botStrategy);
+            .build();
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
         List<IncompleteMove> shouldBeEmpty = moveTree.findSmartestMoves();
         assertTrue(shouldBeEmpty.isEmpty());
@@ -139,7 +146,8 @@ class MoveTreeTest
                 .getSimulation();
         matchSim.createSimulation(match);
         List<Card> optimalSequence = List.of(new Steer(), new Steer(), new ForwardOne());
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder().build();
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
         List<IncompleteMove> calculatedSequence = moveTree.findSmartestMoves();
         assertTrue(optimalSequence.getFirst().getClass().equals(calculatedSequence.getFirst().chosenCard().get().getClass())
@@ -155,7 +163,8 @@ class MoveTreeTest
                 .build()
                 .getSimulation();
         matchSim.createSimulation(match);
-        MoveTree moveTree = new MoveTreeBuilder().build(matchSim, botStrategy);
+        MoveTree moveTree = new MoveTreeBuilder().build();
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.findSmartestMoves();
         int score = moveTree.highestScoreNode.score();
         assertTrue(score >= HeuristicEvaluation.winningScore);

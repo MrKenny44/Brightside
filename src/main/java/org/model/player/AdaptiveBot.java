@@ -1,14 +1,15 @@
 package org.model.player;
 
-import org.model.moves.IncompleteMove;
+import org.model.match.MatchSimulation;
 import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
+import org.model.moves.IncompleteMove;
 import org.model.player.state.BotState;
 import org.model.player.state.GainState;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotEstimation;
-import org.util.T2;
+import org.model.player.strategy.move_search.MoveSearch;
 
 import java.util.List;
 
@@ -32,18 +33,22 @@ public class AdaptiveBot implements ComputerPlayer
     private BotState state;
     private final StateDecider stateDeciderStrategy;
     private String name;
+	private final MoveSearch moveSearcher;
 
-    public AdaptiveBot(StateDecider stateDeciderStrategy)
+    public AdaptiveBot(StateDecider stateDeciderStrategy, MoveSearch moveSearcher)
     {
         this.state = new GainState();
         this.stateDeciderStrategy = stateDeciderStrategy;
+		this.moveSearcher = moveSearcher;
     }
 
     @Override
     public BotEstimation getOptimalMoves(Match match)
     {
         decideState(match);
-        return state.strategy().findOptimalMoveSequence(match);
+		MatchSimulation simulation = moveSearcher.simulationState(match);
+		List<IncompleteMove> moveBase = moveSearcher.allPossiblesAt(simulation);
+		return moveSearcher.optimalMoveSequence(state.strategy(), moveBase, simulation);
     }
 
 

@@ -1,4 +1,4 @@
-package org.model.player.strategy.move_tree;
+package org.model.player.strategy.move_search.move_tree;
 
 import org.model.player.strategy.BotStrategy;
 import org.model.match.MatchSimulation;
@@ -19,17 +19,12 @@ public class MoveTreeBuilder
 
 	/**
 	 * Finale Erstellung des MoveTree
-	 * @param matchSimulation Grundlegender simulierter Match-Zustand, nach dem
-	 *                           Züge erstellt werden.
-	 * @param botStrategy Bot-Strategie, welche zur Bewertung der Züge verwendet wird.
-	 * @return fertiger aufgebauter {@link MoveTree}.
+	 * @return {@link MoveTree} Objekt
 	 */
-	public MoveTree build(MatchSimulation matchSimulation, BotStrategy botStrategy)
+	public MoveTree build()
 	{
-		MoveTree moveTree = new MoveTree(botStrategy, maxNumberOfSequentialMoves,
-			minimumScore, decisionThreshold);
-		moveTree.startTimer(timeoutS);
-		moveTree.buildTree(moveTree.root, matchSimulation);
+		MoveTree moveTree = new MoveTree(maxNumberOfSequentialMoves,
+			minimumScore, decisionThreshold, timeoutS);
 		return moveTree;
 	}
 

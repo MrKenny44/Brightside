@@ -1,4 +1,4 @@
-package org.model.player.strategy.move_tree;
+package org.model.player.strategy.move_search.move_tree;
 
 import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;

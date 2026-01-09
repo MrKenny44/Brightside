@@ -3,8 +3,11 @@ package org.model.player;
 import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
+import org.model.match.MatchSimulation;
+import org.model.moves.IncompleteMove;
 import org.model.player.strategy.BotEstimation;
 import org.model.player.strategy.BotStrategy;
+import org.model.player.strategy.move_search.MoveSearch;
 
 import java.util.List;
 
@@ -23,23 +26,31 @@ public class ClosedBot implements ComputerPlayer
     private Loadout loadout;
     private final BotStrategy strategy;
     private String name;
+	private MoveSearch moveSearcher;
 
-    public ClosedBot(int playerID, Loadout loadout, BotStrategy strategy)
+    public ClosedBot(int playerID, Loadout loadout, BotStrategy strategy, MoveSearch moveSearcher)
     {
-		this(playerID, strategy);
+		this(playerID, strategy, moveSearcher);
         this.loadout = loadout;
     }
 
-    public ClosedBot(int playerID, BotStrategy strategy)
+    public ClosedBot(int playerID, BotStrategy strategy, MoveSearch moveSearcher)
     {
-        this.playerID = playerID;
-        this.strategy = strategy;
+		this(strategy, moveSearcher);
+		this.playerID = playerID;
+
     }
 
-    public ClosedBot(BotStrategy strategy)
+    public ClosedBot(BotStrategy strategy, MoveSearch moveSearcher)
     {
-        this.strategy = strategy;
+		this(strategy);
+		this.moveSearcher = moveSearcher;
     }
+
+	public ClosedBot(BotStrategy strategy)
+	{
+		this.strategy = strategy;
+	}
 
     @Override
     public int playerID()
@@ -68,7 +79,9 @@ public class ClosedBot implements ComputerPlayer
     @Override
     public BotEstimation getOptimalMoves(Match match)
     {
-        return strategy.findOptimalMoveSequence(match);
+		MatchSimulation simulation = moveSearcher.simulationState(match);
+		List<IncompleteMove> moveBase = moveSearcher.allPossiblesAt(simulation);
+		return moveSearcher.optimalMoveSequence(strategy, moveBase, simulation);
     }
 
 	@Override

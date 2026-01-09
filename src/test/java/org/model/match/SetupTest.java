@@ -158,8 +158,8 @@ class SetupTest
 		Match match = setup
 			.withHumanPlayers(2)
 			.withComputerPlayers(
-				new ClosedBot(1000, new MaximizeGain()),
-				new ClosedBot(1001, new MaximizeGain()))
+				new ClosedBot(new MaximizeGain()),
+				new ClosedBot(new MaximizeGain()))
 			.build();
 		assertEquals(4, match.startingPlayerOrder().size());
 	}
@@ -200,9 +200,9 @@ class SetupTest
 			.withTurnOrderMixed(false)
 			.withTurnOrderKeptTopToBottom(true)
 			.withComputerPlayers(
-				new ClosedBot(0, new MaximizeGain()),
-				new ClosedBot(0, new MaximizeGain()),
-				new ClosedBot(0, new MaximizeGain()))
+				new ClosedBot(new MaximizeGain()),
+				new ClosedBot(new MaximizeGain()),
+				new ClosedBot(new MaximizeGain()))
 			.build();
 		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::playerID).toList());
 	}
@@ -216,12 +216,12 @@ class SetupTest
 			.withTurnOrderKeptTopToBottom(true)
 			.withHumanPlayers(2) // 1, 2
 			.withComputerPlayers(
-				new ClosedBot(0, new MaximizeGain()), // 3
-				new ClosedBot(0, new MaximizeGain())) // 4
+				new ClosedBot(new MaximizeGain()), // 3
+				new ClosedBot(new MaximizeGain())) // 4
 			.withHumanPlayers(2) // 5, 6
 			.withComputerPlayers(
-				new ClosedBot(0, new MaximizeGain()), // 7
-				new ClosedBot(0, new MaximizeGain())) // 8
+				new ClosedBot(new MaximizeGain()), // 7
+				new ClosedBot(new MaximizeGain())) // 8
 			.build();
 		assertEquals(expectedIDs, match.allPlayers().stream().map(Player::playerID).toList());
 	}
