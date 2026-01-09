@@ -83,7 +83,7 @@ public class Scoreboard extends JPanel implements Update
 	@Override
 	public void updateAll()
 	{
-		if(controller.winnerIDs().isEmpty())
+		if(controller.winnerIDs().isEmpty() || controller.isMatchOver())
 		{
 			this.setVisible(false);
 		}
