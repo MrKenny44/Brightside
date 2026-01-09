@@ -14,7 +14,7 @@ import org.util.UnderConstruction;
 import java.util.*;
 import java.util.stream.Stream;
 
-import static org.model.player.strategy.HeuristicEvaluation.*;
+import static org.model.player.strategy.EvaluationUtils.*;
 
 /**
  * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
@@ -130,7 +130,7 @@ public class MaximizePain implements BotStrategy
         Direction dir = ((BroadsideMove) move).getDirection();
         Coordinate previousEnemyPosition = findShipBasedOnDirection(
                 dir,
-                previous.getCurrentPlayerPosition(),
+                previous.currentPlayerPosition(),
                 previous.getBoard()
         );
         int costOfCard =  damageFactor * 2;
@@ -236,8 +236,8 @@ public class MaximizePain implements BotStrategy
 
     private int evaluateMovement(MatchSimulation previous, MatchSimulation current, int costOfCard)
     {
-        Coordinate previousPosition = previous.getCurrentPlayerPosition();
-        Coordinate currentPosition = current.getCurrentPlayerPosition();
+        Coordinate previousPosition = previous.currentPlayerPosition();
+        Coordinate currentPosition = current.currentPlayerPosition();
         int progressDelta = currentPosition.progress() - previousPosition.progress();
 
         Coordinate previousMostProgressedPlayer
@@ -281,10 +281,10 @@ public class MaximizePain implements BotStrategy
 
     int progressChangeOfCurrentlyWinningPlayer(MatchSimulation previous, MatchSimulation current)
     {
-        Coordinate previousPlayerPosition = previous.getCurrentPlayerPosition();
+        Coordinate previousPlayerPosition = previous.currentPlayerPosition();
         Coordinate winnerPositionBefore
                 = findMostProgressedPlayer(previousPlayerPosition, previous.getBoard());
-        Coordinate currentPlayerPosition = current.getCurrentPlayerPosition();
+        Coordinate currentPlayerPosition = current.currentPlayerPosition();
         Coordinate winnerPositionAfter
                 = findMostProgressedPlayer(currentPlayerPosition, current.getBoard());
 
@@ -302,7 +302,7 @@ public class MaximizePain implements BotStrategy
     private boolean minimumAmountOfPlayersOnSameProgress(MatchSimulation previous)
     {
         int minimumAmount = previous.getActivePlayerAmount() - 1;
-        int playerProgress = previous.getCurrentPlayerPosition().progress();
+        int playerProgress = previous.currentPlayerPosition().progress();
         HashMap<Integer, Coordinate> enemyPositions
                 = enemyPositions(previous.getBoard(), previous.getCurrentPlayer());
         int actualAmount = 0;

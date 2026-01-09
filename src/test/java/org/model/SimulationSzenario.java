@@ -53,7 +53,7 @@ public class SimulationSzenario
 
     public SimulationSzenario withShipCloseBy(int relativeLane, int relativeProgress)
     {
-        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate playerPos = matchSimulation.currentPlayerPosition();
         Coordinate shipPos = new Coordinate(playerPos.lane() + relativeLane,
                 playerPos.progress() + relativeProgress);
         if(coordinateIsOccupied(shipPos))
@@ -66,7 +66,7 @@ public class SimulationSzenario
 
     public SimulationSzenario withMineCloseBy(int relativeLane, int relativeProgress)
     {
-        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate playerPos = matchSimulation.currentPlayerPosition();
         Coordinate minePos = new Coordinate(playerPos.lane() + relativeLane,
                 playerPos.progress() + relativeProgress);
         if(coordinateIsOccupied(minePos))
@@ -79,7 +79,7 @@ public class SimulationSzenario
 
     public SimulationSzenario withRockCloseBy(int relativeLane, int relativeProgress)
     {
-        Coordinate playerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate playerPos = matchSimulation.currentPlayerPosition();
         Coordinate rockPos = new Coordinate(playerPos.lane() + relativeLane,
                 playerPos.progress() + relativeProgress);
         if(coordinateIsOccupied(rockPos))

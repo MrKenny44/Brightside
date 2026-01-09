@@ -25,6 +25,17 @@ public class MatchSimulation
 {
     Match simulation;
 
+	public MatchSimulation()
+	{
+
+	}
+
+	public MatchSimulation(Match match)
+	{
+		this.simulation = match;
+		createSimulation(match);
+	}
+
     public void createSimulation(Match match)
     {
         var deSerializer = new DeSerializer();
@@ -90,7 +101,7 @@ public class MatchSimulation
         return simulation.currentTurnID();
     }
 
-    public Coordinate getCurrentPlayerPosition()
+    public Coordinate currentPlayerPosition()
     {
         return simulation.currentPlayerPosition();
     }
@@ -105,7 +116,7 @@ public class MatchSimulation
 		return simulation.winnerIDs();
 	}
 
-    public Map<Coordinate, Entity> getBoardLayout()
+    public Map<Coordinate, Entity> boardLayout()
     {
         return getBoard().boardLayout();
     }
@@ -117,17 +128,17 @@ public class MatchSimulation
 
     public int getShipID(Coordinate coordinate)
     {
-        if (!getBoardLayout().containsKey(coordinate))
+        if (!boardLayout().containsKey(coordinate))
         {
             throw new RuntimeException("GameBoard layout does not contain coordinate");
         }
-        if (!getBoardLayout().get(coordinate).isShip())
+        if (!boardLayout().get(coordinate).isShip())
         {
             throw new RuntimeException("No ship placed at given coordinate");
         }
         else
         {
-            return ((Ship) getBoardLayout().get(coordinate)).playerID();
+            return ((Ship) boardLayout().get(coordinate)).playerID();
         }
     }
 

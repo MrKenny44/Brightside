@@ -28,7 +28,7 @@ public class MaximizePainTest
     {
         this.maximizePain = new MaximizePain();
         this.matchSimulation = new MatchSimulation();
-        this.cardPlayedFactor = -HeuristicEvaluation.cardPlayedFactor;
+        this.cardPlayedFactor = -EvaluationUtils.cardPlayedFactor;
     }
 
     @Test
@@ -105,7 +105,7 @@ public class MaximizePainTest
                 .withShipCloseBy(-1,2)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane()-1,currentPlayerPos.progress()+2);
         Move hookMove = new HookMove(target);
         matchSimulation.executeMove(new Hook(), hookMove);
@@ -122,7 +122,7 @@ public class MaximizePainTest
                 .withShipCloseBy(-1, 1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane()-1,currentPlayerPos.progress()+2);
         Move hookMove = new HookMove(target);
         matchSimulation.executeMove(new Hook(), hookMove);
@@ -138,7 +138,7 @@ public class MaximizePainTest
                 .withShipCloseBy(0,-1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()-1);
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
@@ -154,7 +154,7 @@ public class MaximizePainTest
                 .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+1);
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
@@ -171,7 +171,7 @@ public class MaximizePainTest
                 .withRockCloseBy(2,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress());
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
@@ -187,7 +187,7 @@ public class MaximizePainTest
                 .withShipCloseBy(1,0)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress());
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
@@ -203,7 +203,7 @@ public class MaximizePainTest
                 .withShipCloseBy(0,-1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()-1);
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
@@ -217,7 +217,7 @@ public class MaximizePainTest
     	MatchSimulation previousSim = new SimulationSzenario(2, new Ram(), new ForwardOne())
             .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
             .build();
-        Coordinate enemyPos = previousSim.getCurrentPlayerPosition();
+        Coordinate enemyPos = previousSim.currentPlayerPosition();
 
         previousSim.getSimulation().endTurn();
         previousSim.executeMove(new ForwardOne(), new ForwardMove(Setup.MINIMUM_BOARD_PROGRESS -3));
@@ -227,7 +227,7 @@ public class MaximizePainTest
         matchSimulation.executeMove(new Ram(), new RamMove(enemyPos));
 
 		int ramScore = maximizePain.evaluateMove(ram, previousSim, matchSimulation);
-		assertEquals(-HeuristicEvaluation.winningScore, ramScore);
+		assertEquals(-EvaluationUtils.winningScore, ramScore);
     }
 
     @Test
@@ -366,7 +366,7 @@ public class MaximizePainTest
                 .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress()+1);
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
@@ -381,7 +381,7 @@ public class MaximizePainTest
                 .withShipCloseBy(3,5)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress()+1);
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
@@ -397,7 +397,7 @@ public class MaximizePainTest
                 .withShipCloseBy(3,5)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane()-1,currentPlayerPos.progress()+1);
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
@@ -413,7 +413,7 @@ public class MaximizePainTest
                 .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+2);
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
@@ -429,7 +429,7 @@ public class MaximizePainTest
                 .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+2);
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
@@ -447,7 +447,7 @@ public class MaximizePainTest
                 .withShipCloseBy(0,-1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane(),
                 currentPlayerPos.progress()-2);
         Move maneuverMove = new ManeuverMove(target);
@@ -465,7 +465,7 @@ public class MaximizePainTest
                 .withShipCloseBy(-1,3)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        Coordinate currentPlayerPos = matchSimulation.getCurrentPlayerPosition();
+        Coordinate currentPlayerPos = matchSimulation.currentPlayerPosition();
         Coordinate target = new Coordinate(currentPlayerPos.lane()-1,
                 currentPlayerPos.progress()+3);
         Move hookMove = new HookMove(target);
@@ -486,15 +486,15 @@ public class MaximizePainTest
         Move move = new ForwardMove(2);
         matchSimulation.executeMove(new ForwardTwo(), move);
         int score = maximizePain.evaluateMove(move, previousSim, matchSimulation);
-        assertTrue(score >= HeuristicEvaluation.winningScore);
+        assertTrue(score >= EvaluationUtils.winningScore);
     }
 
     private LayMinesMove createLayMinesMove()
     {
-        Coordinate target1 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane(),
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
-        Coordinate target2 = new Coordinate(matchSimulation.getCurrentPlayerPosition().lane() + 1,
-                matchSimulation.getCurrentPlayerPosition().progress()+4);
+        Coordinate target1 = new Coordinate(matchSimulation.currentPlayerPosition().lane(),
+                matchSimulation.currentPlayerPosition().progress()+4);
+        Coordinate target2 = new Coordinate(matchSimulation.currentPlayerPosition().lane() + 1,
+                matchSimulation.currentPlayerPosition().progress()+4);
         return new LayMinesMove(new Coordinate[]{target1,target2});
     }
 }

@@ -18,9 +18,7 @@ public interface MoveSearch
 
 	default MatchSimulation simulateState(Match original)
 	{
-		MatchSimulation simulation =  new MatchSimulation();
-		simulation.createSimulation(original);
-		return simulation;
+		return new MatchSimulation(original);
 	}
 
 	default List<IncompleteMove> allPossiblesAt(MatchSimulation state)

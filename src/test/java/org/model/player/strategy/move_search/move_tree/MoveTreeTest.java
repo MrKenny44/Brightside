@@ -167,7 +167,7 @@ class MoveTreeTest
         moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.findSmartestMoves();
         int score = moveTree.highestScoreNode.score();
-        assertTrue(score >= HeuristicEvaluation.winningScore);
+        assertTrue(score >= EvaluationUtils.winningScore);
     }
 
     private Match createMatch(Card... cards)

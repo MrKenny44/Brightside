@@ -8,9 +8,10 @@ import org.model.entities.Entity;
 import org.model.entities.Mine;
 import org.model.entities.Ship;
 import org.model.match.Match;
+import org.model.match.MatchSimulation;
 import org.model.match.Setup;
 import org.model.moves.Move;
-import org.model.player.strategy.HeuristicEvaluation;
+import org.model.player.strategy.EvaluationUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -118,8 +119,9 @@ public class BoardStatistics
 	{
 		if(match.activePlayerIDs().contains(currentTurnID))
 		{
-			int scoreOfEndPosition =  HeuristicEvaluation.evaluateEndPosition(match);
-			int riskLevel = HeuristicEvaluation.calculateRiskLevel(scoreOfEndPosition);
+			MatchSimulation simulation = new MatchSimulation(match);
+			int scoreOfEndPosition =  EvaluationUtils.evaluateEndPosition(simulation);
+			int riskLevel = EvaluationUtils.calculateRiskLevel(scoreOfEndPosition);
 			setSingleIntegerStat(playerID, riskLevel, RISK_LEVEL);
 		}
 		else

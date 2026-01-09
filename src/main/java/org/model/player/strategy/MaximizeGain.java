@@ -7,10 +7,9 @@ import org.model.match.MatchSimulation;
 import org.model.moves.*;
 import org.util.UnderConstruction;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import static org.model.player.strategy.HeuristicEvaluation.*;
+import static org.model.player.strategy.EvaluationUtils.*;
 
 /**
  * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
@@ -66,7 +65,7 @@ public class MaximizeGain implements BotStrategy
 				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         };
 
-        score += evaluateEndPositionIfMoved(preMove.getSimulation(), postMove.getSimulation());
+        score += evaluateEndPositionIfMoved(preMove, postMove);
         return score;
     }
 
@@ -74,8 +73,8 @@ public class MaximizeGain implements BotStrategy
     public List<IncompleteMove> pruneMoves(List<IncompleteMove> candidates,
                                            MatchSimulation simulatedState)
     {
-        int leftBound = simulatedState.getCurrentPlayerPosition().lane() - laneBoundsLayMines;
-        int rightBound = simulatedState.getCurrentPlayerPosition().lane() + laneBoundsLayMines;
+        int leftBound = simulatedState.currentPlayerPosition().lane() - laneBoundsLayMines;
+        int rightBound = simulatedState.currentPlayerPosition().lane() + laneBoundsLayMines;
 
         return candidates.stream()
             .filter(move ->
@@ -102,11 +101,11 @@ public class MaximizeGain implements BotStrategy
     }
 
 
-    private int evaluateForwardMove(Move move, MatchSimulation previous, MatchSimulation current)
+    private int evaluateForwardMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
-        int progressDelta = calculateProgressDelta(previous, current);
-        int score = (progressDelta * progressFactor) - cardPlayedFactor;
-        if(progressDelta <= 0)
+        int progressGain = progressGain(preMove, postMove);
+        int score = (progressGain * progressFactor) - cardPlayedFactor;
+        if(progressGain <= 0)
         {
             int costOfCard = ((ForwardMove) move).getDirections().length * progressFactor;
             score -= costOfCard;
@@ -115,13 +114,13 @@ public class MaximizeGain implements BotStrategy
     }
 
 
-    private int evaluateBroadsideMove(MatchSimulation previous, MatchSimulation current)
+    private int evaluateBroadsideMove(MatchSimulation preMove, MatchSimulation postMove)
     {
-        int progressDelta = calculateProgressDelta(previous, current);
-        int score = (progressDelta * progressFactor) - cardPlayedFactor;
+        int progressGain = progressGain(preMove, postMove);
+        int score = (progressGain * progressFactor) - cardPlayedFactor;
 
         // If already in front of ship -> It's unnecessary to move away
-        int positionBehindCheck = evaluatePositionBehind(previous.getSimulation());
+        int positionBehindCheck = evaluatePositionBehind(preMove);
         if(positionBehindCheck > 0)
         {
             score -= positionBehindCheck;
@@ -129,11 +128,11 @@ public class MaximizeGain implements BotStrategy
         return score;
     }
 
-    private int evaluateHookMove(MatchSimulation previous, MatchSimulation current)
+    private int evaluateHookMove(MatchSimulation preMove, MatchSimulation postMove)
     {
-        int progressDelta = calculateProgressDelta(previous,current);
-        int score = (progressDelta * progressFactor) - cardPlayedFactor;
-        if(progressDelta <= 0)
+        int progressGain = progressGain(preMove, postMove);
+        int score = (progressGain * progressFactor) - cardPlayedFactor;
+        if(progressGain <= 0)
         {
             int costOfCard = 2 * progressFactor;
             score *= costOfCard;
@@ -141,48 +140,26 @@ public class MaximizeGain implements BotStrategy
         return score;
     }
 
-    private int evaluateLayMinesMove(Move move, MatchSimulation previous)
+    private int evaluateLayMinesMove(Move move, MatchSimulation preMove)
     {
         Coordinate[] targets = ((LayMinesMove) move).getTargets();
-        int entityHits = countEntityHts(targets, previous);
+        int entityHits = entityCount(List.of(targets), preMove);
         int score = mineHitFactor * entityHits - cardPlayedFactor;
         int costOfObstacle = targets.length - entityHits;
         score -= costOfObstacle;
         return score;
     }
 
-    private int countEntityHts(Coordinate[] targets, MatchSimulation previous)
-    {
-        int hitCount = 0;
-        for (Coordinate coordinate : targets)
-        {
-            if (previous.getBoard().boardLayout().get(coordinate) != null)
-            {
-                hitCount++;
-            }
-        }
-        return hitCount;
-    }
-
-    private int evaluateNonLinearMovement(MatchSimulation previous, MatchSimulation current,
+    private int evaluateNonLinearMovement(MatchSimulation preMove, MatchSimulation postMove,
                                           int costOfCard)
     {
-        int progressDelta = calculateProgressDelta(previous, current);
-        int score = (progressDelta * progressFactor) - cardPlayedFactor;
-        if (progressDelta <= 0)
+        int progressGain = progressGain(preMove, postMove);
+        int score = (progressGain * progressFactor) - cardPlayedFactor;
+        if (progressGain <= 0)
         {
             score -= costOfCard; // cost of card
         }
         return score;
     }
-
-    private int calculateProgressDelta(MatchSimulation previous, MatchSimulation current)
-    {
-        Coordinate previousPosition = previous.getSimulation().currentPlayerPosition();
-        Coordinate currentPosition = current.getSimulation().currentPlayerPosition();
-        return currentPosition.progress() - previousPosition.progress();
-    }
-
-
 
 }

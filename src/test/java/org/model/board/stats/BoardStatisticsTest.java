@@ -180,7 +180,7 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+2);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), HookMove.class.getSimpleName()));
@@ -195,7 +195,7 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()+2);
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), ManeuverMove.class.getSimpleName()));
@@ -210,7 +210,7 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress());
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), RamMove.class.getSimpleName()));
@@ -222,7 +222,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new Steer())
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+1);
 		szenario.executeMove(new Steer(), new SteerMove(target));
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), SteerMove.class.getSimpleName()));
@@ -342,7 +342,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new Ram(), new ForwardTwo())
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
-		Coordinate oppPos = szenario.getCurrentPlayerPosition();
+		Coordinate oppPos = szenario.currentPlayerPosition();
 		int oppId = szenario.getCurrentPlayer();
 		szenario.getSimulation().endTurn();
 		szenario.executeMove(new Ram(), new RamMove(oppPos));
@@ -375,8 +375,8 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate target = new Coordinate(szenario.getCurrentPlayerPosition().lane()+1,
-			szenario.getCurrentPlayerPosition().progress()+3);
+		Coordinate target = new Coordinate(szenario.currentPlayerPosition().lane()+1,
+			szenario.currentPlayerPosition().progress()+3);
 
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new Hook(), new HookMove(target));
@@ -407,7 +407,7 @@ public class BoardStatisticsTest
 		stats = szenario.getSimulation().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(4));
-		Coordinate target = szenario.getCurrentPlayerPosition();
+		Coordinate target = szenario.currentPlayerPosition();
 		szenario.getSimulation().endTurn();
 
 		int playerID = szenario.getCurrentPlayer();
@@ -460,11 +460,11 @@ public class BoardStatisticsTest
 
 		stats.currentStatOf(playerID).positions().getFirst();
 
-		assertEquals(szenario.getCurrentPlayerPosition(), stats.currentStatOf(playerID).positions().getFirst());
+		assertEquals(szenario.currentPlayerPosition(), stats.currentStatOf(playerID).positions().getFirst());
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
 
-		assertEquals(szenario.getCurrentPlayerPosition(), stats.currentStatOf(playerID).positions().get(1));
+		assertEquals(szenario.currentPlayerPosition(), stats.currentStatOf(playerID).positions().get(1));
 	}
 
 	@Test
@@ -668,22 +668,22 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		assertEquals(2, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()+2);
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(4, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()-1);
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(5, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+1);
 		szenario.executeMove(new Steer(), new SteerMove(target));
 		assertEquals(6, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
@@ -702,12 +702,12 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()-2);
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(5, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()+1);
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(5, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
@@ -724,7 +724,7 @@ public class BoardStatisticsTest
 		int startingPlayerID = szenario.getCurrentPlayer();
 
 		szenario.getSimulation().endTurn();
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		szenario.getSimulation().endTurn();
@@ -771,17 +771,17 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+2, playerPosition.progress());
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()-1, playerPosition.progress());
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+1);
 		szenario.executeMove(new Steer(), new SteerMove(target));
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
@@ -808,22 +808,22 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()+2);
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()-1);
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+1);
 		szenario.executeMove(new Steer(), new SteerMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
@@ -842,12 +842,12 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()-2);
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(2, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()+1);
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(3, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
@@ -862,7 +862,7 @@ public class BoardStatisticsTest
 		stats = szenario.getSimulation().boardStatistics();
 
 		szenario.getSimulation().endTurn();
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		szenario.getSimulation().endTurn();
@@ -909,17 +909,17 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+2, playerPosition.progress());
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()-1, playerPosition.progress());
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+1);
 		szenario.executeMove(new Steer(), new SteerMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
@@ -946,22 +946,22 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()+2);
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()-1);
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+1);
 		szenario.executeMove(new Steer(), new SteerMove(target));
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
@@ -980,12 +980,12 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()-2);
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane(), playerPosition.progress()+1);
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
@@ -1000,7 +1000,7 @@ public class BoardStatisticsTest
 		stats = szenario.getSimulation().boardStatistics();
 
 		szenario.getSimulation().endTurn();
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		szenario.getSimulation().endTurn();
@@ -1047,17 +1047,17 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+2, playerPosition.progress());
 		szenario.executeMove(new Maneuver(), new ManeuverMove(target));
 		assertEquals(2, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()-1, playerPosition.progress());
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(3, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
 
-		playerPosition = szenario.getCurrentPlayerPosition();
+		playerPosition = szenario.currentPlayerPosition();
 		target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+1);
 		szenario.executeMove(new Steer(), new SteerMove(target));
 		assertEquals(4, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
@@ -1091,7 +1091,7 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress());
 		szenario.executeMove(new Ram(), new RamMove(target));
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).hitsOnShips());
@@ -1105,7 +1105,7 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+2);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).hitsOnShips());
@@ -1205,7 +1205,7 @@ public class BoardStatisticsTest
 			.build();
 		stats = szenario.getSimulation().boardStatistics();
 
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress());
 		szenario.executeMove(new Ram(), new RamMove(target));
 		szenario.getSimulation().endTurn();
@@ -1221,7 +1221,7 @@ public class BoardStatisticsTest
 		stats = szenario.getSimulation().boardStatistics();
 
 		szenario.getSimulation().endTurn();
-		Coordinate playerPosition = szenario.getCurrentPlayerPosition();
+		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+2);
 		szenario.executeMove(new Hook(), new HookMove(target));
 		szenario.getSimulation().endTurn();
@@ -1344,7 +1344,7 @@ public class BoardStatisticsTest
 		stats = szenario.getSimulation().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(4));
-		Coordinate target = szenario.getCurrentPlayerPosition();
+		Coordinate target = szenario.currentPlayerPosition();
 		szenario.getSimulation().endTurn();
 
 		int playerID = szenario.getCurrentPlayer();
@@ -1557,10 +1557,10 @@ public class BoardStatisticsTest
 
 	private LayMinesMove createLayMinesMove()
 	{
-		Coordinate target1 = new Coordinate(szenario.getCurrentPlayerPosition().lane(),
-			szenario.getCurrentPlayerPosition().progress() + 4);
-		Coordinate target2 = new Coordinate(szenario.getCurrentPlayerPosition().lane() + 1,
-			szenario.getCurrentPlayerPosition().progress() + 4);
+		Coordinate target1 = new Coordinate(szenario.currentPlayerPosition().lane(),
+			szenario.currentPlayerPosition().progress() + 4);
+		Coordinate target2 = new Coordinate(szenario.currentPlayerPosition().lane() + 1,
+			szenario.currentPlayerPosition().progress() + 4);
 		return new LayMinesMove(new Coordinate[]{target1, target2});
 	}
 

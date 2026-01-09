@@ -101,7 +101,7 @@ public class MoveTree implements MoveSearch
             {
                 return;
             }
-            if(node.score() >= HeuristicEvaluation.winningScore)
+            if(node.score() >= EvaluationUtils.winningScore)
             {
                 containsWinningMove = true;
                 return;
@@ -130,7 +130,7 @@ public class MoveTree implements MoveSearch
                 int childScore = node.score()
                     + baseStrategy.evaluateMove(completeMove, simulatedState, nextSimulation);
                 child.setScore(childScore);
-                child.setEndPosition(nextSimulation.getCurrentPlayerPosition());
+                child.setEndPosition(nextSimulation.currentPlayerPosition());
 
                 int currHeight = getNumberOfParents(node);
                 if(childScore >= currentMinScore(currHeight)
