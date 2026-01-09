@@ -111,7 +111,7 @@ public class MatchController implements AutoCloseable
 
 	private void scheduleComputerPlayer()
 	{
-		if(currentPlayerIsComputer())
+		if(currentPlayer().isComputer())
 		{
 			botWorker.startSelectingMoves(match);
 			timeBetweenBotMoves.restart();
@@ -143,7 +143,7 @@ public class MatchController implements AutoCloseable
 	public void refreshBots()
 	{
 		if(isMatchOver()
-			|| currentPlayerIsHuman()
+			|| currentPlayer().isHuman()
 			|| botWorker.isProcessing()
 			|| !timeBetweenBotMoves.isOver())
 		{
@@ -362,16 +362,6 @@ public class MatchController implements AutoCloseable
 		return match.transcribe();
 	}
 
-	public boolean currentPlayerIsHuman()
-	{
-		return currentPlayer().isHuman();
-	}
-
-	public boolean currentPlayerIsComputer()
-	{
-		return currentPlayer().isComputer();
-	}
-
 	public int positionInStartingOrder(int id)
 	{
 		return match.positionInStartingOrder(id);
@@ -464,7 +454,7 @@ public class MatchController implements AutoCloseable
 		{
 			action.run();
 		}
-		catch(FaultyConnection e)
+		catch(FaultyConnection _)
 		{
 			encounteredConnectionIssue = true;
 			close();

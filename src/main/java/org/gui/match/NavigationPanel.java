@@ -195,7 +195,7 @@ public class NavigationPanel extends JPanel implements Update
 			hideTranscriptButton();
 		}
 
-		changeButtonClickability(matchController.currentPlayerIsHuman());
+		changeButtonClickability(matchController.currentPlayer().isHuman());
 
 		revalidate();
 		repaint();

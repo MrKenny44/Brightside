@@ -7,6 +7,7 @@ import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.ForwardOne;
+import org.model.cards.LayMines;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.CheatSkipToFinishLine;
@@ -15,6 +16,7 @@ import org.model.player.HumanPlayer;
 import org.online.rawnetwork.*;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
