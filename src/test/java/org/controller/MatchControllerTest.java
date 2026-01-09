@@ -170,7 +170,7 @@ class MatchControllerTest
         );
 		int playerBefore = matchController.currentTurn();
 		matchController.startMatch();
-		while(matchController.currentPlayerIsComputer())
+		while(matchController.currentPlayer().isComputer())
 		{
 			matchController.refreshBots();
 		}

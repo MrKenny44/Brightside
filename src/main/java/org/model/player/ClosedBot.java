@@ -1,5 +1,6 @@
 package org.model.player;
 
+import org.de_serialization.DeSerializer;
 import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;

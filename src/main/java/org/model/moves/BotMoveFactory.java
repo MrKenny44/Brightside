@@ -1,5 +1,6 @@
 package org.model.moves;
 
+import org.de_serialization.DeSerializer;
 import org.model.board.Coordinate;
 import org.model.cards.*;
 

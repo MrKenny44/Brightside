@@ -112,7 +112,7 @@ public class CardsPanel extends JPanel implements Update
 	@Override
 	public void updateAll()
 	{
-		changeCardClickability(matchController.currentPlayerIsHuman());
+		changeCardClickability(matchController.currentPlayer().isHuman());
 		updateInputPrompt();
 		updatePreviousMoveText();
 		updateCards();
@@ -132,7 +132,7 @@ public class CardsPanel extends JPanel implements Update
 		{
 			msg = "Spiel beendet.";
 		}
-		else if(matchController.currentPlayerIsComputer())
+		else if(matchController.currentPlayer().isComputer())
 		{
 			msg = "Computergegner %s macht seinen Zug...".formatted(playerName);
 		}

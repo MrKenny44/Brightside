@@ -53,7 +53,7 @@ public class CardPanel extends JPanel implements MouseListener, Update
 	@Override
 	public void mousePressed(MouseEvent e)
 	{
-		if(matchController.currentPlayerIsHuman())
+		if(matchController.hasTurn())
 		{
 			matchController.chooseCardAndExecuteIfReady(card);
 			updateMediator.updateAll();

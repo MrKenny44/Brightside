@@ -252,7 +252,7 @@ public class ConsoleUI
 	{
 		while(controller.isKnownToBeStale()
 			|| !controller.hasTurn()
-			|| controller.currentPlayerIsComputer())
+			|| controller.currentPlayer().isComputer())
 		{
 			if(shouldShowOtherPlayersMoves)
 			{

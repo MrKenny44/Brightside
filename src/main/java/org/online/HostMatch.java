@@ -67,7 +67,7 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void endTurn()
 	{
-		if(hasTurn() || match.currentPlayerIsInactive())
+		if(hasTurn() || match.currentPlayer().isComputer() || match.currentPlayerIsInactive())
 		{
 			match.endTurn();
 			clientsAreStale = true;
@@ -179,7 +179,7 @@ public class HostMatch implements MatchProxy
 	@Override
 	public void playCard(Card playedCard, Coordinate[] targets)
 	{
-		if(hasTurn())
+		if(hasTurn() || currentPlayer().isComputer())
 		{
 			match.currentPlayerPlayCard(playedCard, targets);
 			clientsAreStale = true;

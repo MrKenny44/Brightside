@@ -302,7 +302,7 @@ public class BoardStatisticsTest
 		int startingID = player.playerID();
 		controller.startMatch();
 
-		while(controller.currentPlayerIsComputer())
+		while(controller.currentPlayer().isComputer())
 		{
 			controller.refreshBots();
 		}
@@ -519,7 +519,7 @@ public class BoardStatisticsTest
 		int playerID = controller.currentTurnID();
 		controller.startMatch();
 
-		while(controller.currentPlayerIsComputer())
+		while(controller.currentPlayer().isComputer())
 		{
 			controller.refreshBots();
 		}
@@ -1158,7 +1158,7 @@ public class BoardStatisticsTest
 		stats = controller.boardStatistics();
 		int cPlayerID = controller.currentTurnID();
 		controller.startMatch();
-		while(controller.currentPlayerIsComputer())
+		while(controller.currentPlayer().isComputer())
 		{
 			controller.refreshBots();
 		}
@@ -1175,7 +1175,7 @@ public class BoardStatisticsTest
 		stats = controller.boardStatistics();
 		int cPlayerID = controller.currentTurnID();
 		controller.startMatch();
-		while(controller.currentPlayerIsComputer())
+		while(controller.currentPlayer().isComputer())
 		{
 			controller.refreshBots();
 		}
@@ -1238,7 +1238,7 @@ public class BoardStatisticsTest
 		int inactiveTurnID = controller.currentTurnID();
 
 		controller.startMatch();
-		while(controller.currentPlayerIsComputer())
+		while(controller.currentPlayer().isComputer())
 		{
 			controller.refreshBots();
 		}
