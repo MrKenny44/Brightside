@@ -12,6 +12,7 @@ import org.model.moves.*;
 import org.util.UnderConstruction;
 
 import java.util.*;
+import java.util.stream.Stream;
 
 import static org.model.player.strategy.HeuristicEvaluation.*;
 
@@ -85,32 +86,42 @@ public class MaximizePain implements BotStrategy
     }
 
     @Override
-    public List<IncompleteMove> layMinesFilter(List<IncompleteMove> all, MatchSimulation simulation)
+    public List<IncompleteMove> pruneMoves(
+        List<IncompleteMove> candidates,
+        MatchSimulation simulatedState
+    )
     {
-        Collections.shuffle(all);
+        // shuffle to remove deterministic selection of kept moves
+        List<IncompleteMove> shuffled = new ArrayList<>(candidates);
+        Collections.shuffle(shuffled);
 
-        List<IncompleteMove> layMinesMoves = all.stream()
+        // keep all non laymines moves
+        List<IncompleteMove> nonLayMines = shuffled.stream()
+            .filter(m -> !(m.chosenCard().orElse(null) instanceof LayMines))
+            .toList();
+
+        // filter laymines moves
+        List<IncompleteMove> layMinesMoves = shuffled.stream()
             .filter(m -> m.chosenCard().orElse(null) instanceof LayMines)
             .toList();
 
         Optional<IncompleteMove> doubleHit = layMinesMoves.stream()
-            .filter(m -> countShipsOnCoordinates(m.targets(), simulation.getBoard()) == 2)
+            .filter(m ->
+                countShipsOnCoordinates(m.targets(), simulatedState.getBoard()) == 2
+            )
             .findFirst();
 
-        if (doubleHit.isPresent())
-        {
-            return layMinesMoves.stream()
-                .filter(m -> m != doubleHit.get())
-                .toList();
-        }
+        List<IncompleteMove> keptLayMines;
 
-        List<IncompleteMove> oneHits = layMinesMoves.stream()
-            .filter(m -> countShipsOnCoordinates(m.targets(), simulation.getBoard()) == 1)
-            .limit(layMinesAmount)
-            .toList();
+        // pruning rule: focus double hit or get all single hits
+		keptLayMines = doubleHit.map(List::of).orElseGet(() -> layMinesMoves.stream()
+			.filter(m ->
+				countShipsOnCoordinates(m.targets(), simulatedState.getBoard()) == 1
+			)
+			.limit(layMinesAmount)
+			.toList());
 
-        return layMinesMoves.stream()
-            .filter(m -> !oneHits.contains(m))
+        return Stream.concat(nonLayMines.stream(), keptLayMines.stream())
             .toList();
     }
 

@@ -92,7 +92,7 @@ public class MoveTree implements MoveSearch
 	void buildTree(MoveTreeNode node,
                    BotStrategy baseStrategy,
                    List<IncompleteMove> moveBase,
-                   MatchSimulation matchSimulation
+                   MatchSimulation simulatedState
     )
     {
         if(!timeout)
@@ -112,7 +112,7 @@ public class MoveTree implements MoveSearch
                 return;
             }
 
-            moveBase.removeAll(baseStrategy.layMinesFilter(moveBase, matchSimulation));
+            moveBase = baseStrategy.pruneMoves(moveBase, simulatedState);
 
             for(IncompleteMove move : moveBase)
             {
@@ -120,7 +120,7 @@ public class MoveTree implements MoveSearch
                 child.setMove(move);
                 node.addChild(child);
                 MatchSimulation nextSimulation = new MatchSimulation();
-                nextSimulation.createSimulation(matchSimulation.getSimulation());
+                nextSimulation.createSimulation(simulatedState.getSimulation());
 
                 Move completeMove = MoveFactory
                     .produceMove(move.chosenCard().orElseThrow(), move.targets());
@@ -128,7 +128,7 @@ public class MoveTree implements MoveSearch
                 nextSimulation.executeMove(move.chosenCard().orElseThrow(), completeMove);
 
                 int childScore = node.score()
-                    + baseStrategy.evaluateMove(completeMove, matchSimulation, nextSimulation);
+                    + baseStrategy.evaluateMove(completeMove, simulatedState, nextSimulation);
                 child.setScore(childScore);
                 child.setEndPosition(nextSimulation.getCurrentPlayerPosition());
 

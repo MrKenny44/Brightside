@@ -24,11 +24,6 @@ import java.util.List;
  */
 public class Waiting implements BotStrategy
 {
-    @Override
-    public BotEstimation findOptimalMoveSequence(Match match)
-    {
-        return new BotEstimation(List.of());
-    }
 
     @Override
     public int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)

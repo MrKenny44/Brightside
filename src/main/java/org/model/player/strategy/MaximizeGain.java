@@ -71,26 +71,34 @@ public class MaximizeGain implements BotStrategy
     }
 
     @Override
-    public List<IncompleteMove> layMinesFilter(List<IncompleteMove> all, MatchSimulation simulation)
+    public List<IncompleteMove> pruneMoves(List<IncompleteMove> candidates,
+                                           MatchSimulation simulatedState)
     {
-        int leftBound = simulation.getCurrentPlayerPosition().lane() - laneBoundsLayMines;
-        int rightBound = simulation.getCurrentPlayerPosition().lane() + laneBoundsLayMines;
-        List<IncompleteMove> movesToBeRemoved = new ArrayList<>();
-        for (IncompleteMove move : all)
-        {
-            if(move.chosenCard().isPresent() && move.chosenCard().get() instanceof LayMines)
+        int leftBound = simulatedState.getCurrentPlayerPosition().lane() - laneBoundsLayMines;
+        int rightBound = simulatedState.getCurrentPlayerPosition().lane() + laneBoundsLayMines;
+
+        return candidates.stream()
+            .filter(move ->
             {
+                // keep all non laymines moves
+                if (move.chosenCard().isEmpty()
+                    || !(move.chosenCard().get() instanceof LayMines))
+                {
+                    return true;
+                }
+
+                // only keep lay mines moves in defined bounds
                 for (Coordinate target : move.targets())
                 {
-                    if(target.lane() < leftBound || target.lane() > rightBound)
+                    if (target.lane() < leftBound || target.lane() > rightBound)
                     {
-                        movesToBeRemoved.add(move);
-                        break;
+                        return false;
                     }
                 }
-            }
-        }
-        return movesToBeRemoved;
+
+                return true;
+            })
+            .toList();
     }
 
 

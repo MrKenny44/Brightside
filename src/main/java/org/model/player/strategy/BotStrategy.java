@@ -1,12 +1,9 @@
 package org.model.player.strategy;
 
-import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;
-import org.model.match.Match;
 import org.model.match.MatchSimulation;
 import org.model.moves.Move;
-import org.model.player.strategy.move_search.move_tree.MoveTree;
-import org.model.player.strategy.move_search.move_tree.MoveTreeBuilder;
+import org.model.player.strategy.move_search.MoveSearch;
 
 import java.util.List;
 
@@ -20,27 +17,6 @@ import java.util.List;
  */
 public interface BotStrategy
 {
-	/**
-	 * Ermitteln des optimalen Verhaltens für die Computergegner anhand eines aktuellen
-	 * Match-Zustandes.
-	 * @param match Aktueller Zustand des Matches.
-	 * @return Planung des Verhaltens eines Bots ({@link BotEstimation})
-	 */
-    default BotEstimation findOptimalMoveSequence(Match match)
-	{
-		MatchSimulation matchSimulation = new MatchSimulation();
-		matchSimulation.createSimulation(match);
-		MoveTree moveTree = new MoveTreeBuilder()
-			.build();
-		List<IncompleteMove> moves = moveTree.findSmartestMoves();
-		int score = moveTree.highestScoreNode().score();
-		Coordinate endPosition = moveTree.highestScoreNode().endPosition();
-		if(endPosition == null)
-		{
-			endPosition = match.currentPlayerPosition();
-		}
-		return new BotEstimation(score, moves, endPosition);
-	}
 
 	/**
 	 * evaluiert simulierte Spielzüge anhand eines VorherNachher Vergleichs der Simulationen.
@@ -52,19 +28,31 @@ public interface BotStrategy
     int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove);
 
 	/**
-	 * Herausfiltern von bestimmten {@link org.model.moves.LayMinesMove}, wenn es
-	 * vorher bereits klar ist, dass diese Züge der Strategie nicht dienen.
-	 * Findet vor allem Anwendung in Strategien, welche
-	 * {@link MoveTree} als Grundlage verwenden, da die Anzahl
-	 * dieser Art Moves mit steigender Spielfeldgröße stark skaliert (Performance-Filterung).
-	 * @param all Alle möglichen Spielzüge des Spielers.
-	 * @param simulation Aktuelles simuliertes Match.
-	 * @return Alle LayMinesMoves, die nicht weiter betrachtet werden sollen.
+	 * Beschneidet die übergebene Liste an Kandidaten-Zügen für die weitere Evaluierung.
+	 *
+	 * Diese Methode dient als Vorfilter vor dem Aufbau der gewählten
+	 * {@link MoveSearch} Implementierung und ermöglicht es
+	 * Evaluierungsstrategien, bestimmte gültige Züge bewusst von der weiteren Betrachtung
+	 * auszuschließen, um den Suchraum zu reduzieren.
+	 *
+	 * Die Default-Implementierung nimmt keine Beschneidung vor und gibt die übergebene
+	 * Kandidatenliste unverändert zurück.
+	 *
+	 * Es findet keine Regelprüfung, Bewertung oder Simulation von Zugfolgen statt.
+	 * Alle übergebenen Züge werden als bereits ausführbar angenommen.
+	 *
+	 * @param candidates
+	 *     Liste aller aktuell ausführbaren Züge des Spielers
+	 * @param simulatedState
+	 *     Simulierter Spielzustand, für den die Züge bewertet werden sollen
+	 * @return
+	 *     Die (ggf. reduzierte) Liste der Züge, die für die weitere Evaluierung
+	 *     berücksichtigt werden sollen
 	 */
-    default List<IncompleteMove> layMinesFilter(List<IncompleteMove> all,
-                                                MatchSimulation simulation)
+    default List<IncompleteMove> pruneMoves(List<IncompleteMove> candidates,
+											MatchSimulation simulatedState)
     {
-        return List.of();
+        return candidates;
     }
 
 }

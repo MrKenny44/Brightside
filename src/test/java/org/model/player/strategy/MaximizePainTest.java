@@ -273,19 +273,22 @@ public class MaximizePainTest
 
 
     @Test
-    void lay_mines_filter_that_only_has_one_enemy_target_removes_all_with_no_target()
+    void if_only_one_lay_mines_target_available_prune_moves_only_keeps_lay_mines_with_exactly_one_target()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .withShipCloseBy(0,4)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         List<IncompleteMove> moves = matchSimulation.createCurrentlyExecutableMoves();
-        List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
-        assertEquals(6, removes.size());
+        List<IncompleteMove> pruned = maximizePain.pruneMoves(moves, matchSimulation);
+        // target at (2,5)
+        // player at (2,1)
+        //lane range (1,4) -> ([1,5], [2,5], [3,5], [4,5])
+        assertEquals(4, pruned.size());
     }
 
     @Test
-    void lay_mines_filter_that_has_more_than_one_enemy_target_has_every_other_lay_mines_in_list()
+    void if_lay_mines_with_two_targets_available_prune_move_prunes_all_other_lay_mines_moves()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
                 .withShipCloseBy(0,4)
@@ -293,20 +296,19 @@ public class MaximizePainTest
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         List<IncompleteMove> moves = matchSimulation.createCurrentlyExecutableMoves();
-        List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
-        moves.removeAll(removes);
-        assertEquals(9, removes.size());
+        List<IncompleteMove> pruned = maximizePain.pruneMoves(moves, matchSimulation);
+        assertEquals(1, pruned.size());
     }
 
     @Test
-    void lay_mines_filter_that_has_no_enemy_target_has_all_lay_mines_moves()
+    void if_lay_mines_move_has_no_target_prune_moves_keeps_no_lay_mines_moves()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
-                .build();
+            .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         List<IncompleteMove> moves = matchSimulation.createCurrentlyExecutableMoves();
-        List<IncompleteMove> removes = maximizePain.layMinesFilter(moves, matchSimulation);
-        assertEquals(10, removes.size());
+        List<IncompleteMove> removes = maximizePain.pruneMoves(moves, matchSimulation);
+        assertEquals(0, removes.size());
     }
 
     @Test

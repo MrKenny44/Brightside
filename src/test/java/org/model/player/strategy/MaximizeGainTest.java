@@ -11,6 +11,7 @@ import org.model.match.Setup;
 import org.model.moves.*;
 import org.model.SimulationSzenario;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -429,14 +430,15 @@ class MaximizeGainTest
     }
 
     @Test
-    void lay_mines_filter_filters_only_moves_with_targets_in_range_of_players_lane()
+    void prune_moves_only_keeps_lay_mines_moves_with_targets_in_range_of_players_lane()
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new LayMines())
             .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         List<IncompleteMove> moves = matchSimulation.createCurrentlyExecutableMoves();
-        List<IncompleteMove> filtered = maximizeGain.layMinesFilter(moves, matchSimulation);
-        assertEquals(4, filtered.size()); // Player Lane = 2 also (3+2+1+0)
+        List<IncompleteMove> filtered = maximizeGain.pruneMoves(moves, matchSimulation);
+        // players lane = 2 = range(1,4) results in ([1,2], [1,3], [1,4], [2,3], [2,4], [3,4])
+        assertEquals(6, filtered.size());
     }
 
     @Test
