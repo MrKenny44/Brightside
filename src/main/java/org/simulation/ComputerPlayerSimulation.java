@@ -17,6 +17,7 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
+import java.util.function.Supplier;
 
 import static org.simulation.StatisticColumn.*;
 
@@ -24,23 +25,23 @@ public class ComputerPlayerSimulation
 {
 	public static final String LONG_LINE = "-------------------------------------------------";
 	private final int iterations;
-    private final List<ComputerPlayer> selectedComputerPlayers;
+    private final List<Supplier<ComputerPlayer>> cpuSuppliers;
     private final CSVWriter csv;
 
-    public ComputerPlayerSimulation(int iterations, List<ComputerPlayer> cpuPlayers)
+    public ComputerPlayerSimulation(int iterations, List<Supplier<ComputerPlayer>> cpuSuppliers)
     {
         this.iterations = iterations;
-        this.selectedComputerPlayers = cpuPlayers;
+        this.cpuSuppliers = cpuSuppliers;
         csv = new CSVWriter();
     }
 
     public static void main(String[] args)
     {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-        SimulationSetup decoder = new SimulationSetup();
-        decoder.start();
-        int iterations = decoder.iterations;
-        List<ComputerPlayer> cpuPlayers = decoder.selectedCPUPlayers;
+        SimulationSetup setup = new SimulationSetup();
+        setup.start();
+        int iterations = setup.iterations;
+        List<Supplier<ComputerPlayer>> cpuPlayers = setup.selectedCPUPlayers;
 
         ComputerPlayerSimulation
 			computerPlayerSimulation = new ComputerPlayerSimulation(iterations, cpuPlayers);
@@ -65,7 +66,7 @@ public class ComputerPlayerSimulation
             logRuntime(tr.millis(), remainingIterations);
 
             BoardStatistics statistics = controller.boardStatistics();
-            extractStatisticsAndWriteCSV(statistics, currentIteration);
+            extractStatisticsAndWriteCSV(statistics, currentIteration, controller.allPlayers());
 
             logCSV(currentIteration);
 
@@ -100,15 +101,16 @@ public class ComputerPlayerSimulation
     }
 
 
-    private void extractStatisticsAndWriteCSV(BoardStatistics statistics, int currentIteration)
+    private void extractStatisticsAndWriteCSV(BoardStatistics statistics, int currentIteration,
+                                              List<Player> players)
     {
-        int numberRows = calculateNumberOfRows(statistics);
+        int numberRows = calculateNumberOfRows(statistics, players);
         int numberColumns = StatisticColumn.values().length;
         String[][] values = new String[numberRows][numberColumns];
 
         int rowIndex = 0;
 
-        for (Player player : selectedComputerPlayers)
+        for (Player player : players)
         {
 
             int playerId = player.playerID();
@@ -237,10 +239,10 @@ public class ComputerPlayerSimulation
         return coords;
     }
 
-    private int calculateNumberOfRows(BoardStatistics statistics)
+    private int calculateNumberOfRows(BoardStatistics statistics, List<Player> players)
     {
         int rows = 0;
-        for(Player player : selectedComputerPlayers)
+        for(Player player : players)
         {
             rows += statistics.statisticsList(player.playerID()).size();
         }
@@ -250,9 +252,13 @@ public class ComputerPlayerSimulation
 
     private MatchController setupMatchAndController()
     {
+        List<ComputerPlayer> freshPlayers = cpuSuppliers.stream()
+            .map(Supplier::get)
+            .toList();
+
         Match match = new Setup()
             .withHumanPlayers(0)
-            .withComputerPlayers(selectedComputerPlayers)
+            .withComputerPlayers(freshPlayers)
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();

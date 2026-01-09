@@ -1,6 +1,7 @@
 package org.simulation;
 
 import java.util.*;
+import java.util.function.Supplier;
 
 import org.bot_config.BotConfigElement;
 import org.bot_config.BotConfigLoader;
@@ -14,13 +15,10 @@ public class SimulationSetup
 	static List<String> cpuNames = readCPUNames();
 
 	private static final int DEFAULT_ITERATIONS = 5;
-	private static final List<String> defaultBots = selectAllClosedBots()
-		.stream()
-		.map((Player::name))
-		.toList();
+	private static final List<String> defaultBots = List.of("Navi", "Pirat");
 
 	int iterations = DEFAULT_ITERATIONS;
-	List<ComputerPlayer> selectedCPUPlayers = new ArrayList<>();
+	List<Supplier<ComputerPlayer>> selectedCPUPlayers = new ArrayList<>();
 
 	void start()
 	{
@@ -40,7 +38,7 @@ public class SimulationSetup
 		{
 			case 1 -> selectAllCPUPlayers();
 			case 2 -> selectAllClosedBots();
-			case 3 -> selectAllPAdaptiveBots();
+			case 3 -> selectAllAdaptiveBots();
 			case 4 ->
 			{
 				List<String> included = readCpuSelection(sc,
@@ -116,94 +114,93 @@ public class SimulationSetup
 		}
 	}
 
-	private List<ComputerPlayer> selectCPUPlayersWithExclusion(List<String> excludedNames)
+	private List<Supplier<ComputerPlayer>> selectCPUPlayersWithExclusion(List<String> excludedNames)
 	{
-		List<ComputerPlayer> cpuPlayers = new ArrayList<>();
+		List<Supplier<ComputerPlayer>> cpuSuppliers = new ArrayList<>();
 		BotConfigLoader config = new BotConfigLoader();
 		for (BotConfigElement bot : config.elements())
 		{
-			if(!excludedNames.contains(bot.displayName()))
+			if (!excludedNames.contains(bot.displayName()))
 			{
-				ComputerPlayer cpu = bot.createComputerPlayer();
-				cpuPlayers.add(cpu);
+				cpuSuppliers.add(bot::createComputerPlayer);
 			}
 		}
-		return cpuPlayers;
+		return cpuSuppliers;
 	}
 
-	private List<ComputerPlayer> selectCPUPlayersOnlyIncludes(List<String> includedNames)
+	private List<Supplier<ComputerPlayer>> selectCPUPlayersOnlyIncludes(List<String> includedNames)
 	{
-		List<ComputerPlayer> cpuPlayers = new ArrayList<>();
+		List<Supplier<ComputerPlayer>> cpuSuppliers = new ArrayList<>();
 		BotConfigLoader config = new BotConfigLoader();
 		for (String name : includedNames)
 		{
-			for(BotConfigElement bot : config.elements())
+			for (BotConfigElement bot : config.elements())
 			{
-				if(name.equals(bot.displayName()))
+				if (name.equals(bot.displayName()))
 				{
-					ComputerPlayer cpu = bot.createComputerPlayer();
-					cpuPlayers.add(cpu);
+					cpuSuppliers.add(bot::createComputerPlayer);
 				}
 			}
 		}
-		return cpuPlayers;
+		return cpuSuppliers;
 	}
 
-
-
-	private static List<ComputerPlayer> selectAllCPUPlayers()
+	private static List<Supplier<ComputerPlayer>> selectAllCPUPlayers()
 	{
-		List<ComputerPlayer> cpuPlayers = new ArrayList<>();
+		List<Supplier<ComputerPlayer>> cpuSuppliers = new ArrayList<>();
 		BotConfigLoader config = new BotConfigLoader();
 		for (BotConfigElement bot : config.elements())
 		{
-			ComputerPlayer cpu = bot.createComputerPlayer();
-			cpuPlayers.add(cpu);
+			cpuSuppliers.add(bot::createComputerPlayer);
 		}
-		return cpuPlayers;
+		return cpuSuppliers;
 	}
 
-	private static List<ComputerPlayer> selectAllClosedBots()
+	private static List<Supplier<ComputerPlayer>> selectAllClosedBots()
 	{
-		List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-		List<ComputerPlayer> selected = new ArrayList<>();
-		for (ComputerPlayer bot : cpuPlayers)
+		List<Supplier<ComputerPlayer>> allSuppliers = selectAllCPUPlayers();
+		List<Supplier<ComputerPlayer>> closedSuppliers = new ArrayList<>();
+		for (Supplier<ComputerPlayer> supplier : allSuppliers)
 		{
-			if (bot instanceof ClosedBot)
+			if (supplier.get() instanceof ClosedBot)
 			{
-				selected.add(bot);
+				closedSuppliers.add(supplier);
 			}
 		}
-		return selected;
+		return closedSuppliers;
 	}
 
-	private List<ComputerPlayer> selectAllPAdaptiveBots()
+	private static List<Supplier<ComputerPlayer>> selectAllAdaptiveBots()
 	{
-		List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-		List<ComputerPlayer> selected = new ArrayList<>();
-		for (ComputerPlayer bot : cpuPlayers)
+		List<Supplier<ComputerPlayer>> allSuppliers = selectAllCPUPlayers();
+		List<Supplier<ComputerPlayer>> adaptiveSuppliers = new ArrayList<>();
+		for (Supplier<ComputerPlayer> supplier : allSuppliers)
 		{
-			if (bot instanceof AdaptiveBot)
+			if (supplier.get() instanceof AdaptiveBot)
 			{
-				selected.add(bot);
+				adaptiveSuppliers.add(supplier);
 			}
 		}
-		return selected;
+		return adaptiveSuppliers;
 	}
 
-	private List<ComputerPlayer> selectDefaultBots()
+	private List<Supplier<ComputerPlayer>> selectDefaultBots()
 	{
-		List<ComputerPlayer> cpuPlayers = selectAllCPUPlayers();
-		List<ComputerPlayer> selected = new ArrayList<>();
-		for (ComputerPlayer bot : cpuPlayers)
+		List<Supplier<ComputerPlayer>> allSuppliers = selectAllCPUPlayers();
+		List<Supplier<ComputerPlayer>> defaultSuppliers = new ArrayList<>();
+		for (Supplier<ComputerPlayer> supplier : allSuppliers)
 		{
+			ComputerPlayer bot = supplier.get();
 			if (defaultBots.contains(bot.name()))
 			{
-				selected.add(bot);
+				defaultSuppliers.add(supplier);
 			}
 		}
-		return selected;
+		return defaultSuppliers;
 	}
+
+
+
 
 	private static List<String> readCPUNames()
 	{
