@@ -46,7 +46,7 @@ public class AdaptiveBot implements ComputerPlayer
     public BotEstimation getOptimalMoves(Match match)
     {
         decideState(match);
-		MatchSimulation simulation = moveSearcher.simulationState(match);
+		MatchSimulation simulation = moveSearcher.simulateState(match);
 		List<IncompleteMove> moveBase = moveSearcher.allPossiblesAt(simulation);
 		return moveSearcher.optimalMoveSequence(state.strategy(), moveBase, simulation);
     }

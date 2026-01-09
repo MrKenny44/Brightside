@@ -16,7 +16,7 @@ public interface MoveSearch
 		List<IncompleteMove> moveBase,
 		MatchSimulation matchState);
 
-	default MatchSimulation simulationState(Match original)
+	default MatchSimulation simulateState(Match original)
 	{
 		MatchSimulation simulation =  new MatchSimulation();
 		simulation.createSimulation(original);
@@ -27,8 +27,5 @@ public interface MoveSearch
 	{
 		return state.createCurrentlyExecutableMoves();
 	}
-
-
-
 
 }

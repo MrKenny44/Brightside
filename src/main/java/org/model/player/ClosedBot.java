@@ -1,6 +1,5 @@
 package org.model.player;
 
-import org.de_serialization.DeSerializer;
 import org.model.cards.Card;
 import org.model.match.Loadout;
 import org.model.match.Match;
@@ -80,7 +79,7 @@ public class ClosedBot implements ComputerPlayer
     @Override
     public BotEstimation getOptimalMoves(Match match)
     {
-		MatchSimulation simulation = moveSearcher.simulationState(match);
+		MatchSimulation simulation = moveSearcher.simulateState(match);
 		List<IncompleteMove> moveBase = moveSearcher.allPossiblesAt(simulation);
 		return moveSearcher.optimalMoveSequence(strategy, moveBase, simulation);
     }
