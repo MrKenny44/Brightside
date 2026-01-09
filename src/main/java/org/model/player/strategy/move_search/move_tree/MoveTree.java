@@ -51,11 +51,19 @@ public class MoveTree implements MoveSearch
         this.timeoutSeconds = timeoutSeconds;
     }
 
+    private void initRoot()
+    {
+        this.root = new MoveTreeNode(null);
+        this.root.setScore(0);
+        this.highestScoreNode = root;
+    }
+
     @Override
     public BotEstimation optimalMoveSequence(BotStrategy baseStrategy,
                                              List<IncompleteMove> moveBase,
                                              MatchSimulation matchState)
     {
+        initRoot();
         startTimer();
         buildTree(root, baseStrategy, moveBase, matchState);
         List<IncompleteMove> moveSequence = findSmartestMoves();
