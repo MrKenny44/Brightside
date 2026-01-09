@@ -37,7 +37,7 @@ public class Lobby implements AutoCloseable
 		}
 
 		this.nextID = startingID;
-		socketsAccepted = new ArrayBlockingQueue<>(maxPlayersToAccept);
+		socketsAccepted = new ArrayBlockingQueue<>(Math.max(1, maxPlayersToAccept));
 		thread = Thread.startVirtualThread(() -> acceptIncomingSockets(maxPlayersToAccept));
 	}
 

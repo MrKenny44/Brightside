@@ -263,8 +263,12 @@ public class MatchConfigPanel extends JPanel
 
     void createPlayersSpinner(int val)
     {
+        var minimumHumanPlayerSize = isHostedOnline
+            ? 2
+            : 0;
+
         playersSpinner = new JSpinner(new SpinnerNumberModel(val,
-                0, lanes, 1));
+            minimumHumanPlayerSize, lanes, 1));
         playersSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
         {
             playerAmount = (int) playersSpinner.getValue();
