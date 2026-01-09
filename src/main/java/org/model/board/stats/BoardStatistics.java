@@ -240,6 +240,14 @@ public class BoardStatistics
 		}
 	}
 
+	public void setEndPosition(int playerID, Coordinate position)
+	{
+		if(playerStats.containsKey(playerID))
+		{
+			currentStatOf(playerID).endPosition = position;
+		}
+	}
+
 	public void setInactiveTurnIfTrue(int playerID)
 	{
 		if(currentStatOf(playerID).movesPlayed().isEmpty())

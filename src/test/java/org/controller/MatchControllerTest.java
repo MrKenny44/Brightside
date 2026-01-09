@@ -17,6 +17,7 @@ import org.model.player.ComputerPlayer;
 import org.model.player.HumanPlayer;
 import org.model.player.Player;
 import org.model.player.strategy.MaximizeGain;
+import org.model.player.strategy.move_search.move_tree.MoveTreeBuilder;
 import org.saveload.DummyPersistence;
 
 import java.util.ArrayList;
@@ -157,7 +158,7 @@ class MatchControllerTest
 	@Test
 	void if_computer_player_is_starting_player_controller_automatically_handles_its_moves_and_ends_turn_afterwards()
 	{
-		ComputerPlayer cpu = new ClosedBot(42, new MaximizeGain());
+		ComputerPlayer cpu = new ClosedBot(new MaximizeGain(), new MoveTreeBuilder().build());
 		matchController = new MatchController(
 			new Setup()
 				.withHumanPlayers(1)

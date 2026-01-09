@@ -5,8 +5,8 @@ import org.model.moves.IncompleteMove;
 import org.model.match.Match;
 import org.model.match.MatchSimulation;
 import org.model.moves.Move;
-import org.model.player.strategy.move_tree.MoveTree;
-import org.model.player.strategy.move_tree.MoveTreeBuilder;
+import org.model.player.strategy.move_search.move_tree.MoveTree;
+import org.model.player.strategy.move_search.move_tree.MoveTreeBuilder;
 
 import java.util.List;
 
@@ -31,27 +31,31 @@ public interface BotStrategy
 		MatchSimulation matchSimulation = new MatchSimulation();
 		matchSimulation.createSimulation(match);
 		MoveTree moveTree = new MoveTreeBuilder()
-			.build(matchSimulation, this);
+			.build();
 		List<IncompleteMove> moves = moveTree.findSmartestMoves();
 		int score = moveTree.highestScoreNode().score();
 		Coordinate endPosition = moveTree.highestScoreNode().endPosition();
+		if(endPosition == null)
+		{
+			endPosition = match.currentPlayerPosition();
+		}
 		return new BotEstimation(score, moves, endPosition);
 	}
 
 	/**
 	 * evaluiert simulierte Spielzüge anhand eines VorherNachher Vergleichs der Simulationen.
 	 * @param move simulierter Spielzug
-	 * @param previous simulierter Match-Zustand vor Ausführung des Spielzugs
-	 * @param current simulierter Match-Zustand nach Ausführung des Spielzugs
+	 * @param preMove simulierter Match-Zustand vor Ausführung des Spielzugs
+	 * @param postMove simulierter Match-Zustand nach Ausführung des Spielzugs
 	 * @return Bewertungszahl des simulierten Spielzugs, um die Performance des Moves einzuordnen.
 	 */
-    int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current);
+    int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove);
 
 	/**
 	 * Herausfiltern von bestimmten {@link org.model.moves.LayMinesMove}, wenn es
 	 * vorher bereits klar ist, dass diese Züge der Strategie nicht dienen.
 	 * Findet vor allem Anwendung in Strategien, welche
-	 * {@link org.model.player.strategy.move_tree.MoveTree} als Grundlage verwenden, da die Anzahl
+	 * {@link MoveTree} als Grundlage verwenden, da die Anzahl
 	 * dieser Art Moves mit steigender Spielfeldgröße stark skaliert (Performance-Filterung).
 	 * @param all Alle möglichen Spielzüge des Spielers.
 	 * @param simulation Aktuelles simuliertes Match.

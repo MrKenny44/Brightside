@@ -67,9 +67,10 @@ public class BotConfigLoader
             String name = obj.get("displayName").getAsString();
             String description = obj.get("strategyDescription").getAsString();
             String strategy = obj.get("strategy").getAsString();
+            String moveSearch = obj.get("moveSearch").getAsString();
             configElements.add(new BotConfigElement(botType,
                     name, description, strategy,
-                    null, null));
+                    moveSearch, null, null));
         }
         return configElements;
     }
@@ -84,6 +85,7 @@ public class BotConfigLoader
             String name = obj.get("displayName").getAsString();
             String description = obj.get("strategyDescription").getAsString();
             String strategy = obj.get("strategy").getAsString();
+            String moveSearch = obj.get("moveSearch").getAsString();
 
             JsonArray stateDeciders = obj.getAsJsonArray("stateDeciders");
 
@@ -97,12 +99,12 @@ public class BotConfigLoader
                     states[i] = statesArray.get(i).getAsString();
                 }
                 configElements.add(new BotConfigElement(botType,
-                    name, description, strategy, states, stateDeciders));
+                    name, description, strategy, moveSearch,  states, stateDeciders));
             }
             else
             {
                 configElements.add(new BotConfigElement(botType,
-                    name, description, strategy, null, stateDeciders));
+                    name, description, strategy, moveSearch, null, stateDeciders));
             }
 
         }

@@ -9,6 +9,7 @@ import org.model.player.Player;
 import org.model.player.state.BotState;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotStrategy;
+import org.model.player.strategy.move_search.MoveSearch;
 import org.online.CommandForClient;
 import org.online.CommandForHost;
 
@@ -31,6 +32,7 @@ public class DeSerializer
 				.registerTypeAdapter(BotState.class, new PolymorphicDeSerializer<BotState>())
 				.registerTypeAdapter(StateDecider.class,
 						new PolymorphicDeSerializer<StateDecider>())
+				.registerTypeAdapter(MoveSearch.class, new PolymorphicDeSerializer<MoveSearch>())
 				.registerTypeAdapter(CommandForHost.class,
 						new PolymorphicDeSerializer<CommandForHost>())
 				.registerTypeAdapter(CommandForClient.class,

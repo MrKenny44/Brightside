@@ -24,7 +24,7 @@ public class MoveFactory
 	 * @param targets Felder, auf die mit den Moves Aktionen ausgeführt werden sollen.
 	 * @return Zu einer Karte zugehöriger Spielzug.
 	 */
-	public Move produceMove(Card card, Coordinate[] targets)
+	public static Move produceMove(Card card, Coordinate[] targets)
 	{
 		if (card == null)
 		{

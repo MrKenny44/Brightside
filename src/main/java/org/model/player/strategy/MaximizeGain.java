@@ -3,11 +3,8 @@ package org.model.player.strategy;
 import org.model.moves.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.cards.LayMines;
-import org.model.match.Match;
 import org.model.match.MatchSimulation;
 import org.model.moves.*;
-import org.model.player.strategy.move_tree.MoveTree;
-import org.model.player.strategy.move_tree.MoveTreeBuilder;
 import org.util.UnderConstruction;
 
 import java.util.ArrayList;
@@ -41,15 +38,15 @@ public class MaximizeGain implements BotStrategy
     final int laneBoundsLayMines = 2;
 
     @Override
-    public int evaluateMove(Move move, MatchSimulation previous, MatchSimulation current)
+    public int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
 
-        if(isWinningMove(previous, current))
+        if(isWinningMove(preMove, postMove))
         {
             return winningScore;
         }
 
-        if(moveIsResponsibleForEnemyWin(previous, current))
+        if(moveIsResponsibleForEnemyWin(preMove, postMove))
         {
             return -winningScore;
         }
@@ -57,19 +54,19 @@ public class MaximizeGain implements BotStrategy
         int costOfCard = progressFactor;
         int score = switch (move)
         {
-            case ForwardMove _ -> evaluateForwardMove(move, previous, current);
-            case BroadsideMove _ -> evaluateBroadsideMove(previous, current);
-            case HookMove _ -> evaluateHookMove(previous, current);
-            case LayMinesMove _ -> evaluateLayMinesMove(move, previous);
+            case ForwardMove _ -> evaluateForwardMove(move, preMove, postMove);
+            case BroadsideMove _ -> evaluateBroadsideMove(preMove, postMove);
+            case HookMove _ -> evaluateHookMove(preMove, postMove);
+            case LayMinesMove _ -> evaluateLayMinesMove(move, preMove);
             case ManeuverMove _
-                    -> evaluateNonLinearMovement(previous, current, 2 * costOfCard);
+                    -> evaluateNonLinearMovement(preMove, postMove, 2 * costOfCard);
             case RamMove _, SteerMove _
-                    -> evaluateNonLinearMovement(previous, current, costOfCard);
+                    -> evaluateNonLinearMovement(preMove, postMove, costOfCard);
 			case CheatSkipToFinishLine _ ->
 				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         };
 
-        score += evaluateEndPositionIfMoved(previous.getSimulation(), current.getSimulation());
+        score += evaluateEndPositionIfMoved(preMove.getSimulation(), postMove.getSimulation());
         return score;
     }
 

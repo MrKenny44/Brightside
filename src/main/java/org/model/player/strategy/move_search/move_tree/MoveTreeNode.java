@@ -1,4 +1,4 @@
-package org.model.player.strategy.move_tree;
+package org.model.player.strategy.move_search.move_tree;
 
 import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;
@@ -90,11 +90,9 @@ public class MoveTreeNode
         }
         else
         {
-            return move.chosenCard().get().getClass().getSimpleName() + "\n"
-                + Arrays.toString(move.targets()) + "\n"
-                + score;
+            return move.chosenCard().get().getClass().getSimpleName() + " "
+                + Arrays.toString(move.targets()) + " " + score;
         }
-
     }
 
 }

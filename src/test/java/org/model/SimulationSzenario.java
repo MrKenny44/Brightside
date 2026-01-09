@@ -14,6 +14,7 @@ import org.model.player.ClosedBot;
 import org.model.player.ComputerPlayer;
 import org.model.match.MatchSimulation;
 import org.model.player.strategy.MaximizeGain;
+import org.model.player.strategy.move_search.move_tree.MoveTreeBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,7 +45,7 @@ public class SimulationSzenario
         List<ComputerPlayer> players = new ArrayList<>();
         for(int i = 0; i < amount; i++)
         {
-            ComputerPlayer p = new ClosedBot(new MaximizeGain());
+            ComputerPlayer p = new ClosedBot(new MaximizeGain(), new MoveTreeBuilder().build());
             players.add(p);
         }
         return players;

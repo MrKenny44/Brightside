@@ -47,8 +47,6 @@ public class Match implements MementoOriginator
 	private int numberRounds = 1;
 	private int numberMoves = 1;
 
-	private final MoveFactory moveFactory = new MoveFactory();
-
 	public Match(
 		List<Card> startingLoadout,
 		List<Player> players,
@@ -100,11 +98,11 @@ public class Match implements MementoOriginator
 	{
 		if(isOver())
 		{
+			recordEndingTurnStats();
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
 			boardStatistics().setFinalPlace(currentTurnID(), winnerIDs().size());
 			boardStatistics().setFinalPlace(activePlayerIDs().getFirst(),
 				winnerIDs().size() +1 );
-
 		}
 	}
 
@@ -142,17 +140,13 @@ public class Match implements MementoOriginator
 		if(!isOver())
 		{
 			currentPlayer().loadout().drawCards(Setup.DEFAULT_DRAW_AMOUNT);
-			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
-			boardStatistics().setInactiveTurnIfTrue(currentTurnID());
-			boardStatistics().setRiskLevelOfEndposition(currentTurnID(), this);
+			recordEndingTurnStats();
 
 			if(!currentPlayerIsInactive())
 			{
 				boardStatistics().pushNew(currentTurnID());
 				boardStatistics().setHandSize(currentTurnID(), currentPlayerHandSize());
 			}
-
-
 
 			do
 			{
@@ -194,8 +188,8 @@ public class Match implements MementoOriginator
 		}
 		catch(RuntimeException e)
 		{
-			// return invalid coordinate to avoid null
-			return new Coordinate(-1, -1);
+			// if player is not on board we assume he won
+			return new Coordinate(board.maxLane(), board.maxProgress());
 		}
 	}
 
@@ -355,7 +349,7 @@ public class Match implements MementoOriginator
 			return;
 		}
 
-		var move = moveFactory.produceMove(playedCard, targets);
+		var move = MoveFactory.produceMove(playedCard, targets);
 
 		if(board.canMakeMove(move, currentTurnID()).isValid())
 		{
@@ -438,4 +432,13 @@ public class Match implements MementoOriginator
 	{
 		return allPlayers;
 	}
+
+	private void recordEndingTurnStats()
+	{
+		boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
+		boardStatistics().setInactiveTurnIfTrue(currentTurnID());
+		boardStatistics().setRiskLevelOfEndposition(currentTurnID(), this);
+		boardStatistics().setEndPosition(currentTurnID(), currentPlayerPosition());
+	}
+
 }

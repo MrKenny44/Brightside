@@ -5,6 +5,8 @@ import org.model.player.state_decision.*;
 import org.model.player.strategy.MaximizeGain;
 import org.model.player.strategy.MaximizePain;
 import org.model.player.strategy.BotStrategy;
+import org.model.player.strategy.move_search.MoveSearch;
+import org.model.player.strategy.move_search.move_tree.MoveTreeBuilder;
 
 import java.util.List;
 import java.util.Map;
@@ -44,5 +46,14 @@ public class BotRegistry
 		"WaitingState", WaitingState::new
 	);
 
+	public static final Map<String, Supplier<MoveSearch>> MOVE_SEARCH_FACTORIES = Map.of(
+		"DefaultMoveTree", () ->
+			new MoveTreeBuilder()
+				.withMaxSequentialMoves(7)
+				.withMinimumScore(-10)
+				.withDecisionThreshold(1)
+				.withTimeoutAfter(10)
+				.build()
+	);
 
 }

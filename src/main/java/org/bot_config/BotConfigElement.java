@@ -10,18 +10,22 @@ import org.model.player.state_decision.PhaseDriven;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.state.*;
+import org.model.player.strategy.move_search.MoveSearch;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-public record BotConfigElement(Class<? extends ComputerPlayer> botType,
-                               String displayName,
-                               String description,
-                               String strategy,
-                               String[] states,
-                               JsonArray phases)
+public record BotConfigElement(
+    Class<? extends ComputerPlayer> botType,
+    String displayName,
+    String description,
+    String strategy,
+    String moveSearch,
+    String[] states,
+    JsonArray phases
+)
 {
 
     public ComputerPlayer createComputerPlayer()
@@ -64,21 +68,19 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
 
     ClosedBot createClosedInstance()
     {
-        Supplier<BotStrategy> factory = BotRegistry.STRATEGY_FACTORIES.get(this.strategy());
-        if (factory == null)
+        Supplier<BotStrategy> strategyFactory
+            = BotRegistry.STRATEGY_FACTORIES.get(this.strategy());
+
+        if (strategyFactory == null)
         {
-            throw new IllegalArgumentException("Unknown strategy: " + this.strategy()
-                + ". May not be registered in BotRegistry");
+            throw new IllegalArgumentException("Unknown strategy: " + strategy
+                + ". Might not be registered in BotRegistry");
         }
-        BotStrategy botStrategy = factory.get();
-        try
-        {
-            return new ClosedBot(botStrategy);
-        }
-        catch (Exception e)
-        {
-            throw new RuntimeException(e);
-        }
+
+        BotStrategy botStrategy = strategyFactory.get();
+        MoveSearch moveSearch = createMoveSearch();
+
+        return new ClosedBot(botStrategy, moveSearch);
     }
 
     AdaptiveBot createAdaptiveInstance()
@@ -110,14 +112,14 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
             if (factory == null)
             {
                 throw new IllegalArgumentException("Unknown decider: " + this.strategy()
-                    + ". May not be registered in BotRegistry");
+                    + ". Might not be registered in BotRegistry");
             }
             stateDecider = factory.apply(stateList);
         }
 
         try
         {
-            return new AdaptiveBot(stateDecider);
+            return new AdaptiveBot(stateDecider, createMoveSearch());
         }
         catch (Exception e)
         {
@@ -145,7 +147,7 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
                 if (stateFactory == null)
                 {
                     throw new IllegalArgumentException("Unknown state: " + stateKey
-                        + ". May not be registered in BotRegistry");
+                        + ". Might not be registered in BotRegistry");
                 }
                 states.add(stateFactory.get());
             }
@@ -155,12 +157,27 @@ public record BotConfigElement(Class<? extends ComputerPlayer> botType,
             if (deciderFactory == null)
             {
                 throw new IllegalArgumentException("Unknown decider: " + deciderKey
-                    + ". May not be registered in BotRegistry");
+                    + ". Might not be registered in BotRegistry");
             }
 
             phaseDecisions.add(deciderFactory.apply(states));
         }
         return new PhaseDriven(phaseDecisions);
     }
+
+    private MoveSearch createMoveSearch()
+    {
+        Supplier<MoveSearch> factory = BotRegistry.MOVE_SEARCH_FACTORIES.get(this.moveSearch());
+
+        if (factory == null)
+        {
+            throw new IllegalArgumentException(
+                "Unknown MoveSearch: " + moveSearch + ". Might not be registered in BotRegistry"
+            );
+        }
+
+        return factory.get();
+    }
+
 }
 

@@ -4,11 +4,13 @@
       {
         "displayName" : "Navi",
         "strategy" : "MaximizeGain",
+        "moveSearch" : "DefaultMoveTree",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so schnell wie möglich ins Ziel zu kommen.\nEr beachtet seine Mitspieler kaum."
       },
       {
         "displayName" : "Pirat",
         "strategy" : "MaximizePain",
+        "moveSearch" : "DefaultMoveTree",
         "strategyDescription" : "Dieser Gegner setzt alles daran, so viel Schaden wie möglich bei seinen Mitstreitern zu verursachen.\nEr hat keinerlei Gewinnabsicht sondern bleibt stets in der Nähe der anderen Schiffe."
       }
     ],
@@ -16,6 +18,7 @@
       {
         "displayName" : "Mal-so-mal-so",
         "strategy" : "TurnBasedSwitching",
+        "moveSearch" : "DefaultMoveTree",
         "states" : [
           "GainState",
           "PainState"
@@ -25,6 +28,7 @@
       {
         "displayName" : "Zwei Drittel Terror",
         "strategy" : "TurnBasedSwitching",
+        "moveSearch" : "DefaultMoveTree",
         "states" : [
           "GainState",
           "PainState",
@@ -35,6 +39,7 @@
       {
         "displayName" : "Leuchtturm",
         "strategy" : "VicinitySensitive",
+        "moveSearch" : "DefaultMoveTree",
         "states" : [
           "GainState",
           "PainState"
@@ -44,6 +49,7 @@
       {
         "displayName" : "Tunnelblick",
         "strategy" : "CardSensitive",
+        "moveSearch" : "DefaultMoveTree",
         "states" : [
           "GainState",
           "PainState"
@@ -53,6 +59,7 @@
       {
         "displayName" : "Stratege",
         "strategy" : "VicinityAndCardSensitive",
+        "moveSearch" : "DefaultMoveTree",
         "states" : [
           "GainState",
           "PainState",
@@ -63,6 +70,7 @@
       {
         "displayName" : "KomBo",
         "strategy" : "WaitForOpportunity",
+        "moveSearch" : "DefaultMoveTree",
         "states" : [
           "WaitingState"
         ],
@@ -71,6 +79,7 @@
       {
         "displayName" : "Spätzünder",
         "strategy" : "PhaseDriven",
+        "moveSearch" : "DefaultMoveTree",
         "stateDeciders" : [
           {
             "strategy" : "Dummy",
@@ -94,6 +103,7 @@
       {
         "displayName" : "Spielverderber",
         "strategy" : "PhaseDriven",
+        "moveSearch" : "DefaultMoveTree",
         "stateDeciders" : [
           {
             "strategy" : "Dummy",
@@ -113,6 +123,7 @@
       {
         "displayName" : "Zweistein",
         "strategy" : "PhaseDriven",
+        "moveSearch" : "DefaultMoveTree",
         "stateDeciders" : [
           {
             "strategy" : "WaitForOpportunity",
