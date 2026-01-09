@@ -40,8 +40,6 @@ public class MenuLobby extends JPanel
 	private final List<JPanel> activePlayerPanels = new ArrayList<>();
 	private final Dimension containerDimension
 		= new Dimension(gallery.scaleWidth(1200), gallery.scaleHeight(1000));
-	private final Component leftRightBorder
-		= Box.createRigidArea(new Dimension(gallery.scaleWidth(20), 0));
 	private transient Lobby lobby;
 	private int currentlyActivePlayers = 0;
 	private final transient Setup unfinishedSetup;
@@ -85,6 +83,15 @@ public class MenuLobby extends JPanel
 
 	}
 
+	void setUpSettingsContainer()
+	{
+		settingsContainer = new JPanel();
+		settingsContainer.setLayout(new BorderLayout(20,20));
+		settingsContainer.setBackground(Gallery.TRANSPARENT_GREY);
+		settingsContainer.setPreferredSize(containerDimension);
+		settingsContainer.setMaximumSize(containerDimension);
+	}
+
 	JPanel settingsContent()
 	{
 	  	JPanel boardSettingsPanel;
@@ -98,7 +105,7 @@ public class MenuLobby extends JPanel
 		// North East South West
 		setUpNorthEastSouthWest();
 
-		// Center: Spieleinstellungen
+		// Center: Player-Lobby
 		boardSettingsPanel = new JPanel();
 		boardSettingsPanel.setOpaque(false);
 		boardSettingsPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
@@ -107,22 +114,11 @@ public class MenuLobby extends JPanel
 		cpuScrollerContentPanel = new JPanel();
 		cpuScrollerContentPanel.setLayout(new GridLayout(MAX_LANE_SIZE,1));
 
-		// Lane + Progress
-		JPanel laneSpinnerPanel = configureConnectedPlayersPanel();
-		boardSettingsPanel.add(laneSpinnerPanel);
+		boardSettingsPanel.add(configureConnectedPlayersPanel());
 
 		settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
 		containerForAlignment.add(settingsContainer);
 		return containerForAlignment;
-	}
-
-	void setUpSettingsContainer()
-	{
-		settingsContainer = new JPanel();
-		settingsContainer.setLayout(new BorderLayout());
-		settingsContainer.setBackground(Gallery.TRANSPARENT_GREY);
-		settingsContainer.setPreferredSize(containerDimension);
-		settingsContainer.setMaximumSize(containerDimension);
 	}
 
 	void setUpNorthEastSouthWest()
@@ -131,9 +127,15 @@ public class MenuLobby extends JPanel
 		JPanel title = configureTitle();
 		settingsContainer.add(title, BorderLayout.NORTH);
 
+		Component leftRightBorder = Box.createRigidArea(
+			new Dimension(gallery.scaleWidth(20), 0));
+
+		Component rightLeftBorder = Box.createRigidArea(
+			new Dimension(gallery.scaleWidth(20), 0));
+
 		// West, East: Spacing
 		settingsContainer.add(leftRightBorder, BorderLayout.EAST);
-		settingsContainer.add(leftRightBorder, BorderLayout.WEST);
+		settingsContainer.add(rightLeftBorder, BorderLayout.WEST);
 
 		// South: Zurück + Starten Button
 		JPanel buttonPanel = configureButtons();
@@ -179,7 +181,7 @@ public class MenuLobby extends JPanel
 		inputPanel = new JPanel();
 		inputPanel.setPreferredSize(containerDimension);
 		inputPanel.setLayout(new FlowLayout(FlowLayout.CENTER,10,10));
-		inputPanel.setOpaque(false);
+		inputPanel.setOpaque(true);
 
 		return inputPanel;
 	}
@@ -199,10 +201,9 @@ public class MenuLobby extends JPanel
 		activePlayerPanels.clear();
 		for(var player : players)
 		{
-			String id = Integer.toString(player.playerID());
 			String name = player.name();
 
-			activePlayerPanels.add(playerPanel(id, name));
+			activePlayerPanels.add(playerPanel(name));
 		}
 
 		inputPanel.removeAll();
@@ -212,26 +213,19 @@ public class MenuLobby extends JPanel
 		}
 
 		inputPanel.revalidate();
-		inputPanel.repaint();
 	}
 
-	private JPanel playerPanel(String playerID, String playerName)
+	private JPanel playerPanel(String playerName)
 	{
 		JPanel readyPlayerPanel = new JPanel();
-		readyPlayerPanel.setPreferredSize(new Dimension(gallery.scaleWidth(350),
-			gallery.scaleHeight(150)));
+		readyPlayerPanel.setPreferredSize(new Dimension(gallery.scaleWidth(150),
+			gallery.scaleHeight(100)));
 		readyPlayerPanel.setOpaque(true);
 		readyPlayerPanel.setLayout(new BoxLayout(readyPlayerPanel, BoxLayout.Y_AXIS));
-
-		JLabel playerIdLabel = new JLabel(playerID);
-		playerIdLabel.setFont(gallery.getFont(MENU_FONT));
-		playerIdLabel.setForeground(Color.BLACK);
 
 		JLabel playerNameLabel = new JLabel(playerName);
 		playerNameLabel.setFont(gallery.getFont(MENU_FONT));
 		playerNameLabel.setForeground(Color.BLACK);
-
-		readyPlayerPanel.add(playerIdLabel);
 		readyPlayerPanel.add(playerNameLabel);
 		readyPlayerPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 		return readyPlayerPanel;
