@@ -96,6 +96,11 @@ public class Setup
 		return nextPlayerID;
 	}
 
+	public List<Player> allPlayers()
+	{
+		return players;
+	}
+
     /**
      * Legt den Kartensatz fest, mit dem alle Spieler beginnen.
      *

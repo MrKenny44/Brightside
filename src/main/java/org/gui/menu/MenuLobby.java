@@ -29,7 +29,6 @@ public class MenuLobby extends JPanel
 {
 	transient WindowManager windowManager;
 
-	private final int hostPlayerID;
 	private static final int MAX_LANE_SIZE = Setup.MAXIMUM_BOARD_LANE;
 
 	private JPanel settingsContainer;
@@ -41,24 +40,18 @@ public class MenuLobby extends JPanel
 	private final Dimension containerDimension
 		= new Dimension(gallery.scaleWidth(1200), gallery.scaleHeight(1000));
 	private transient Lobby lobby;
-	private int currentlyActivePlayers = 0;
-	private final transient Setup unfinishedSetup;
 	private final Timer updateTimer = new Timer(UPDATE_INTERVAL_MS,
 		_ -> updateActivePlayerPanels());
 	private JPanel inputPanel;
 
-	public MenuLobby(WindowManager windowManager, Setup unfinishedSetup, int totalPlayerCount)
+	public MenuLobby(WindowManager windowManager, Setup unfinishedSetup, int totalHumanPlayerCount)
 	{
 		this.windowManager = windowManager;
 		this.setOpaque(false);
-		this.unfinishedSetup = unfinishedSetup;
-
-		hostPlayerID = unfinishedSetup.nextPlayerID();
-		var host = new HumanPlayer(hostPlayerID, "Host");
 
 		try
 		{
-			lobby = new Lobby(totalPlayerCount - 1, host, hostPlayerID + 1);
+			lobby = new Lobby(totalHumanPlayerCount - 1, unfinishedSetup);
 			System.out.println(lobby.port());
 			updateTimer.start();
 		}
@@ -146,8 +139,8 @@ public class MenuLobby extends JPanel
 		JPanel title = new JPanel();
 		title.setLayout(new FlowLayout(FlowLayout.CENTER));
 		title.setOpaque(true);
-		JLabel titleLabel = new JLabel("Server-Lobby für %s Spieler (Port: %s)"
-			.formatted(lobby.lobbySize(), lobby.port()));
+		JLabel titleLabel = new JLabel("Server-Lobby für Spieler (Port: %s)"
+			.formatted(lobby.port()));
 		titleLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
 		title.add(titleLabel);
 		return title;
@@ -191,13 +184,8 @@ public class MenuLobby extends JPanel
 
 		lobby.refreshRemote();
 
-		var players = lobby.playersConnected().keySet();
-		if(currentlyActivePlayers >= players.size())
-		{
-			return;
-		}
+		var players = lobby.allPlayers();
 
-		currentlyActivePlayers = players.size();
 		activePlayerPanels.clear();
 		for(var player : players)
 		{
@@ -233,7 +221,7 @@ public class MenuLobby extends JPanel
 
 	private void startMatch()
 	{
-		if(lobby.playersConnected().size() < 2)
+		if(lobby.numberOfConnectedClients() < 1)
 		{
 			JOptionPane.showMessageDialog(
 				this,
@@ -242,15 +230,15 @@ public class MenuLobby extends JPanel
 				JOptionPane.WARNING_MESSAGE);
 			return;
 		}
-		else if(!lobby.allPlayersConnected())
+		else if(!lobby.allPlayersAreConnected())
 		{
 			int choice = JOptionPane.showConfirmDialog(
 				this,
 				"Es sind noch nicht alle Spieler verbunden. "
 					+ "\nMöchtest du trotzdem fortfahren?",
-				"Spieler fehlen", // Titel des Fensters
-				JOptionPane.YES_NO_OPTION, // Optionstyp (Ja/Nein)
-				JOptionPane.QUESTION_MESSAGE // Nachrichtentyp (Frage-Icon)
+				"Spieler fehlen",
+				JOptionPane.YES_NO_OPTION,
+				JOptionPane.QUESTION_MESSAGE
 			);
 			if(choice != JOptionPane.OK_OPTION)
 			{
@@ -258,19 +246,7 @@ public class MenuLobby extends JPanel
 			}
 		}
 		updateTimer.stop();
-		List<HumanPlayer> players = new ArrayList<>(lobby.playersConnected().keySet());
-
-		Match match = unfinishedSetup.withHumanPlayers(players).build();
-		HostMatch hostMatch = new HostMatch(match, hostPlayerID);
-
-		for(var connectedPlayer : lobby.playersConnected().entrySet())
-		{
-			var playerID = connectedPlayer.getKey().playerID();
-			var connection = connectedPlayer.getValue();
-			hostMatch.connectToClient(playerID, connection);
-		}
-
-		updateTimer.stop();
+		var hostMatch = lobby.finishedMatch();
 		try
 		{
 			lobby.close();
