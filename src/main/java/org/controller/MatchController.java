@@ -111,7 +111,11 @@ public class MatchController implements AutoCloseable
 
 	private void scheduleComputerPlayer()
 	{
-		if(currentPlayer().isComputer())
+		if(!isMatchOver()
+			&& currentPlayer().isComputer()
+			&& !botWorker.isProcessing()
+			&& !botWorker.isDone()
+			&& scheduledBotMoves.isEmpty())
 		{
 			botWorker.startSelectingMoves(match);
 			timeBetweenBotMoves.restart();
@@ -123,6 +127,8 @@ public class MatchController implements AutoCloseable
 		tryAndRecordConnectionIssues(() ->
 		{
 			match.refreshRemote();
+			// A remote player may have ended their turn remotely, possibly it's a bot's turn now.
+			scheduleComputerPlayer();
 			if(match.currentPlayerIsInactive())
 			{
 				endTurn();
@@ -285,13 +291,12 @@ public class MatchController implements AutoCloseable
 		tryAndRecordConnectionIssues(match::endTurn);
 
 		scheduledBotMoves.clear();
+		scheduleComputerPlayer();
 
 		if(!isMatchOver())
 		{
 			match.saveState(matchCaretaker);
 			match.save(autoSave);
-
-			scheduleComputerPlayer();
 		}
 	}
 

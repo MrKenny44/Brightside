@@ -1,7 +1,9 @@
 package org.online;
 
 import org.de_serialization.DeSerializer;
+import org.model.match.Setup;
 import org.model.player.HumanPlayer;
+import org.model.player.Player;
 import org.online.rawnetwork.Connection;
 import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
@@ -9,8 +11,8 @@ import org.online.rawnetwork.SocketConnection;
 
 import java.io.IOException;
 import java.net.ServerSocket;
-import java.net.Socket;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ArrayBlockingQueue;
@@ -19,16 +21,22 @@ import java.util.concurrent.BlockingQueue;
 public class Lobby implements AutoCloseable
 {
 	private final ServerSocket serverSocket;
-	private final BlockingQueue<Socket> socketsAccepted;
+	private final BlockingQueue<Connection> connectionsAccepted;
 	private final Thread thread;
-	private final Map<HumanPlayer, Connection> playersConnected = new HashMap<>();
+	private Setup setup;
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final int maxPlayersToAccept;
-	private int nextID;
+	private final Map<Integer, Connection> clientAssociations = new HashMap<>();
+	private final int hostID;
 
-	public Lobby(int maxPlayersToAccept, HumanPlayer host, int startingID) throws FaultyConnection
+	public Lobby(int maxPlayersToAccept, Setup setup) throws FaultyConnection
 	{
 		this.maxPlayersToAccept = maxPlayersToAccept;
+
+		this.hostID = setup.nextPlayerID();
+		var hostPlayer = new HumanPlayer(hostID, "Host");
+		this.setup = setup.withHumanPlayers(hostPlayer);
+
 		try
 		{
 			serverSocket = new ServerSocket(0);
@@ -38,10 +46,8 @@ public class Lobby implements AutoCloseable
 			throw new FaultyConnection(e);
 		}
 
-		this.nextID = startingID;
-		socketsAccepted = new ArrayBlockingQueue<>(Math.max(1, maxPlayersToAccept));
+		connectionsAccepted = new ArrayBlockingQueue<>(Math.max(1, maxPlayersToAccept));
 		thread = Thread.startVirtualThread(() -> acceptIncomingSockets(maxPlayersToAccept));
-		playersConnected.put(host, null);
 	}
 
 	private void acceptIncomingSockets(int max)
@@ -50,12 +56,15 @@ public class Lobby implements AutoCloseable
 
 		try(serverSocket)
 		{
-			while(numberOfSocketsAccepted < max && socketsAccepted.offer(serverSocket.accept()))
+			while(numberOfSocketsAccepted < max
+				&& connectionsAccepted.offer(
+					new ConnectionListener(
+						new SocketConnection(serverSocket.accept()))))
 			{
 				numberOfSocketsAccepted += 1;
 			}
 		}
-		catch(IOException _)
+		catch(IOException | FaultyConnection _)
 		{
 		}
 	}
@@ -67,13 +76,11 @@ public class Lobby implements AutoCloseable
 
 	public void refreshRemote()
 	{
-		Socket socket;
-		while((socket = socketsAccepted.poll()) != null)
+		Connection connection;
+		while((connection = connectionsAccepted.poll()) != null)
 		{
 			try
 			{
-				var connection = new ConnectionListener(new SocketConnection(socket));
-
 				Optional<Connection.Transmission> firstLineReceived = Optional.empty();
 				while(firstLineReceived.isEmpty())
 				{
@@ -87,8 +94,8 @@ public class Lobby implements AutoCloseable
 					{
 						var clientHello
 							= deSerializer.deserialize(line, ClientHello.class);
-						var clientID = nextID;
-						nextID += 1;
+
+						var clientID = setup.nextPlayerID();
 
 						var clientName = clientHello.name();
 						var newPlayer
@@ -100,7 +107,9 @@ public class Lobby implements AutoCloseable
 
 						connection.write(commandAsMessage);
 
-						playersConnected.put(newPlayer, connection);
+						clientAssociations.put(clientID, connection);
+
+						setup = setup.withHumanPlayers(newPlayer);
 					}
 				}
 			}
@@ -110,9 +119,21 @@ public class Lobby implements AutoCloseable
 		}
 	}
 
-	public Map<HumanPlayer, Connection> playersConnected()
+	public List<Player> allPlayers()
 	{
-		return playersConnected;
+		return setup.allPlayers();
+	}
+
+	public HostMatch finishedMatch()
+	{
+		var hostMatch = new HostMatch(setup.build(), hostID);
+		for(var clientAssociation : clientAssociations.entrySet())
+		{
+			hostMatch = hostMatch.connectToClient(
+				clientAssociation.getKey(),
+				clientAssociation.getValue());
+		}
+		return hostMatch;
 	}
 
 	@Override
@@ -134,14 +155,13 @@ public class Lobby implements AutoCloseable
 		}
 	}
 
-	public boolean allPlayersConnected()
+	public boolean allPlayersAreConnected()
 	{
-		int withoutHost = 1;
-		return this.maxPlayersToAccept == playersConnected.size() - withoutHost;
+		return this.maxPlayersToAccept == clientAssociations.size();
 	}
 
-	public int lobbySize()
+	public int numberOfConnectedClients()
 	{
-		return this.maxPlayersToAccept + 1;
+		return clientAssociations.size();
 	}
 }
