@@ -1,8 +1,6 @@
 package org.model.player.strategy;
 
-import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;
-import org.model.match.Match;
 import org.model.match.MatchSimulation;
 import org.model.moves.Move;
 
@@ -32,4 +30,11 @@ public class Waiting implements BotStrategy
         return -1;
     }
 
+    @Override
+    public List<IncompleteMove> pruneMoves(List<IncompleteMove> candidates,
+                                    MatchSimulation simulatedState)
+    {
+        // remove all candidates
+        return List.of();
+    }
 }

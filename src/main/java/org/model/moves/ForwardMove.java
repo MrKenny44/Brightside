@@ -1,5 +1,6 @@
 package org.model.moves;
 
+import org.model.board.Coordinate;
 import org.model.board.GameBoard;
 import org.model.board.Direction;
 import org.model.board.MoveResult;
@@ -42,4 +43,17 @@ public non-sealed class ForwardMove implements Move
 	{
 		return directions;
 	}
+
+	public Coordinate[] getTargets(Coordinate start)
+	{
+		Coordinate[] targets = new Coordinate[directions.length];
+		Coordinate current = start;
+		for (int i = 0; i < directions.length; i++)
+		{
+			current = directions[i].appliedTo(current);
+			targets[i] = current;
+		}
+		return targets;
+	}
+
 }

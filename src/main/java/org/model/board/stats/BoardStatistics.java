@@ -6,6 +6,7 @@ import org.model.board.Coordinate;
 import org.model.cards.Card;
 import org.model.entities.Entity;
 import org.model.entities.Mine;
+import org.model.entities.Rock;
 import org.model.entities.Ship;
 import org.model.match.Match;
 import org.model.match.MatchSimulation;
@@ -119,9 +120,7 @@ public class BoardStatistics
 	{
 		if(match.activePlayerIDs().contains(currentTurnID))
 		{
-			MatchSimulation simulation = new MatchSimulation(match);
-			int scoreOfEndPosition =  EvaluationUtils.evaluateEndPosition(simulation);
-			int riskLevel = EvaluationUtils.calculateRiskLevel(scoreOfEndPosition);
+			int riskLevel = calculateRiskLevel(match);
 			setSingleIntegerStat(playerID, riskLevel, RISK_LEVEL);
 		}
 		else
@@ -377,5 +376,107 @@ public class BoardStatistics
 	{
 		return ongoingStatistics;
 	}
+
+
+	private int calculateRiskLevel(Match match)
+	{
+		int scoreOfEndPosition = evaluateEndPosition(match);
+		// positive NO RISK
+		if(scoreOfEndPosition >= 0)
+		{
+			return 1;
+		}
+		// -5 to -1 LOW RISK
+		if(scoreOfEndPosition >= -5)
+		{
+			return 2;
+		}
+		// -10 to -6 MEDIUM RISK
+		if(scoreOfEndPosition >= -10)
+		{
+			return 3;
+		}
+		// -15 to -11 HIGH RISK
+		if(scoreOfEndPosition >= -15)
+		{
+			return 4;
+		}
+		// < -15 VERY HIGH RISK
+		return 5;
+	}
+
+	private int evaluateEndPosition(Match match)
+	{
+		int score = 0;
+		score += evaluatePositionBehind(match);
+		score += evaluatePositionsInFront(match);
+
+		return score;
+	}
+
+	// entity -> player
+	private int evaluatePositionBehind(Match match)
+	{
+		Coordinate playerPosition = match.currentPlayerPosition();
+		Coordinate entityPosition = new Coordinate(playerPosition.lane(),
+			playerPosition.progress()-1);
+		if(match.board().boardLayout().get(entityPosition) != null)
+		{
+			Entity entity = match.board().boardLayout().get(entityPosition);
+			return switch (entity)
+			{
+				case Rock _ , Mine _ -> -5;
+				case Ship _ -> 5;
+			};
+		}
+		else
+		{
+			entityPosition = new Coordinate(playerPosition.lane(),
+				playerPosition.progress()-2);
+			if(match.board().boardLayout().get(entityPosition) != null)
+			{
+				Entity entity = match.board().boardLayout().get(entityPosition);
+				return switch (entity)
+				{
+					case Rock _, Mine _ -> -10;
+					case Ship _ -> 2;
+				};
+			}
+		}
+		return 0;
+	}
+
+	// player -> entity
+	private int evaluatePositionsInFront(Match match)
+	{
+		Coordinate playerPosition = match.currentPlayerPosition();
+		Coordinate entityPosition = new Coordinate(playerPosition.lane(),
+			playerPosition.progress()+1);
+		if(match.board().boardLayout().containsKey(entityPosition))
+		{
+			Entity entity = match.board().boardLayout().get(entityPosition);
+			return switch (entity)
+			{
+				case Rock _ -> -1;
+				case Mine _ -> -10;
+				case Ship _ -> -4;
+			};
+		}
+		else
+		{
+			entityPosition = new Coordinate(playerPosition.lane(),
+				playerPosition.progress()+2);
+			if(match.board().boardLayout().containsKey(entityPosition))
+			{
+				Entity entity = match.board().boardLayout().get(entityPosition);
+				if(entity.isShip())
+				{
+					return -1;
+				}
+			}
+		}
+		return 0;
+	}
+
 
 }

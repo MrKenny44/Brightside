@@ -1,8 +1,6 @@
 package org.model.moves;
 
-import org.model.board.GameBoard;
-import org.model.board.Direction;
-import org.model.board.MoveResult;
+import org.model.board.*;
 
 public non-sealed class BroadsideMove implements Move
 {
@@ -35,5 +33,18 @@ public non-sealed class BroadsideMove implements Move
 	public Direction getDirection()
 	{
 		return direction;
+	}
+
+	public Coordinate getTarget(Coordinate start, Board board)
+	{
+		Coordinate target = start;
+		do
+		{
+			target = direction.appliedTo(target);
+		}
+		while(target.isInBounds(board.maxLane(), board.maxProgress())
+			&& board.shipAt(target).isEmpty());
+
+		return target;
 	}
 }

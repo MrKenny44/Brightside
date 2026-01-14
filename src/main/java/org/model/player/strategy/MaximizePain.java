@@ -15,6 +15,10 @@ import java.util.*;
 import java.util.stream.Stream;
 
 import static org.model.player.strategy.EvaluationUtils.*;
+import static org.model.player.strategy.evaluation_utils.CoordinateUtils.shipAt;
+import static org.model.player.strategy.evaluation_utils.MoveUtils.*;
+import static org.model.player.strategy.evaluation_utils.PositionUtils.*;
+
 
 /**
  * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
@@ -127,34 +131,29 @@ public class MaximizePain implements BotStrategy
 
     private int evaluateBroadsideMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
-        Direction dir = ((BroadsideMove) move).getDirection();
-        Coordinate previousEnemyPosition = findShipBasedOnDirection(
-                dir,
-                previous.currentPlayerPosition(),
-                previous.getBoard()
-        );
+        Coordinate[] broadSideTarget = targetsOf(move, previous);
         int costOfCard =  damageFactor * 2;
-        if(previousEnemyPosition == null)
+        if(!shipAt(previous, broadSideTarget[0]))
         {
             return -cardPlayedFactor - costOfCard;
         }
-        int enemyId = previous.getShipID(previousEnemyPosition);
-        Coordinate currentEnemyPosition = current.findShip(enemyId);
-        int progressDelta = previousEnemyPosition.progress() - currentEnemyPosition.progress();
-        if(progressDelta == 0)
+        int enemyShipID = previous.getShipID(broadSideTarget[0]);
+        Coordinate currentPositionOfEnemyShip = current.findShip(enemyShipID);
+        int progressDiff = -progressDifference(broadSideTarget[0], currentPositionOfEnemyShip);
+        if(progressDiff == 0)
         {
             return -cardPlayedFactor - costOfCard;
         }
-        return (progressDelta * damageFactor) - cardPlayedFactor;
+        return (progressDiff * damageFactor) - cardPlayedFactor;
     }
 
     private int evaluateHookMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
-        Coordinate previousEnemyPosition = ((HookMove) move).getTarget();
+        Coordinate previousEnemyPosition = targetsOf(move, previous)[0];
         int enemyId = previous.getShipID(previousEnemyPosition);
         Coordinate currentEnemyPosition = current.findShip(enemyId);
 
-        int progressDelta = previousEnemyPosition.progress() - currentEnemyPosition.progress();
+        int progressDelta = -progressDifference(previousEnemyPosition, currentEnemyPosition);
         int costOfCard =  damageFactor * 2;
 
         if(progressDelta == 0)
@@ -166,24 +165,24 @@ public class MaximizePain implements BotStrategy
 
     private int evaluateLayMinesMove(Move move, MatchSimulation previous, MatchSimulation current)
     {
-        HashMap<Integer, Coordinate> previousEnemyPositions
-                = enemyPositions(previous.getBoard(), previous.getCurrentPlayer());
-        HashMap<Integer, Coordinate> currentEnemyPositions
-                = enemyPositions(current.getBoard(), current.getCurrentPlayer());
+        Map<Integer, Coordinate> preMoveEnemyPositions
+            = playerPositions(List.of(previous.getCurrentPlayer()), previous);
+        Map<Integer, Coordinate> postMoveEnemyPositions
+            = playerPositions(List.of(previous.getCurrentPlayer()), current);
         int score = -cardPlayedFactor;
-        Coordinate[] targets = ((LayMinesMove) move).getTargets();
-        for (int id : currentEnemyPositions.keySet())
+        Coordinate[] targets = targetsOf(move, previous);
+        for (int id : postMoveEnemyPositions.keySet())
         {
             if (!createdObstacleForEnemy
-                    (previousEnemyPositions.get(id), previous.getBoard(), 3)
+                    (preMoveEnemyPositions.get(id), previous, 3)
                     && createdObstacleForEnemy
-                    (currentEnemyPositions.get(id), current.getBoard(), 3))
+                    (postMoveEnemyPositions.get(id), current, 3))
             {
                 score += createdObstacleFactor;
             }
         }
         int progressDeltaSum
-                = sumProgressDeltaOfAllEnemies(previousEnemyPositions, currentEnemyPositions);
+                = sumProgressDeltaOfAllEnemies(preMoveEnemyPositions, postMoveEnemyPositions);
         int targetAmount = targets.length;
         if(progressDeltaSum == 0)
         {
@@ -201,12 +200,12 @@ public class MaximizePain implements BotStrategy
     {
         int score = -cardPlayedFactor;
 
-        Coordinate previousEnemyPosition = ((RamMove) move).getTarget();
+        Coordinate previousEnemyPosition = targetsOf(move, previous)[0];
         int enemyId = previous.getShipID(previousEnemyPosition);
         Coordinate currentEnemyPosition = current.findShip(enemyId);
 
-        int enemyProgressDelta = currentEnemyPosition.progress() - previousEnemyPosition.progress();
-        int enemyLaneDelta = currentEnemyPosition.lane() - previousEnemyPosition.lane();
+        int enemyProgressDelta = progressDifference(previousEnemyPosition, currentEnemyPosition);
+        int enemyLaneDelta = laneDifference(previousEnemyPosition, currentEnemyPosition);
 
         int costOfCard =  damageFactor;
         int scoreBasedOnProgressDelta = Math.abs(enemyProgressDelta * damageFactor);
@@ -214,7 +213,7 @@ public class MaximizePain implements BotStrategy
         {
             if(enemyLaneDelta != 0
                     && createdObstacleForEnemy
-                    (currentEnemyPosition, current.getBoard(), 2))
+                    (currentEnemyPosition, current, 2))
             {
                 score += createdObstacleFactor;
             }
@@ -325,24 +324,20 @@ public class MaximizePain implements BotStrategy
 
 
     private boolean createdObstacleForEnemy(Coordinate position,
-											Board simulation , int obstacleRange)
+											MatchSimulation simulation , int obstacleRange)
     {
-        return hasObstacleInLane(position.lane(), position.progress(), simulation, obstacleRange);
+        return hasObstacleInLane(position, simulation, obstacleRange);
     }
 
 
-    private int sumProgressDeltaOfAllEnemies(HashMap<Integer, Coordinate> previousEnemyPositions,
-                                             HashMap<Integer, Coordinate> currentEnemyPositions)
+    private int sumProgressDeltaOfAllEnemies(Map<Integer, Coordinate> previousEnemyPositions,
+                                             Map<Integer, Coordinate> currentEnemyPositions)
     {
         int delta = 0;
         for (int id : currentEnemyPositions.keySet())
         {
-            Coordinate currentPos = currentEnemyPositions.get(id);
-            Coordinate previousPos = previousEnemyPositions.get(id);
-            if(currentPos.progress() != previousPos.progress())
-            {
-                delta += (previousPos.progress() - currentPos.progress());
-            }
+			delta += progressDifference(currentEnemyPositions.get(id),
+				previousEnemyPositions.get(id));
         }
         return delta;
     }

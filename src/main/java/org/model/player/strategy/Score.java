@@ -2,24 +2,39 @@ package org.model.player.strategy;
 
 public class Score
 {
-	private static final int MAX = 1000;
-	private static final int MIN = -1000;
+	public static final int MAX = 1000;
+	public static final int MIN = -1000;
+
+	private static final int MAX_VAL = 10;
 
 	private static final int INCREMENT = 1;
 	private static final int STEP = 5;
 
-	private int score = 0;
+	private int score;
 
-	Score win()
+	public Score()
 	{
-		score = MAX;
-		return this;
+		this.score = 0;
 	}
 
-	Score loss()
+	private Score(int score)
 	{
-		score = MIN;
-		return this;
+		this.score = score;
+	}
+
+	static Score win()
+	{
+		return new Score(MAX);
+	}
+
+	static Score loss()
+	{
+		return new Score(MIN);
+	}
+
+	public void add(Score other)
+	{
+		this.score += other.score;
 	}
 
 	public void decrement()
@@ -42,16 +57,22 @@ public class Score
 		score -= STEP;
 	}
 
+	public void addValue(int value)
+	{
+		int clamped = Math.clamp(value, 0, MAX_VAL);
+		score += clamped;
+	}
+
+	public void subtractValue(int value)
+	{
+		int clamped = Math.clamp(value, 0, MAX_VAL);
+		score -= clamped;
+	}
+
+
 	public int score()
 	{
 		return score;
 	}
-
-
-
-
-
-
-
 
 }

@@ -1,5 +1,9 @@
 package org.model.player.strategy;
 
+import org.model.entities.Entity;
+import org.model.entities.Mine;
+import org.model.entities.Rock;
+import org.model.entities.Ship;
 import org.model.moves.IncompleteMove;
 import org.model.board.Coordinate;
 import org.model.cards.LayMines;
@@ -10,6 +14,9 @@ import org.util.UnderConstruction;
 import java.util.List;
 
 import static org.model.player.strategy.EvaluationUtils.*;
+import static org.model.player.strategy.evaluation_utils.MoveUtils.*;
+import static org.model.player.strategy.evaluation_utils.PositionUtils.*;
+import static org.model.player.strategy.evaluation_utils.CoordinateUtils.*;
 
 /**
  * <p>Diese Klasse ist Teil des <strong>Strategy Patterns:</strong>
@@ -103,11 +110,11 @@ public class MaximizeGain implements BotStrategy
 
     private int evaluateForwardMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
-        int progressGain = progressGain(preMove, postMove);
+        int progressGain = playerProgressGain(preMove, postMove);
         int score = (progressGain * progressFactor) - cardPlayedFactor;
         if(progressGain <= 0)
         {
-            int costOfCard = ((ForwardMove) move).getDirections().length * progressFactor;
+            int costOfCard = targetsOf(move, preMove).length * progressFactor;
             score -= costOfCard;
         }
         return score;
@@ -116,7 +123,7 @@ public class MaximizeGain implements BotStrategy
 
     private int evaluateBroadsideMove(MatchSimulation preMove, MatchSimulation postMove)
     {
-        int progressGain = progressGain(preMove, postMove);
+        int progressGain = playerProgressGain(preMove, postMove);
         int score = (progressGain * progressFactor) - cardPlayedFactor;
 
         // If already in front of ship -> It's unnecessary to move away
@@ -130,7 +137,7 @@ public class MaximizeGain implements BotStrategy
 
     private int evaluateHookMove(MatchSimulation preMove, MatchSimulation postMove)
     {
-        int progressGain = progressGain(preMove, postMove);
+        int progressGain = playerProgressGain(preMove, postMove);
         int score = (progressGain * progressFactor) - cardPlayedFactor;
         if(progressGain <= 0)
         {
@@ -142,7 +149,7 @@ public class MaximizeGain implements BotStrategy
 
     private int evaluateLayMinesMove(Move move, MatchSimulation preMove)
     {
-        Coordinate[] targets = ((LayMinesMove) move).getTargets();
+        Coordinate[] targets = targetsOf(move, preMove);
         int entityHits = entityCount(List.of(targets), preMove);
         int score = mineHitFactor * entityHits - cardPlayedFactor;
         int costOfObstacle = targets.length - entityHits;
@@ -153,13 +160,91 @@ public class MaximizeGain implements BotStrategy
     private int evaluateNonLinearMovement(MatchSimulation preMove, MatchSimulation postMove,
                                           int costOfCard)
     {
-        int progressGain = progressGain(preMove, postMove);
+        int progressGain = playerProgressGain(preMove, postMove);
         int score = (progressGain * progressFactor) - cardPlayedFactor;
         if (progressGain <= 0)
         {
             score -= costOfCard; // cost of card
         }
         return score;
+    }
+
+    private int evaluateEndPositionIfMoved(MatchSimulation preMove, MatchSimulation postMove)
+    {
+        Coordinate positionBefore = preMove.currentPlayerPosition();
+        Coordinate positionAfter = postMove.currentPlayerPosition();
+        int score = 0;
+
+        if(!positionBefore.equals(positionAfter))
+        {
+            score += evaluatePositionBehind(postMove);
+            score += evaluatePositionsInFront(postMove);
+        }
+
+        return score;
+    }
+
+    private int evaluatePositionBehind(MatchSimulation simulation)
+    {
+        Coordinate playerPosition = simulation.currentPlayerPosition();
+        Coordinate entityPosition = new Coordinate(playerPosition.lane(),
+            playerPosition.progress()-1);
+        if(entityAt(simulation, entityPosition))
+        {
+            Entity entity = simulation.boardLayout().get(entityPosition);
+            return switch (entity)
+            {
+                case Rock _ , Mine _ -> -5;
+                case Ship _ -> 5;
+            };
+        }
+        else
+        {
+            entityPosition = new Coordinate(playerPosition.lane(),
+                playerPosition.progress()-2);
+            if(entityAt( simulation, entityPosition))
+            {
+                Entity entity = simulation.boardLayout().get(entityPosition);
+                return switch (entity)
+                {
+                    case Rock _, Mine _ -> -10;
+                    case Ship _ -> 2;
+                };
+            }
+        }
+        return 0;
+    }
+
+    // player -> entity
+    private int evaluatePositionsInFront(MatchSimulation simulation)
+    {
+        Coordinate playerPosition = simulation.currentPlayerPosition();
+        Coordinate entityPosition = new Coordinate(playerPosition.lane(),
+            playerPosition.progress()+1);
+        if(simulation.boardLayout().containsKey(entityPosition))
+        {
+            Entity entity = simulation.boardLayout().get(entityPosition);
+            return switch (entity)
+            {
+                case Rock _ -> -1;
+                case Mine _ -> -10;
+                case Ship _ -> -4;
+            };
+        }
+        else
+        {
+            entityPosition = new Coordinate(playerPosition.lane(),
+                playerPosition.progress()+2);
+            if(simulation.boardLayout().containsKey(entityPosition))
+            {
+                Entity entity = simulation.boardLayout().get(entityPosition);
+                if(entity.isShip())
+                {
+                    return -1;
+                }
+            }
+        }
+        return 0;
     }
 
 }
