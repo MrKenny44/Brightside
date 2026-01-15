@@ -10,18 +10,16 @@ import org.model.player.state.BotState;
 import org.model.player.state_decision.StateDecider;
 import org.model.player.strategy.BotStrategy;
 import org.model.player.strategy.move_search.MoveSearch;
-import org.online.CommandForClient;
+import org.online.CommandForClientLobby;
 import org.online.CommandForHost;
 
 import java.io.Reader;
-import java.util.Optional;
 
 public class DeSerializer
 {
 	private final Gson gson
 		= new GsonBuilder()
 				.enableComplexMapKeySerialization()
-				.registerTypeAdapter(Optional.class, new OptionalDeSerializer<>())
 				.registerTypeAdapter(Card.class, new PolymorphicDeSerializer<Card>())
 				.registerTypeAdapter(Entity.class, new PolymorphicDeSerializer<Entity>())
 				.registerTypeAdapter(RockSpawner.class, new PolymorphicDeSerializer<RockSpawner>())
@@ -35,8 +33,8 @@ public class DeSerializer
 				.registerTypeAdapter(MoveSearch.class, new PolymorphicDeSerializer<MoveSearch>())
 				.registerTypeAdapter(CommandForHost.class,
 						new PolymorphicDeSerializer<CommandForHost>())
-				.registerTypeAdapter(CommandForClient.class,
-						new PolymorphicDeSerializer<CommandForClient>())
+				.registerTypeAdapter(CommandForClientLobby.class,
+						new PolymorphicDeSerializer<CommandForClientLobby>())
 				.create();
 
 	public <T> String serializeAndIncludeHash(T object, Class<T> clazz)

@@ -11,6 +11,8 @@ import org.model.board.*;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.player.ComputerPlayer;
+import org.online.HostLobby;
+import org.online.rawnetwork.FaultyConnection;
 import org.saveload.AutoSave;
 
 import javax.swing.*;
@@ -33,7 +35,7 @@ public class MatchConfigPanel extends JPanel
 
     private int lanes = Setup.MINIMUM_BOARD_LANE;
     private int progress = Setup.MINIMUM_BOARD_PROGRESS;
-    private int playerAmount = Setup.MINIMUM_PLAYER_AMOUNT;
+    private int totalHumanPlayers = Setup.MINIMUM_PLAYER_AMOUNT;
     private final List<ComputerPlayer> computerPlayerList = new ArrayList<>();
     private transient RockSpawner rockSpawner = new BalancedRockSpawner();
     private boolean randomizedTurnOrder = false;
@@ -187,7 +189,7 @@ public class MatchConfigPanel extends JPanel
                 _ ->
                 {
                     setupCPUPlayers();
-                    if (playerAmount + computerPlayerList.size() < Setup.MINIMUM_PLAYER_AMOUNT)
+                    if (totalHumanPlayers + computerPlayerList.size() < Setup.MINIMUM_PLAYER_AMOUNT)
                     {
                         computerPlayerList.clear();
                         JOptionPane.showMessageDialog(
@@ -271,7 +273,7 @@ public class MatchConfigPanel extends JPanel
             minimumHumanPlayerSize, lanes, 1));
         playersSpinner.addChangeListener(_ -> SwingUtilities.invokeLater(() ->
         {
-            playerAmount = (int) playersSpinner.getValue();
+            totalHumanPlayers = (int) playersSpinner.getValue();
             reOrganizeMaxShipCapacity();
         }));
         playersSpinner.setBorder(new LineBorder(Gallery.SIGNATURE_BLUE, 3));
@@ -415,7 +417,7 @@ public class MatchConfigPanel extends JPanel
 
     void fillCPUScroller()
     {
-        int amount = lanes - playerAmount;
+        int amount = lanes - totalHumanPlayers;
         selectedCPUValues = new ArrayList<>();
         for (int i = 1; i <= amount; i++)
         {
@@ -528,14 +530,28 @@ public class MatchConfigPanel extends JPanel
 			.withRockSpawner(this.rockSpawner)
 			.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder);
 
-        windowManager.showLobby(unfinishedSetup, this.playerAmount);
+        try
+        {
+            var lobby = new HostLobby(totalHumanPlayers - 1, unfinishedSetup);
+            windowManager.showLobby(lobby);
+        }
+        catch(FaultyConnection _)
+        {
+            JOptionPane.showMessageDialog(
+                this,
+                "Es können keine Verbindungen hergestellt werden.",
+                "Fehler",
+                JOptionPane.WARNING_MESSAGE);
+        }
+
+
 	}
 
 	private void startOfflineMatch()
 	{
 		Match match = new Setup()
 			.withBoard(this.lanes, this.progress)
-			.withHumanPlayers(this.playerAmount)
+			.withHumanPlayers(this.totalHumanPlayers)
 			.withComputerPlayers(this.computerPlayerList)
 			.withRockSpawner(this.rockSpawner)
 			.withTurnOrderKeptTopToBottom(!this.randomizedTurnOrder)

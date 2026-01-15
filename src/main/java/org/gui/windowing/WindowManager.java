@@ -7,6 +7,7 @@ import org.gui.main_window.MainWindow;
 import org.gui.menu.MenuType;
 import org.gui.menu.load_slots.LoadSlotsDialog;
 import org.model.match.Setup;
+import org.online.Lobby;
 import org.saveload.AutoSave;
 import org.saveload.Persistence;
 
@@ -67,9 +68,9 @@ public class WindowManager
 		}
 	}
 
-	public void showLobby(Setup unfinishedSetup, int playerCount)
+	public void showLobby(Lobby lobby)
 	{
-		mainWindow.showLobby(unfinishedSetup, playerCount);
+		mainWindow.showLobby(lobby);
 	}
 
 	public void showGameSettings()
