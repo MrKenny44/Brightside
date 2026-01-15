@@ -23,9 +23,9 @@ public interface BotStrategy
 	 * @param move simulierter Spielzug
 	 * @param preMove simulierter Match-Zustand vor Ausführung des Spielzugs
 	 * @param postMove simulierter Match-Zustand nach Ausführung des Spielzugs
-	 * @return Bewertungszahl des simulierten Spielzugs, um die Performance des Moves einzuordnen.
+	 * @return Bewertungszahl des simulierten Spielzugs als {@link Score}.
 	 */
-    int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove);
+    Score evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove);
 
 	/**
 	 * Beschneidet die übergebene Liste an Kandidaten-Zügen für die weitere Evaluierung.

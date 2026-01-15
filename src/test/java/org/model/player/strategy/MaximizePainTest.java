@@ -41,7 +41,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move broadsideMove = new BroadsideMove(Direction.LEFT);
         matchSimulation.executeMove(new BroadsideLeft(), broadsideMove);
-        int score = maximizePain.evaluateMove(broadsideMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(broadsideMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -54,7 +54,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move broadsideMove = new BroadsideMove(Direction.LEFT);
         matchSimulation.executeMove(new BroadsideLeft(), broadsideMove);
-        int score = maximizePain.evaluateMove(broadsideMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(broadsideMove, previousSim, matchSimulation).score();
         assertTrue(score < 0);
     }
 
@@ -69,7 +69,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move broadsideMove = new BroadsideMove(Direction.LEFT);
         matchSimulation.executeMove(new BroadsideLeft(), broadsideMove);
-        int score = maximizePain.evaluateMove(broadsideMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(broadsideMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -84,7 +84,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move broadsideLeftMove = new BroadsideMove(Direction.LEFT);
         matchSimulation.executeMove(new BroadsideLeft(), broadsideLeftMove);
-        int lowScore = maximizePain.evaluateMove(broadsideLeftMove, previousSim, matchSimulation);
+        int lowScore = maximizePain.evaluateMove(broadsideLeftMove, previousSim, matchSimulation).score();
 
         previousSim = new SimulationSzenario(2, new ForwardOne(), new BroadsideRight())
                 .forwardCurrentPlayer(5)
@@ -93,7 +93,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move broadsideRightMove = new BroadsideMove(Direction.RIGHT);
         matchSimulation.executeMove(new BroadsideRight(), broadsideRightMove);
-        int highScore = maximizePain.evaluateMove(broadsideRightMove, previousSim, matchSimulation);
+        int highScore = maximizePain.evaluateMove(broadsideRightMove, previousSim, matchSimulation).score();
         assertTrue(lowScore < highScore);
     }
 
@@ -109,7 +109,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane()-1,currentPlayerPos.progress()+2);
         Move hookMove = new HookMove(target);
         matchSimulation.executeMove(new Hook(), hookMove);
-        int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -126,7 +126,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane()-1,currentPlayerPos.progress()+2);
         Move hookMove = new HookMove(target);
         matchSimulation.executeMove(new Hook(), hookMove);
-        int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation).score();
         assertTrue(score < 0);
     }
 
@@ -142,7 +142,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()-1);
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
-        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -158,7 +158,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+1);
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
-        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor - maximizePain.damageFactor);
     }
 
@@ -175,7 +175,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress());
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
-        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -191,7 +191,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress());
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
-        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -207,7 +207,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()-1);
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
-        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -226,8 +226,8 @@ public class MaximizePainTest
         Move ram = new RamMove(enemyPos);
         matchSimulation.executeMove(new Ram(), new RamMove(enemyPos));
 
-		int ramScore = maximizePain.evaluateMove(ram, previousSim, matchSimulation);
-		assertEquals(-EvaluationUtils.winningScore, ramScore);
+		int ramScore = maximizePain.evaluateMove(ram, previousSim, matchSimulation).score();
+		assertEquals(Score.MIN, ramScore);
     }
 
     @Test
@@ -239,7 +239,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move layMinesMove = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), layMinesMove);
-        int score = maximizePain.evaluateMove(layMinesMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(layMinesMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -253,7 +253,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move layMinesMove = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), layMinesMove);
-        int score = maximizePain.evaluateMove(layMinesMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(layMinesMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -266,7 +266,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move layMinesMove = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), layMinesMove);
-        int score = maximizePain.evaluateMove(layMinesMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(layMinesMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -321,7 +321,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
-        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -337,7 +337,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
-        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -353,7 +353,7 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
-        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(forwardMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -370,7 +370,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress()+1);
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
-        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation).score();
         assertEquals(score, cardPlayedFactor);
     }
 
@@ -385,7 +385,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane()+1,currentPlayerPos.progress()+1);
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
-        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -401,7 +401,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane()-1,currentPlayerPos.progress()+1);
         Move steerMove = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), steerMove);
-        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(steerMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -417,7 +417,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+2);
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
-        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation).score();
         assertEquals(cardPlayedFactor, score);
     }
 
@@ -433,7 +433,7 @@ public class MaximizePainTest
         Coordinate target = new Coordinate(currentPlayerPos.lane(),currentPlayerPos.progress()+2);
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
-        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -452,7 +452,7 @@ public class MaximizePainTest
                 currentPlayerPos.progress()-2);
         Move maneuverMove = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), maneuverMove);
-        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(maneuverMove, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -470,7 +470,7 @@ public class MaximizePainTest
                 currentPlayerPos.progress()+3);
         Move hookMove = new HookMove(target);
         matchSimulation.executeMove(new Hook(), hookMove);
-        int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation);
+        int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation).score();
         assertTrue(score > 2 * maximizePain.distanceFactor);
     }
 
@@ -485,8 +485,8 @@ public class MaximizePainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move move = new ForwardMove(2);
         matchSimulation.executeMove(new ForwardTwo(), move);
-        int score = maximizePain.evaluateMove(move, previousSim, matchSimulation);
-        assertTrue(score >= EvaluationUtils.winningScore);
+        int score = maximizePain.evaluateMove(move, previousSim, matchSimulation).score();
+        assertTrue(score >= Score.MAX);
     }
 
     private LayMinesMove createLayMinesMove()

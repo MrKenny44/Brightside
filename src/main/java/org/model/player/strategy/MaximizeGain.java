@@ -44,21 +44,22 @@ public class MaximizeGain implements BotStrategy
     final int laneBoundsLayMines = 2;
 
     @Override
-    public int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
+    public Score evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
 
         if(isWinningMove(preMove, postMove))
         {
-            return winningScore;
+            return Score.win();
         }
 
         if(moveIsResponsibleForEnemyWin(preMove, postMove))
         {
-            return -winningScore;
+            return Score.loss();
         }
 
-        int costOfCard = progressFactor;
-        int score = switch (move)
+
+        int costOfCard = -progressFactor;
+        Score score = switch (move)
         {
             case ForwardMove _ -> evaluateForwardMove(move, preMove, postMove);
             case BroadsideMove _ -> evaluateBroadsideMove(preMove, postMove);
@@ -72,7 +73,9 @@ public class MaximizeGain implements BotStrategy
 				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         };
 
-        score += evaluateEndPositionIfMoved(preMove, postMove);
+        score.decrement(); // play card factor
+        score.add(evaluateEndPositionIfMoved(preMove, postMove)); // influence of endposition
+        //score += evaluateEndPositionIfMoved(preMove, postMove);
         return score;
     }
 
@@ -108,77 +111,96 @@ public class MaximizeGain implements BotStrategy
     }
 
 
-    private int evaluateForwardMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
+    private Score evaluateForwardMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
+        Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
-        int score = (progressGain * progressFactor) - cardPlayedFactor;
+        score.influenceScoreBy(progressGain * progressFactor);
+        //int score = (progressGain * progressFactor) - cardPlayedFactor;
         if(progressGain <= 0)
         {
-            int costOfCard = targetsOf(move, preMove).length * progressFactor;
-            score -= costOfCard;
+            //int costOfCard = targetsOf(move, preMove).length * progressFactor;
+            int costOfCard = -(targetsOf(move, preMove).length * progressFactor);
+            score.influenceScoreBy(costOfCard);
+            //score -= costOfCard;
         }
         return score;
     }
 
 
-    private int evaluateBroadsideMove(MatchSimulation preMove, MatchSimulation postMove)
+    private Score evaluateBroadsideMove(MatchSimulation preMove, MatchSimulation postMove)
     {
+        Score score  = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
-        int score = (progressGain * progressFactor) - cardPlayedFactor;
+        //int score = (progressGain * progressFactor) - cardPlayedFactor;
+        score.influenceScoreBy(progressGain * progressFactor);
 
         // If already in front of ship -> It's unnecessary to move away
         int positionBehindCheck = evaluatePositionBehind(preMove);
         if(positionBehindCheck > 0)
         {
-            score -= positionBehindCheck;
+            //score -= positionBehindCheck;
+            score.influenceScoreBy(-positionBehindCheck);
         }
         return score;
     }
 
-    private int evaluateHookMove(MatchSimulation preMove, MatchSimulation postMove)
+    private Score evaluateHookMove(MatchSimulation preMove, MatchSimulation postMove)
     {
+        Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
-        int score = (progressGain * progressFactor) - cardPlayedFactor;
+        //int score = (progressGain * progressFactor) - cardPlayedFactor;
+        score.influenceScoreBy(progressGain * progressFactor);
         if(progressGain <= 0)
         {
-            int costOfCard = 2 * progressFactor;
-            score *= costOfCard;
+            int costOfCard = -(2 * progressFactor);
+            //score *= costOfCard;
+            score.influenceScoreBy(costOfCard);
         }
         return score;
     }
 
-    private int evaluateLayMinesMove(Move move, MatchSimulation preMove)
+    private Score evaluateLayMinesMove(Move move, MatchSimulation preMove)
     {
+        Score score = new Score();
         Coordinate[] targets = targetsOf(move, preMove);
         int entityHits = entityCount(List.of(targets), preMove);
-        int score = mineHitFactor * entityHits - cardPlayedFactor;
-        int costOfObstacle = targets.length - entityHits;
-        score -= costOfObstacle;
+        //int score = mineHitFactor * entityHits - cardPlayedFactor;
+        score.influenceScoreBy(mineHitFactor * entityHits);
+        int costOfObstacle = -(targets.length - entityHits);
+        //score -= costOfObstacle;
+        score.influenceScoreBy(costOfObstacle);
         return score;
     }
 
-    private int evaluateNonLinearMovement(MatchSimulation preMove, MatchSimulation postMove,
+    private Score evaluateNonLinearMovement(MatchSimulation preMove, MatchSimulation postMove,
                                           int costOfCard)
     {
+        Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
-        int score = (progressGain * progressFactor) - cardPlayedFactor;
+       // int score = (progressGain * progressFactor) - cardPlayedFactor;
+        score.influenceScoreBy(progressGain * progressFactor);
         if (progressGain <= 0)
         {
-            score -= costOfCard; // cost of card
+            //score -= costOfCard; // cost of card
+            score.influenceScoreBy(costOfCard);
         }
         return score;
     }
 
-    private int evaluateEndPositionIfMoved(MatchSimulation preMove, MatchSimulation postMove)
+    private Score evaluateEndPositionIfMoved(MatchSimulation preMove, MatchSimulation postMove)
     {
         Coordinate positionBefore = preMove.currentPlayerPosition();
         Coordinate positionAfter = postMove.currentPlayerPosition();
-        int score = 0;
+        //int score = 0;
 
+        Score score = new Score();
         if(!positionBefore.equals(positionAfter))
         {
-            score += evaluatePositionBehind(postMove);
-            score += evaluatePositionsInFront(postMove);
+            //score += evaluatePositionBehind(postMove);
+            //score += evaluatePositionsInFront(postMove);
+            score.influenceScoreBy(evaluatePositionBehind(postMove));
+            score.influenceScoreBy(evaluatePositionsInFront(postMove));
         }
 
         return score;

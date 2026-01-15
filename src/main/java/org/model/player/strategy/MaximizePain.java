@@ -14,7 +14,6 @@ import org.util.UnderConstruction;
 import java.util.*;
 import java.util.stream.Stream;
 
-import static org.model.player.strategy.EvaluationUtils.*;
 import static org.model.player.strategy.evaluation_utils.CoordinateUtils.shipAt;
 import static org.model.player.strategy.evaluation_utils.MoveUtils.*;
 import static org.model.player.strategy.evaluation_utils.PositionUtils.*;
@@ -52,32 +51,32 @@ public class MaximizePain implements BotStrategy
 
 
     @Override
-    public int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
+    public Score evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
         if(isWinningMove(preMove, postMove))
         {
-            return winningScore;
+            return Score.win();
         }
         if(moveIsResponsibleForEnemyWin(preMove, postMove))
         {
-            return -winningScore;
+            return Score.loss();
         }
 
-        int score;
+        Score score;
         switch (move)
         {
             case ForwardMove _->
             {
                 int possibleProgressGain = ((ForwardMove) move).getDirections().length;
-                int costOfCard = possibleProgressGain * distanceFactor;
+                int costOfCard = -possibleProgressGain * distanceFactor;
                 score = evaluateMovement(preMove, postMove, costOfCard);
             }
             case ManeuverMove _ ->
             {
-                int costOfCard = 2 * distanceFactor;
+                int costOfCard = -2 * distanceFactor;
                 score = evaluateMovement(preMove, postMove, costOfCard);
             }
-            case SteerMove _ ->   score = evaluateMovement(preMove, postMove, distanceFactor);
+            case SteerMove _ ->   score = evaluateMovement(preMove, postMove, -distanceFactor);
             case BroadsideMove _ -> score = evaluateBroadsideMove(move, preMove, postMove);
             case HookMove _ -> score = evaluateHookMove(move, preMove, postMove);
             case LayMinesMove _ -> score = evaluateLayMinesMove(move, preMove, postMove);
@@ -85,7 +84,9 @@ public class MaximizePain implements BotStrategy
 			case CheatSkipToFinishLine _ ->
 				throw new UnderConstruction("Cannot evaluate cheat move for now.");
         }
-        score += progressChangeOfCurrentlyWinningPlayer(preMove, postMove);
+        score.decrement(); // card played factor
+        // reward harming currently winning player
+        score.add(progressChangeOfCurrentlyWinningPlayer(preMove, postMove));
         return score;
     }
 
@@ -129,56 +130,71 @@ public class MaximizePain implements BotStrategy
             .toList();
     }
 
-    private int evaluateBroadsideMove(Move move, MatchSimulation previous, MatchSimulation current)
+    private Score evaluateBroadsideMove(Move move, MatchSimulation preMove,
+                                        MatchSimulation postMove)
     {
-        Coordinate[] broadSideTarget = targetsOf(move, previous);
-        int costOfCard =  damageFactor * 2;
-        if(!shipAt(previous, broadSideTarget[0]))
+        Score score = new Score();
+        Coordinate[] broadSideTarget = targetsOf(move, preMove);
+        int costOfCard =  -2 * damageFactor;
+        if(!shipAt(preMove, broadSideTarget[0]))
         {
-            return -cardPlayedFactor - costOfCard;
+            score.influenceScoreBy(costOfCard);
+            return score;
+            //return -cardPlayedFactor - costOfCard;
         }
-        int enemyShipID = previous.getShipID(broadSideTarget[0]);
-        Coordinate currentPositionOfEnemyShip = current.findShip(enemyShipID);
+        int enemyShipID = preMove.getShipID(broadSideTarget[0]);
+        Coordinate currentPositionOfEnemyShip = postMove.findShip(enemyShipID);
         int progressDiff = -progressDifference(broadSideTarget[0], currentPositionOfEnemyShip);
         if(progressDiff == 0)
         {
-            return -cardPlayedFactor - costOfCard;
+            score.influenceScoreBy(costOfCard);
+            return score;
+            //return -cardPlayedFactor - costOfCard;
         }
-        return (progressDiff * damageFactor) - cardPlayedFactor;
+        score.influenceScoreBy(progressDiff * damageFactor);
+        return score;
+        //return (progressDiff * damageFactor) - cardPlayedFactor;
     }
 
-    private int evaluateHookMove(Move move, MatchSimulation previous, MatchSimulation current)
+    private Score evaluateHookMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
-        Coordinate previousEnemyPosition = targetsOf(move, previous)[0];
-        int enemyId = previous.getShipID(previousEnemyPosition);
-        Coordinate currentEnemyPosition = current.findShip(enemyId);
+        Score score = new Score();
+        Coordinate previousEnemyPosition = targetsOf(move, preMove)[0];
+        int enemyId = preMove.getShipID(previousEnemyPosition);
+        Coordinate currentEnemyPosition = postMove.findShip(enemyId);
 
         int progressDelta = -progressDifference(previousEnemyPosition, currentEnemyPosition);
-        int costOfCard =  damageFactor * 2;
+        int costOfCard =  -2 * damageFactor;
 
         if(progressDelta == 0)
         {
-            return -cardPlayedFactor - costOfCard;
+            score.influenceScoreBy(costOfCard);
+            return score;
+            //return -cardPlayedFactor - costOfCard;
         }
-        return (progressDelta * damageFactor) - cardPlayedFactor;
+        score.influenceScoreBy(progressDelta * damageFactor);
+        return score;
+        //return (progressDelta * damageFactor) - cardPlayedFactor;
     }
 
-    private int evaluateLayMinesMove(Move move, MatchSimulation previous, MatchSimulation current)
+    private Score evaluateLayMinesMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
         Map<Integer, Coordinate> preMoveEnemyPositions
-            = playerPositions(List.of(previous.getCurrentPlayer()), previous);
+            = playerPositions(List.of(preMove.getCurrentPlayer()), preMove);
         Map<Integer, Coordinate> postMoveEnemyPositions
-            = playerPositions(List.of(previous.getCurrentPlayer()), current);
-        int score = -cardPlayedFactor;
-        Coordinate[] targets = targetsOf(move, previous);
+            = playerPositions(List.of(preMove.getCurrentPlayer()), postMove);
+        //int score = -cardPlayedFactor;
+        Score score = new Score();
+        Coordinate[] targets = targetsOf(move, preMove);
         for (int id : postMoveEnemyPositions.keySet())
         {
             if (!createdObstacleForEnemy
-                    (preMoveEnemyPositions.get(id), previous, 3)
+                    (preMoveEnemyPositions.get(id), preMove, 3)
                     && createdObstacleForEnemy
-                    (postMoveEnemyPositions.get(id), current, 3))
+                    (postMoveEnemyPositions.get(id), postMove, 3))
             {
-                score += createdObstacleFactor;
+                score.influenceScoreBy(createdObstacleFactor);
+                //score += createdObstacleFactor;
             }
         }
         int progressDeltaSum
@@ -186,68 +202,80 @@ public class MaximizePain implements BotStrategy
         int targetAmount = targets.length;
         if(progressDeltaSum == 0)
         {
-            score -= (damageFactor * targetAmount * 2);
+            int penalty = -2 * targetAmount * damageFactor;
+            score.influenceScoreBy(penalty);
+            //score -= (damageFactor * targetAmount * 2);
         }
         else
         {
-            score += progressDeltaSum * damageFactor;
+            int reward = progressDeltaSum * damageFactor;
+            score.influenceScoreBy(reward);
+            //score += progressDeltaSum * damageFactor;
         }
 
         return score;
     }
 
-    private int evaluateRamMove(Move move, MatchSimulation previous, MatchSimulation current)
+    private Score evaluateRamMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
-        int score = -cardPlayedFactor;
-
-        Coordinate previousEnemyPosition = targetsOf(move, previous)[0];
-        int enemyId = previous.getShipID(previousEnemyPosition);
-        Coordinate currentEnemyPosition = current.findShip(enemyId);
+        //int score = -cardPlayedFactor;
+        Score score = new Score();
+        Coordinate previousEnemyPosition = targetsOf(move, preMove)[0];
+        int enemyId = preMove.getShipID(previousEnemyPosition);
+        Coordinate currentEnemyPosition = postMove.findShip(enemyId);
 
         int enemyProgressDelta = progressDifference(previousEnemyPosition, currentEnemyPosition);
         int enemyLaneDelta = laneDifference(previousEnemyPosition, currentEnemyPosition);
 
-        int costOfCard =  damageFactor;
+        int costOfCard =  -damageFactor;
         int scoreBasedOnProgressDelta = Math.abs(enemyProgressDelta * damageFactor);
         if(enemyProgressDelta == 0)
         {
             if(enemyLaneDelta != 0
                     && createdObstacleForEnemy
-                    (currentEnemyPosition, current, 2))
+                    (currentEnemyPosition, postMove, 2))
             {
-                score += createdObstacleFactor;
+                score.influenceScoreBy(createdObstacleFactor);
+                //score += createdObstacleFactor;
             }
             else
             {
-                score -= costOfCard;
+                score.influenceScoreBy(costOfCard);
+                //score -= costOfCard;
             }
         }
         else if (enemyProgressDelta > 0)
         {
-            score -= scoreBasedOnProgressDelta + costOfCard;
+            score.influenceScoreBy(-(scoreBasedOnProgressDelta + Math.abs(costOfCard)));
+            //score -= scoreBasedOnProgressDelta + costOfCard;
         }
         else
         {
-            score += scoreBasedOnProgressDelta;
+            score.influenceScoreBy(scoreBasedOnProgressDelta);
+            //score += scoreBasedOnProgressDelta;
         }
         return score;
     }
 
-    private int evaluateMovement(MatchSimulation previous, MatchSimulation current, int costOfCard)
+    private Score evaluateMovement(MatchSimulation preMove, MatchSimulation postMove,
+                                   int costOfCard)
     {
-        Coordinate previousPosition = previous.currentPlayerPosition();
-        Coordinate currentPosition = current.currentPlayerPosition();
+        Score score = new Score();
+        Coordinate previousPosition = preMove.currentPlayerPosition();
+        Coordinate currentPosition = postMove.currentPlayerPosition();
         int progressDelta = currentPosition.progress() - previousPosition.progress();
 
         Coordinate previousMostProgressedPlayer
-                = findMostProgressedPlayer(previousPosition, previous.getBoard());
+                = findMostProgressedPlayer(previousPosition, preMove.getBoard());
         Coordinate currentMostProgressedPlayer
-                = findMostProgressedPlayer(currentPosition, current.getBoard());
+                = findMostProgressedPlayer(currentPosition, postMove.getBoard());
 
         // if bot is in no position to harm others, reward movement towards finish
-        if(minimumAmountOfPlayersOnSameProgress(previous))
+        if(minimumAmountOfPlayersOnSameProgress(preMove))
         {
-            return progressDelta * distanceFactor;
+            score.influenceScoreBy(progressDelta * distanceFactor);
+            return score;
+            //return progressDelta * distanceFactor;
         }
 
         int previousLaneDistance
@@ -265,45 +293,50 @@ public class MaximizePain implements BotStrategy
 
         if(playerWasAndIsNextToEnemy(previousCoordinateDistance, currentCoordinateDistance))
         {
-            return -cardPlayedFactor;
+            return score;
+            //return -cardPlayedFactor;
         }
 
         if(movementDifference == 0)
         {
-            return -cardPlayedFactor - costOfCard;
+            score.influenceScoreBy(costOfCard);
+            return score;
+            //return -cardPlayedFactor - costOfCard;
         }
-        else
+        score.influenceScoreBy(distanceFactor * movementDifference);
+        return score;
+        /*else
         {
             return distanceFactor * movementDifference - cardPlayedFactor;
-        }
+        }*/
     }
 
-    int progressChangeOfCurrentlyWinningPlayer(MatchSimulation previous, MatchSimulation current)
+    private Score progressChangeOfCurrentlyWinningPlayer(MatchSimulation preMove,
+                                                         MatchSimulation postMove)
     {
-        Coordinate previousPlayerPosition = previous.currentPlayerPosition();
+        Score score = new Score();
+        Coordinate previousPlayerPosition = preMove.currentPlayerPosition();
         Coordinate winnerPositionBefore
-                = findMostProgressedPlayer(previousPlayerPosition, previous.getBoard());
-        Coordinate currentPlayerPosition = current.currentPlayerPosition();
+                = findMostProgressedPlayer(previousPlayerPosition, preMove.getBoard());
+        Coordinate currentPlayerPosition = postMove.currentPlayerPosition();
         Coordinate winnerPositionAfter
-                = findMostProgressedPlayer(currentPlayerPosition, current.getBoard());
+                = findMostProgressedPlayer(currentPlayerPosition, postMove.getBoard());
 
         int progressDelta = winnerPositionBefore.progress() - winnerPositionAfter.progress();
         if(progressDelta != 0)
         {
-            return progressDelta * distanceFactor;
+            score.influenceScoreBy(progressDelta * distanceFactor);
+            //return progressDelta * distanceFactor;
         }
-        else
-        {
-            return 0;
-        }
+        return score;
     }
 
-    private boolean minimumAmountOfPlayersOnSameProgress(MatchSimulation previous)
+    private boolean minimumAmountOfPlayersOnSameProgress(MatchSimulation sim)
     {
-        int minimumAmount = previous.getActivePlayerAmount() - 1;
-        int playerProgress = previous.currentPlayerPosition().progress();
+        int minimumAmount = sim.getActivePlayerAmount() - 1;
+        int playerProgress = sim.currentPlayerPosition().progress();
         HashMap<Integer, Coordinate> enemyPositions
-                = enemyPositions(previous.getBoard(), previous.getCurrentPlayer());
+                = enemyPositions(sim.getBoard(), sim.getCurrentPlayer());
         int actualAmount = 0;
         for (Map.Entry<Integer, Coordinate> coordinate : enemyPositions.entrySet())
         {

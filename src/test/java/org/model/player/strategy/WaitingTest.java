@@ -30,7 +30,7 @@ class WaitingTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move fwdOne = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), fwdOne);
-        int score = waiting.evaluateMove(fwdOne, previousSim, matchSimulation);
-        assertEquals(-1, score);
+        int score = waiting.evaluateMove(fwdOne, previousSim, matchSimulation).score();
+        assertEquals(Score.MIN, score);
     }
 }

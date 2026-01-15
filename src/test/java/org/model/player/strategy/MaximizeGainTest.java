@@ -37,7 +37,7 @@ class MaximizeGainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move fwdOne = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), fwdOne);
-        int score = maximizeGain.evaluateMove(fwdOne, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(fwdOne, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -49,7 +49,7 @@ class MaximizeGainTest
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         matchSimulation.executeMove(new ForwardOne(), new ForwardMove(1));
-        int score = maximizeGain.evaluateMove(new ForwardMove(1), previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(new ForwardMove(1), previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -63,7 +63,7 @@ class MaximizeGainTest
                 .build();
         this.matchSimulation.createSimulation(previousSim1.getSimulation());
         matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
-        int lowCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim1, matchSimulation);
+        int lowCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim1, matchSimulation).score();
 
         // Player is one progress behind mine
         MatchSimulation previousSim2 = new SimulationSzenario(2, new ForwardTwo(), new ForwardOne(), new ForwardOne())
@@ -72,7 +72,7 @@ class MaximizeGainTest
                 .build();
         this.matchSimulation.createSimulation(previousSim2.getSimulation());
         matchSimulation.executeMove(new ForwardTwo(), new ForwardMove(2));
-        int highCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim2, matchSimulation);
+        int highCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim2, matchSimulation).score();
 
         assertTrue(highCost < lowCost);
     }
@@ -84,8 +84,8 @@ class MaximizeGainTest
                 .withShipCloseBy(0,1)
                 .build();
         this.matchSimulation.createSimulation(previousSim.getSimulation());
-        int lowCost = maximizeGain.evaluateMove(new ForwardMove(1), previousSim, matchSimulation);
-        int highCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim, matchSimulation);
+        int lowCost = maximizeGain.evaluateMove(new ForwardMove(1), previousSim, matchSimulation).score();
+        int highCost = maximizeGain.evaluateMove(new ForwardMove(2), previousSim, matchSimulation).score();
         assertTrue(highCost < lowCost);
     }
 
@@ -96,7 +96,7 @@ class MaximizeGainTest
                 .forwardCurrentPlayer(5)
                 .build();
         this.matchSimulation.createSimulation(sim.getSimulation());
-        int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.LEFT), sim, matchSimulation);
+        int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.LEFT), sim, matchSimulation).score();
         assertEquals(score, cardPlayedFactor);
     }
 
@@ -109,7 +109,7 @@ class MaximizeGainTest
                 .build();
         this.matchSimulation.createSimulation(previousSim1.getSimulation());
         matchSimulation.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
-        int lowScore = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), previousSim1, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), previousSim1, matchSimulation).score();
 
 
         MatchSimulation previousSim2 = new SimulationSzenario(2, new BroadsideRight(),new ForwardOne(), new ForwardOne())
@@ -117,7 +117,7 @@ class MaximizeGainTest
                 .build();
         this.matchSimulation.createSimulation(previousSim2.getSimulation());
         matchSimulation.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
-        int highScore = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), previousSim2, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(new BroadsideMove(Direction.RIGHT), previousSim2, matchSimulation).score();
         assertTrue(highScore > lowScore);
     }
 
@@ -130,8 +130,8 @@ class MaximizeGainTest
                 .withShipCloseBy(1,-1)
                 .build();
         this.matchSimulation.createSimulation(sim.getSimulation());
-        int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.LEFT), sim, matchSimulation);
-        assertTrue(score<cardPlayedFactor);
+        int score = maximizeGain.evaluateMove(new BroadsideMove(Direction.LEFT), sim, matchSimulation).score();
+        assertTrue(score < cardPlayedFactor);
     }
 
     @Test
@@ -144,7 +144,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(matchSimulation.currentPlayerPosition().lane()+1,
                 matchSimulation.currentPlayerPosition().progress()+2);
         matchSimulation.executeMove(new Hook(),new HookMove(target));
-        int score = maximizeGain.evaluateMove(new HookMove(target), previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(new HookMove(target), previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -158,7 +158,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(matchSimulation.currentPlayerPosition().lane()+1,
                 matchSimulation.currentPlayerPosition().progress()+2);
         matchSimulation.executeMove(new Hook(),new HookMove(target));
-        int highScore = maximizeGain.evaluateMove(new HookMove(target), previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(new HookMove(target), previousSim, matchSimulation).score();
 
 
         MatchSimulation previousSim2 = new SimulationSzenario(2, new Hook())
@@ -167,7 +167,7 @@ class MaximizeGainTest
                 .build();
         this.matchSimulation.createSimulation(previousSim2.getSimulation());
         matchSimulation.executeMove(new Hook(),new HookMove(target));
-        int lowScore = maximizeGain.evaluateMove(new HookMove(target), previousSim2, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(new HookMove(target), previousSim2, matchSimulation).score();
         assertTrue(highScore > lowScore);
     }
 
@@ -183,7 +183,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(matchSimulation.currentPlayerPosition().lane()+1,
                 matchSimulation.currentPlayerPosition().progress()+2);
         matchSimulation.executeMove(new Hook(),new HookMove(target));
-        int score = maximizeGain.evaluateMove(new HookMove(target), previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(new HookMove(target), previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -196,7 +196,7 @@ class MaximizeGainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -210,7 +210,7 @@ class MaximizeGainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -223,7 +223,7 @@ class MaximizeGainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -236,7 +236,7 @@ class MaximizeGainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -248,7 +248,7 @@ class MaximizeGainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         LayMinesMove move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -263,7 +263,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()+2);
         Move move = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -279,7 +279,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()-2);
         Move move = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -295,7 +295,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+2, playerPos.progress());
         Move move = new ManeuverMove(target);
         matchSimulation.executeMove(new Maneuver(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -311,7 +311,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()-1);
         Move move = new RamMove(target);
         matchSimulation.executeMove(new Ram(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -327,7 +327,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane(), playerPos.progress()+1);
         Move move = new RamMove(target);
         matchSimulation.executeMove(new Ram(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -343,7 +343,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress());
         Move move = new RamMove(target);
         matchSimulation.executeMove(new Ram(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -357,7 +357,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score > 0);
     }
 
@@ -373,7 +373,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -388,7 +388,7 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score < cardPlayedFactor);
     }
 
@@ -403,8 +403,8 @@ class MaximizeGainTest
         this.matchSimulation.createSimulation(previousSim.getSimulation());
         Move move = new ForwardMove(2);
         matchSimulation.executeMove(new ForwardTwo(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
-        assertTrue(score >= EvaluationUtils.winningScore);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
+        assertTrue(score >= Score.MAX);
     }
 
     @Test
@@ -424,8 +424,8 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new RamMove(target);
         matchSimulation.executeMove(new Ram(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
-        assertEquals(-EvaluationUtils.winningScore, score);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
+        assertEquals(Score.MIN, score);
     }
 
     @Test
@@ -453,13 +453,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -477,13 +477,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -501,13 +501,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -525,13 +525,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -549,13 +549,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -573,13 +573,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -597,13 +597,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -621,14 +621,14 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -646,13 +646,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
 
         assertTrue(highScore > lowScore);
     }
@@ -670,13 +670,13 @@ class MaximizeGainTest
         Coordinate target = new Coordinate(playerPos.lane()+1, playerPos.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int lowScore = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         matchSimulation.createSimulation(previousSim.getSimulation());
         target = new Coordinate(playerPos.lane()-1, playerPos.progress()+1);
         move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation);
+        int highScore = maximizeGain.evaluateMove(move,previousSim, matchSimulation).score();
         assertTrue(highScore > lowScore);
     }
 
@@ -691,7 +691,7 @@ class MaximizeGainTest
         matchSimulation.createSimulation(previousSim.getSimulation());
         Move move = createLayMinesMove();
         matchSimulation.executeMove(new LayMines(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
         assertTrue(score < 0);
     }
 
@@ -710,7 +710,7 @@ class MaximizeGainTest
                 playerPosition.progress()+1);
         Move move = new SteerMove(target);
         matchSimulation.executeMove(new Steer(), move);
-        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation);
+        int score = maximizeGain.evaluateMove(move, previousSim, matchSimulation).score();
 
         assertTrue(score > 0);
     }

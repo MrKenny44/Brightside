@@ -101,7 +101,7 @@ public class MoveTree implements MoveSearch
             {
                 return;
             }
-            if(node.score() >= EvaluationUtils.winningScore)
+            if(node.score() >= Score.MAX)
             {
                 containsWinningMove = true;
                 return;
@@ -127,8 +127,9 @@ public class MoveTree implements MoveSearch
 
                 nextSimulation.executeMove(move.chosenCard().orElseThrow(), completeMove);
 
-                int childScore = node.score()
-                    + baseStrategy.evaluateMove(completeMove, simulatedState, nextSimulation);
+                Score moveScore = baseStrategy
+                    .evaluateMove(completeMove, simulatedState, nextSimulation);
+                int childScore = node.score() + moveScore.score();
                 child.setScore(childScore);
                 child.setEndPosition(nextSimulation.currentPlayerPosition());
 
@@ -216,10 +217,6 @@ public class MoveTree implements MoveSearch
         }
     }
 
-    int maxNumberOfSequentialMoves()
-    {
-        return maxNumberOfSequentialMoves;
-    }
 
     void shutDownTimeoutIfActive()
     {

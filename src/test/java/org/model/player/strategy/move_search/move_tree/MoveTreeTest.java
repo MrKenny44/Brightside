@@ -118,7 +118,7 @@ class MoveTreeTest
         moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
 
-        assertEquals(moveTree.maxNumberOfSequentialMoves(), moveTree.getTreeHeight(moveTree.getRoot())-1);
+        assertEquals(3, moveTree.getTreeHeight(moveTree.getRoot())-1);
     }
 
     @Test
@@ -167,7 +167,7 @@ class MoveTreeTest
         moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.findSmartestMoves();
         int score = moveTree.highestScoreNode.score();
-        assertTrue(score >= EvaluationUtils.winningScore);
+        assertTrue(score >= Score.MAX);
     }
 
     private Match createMatch(Card... cards)

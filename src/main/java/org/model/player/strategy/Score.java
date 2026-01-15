@@ -2,10 +2,10 @@ package org.model.player.strategy;
 
 public class Score
 {
-	public static final int MAX = 1000;
-	public static final int MIN = -1000;
+	public static final int MAX = 1_000_000;
+	public static final int MIN = -1_000_000;
 
-	private static final int MAX_VAL = 10;
+	private static final int INFLUENCE_RANGE = 100;
 
 	private static final int INCREMENT = 1;
 	private static final int STEP = 5;
@@ -47,26 +47,24 @@ public class Score
 		score += INCREMENT;
 	}
 
-	public void addStep()
+	public void addDefault()
 	{
 		score += STEP;
 	}
 
-	public void subtractStep()
+	public void subtractDefault()
 	{
 		score -= STEP;
 	}
 
-	public void addValue(int value)
+	/**
+	 * add or subtract score by specified value
+	 * @param value score influence, must be in range of +/-{@value Score#INFLUENCE_RANGE}
+	 */
+	public void influenceScoreBy(int value)
 	{
-		int clamped = Math.clamp(value, 0, MAX_VAL);
+		int clamped = Math.clamp(value, -INFLUENCE_RANGE, INFLUENCE_RANGE);
 		score += clamped;
-	}
-
-	public void subtractValue(int value)
-	{
-		int clamped = Math.clamp(value, 0, MAX_VAL);
-		score -= clamped;
 	}
 
 

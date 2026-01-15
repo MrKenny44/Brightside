@@ -24,10 +24,10 @@ public class Waiting implements BotStrategy
 {
 
     @Override
-    public int evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
+    public Score evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
     {
         //DO ABSOLUTELY NOTHING
-        return -1;
+        return Score.loss();
     }
 
     @Override
