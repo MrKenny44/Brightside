@@ -82,8 +82,10 @@ public class MaximizePain implements BotStrategy
             case LayMinesMove _ -> score = evaluateLayMinesMove(move, preMove, postMove);
             case RamMove _ -> score = evaluateRamMove(move, preMove, postMove);
 			case CheatSkipToFinishLine _ ->
-				throw new UnderConstruction("Cannot evaluate cheat move for now.");
-        }
+			{
+				return Score.win();
+			}
+		}
         score.decrement(); // card played factor
         // reward harming currently winning player
         score.add(progressChangeOfCurrentlyWinningPlayer(preMove, postMove));

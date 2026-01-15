@@ -9,11 +9,9 @@ import org.model.board.Coordinate;
 import org.model.cards.LayMines;
 import org.model.match.MatchSimulation;
 import org.model.moves.*;
-import org.util.UnderConstruction;
 
 import java.util.List;
 
-import static org.model.player.strategy.EvaluationUtils.*;
 import static org.model.player.strategy.evaluation_utils.MoveUtils.*;
 import static org.model.player.strategy.evaluation_utils.PositionUtils.*;
 import static org.model.player.strategy.evaluation_utils.CoordinateUtils.*;
@@ -35,10 +33,10 @@ public class MaximizeGain implements BotStrategy
 {
 
     // influences score based on gained progress
-    private final int progressFactor = 5;
+    private static final int PROGRESS_FACTOR = 5;
 
     // positive influences on score
-    private final int mineHitFactor = 3;
+    private static final int MINE_HIT = 3;
 
 
     final int laneBoundsLayMines = 2;
@@ -58,7 +56,7 @@ public class MaximizeGain implements BotStrategy
         }
 
 
-        int costOfCard = -progressFactor;
+        int costOfCard = PROGRESS_FACTOR;
         Score score = switch (move)
         {
             case ForwardMove _ -> evaluateForwardMove(move, preMove, postMove);
@@ -70,12 +68,11 @@ public class MaximizeGain implements BotStrategy
             case RamMove _, SteerMove _
                     -> evaluateNonLinearMovement(preMove, postMove, costOfCard);
 			case CheatSkipToFinishLine _ ->
-				throw new UnderConstruction("Cannot evaluate cheat move for now.");
+				Score.win();
         };
 
         score.decrement(); // play card factor
         score.add(evaluateEndPositionIfMoved(preMove, postMove)); // influence of endposition
-        //score += evaluateEndPositionIfMoved(preMove, postMove);
         return score;
     }
 
@@ -115,15 +112,11 @@ public class MaximizeGain implements BotStrategy
     {
         Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
-        score.influenceScoreBy(progressGain * progressFactor);
-        //int score = (progressGain * progressFactor) - cardPlayedFactor;
-        if(progressGain <= 0)
-        {
-            //int costOfCard = targetsOf(move, preMove).length * progressFactor;
-            int costOfCard = -(targetsOf(move, preMove).length * progressFactor);
-            score.influenceScoreBy(costOfCard);
-            //score -= costOfCard;
-        }
+        int possibleReward = Math.abs(progressGain * PROGRESS_FACTOR);
+        int costOfCard = targetsOf(move, preMove).length * PROGRESS_FACTOR;
+        int possiblePenalty = possibleReward + costOfCard;
+        score.rewardIfAboveOtherwisePenalize(progressGain, 0,
+            possibleReward, possiblePenalty);
         return score;
     }
 
@@ -132,31 +125,30 @@ public class MaximizeGain implements BotStrategy
     {
         Score score  = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
-        //int score = (progressGain * progressFactor) - cardPlayedFactor;
-        score.influenceScoreBy(progressGain * progressFactor);
+        int possibleReward = Math.abs(progressGain * PROGRESS_FACTOR);
+        score.rewardIfAboveOtherwisePenalize(progressGain, 0,
+            possibleReward, possibleReward);
 
         // If already in front of ship -> It's unnecessary to move away
-        int positionBehindCheck = evaluatePositionBehind(preMove);
-        if(positionBehindCheck > 0)
+        Score positionBehindCheck = evaluatePositionBehind(preMove);
+        if(positionBehindCheck.score() > 0)
         {
-            //score -= positionBehindCheck;
-            score.influenceScoreBy(-positionBehindCheck);
+            score.penalizeBy(positionBehindCheck.score());
         }
         return score;
     }
+
+
 
     private Score evaluateHookMove(MatchSimulation preMove, MatchSimulation postMove)
     {
         Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
-        //int score = (progressGain * progressFactor) - cardPlayedFactor;
-        score.influenceScoreBy(progressGain * progressFactor);
-        if(progressGain <= 0)
-        {
-            int costOfCard = -(2 * progressFactor);
-            //score *= costOfCard;
-            score.influenceScoreBy(costOfCard);
-        }
+        int possibleReward = Math.abs(progressGain * PROGRESS_FACTOR);
+        int costOfCard = 2 * PROGRESS_FACTOR;
+        int possiblePenalty = possibleReward + costOfCard;
+        score.rewardIfAboveOtherwisePenalize(progressGain, 0,
+            possibleReward, possiblePenalty);
         return score;
     }
 
@@ -165,11 +157,9 @@ public class MaximizeGain implements BotStrategy
         Score score = new Score();
         Coordinate[] targets = targetsOf(move, preMove);
         int entityHits = entityCount(List.of(targets), preMove);
-        //int score = mineHitFactor * entityHits - cardPlayedFactor;
-        score.influenceScoreBy(mineHitFactor * entityHits);
-        int costOfObstacle = -(targets.length - entityHits);
-        //score -= costOfObstacle;
-        score.influenceScoreBy(costOfObstacle);
+        int costOfObstacle = targets.length - entityHits;
+        score.rewardBy(entityHits * MINE_HIT);
+        score.penalizeBy(costOfObstacle);
         return score;
     }
 
@@ -178,13 +168,10 @@ public class MaximizeGain implements BotStrategy
     {
         Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
-       // int score = (progressGain * progressFactor) - cardPlayedFactor;
-        score.influenceScoreBy(progressGain * progressFactor);
-        if (progressGain <= 0)
-        {
-            //score -= costOfCard; // cost of card
-            score.influenceScoreBy(costOfCard);
-        }
+        int possibleReward = Math.abs(progressGain * PROGRESS_FACTOR);
+        int possiblePenalty = possibleReward + costOfCard;
+        score.rewardIfAboveOtherwisePenalize(progressGain, 0,
+            possibleReward, possiblePenalty);
         return score;
     }
 
@@ -192,32 +179,30 @@ public class MaximizeGain implements BotStrategy
     {
         Coordinate positionBefore = preMove.currentPlayerPosition();
         Coordinate positionAfter = postMove.currentPlayerPosition();
-        //int score = 0;
 
         Score score = new Score();
         if(!positionBefore.equals(positionAfter))
         {
-            //score += evaluatePositionBehind(postMove);
-            //score += evaluatePositionsInFront(postMove);
-            score.influenceScoreBy(evaluatePositionBehind(postMove));
-            score.influenceScoreBy(evaluatePositionsInFront(postMove));
+            score.add(evaluatePositionBehind(postMove));
+            score.add(evaluatePositionsInFront(postMove));
         }
 
         return score;
     }
 
-    private int evaluatePositionBehind(MatchSimulation simulation)
+    private Score evaluatePositionBehind(MatchSimulation simulation)
     {
+        Score score = new Score();
         Coordinate playerPosition = simulation.currentPlayerPosition();
         Coordinate entityPosition = new Coordinate(playerPosition.lane(),
             playerPosition.progress()-1);
         if(entityAt(simulation, entityPosition))
         {
             Entity entity = simulation.boardLayout().get(entityPosition);
-            return switch (entity)
+            switch (entity)
             {
-                case Rock _ , Mine _ -> -5;
-                case Ship _ -> 5;
+                case Rock _ , Mine _ -> score.penalizeDefault();
+                case Ship _ -> score.rewardDefault();
             };
         }
         else
@@ -227,30 +212,31 @@ public class MaximizeGain implements BotStrategy
             if(entityAt( simulation, entityPosition))
             {
                 Entity entity = simulation.boardLayout().get(entityPosition);
-                return switch (entity)
+                switch (entity)
                 {
-                    case Rock _, Mine _ -> -10;
-                    case Ship _ -> 2;
+                    case Rock _, Mine _ -> score.penalizeBy(10);
+                    case Ship _ -> score.rewardBy(2);
                 };
             }
         }
-        return 0;
+        return score;
     }
 
     // player -> entity
-    private int evaluatePositionsInFront(MatchSimulation simulation)
+    private Score evaluatePositionsInFront(MatchSimulation simulation)
     {
+        Score score = new Score();
         Coordinate playerPosition = simulation.currentPlayerPosition();
         Coordinate entityPosition = new Coordinate(playerPosition.lane(),
             playerPosition.progress()+1);
         if(simulation.boardLayout().containsKey(entityPosition))
         {
             Entity entity = simulation.boardLayout().get(entityPosition);
-            return switch (entity)
+            switch (entity)
             {
-                case Rock _ -> -1;
-                case Mine _ -> -10;
-                case Ship _ -> -4;
+                case Rock _ -> score.decrement();
+                case Mine _ -> score.penalizeBy(10);
+                case Ship _ -> score.penalizeBy(4);
             };
         }
         else
@@ -262,11 +248,11 @@ public class MaximizeGain implements BotStrategy
                 Entity entity = simulation.boardLayout().get(entityPosition);
                 if(entity.isShip())
                 {
-                    return -1;
+                    score.decrement();
                 }
             }
         }
-        return 0;
+        return score;
     }
 
 }
