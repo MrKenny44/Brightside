@@ -55,8 +55,6 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public void endTurn() throws FaultyConnection
 	{
-		refreshRemote();
-
 		if(hasTurn())
 		{
 			var assumptionHash = sha256.encodeText(deSerializer.serialize(match, Match.class));
@@ -175,8 +173,6 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public void playCard(Card playedCard, Coordinate[] targets) throws FaultyConnection
 	{
-		refreshRemote();
-
 		if(hasTurn())
 		{
 			var assumptionHash = sha256.encodeText(deSerializer.serialize(match, Match.class));
