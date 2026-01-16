@@ -63,9 +63,22 @@ public class BotWorker implements AutoCloseable
 		return calculatedMoves;
 	}
 
+	public void awaitNextResultAndDiscard()
+	{
+		while(isProcessing())
+		{
+			Thread.onSpinWait();
+		}
+		if(isDone())
+		{
+			takeResults();
+		}
+	}
+
 	@Override
 	public void close()
 	{
 		executor.close();
 	}
+
 }

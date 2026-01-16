@@ -1,6 +1,5 @@
 package org.controller;
 
-import org.de_serialization.DeSerializer;
 import org.memento.Caretaker;
 import org.model.board.Coordinate;
 import org.model.board.stats.BoardStatistics;
@@ -127,12 +126,12 @@ public class MatchController implements AutoCloseable
 		tryAndRecordConnectionIssues(() ->
 		{
 			match.refreshRemote();
-			// A remote player may have ended their turn remotely, possibly it's a bot's turn now.
-			scheduleComputerPlayer();
 			if(match.currentPlayerIsInactive())
 			{
 				endTurn();
 			}
+			// A remote player may have ended their turn remotely, possibly it's a bot's turn now.
+			scheduleComputerPlayer();
 		});
 	}
 
@@ -291,6 +290,7 @@ public class MatchController implements AutoCloseable
 		tryAndRecordConnectionIssues(match::endTurn);
 
 		scheduledBotMoves.clear();
+		botWorker.awaitNextResultAndDiscard();
 		scheduleComputerPlayer();
 
 		if(!isMatchOver())
