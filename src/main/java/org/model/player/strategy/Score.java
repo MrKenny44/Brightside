@@ -46,7 +46,7 @@ public class Score
 	public void add(Score other)
 	{
 		this.score += other.score;
-		this.score = Math.min(this.score, MAX - 1);
+		this.score = Math.clamp(this.score, MIN + 1, MAX - 1);
 	}
 
 	/**
@@ -83,17 +83,6 @@ public class Score
 	{
 		score -= STEP;
 		this.score = Math.max(this.score, MIN + 1);
-	}
-
-	/**
-	 * add or subtract score by specified value
-	 * @param value score influence, must be in range of +/-{@value Score#MAX_SINGLE_INFLUENCE}
-	 */
-	public void influenceScoreBy(int value)
-	{
-		int clamped = Math.clamp(value, -MAX_SINGLE_INFLUENCE, MAX_SINGLE_INFLUENCE);
-		score += clamped;
-		score = Math.clamp(score, MIN + 1, MAX - 1);
 	}
 
 	/**
