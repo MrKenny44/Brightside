@@ -14,8 +14,9 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 /**<p>Diese Klasse dient der Registrierung von allen auswählbaren {@link BotStrategy}),
- * {@link StateDecider}) und {@link BotState} der Computergegner. Das ermöglicht eine Zuordnung der
- * Bot-Beschreibungen aus der botConfig.json zu den tatsächlichen Implementierungen.</p>
+ * {@link StateDecider}),  {@link BotState} und {@link MoveSearch} der Computergegner.
+ * Das ermöglicht eine Zuordnung der Bot-Beschreibungen aus der botConfig.json
+ * zu den tatsächlichen Implementierungen.</p>
  *
  * <p>Sämtliche neue Implementierungen müssen in dieser Registry hinzugefügt werden.</p>
  *

@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 public class MoveTree implements MoveSearch
 {
 
-    transient MoveTreeNode root;
+    private transient MoveTreeNode root;
 
     // tree optimization parameters
     private final int minimumScore; // min. Score damit der Tree einen weiteren Knoten erzeugt.
@@ -84,7 +84,7 @@ public class MoveTree implements MoveSearch
         }, timeoutSeconds, TimeUnit.SECONDS);
     }
 
-    public MoveTreeNode getRoot()
+    public MoveTreeNode root()
     {
         return root;
     }
@@ -132,9 +132,9 @@ public class MoveTree implements MoveSearch
                 child.setScore(childScore);
                 child.setEndPosition(nextSimulation.currentPlayerPosition());
 
-                int currHeight = numberOfParents(node);
-                if(childScore >= toleratedMinScoreBasedOnHeight(currHeight)
-                    && currHeight < maxNumberOfSequentialMoves)
+                int depth = numberOfParents(node);
+                if(childScore >= toleratedMinScoreBasedOnDepth(depth)
+                    && depth < maxNumberOfSequentialMoves)
                 {
                     buildTree(child, baseStrategy, nextSimulation.createCurrentlyExecutableMoves(),
                         nextSimulation);
@@ -143,9 +143,9 @@ public class MoveTree implements MoveSearch
         }
     }
 
-    private int toleratedMinScoreBasedOnHeight(int depth)
+    private int toleratedMinScoreBasedOnDepth(int depth)
     {
-        return (int) (minimumScore + (depth * depth/2) * adaptiveMinScoreFactor);
+        return (int) (minimumScore + ((double) (depth * depth) /2) * adaptiveMinScoreFactor);
     }
 
 

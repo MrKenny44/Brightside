@@ -38,9 +38,9 @@ class MoveTreeTest
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build();
 
-        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
+        moveTree.buildTree(moveTree.root(), botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
-        assertEquals(3, moveTree.treeHeight(moveTree.getRoot()));
+        assertEquals(3, moveTree.treeHeight(moveTree.root()));
     }
 
     @Test
@@ -49,9 +49,9 @@ class MoveTreeTest
         Match match = createMatch(new ForwardOne(), new ForwardTwo(), new Steer());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build();
-        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
+        moveTree.buildTree(moveTree.root(), botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
-        assertEquals(4, moveTree.getRoot().children().size());
+        assertEquals(4, moveTree.root().children().size());
     }
 
     @Test
@@ -60,9 +60,9 @@ class MoveTreeTest
         Match match = createMatch(new ForwardOne(), new ForwardTwo());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build();
-        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
+        moveTree.buildTree(moveTree.root(), botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
-        MoveTreeNode child = moveTree.getRoot().children().getFirst();
+        MoveTreeNode child = moveTree.root().children().getFirst();
         assertEquals(1, child.children().size());
     }
 
@@ -72,9 +72,9 @@ class MoveTreeTest
         Match match = createMatch(new Hook(), new Hook(), new Hook());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build();
-        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
+        moveTree.buildTree(moveTree.root(), botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
-        assertEquals(0, moveTree.treeHeight(moveTree.getRoot()));
+        assertEquals(0, moveTree.treeHeight(moveTree.root()));
     }
 
     @Test
@@ -97,9 +97,9 @@ class MoveTreeTest
         matchSim.createSimulation(match.clonedMatch());
 
         MoveTree moveTree = new MoveTreeBuilder().build();
-        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
+        moveTree.buildTree(moveTree.root(), botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
-        assertEquals(1, moveTree.treeHeight(moveTree.getRoot()));
+        assertEquals(1, moveTree.treeHeight(moveTree.root()));
     }
 
     @Test
@@ -116,10 +116,10 @@ class MoveTreeTest
             .withMinimumScore(4)
             .withMaxSequentialMoves(3)
             .build();
-        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
+        moveTree.buildTree(moveTree.root(), botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
 
-        assertEquals(3, moveTree.treeHeight(moveTree.getRoot())-1);
+        assertEquals(3, moveTree.treeHeight(moveTree.root())-1);
     }
 
     @Test
