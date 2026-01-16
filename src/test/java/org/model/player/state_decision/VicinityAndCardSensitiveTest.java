@@ -36,7 +36,7 @@ class VicinityAndCardSensitiveTest
         Match match = new SimulationSzenario(2, new ForwardOne())
                 .forwardCurrentPlayer(vicinityAndCardSensitive.radius()+1)
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = vicinityAndCardSensitive.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }
@@ -50,7 +50,7 @@ class VicinityAndCardSensitiveTest
                 .withShipCloseBy(0,1)
                 .withShipCloseBy(-1,1)
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = vicinityAndCardSensitive.decideOnState(match);
         assertEquals(PainState.class, state.getClass());
     }
@@ -64,7 +64,7 @@ class VicinityAndCardSensitiveTest
                 .withShipCloseBy(0,1)
                 .withShipCloseBy(-1,1)
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = vicinityAndCardSensitive.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }
@@ -78,7 +78,7 @@ class VicinityAndCardSensitiveTest
                 .withShipCloseBy(0,3)
                 .withShipCloseBy(-1,3)
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = vicinityAndCardSensitive.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }

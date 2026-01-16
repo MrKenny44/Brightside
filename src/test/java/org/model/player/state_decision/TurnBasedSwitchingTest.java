@@ -36,7 +36,7 @@ class TurnBasedSwitchingTest
         int counter = 0;
         Match match = new SimulationSzenario(2)
                 .build()
-                .getSimulation();
+                .clonedMatch();
 
         for (BotState state : states)
         {

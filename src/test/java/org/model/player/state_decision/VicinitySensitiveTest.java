@@ -35,7 +35,7 @@ class VicinitySensitiveTest
         Match match = new SimulationSzenario(2, new ForwardOne())
                 .forwardCurrentPlayer(vicinitySensitive.radius()+1)
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = vicinitySensitive.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }
@@ -48,7 +48,7 @@ class VicinitySensitiveTest
                 .withShipCloseBy(1, vicinitySensitive.radius())
                 .withShipCloseBy(0,vicinitySensitive.radius())
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = vicinitySensitive.decideOnState(match);
         assertEquals(PainState.class, state.getClass());
     }

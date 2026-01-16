@@ -51,6 +51,7 @@ public class BotRegistry
 			new MoveTreeBuilder()
 				.withMaxSequentialMoves(7)
 				.withMinimumScore(-10)
+				.withAdaptiveMinScoreFactor(1.0)
 				.withDecisionThreshold(1)
 				.withTimeoutAfter(10)
 				.build()

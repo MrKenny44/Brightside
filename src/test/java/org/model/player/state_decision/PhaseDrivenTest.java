@@ -45,7 +45,7 @@ class PhaseDrivenTest
         Match match = new SimulationSzenario(2, new ForwardOne())
             .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
             .build()
-            .getSimulation();
+            .clonedMatch();
         BotState state = phaseDrivenWith3Phases.decideOnState(match);
         assertEquals(WaitingState.class, state.getClass());
     }
@@ -55,7 +55,7 @@ class PhaseDrivenTest
     {
         MatchSimulation simulation = new SimulationSzenario(2, new ForwardOne())
             .build();
-        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(GainState.class, state.getClass());
     }
 
@@ -64,10 +64,10 @@ class PhaseDrivenTest
     {
         MatchSimulation simulation = new SimulationSzenario(2, new ForwardOne())
             .build();
-        int phaseRange = phaseDrivenWith5Phases.phaseRange(simulation.getSimulation());
+        int phaseRange = phaseDrivenWith5Phases.phaseRange(simulation.clonedMatch());
         Move fwd = new ForwardMove(phaseRange-1);
         simulation.executeMove(new ForwardOne(), fwd);
-        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(GainState.class, state.getClass());
     }
 
@@ -76,10 +76,10 @@ class PhaseDrivenTest
     {
         MatchSimulation simulation = new SimulationSzenario(2, new ForwardOne())
             .build();
-        int phaseRange = phaseDrivenWith5Phases.phaseRange(simulation.getSimulation());
+        int phaseRange = phaseDrivenWith5Phases.phaseRange(simulation.clonedMatch());
         Move fwd = new ForwardMove(phaseRange);
         simulation.executeMove(new ForwardOne(), fwd);
-        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(PainState.class, state.getClass());
     }
 
@@ -92,25 +92,25 @@ class PhaseDrivenTest
             new ForwardOne())
             .draw(5)
             .build();
-        int phaseRange = phaseDrivenWith5Phases.phaseRange(simulation.getSimulation());
-        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        int phaseRange = phaseDrivenWith5Phases.phaseRange(simulation.clonedMatch());
+        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(GainState.class, state.getClass());
 
         Move fwd = new ForwardMove(phaseRange);
         simulation.executeMove(new ForwardOne(), fwd);
-        state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(PainState.class, state.getClass());
 
         simulation.executeMove(new ForwardOne(), fwd);
-        state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(WaitingState.class, state.getClass());
 
         simulation.executeMove(new ForwardOne(), fwd);
-        state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(GainState.class, state.getClass());
 
         simulation.executeMove(new ForwardOne(), fwd);
-        state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(PainState.class, state.getClass());
 
     }
@@ -125,17 +125,17 @@ class PhaseDrivenTest
             .draw(5)
             .build();
 
-        int phaseRange = phaseDrivenWith5Phases.phaseRange(simulation.getSimulation());
+        int phaseRange = phaseDrivenWith5Phases.phaseRange(simulation.clonedMatch());
         Move fwd = new ForwardMove(phaseRange * 4);
         simulation.executeMove(new ForwardOne(), fwd);
-        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        BotState state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(PainState.class, state.getClass());
 
-        assertEquals(4, simulation.getSimulation().maxProgress() - phaseRange * 4);
+        assertEquals(4, simulation.clonedMatch().maxProgress() - phaseRange * 4);
 
         fwd = new ForwardMove(2);
         simulation.executeMove(new ForwardOne(), fwd);
-        state = phaseDrivenWith5Phases.decideOnState(simulation.getSimulation());
+        state = phaseDrivenWith5Phases.decideOnState(simulation.clonedMatch());
         assertEquals(PainState.class, state.getClass());
     }
 }

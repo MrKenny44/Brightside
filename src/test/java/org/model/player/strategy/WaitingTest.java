@@ -27,7 +27,7 @@ class WaitingTest
     {
         MatchSimulation previousSim = new SimulationSzenario(2, new ForwardOne())
                 .build();
-        this.matchSimulation.createSimulation(previousSim.getSimulation());
+        this.matchSimulation.createSimulation(previousSim.clonedMatch());
         Move fwdOne = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), fwdOne);
         int score = waiting.evaluateMove(fwdOne, previousSim, matchSimulation).score();

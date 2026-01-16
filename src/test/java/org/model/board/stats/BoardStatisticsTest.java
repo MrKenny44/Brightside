@@ -42,12 +42,12 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(4, new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		assertNotNull(stats.playerStats);
 		assertEquals(stats.playerStats.size(), 4);
 		Set<Integer> statKeys = stats.playerStats.keySet();
-		List<Integer> playerIds = szenario.getSimulation().activePlayerIDs();
+		List<Integer> playerIds = szenario.clonedMatch().activePlayerIDs();
 
 		for(int i : playerIds)
 		{
@@ -60,10 +60,10 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(4, new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 
-		List<Integer> playerIds = szenario.getSimulation().activePlayerIDs();
+		List<Integer> playerIds = szenario.clonedMatch().activePlayerIDs();
 
 		assertEquals(TurnStatistics.class, stats.playerStats.get(playerIds.getFirst()).getFirst().getClass());
 		assertEquals(TurnStatistics.class, stats.playerStats.get(playerIds.get(1)).getFirst().getClass());
@@ -78,11 +78,11 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(4, new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int firstPlayerId = szenario.getCurrentPlayer();
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 
 		assertEquals(2,stats.playerStats.get(firstPlayerId).size());
 	}
@@ -178,7 +178,7 @@ public class BoardStatisticsTest
 			.withShipCloseBy(0,1)
 			.withShipCloseBy(1,2)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+2);
@@ -193,7 +193,7 @@ public class BoardStatisticsTest
 			new Maneuver())
 			.withShipCloseBy(0,1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()+2);
@@ -208,7 +208,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(1)
 			.withShipCloseBy(0,-1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress());
@@ -221,7 +221,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new Steer())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+1);
 		szenario.executeMove(new Steer(), new SteerMove(target));
@@ -233,7 +233,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new LayMines())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new LayMines(), createLayMinesMove());
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), LayMinesMove.class.getSimpleName()));
@@ -244,7 +244,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new BroadsideRight())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), BroadsideMove.class.getSimpleName()));
@@ -255,7 +255,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new BroadsideLeft())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), BroadsideMove.class.getSimpleName()));
@@ -266,7 +266,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), ForwardMove.class.getSimpleName()));
@@ -277,7 +277,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new ForwardTwo())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
 		assertEquals(1, findCountOfMove(szenario.getCurrentPlayer(), ForwardMove.class.getSimpleName()));
@@ -322,7 +322,7 @@ public class BoardStatisticsTest
 
 		int playerID = szenario.getCurrentPlayer();
 
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
 
@@ -341,10 +341,10 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new Ram(), new ForwardTwo())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		Coordinate oppPos = szenario.currentPlayerPosition();
 		int oppId = szenario.getCurrentPlayer();
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		szenario.executeMove(new Ram(), new RamMove(oppPos));
 		int playerID = szenario.getCurrentPlayer();
 
@@ -359,7 +359,7 @@ public class BoardStatisticsTest
 			.withShipCloseBy(1,0)
 			.withShipCloseBy(-1,0)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
 		szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
@@ -373,7 +373,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new Hook())
 			.withShipCloseBy(1,3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate target = new Coordinate(szenario.currentPlayerPosition().lane()+1,
 			szenario.currentPlayerPosition().progress()+3);
@@ -390,7 +390,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new LayMines())
 			.withShipCloseBy(0,3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
 
 		szenario.executeMove(new LayMines(), createLayMinesMove());
@@ -404,11 +404,11 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(4));
 		Coordinate target = szenario.currentPlayerPosition();
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 
 		int playerID = szenario.getCurrentPlayer();
 
@@ -427,7 +427,7 @@ public class BoardStatisticsTest
 			.build();
 
 		int startingID = szenario.getCurrentPlayer();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		assertEquals(Setup.STARTING_HAND_SIZE, stats.currentStatOf(startingID).handSize());
 	}
@@ -440,7 +440,7 @@ public class BoardStatisticsTest
 			.build();
 
 		int startingID = szenario.getCurrentPlayer();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		szenario.skipRound(startingID);
 
 		assertEquals(Setup.STARTING_HAND_SIZE + Setup.DEFAULT_DRAW_AMOUNT,
@@ -454,7 +454,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int playerID = szenario.getCurrentPlayer();
 
@@ -472,7 +472,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new LayMines())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new LayMines(), createLayMinesMove());
@@ -489,7 +489,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(4)
 			.withRockCloseBy(0, 2)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int playerID = szenario.getCurrentPlayer();
 
@@ -536,9 +536,9 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(1)
 			.withShipCloseBy(0,-1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		int riskLevel = stats.playerStats.get(playerID).getFirst().riskLevel();
 
 		assertEquals(1, riskLevel);
@@ -552,7 +552,7 @@ public class BoardStatisticsTest
 			.withRockCloseBy(0,1)
 			.build();
 
-		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		MatchController controller = new MatchController(szenario.clonedMatch(), new DummyPersistence());
 		int playerID = controller.currentTurnID();
 		controller.endTurn();
 
@@ -570,7 +570,7 @@ public class BoardStatisticsTest
 			.withRockCloseBy(0,-1)
 			.build();
 
-		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		MatchController controller = new MatchController(szenario.clonedMatch(), new DummyPersistence());
 		int playerID = controller.currentTurnID();
 		controller.endTurn();
 
@@ -588,7 +588,7 @@ public class BoardStatisticsTest
 			.withRockCloseBy(0,-1)
 			.build();
 
-		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		MatchController controller = new MatchController(szenario.clonedMatch(), new DummyPersistence());
 		int playerID = controller.currentTurnID();
 		controller.endTurn();
 
@@ -606,7 +606,7 @@ public class BoardStatisticsTest
 			.withMineCloseBy(0,-2)
 			.build();
 
-		MatchController controller = new MatchController(szenario.getSimulation(), new DummyPersistence());
+		MatchController controller = new MatchController(szenario.clonedMatch(), new DummyPersistence());
 		int playerID = controller.currentTurnID();
 		controller.endTurn();
 
@@ -625,7 +625,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(1)
 			.withRockCloseBy(0,1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
 
 		szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
@@ -644,7 +644,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -3)
 			.withRockCloseBy(0,1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
@@ -666,7 +666,7 @@ public class BoardStatisticsTest
 			.withShipCloseBy(0,3)
 			.withShipCloseBy(1,3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+3);
@@ -700,7 +700,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(5)
 			.withShipCloseBy(0,-1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()-2);
@@ -719,15 +719,15 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new Hook())
 			.forwardCurrentPlayer(3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int startingPlayerID = szenario.getCurrentPlayer();
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(0, stats.currentStatOf(startingPlayerID).forwardMovements());
 	}
 
@@ -737,12 +737,12 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new BroadsideLeft())
 			.forwardCurrentPlayer(3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(3));
 		szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
 	}
 
@@ -754,7 +754,7 @@ public class BoardStatisticsTest
 			.withMineCloseBy(0,1)
 			.withRockCloseBy(0,2)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
 		assertEquals(3, stats.currentStatOf(szenario.getCurrentPlayer()).forwardMovements());
@@ -769,7 +769,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new Steer(), new Maneuver(), new Ram(), new BroadsideRight(), new BroadsideLeft())
 			.draw(10)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+2, playerPosition.progress());
@@ -806,7 +806,7 @@ public class BoardStatisticsTest
 			.withShipCloseBy(0,3)
 			.withShipCloseBy(1,3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+3);
@@ -840,7 +840,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(5)
 			.withShipCloseBy(0,-1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()-2);
@@ -859,13 +859,13 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new Hook())
 			.forwardCurrentPlayer(3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
 	}
 
@@ -875,12 +875,12 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new BroadsideLeft())
 			.forwardCurrentPlayer(3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(3));
 		szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(2, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
 	}
 
@@ -892,7 +892,7 @@ public class BoardStatisticsTest
 			.withMineCloseBy(0,1)
 			.withRockCloseBy(0,2)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
 		assertEquals(2, stats.currentStatOf(szenario.getCurrentPlayer()).backwardsMovements());
@@ -907,7 +907,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new Steer(), new Maneuver(), new Ram(), new BroadsideRight(), new BroadsideLeft())
 			.draw(10)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+2, playerPosition.progress());
@@ -944,7 +944,7 @@ public class BoardStatisticsTest
 			.withShipCloseBy(0,3)
 			.withShipCloseBy(1,3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+3);
@@ -978,7 +978,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(5)
 			.withShipCloseBy(0,-1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane(), playerPosition.progress()-2);
@@ -997,13 +997,13 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new Hook())
 			.forwardCurrentPlayer(3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+3);
 		szenario.executeMove(new Hook(), new HookMove(target));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
 	}
 
@@ -1013,12 +1013,12 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new BroadsideLeft())
 			.forwardCurrentPlayer(3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(3));
 		szenario.executeMove(new BroadsideLeft(), new BroadsideMove(Direction.LEFT));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
 	}
 
@@ -1030,7 +1030,7 @@ public class BoardStatisticsTest
 			.withMineCloseBy(0,1)
 			.withRockCloseBy(0,2)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
 		assertEquals(0, stats.currentStatOf(szenario.getCurrentPlayer()).sidewaysMovements());
@@ -1045,7 +1045,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new Steer(), new Maneuver(), new Ram(), new BroadsideRight(), new BroadsideLeft())
 			.draw(10)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+2, playerPosition.progress());
@@ -1076,7 +1076,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new ForwardOne(), new BroadsideRight())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).hitsOnShips());
@@ -1089,7 +1089,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(1)
 			.withShipCloseBy(1,0)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress());
@@ -1103,7 +1103,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new Hook())
 			.withShipCloseBy(1,2)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress()+2);
@@ -1122,9 +1122,9 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(3, new ForwardOne(), new ForwardOne())
 			.forwardCurrentPlayer(1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 
 		assertEquals(1, stats.playerStats.get(playerID).getFirst().placeAtEndOfTurn());
 		assertEquals(1, stats.playerStats.get(playerID).getFirst().placeAtEndOfTurnInActives());
@@ -1139,10 +1139,10 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(3, new ForwardOne(), new ForwardOne())
 			.forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
-		szenario.getSimulation().endTurn(); // end winners turn actively
+		stats = szenario.clonedMatch().boardStatistics();
+		szenario.clonedMatch().endTurn(); // end winners turn actively
 		int playerID = szenario.getCurrentPlayer();
-		szenario.getSimulation().endTurn(); // end turn of player2 for place collection
+		szenario.clonedMatch().endTurn(); // end turn of player2 for place collection
 
 		assertEquals(2, stats.playerStats.get(playerID).getFirst().placeAtEndOfTurn());
 		assertEquals(1, stats.playerStats.get(playerID).getFirst().placeAtEndOfTurnInActives());
@@ -1191,10 +1191,10 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new ForwardOne(), new BroadsideRight())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new BroadsideRight(), new BroadsideMove(Direction.RIGHT));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).targetedByShips());
 	}
 
@@ -1203,12 +1203,12 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new ForwardOne(), new Ram())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()+1, playerPosition.progress());
 		szenario.executeMove(new Ram(), new RamMove(target));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).targetedByShips());
 	}
 
@@ -1218,13 +1218,13 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new Hook())
 			.forwardCurrentPlayer(2)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		Coordinate playerPosition = szenario.currentPlayerPosition();
 		Coordinate target = new Coordinate(playerPosition.lane()-1, playerPosition.progress()+2);
 		szenario.executeMove(new Hook(), new HookMove(target));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).targetedByShips());
 	}
 
@@ -1263,11 +1263,11 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(1, stats.playerStats.get(playerID).getFirst().leadingTurns());
 	}
 
@@ -1277,11 +1277,11 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
 			.forwardCurrentPlayer(4)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
-		szenario.getSimulation().endTurn();
+		stats = szenario.clonedMatch().boardStatistics();
+		szenario.clonedMatch().endTurn();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(3));
 		int playerID = szenario.getCurrentPlayer();
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 		assertEquals(0, stats.playerStats.get(playerID).getFirst().leadingTurns());
 	}
 
@@ -1292,14 +1292,14 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int player1 = szenario.getCurrentPlayer();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(3));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 
 		int player2 = szenario.getCurrentPlayer();
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 
 		assertEquals(1, stats.currentStatOf(player1).leadingRounds());
 		assertEquals(0, stats.currentStatOf(player2).leadingRounds());
@@ -1314,7 +1314,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
 			.forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1));
@@ -1327,7 +1327,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne(), new ForwardOne())
 			.forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2) // One before finish line
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(1)); // Reach finish line
 		assertEquals(2, stats.currentStatOf(2).finalPlace());
@@ -1341,11 +1341,11 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		szenario.executeMove(new ForwardOne(), new ForwardMove(4));
 		Coordinate target = szenario.currentPlayerPosition();
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 
 		int playerID = szenario.getCurrentPlayer();
 
@@ -1363,7 +1363,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
 			.withRockCloseBy(0, 4)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		szenario.executeMove(new LayMines(), createLayMinesMove());
 
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).activeMineOnRock());
@@ -1377,7 +1377,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
 			.withMineCloseBy(0, 4)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		szenario.executeMove(new LayMines(), createLayMinesMove());
 
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).activeMineOnMine());
@@ -1391,7 +1391,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
 			.withMineCloseBy(0, 4)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(4));
 
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).activeMineCollisions());
@@ -1405,7 +1405,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new ForwardOne())
 			.withRockCloseBy(0, 4)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		szenario.executeMove(new ForwardOne(), new ForwardMove(4));
 
 		assertEquals(1, stats.currentStatOf(szenario.getCurrentPlayer()).activeRockCollisions());
@@ -1420,7 +1420,7 @@ public class BoardStatisticsTest
 			.forwardCurrentPlayer(3)
 			.withMineCloseBy(0,1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
 
 		szenario.skipRound(playerID);
@@ -1438,7 +1438,7 @@ public class BoardStatisticsTest
 			.withMineCloseBy(0,1)
 			.withRockCloseBy(0,-1)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
 
 		szenario.skipRound(playerID);
@@ -1452,7 +1452,7 @@ public class BoardStatisticsTest
 	{
 		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
 
 		szenario.executeMove(new LayMines(), createLayMinesMove());
@@ -1469,18 +1469,18 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
 			.forwardCurrentPlayer(3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 
-		Coordinate target = new Coordinate(szenario.getSimulation().currentPlayerPosition().lane(),
-			szenario.getSimulation().currentPlayerPosition().progress()+1);
+		Coordinate target = new Coordinate(szenario.clonedMatch().currentPlayerPosition().lane(),
+			szenario.clonedMatch().currentPlayerPosition().progress()+1);
 		Coordinate[] coordinates = {new Coordinate(target.lane()+1, target.progress()), target};
 
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new LayMines(), new LayMinesMove(coordinates));
-		szenario.getSimulation().endTurn();
+		szenario.clonedMatch().endTurn();
 
 		assertEquals(1, stats.currentStatOf(playerID).passiveMineOnShip());
 	}
@@ -1493,7 +1493,7 @@ public class BoardStatisticsTest
 		szenario = new SimulationSzenario(2, new LayMines(), new ForwardOne())
 			.withRockCloseBy(0, 3)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 
 		int playerID = szenario.getCurrentPlayer();
 		szenario.executeMove(new LayMines(), createLayMinesMove());
@@ -1510,7 +1510,7 @@ public class BoardStatisticsTest
 			.withShipCloseBy(0,3)
 			.withShipCloseBy(0, 6)
 			.build();
-		stats = szenario.getSimulation().boardStatistics();
+		stats = szenario.clonedMatch().boardStatistics();
 		int playerID = szenario.getCurrentPlayer();
 
 		szenario.executeMove(new LayMines(), createLayMinesMove());

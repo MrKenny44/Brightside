@@ -4,7 +4,6 @@ import org.model.board.Coordinate;
 import org.model.moves.IncompleteMove;
 import org.model.match.MatchSimulation;
 import org.model.moves.Move;
-import org.model.moves.MoveFactory;
 import org.model.player.strategy.*;
 import org.model.player.strategy.move_search.MoveSearch;
 
@@ -23,12 +22,12 @@ public class MoveTree implements MoveSearch
 {
 
     transient MoveTreeNode root;
-    transient MoveTreeNode highestScoreNode;
 
     // tree optimization parameters
-    private final int minimumScore; /// min. Score damit der Tree einen weiteren Knoten erzeugt.
-    private final int decisionThreshold; /// min. Score damit ein Move ausgespielt wird
-    private final int maxNumberOfSequentialMoves; /// Maximale Anzahl an Moves die gespielt werden
+    private final int minimumScore; // min. Score damit der Tree einen weiteren Knoten erzeugt.
+    private final double adaptiveMinScoreFactor; // Multiplikator des adaptiven Mindestscores.
+    private final int decisionThreshold; // min. Score damit ein Move ausgespielt wird
+    private final int maxNumberOfSequentialMoves; // Maximale Anzahl an Moves die gespielt werden
 
     private boolean containsWinningMove = false;
 
@@ -40,13 +39,14 @@ public class MoveTree implements MoveSearch
 
 
     public MoveTree(int maxNumberOfSequentialMoves,
-                    int minimumScore, int decisionThreshold, int timeoutSeconds)
+                    int minimumScore, double adaptiveMinScoreFactor,
+                    int decisionThreshold, int timeoutSeconds)
     {
         this.root = new MoveTreeNode(null);
         this.root.setScore(0);
-        this.highestScoreNode = root;
         this.maxNumberOfSequentialMoves = maxNumberOfSequentialMoves;
         this.minimumScore = minimumScore;
+        this.adaptiveMinScoreFactor = adaptiveMinScoreFactor;
         this.decisionThreshold = decisionThreshold;
         this.timeoutSeconds = timeoutSeconds;
     }
@@ -55,7 +55,6 @@ public class MoveTree implements MoveSearch
     {
         this.root = new MoveTreeNode(null);
         this.root.setScore(0);
-        this.highestScoreNode = root;
     }
 
     @Override
@@ -66,7 +65,8 @@ public class MoveTree implements MoveSearch
         initRoot();
         startTimer();
         buildTree(root, baseStrategy, moveBase, matchState);
-        List<IncompleteMove> moveSequence = findSmartestMoves();
+        MoveTreeNode highestScoreNode = findHighestScoreNode(root);
+        List<IncompleteMove> moveSequence = moveSequenceTo(highestScoreNode);
         int score = highestScoreNode.score();
         Coordinate endPosition = highestScoreNode.endPosition();
         return new BotEstimation(score, moveSequence, endPosition);
@@ -119,8 +119,7 @@ public class MoveTree implements MoveSearch
                 MoveTreeNode child = new MoveTreeNode(node);
                 child.setMove(move);
                 node.addChild(child);
-                MatchSimulation nextSimulation = new MatchSimulation();
-                nextSimulation.createSimulation(simulatedState.getSimulation());
+                MatchSimulation nextSimulation = simulateState(simulatedState.clonedMatch());
 
                 Move completeMove = createCompleteMove(move);
 
@@ -132,8 +131,8 @@ public class MoveTree implements MoveSearch
                 child.setScore(childScore);
                 child.setEndPosition(nextSimulation.currentPlayerPosition());
 
-                int currHeight = getNumberOfParents(node);
-                if(childScore >= currentMinScore(currHeight)
+                int currHeight = numberOfParents(node);
+                if(childScore >= toleratedMinScoreBasedOnHeight(currHeight)
                     && currHeight < maxNumberOfSequentialMoves)
                 {
                     buildTree(child, baseStrategy, nextSimulation.createCurrentlyExecutableMoves(),
@@ -143,14 +142,14 @@ public class MoveTree implements MoveSearch
         }
     }
 
-    private int currentMinScore(int currentHeight)
+    private int toleratedMinScoreBasedOnHeight(int depth)
     {
-        return (minimumScore + (currentHeight * currentHeight/2));
+        return (int) (minimumScore + (depth * depth/2) * adaptiveMinScoreFactor);
     }
 
 
 
-    private int getNumberOfParents(MoveTreeNode node)
+    private int numberOfParents(MoveTreeNode node)
     {
         int parents = 0;
         while(node.hasParent())
@@ -161,7 +160,7 @@ public class MoveTree implements MoveSearch
         return parents;
     }
 
-	int getTreeHeight(MoveTreeNode node)
+	int treeHeight(MoveTreeNode node)
     {
         int height = -1;
         if(node == null)
@@ -171,26 +170,18 @@ public class MoveTree implements MoveSearch
 
         for(MoveTreeNode n : node.children())
         {
-            height = Math.max(height, getTreeHeight(n));
+            height = Math.max(height, treeHeight(n));
         }
         return height + 1;
     }
 
-
-	/**
-	 * Durchsucht den MoveTree nach dem {@link MoveTreeNode} mit dem höchsten Score, um die beste
-	 * Folge an Zügen zu ermitteln.
-	 * @return Liste an Zugkomponenten zur Durchführung der "besten" Züge.
-	 */
-    public List<IncompleteMove> findSmartestMoves()
+    private List<IncompleteMove> moveSequenceTo(MoveTreeNode highestScoreNode)
     {
         shutDownTimeoutIfActive();
-        findHighestScoreNode(root);
-        List<IncompleteMove> moveSequence = new ArrayList<>();
-        MoveTreeNode node = highestScoreNode;
-
-        if(node.score() >= decisionThreshold)
+        List<IncompleteMove> moveSequence = new LinkedList<>();
+        if(highestScoreNode.score() >= decisionThreshold)
         {
+            MoveTreeNode node = highestScoreNode;
             do
             {
                 moveSequence.addFirst(node.move());
@@ -201,19 +192,33 @@ public class MoveTree implements MoveSearch
         return moveSequence;
     }
 
-    private void findHighestScoreNode(MoveTreeNode node)
+    private MoveTreeNode findHighestScoreNode(MoveTreeNode root)
     {
-        if(node.score() > highestScoreNode.score())
+        if (root == null)
         {
-            highestScoreNode = node;
+            throw new IllegalStateException("root is null");
         }
-        if(node.hasChildren())
+
+        MoveTreeNode bestNode = root;
+        Deque<MoveTreeNode> stack = new ArrayDeque<>();
+        stack.push(root);
+
+        while (!stack.isEmpty())
         {
+            MoveTreeNode node = stack.pop();
+
+            if (node.score() > bestNode.score())
+            {
+                bestNode = node;
+            }
+
             for (MoveTreeNode child : node.children())
             {
-                findHighestScoreNode(child);
+                stack.push(child);
             }
         }
+
+        return bestNode;
     }
 
 
@@ -227,11 +232,6 @@ public class MoveTree implements MoveSearch
         {
             timerScheduler.shutdown();
         }
-    }
-
-    public MoveTreeNode highestScoreNode()
-    {
-        return highestScoreNode;
     }
 
     public void printTree(MoveTreeNode node, String prefix)

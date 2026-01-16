@@ -1,8 +1,5 @@
 package org.model.player.strategy.move_search.move_tree;
 
-import org.model.player.strategy.BotStrategy;
-import org.model.match.MatchSimulation;
-
 /**
  * Der MoveTreeBuilder ermöglicht es einen {@link MoveTree} mit verschiedenen Optimierungsparametern
  * zu erstellen.
@@ -12,10 +9,11 @@ import org.model.match.MatchSimulation;
  */
 public class MoveTreeBuilder
 {
-	private int minimumScore = -10; /// min. Score damit der Tree einen weiteren Knoten erzeugt.
-	private int decisionThreshold = 1; /// min. Score damit ein Move ausgespielt wird
-	private int maxNumberOfSequentialMoves = 7; /// Maximale Anzahl an Moves die gespielt werden
-	private int timeoutS = 10; ///Timeout in Sekunden, nach dem Tree-build abgebrochen wird
+	private int minimumScore = -10; // min. Score damit der Tree einen weiteren Knoten erzeugt.
+	private double adaptiveMinScoreFactor = 1.0; // Multiplikator des adaptiven Mindestscores.
+	private int decisionThreshold = 1; // min. Score damit ein Move ausgespielt wird
+	private int maxNumberOfSequentialMoves = 7; // Maximale Anzahl an Moves die gespielt werden
+	private int timeoutS = 10; // Timeout in Sekunden, nach dem Tree-build abgebrochen wird
 
 	/**
 	 * Finale Erstellung des MoveTree
@@ -23,13 +21,12 @@ public class MoveTreeBuilder
 	 */
 	public MoveTree build()
 	{
-		MoveTree moveTree = new MoveTree(maxNumberOfSequentialMoves,
-			minimumScore, decisionThreshold, timeoutS);
-		return moveTree;
+		return new MoveTree(maxNumberOfSequentialMoves,
+			minimumScore, adaptiveMinScoreFactor, decisionThreshold, timeoutS);
 	}
 
 	/**
-	 * initialer Minimalscore, damit ein weiterer Baumknoten erstellt wird
+	 * Initialer Minimalscore, damit ein weiterer Baumknoten erstellt wird
 	 * @param minimumScore minimaler Score
 	 * @return MoveTreeBuilder-Komponente
 	 */
@@ -40,7 +37,18 @@ public class MoveTreeBuilder
 	}
 
 	/**
-	 * mindest Score, damit eine Kette an Spielzügen als "beste Entscheidung" zurückgegeben wird.
+	 * Multiplikator für die Steigerung der Mindestscore-Anforderung pro Baumtiefe
+	 * @param factor Multiplikator Wert
+	 * @return MoveTreeBuilder-Komponente
+	 */
+	public MoveTreeBuilder withAdaptiveMinScoreFactor(double factor)
+	{
+		this.adaptiveMinScoreFactor = factor;
+		return this;
+	}
+
+	/**
+	 * Mindestscore, damit eine Kette an Spielzügen als "beste Entscheidung" zurückgegeben wird.
 	 * @param decisionThreshold Schwellwert, um mindestens einen Zug auszuspielen.
 	 * @return MoveTreeBuilder-Komponente
 	 */

@@ -36,7 +36,7 @@ class WaitForOpportunityTest
                 new ForwardOne(),new ForwardOne(),new ForwardOne(), new ForwardOne(), new ForwardOne())
                 .draw(20)
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = waitForOpportunity.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }
@@ -50,7 +50,7 @@ class WaitForOpportunityTest
             new ForwardOne(),new ForwardOne(),
             new ForwardOne(),new ForwardOne())
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = waitForOpportunity.decideOnState(match);
         assertEquals(WaitingState.class, state.getClass());
     }
@@ -62,7 +62,7 @@ class WaitForOpportunityTest
         Match match = new SimulationSzenario(2,new ForwardOne(),new ForwardOne())
                 .forwardCurrentPlayer(Setup.MINIMUM_BOARD_PROGRESS -2)
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = waitForOpportunity.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }

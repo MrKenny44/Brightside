@@ -100,7 +100,7 @@ public class SimulationSzenario
     public SimulationSzenario draw(int howMany)
     {
         matchSimulation
-                .getSimulation()
+                .clonedMatch()
                 .currentPlayer()
                 .loadout()
                 .drawCards(howMany);

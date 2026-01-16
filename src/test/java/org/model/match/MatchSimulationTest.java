@@ -28,7 +28,7 @@ class MatchSimulationTest
     {
         Match match = createMatch();
         matchSimulation.createSimulation(match);
-        Match simulation = matchSimulation.getSimulation();
+        Match simulation = matchSimulation.clonedMatch();
         assertNotEquals(match, simulation);
     }
 
@@ -88,7 +88,7 @@ class MatchSimulationTest
         ForwardMove forwardMove = new ForwardMove(1);
         matchSimulation.executeMove(new ForwardOne(), forwardMove);
 
-        Match sim = matchSimulation.getSimulation();
+        Match sim = matchSimulation.clonedMatch();
         Player currentPlayer = sim.currentPlayer();
         List<Card> hand = currentPlayer.loadout().hand();
         assertTrue(hand.isEmpty());
@@ -102,7 +102,7 @@ class MatchSimulationTest
         ForwardMove forwardMove = new ForwardMove(2);
         matchSimulation.executeMove(new ForwardTwo(), forwardMove);
 
-        Match sim = matchSimulation.getSimulation();
+        Match sim = matchSimulation.clonedMatch();
         Player currentPlayer = sim.currentPlayer();
         List<Card> hand = currentPlayer.loadout().hand();
         assertFalse(hand.isEmpty());

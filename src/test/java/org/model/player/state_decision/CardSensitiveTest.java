@@ -35,7 +35,7 @@ class CardSensitiveTest
     {
         Match match = new SimulationSzenario(2,new ForwardOne())
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = cardSensitive.decideOnState(match);
         assertEquals(GainState.class, state.getClass());
     }
@@ -48,7 +48,7 @@ class CardSensitiveTest
                 .forwardCurrentPlayer(4)
                 .withShipCloseBy(1,0)
                 .build()
-                .getSimulation();
+                .clonedMatch();
         BotState state = cardSensitive.decideOnState(match);
         assertEquals(PainState.class, state.getClass());
     }

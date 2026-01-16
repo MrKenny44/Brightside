@@ -58,7 +58,7 @@ public class MatchSimulation
                 simulation.currentTurnID());
     }
 
-    public Match getSimulation()
+    public Match clonedMatch()
     {
         return simulation;
     }
