@@ -56,13 +56,18 @@ public class ClientMatch implements MatchProxy
 	public void endTurn() throws FaultyConnection
 	{
 		refreshRemote();
-		var assumptionHash = sha256.encodeText(deSerializer.serialize(match, Match.class));
 
-		var serializedCommand
-			= deSerializer.serialize(new CommandToEndTurn(assumptionHash), CommandForHost.class);
-		connection.write(serializedCommand);
+		if(hasTurn())
+		{
+			var assumptionHash = sha256.encodeText(deSerializer.serialize(match, Match.class));
 
-		isKnownToBeStale = true;
+			var serializedCommand
+				= deSerializer.serialize(
+					new CommandToEndTurn(assumptionHash), CommandForHost.class);
+			connection.write(serializedCommand);
+
+			isKnownToBeStale = true;
+		}
 	}
 
 	@Override
@@ -172,16 +177,19 @@ public class ClientMatch implements MatchProxy
 	{
 		refreshRemote();
 
-		var assumptionHash = sha256.encodeText(deSerializer.serialize(match, Match.class));
+		if(hasTurn())
+		{
+			var assumptionHash = sha256.encodeText(deSerializer.serialize(match, Match.class));
 
-		var serializedCommand
-			= deSerializer.serialize(
-				new CommandToPlayCard(playedCard, targets, assumptionHash),
-				CommandForHost.class);
+			var serializedCommand
+				= deSerializer.serialize(
+					new CommandToPlayCard(playedCard, targets, assumptionHash),
+					CommandForHost.class);
 
-		connection.write(serializedCommand);
+			connection.write(serializedCommand);
 
-		isKnownToBeStale = true;
+			isKnownToBeStale = true;
+		}
 	}
 
 	@Override
@@ -252,10 +260,7 @@ public class ClientMatch implements MatchProxy
 
 	private void processIncomingMessage(String line)
 	{
-		var newState
-			= deSerializer.deserialize(line, CommandToUpdateState.class).state();
-
-		match = newState;
+		match = deSerializer.deserialize(line, CommandToUpdateState.class).state();
 		isKnownToBeStale = false;
 	}
 
@@ -276,7 +281,7 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public boolean hasTurn()
 	{
-		return match.currentTurnID() == ownID;
+		return match != null && match.currentTurnID() == ownID;
 	}
 
 	@Override
