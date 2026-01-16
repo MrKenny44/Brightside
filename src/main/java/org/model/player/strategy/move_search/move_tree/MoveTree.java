@@ -65,6 +65,7 @@ public class MoveTree implements MoveSearch
         initRoot();
         startTimer();
         buildTree(root, baseStrategy, moveBase, matchState);
+        shutDownTimeoutIfActive();
         MoveTreeNode highestScoreNode = findHighestScoreNode(root);
         List<IncompleteMove> moveSequence = moveSequenceTo(highestScoreNode);
         int score = highestScoreNode.score();
@@ -177,7 +178,6 @@ public class MoveTree implements MoveSearch
 
     private List<IncompleteMove> moveSequenceTo(MoveTreeNode highestScoreNode)
     {
-        shutDownTimeoutIfActive();
         List<IncompleteMove> moveSequence = new LinkedList<>();
         if(highestScoreNode.score() >= decisionThreshold)
         {

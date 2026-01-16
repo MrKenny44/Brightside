@@ -72,6 +72,7 @@ class MoveTreeTest
         Match match = createMatch(new Hook(), new Hook(), new Hook());
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build();
+        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         moveTree.shutDownTimeoutIfActive();
         assertEquals(0, moveTree.treeHeight(moveTree.getRoot()));
     }
@@ -129,8 +130,6 @@ class MoveTreeTest
         MoveTree moveTree = new MoveTreeBuilder()
             .withDecisionThreshold(10)
             .build();
-        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
-        moveTree.shutDownTimeoutIfActive();
         List<IncompleteMove> shouldBeEmpty
             = moveTree.optimalMoveSequence(botStrategy, moveTree.allPossiblesAt(matchSim), matchSim).moveSequence();
         assertTrue(shouldBeEmpty.isEmpty());
@@ -148,8 +147,6 @@ class MoveTreeTest
         matchSim.createSimulation(match);
         List<Card> optimalSequence = List.of(new Steer(), new Steer(), new ForwardOne());
         MoveTree moveTree = new MoveTreeBuilder().build();
-        moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
-        moveTree.shutDownTimeoutIfActive();
         List<IncompleteMove> calculatedSequence
             = moveTree.optimalMoveSequence(botStrategy, moveTree.allPossiblesAt(matchSim), matchSim).moveSequence();
         assertTrue(optimalSequence.getFirst().getClass().equals(calculatedSequence.getFirst().chosenCard().get().getClass())
@@ -166,9 +163,7 @@ class MoveTreeTest
                 .clonedMatch();
         matchSim.createSimulation(match);
         MoveTree moveTree = new MoveTreeBuilder().build();
-        //moveTree.buildTree(moveTree.root, botStrategy, moveTree.allPossiblesAt(matchSim), matchSim);
         int score = moveTree.optimalMoveSequence(botStrategy, moveTree.allPossiblesAt(matchSim), matchSim).score().get();
-        //int score = moveTree.highestScoreNode.score();
         assertTrue(score >= Score.MAX);
     }
 
