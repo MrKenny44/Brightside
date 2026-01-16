@@ -28,7 +28,7 @@ public class MaximizePainTest
     {
         this.maximizePain = new MaximizePain();
         this.matchSimulation = new MatchSimulation();
-        this.cardPlayedFactor = -EvaluationUtils.cardPlayedFactor;
+        this.cardPlayedFactor = -Score.INCREMENT;
     }
 
     @Test

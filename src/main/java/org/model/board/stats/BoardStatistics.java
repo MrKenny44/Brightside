@@ -9,10 +9,9 @@ import org.model.entities.Mine;
 import org.model.entities.Rock;
 import org.model.entities.Ship;
 import org.model.match.Match;
-import org.model.match.MatchSimulation;
 import org.model.match.Setup;
 import org.model.moves.Move;
-import org.model.player.strategy.EvaluationUtils;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;

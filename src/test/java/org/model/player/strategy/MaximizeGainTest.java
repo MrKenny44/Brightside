@@ -27,7 +27,7 @@ class MaximizeGainTest
     {
         this.maximizeGain = new MaximizeGain();
         this.matchSimulation = new MatchSimulation();
-        this.cardPlayedFactor = -EvaluationUtils.cardPlayedFactor;
+        this.cardPlayedFactor = -Score.INCREMENT;
     }
 
     @Test

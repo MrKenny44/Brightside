@@ -13,8 +13,8 @@ public class Score
 	public static final int MAX = 1_000_000;
 	public static final int MIN = -1_000_000;
 
+	public static final int INCREMENT = 1;
 	private static final int MAX_SINGLE_INFLUENCE = 100;
-	private static final int INCREMENT = 1;
 	private static final int STEP = 5;
 
 	private int score;
