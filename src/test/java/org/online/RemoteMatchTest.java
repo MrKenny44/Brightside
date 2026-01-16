@@ -1,13 +1,11 @@
 package org.online;
 
-import org.de_serialization.DeSerializer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.model.board.Coordinate;
 import org.model.board.Direction;
 import org.model.board.InactiveRockSpawner;
 import org.model.cards.ForwardOne;
-import org.model.cards.LayMines;
 import org.model.match.Match;
 import org.model.match.Setup;
 import org.model.moves.CheatSkipToFinishLine;
@@ -16,7 +14,6 @@ import org.model.player.HumanPlayer;
 import org.online.rawnetwork.*;
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,77 +35,6 @@ class RemoteMatchTest
 			.withTurnOrderMixed(false)
 			.build();
 	}
-
-	/*
-	@Test
-	void when_the_client_is_first_instantiated_without_a_fixed_ID_it_expects_to_be_assigned_one_by_the_host()
-	{
-		try
-		{
-			var deSerializer = new DeSerializer();
-
-			var connections = InMemoryConnection.createPair();
-			var aToB = connections.e1();
-			var bToA = connections.e2();
-
-			var idAssignment
-				= deSerializer.serialize(new CommandToAssignID(400), CommandForClient.class);
-			var stateUpdate
-				= deSerializer.serialize(new CommandToUpdateState(match), CommandForClient.class);
-
-			bToA.write(idAssignment);
-			bToA.write(stateUpdate);
-
-			// Have to send the messages before client's instantiation for this example.
-			// Since it immediately starts waiting.
-			var client = new ClientMatch("alice", aToB);
-
-			assertEquals(400, client.ownID());
-
-			client.close();
-		}
-		catch(FaultyConnection e)
-		{
-			fail(e);
-		}
-	}
-
-	@Test
-	void when_the_client_is_first_instantiated_without_a_fixed_ID_they_request_one_with_a_hello_providing_their_desired_name()
-	{
-		try
-		{
-			var deSerializer = new DeSerializer();
-
-			var connections = InMemoryConnection.createPair();
-			var aToB = connections.e1();
-			var bToA = connections.e2();
-
-			var idAssignment
-				= deSerializer.serialize(new CommandToAssignID(400), CommandForClient.class);
-			var stateUpdate
-				= deSerializer.serialize(new CommandToUpdateState(match), CommandForClient.class);
-
-			bToA.write(idAssignment);
-			bToA.write(stateUpdate);
-
-			// Have to send the messages before client's instantiation for this example.
-			// Since it immediately starts waiting.
-			var client = new ClientMatch("alice", aToB);
-
-			var receivedCommand
-				= deSerializer.deserialize(bToA.read().orElseThrow().unwrapLine(), ClientHello.class);
-
-			assertEquals("alice", receivedCommand.name());
-
-			client.close();
-		}
-		catch(FaultyConnection e)
-		{
-			fail(e);
-		}
-	}
-	*/
 
 	@Test
 	void when_the_host_starts_a_match_the_connected_client_has_the_same_state()
