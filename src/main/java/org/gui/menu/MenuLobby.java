@@ -5,13 +5,13 @@ import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.gui.assets.Layout;
 import org.gui.windowing.WindowManager;
-import org.model.match.Match;
 import org.model.match.Setup;
-import org.model.player.HumanPlayer;
-import org.online.HostMatch;
+import org.online.ClientLobby;
+import org.online.HostLobby;
 import org.online.Lobby;
 import org.online.rawnetwork.FaultyConnection;
 import org.saveload.AutoSave;
+import org.saveload.DummyPersistence;
 
 import javax.swing.*;
 import java.awt.Dimension;
@@ -39,31 +39,17 @@ public class MenuLobby extends JPanel
 	private final List<JPanel> activePlayerPanels = new ArrayList<>();
 	private final Dimension containerDimension
 		= new Dimension(gallery.scaleWidth(1200), gallery.scaleHeight(1000));
-	private transient Lobby lobby;
+	private final transient Lobby lobby;
 	private final Timer updateTimer = new Timer(UPDATE_INTERVAL_MS,
 		_ -> updateActivePlayerPanels());
 	private JPanel inputPanel;
 
-	public MenuLobby(WindowManager windowManager, Setup unfinishedSetup, int totalHumanPlayerCount)
+	public MenuLobby(WindowManager windowManager, Lobby lobby)
 	{
 		this.windowManager = windowManager;
 		this.setOpaque(false);
 
-		try
-		{
-			lobby = new Lobby(totalHumanPlayerCount - 1, unfinishedSetup);
-			System.out.println(lobby.port());
-			updateTimer.start();
-		}
-		catch(FaultyConnection _)
-		{
-			JOptionPane.showMessageDialog(
-				this,
-				"Es können keine Verbindungen aufgebaut werden.",
-				"fehler",
-				JOptionPane.WARNING_MESSAGE);
-		}
-
+		this.lobby = lobby;
 
 		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
@@ -73,6 +59,7 @@ public class MenuLobby extends JPanel
 			2, 2);
 		Layout.addEmptyCellsVertical(this, 1);
 
+		updateTimer.start();
 	}
 
 	void setUpSettingsContainer()
@@ -97,7 +84,7 @@ public class MenuLobby extends JPanel
 		// North East South West
 		setUpNorthEastSouthWest();
 
-		// Center: Player-Lobby
+		// Center: Player-HostLobby
 		boardSettingsPanel = new JPanel();
 		boardSettingsPanel.setOpaque(false);
 		boardSettingsPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
@@ -139,8 +126,12 @@ public class MenuLobby extends JPanel
 		JPanel title = new JPanel();
 		title.setLayout(new FlowLayout(FlowLayout.CENTER));
 		title.setOpaque(true);
-		JLabel titleLabel = new JLabel("Server-Lobby für Spieler (Port: %s)"
-			.formatted(lobby.port()));
+		var titleText = switch(lobby)
+		{
+			case HostLobby host -> "Lobby (Port: %s)".formatted(host.port());
+			case ClientLobby _ -> "Lobby";
+		};
+		JLabel titleLabel = new JLabel(titleText);
 		titleLabel.setFont(gallery.getFont(GameFonts.MENU_FONT));
 		title.add(titleLabel);
 		return title;
@@ -152,11 +143,14 @@ public class MenuLobby extends JPanel
 		buttonPanel.setLayout(new GridLayout(3, 1));
 		buttonPanel.setOpaque(false);
 
-		JButton localButton = Layout.configureButton("Spiel starten",
-			_ -> startMatch(),
-			gallery.scaleWidth(400), gallery.scaleHeight(55),
-			gallery.getFont(MENU_FONT));
-		buttonPanel.add(localButton);
+		if(lobby instanceof HostLobby host)
+		{
+			JButton localButton = Layout.configureButton("Spiel starten",
+				_ -> startMatch(host),
+				gallery.scaleWidth(400), gallery.scaleHeight(55),
+				gallery.getFont(MENU_FONT));
+			buttonPanel.add(localButton);
+		}
 
 		Layout.addEmptyCellsVertical(buttonPanel, 1);
 
@@ -181,16 +175,37 @@ public class MenuLobby extends JPanel
 
 	private void updateActivePlayerPanels()
 	{
+		try
+		{
+			lobby.refreshRemote();
+			if(lobby instanceof ClientLobby client)
+			{
+				var finishedMatch = client.startMatch();
+				finishedMatch.ifPresent(clientMatch ->
+				{
+					updateTimer.stop();
+					windowManager
+						.startNewMatch(new MatchController(clientMatch, new DummyPersistence()));
+				});
+			}
+		}
+		catch(FaultyConnection _)
+		{
+			JOptionPane.showMessageDialog(
+				this,
+				"Verbindung abgebrochen.",
+				"Fehler",
+				JOptionPane.WARNING_MESSAGE);
+			cancelLobby();
+		}
 
-		lobby.refreshRemote();
+
 
 		var players = lobby.allPlayers();
 
 		activePlayerPanels.clear();
-		for(var player : players)
+		for(var name : players)
 		{
-			String name = player.name();
-
 			activePlayerPanels.add(playerPanel(name));
 		}
 
@@ -219,9 +234,9 @@ public class MenuLobby extends JPanel
 		return readyPlayerPanel;
 	}
 
-	private void startMatch()
+	private void startMatch(HostLobby hostLobby)
 	{
-		if(lobby.numberOfConnectedClients() < 1)
+		if(hostLobby.numberOfConnectedClients() < 1)
 		{
 			JOptionPane.showMessageDialog(
 				this,
@@ -230,7 +245,7 @@ public class MenuLobby extends JPanel
 				JOptionPane.WARNING_MESSAGE);
 			return;
 		}
-		else if(!lobby.allPlayersAreConnected())
+		else if(!hostLobby.allPlayersAreConnected())
 		{
 			int choice = JOptionPane.showConfirmDialog(
 				this,
@@ -246,10 +261,10 @@ public class MenuLobby extends JPanel
 			}
 		}
 		updateTimer.stop();
-		var hostMatch = lobby.finishedMatch();
+		var hostMatch = hostLobby.startMatch();
 		try
 		{
-			lobby.close();
+			hostLobby.close();
 		}
 		catch(FaultyConnection _)
 		{
@@ -261,12 +276,16 @@ public class MenuLobby extends JPanel
 	private void cancelLobby()
 	{
 		updateTimer.stop();
-		try
+
+		if(lobby instanceof HostLobby host)
 		{
-			lobby.close();
-		}
-		catch(FaultyConnection _)
-		{
+			try
+			{
+				host.close();
+			}
+			catch(FaultyConnection _)
+			{
+			}
 		}
 
 		windowManager.showMenu(MenuType.MAIN);

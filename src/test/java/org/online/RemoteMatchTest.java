@@ -39,6 +39,7 @@ class RemoteMatchTest
 			.build();
 	}
 
+	/*
 	@Test
 	void when_the_client_is_first_instantiated_without_a_fixed_ID_it_expects_to_be_assigned_one_by_the_host()
 	{
@@ -107,6 +108,7 @@ class RemoteMatchTest
 			fail(e);
 		}
 	}
+	*/
 
 	@Test
 	void when_the_host_starts_a_match_the_connected_client_has_the_same_state()

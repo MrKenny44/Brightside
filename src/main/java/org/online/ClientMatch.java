@@ -24,7 +24,7 @@ import java.util.*;
 public class ClientMatch implements MatchProxy
 {
 	private Match match;
-	private Integer ownID;
+	private final int ownID;
 
 	private final Connection connection;
 	private boolean isKnownToBeStale;
@@ -32,26 +32,12 @@ public class ClientMatch implements MatchProxy
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final SHA256 sha256 = new SHA256();
 
-	public ClientMatch(String name, Connection connection) throws FaultyConnection
-	{
-		this.connection = connection;
-		sendHello(name);
-
-		refreshRemote();
-	}
-
 	public ClientMatch(int playerID, Connection connection) throws FaultyConnection
 	{
 		this.ownID = playerID;
 		this.connection = connection;
 
-		refreshRemote();
-	}
-
-	private void sendHello(String name) throws FaultyConnection
-	{
-		var clientHello = deSerializer.serialize(new ClientHello(name), ClientHello.class);
-		connection.write(clientHello);
+		firstRefresh();
 	}
 
 	@Override
@@ -241,34 +227,35 @@ public class ClientMatch implements MatchProxy
 		return match.currentPlayerIsInactive();
 	}
 
-	@Override
-	public void refreshRemote() throws FaultyConnection
+	private void firstRefresh() throws FaultyConnection
 	{
 		do
 		{
-			Optional<Transmission> receivedMessage;
-			while((receivedMessage = connection.read()).isPresent())
+			refreshRemote();
+		}
+		while(match == null);
+	}
+
+	@Override
+	public void refreshRemote() throws FaultyConnection
+	{
+		Optional<Transmission> receivedMessage;
+		while((receivedMessage = connection.read()).isPresent())
+		{
+			switch(receivedMessage.get())
 			{
-				switch(receivedMessage.get())
-				{
-					case Fin _ -> handleConnectionClosedByHost();
-					case Message(var line) -> processIncomingMessage(line);
-				}
+				case Fin _ -> handleConnectionClosedByHost();
+				case Message(var line) -> processIncomingMessage(line);
 			}
 		}
-		while(match == null || ownID == null);
 	}
 
 	private void processIncomingMessage(String line)
 	{
-		var receivedCommand
-			= deSerializer.deserialize(line, CommandForClient.class);
+		var newState
+			= deSerializer.deserialize(line, CommandToUpdateState.class).state();
 
-		switch(receivedCommand)
-		{
-			case CommandToUpdateState(var state) -> match = state;
-			case CommandToAssignID(var id) -> ownID = id;
-		}
+		match = newState;
 		isKnownToBeStale = false;
 	}
 

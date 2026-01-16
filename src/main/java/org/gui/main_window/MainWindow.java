@@ -6,6 +6,7 @@ import org.gui.menu.*;
 import org.gui.assets.Gallery;
 import org.gui.windowing.WindowManager;
 import org.model.match.Setup;
+import org.online.Lobby;
 
 import javax.swing.*;
 import java.awt.*;
@@ -74,9 +75,9 @@ public class MainWindow extends JFrame
 		update();
 	}
 
-	public void showLobby(Setup unfinishedSetup, int playerCount)
+	public void showLobby(Lobby lobby)
 	{
-		var menuLobby = new MenuLobby(windowManager, unfinishedSetup, playerCount);
+		var menuLobby = new MenuLobby(windowManager, lobby);
 		this.backgroundPanel.removeAll();
 		this.backgroundPanel.add(menuLobby);
 		update();

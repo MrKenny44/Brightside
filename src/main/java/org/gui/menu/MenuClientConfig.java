@@ -6,6 +6,7 @@ import org.gui.assets.GameFonts;
 import org.gui.assets.Layout;
 import org.gui.windowing.WindowManager;
 import org.model.match.Setup;
+import org.online.ClientLobby;
 import org.online.ClientMatch;
 import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
@@ -211,14 +212,10 @@ public class MenuClientConfig extends JPanel
 
 		try
 		{
-			var socket = new Socket(ip.get(), port.get());
-			var connection = new ConnectionListener(new SocketConnection(socket));
-			windowManager.startNewMatch(
-				new MatchController(
-					new ClientMatch(name, connection),
-					new AutoSave()));
+			var lobby = new ClientLobby(ip.get(), port.get(), name);
+			windowManager.showLobby(lobby);
 		}
-		catch(IOException | FaultyConnection _)
+		catch(FaultyConnection _)
 		{
 			JOptionPane.showMessageDialog(
 				this,
