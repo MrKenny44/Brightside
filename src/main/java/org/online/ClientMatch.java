@@ -19,7 +19,6 @@ import org.online.rawnetwork.FaultyConnection;
 import org.saveload.Persistence;
 import org.util.UnderConstruction;
 
-import java.time.Clock;
 import java.util.*;
 
 public class ClientMatch implements MatchProxy
@@ -32,8 +31,6 @@ public class ClientMatch implements MatchProxy
 
 	private final DeSerializer deSerializer = new DeSerializer();
 	private final SHA256 sha256 = new SHA256();
-
-	private final Clock clock = Clock.systemUTC();
 
 	public ClientMatch(int playerID, Connection connection) throws FaultyConnection
 	{
