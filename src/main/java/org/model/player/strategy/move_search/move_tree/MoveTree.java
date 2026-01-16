@@ -122,8 +122,7 @@ public class MoveTree implements MoveSearch
                 MatchSimulation nextSimulation = new MatchSimulation();
                 nextSimulation.createSimulation(simulatedState.getSimulation());
 
-                Move completeMove = MoveFactory
-                    .produceMove(move.chosenCard().orElseThrow(), move.targets());
+                Move completeMove = createCompleteMove(move);
 
                 nextSimulation.executeMove(move.chosenCard().orElseThrow(), completeMove);
 

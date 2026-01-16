@@ -3,6 +3,8 @@ package org.model.player.strategy.move_search;
 import org.model.match.Match;
 import org.model.match.MatchSimulation;
 import org.model.moves.IncompleteMove;
+import org.model.moves.Move;
+import org.model.moves.MoveFactory;
 import org.model.player.strategy.BotEstimation;
 import org.model.player.strategy.BotStrategy;
 
@@ -24,6 +26,12 @@ public interface MoveSearch
 	default List<IncompleteMove> allPossiblesAt(MatchSimulation state)
 	{
 		return state.createCurrentlyExecutableMoves();
+	}
+
+	default Move createCompleteMove(IncompleteMove moveComponents)
+	{
+		return MoveFactory
+			.produceMove(moveComponents.chosenCard().orElseThrow(), moveComponents.targets());
 	}
 
 }
