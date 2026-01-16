@@ -159,7 +159,7 @@ public class MaximizePainTest
         Move ramMove = new RamMove(target);
         matchSimulation.executeMove(new Ram(), ramMove);
         int score = maximizePain.evaluateMove(ramMove, previousSim, matchSimulation).score();
-        assertTrue(score < cardPlayedFactor - maximizePain.damageFactor);
+        assertTrue(score < cardPlayedFactor - maximizePain.DAMAGE_FACTOR);
     }
 
     @Test
@@ -471,7 +471,7 @@ public class MaximizePainTest
         Move hookMove = new HookMove(target);
         matchSimulation.executeMove(new Hook(), hookMove);
         int score = maximizePain.evaluateMove(hookMove, previousSim, matchSimulation).score();
-        assertTrue(score > 2 * maximizePain.distanceFactor);
+        assertTrue(score > 2 * maximizePain.DISTANCE_FACTOR);
     }
 
     @Test

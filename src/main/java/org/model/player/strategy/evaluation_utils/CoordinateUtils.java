@@ -36,17 +36,23 @@ public final class CoordinateUtils
 			&& simulation.boardLayout().get(position).isRock();
 	}
 
-	public static int entityCount(List<Coordinate> positions, MatchSimulation simulation)
+	public static int entityCountOf(List<Coordinate> positions, MatchSimulation simulation)
 	{
-		int hitCount = 0;
+		int entities = 0;
 		for (Coordinate coordinate : positions)
 		{
 			if (entityAt(simulation, coordinate))
 			{
-				hitCount++;
+				entities++;
 			}
 		}
-		return hitCount;
+		return entities;
+	}
+
+	public static int manhattanDistance(Coordinate a, Coordinate b)
+	{
+		return Math.abs(a.lane() - b.lane())
+			+ Math.abs(a.progress() - b.progress());
 	}
 
 

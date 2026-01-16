@@ -39,7 +39,7 @@ public class MaximizeGain implements BotStrategy
     private static final int MINE_HIT = 3;
 
 
-    final int laneBoundsLayMines = 2;
+    private static final int LAY_MINES_LANE_RADIUS = 2;
 
     @Override
     public Score evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove)
@@ -56,7 +56,7 @@ public class MaximizeGain implements BotStrategy
         }
 
 
-        int costOfCard = PROGRESS_FACTOR;
+        int cardCost = PROGRESS_FACTOR;
         Score score = switch (move)
         {
             case ForwardMove _ -> evaluateForwardMove(move, preMove, postMove);
@@ -64,9 +64,9 @@ public class MaximizeGain implements BotStrategy
             case HookMove _ -> evaluateHookMove(preMove, postMove);
             case LayMinesMove _ -> evaluateLayMinesMove(move, preMove);
             case ManeuverMove _
-                    -> evaluateNonLinearMovement(preMove, postMove, 2 * costOfCard);
+                    -> evaluateNonLinearMovement(preMove, postMove, 2 * cardCost);
             case RamMove _, SteerMove _
-                    -> evaluateNonLinearMovement(preMove, postMove, costOfCard);
+                    -> evaluateNonLinearMovement(preMove, postMove, cardCost);
 			case CheatSkipToFinishLine _ ->
 				Score.win();
         };
@@ -80,8 +80,8 @@ public class MaximizeGain implements BotStrategy
     public List<IncompleteMove> pruneMoves(List<IncompleteMove> candidates,
                                            MatchSimulation simulatedState)
     {
-        int leftBound = simulatedState.currentPlayerPosition().lane() - laneBoundsLayMines;
-        int rightBound = simulatedState.currentPlayerPosition().lane() + laneBoundsLayMines;
+        int leftBound = simulatedState.currentPlayerPosition().lane() - LAY_MINES_LANE_RADIUS;
+        int rightBound = simulatedState.currentPlayerPosition().lane() + LAY_MINES_LANE_RADIUS;
 
         return candidates.stream()
             .filter(move ->
@@ -113,8 +113,8 @@ public class MaximizeGain implements BotStrategy
         Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
         int possibleReward = Math.abs(progressGain * PROGRESS_FACTOR);
-        int costOfCard = targetsOf(move, preMove).length * PROGRESS_FACTOR;
-        int possiblePenalty = possibleReward + costOfCard;
+        int cardCost = targetsOf(move, preMove).length * PROGRESS_FACTOR;
+        int possiblePenalty = possibleReward + cardCost;
         score.rewardIfAboveOtherwisePenalize(progressGain, 0,
             possibleReward, possiblePenalty);
         return score;
@@ -145,8 +145,8 @@ public class MaximizeGain implements BotStrategy
         Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
         int possibleReward = Math.abs(progressGain * PROGRESS_FACTOR);
-        int costOfCard = 2 * PROGRESS_FACTOR;
-        int possiblePenalty = possibleReward + costOfCard;
+        int cardCost = 2 * PROGRESS_FACTOR;
+        int possiblePenalty = possibleReward + cardCost;
         score.rewardIfAboveOtherwisePenalize(progressGain, 0,
             possibleReward, possiblePenalty);
         return score;
@@ -156,7 +156,7 @@ public class MaximizeGain implements BotStrategy
     {
         Score score = new Score();
         Coordinate[] targets = targetsOf(move, preMove);
-        int entityHits = entityCount(List.of(targets), preMove);
+        int entityHits = entityCountOf(List.of(targets), preMove);
         int costOfObstacle = targets.length - entityHits;
         score.rewardBy(entityHits * MINE_HIT);
         score.penalizeBy(costOfObstacle);
@@ -164,12 +164,12 @@ public class MaximizeGain implements BotStrategy
     }
 
     private Score evaluateNonLinearMovement(MatchSimulation preMove, MatchSimulation postMove,
-                                          int costOfCard)
+                                          int cardCost)
     {
         Score score = new Score();
         int progressGain = playerProgressGain(preMove, postMove);
         int possibleReward = Math.abs(progressGain * PROGRESS_FACTOR);
-        int possiblePenalty = possibleReward + costOfCard;
+        int possiblePenalty = possibleReward + cardCost;
         score.rewardIfAboveOtherwisePenalize(progressGain, 0,
             possibleReward, possiblePenalty);
         return score;

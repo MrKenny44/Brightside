@@ -4,7 +4,9 @@ import org.model.board.Coordinate;
 import org.model.entities.Entity;
 import org.model.entities.Ship;
 import org.model.match.MatchSimulation;
+import org.util.T2;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -68,6 +70,21 @@ public final class PositionUtils
 			}
 		}
 		return playerPositions;
+	}
+
+	public static T2<Integer, Coordinate> mostProgressedPlayer(MatchSimulation simulation)
+	{
+		Map<Integer, Coordinate> positions
+			= playerPositions(List.of(simulation.getCurrentPlayer()), simulation);
+
+		Map.Entry<Integer, Coordinate> mostProgressed
+			= positions.entrySet()
+				.stream()
+				.max(Comparator
+					.comparingInt((Map.Entry<Integer, Coordinate> e) -> e.getValue().progress())
+					.thenComparingInt(e -> e.getValue().lane()))
+				.orElseThrow();
+		return new T2<>(mostProgressed.getKey(), mostProgressed.getValue());
 	}
 
 

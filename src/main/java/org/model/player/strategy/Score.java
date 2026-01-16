@@ -141,6 +141,27 @@ public class Score
 		}
 	}
 
+	/**
+	 * if it's uncertain on runtime, that a recorded integer results in penalty or reward,
+	 * this method can be used instead of clearly stating reward or penalty
+	 * @param record value that evaluation depends on
+	 * @param threshold limit after which reward triggers if lower
+	 * @param rewardAmount possible applicable reward
+	 * @param penaltyAmount possible applicable penalty
+	 */
+	public void rewardIfBelowOtherwisePenalize(int record, int threshold,
+											   int rewardAmount, int penaltyAmount)
+	{
+		if(record < threshold)
+		{
+			rewardBy(rewardAmount);
+		}
+		else
+		{
+			penalizeBy(penaltyAmount);
+		}
+	}
+
 
 	public int score()
 	{
