@@ -259,6 +259,7 @@ public class ComputerPlayerSimulation
         Match match = new Setup()
             .withHumanPlayers(0)
             .withComputerPlayers(freshPlayers)
+            .withTurnOrderKeptTopToBottom(false)
             .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();

@@ -102,11 +102,6 @@ public class MoveTree implements MoveSearch
             {
                 return;
             }
-            if(node.score() >= Score.MAX)
-            {
-                containsWinningMove = true;
-                return;
-            }
 
             if(moveBase.isEmpty())
             {
@@ -128,9 +123,17 @@ public class MoveTree implements MoveSearch
 
                 Score moveScore = baseStrategy
                     .evaluateMove(completeMove, simulatedState, nextSimulation);
-                int childScore = node.score() + moveScore.score();
+                int childScore = moveScore.score() >= Score.MAX
+                    ? moveScore.score()
+                    : node.score() + moveScore.score();
                 child.setScore(childScore);
                 child.setEndPosition(nextSimulation.currentPlayerPosition());
+
+                if(childScore >= Score.MAX)
+                {
+                    containsWinningMove = true;
+                    return;
+                }
 
                 int depth = numberOfParents(node);
                 if(childScore >= toleratedMinScoreBasedOnDepth(depth)
