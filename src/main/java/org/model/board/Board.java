@@ -46,4 +46,6 @@ public interface Board
 
 	Board removeShip(int playerID);
 
+	boolean positionIsInBounds(Coordinate coordinate);
+
 }

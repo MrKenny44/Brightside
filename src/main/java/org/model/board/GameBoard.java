@@ -198,7 +198,6 @@ public class GameBoard implements Board
 			else if(obstacleAt(target).isPresent())
 			{
 				boardStatistics.incrementMovement(playerID, origin, target);
-				boardStatistics.addPosition(playerID, target);
 				return result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -207,7 +206,6 @@ public class GameBoard implements Board
 			{
 				Coordinate finalOrigin = origin;
 				boardStatistics.incrementMovement(playerID, finalOrigin, target);
-				boardStatistics.addPosition(playerID, target);
 				result = result
 					.clear(origin)
 					.placeEntity(target, movedShip);
@@ -689,7 +687,7 @@ public class GameBoard implements Board
 	}
 
 
-	boolean positionIsInBounds(Coordinate coordinate)
+	public boolean positionIsInBounds(Coordinate coordinate)
 	{
 		return coordinate.lane() >= 1
 				&& coordinate.lane() <= maxLane

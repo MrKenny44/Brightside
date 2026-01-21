@@ -100,6 +100,12 @@ public class TranscribingBoard implements Board
 	}
 
 	@Override
+	public boolean positionIsInBounds(Coordinate coordinate)
+	{
+		return delegate.positionIsInBounds(coordinate);
+	}
+
+	@Override
 	public T2<Coordinate, Ship> findShip(int playerID)
 	{
 		return delegate.findShip(playerID);

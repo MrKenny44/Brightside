@@ -42,7 +42,7 @@ public non-sealed class BroadsideMove implements Move
 		{
 			target = direction.appliedTo(target);
 		}
-		while(target.isInBounds(board.maxLane(), board.maxProgress())
+		while(board.positionIsInBounds(target)
 			&& board.shipAt(target).isEmpty());
 
 		return target;
