@@ -63,6 +63,7 @@ public class MoveTree implements MoveSearch
                                              MatchSimulation matchState)
     {
         initRoot();
+        containsWinningMove = false;
         startTimer();
         buildTree(root, baseStrategy, moveBase, matchState);
         shutDownTimeoutIfActive();
