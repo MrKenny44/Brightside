@@ -3,6 +3,7 @@ package org.simulation;
 import org.controller.MatchController;
 import org.model.board.BalancedRockSpawner;
 import org.model.board.Coordinate;
+import org.model.board.MeanRockSpawner;
 import org.model.board.stats.BoardStatistics;
 import org.model.board.stats.TurnStatistics;
 import org.model.match.Match;
@@ -80,12 +81,37 @@ public class ComputerPlayerSimulation
         System.exit(0);
     }
 
+
     private void waitForGameOver(MatchController controller)
     {
+        final int fps = 60;
+        final long frameTimeNanos = 1_000_000_000L / fps;
+
+        long nextFrameTime = System.nanoTime();
+
         while (!controller.isMatchOver())
         {
             controller.refreshBots();
-            Thread.onSpinWait();
+            controller.refreshRemote();
+
+            nextFrameTime += frameTimeNanos;
+            long sleepTime = nextFrameTime - System.nanoTime();
+
+            if (sleepTime > 0)
+            {
+                try
+                {
+                    Thread.sleep(
+                        sleepTime / 1_000_000,
+                        (int) (sleepTime % 1_000_000)
+                    );
+                }
+                catch (InterruptedException e)
+                {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
         }
     }
 
@@ -260,7 +286,7 @@ public class ComputerPlayerSimulation
             .withHumanPlayers(0)
             .withComputerPlayers(freshPlayers)
             .withTurnOrderKeptTopToBottom(false)
-            .withRockSpawner(new BalancedRockSpawner())
+            .withRockSpawner(new MeanRockSpawner())
             .withBoard(11, 18)
             .build();
         return new MatchController(match, new DummyPersistence(), 0);
