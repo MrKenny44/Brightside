@@ -490,13 +490,13 @@ public class BoardStatisticsTest
 			.withRockCloseBy(0, 2)
 			.build();
 		stats = szenario.clonedMatch().boardStatistics();
-
 		int playerID = szenario.getCurrentPlayer();
+
 
 		szenario.skipRound(playerID);
 		szenario.executeMove(new ForwardTwo(), new ForwardMove(2));
-		// start pos + 4 fwd + 2 fwd
-		assertEquals(7, stats.currentStatOf(playerID).positions().size());
+		// fwd + fwd + setback
+		assertEquals(3, stats.currentStatOf(playerID).positions().size());
 
 	}
 
