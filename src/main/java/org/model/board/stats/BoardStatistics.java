@@ -191,7 +191,7 @@ public class BoardStatistics
 				0, true);
 			if(placeOfActives == 1)
 			{
-				incrementLeadingTurns(playerID);
+				setLeadingTurn(playerID);
 			}
 			setSingleIntegerStat(playerID, placeOfAll, PLACE_AT_END_OF_TURN);
 			setSingleIntegerStat(playerID, placeOfActives, PLACE_AT_END_OF_TURN_IN_ACTIVES);
@@ -206,7 +206,7 @@ public class BoardStatistics
 				numberOfWinners, true);
 			if(placeInActives == 1)
 			{
-				incrementSingleIntegerStat(playerID, LEADING_ROUNDS);
+				setSingleIntegerStat(playerID, 1,  LEADING_ROUNDS);
 				return;
 			}
 		}
@@ -256,9 +256,9 @@ public class BoardStatistics
 		}
 	}
 
-	public void incrementLeadingTurns(int playerID)
+	public void setLeadingTurn(int playerID)
 	{
-		incrementSingleIntegerStat(playerID, LEADING_TURNS);
+		setSingleIntegerStat(playerID, 1, LEADING_TURNS);
 	}
 
 	public void setFinalPlace(int playerID, int place)
