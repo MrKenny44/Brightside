@@ -92,7 +92,6 @@ public class ComputerPlayerSimulation
         while (!controller.isMatchOver())
         {
             controller.refreshBots();
-            controller.refreshRemote();
 
             nextFrameTime += frameTimeNanos;
             long sleepTime = nextFrameTime - System.nanoTime();
