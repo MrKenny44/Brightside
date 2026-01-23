@@ -71,19 +71,20 @@ public class ClientMatch implements MatchProxy
 	@Override
 	public void saveState(Caretaker matchCaretaker)
 	{
-		matchCaretaker.saveState(match);
+		// Resetting is not allowed in an online match, so this does nothing.
 	}
 
 	@Override
 	public void restoreState(Caretaker matchCaretaker)
 	{
-		matchCaretaker.restoreState(match);
+		// Resetting is not allowed in an online match, so this does nothing.
 	}
 
 	@Override
 	public boolean save(Persistence save)
 	{
-		return save.save(match);
+		// Saving and loading is not supported in an online match.
+		return false;
 	}
 
 	@Override
