@@ -60,16 +60,7 @@ public class MatchController implements AutoCloseable
 	*/
 	public MatchController(MatchProxy match, Persistence autoSave)
 	{
-		this.match = match;
-		this.matchCaretaker = new Caretaker();
-		match.saveState(matchCaretaker);
-		this.autoSave = autoSave;
-		match.save(autoSave);
-
-		this.timeBetweenBotMoves
-			= new Timer(
-				Clock.systemUTC(),
-				Duration.ofMillis(DEFAULT_TIME_BETWEEN_BOT_MOVES_MS));
+		this(match, autoSave, DEFAULT_TIME_BETWEEN_BOT_MOVES_MS);
 	}
 
 	/**
@@ -290,7 +281,6 @@ public class MatchController implements AutoCloseable
 		tryAndRecordConnectionIssues(match::endTurn);
 
 		scheduledBotMoves.clear();
-		botWorker.awaitNextResultAndDiscard();
 		scheduleComputerPlayer();
 
 		if(!isMatchOver())
