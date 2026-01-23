@@ -13,7 +13,6 @@ public record Coordinate (int lane, int progress)
 			.anyMatch(direction -> this.plus(direction).equals(other));
     }
 
-	//Here's hoping that no board will ever be wider than 26 spaces.
 	private char laneAsLetter()
 	{
 		return (char)(lane + 64);

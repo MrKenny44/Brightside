@@ -61,7 +61,7 @@ public class Scoreboard extends JPanel implements Update
 			}
 		};
 
-		for (var winner : winners)
+		for(var winner : winners)
 		{
 			int index
 					= controller.positionInStartingOrder(winner);

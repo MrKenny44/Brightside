@@ -129,5 +129,4 @@ public class AccumulatedStatistics
         return accumulated;
     }
 
-
 }

@@ -199,9 +199,6 @@ public class SimulationSetup
 		return defaultSuppliers;
 	}
 
-
-
-
 	private static List<String> readCPUNames()
 	{
 		BotConfigLoader config = new BotConfigLoader();
@@ -211,6 +208,5 @@ public class SimulationSetup
 			.map(BotConfigElement::displayName)
 			.toList();
 	}
-
 
 }

@@ -16,11 +16,6 @@ public class Transcript
 		return this;
 	}
 
-	boolean isEmpty()
-	{
-		return transcriptText.isEmpty();
-	}
-
 	@Override
 	public String toString()
 	{

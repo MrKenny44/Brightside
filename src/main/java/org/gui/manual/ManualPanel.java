@@ -45,7 +45,7 @@ public class ManualPanel extends JPanel
 		innerPanel.setLayout(new BorderLayout());
 		innerPanel.setBorder(new LineBorder(Color.DARK_GRAY, DEFAULT_BORDER));
 
-		innerPanel.add(titelPanel(), BorderLayout.NORTH);
+		innerPanel.add(titlePanel(), BorderLayout.NORTH);
 		innerPanel.add(picturePanel(), BorderLayout.CENTER);
 		innerPanel.add(textArea(), BorderLayout.SOUTH);
 
@@ -81,7 +81,7 @@ public class ManualPanel extends JPanel
 		return bufferedImage;
 	}
 
-	private JPanel titelPanel()
+	private JPanel titlePanel()
 	{
 
 		JPanel widthPanel = new JPanel();

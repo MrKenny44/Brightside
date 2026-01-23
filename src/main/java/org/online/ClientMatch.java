@@ -47,12 +47,6 @@ public class ClientMatch implements MatchProxy
 	}
 
 	@Override
-	public int ownID()
-	{
-		return ownID;
-	}
-
-	@Override
 	public void endTurn() throws FaultyConnection
 	{
 		if(hasTurn())

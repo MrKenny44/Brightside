@@ -1,23 +1,16 @@
 package org.gui.menu;
 
-import org.controller.MatchController;
 import org.gui.assets.Gallery;
 import org.gui.assets.GameFonts;
 import org.gui.assets.Layout;
 import org.gui.windowing.WindowManager;
 import org.model.match.Setup;
 import org.online.ClientLobby;
-import org.online.ClientMatch;
-import org.online.rawnetwork.ConnectionListener;
 import org.online.rawnetwork.FaultyConnection;
-import org.online.rawnetwork.SocketConnection;
-import org.saveload.AutoSave;
 
 import javax.swing.*;
 import java.awt.*;
-import java.io.IOException;
 import java.net.Inet4Address;
-import java.net.Socket;
 import java.util.Optional;
 
 import static org.gui.assets.GameFonts.MENU_FONT;
@@ -56,8 +49,7 @@ public class MenuClientConfig extends JPanel
 
 	JPanel settingsContent()
 	{
-	  	JPanel boardSettingsPanel;
-	  	JPanel cpuScrollerContentPanel;
+	  	JPanel containerPanel;
 		JPanel containerForAlignment = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		containerForAlignment.setOpaque(false);
 
@@ -67,20 +59,15 @@ public class MenuClientConfig extends JPanel
 		// North East South West
 		setUpNorthEastSouthWest();
 
-		// Center: Spieleinstellungen
-		boardSettingsPanel = new JPanel();
-		boardSettingsPanel.setOpaque(false);
-		boardSettingsPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+		containerPanel = new JPanel();
+		containerPanel.setOpaque(false);
+		containerPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
 
-		// Spieler Container mit Scrollbar
-		cpuScrollerContentPanel = new JPanel();
-		cpuScrollerContentPanel.setLayout(new GridLayout(MAX_LANE_SIZE,1));
+		// Name, IP, and port
+		JPanel inputPanel = configureInputPanel();
+		containerPanel.add(inputPanel);
 
-		// Lane + Progress
-		JPanel laneSpinnerPanel = configureInputPanel();
-		boardSettingsPanel.add(laneSpinnerPanel);
-
-		settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
+		settingsContainer.add(containerPanel, BorderLayout.CENTER);
 		containerForAlignment.add(settingsContainer);
 		return containerForAlignment;
 	}
@@ -96,7 +83,7 @@ public class MenuClientConfig extends JPanel
 
 	void setUpNorthEastSouthWest()
 	{
-		// North: Titel
+		// North: Title
 		JPanel title = configureTitle();
 		settingsContainer.add(title, BorderLayout.NORTH);
 

@@ -20,8 +20,6 @@ public interface MatchProxy extends AutoCloseable
 {
 	boolean isLocal();
 
-	int ownID();
-
 	void endTurn() throws FaultyConnection;
 
 	void saveState(Caretaker matchCaretaker);
