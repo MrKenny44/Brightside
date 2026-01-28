@@ -1,7 +1,6 @@
 package org.model.player.strategy.evaluation_utils;
 
 import org.model.board.Coordinate;
-import org.model.board.GameBoard;
 import org.model.match.MatchSimulation;
 import org.model.moves.*;
 

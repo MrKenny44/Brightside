@@ -31,7 +31,7 @@ public class MenuLobby extends JPanel
 
 	private static final int MAX_LANE_SIZE = Setup.MAXIMUM_BOARD_LANE;
 
-	private JPanel settingsContainer;
+	private JPanel mainContainer;
 	private final transient Gallery gallery = Gallery.galleryInstance();
 	private static final int UPDATE_FPS = 30;
 	private static final int UPDATE_INTERVAL_MS = 1_000 / UPDATE_FPS;
@@ -42,7 +42,7 @@ public class MenuLobby extends JPanel
 	private final transient Lobby lobby;
 	private final Timer updateTimer = new Timer(UPDATE_INTERVAL_MS,
 		_ -> updateActivePlayerPanels());
-	private JPanel inputPanel;
+	private JPanel innerPanel;
 
 	public MenuLobby(WindowManager windowManager, Lobby lobby)
 	{
@@ -62,41 +62,41 @@ public class MenuLobby extends JPanel
 		updateTimer.start();
 	}
 
-	void setUpSettingsContainer()
+	void setUpMainContainer()
 	{
-		settingsContainer = new JPanel();
-		settingsContainer.setLayout(new BorderLayout(20,20));
-		settingsContainer.setBackground(Gallery.TRANSPARENT_GREY);
-		settingsContainer.setPreferredSize(containerDimension);
-		settingsContainer.setMaximumSize(containerDimension);
+		mainContainer = new JPanel();
+		mainContainer.setLayout(new BorderLayout(20,20));
+		mainContainer.setBackground(Gallery.TRANSPARENT_GREY);
+		mainContainer.setPreferredSize(containerDimension);
+		mainContainer.setMaximumSize(containerDimension);
 	}
 
 	JPanel settingsContent()
 	{
-	  	JPanel boardSettingsPanel;
+	  	JPanel connectedPlayersContainer;
 	  	JPanel cpuScrollerContentPanel;
 		JPanel containerForAlignment = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		containerForAlignment.setOpaque(false);
 
 		// Haupt Container
-		setUpSettingsContainer();
+		setUpMainContainer();
 
 		// North East South West
 		setUpNorthEastSouthWest();
 
 		// Center: Player-HostLobby
-		boardSettingsPanel = new JPanel();
-		boardSettingsPanel.setOpaque(false);
-		boardSettingsPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+		connectedPlayersContainer = new JPanel();
+		connectedPlayersContainer.setOpaque(false);
+		connectedPlayersContainer.setLayout(new FlowLayout(FlowLayout.LEFT));
 
 		// Spieler Container mit Scrollbar
 		cpuScrollerContentPanel = new JPanel();
 		cpuScrollerContentPanel.setLayout(new GridLayout(MAX_LANE_SIZE,1));
 
-		boardSettingsPanel.add(configureConnectedPlayersPanel());
+		connectedPlayersContainer.add(configureConnectedPlayersPanel());
 
-		settingsContainer.add(boardSettingsPanel, BorderLayout.CENTER);
-		containerForAlignment.add(settingsContainer);
+		mainContainer.add(connectedPlayersContainer, BorderLayout.CENTER);
+		containerForAlignment.add(mainContainer);
 		return containerForAlignment;
 	}
 
@@ -104,7 +104,7 @@ public class MenuLobby extends JPanel
 	{
 		// North: Titel
 		JPanel title = configureTitle();
-		settingsContainer.add(title, BorderLayout.NORTH);
+		mainContainer.add(title, BorderLayout.NORTH);
 
 		Component leftRightBorder = Box.createRigidArea(
 			new Dimension(gallery.scaleWidth(20), 0));
@@ -113,12 +113,12 @@ public class MenuLobby extends JPanel
 			new Dimension(gallery.scaleWidth(20), 0));
 
 		// West, East: Spacing
-		settingsContainer.add(leftRightBorder, BorderLayout.EAST);
-		settingsContainer.add(rightLeftBorder, BorderLayout.WEST);
+		mainContainer.add(leftRightBorder, BorderLayout.EAST);
+		mainContainer.add(rightLeftBorder, BorderLayout.WEST);
 
 		// South: Zurück + Starten Button
 		JPanel buttonPanel = configureButtons();
-		settingsContainer.add(buttonPanel, BorderLayout.SOUTH);
+		mainContainer.add(buttonPanel, BorderLayout.SOUTH);
 	}
 
 	JPanel configureTitle()
@@ -165,12 +165,12 @@ public class MenuLobby extends JPanel
 
 	private JPanel configureConnectedPlayersPanel()
 	{
-		inputPanel = new JPanel();
-		inputPanel.setPreferredSize(containerDimension);
-		inputPanel.setLayout(new FlowLayout(FlowLayout.CENTER,10,10));
-		inputPanel.setOpaque(true);
+		innerPanel = new JPanel();
+		innerPanel.setPreferredSize(containerDimension);
+		innerPanel.setLayout(new FlowLayout(FlowLayout.CENTER,10,10));
+		innerPanel.setOpaque(true);
 
-		return inputPanel;
+		return innerPanel;
 	}
 
 	private void updateActivePlayerPanels()
@@ -209,13 +209,13 @@ public class MenuLobby extends JPanel
 			activePlayerPanels.add(playerPanel(name));
 		}
 
-		inputPanel.removeAll();
+		innerPanel.removeAll();
 		for(var playerPanel : activePlayerPanels)
 		{
-			inputPanel.add(playerPanel);
+			innerPanel.add(playerPanel);
 		}
 
-		inputPanel.revalidate();
+		innerPanel.revalidate();
 	}
 
 	private JPanel playerPanel(String playerName)

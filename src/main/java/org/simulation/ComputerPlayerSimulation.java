@@ -1,7 +1,6 @@
 package org.simulation;
 
 import org.controller.MatchController;
-import org.model.board.BalancedRockSpawner;
 import org.model.board.Coordinate;
 import org.model.board.MeanRockSpawner;
 import org.model.board.stats.BoardStatistics;

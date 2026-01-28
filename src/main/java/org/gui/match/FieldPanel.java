@@ -128,7 +128,7 @@ public class FieldPanel extends JPanel implements Update
 			{
 				return gallery.mineAtlas.getFirst();
 			}
-			case null, default ->
+			case null ->
 			{
 				return null;
 			}

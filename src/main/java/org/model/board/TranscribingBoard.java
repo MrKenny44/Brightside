@@ -94,7 +94,7 @@ public class TranscribingBoard implements Board
 	@Override
 	public Board removeShip(int playerID)
 	{
-		//TODO transribieren
+		transcript.appendLine("Spieler %s: verlässt das Spiel vorzeitig.".formatted(playerID));
 		delegate.removeShip(playerID);
 		return this;
 	}

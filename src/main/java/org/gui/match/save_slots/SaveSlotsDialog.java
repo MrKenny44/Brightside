@@ -64,7 +64,7 @@ public class SaveSlotsDialog extends JDialog
 			JButton slotButton = new JButton("Slot " + slotNum);
 
 			slotButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-			slotButton.addActionListener(e -> saveAndClose(validSlot));
+			slotButton.addActionListener(_ -> saveAndClose(validSlot));
 			slotPanel.add(slotButton);
 			if(validSlot.exists())
 			{

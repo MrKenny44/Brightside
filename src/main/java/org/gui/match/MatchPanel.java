@@ -18,7 +18,6 @@ public class MatchPanel extends JPanel implements Update
 
 	private static final int UPDATE_FPS = 30;
 	private static final int UPDATE_INTERVAL_MS = 1_000 / UPDATE_FPS;
-	private final Timer updateTimer = new Timer(UPDATE_INTERVAL_MS, _ -> updateAll());
 
 	private boolean showedConnectionWarning = false;
 
@@ -46,6 +45,7 @@ public class MatchPanel extends JPanel implements Update
 
 		updateAll();
 
+		Timer updateTimer = new Timer(UPDATE_INTERVAL_MS, _ -> updateAll());
 		updateTimer.start();
 	}
 

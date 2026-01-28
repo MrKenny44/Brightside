@@ -47,7 +47,7 @@ public class CardPanel extends JPanel implements MouseListener, Update
 	@Override
 	public void mouseClicked(MouseEvent e)
 	{
-		//Methode wird nicht benötigt
+		// Methode wird nicht benötigt
 	}
 
 	@Override
@@ -63,7 +63,7 @@ public class CardPanel extends JPanel implements MouseListener, Update
 	@Override
 	public void mouseReleased(MouseEvent e)
 	{
-		//Methode wird nicht benötigt
+		// Methode wird nicht benötigt
 	}
 
 	@Override

@@ -73,7 +73,7 @@ public class ConnectionListener implements Connection
 	@Override
 	public void close() throws FaultyConnection
 	{
-		// A detail to keep in mind here:
+		// A detail about the order to keep in mind here:
 		// closing the internal connection can cause the thread above, if blocking while reading it,
 		// to throw a FaultyConnection.
 		// So here, at first we...

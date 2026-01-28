@@ -33,12 +33,6 @@ public class LocalMatch implements MatchProxy
 	}
 
 	@Override
-	public int ownID()
-	{
-		return currentTurnID();
-	}
-
-	@Override
 	public void endTurn()
 	{
 		match.endTurn();

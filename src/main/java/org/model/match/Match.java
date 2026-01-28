@@ -102,7 +102,7 @@ public class Match implements MementoOriginator
 			boardStatistics().collectPlaceAtEndOfTurn(currentTurnID(), board, winners.size());
 			boardStatistics().setFinalPlace(currentTurnID(), winnerIDs().size());
 			boardStatistics().setFinalPlace(activePlayerIDs().getFirst(),
-				winnerIDs().size() +1 );
+				winnerIDs().size() + 1);
 		}
 	}
 
@@ -186,7 +186,7 @@ public class Match implements MementoOriginator
 		{
 			return board.findShip(currentTurnID()).e1();
 		}
-		catch(RuntimeException e)
+		catch(RuntimeException _)
 		{
 			// if player is not on board we assume he won
 			return new Coordinate(board.maxLane(), board.maxProgress());

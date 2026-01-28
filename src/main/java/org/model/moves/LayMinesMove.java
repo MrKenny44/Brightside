@@ -38,8 +38,6 @@ public non-sealed class LayMinesMove implements Move
 				.collect(Collectors.joining(",","Minen legen auf [","]"));
 	}
 
-
-
 	public Coordinate[] getTargets()
 	{
 		return targets;

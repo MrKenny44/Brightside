@@ -217,8 +217,6 @@ public class GameBoard implements Board
 		return result;
 	}
 
-
-
 	public GameBoard moveShip(int playerID, Direction direction)
 	{
 		var originAndShip = findShip(playerID);

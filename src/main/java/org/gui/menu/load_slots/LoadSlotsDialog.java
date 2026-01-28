@@ -83,7 +83,7 @@ public class LoadSlotsDialog extends JDialog
 			else
 			{
 				JButton deleteButton = Layout.configureButton("Löschen",
-						e -> deleteAndClose(validSlot),
+						_ -> deleteAndClose(validSlot),
 						100,20, gallery.getFont(GameFonts.BUTTON_FONT));
 				slotPanel.add(deleteButton);
 			}
@@ -114,7 +114,7 @@ public class LoadSlotsDialog extends JDialog
 	private JButton fileChooserButton()
 	{
 		JButton fileChooserButton = Layout.configureButton("Speicherstand auswählen",
-				e -> chooseFile(), 100, 50,
+				_ -> chooseFile(), 100, 50,
 				gallery.getFont(GameFonts.BUTTON_FONT));
 		fileChooserButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 		return fileChooserButton;

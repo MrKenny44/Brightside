@@ -45,7 +45,7 @@ public class Setup
 
 
     /**
-     * Erstellt ein Match, nach den zuvor angegebenen Spezifikationen.
+     * Erstellt ein Match nach den zuvor angegebenen Spezifikationen.
      *
      * @return Das fertige Match
      */

@@ -28,18 +28,18 @@ public interface BotStrategy
     Score evaluateMove(Move move, MatchSimulation preMove, MatchSimulation postMove);
 
 	/**
-	 * Beschneidet die übergebene Liste an Kandidaten-Zügen für die weitere Evaluierung.
+	 * <p>Beschneidet die übergebene Liste an Kandidaten-Zügen für die weitere Evaluierung.</p>
 	 *
-	 * Diese Methode dient als Vorfilter vor dem Aufbau der gewählten
+	 * <p>Diese Methode dient als Vorfilter vor dem Aufbau der gewählten
 	 * {@link MoveSearch} Implementierung und ermöglicht es
 	 * Evaluierungsstrategien, bestimmte gültige Züge bewusst von der weiteren Betrachtung
-	 * auszuschließen, um den Suchraum zu reduzieren.
+	 * auszuschließen, um den Suchraum zu reduzieren.</p>
 	 *
-	 * Die Default-Implementierung nimmt keine Beschneidung vor und gibt die übergebene
-	 * Kandidatenliste unverändert zurück.
+	 * <p>Die Default-Implementierung nimmt keine Beschneidung vor und gibt die übergebene
+	 * Kandidatenliste unverändert zurück.</p>
 	 *
-	 * Es findet keine Regelprüfung, Bewertung oder Simulation von Zugfolgen statt.
-	 * Alle übergebenen Züge werden als bereits ausführbar angenommen.
+	 * <p>Es findet keine Regelprüfung, Bewertung oder Simulation von Zugfolgen statt.
+	 * Alle übergebenen Züge werden als bereits ausführbar angenommen.</p>
 	 *
 	 * @param candidates
 	 *     Liste aller aktuell ausführbaren Züge des Spielers

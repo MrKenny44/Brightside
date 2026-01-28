@@ -53,7 +53,7 @@ public class StatisticsPanel extends JPanel
 		center.setHorizontalAlignment(SwingConstants.CENTER);
 		center.setBackground(Gallery.TRANSPARENT_GREY);
 
-		for (int i = 0; i < table.getColumnCount(); i++)
+		for(int i = 0; i < table.getColumnCount(); i++)
 		{
 			table.getColumnModel().getColumn(i).setCellRenderer(center);
 			table.getColumnModel().getColumn(i)

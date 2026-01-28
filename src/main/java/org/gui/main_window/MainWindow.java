@@ -44,31 +44,14 @@ public class MainWindow extends JFrame
 
 	public void setupMenu(MenuType menuType)
 	{
-		JPanel menu;
-		switch (menuType)
+		var menu = switch(menuType)
 		{
-			case MAIN -> menu = getMainMenu();
-			case LOCAL -> menu = getLocalPanel();
-			case ONLINE_SWITCH ->
-			{
-				menu = getMenuOnlineSwitchPanel();
-				/*
-				menu = getMainMenu();
-				JOptionPane.showMessageDialog(
-						this,
-						"Coming soon!",
-						"Online Multiplayer",
-						JOptionPane.INFORMATION_MESSAGE
-				);
-				 */
-			}
-			case ONLINE_HOST -> menu = getOnlineHostPanel();
-			case ONLINE_CLIENT -> menu = getOnlineClientPanel();
-			default ->
-			{
-				return;
-			}
-		}
+			case MAIN -> getMainMenu();
+			case LOCAL -> getLocalPanel();
+			case ONLINE_SWITCH -> getMenuOnlineSwitchPanel();
+			case ONLINE_HOST -> getOnlineHostPanel();
+			case ONLINE_CLIENT -> getOnlineClientPanel();
+		};
 
 		this.backgroundPanel.removeAll();
 		this.backgroundPanel.add(menu, BorderLayout.CENTER);
