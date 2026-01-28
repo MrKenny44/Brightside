@@ -17,6 +17,10 @@ import org.time.Stopwatch;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Supplier;
 
@@ -285,7 +289,7 @@ public class ComputerPlayerSimulation
             .withHumanPlayers(0)
             .withComputerPlayers(freshPlayers)
             .withTurnOrderKeptTopToBottom(false)
-            .withRockSpawner(new MeanRockSpawner())
+            .withRockSpawner(new BalancedRockSpawner())
             .withBoard(11, 18)
             .build();
         return new MatchController(match, new DummyPersistence(), 0);
@@ -293,10 +297,17 @@ public class ComputerPlayerSimulation
 
     private void logHeader(int currentIteration)
     {
-        System.out.println("\n-------------------------------------------------");
+        LocalDate date = LocalDate.now();
+        LocalTime time = LocalTime.now(ZoneId.of("GMT+01:00"));
+
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+
+        System.out.println("\n" + LONG_LINE);
         System.out.println(" ComputerPlayerSimulation");
         System.out.println(LONG_LINE);
         System.out.printf(" > Playing Game:              %d / %d%n", currentIteration, iterations);
+        System.out.println(" > Started:                   "
+            + date + " at " + time.format(timeFormatter));
     }
 
     private void logRuntime(long runtimeMs, int remainingIterations)
