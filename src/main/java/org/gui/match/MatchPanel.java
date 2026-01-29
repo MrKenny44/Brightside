@@ -10,6 +10,13 @@ import java.util.List;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+* Repräsentiert die Ansicht der Anwendung, in der eine laufende Partie dargestellt wird.
+* Diese Klasse ist Teil des <strong>Composite Patterns</strong>: Wird die Methode
+* {@link #updateAll()} aufgerufen, wird dieser Befehl an alle "Kinder", delegiert
+* (die ihn wiederum an ihre "Kinder" weitergeben, usw.), sodass alle Komponenten den aktuellen
+* Spielstand anzeigen.
+*/
 public class MatchPanel extends JPanel implements Update
 {
 	private static final Gallery gallery = Gallery.galleryInstance();

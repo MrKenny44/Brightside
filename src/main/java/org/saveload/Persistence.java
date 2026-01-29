@@ -6,7 +6,7 @@ import org.model.match.Match;
 /**
  * <p>Repräsentiert einen in persistenter Form vorliegenden Speicherstand.</p>
  *
- * <p>Dieses Interface ist Teil des <strong>Dependency Injection Entwurfsmusters</strong>:
+ * <p>Dieses Interface ist Teil des <strong>Dependency Injection Patterns</strong>:
  * Methodenaufrufe des Clients zum Laden und Speichern geschehen durch Injektion eines beliebigen
  * Objekts, das dieses Interface implementiert. Somit ist das Speichern und Laden nicht an die
  * eigentliche Implementierung dieser Funktionen gekoppelt und kann durch beliebige Konfigurationen

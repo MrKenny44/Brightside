@@ -16,6 +16,17 @@ import org.saveload.Persistence;
 import java.util.List;
 import java.util.Optional;
 
+/**
+* <p>Dieses Interface ist Teil des <strong>Proxy Patterns</strong>. Je nach implementierender Klasse
+* liegt entweder eine lokale Partie vor (s. {@link LocalMatch}), eine online gehostete Partie
+* (s. {@link HostMatch}) oder eine Teilnahme an der Partie eines Mitspielers
+* (s. {@link ClientMatch}).</p>
+*
+* <p>Dabei verwenden sowohl das {@link HostMatch} als auch das {@link ClientMatch} intern ein
+* {@link LocalMatch}: Der Host als die eigentliche Spiellogik, die um die Online-Features nur
+* ergänzt wird (ein sog. Remote Proxy), der Client zusätzlich als Cache, um nicht für jeden Aufruf
+* eine Anfrage übers Netzwerk senden zu müssen.</p>
+*/
 public interface MatchProxy extends AutoCloseable
 {
 	boolean isLocal();

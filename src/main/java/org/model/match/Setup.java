@@ -12,7 +12,7 @@ import org.model.player.Player;
 /**
  * <p>Setup wird verwendet, um ein neues {@link Match} Objekt zu erstellen.</p>
  *
- * <p>Dafür verwendet diese Klasse das <strong>Builder-Entwurfsmuster</strong>. Das ermöglicht zum
+ * <p>Dafür verwendet diese Klasse das <strong>Builder Pattern</strong>. Das ermöglicht zum
  * einen, dass bestimmte Felder des Matches individuell gesetzt werden können und andere auf ihrem
  * Default-Wert verbleiben können. Damit bietet das Setup eine handlichere Alternative zum
  * Konstruktor des Matches, der viele Parameter enthält.</p>

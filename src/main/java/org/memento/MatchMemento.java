@@ -5,7 +5,7 @@ import org.model.match.Match;
 /**
  * <p>MatchMemento speichert einen früheren Match Zustand im JSON Format.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Memento Komponente,
+ * <p>Diese Klasse ist Teil des <strong>Memento Patterns</strong>: Memento Komponente,
  * die vom Urheber erstellt wird und einen internen Zustand des Urhebers speichert.</p>
  *
  * <p>In diesem Fall wird der {@link Match} Zustand einmalig am Anfang

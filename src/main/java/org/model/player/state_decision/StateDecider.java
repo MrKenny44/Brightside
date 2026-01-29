@@ -12,7 +12,7 @@ import java.util.List;
  * sind Computergegner nicht mehr in starren Strategien gefangen, sondern können ihr Verhalten
  * während des Spiels anpassen.</p>
  *
- * <p>Dieses Interface verwendet das <strong>Strategy Entwurfsmuster</strong>. Klassen definieren
+ * <p>Dieses Interface verwendet das <strong>Strategy Pattern</strong>. Klassen definieren
  * Entscheidungsgrundlagen für das Wechseln von Bot-Zuständen.</p>
  */
 public interface StateDecider

@@ -8,7 +8,7 @@ import java.util.Optional;
 * <p>Repräsentiert einen Speicherstand in einem von fünf vordefinierten Slots, d.h. Speicherdateien
 * unter einem vordefinierten Pfad.</p>
 *
-* <p>Diese Klasse ist Teil des <strong>Dependency Injection</strong> Patterns. Siehe hierzu die
+* <p>Diese Klasse ist Teil des <strong>Dependency Injection Patterns</strong>. Siehe hierzu die
 * Dokumentation zu {@link Persistence} und {@link org.controller.MatchController}.</p>
 */
 public class SaveSlot implements Persistence

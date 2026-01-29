@@ -3,7 +3,8 @@
  * Spielzügen betreffen.</p>
  *
  * <p>Für Design Patterns besonders relevant sind hier: {@link org.model.board.GameBoard},
- * {@link org.model.board.TranscribingBoard} (Command Pattern, Strategy Pattern und Decorator
- * Pattern) und {@link org.model.board.RockSpawner} (Strategy Pattern).</p>
+ * {@link org.model.board.TranscribingBoard} (<strong>Command Pattern</strong>,
+ * <strong>Strategy Pattern</strong> und <strong>Decorator Pattern</strong>) und
+ * {@link org.model.board.RockSpawner} (<strong>Strategy Pattern</strong>).</p>
  */
 package org.model.board;

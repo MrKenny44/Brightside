@@ -8,7 +8,7 @@ import java.io.*;
 /**
 * <p>Repräsentiert den automatischen Speicherstand, der am Anfang jedes Spielzuges entsteht.</p>
 *
-* <p>Diese Klasse ist Teil des <strong>Dependency Injection</strong> Patterns. Siehe hierzu die
+* <p>Diese Klasse ist Teil des <strong>Dependency Injection Patterns</strong>. Siehe hierzu die
 * Dokumentation zu {@link Persistence} und {@link org.controller.MatchController}.</p>
 */
 public class AutoSave implements Persistence

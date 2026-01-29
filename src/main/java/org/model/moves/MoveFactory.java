@@ -8,7 +8,7 @@ import org.model.cards.*;
  * <p>MoveFactory erstellt auf Grundlage von ausgespielten Karten einen dazugehörigen Spielzug
  * ({@link Move}).</p>
  *
- * <p>Dazu verwendet die Klasse das <strong>Factory Entwurfsmuster</strong>. Dabei wird eine Karte
+ * <p>Dazu verwendet die Klasse das <strong>Factory Pattern</strong>. Dabei wird eine Karte
  * an die Factory übergeben, wodurch die Factory einen konkreten Move produziert.</p>
  *
  * <p>In dieser Variante werden Felder, die vom Spieler als Bewegung-/, oder Angriffsziel

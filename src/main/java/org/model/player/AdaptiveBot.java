@@ -18,11 +18,11 @@ import java.util.List;
  * eine Partie hinweg verschiedene Zustände annimmt, also zum Beispiel manchmal aggressiv spielt,
  * dann wieder defensiv.</p>
  *
- * Diese Spieler Klasse verwendet das {@link StateDecider} Interface, um ein Verhalten zu
+ * <p>Diese Spieler Klasse verwendet das {@link StateDecider} Interface, um ein Verhalten zu
  * realisieren, welches sich im Verlauf des Spiels ändert und somit adaptiv an bestimmte
  * Situationen auf dem Spielfeld anpassen kann.</p>
  *
- * <p>Diese Spieler Klasse verwendet das <strong>Strategy Entwurfsmuster</strong>: Der
+ * <p>Diese Spieler Klasse verwendet das <strong>Strategy Pattern</strong>: Der
  * {@link StateDecider} im Feld {@link #stateDeciderStrategy} repräsentiert das Muster, nach dem
  * sich die Spielweise dieses Gegners ändern soll.</p>
  */

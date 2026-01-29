@@ -1,5 +1,5 @@
 /**
- * <p>Dieses Package ist für die Umsetzung des <strong>Memento Entwurfsmusters</strong>
+ * <p>Dieses Package ist für die Umsetzung des <strong>Memento Patterns</strong>
  * zuständig, das für das Zurücknehmen von Spielzügen eingesetzt wird.</p>
  *
  * <p>Der {@link org.memento.Caretaker} bewahrt die Memento Objekte auf und steuert das Match

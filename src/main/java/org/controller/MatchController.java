@@ -22,7 +22,7 @@ import java.util.*;
  * <p>MatchController nimmt Player Inputs entgegen, steuert das {@link Match} und liefert interne
  * Informationen an die grafische Oberfläche.</p>
  *
- * <p>Diese Klasse ist Teil des <strong>Dependency Injection</strong> patterns. Statt dass von der
+ * <p>Diese Klasse ist Teil des <strong>Dependency Injection Patterns</strong>. Statt dass von der
  * Methode {@link #saveMatch(Persistence)} ein {@link Match} zurückgegeben und dann von einem
  * {@link Persistence}-Objekt gespeichert wird, wird die {@link Persistence} als Parameter
  * übergeben. Auch das Objekt, durch das das automatische Speichern zu Spielzugbeginn
@@ -53,7 +53,7 @@ public class MatchController implements AutoCloseable
 	private boolean encounteredConnectionIssue = false;
 
 	/**
-	* <p>Dieser Konstruktor ist Teil des <strong>Dependency Injection</strong> patterns. das Objekt,
+	* <p>Dieser Konstruktor ist Teil des <strong>Dependency Injection Patterns</strong>. das Objekt,
 	* durch das das automatische Speichern zu Spielzugbeginn umgesetzt wird, wird als Parameter
 	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
 	* Implementierungen eingesetzt werden.</p>
@@ -64,7 +64,7 @@ public class MatchController implements AutoCloseable
 	}
 
 	/**
-	* <p>Dieser Konstruktor ist Teil des <strong>Dependency Injection</strong> patterns. das Objekt,
+	* <p>Dieser Konstruktor ist Teil des <strong>Dependency Injection Patterns</strong>. das Objekt,
 	* durch das das automatische Speichern zu Spielzugbeginn umgesetzt wird, wird als Parameter
 	* übergeben, nicht vorgeschrieben. So können insbesondere auch für Tests alternative
 	* Implementierungen eingesetzt werden.</p>
@@ -403,7 +403,7 @@ public class MatchController implements AutoCloseable
 	}
 
 	/**
-	* <p>Diese Methode ist Teil des <strong>Dependency Injection</strong> patterns. Statt dass hier
+	* <p>Diese Methode ist Teil des <strong>Dependency Injection Patterns</strong>. Statt dass hier
 	* ein {@link Match} zurückgegeben und dann von einem {@link Persistence}-Objekt gespeichert
 	* wird, wird die {@link Persistence} als Parameter übergeben.
 	*/

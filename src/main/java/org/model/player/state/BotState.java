@@ -7,7 +7,7 @@ import org.model.player.strategy.BotStrategy;
  * eingebettete Verhaltensmuster ({@link BotStrategy}) entspricht dabei dem Verhalten, welches
  * ein Computergegner bei ausgewähltem Zustand verfolgt.</p>
  *
- * <p>Dieses Interface verwendet das <strong>State Entwurfsmuster</strong>. Klassen sind mögliche
+ * <p>Dieses Interface verwendet das <strong>State Pattern</strong>. Klassen sind mögliche
  * Zustände, die von Computergegnern angenommen werden können.</p>
  */
 public interface BotState

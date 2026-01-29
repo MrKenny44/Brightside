@@ -25,7 +25,7 @@ import java.util.Optional;
  * dafür verantwortlich, anzusagen, wann welcher Spieler dran ist und hält die Anzahl gespielter
  * Runden und Züge fest.</p>
  *
- * <p>Die Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>: Agiert als Urheber und ist
+ * <p>Die Klasse ist Teil des <strong>Memento Patterns</strong>: Agiert als Urheber und ist
  * somit dafür verantwortlich, neue {@link MatchMemento} Objekte zu erstellen und seinen Zustand an
  * diese zu übergeben sowie den Zustand aus diesen Objekten zu überschreiben. Dafür implementiert
  * Match das {@link MementoOriginator} Interface.</p>

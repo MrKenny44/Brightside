@@ -1,7 +1,7 @@
 package org.memento;
 
 /**
- * <p>Diese Klasse ist Teil des <strong>Memento Entwurfsmusters</strong>:
+ * <p>Diese Klasse ist Teil des <strong>Memento Patterns</strong>:
  * Agiert als Aufbewahrer des {@link Memento} Interfaces. Der Aufbewahrer hat die Aufgabe,
  * das aktuelle Memento Objekt zu halten. Dabei ist wichtig,
  * dass hier lediglich das Interface gehalten wird. Somit ist ausgeschlossen, dass diese Klasse

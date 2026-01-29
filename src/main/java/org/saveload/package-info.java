@@ -3,6 +3,6 @@
  * werden.</p>
  *
  * <p>Für die Design Patterns besonders relevant ist hier {@link org.saveload.Persistence}
- * (Dependency Injection Design Pattern).</p>
+ * (<strong>Dependency Injection Design Pattern</strong>).</p>
  */
 package org.saveload;

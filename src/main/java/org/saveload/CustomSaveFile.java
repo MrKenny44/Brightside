@@ -12,7 +12,7 @@ import java.io.*;
 /**
 * <p>Repräsentiert ein in einer beliebigen Datei abgelegten Speicherstand.</p>
 *
-* <p>Diese Klasse ist Teil des <strong>Dependency Injection</strong> Patterns. Siehe hierzu die
+* <p>Diese Klasse ist Teil des <strong>Dependency Injection Patterns</strong>. Siehe hierzu die
 * Dokumentation zu {@link Persistence} und {@link org.controller.MatchController}.</p>
 */
 public class CustomSaveFile implements Persistence

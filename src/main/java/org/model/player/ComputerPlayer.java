@@ -5,9 +5,9 @@ import org.model.player.strategy.BotEstimation;
 
 /**
  * <p>Ein ComputerPlayer definiert die Schnittstelle eines {@link Player},
- * bei dem Züge automatisch ausgewählt und ohne Nutzerinteraktion ausgespielt werden.</p
+ * bei dem Züge automatisch ausgewählt und ohne Nutzerinteraktion ausgespielt werden.</p>
  *
- * <p>Klassen dieses Interfaces verwenden für ihre das <strong>Strategy Entwurfsmuster</strong>.
+ * <p>Klassen dieses Interfaces verwenden für ihre das <strong>Strategy Pattern</strong>.
  * Siehe hierzu {@link ClosedBot} und {@link AdaptiveBot}.</p>
  */
 public interface ComputerPlayer extends Player

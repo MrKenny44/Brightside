@@ -23,6 +23,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+* <p>Repräsentiert eine online gehostete Partie. Diese Klasse ist Teil des
+* <strong>Proxy Patterns</strong>.</p>
+*
+* <p>{@link HostMatch} verwendet intern ein {@link LocalMatch} als die eigentliche Spiellogik, die
+* um die Online-Features nur ergänzt wird (Remote Proxy). Zu diesen Features gehören die
+* Validierung von Anfragen durch die Clients, sowie das Weiterleiten von Updates an alle Mitspieler,
+* wenn einer von ihnen auf den Zustand der Partie einwirkt (z. B. einen Zug macht) oder die
+* Verbindung verliert.</p>
+*/
 public class HostMatch implements MatchProxy
 {
 	private final Match match;

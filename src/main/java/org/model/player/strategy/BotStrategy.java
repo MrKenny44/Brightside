@@ -12,7 +12,7 @@ import java.util.List;
  * simuliert und anschließend von der Strategie nach in ihr definiertem (positivem und negativem
  * Verhalten) ausgewertet werden. </p>
  *
- * <p>Dieses Interface verwendet das <strong>Strategy Entwurfsmuster</strong>. Klassen definieren
+ * <p>Dieses Interface verwendet das <strong>Strategy Pattern</strong>. Klassen definieren
  * unterschiedliche Verhaltens-Strategien auf dem Spielfeld.</p>
  */
 public interface BotStrategy

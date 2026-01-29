@@ -58,6 +58,10 @@ tasks.jacocoTestReport {
     }
 }
 
+tasks.build {
+    dependsOn(tasks.javadoc)
+}
+
 checkstyle {
     toolVersion = "10.24.0"
     isShowViolations = true

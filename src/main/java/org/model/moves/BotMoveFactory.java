@@ -12,7 +12,7 @@ import java.util.List;
  * auf Grundlage der verfügbaren Zielkoordinaten aus spielbar sind (in Form von
  * {@link IncompleteMove}).</p>
  *
- * <p>Dazu verwendet die Klasse das <strong>Factory Entwurfsmuster</strong>. Dabei wird eine Karte
+ * <p>Dazu verwendet die Klasse das <strong>Factory Pattern</strong>. Dabei wird eine Karte
  * an die Factory übergeben, wodurch die Factory alle möglichen Spielzüge produziert.</p>
  *
  */

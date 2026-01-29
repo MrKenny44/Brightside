@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * <p>Diese Klasse verwaltet die Sprites und Fonts für die grafische Oberfläche.</p>
  *
- * <p>Diese Klasse implementiert das <strong>Singleton Entwurfsmuster</strong>:</p>
+ * <p>Diese Klasse implementiert das <strong>Singleton Pattern</strong>:</p>
  *
  * <p>Beim Programmstart wird eine Instanz dieser Klasse erstellt. Anschließend referenziert jeder
  * Aufruf nur noch diese Instanz. Dadurch wird sichergestellt, dass alle Assets nur einmal in den
@@ -113,7 +113,7 @@ public class Gallery
 
 	/**
 	 * Diese Methode erlaubt Zugriff auf die Instance der Gallery Klasse und ist Teil des
-	 * Singleton Entwurfsmusters.
+	 * <strong>Singleton Patterns</strong>.
 	 * @return instance : Instanz der Gallery Klasse
 	 */
 	public static Gallery galleryInstance()

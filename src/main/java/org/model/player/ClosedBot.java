@@ -16,7 +16,7 @@ import java.util.List;
  * {@code ClosedBot} wendet über eine gesamte Partie hinweg durchgehend dieselbe Verhaltensstrategie
  * an.</p>
  *
- * <p>Diese Spieler Klasse verwendet das <strong>Strategy Entwurfsmuster</strong>: Die
+ * <p>Diese Spieler Klasse verwendet das <strong>Strategy Pattern</strong>: Die
  * {@link BotStrategy} im Feld {@link #strategy} repräsentiert die Spielweise dieses Gegners, und
  * Aufrufe an {@link #getOptimalMoves(Match)} werden dorthin weitergeleitet.</p>
  */

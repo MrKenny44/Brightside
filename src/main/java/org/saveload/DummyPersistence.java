@@ -8,7 +8,7 @@ import org.model.match.Match;
 * Spielstände. Zu versuchen, einen Spielstand zu laden, wird immer mit einer Exception
 * fehlschlagen.</p>
 *
-* <p>Diese Klasse ist Teil des <strong>Dependency Injection</strong> Patterns. Siehe hierzu die
+* <p>Diese Klasse ist Teil des <strong>Dependency Injection Patterns</strong>. Siehe hierzu die
 * Dokumentation zu {@link Persistence} und {@link org.controller.MatchController}.</p>
 */
 public class DummyPersistence implements Persistence

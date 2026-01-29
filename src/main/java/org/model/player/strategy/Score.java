@@ -1,12 +1,10 @@
 package org.model.player.strategy;
 
 /**
- * Dient als Bewertungszahl für evaluierte CPU-Spielzüge.
- * Ein Score befindet sich dabei immer im Bereich
- * <p>{@value Score#MIN} < Score < {@value Score#MAX},</p>
- * sodass lediglich eine Lose-Situation das Minimum von {@value Score#MIN} und eine
- * Win-Situation das Maximum von {@value Score#MAX} erreichen kann.
- *
+ * <p>Dient als Bewertungszahl für evaluierte CPU-Spielzüge. Ein Score befindet sich dabei immer im
+ * Bereich {@value Score#MIN} &lt; Score &lt; {@value Score#MAX}, sodass lediglich eine
+ * Lose-Situation das Minimum von {@value Score#MIN} und eine Win-Situation das Maximum von
+ * {@value Score#MAX} erreichen kann.</p>
  */
 public class Score
 {

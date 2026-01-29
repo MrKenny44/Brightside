@@ -1,7 +1,7 @@
 package org.memento;
 
 /**
- * <p>Teil des <strong>Memento Entwurfsmusters</strong>.</p>
+ * <p>Teil des <strong>Memento Patterns</strong>.</p>
  *
  * <p>Dieses Interace wird von Memento Objekten wie {@link MatchMemento} implementiert.
  * Dafür erhält es absichtlich keine Methoden, damit aufbewahrende Klassen keine Modifikationen

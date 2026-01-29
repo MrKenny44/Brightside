@@ -17,6 +17,16 @@ import org.saveload.Persistence;
 import java.util.List;
 import java.util.Optional;
 
+/**
+* <p>Repräsentiert eine lokale Partie, die auf einem einzigen Rechner gespielt wird. Diese Klasse
+* ist Teil des <strong>Proxy Patterns</strong>.</p>
+*
+* <p>Das {@link LocalMatch} ist ein dünner Wrapper um ein Match zur Verwendung in einem Kontext, in
+* dem unbekannt bleiben soll, ob es sich um eine Online-Partie handelt oder nicht. In einigen
+* Methoden unterscheidet sich diese Klasse dennoch von Match: Beide zusammenzulegen würde bedeuten,
+* Spiellogik mit Online-Konzepten zu vermischen (z. B. {@link #isKnownToBeStale()} und
+* {@link #hasTurn()}).</p>
+*/
 public class LocalMatch implements MatchProxy
 {
 	private final Match match;

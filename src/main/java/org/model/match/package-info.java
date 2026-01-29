@@ -3,6 +3,7 @@
  * sowie Matches verwendet werden.
  *
  * <p>Für Design Patterns ist hier besonders relevant: {@link org.model.match.Setup}
- * (Builder Pattern) sowie {@link org.model.match.Match} (Memento Pattern).</p>
+ * (<strong>Builder Pattern</strong>) sowie {@link org.model.match.Match}
+ * (<strong>Memento Pattern</strong>).</p>
  */
 package org.model.match;

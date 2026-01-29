@@ -21,6 +21,16 @@ import org.util.UnderConstruction;
 
 import java.util.*;
 
+/**
+* <p>Repräsentiert eine Online-Teilnahme an der Partie eines Mitspielers. Diese Klasse ist Teil des
+* <strong>Proxy Patterns</strong>.</p>
+*
+* <p>Das {@link ClientMatch} verwendet intern ein {@link LocalMatch} als Cache, um nicht für jeden
+* Aufruf eine Anfrage übers Netzwerk senden zu müssen (Cache Proxy). Soll allerdings auf
+* den Zustand der Partie eingewirkt werden, zum Beispiel durch das Ausspielen einer Karte, steht
+* diese Klasse stellvertretend für die autoritative Version auf dem Rechner des Hosts und sendet
+* Aufrufe als Kommandos an diesen weiter (Remote Proxy).</p>
+*/
 public class ClientMatch implements MatchProxy
 {
 	private Match match;

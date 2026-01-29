@@ -6,8 +6,8 @@ import org.model.board.MoveResult;
 /**
  *<p>Dieses Interface wird verwendet, um einen Spielzug aus einer gespielten Karte zu erstellen.</p>
  *
- * <p>Teil des <strong>Command Entwurfsmusters</strong>: Produkte sind Commands
- * an das {@link GameBoard}.</p>
+ * <p>Teil des <strong>Command Patterns</strong>: Produkte sind Commands an das
+ * {@link GameBoard}.</p>
  */
 public sealed interface Move
     permits BroadsideMove,
