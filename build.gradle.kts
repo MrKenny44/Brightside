@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "org.modellierung-gamification"
-version = "1.0-SNAPSHOT"
+version = "3.0-RELEASE"
 
 java {
     toolchain {
