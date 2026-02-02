@@ -3,7 +3,6 @@ package org.online.rawnetwork;
 import org.util.T2;
 
 import java.io.*;
-import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Optional;
@@ -31,22 +30,24 @@ public class SocketConnection implements Connection
 
 	public static T2<SocketConnection, SocketConnection> createLocalPair() throws FaultyConnection
 	{
+		var sockets = createLocalSocketPair();
+		return new T2<>(new SocketConnection(sockets.e1()), new SocketConnection(sockets.e2()));
+	}
+
+	public static T2<Socket, Socket> createLocalSocketPair() throws FaultyConnection
+	{
 		try(var serverSocket = new ServerSocket(0))
 		{
 			var port = serverSocket.getLocalPort();
 
-			AtomicReference<SocketConnection> clientToServer = new AtomicReference<>();
+			AtomicReference<Socket> clientToServer = new AtomicReference<>();
 			AtomicReference<FaultyConnection> exception = new AtomicReference<>();
 
 			var clientConnectsToServer = new Thread(() ->
 			{
 				try
 				{
-					clientToServer.set(new SocketConnection(new Socket("127.0.0.1", port)));
-				}
-				catch(FaultyConnection e)
-				{
-					exception.set(e);
+					clientToServer.set(new Socket("127.0.0.1", port));
 				}
 				catch(IOException e)
 				{
@@ -56,7 +57,7 @@ public class SocketConnection implements Connection
 
 			clientConnectsToServer.start();
 
-			var serverToClient = new SocketConnection(serverSocket.accept());
+			var serverToClient = serverSocket.accept();
 
 			clientConnectsToServer.join();
 
